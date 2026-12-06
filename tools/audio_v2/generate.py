@@ -46,7 +46,7 @@ for it in plan["items"]:
         res = post("/addon/v1/agent/generate", body)
         while res.get("state") in ("queued", "running", "pending"):
             time.sleep(5); res = json.loads(get(f"/addon/v1/jobs/{urllib.parse.quote(res['job_id'], safe='')}"))
-        if res.get("asset_id") or res.get("state") == "canceled" or (raw / "STOP").exists():
+        if res.get("asset_id") or res.get("state") in ("canceled", "http_error") or (raw / "STOP").exists():  # 頼み方の誤り（4xx）はやり直しても同じ
             break
         err = res.get("error") or res.get("detail") or ""
         print(it["id"], "retry after", str(err.get("message", err) if isinstance(err, dict) else err)[:200], flush=True)
@@ -56,4 +56,4 @@ for it in plan["items"]:
     if res.get("asset_id"):
         aid = res["asset_id"]
         out.write_bytes(get(f"/addon/v1/assets/{urllib.parse.quote(aid, safe='')}/download", 300))
-    print(it["id"], res.get("state"), res.get("_elapsed_sec"), (res.get("error") or {}).get("message", "")[:200], flush=True)
+    print(it["id"], res.get("state"), res.get("_elapsed_sec"), str((res.get("error") or {}).get("message", "") if isinstance(res.get("error"), dict) else res.get("error") or "")[:200], flush=True)

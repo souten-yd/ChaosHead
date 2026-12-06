@@ -597,7 +597,7 @@
    "body": {
     "input": {
      "prompt": "short distinctive electronic signal, two ringing copper tones, eerie, clean",
-     "duration_sec": 1.5
+     "duration_sec": 2
     }
    }
   },
@@ -693,7 +693,7 @@
    "body": {
     "input": {
      "prompt": "tiny soft clean UI tick, very short",
-     "duration_sec": 0.5
+     "duration_sec": 2
     }
    }
   }
