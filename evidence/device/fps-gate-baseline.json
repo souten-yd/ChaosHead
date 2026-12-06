@@ -1,0 +1,114 @@
+{
+  "source": "evidence/device/bench-matrix.json",
+  "sourceSha256": "2e67dc9bd8f0bc251c466de9172522672ac96f136b79fe48dbec2f23ef5ad5b1",
+  "targetFps": 30,
+  "minimumSeconds": 30,
+  "minimumPeakUnits": 60,
+  "deadlineMs": 33.333333333333336,
+  "scope": "Captured workload only; hardware identity, visual quality and long-term stability require separate evidence.",
+  "records": {
+    "full/rle-off": {
+      "passed": false,
+      "failures": [
+        "fps=5.5 < 30",
+        "since_ms=20009 < 30000",
+        "frames=110 < 900",
+        "interval_ms.p95=189.98 outside 0..33.333333333333336",
+        "interval_ms.p99=190.47 outside 0..33.333333333333336",
+        "work_ms.p99=189.81 outside 0..33.333333333333336",
+        "audio_gaps=109 outside 0..0",
+        "missing mute"
+      ],
+      "fps": 5.5,
+      "stage": 100,
+      "firmware": "0.2.0",
+      "present": "full"
+    },
+    "full/rle-on": {
+      "passed": false,
+      "failures": [
+        "fps=4.23 < 30",
+        "since_ms=20090 < 30000",
+        "frames=85 < 900",
+        "interval_ms.p95=255.8 outside 0..33.333333333333336",
+        "interval_ms.p99=258.99 outside 0..33.333333333333336",
+        "work_ms.p99=258.35 outside 0..33.333333333333336",
+        "audio_gaps=84 outside 0..0",
+        "missing mute"
+      ],
+      "fps": 4.23,
+      "stage": 100,
+      "firmware": "0.2.0",
+      "present": "full"
+    },
+    "diff/rle-off": {
+      "passed": false,
+      "failures": [
+        "fps=5.75 < 30",
+        "since_ms=20012 < 30000",
+        "frames=115 < 900",
+        "interval_ms.p95=182.08 outside 0..33.333333333333336",
+        "interval_ms.p99=184.89 outside 0..33.333333333333336",
+        "work_ms.p99=184.25 outside 0..33.333333333333336",
+        "audio_gaps=114 outside 0..0",
+        "missing mute"
+      ],
+      "fps": 5.75,
+      "stage": 100,
+      "firmware": "0.2.0",
+      "present": "diff"
+    },
+    "diff/rle-on": {
+      "passed": false,
+      "failures": [
+        "fps=4.35 < 30",
+        "since_ms=20227 < 30000",
+        "frames=88 < 900",
+        "interval_ms.p95=249.66 outside 0..33.333333333333336",
+        "interval_ms.p99=252.68 outside 0..33.333333333333336",
+        "work_ms.p99=252.09 outside 0..33.333333333333336",
+        "audio_gaps=87 outside 0..0",
+        "missing mute"
+      ],
+      "fps": 4.35,
+      "stage": 100,
+      "firmware": "0.2.0",
+      "present": "diff"
+    },
+    "dma/rle-off": {
+      "passed": false,
+      "failures": [
+        "fps=5.47 < 30",
+        "since_ms=20105 < 30000",
+        "frames=110 < 900",
+        "interval_ms.p95=191.03 outside 0..33.333333333333336",
+        "interval_ms.p99=193.15 outside 0..33.333333333333336",
+        "work_ms.p99=192.54 outside 0..33.333333333333336",
+        "audio_gaps=109 outside 0..0",
+        "missing mute"
+      ],
+      "fps": 5.47,
+      "stage": 100,
+      "firmware": "0.2.0",
+      "present": "dma"
+    },
+    "dma/rle-on": {
+      "passed": false,
+      "failures": [
+        "fps=4.23 < 30",
+        "since_ms=20109 < 30000",
+        "frames=85 < 900",
+        "interval_ms.p95=256.29 outside 0..33.333333333333336",
+        "interval_ms.p99=257.44 outside 0..33.333333333333336",
+        "work_ms.p99=256.55 outside 0..33.333333333333336",
+        "audio_gaps=84 outside 0..0",
+        "missing mute"
+      ],
+      "fps": 4.23,
+      "stage": 100,
+      "firmware": "0.2.0",
+      "present": "dma"
+    }
+  },
+  "passed": false
+}
