@@ -36,13 +36,13 @@ python3 story/build_all.py
 
 1. `story/check_release.py --sources` — 台本の形と参照を先に調べる（何も書き換える前に止める）
 2. `story/apply_chapters.py` — `chapterNN.json` → `campaign.json` / `characters.json`
-3. `story/build_story.py` — `scenes.json`・`runtime/StoryData.h` ほか・`story/bundle.js`
+3. `story/build_story.py` — `scenes.json`・`runtime/StoryData.h`・`runtime/StoryRelease.h`（公開範囲の表）ほか・`story/bundle.js`
 4. `tools/build_wasm.py` — 共通 C++ カーネル（戦闘・会話・航行）→ `game/core.wasm`（clang++ と wasm-ld が要る。`--compiler` / `--linker` で指定可）
 5. `story/build_story.py` — 新しい WebAssembly で bundle を作り直す
 6. `tools/build_browser_game.py` — `game/index.html`（どの章を遊べるかの表 `window.ChaosStoryRelease` を埋め込む）
 7. `story/verify.py --allow-incomplete` と `story/check_release.py` — 絵の実ファイルの検査と、公開する章の検査
 
-CoreS3 版は同じ `runtime/StoryData.h` を使うので、ファームを作るときは 4 の後に `pio run -e cores3 -e cores3-launcher`。
+CoreS3 版は同じ `runtime/StoryData.h`・`runtime/StoryRelease.h` を使うので、ファームを作るときは 4 の後に `pio run -e cores3 -e cores3-launcher`。SD には `python3 tools/make_assets.py <sd-root>`（戦闘と物語の素材、航行の乗り物の絵を含む）。
 
 ## 3. どの章が遊べるか（公開の決まり）
 
@@ -53,6 +53,8 @@ CoreS3 版は同じ `runtime/StoryData.h` を使うので、ファームを作�
 - 書き終えたが見直し中の章を止めたいときは `story/release.json` に `{"maxChapter": 5}` のように書く（無ければ上限なし）。
 
 `python3 story/release.py` で章ごとの状態を一覧できます。
+
+判定は 1 か所です。`release.py` の結果を `story/build_story.py` が `runtime/StoryRelease.h` に書き出し、物語の流れの決まり（公開中か・章の扉／終わりを出すか・「続きから」の作戦）は `runtime/Campaign.h` にあります。ブラウザは WebAssembly の `storyReleased`・`storyOpensChapter`・`storyClosesChapter`・`storyContinueStage` を通して、CoreS3 は同じヘッダーを直接使います。`window.ChaosStoryRelease` は章の名前・惑星の表示のためだけに残しています。`check_release.py` は `StoryRelease.h` が古いと止め、`tests/test_story_release.py` はネイティブの C++ と `game/core.wasm` が同じ答えを返すことを確かめます。
 
 ## 4. 検査が落とすもの（`story/check_release.py`）
 
@@ -83,4 +85,5 @@ NODE_PATH=<playwright の node_modules> node tools/verify_story_campaign.cjs
 ## 6. ストーリーの担い手と並行して作業するとき
 
 - `game/index.html`・`game/core.wasm`・`story/bundle.js`・`story/scenes.json`・`runtime/StoryData.h`・`story/campaign.json` は **生成物**。マージで衝突したら台本側を正として `python3 story/build_all.py` で作り直せば解けます。
-- 会話の表示は `story/dialogue_ui.js`（ゲームと Story Lab で共通、制作メモは Story Lab だけに表示）、物語の流れ（章の扉・続きから・公開範囲）は `game/app.js` にあります。どちらも章の数や内容を持たないので、章を足しても触る必要はありません。
+- 会話の表示は `story/dialogue_ui.js`（ゲームと Story Lab で共通、制作メモは Story Lab だけに表示）。物語の流れの判定は `runtime/Campaign.h`（ブラウザと CoreS3 で共通）、その画面はブラウザが `game/app.js`、CoreS3 が `ChaosHead/StoryFlow.h`（章の扉と終わり・航行）です。どれも章の数や内容を持たないので、章を足しても触る必要はありません。
+- `runtime/StoryRelease.h` も生成物です（衝突したら作り直す）。

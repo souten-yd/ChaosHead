@@ -37,6 +37,7 @@ for s in scenes:
  out.append('{%d,%d,Trigger(%d),lines%d,%d},'%(s['id'],s['stage'],trigger,s['id'],len(s['lines'])))
 out+=['};','inline const Scene*find(uint16_t id){for(const auto&s:scenes)if(s.id==id)return &s;return nullptr;}','inline const char*names[]={'+','.join(json.dumps(c['name'],ensure_ascii=False) for c in chars)+'};','inline const char*characterIds[]={'+','.join(json.dumps(c['id']) for c in chars)+'};','}}']
 (ROOT/'runtime/StoryData.h').write_text('\n'.join(out)+'\n')
+import sys;sys.path.insert(0,str(S));import release;(ROOT/'runtime/StoryRelease.h').write_text(release.header())
 (S/'scenes.json').write_text(json.dumps(scenes,ensure_ascii=False,indent=2)+'\n')
 art={}
 for c in chars:
