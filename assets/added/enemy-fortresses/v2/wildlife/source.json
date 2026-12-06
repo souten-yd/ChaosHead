@@ -1,0 +1,15 @@
+{
+  "author": "claude-added",
+  "tool": "diffusers Flux2KleinPipeline (local, ROCm bf16)",
+  "model": "black-forest-labs/FLUX.2-klein-4B",
+  "license": "Apache-2.0 (model card LICENSE.md)",
+  "seed": 36,
+  "size": [
+    1408,
+    704
+  ],
+  "steps": 4,
+  "references": false,
+  "prompt": "a colossal living alien beast that serves as a moving fortress: a huge armored quadruped creature with a thick ridged chitin and bone carapace, a whole organic hive of spore towers and resin chambers grown on its back, bone spikes, venom sacs and glowing spore glands, heavy legs like pillars, scarred hide, no metal, no machines, no guns, realistic creature concept art. orthographic side elevation, perfectly flat side profile seen exactly from the side at the same height, no perspective, no three-quarter view, the whole vehicle faces LEFT, entire vehicle fully visible with margin, centered, isolated on a plain flat medium grey background, no floor, no cast shadow, no people, no ground, no scenery, no text, no logo, no frame. Realistic hard science fiction concept art, highly detailed matte painting, weathered scarred hide and chitin, dust, mud, colossal scale as big as a city block. Not cartoon, no thick outlines, no flat primary colors, no toy look, no rounded cute shapes.",
+  "seconds": 5.4
+}

@@ -1,0 +1,406 @@
+{
+  "version": 2,
+  "author": "claude-added",
+  "note": "v2: painted sources (local Media Forge), reduced like the allied hulls. v1 stays in ../<faction>/.",
+  "fortresses": [
+    {
+      "key": "enemy-iron",
+      "name": "鉄骸・ファウンドリー・アーク（v2 別案）",
+      "author": "claude-added",
+      "version": 2,
+      "mobility": "tracks",
+      "destroy": "collapse",
+      "source": "assets/added/enemy-fortresses/v2/enemy-iron/source.png",
+      "method": "FLUX.2 klein 4B painted on this machine (diffusers, ROCm bf16; weights already local, Apache-2.0; tools/added/fortress_v2/paint_local.py), cut out and reduced like tools/build_fortresses.py",
+      "width": 144,
+      "height": 80,
+      "ground": 75,
+      "hull": "v2/enemy-iron/hull.png",
+      "hull_sha256": "1f2da815ec221d3e0159c29181cc479d88d7477de8d1f8ed97ec06cafbaab0ba",
+      "muzzle": [
+        5,
+        48
+      ],
+      "turret": [
+        5,
+        44,
+        45,
+        53
+      ],
+      "strips": {
+        "idle": {
+          "frames": 4,
+          "png": "v2/enemy-iron/idle.png",
+          "rgb": "v2/enemy-iron/idle.rgb",
+          "sha256": "881af44ed7b95cbf8ed67a9f3a23310fe8c162a900d176888ab8e3d7c92e35fe"
+        },
+        "move": {
+          "frames": 4,
+          "png": "v2/enemy-iron/move.png",
+          "rgb": "v2/enemy-iron/move.rgb",
+          "sha256": "fca10abd688aa4a4d61c1f8cebea37395b59aa1541039021165e28c03bbb2ada"
+        },
+        "fire": {
+          "frames": 4,
+          "png": "v2/enemy-iron/fire.png",
+          "rgb": "v2/enemy-iron/fire.rgb",
+          "sha256": "5c4e55ffc24e32c0d49dededb036b484acf7956fb806c1d88cc1a42b6a08fed0"
+        },
+        "hit": {
+          "frames": 2,
+          "png": "v2/enemy-iron/hit.png",
+          "rgb": "v2/enemy-iron/hit.rgb",
+          "sha256": "04b8189bf622eabff392a615f688f8a28a6044000428e53ad0d89d41d7becc65"
+        },
+        "destroyed": {
+          "frames": 6,
+          "png": "v2/enemy-iron/destroyed.png",
+          "rgb": "v2/enemy-iron/destroyed.rgb",
+          "sha256": "952c7299c3b9849a08676cfcc510971a315cd93091d6de39765b399979c78a67"
+        }
+      }
+    },
+    {
+      "key": "enemy-null",
+      "name": "虚環・浮遊虚核要塞",
+      "author": "claude-added",
+      "version": 2,
+      "mobility": "hover",
+      "destroy": "implode",
+      "source": "assets/added/enemy-fortresses/v2/enemy-null/source.png",
+      "method": "FLUX.2 klein 4B painted on this machine (diffusers, ROCm bf16; weights already local, Apache-2.0; tools/added/fortress_v2/paint_local.py), cut out and reduced like tools/build_fortresses.py",
+      "width": 144,
+      "height": 80,
+      "ground": 75,
+      "hull": "v2/enemy-null/hull.png",
+      "hull_sha256": "3fa79cd462e97310587b8ccba42eedbb09ba952f484cfa4aa581b11ce655adce",
+      "muzzle": [
+        8,
+        43
+      ],
+      "turret": [
+        8,
+        37,
+        52,
+        49
+      ],
+      "strips": {
+        "idle": {
+          "frames": 4,
+          "png": "v2/enemy-null/idle.png",
+          "rgb": "v2/enemy-null/idle.rgb",
+          "sha256": "135dd513c0791793c1f7ef95d6d8d4113fd13d191134d02bc8e62aa66db46b71"
+        },
+        "move": {
+          "frames": 4,
+          "png": "v2/enemy-null/move.png",
+          "rgb": "v2/enemy-null/move.rgb",
+          "sha256": "e991b616a794bdc2789205094f45f4eb13672330657fed3bebe3cf6bba41d3f6"
+        },
+        "fire": {
+          "frames": 4,
+          "png": "v2/enemy-null/fire.png",
+          "rgb": "v2/enemy-null/fire.rgb",
+          "sha256": "7af34df666ca671d10bb8c2fd564c63ba442b23d4670b1974a5a6e86725cef67"
+        },
+        "hit": {
+          "frames": 2,
+          "png": "v2/enemy-null/hit.png",
+          "rgb": "v2/enemy-null/hit.rgb",
+          "sha256": "e7b617e20bc1e39009066ffb8aea1350cce8a0a6a3f81fe68fe9303b27d4ffe1"
+        },
+        "destroyed": {
+          "frames": 6,
+          "png": "v2/enemy-null/destroyed.png",
+          "rgb": "v2/enemy-null/destroyed.rgb",
+          "sha256": "320230b02022a11881eaa53b713ae0b73c8f4e6af66c2fa17007117edaadede0"
+        }
+      }
+    },
+    {
+      "key": "enemy",
+      "name": "旧来の敵・深紅の攻城歩行要塞",
+      "author": "claude-added",
+      "version": 2,
+      "mobility": "legs",
+      "destroy": "collapse",
+      "source": "assets/added/enemy-fortresses/v2/enemy/source.png",
+      "method": "FLUX.2 klein 4B painted on this machine (diffusers, ROCm bf16; weights already local, Apache-2.0; tools/added/fortress_v2/paint_local.py), cut out and reduced like tools/build_fortresses.py",
+      "width": 144,
+      "height": 80,
+      "ground": 75,
+      "hull": "v2/enemy/hull.png",
+      "hull_sha256": "b7fed78f260bcff095c45a00b2fba2c5c9131c364fd2bfafca6f699760e4e69a",
+      "muzzle": [
+        5,
+        42
+      ],
+      "turret": [
+        5,
+        36,
+        34,
+        48
+      ],
+      "strips": {
+        "idle": {
+          "frames": 4,
+          "png": "v2/enemy/idle.png",
+          "rgb": "v2/enemy/idle.rgb",
+          "sha256": "2977ec80f7cf8ad3907b437ccbe73cd108da39e504156b5031b0d515366061e0"
+        },
+        "move": {
+          "frames": 4,
+          "png": "v2/enemy/move.png",
+          "rgb": "v2/enemy/move.rgb",
+          "sha256": "d5faa316f4953f3849765b360c7a05f170fd0684279e00ab0290e509ae8cb5ee"
+        },
+        "fire": {
+          "frames": 4,
+          "png": "v2/enemy/fire.png",
+          "rgb": "v2/enemy/fire.rgb",
+          "sha256": "ceda9fe1bdf84fe772d9ec77234749c1f06a1d2491e006672d0d600bd83e6d3c"
+        },
+        "hit": {
+          "frames": 2,
+          "png": "v2/enemy/hit.png",
+          "rgb": "v2/enemy/hit.rgb",
+          "sha256": "81125323fb62c804553e02dc8d894f0ade863dd79cc4320643b25a1ead48e564"
+        },
+        "destroyed": {
+          "frames": 6,
+          "png": "v2/enemy/destroyed.png",
+          "rgb": "v2/enemy/destroyed.rgb",
+          "sha256": "93a6669ed4d6f16e40059b942d945e3a76709a0b3114999762416b22af888ba3"
+        }
+      }
+    },
+    {
+      "key": "enemy-crystal",
+      "name": "紫晶・ヴェイル・カテドラル（v2 別案）",
+      "author": "claude-added",
+      "version": 2,
+      "mobility": "legs",
+      "destroy": "implode",
+      "source": "assets/added/enemy-fortresses/v2/enemy-crystal/source.png",
+      "method": "FLUX.2 klein 4B painted on this machine (diffusers, ROCm bf16; weights already local, Apache-2.0; tools/added/fortress_v2/paint_local.py), cut out and reduced like tools/build_fortresses.py",
+      "width": 144,
+      "height": 80,
+      "ground": 75,
+      "hull": "v2/enemy-crystal/hull.png",
+      "hull_sha256": "6dbb5dc7e0fccd0077a281ccfd07b61047069c411cae609a4cc5079f28f069f9",
+      "muzzle": [
+        28,
+        46
+      ],
+      "turret": [
+        26,
+        37,
+        44,
+        56
+      ],
+      "strips": {
+        "idle": {
+          "frames": 4,
+          "png": "v2/enemy-crystal/idle.png",
+          "rgb": "v2/enemy-crystal/idle.rgb",
+          "sha256": "a96680e2f3905354b88ae0e7e5138487d36f347098d19de6e437b2ebbbe1fd3b"
+        },
+        "move": {
+          "frames": 4,
+          "png": "v2/enemy-crystal/move.png",
+          "rgb": "v2/enemy-crystal/move.rgb",
+          "sha256": "ff60a5091e5fb350f239b992bd2be2e0ff4a11211b1f787fdbce9456e4e61ab1"
+        },
+        "fire": {
+          "frames": 4,
+          "png": "v2/enemy-crystal/fire.png",
+          "rgb": "v2/enemy-crystal/fire.rgb",
+          "sha256": "3ef7c8cf3f87c57fecd6c9097ca3dddc24c07025f5d4d4c2a9f63933e924eb80"
+        },
+        "hit": {
+          "frames": 2,
+          "png": "v2/enemy-crystal/hit.png",
+          "rgb": "v2/enemy-crystal/hit.rgb",
+          "sha256": "81f2d7d546bb3a077f55891b89accac569d06dae7957dacfc4dff514f5bd5cc3"
+        },
+        "destroyed": {
+          "frames": 6,
+          "png": "v2/enemy-crystal/destroyed.png",
+          "rgb": "v2/enemy-crystal/destroyed.rgb",
+          "sha256": "e40ab41841e4b4e18e0c556cc0bf978071f474d76183b8b889da98f26fee965f"
+        }
+      }
+    },
+    {
+      "key": "enemy-abyss",
+      "name": "深淵・ジャイロ・バスティオン（v2 別案）",
+      "author": "claude-added",
+      "version": 2,
+      "mobility": "hover",
+      "destroy": "collapse",
+      "source": "assets/added/enemy-fortresses/v2/enemy-abyss/source.png",
+      "method": "FLUX.2 klein 4B painted on this machine (diffusers, ROCm bf16; weights already local, Apache-2.0; tools/added/fortress_v2/paint_local.py), cut out and reduced like tools/build_fortresses.py",
+      "width": 144,
+      "height": 80,
+      "ground": 75,
+      "hull": "v2/enemy-abyss/hull.png",
+      "hull_sha256": "d2e176b1b70a0c77345908d536cc563292ff8fd07b0bc61ef00186e3adf6522d",
+      "muzzle": [
+        8,
+        39
+      ],
+      "turret": [
+        8,
+        30,
+        34,
+        48
+      ],
+      "strips": {
+        "idle": {
+          "frames": 4,
+          "png": "v2/enemy-abyss/idle.png",
+          "rgb": "v2/enemy-abyss/idle.rgb",
+          "sha256": "376de7103a2c98603f2cccd4b61cc83c7da1050a41b21242245bea084b4d149e"
+        },
+        "move": {
+          "frames": 4,
+          "png": "v2/enemy-abyss/move.png",
+          "rgb": "v2/enemy-abyss/move.rgb",
+          "sha256": "b1e2e874fc8dfa54c473b36290db9242a26b9a60b742163e16cc726f52585ef7"
+        },
+        "fire": {
+          "frames": 4,
+          "png": "v2/enemy-abyss/fire.png",
+          "rgb": "v2/enemy-abyss/fire.rgb",
+          "sha256": "bf3cf7cb0c007a4c3fe6b3fc4bad473213da85dba4c8a738179d93a58baa30c1"
+        },
+        "hit": {
+          "frames": 2,
+          "png": "v2/enemy-abyss/hit.png",
+          "rgb": "v2/enemy-abyss/hit.rgb",
+          "sha256": "132a5f2023076974c315656d73714e7a30b6e2f4a20167e70879695c194d4166"
+        },
+        "destroyed": {
+          "frames": 6,
+          "png": "v2/enemy-abyss/destroyed.png",
+          "rgb": "v2/enemy-abyss/destroyed.rgb",
+          "sha256": "0d6971b3de7030bb97ec25b4e60e99521e27e0687ff6511b328da71eaf3e4925"
+        }
+      }
+    },
+    {
+      "key": "enemy-swarm",
+      "name": "群針・巣母艦要塞",
+      "author": "claude-added",
+      "version": 2,
+      "mobility": "legs",
+      "destroy": "collapse",
+      "source": "assets/added/enemy-fortresses/v2/enemy-swarm/source.png",
+      "method": "FLUX.2 klein 4B painted on this machine (diffusers, ROCm bf16; weights already local, Apache-2.0; tools/added/fortress_v2/paint_local.py), cut out and reduced like tools/build_fortresses.py",
+      "width": 144,
+      "height": 80,
+      "ground": 75,
+      "hull": "v2/enemy-swarm/hull.png",
+      "hull_sha256": "6d1361509431769c702e18c544027b54d28d9df377f286d99e5e8f678916c1dd",
+      "muzzle": [
+        5,
+        40
+      ],
+      "turret": [
+        5,
+        30,
+        25,
+        50
+      ],
+      "strips": {
+        "idle": {
+          "frames": 4,
+          "png": "v2/enemy-swarm/idle.png",
+          "rgb": "v2/enemy-swarm/idle.rgb",
+          "sha256": "7b0b933035a05a6aef2a43cd24554a4490081a7818e498031175b109a3b0d566"
+        },
+        "move": {
+          "frames": 4,
+          "png": "v2/enemy-swarm/move.png",
+          "rgb": "v2/enemy-swarm/move.rgb",
+          "sha256": "4b56fd8806d9f6a0f354de50b15e3552d9846f0293276880cef57ce6506e8715"
+        },
+        "fire": {
+          "frames": 4,
+          "png": "v2/enemy-swarm/fire.png",
+          "rgb": "v2/enemy-swarm/fire.rgb",
+          "sha256": "7ee5f9a2937203ad49014c8b337451ebfd1031f21a5f83c52e31d7d210f9ff4e"
+        },
+        "hit": {
+          "frames": 2,
+          "png": "v2/enemy-swarm/hit.png",
+          "rgb": "v2/enemy-swarm/hit.rgb",
+          "sha256": "7525c317f3cb7d2d31565b8f087fef00407e300da1dcb891974d16cf71249a74"
+        },
+        "destroyed": {
+          "frames": 6,
+          "png": "v2/enemy-swarm/destroyed.png",
+          "rgb": "v2/enemy-swarm/destroyed.rgb",
+          "sha256": "51d3694e027dc30d4daf59619f15af380f36db2453fe0f47f9f6dd6029df325c"
+        }
+      }
+    },
+    {
+      "key": "wildlife",
+      "name": "原生生物・巣を背負う巨獣",
+      "author": "claude-added",
+      "version": 2,
+      "mobility": "legs",
+      "destroy": "collapse",
+      "source": "assets/added/enemy-fortresses/v2/wildlife/source.png",
+      "method": "FLUX.2 klein 4B painted on this machine (diffusers, ROCm bf16; weights already local, Apache-2.0; tools/added/fortress_v2/paint_local.py), cut out and reduced like tools/build_fortresses.py",
+      "width": 144,
+      "height": 80,
+      "ground": 75,
+      "hull": "v2/wildlife/hull.png",
+      "hull_sha256": "d53d10ed58052f935a41916e4bd7e56f5bb86a71496aefdd764211eb563ef49d",
+      "muzzle": [
+        8,
+        46
+      ],
+      "turret": [
+        5,
+        33,
+        34,
+        52
+      ],
+      "strips": {
+        "idle": {
+          "frames": 4,
+          "png": "v2/wildlife/idle.png",
+          "rgb": "v2/wildlife/idle.rgb",
+          "sha256": "1b3d69c0e16f815d68eb02ab6bbd5b5ca508607f80c86f09ff189c0fba759f3c"
+        },
+        "move": {
+          "frames": 4,
+          "png": "v2/wildlife/move.png",
+          "rgb": "v2/wildlife/move.rgb",
+          "sha256": "702649596655118f2b7ecb99180735eb3febec7d9ad87a2fe9db028b155eb211"
+        },
+        "fire": {
+          "frames": 4,
+          "png": "v2/wildlife/fire.png",
+          "rgb": "v2/wildlife/fire.rgb",
+          "sha256": "1712dddd14bbbad5242bd7ae60a88652fe7c52891d8fadba77aecefaf80f2854"
+        },
+        "hit": {
+          "frames": 2,
+          "png": "v2/wildlife/hit.png",
+          "rgb": "v2/wildlife/hit.rgb",
+          "sha256": "e9c905220e7d2a1881c7694b3e5508877cc7706715f237e6ebb5e69e80309773"
+        },
+        "destroyed": {
+          "frames": 6,
+          "png": "v2/wildlife/destroyed.png",
+          "rgb": "v2/wildlife/destroyed.rgb",
+          "sha256": "7d945c7e837b259e38b078d830fd1c95a9f0ae715245f1de66277f447be3c731"
+        }
+      }
+    }
+  ]
+}

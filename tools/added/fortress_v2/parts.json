@@ -1,0 +1,280 @@
+{
+  "version": 2,
+  "note": "Boxes and points are fractions (0-1) of the hull's opaque bounds after reduction, facing left. Set them by looking at the reduced hull of the chosen painting.",
+  "factions": {
+    "enemy-iron": {
+      "name": "鉄骸・ファウンドリー・アーク（v2 別案）",
+      "mobility": "tracks",
+      "destroy": "collapse",
+      "faces": "left",
+      "accent_hue": 25,
+      "flash": [
+        255,
+        190,
+        110
+      ],
+      "keep_saturation": 1.0,
+      "track": [
+        0.03,
+        0.72,
+        0.97,
+        1.0
+      ],
+      "turret": [
+        0.0,
+        0.4,
+        0.3,
+        0.58
+      ],
+      "muzzle": [
+        0.0,
+        0.48
+      ],
+      "fires": [
+        "muzzle",
+        "vent_a",
+        "vent_b"
+      ],
+      "vent_a": [
+        0.27,
+        0.39
+      ],
+      "vent_b": [
+        0.47,
+        0.42
+      ],
+      "standin": "caldera",
+      "deck": 0.5,
+      "fire_colors": null
+    },
+    "enemy-null": {
+      "name": "虚環・浮遊虚核要塞",
+      "mobility": "hover",
+      "destroy": "implode",
+      "faces": "left",
+      "accent_hue": 300,
+      "flash": [
+        255,
+        140,
+        230
+      ],
+      "keep_saturation": 1.0,
+      "turret": [
+        0.0,
+        0.52,
+        0.35,
+        0.74
+      ],
+      "muzzle": [
+        0.0,
+        0.63
+      ],
+      "core": [
+        0.51,
+        0.44
+      ],
+      "standin": "null-crescent",
+      "hover_gap": 7
+    },
+    "enemy": {
+      "name": "旧来の敵・深紅の攻城歩行要塞",
+      "mobility": "legs",
+      "destroy": "collapse",
+      "faces": "left",
+      "accent_hue": 355,
+      "flash": [
+        255,
+        120,
+        110
+      ],
+      "turret": [
+        0.0,
+        0.25,
+        0.22,
+        0.5
+      ],
+      "muzzle": [
+        0.0,
+        0.38
+      ],
+      "deck": 0.55,
+      "vent_a": [
+        0.4,
+        0.3
+      ],
+      "vent_b": [
+        0.7,
+        0.3
+      ],
+      "fires": [
+        "vent_a",
+        "vent_b"
+      ],
+      "standin": "bastion"
+    },
+    "enemy-crystal": {
+      "name": "紫晶・ヴェイル・カテドラル（v2 別案）",
+      "mobility": "legs",
+      "destroy": "implode",
+      "faces": "left",
+      "accent_hue": 280,
+      "flash": [
+        230,
+        170,
+        255
+      ],
+      "turret": [
+        0.0,
+        0.45,
+        0.2,
+        0.75
+      ],
+      "muzzle": [
+        0.02,
+        0.6
+      ],
+      "core": [
+        0.5,
+        0.45
+      ],
+      "ring_color": [
+        210,
+        150,
+        255
+      ],
+      "standin": "bastion"
+    },
+    "enemy-abyss": {
+      "name": "深淵・ジャイロ・バスティオン（v2 別案）",
+      "mobility": "hover",
+      "destroy": "collapse",
+      "faces": "left",
+      "accent_hue": 200,
+      "flash": [
+        150,
+        210,
+        255
+      ],
+      "turret": [
+        0.0,
+        0.3,
+        0.2,
+        0.6
+      ],
+      "muzzle": [
+        0.0,
+        0.45
+      ],
+      "deck": 0.6,
+      "vent_a": [
+        0.45,
+        0.55
+      ],
+      "vent_b": [
+        0.75,
+        0.35
+      ],
+      "fires": [
+        "vent_a",
+        "vent_b"
+      ],
+      "hover_gap": 0,
+      "bob": false,
+      "standin": "bastion"
+    },
+    "enemy-swarm": {
+      "name": "群針・巣母艦要塞",
+      "mobility": "legs",
+      "destroy": "collapse",
+      "faces": "left",
+      "accent_hue": 0,
+      "flash": [
+        255,
+        220,
+        120
+      ],
+      "turret": [
+        0.0,
+        0.25,
+        0.15,
+        0.6
+      ],
+      "muzzle": [
+        0.0,
+        0.42
+      ],
+      "deck": 0.6,
+      "vent_a": [
+        0.4,
+        0.35
+      ],
+      "vent_b": [
+        0.7,
+        0.3
+      ],
+      "fires": [
+        "vent_a",
+        "vent_b"
+      ],
+      "standin": "bastion"
+    },
+    "wildlife": {
+      "name": "原生生物・巣を背負う巨獣",
+      "mobility": "legs",
+      "destroy": "collapse",
+      "faces": "left",
+      "accent_hue": 90,
+      "flash": [
+        200,
+        255,
+        140
+      ],
+      "turret": [
+        0.0,
+        0.35,
+        0.22,
+        0.65
+      ],
+      "muzzle": [
+        0.02,
+        0.55
+      ],
+      "deck": 0.45,
+      "vent_a": [
+        0.45,
+        0.2
+      ],
+      "vent_b": [
+        0.7,
+        0.25
+      ],
+      "fires": [
+        "vent_a",
+        "vent_b"
+      ],
+      "fire_colors": [
+        [
+          230,
+          255,
+          200
+        ],
+        [
+          170,
+          220,
+          90
+        ],
+        [
+          110,
+          150,
+          50
+        ],
+        [
+          60,
+          70,
+          30
+        ]
+      ],
+      "standin": "bastion"
+    }
+  }
+}

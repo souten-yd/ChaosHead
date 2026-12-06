@@ -1,0 +1,100 @@
+{
+  "version": 2,
+  "author": "claude-added",
+  "note": "v2 の原画のプロンプト。手元の MediaForge（FLUX.2 klein 4B、ローカル）で描く。外部の画像生成には出さない。",
+  "common": "orthographic side elevation, perfectly flat side profile seen exactly from the side at the same height, no perspective, no three-quarter view, the whole vehicle faces LEFT, entire vehicle fully visible with margin, centered, isolated on a plain flat medium grey background, no floor, no cast shadow, no people, no ground, no scenery, no text, no logo, no frame. Realistic hard science fiction concept art, highly detailed matte painting, heavy weathered steel armor, visible panel seams and rivets, grime, scratches, worn paint, soot, functional restrained lighting, small vents and hatches, colossal scale as big as a city block. Not cartoon, no thick outlines, no flat primary colors, no toy look, no rounded cute shapes.",
+  "factions": {
+    "enemy-iron": {
+      "name": "鉄骸・ファウンドリー・アーク（Codex の設定に合わせた別案）",
+      "subject": "a colossal hostile mobile foundry fortress of the Iron Ossuary machine civilization, the Foundry Ark: a long low flat deck carrying a whole steelworks, blast furnaces, crucibles, rows of chimneys and a gantry crane on the deck, the hull sandwiched between two enormous caterpillar track units at front and rear, rust-black riveted steel slab armor, twin heavy cannons at the front of the deck, molten-orange glow only inside furnace mouths and narrow vents, brutal industrial engineering",
+      "style_ref_cell": "caldera",
+      "sprite_ids": [
+        3,
+        13,
+        16,
+        22,
+        28
+      ],
+      "codex_id": "iron-foundryark"
+    },
+    "enemy-null": {
+      "name": "虚環・浮遊虚核要塞（Codex に対応する要塞なし）",
+      "subject": "a colossal hostile anti-gravity fortress of the Null Ring civilization: two enormous bone-white ceramic crescent blades sweep in great arcs above and below a massive black void-core sphere at the center, like a crescent moon wrapped around a black hole, layered heavy armor plates along the crescents, thin magenta orbital rings circling the core with a faint restrained glow, asymmetric curved particle lance cannons pointing forward to the left, scuffed and chipped ceramic, dark seams, heat vents, hovering above the ground",
+      "style_ref_cell": "null-crescent",
+      "sprite_ids": [
+        0,
+        4,
+        9,
+        19,
+        24
+      ],
+      "codex_id": null
+    },
+    "enemy-crystal": {
+      "name": "紫晶・ヴェイル・カテドラル（Codex の設定に合わせた別案）",
+      "codex_id": "crystal-veilcathedral",
+      "style_ref_cell": "prism-ark",
+      "sprite_ids": [
+        0,
+        6,
+        11,
+        22,
+        27
+      ],
+      "subject": "a colossal hostile walking fortress of the Amethyst crystal civilization, the Veil Cathedral: a tall faceted purple amethyst crystal spire cathedral built as a monolith, carried on six jointed silver mechanical legs with rock-like knuckle joints, translucent violet crystal walls with silver metal framing and buttresses, geometric floating shard shields, white hard-light seams faintly glowing, heavy and massive"
+    },
+    "enemy-abyss": {
+      "name": "深淵・ジャイロ・バスティオン（Codex の設定に合わせた別案）",
+      "codex_id": "abyss-gyrobastion",
+      "style_ref_cell": "tidal",
+      "sprite_ids": [
+        3,
+        6,
+        11,
+        17,
+        25
+      ],
+      "subject": "a colossal hostile deep-pressure fortress of the Abyss civilization, the Gyro Bastion: a huge tilted outer ring arch frame with a low dark-blue ribbed pressure hull suspended inside it, asymmetric, driven by large drum wheels at both ends of the ring, spherical pressure cores, torpedo tubes, pale blue energy seams faintly glowing, barnacled dark navy steel, deep sea engineering"
+    },
+    "enemy": {
+      "name": "旧来の敵・深紅の攻城歩行要塞（Codex に対応する要塞なし）",
+      "codex_id": null,
+      "style_ref_cell": "bastion",
+      "sprite_ids": [
+        0,
+        10,
+        40,
+        60,
+        90
+      ],
+      "subject": "a colossal hostile siege walker fortress of the original enemy war machines: dark gunmetal and deep crimson angular armor, a long armored hull carried on four heavy jointed mechanical legs, crimson sensor slits glowing faintly red, rows of heavy cannons and shield plates along the hull, spiked armor ridges, oppressive military design"
+    },
+    "enemy-swarm": {
+      "name": "群針・巣母艦要塞（Codex に対応する要塞なし）",
+      "codex_id": null,
+      "style_ref_cell": "dune",
+      "sprite_ids": [
+        2,
+        7,
+        12,
+        18,
+        26
+      ],
+      "subject": "a colossal hostile hive-carrier fortress of the Needle Swarm machine civilization: an elongated segmented bullet-shaped industrial insect hull in hazard yellow and black steel, many thin sharp segmented metal legs underneath, folded hexagonal armored wing panels on its back, clusters of stinger missile launchers, small red sensor lights, hatches for drone swarms, manufactured metal not organic"
+    },
+    "wildlife": {
+      "name": "原生生物・巣を背負う巨獣（Codex に対応する要塞なし）",
+      "codex_id": null,
+      "style_ref_cell": "verdant-root",
+      "sprite_ids": [
+        0,
+        12,
+        25,
+        33,
+        45
+      ],
+      "subject": "a colossal living alien beast that serves as a moving fortress: a huge armored quadruped creature with a thick ridged chitin and bone carapace, a whole organic hive of spore towers and resin chambers grown on its back, bone spikes, venom sacs and glowing spore glands, heavy legs like pillars, scarred hide, no metal, no machines, no guns, realistic creature concept art"
+    }
+  },
+  "common_creature": "orthographic side elevation, perfectly flat side profile seen exactly from the side at the same height, no perspective, no three-quarter view, the whole vehicle faces LEFT, entire vehicle fully visible with margin, centered, isolated on a plain flat medium grey background, no floor, no cast shadow, no people, no ground, no scenery, no text, no logo, no frame. Realistic hard science fiction concept art, highly detailed matte painting, weathered scarred hide and chitin, dust, mud, colossal scale as big as a city block. Not cartoon, no thick outlines, no flat primary colors, no toy look, no rounded cute shapes."
+}
