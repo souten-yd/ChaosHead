@@ -1,6 +1,6 @@
 """Apply individually authored chapter sources without changing combat stages.
 
-The selected script (story/release.py: CHAOS_STORY_SCRIPT, default 'codex') decides where the
+The selected script (story/release.py: CHAOS_STORY_SCRIPT, default 'rewrite') decides where the
 chapter files come from. With the rewrite, stages that only have an outline get its title and
 summary and no dialogue, so lines of the two scripts are never mixed in one build.
 """
@@ -10,7 +10,8 @@ ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT))
 import release
 campaign=json.loads((ROOT/'campaign.json').read_text());seen=set()
-characters=json.loads((ROOT/'characters.json').read_text())
+# characters.json is rebuilt from the originals each time, so switching scripts never keeps the other script's cast.
+characters=release.base_characters(ROOT.parent)
 # New characters of the selected script join the cast (by name only until their portrait exists).
 have={c['id'] for c in characters};characters+=[c for c in release.cast_additions(ROOT.parent) if c['id'] not in have]
 known={c['id'] for c in characters}

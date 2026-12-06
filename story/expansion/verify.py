@@ -54,7 +54,11 @@ def verify():
         raise ValueError('Incorrect faction totals in manifest')
     if manifest['actualBasePortraits'] != len(exports):
         raise ValueError('Incorrect portrait total in manifest')
-    canonical = json.loads((ROOT.parent / 'characters.json').read_text())
+    # story/characters.json also lists the cast the selected script adds (these expansion characters among them).
+    import sys
+    sys.path.insert(0, str(ROOT.parent))
+    import release
+    canonical = release.base_characters(ROOT.parent.parent)
     target = Counter(character['factionKey'] for character in canonical)
     if manifest['targetNewCharacters'] != len(canonical) or any(counts[faction] > count for faction, count in target.items()):
         raise ValueError('Expansion exceeds the original faction allocation')
