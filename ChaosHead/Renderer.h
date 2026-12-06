@@ -84,9 +84,9 @@ public:
  void flushHot(){hotUsed=hotCount=0;memset(hotTable,0,sizeof hotTable);}
  // 内部 RAM の確保・解放（opt hot / bgcache）。足りなければ false（既存の動作は変えない）
  bool setHot(bool on,size_t budget=40*1024){flushHot();hotHits=hotMisses=hotResets=0;if(hotPool){free(hotPool);hotPool=nullptr;}hotBudget=0;if(!on)return true;hotPool=(uint8_t*)heap_caps_malloc(budget,MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);if(!hotPool)return false;hotBudget=budget;return true;}
- static constexpr int kBgRows=130; // 背景の帯: y 25..154（要塞の地面の帯 155 以降は毎回描く）
+ int kBgRows=60; // キャッシュする背景の上の行数（最大 130 = y 25..154）。内部 RAM は断片化していて 83KB の塊が取れないため、取れる行数だけ
  uint8_t*bgBuf=nullptr;bool bgValid=false;int bgId=-1,bgX=0;uint32_t bgHits=0,bgMisses=0;
- bool setBgCache(bool on){bgValid=false;if(bgBuf){free(bgBuf);bgBuf=nullptr;}if(!on)return true;bgBuf=(uint8_t*)heap_caps_malloc(size_t(kBgRows)*320*2,MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);return bgBuf!=nullptr;}
+ bool setBgCache(bool on,size_t rows=60){bgValid=false;if(bgBuf){free(bgBuf);bgBuf=nullptr;}if(!on)return true;kBgRows=int(rows<8?8:rows>130?130:rows);bgBuf=(uint8_t*)heap_caps_malloc(size_t(kBgRows)*320*2,MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);return bgBuf!=nullptr;}
  bool bgEnabled()const{return bgBuf!=nullptr;}
  void setFast(bool v){fast=v;}bool fastBlit()const{return fast;}
  bool rleEnabled()const{return rleOn;}size_t rleBytes()const{return rleUsed;}size_t rleBudgetBytes()const{return rleBudget;}size_t rleEntryCount()const{return rleCount;}
@@ -104,7 +104,7 @@ public:
  // 着弾の閃光の寿命を 1 フレーム進める。描画（impacts）は状態を変えない（drawcmp で同じ状態を 2 回描いて一致を確かめられる）。フレームごとに 1 回だけ呼ぶ
  void tickEffects(){for(auto&f:flashes)if(f.ttl)f.ttl--;}
  void background(uint8_t id,int camera){const chaos::CachedAsset*a;const auto*m=image(chaos::AssetKind::Background,id,a);if(m){if(fast&&opt.bgcache&&bgBuf){int xo=-(camera/2)%320;auto c=clip();uint8_t*dst=(uint8_t*)c.fb+size_t(25)*320*2;
-   if(bgValid&&bgId==id&&bgX==xo){memcpy(dst,bgBuf,size_t(kBgRows)*320*2);bgHits++;}else{blitOpaque(c,(const uint16_t*)a->data,xo,25,m->w,m->h);memcpy(bgBuf,dst,size_t(kBgRows)*320*2);bgValid=true;bgId=id;bgX=xo;bgMisses++;}}
+   if(bgValid&&bgId==id&&bgX==xo){memcpy(dst,bgBuf,size_t(kBgRows)*320*2);Clip c2=c;c2.y0=25+kBgRows;blitOpaque(c2,(const uint16_t*)a->data+size_t(kBgRows)*m->w*(m->w==320?1:1),xo,25+kBgRows,m->w,m->h-kBgRows);bgHits++;}else{blitOpaque(c,(const uint16_t*)a->data,xo,25,m->w,m->h);memcpy(bgBuf,dst,size_t(kBgRows)*320*2);bgValid=true;bgId=id;bgX=xo;bgMisses++;}}
   else if(fast){auto c=clip();blitOpaque(c,(const uint16_t*)a->data,-(camera/2)%320,25,m->w,m->h);}else canvas.pushImage(-(camera/2)%320,25,m->w,m->h,(uint16_t*)a->data);}else {canvas.fillRect(0,25,320,132,0x10a4);for(int i=0;i<10;i++){int x=i*54-(camera/3)%54;canvas.fillRect(x,65+i%3*14,38,92-i%3*14,0x2167);}}canvas.fillRect(0,155,320,10,0x2104);canvas.drawFastHLine(0,155,320,0x4b8e);}
  void fortress(uint8_t type,uint8_t level,uint8_t side,int x,int baseline=154){
   if(x>360||x<-185)return;static constexpr uint8_t minLevel[]={0,1,0,2,3,3,2,2,4,4};bool any=false;

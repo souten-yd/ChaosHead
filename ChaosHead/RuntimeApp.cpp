@@ -180,7 +180,7 @@ void touch(int x,int y){forceHud=3;
 }
 namespace {
 const char*screenName(){switch(screen){case Screen::Hangar:return "hangar";case Screen::Deck:return "deck";case Screen::Equipment:return "equip";case Screen::Battle:return "battle";case Screen::Redesign:return "redesign";default:return "diag";}}
-void appendf(String&out,const char*fmt,...){char b[160];va_list ap;va_start(ap,fmt);vsnprintf(b,sizeof b,fmt,ap);va_end(ap);out+=b;}
+void appendf(String&out,const char*fmt,...){char b[480];va_list ap;va_start(ap,fmt);vsnprintf(b,sizeof b,fmt,ap);va_end(ap);out+=b;}
 // 計測を 1 行の JSON にする（stats / bench / soak が使う）。時間はミリ秒。区間の avg は 1 フレームあたり（Audio は中の SD 読み込みも含む）
 String statsJson(){
  auto&p=device::perf();String o;o.reserve(1800);const double k=.001;auto ram=device::heapNow(MALLOC_CAP_SPIRAM),in=device::heapNow(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
@@ -280,11 +280,15 @@ void handleCommand(char*line){
  else if(is("opt")){
   if(n>=3){bool on=!strcmp(arg[2],"on");auto&o=device::opt;
    if(!strcmp(arg[1],"cull"))o.cull=on;else if(!strcmp(arg[1],"hud2"))o.hud2=on;else if(!strcmp(arg[1],"lod"))o.lod=on;else if(!strcmp(arg[1],"substep"))o.substep=on;
-   else if(!strcmp(arg[1],"bgcache")){if(!renderer.setBgCache(on)){Serial.println("ERR memory (internal RAM)");return;}o.bgcache=on;}
+   else if(!strcmp(arg[1],"bgcache")){if(!renderer.setBgCache(on,size_t(num(3,60)))){Serial.println("ERR memory (internal RAM)");return;}o.bgcache=on;}
    else if(!strcmp(arg[1],"hot")){size_t kib=size_t(num(3,40));if(!renderer.setHot(on,kib*1024)){Serial.println("ERR memory (internal RAM)");return;}o.hot=on;}
    else{Serial.println("ERR opt cull|bgcache|hud2|hot|lod|substep on|off");return;}}
   auto&o=device::opt;Serial.printf("OK opt cull=%d bgcache=%d hud2=%d hot=%d lod=%d substep=%d\n",o.cull,o.bgcache,o.hud2,o.hot,o.lod,o.substep);}
  else if(is("seed")&&n>=2){fixedSeed=uint32_t(strtoul(arg[1],nullptr,0));randomSeed(fixedSeed);Serial.printf("OK seed %lu (0 = clock)\n",(unsigned long)fixedSeed);}
+ else if(is("lcdfreq")){ // 実験: LCD の SPI 書き込みクロック。引数なしで現在値。変更後は lcdcmp で GRAM を確かめる（見た目の確認は人の目）
+  auto*bus=(lgfx::Bus_SPI*)M5.Display.getPanel()->getBus();auto cfg=bus->config();
+  if(n>=2){presenter.settle();M5.Display.waitDMA();M5.Display.endWrite();cfg.freq_write=uint32_t(num(1))*1000000u;bus->config(cfg);bus->init();}
+  Serial.printf("OK lcdfreq write=%lu Hz read=%lu Hz\n",(unsigned long)bus->config().freq_write,(unsigned long)bus->config().freq_read);}
  else if(is("cap")&&n>=2){frameCapMs=uint32_t(clampi(int(num(1)),0,200));Serial.printf("OK cap %lu ms%s\n",(unsigned long)frameCapMs,frameCapMs?"":" (unlimited)");}
  else if(is("tilt")&&n>=2){
   if(!strcmp(arg[1],"cal")){Serial.println(calibrateTilt()?"OK zeroed":"ERR imu");}
