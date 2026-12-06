@@ -27,7 +27,7 @@ using namespace chaos;
 constexpr const char*kFirmwareVersion=CHAOS_VERSION;
 device::NavigationUI navigation;
 device::ArcIndexUI arcIndex;
-device::StoryUI storyPlayer;device::StoryPerf storyPerf;bool storyEnabled=true,storyImportant=false,storyOutcome=false,transitChecked=false;
+device::StoryUI storyPlayer;device::StoryPerf storyPerf;bool storyEnabled=true,storyImportant=false,storyOutcome=false,transitChecked=false,endingReplay=false;
 device::Storage storage;device::SaveStore saveStore;device::AudioBank audio(storage);M5Canvas canvas(&M5.Display);device::Renderer renderer(storage,canvas);Combat battle;SaveData save;device::Presenter presenter(canvas);device::Tilt tilt;
 enum class Screen:uint8_t{Hangar,Deck,Equipment,Battle,Diagnostics,Redesign,Navigation};device::RedesignTrial trial;Screen screen=Screen::Hangar;
 // bench / soak の状態（シリアルの bench・soak コマンドが使う。実プレイでは None）
@@ -44,7 +44,7 @@ void button(int x,int y,int w,int h,const char*label,Tone tone=Tone::Normal){kit
 bool inside(int x,int y,int bx,int by,int w,int h){return x>=bx&&x<bx+w&&y>=by&&y<by+h;}
 void persist(){if(!saveStore.store(save))message("SAVE FAILED / ORIGINAL PRESERVED");}
 uint8_t effectiveAttack(size_t i){int n=unitIndex(save.deck[i]);return n<0?0:save.weapon[i]==255?kUnits[n].attack:save.weapon[i];}
-void prepareHangar(){navigation.journey.cancel();navigation.release();arcIndex.release();storyPlayer.clear();trial.release();audio.stop();storage.images.clear();renderer.flushRle();storage.prepareFortress(save.fortress,save.baseLevel,0);screen=Screen::Hangar;}
+void prepareHangar(){endingReplay=false;navigation.journey.cancel();navigation.release();arcIndex.release();storyPlayer.clear();trial.release();audio.stop();storage.images.clear();renderer.flushRle();storage.prepareFortress(save.fortress,save.baseLevel,0);screen=Screen::Hangar;}
 void filtered(){friendlyCount=0;for(size_t i=0;i<kCatalogCount;i++)if(!kUnits[i].side&&(factionFilter<0||kUnits[i].faction==factionFilter))friendly[friendlyCount++]=i;if(rosterPage>=(friendlyCount+3)/4)rosterPage=0;}
 void prepareRoster(){storage.images.clear();renderer.flushRle();for(size_t i=0;i<4;i++){size_t j=rosterPage*4+i;if(j<friendlyCount){auto&d=kUnits[friendly[j]];storage.prepareUnit(d.key,d.attack,0);}}}
 void enterDeck(){audio.stop();screen=Screen::Deck;filtered();prepareRoster();}
@@ -185,7 +185,7 @@ void drawHangar(){char b[96];
  kit.plate(44,72,232,78,ui::kBg);canvas.fillRect(45,141,230,8,ui::kPanel);canvas.drawFastHLine(45,141,230,ui::kLine);renderer.fortress(save.fortress,save.baseLevel,0,88,147);
  snprintf(b,sizeof b,"FORTRESS %02u",save.fortress+1);kit.left(50,80,b,ui::kDim);kit.pips(243,77,save.baseLevel,4);button(8,94,30,40,"<");button(282,94,30,40,">");
  int price=upgradePrice(save,0);if(price)snprintf(b,sizeof b,"REFIT BASE / CR %d",price);else snprintf(b,sizeof b,"BASE AT MAX");button(8,152,148,32,b,!price||save.credits<price?Tone::Off:Tone::Normal);button(164,152,148,32,"DECK / 10 UNITS");
- button(8,192,96,32,"EQUIP");button(112,192,96,32,"SETUP");button(216,192,96,32,"DRILL");if(banner[0])text(160,233,banner,ui::kAmber);
+ button(8,192,96,32,"EQUIP");button(112,192,96,32,"SETUP");button(216,192,96,32,"DRILL");if(storyPlayer.endingSeen())button(8,225,98,15,"ENDING REPLAY");if(banner[0])text(208,233,banner,ui::kAmber);
 }
 void draw(){if(storyPlayer.active()){storyPlayer.draw(canvas);return;}if(!(screen==Screen::Battle&&device::opt.hud2&&(frameNo&1)&&!diagOverlay&&!banner[0]&&!battle.done&&!forceHud))canvas.fillScreen(ui::kBg);char b[96];
  if(screen==Screen::Battle){drawBattle();return;}
@@ -222,11 +222,16 @@ void draw(){if(storyPlayer.active()){storyPlayer.draw(canvas);return;}if(!(scree
 }
 bool calibrateTilt(){float sum=0;int n=0;for(int i=0;i<10;i++){if(M5.Imu.update()){sum+=M5.Imu.getImuData().accel.x;n++;}delay(5);}if(!n)return false;tilt.offset=sum/n;tilt.save();return true;}
 const char*deployReason(){switch(battle.lastDeployError){case DeployError::Cooldown:return "COOLDOWN";case DeployError::Energy:return "NOT ENOUGH ENERGY";case DeployError::Capacity:return "SIDE LIMIT REACHED";case DeployError::Finished:return "BATTLE FINISHED";case DeployError::InvalidSlot:return "INVALID SLOT";default:return "DEPLOYMENT NOT READY";}}
-void touch(int x,int y){if(storyPlayer.active()){storyPlayer.input(x,y);return;}if(screen==Screen::Hangar&&y<25&&x>240){storyEnabled=!storyEnabled;message(storyEnabled?"STORY ON / DRAFT":"STORY OFF");return;}forceHud=3;
+void touch(int x,int y){if(storyPlayer.active()){storyPlayer.input(x,y);return;}if(screen==Screen::Hangar&&y<25&&x>240){storyEnabled=!storyEnabled;message(storyEnabled?"STORY ON":"STORY OFF");return;}forceHud=3;
  if(screen==Screen::Navigation){if(y>=220){if(x<160)prepareHangar();else navigation.journey.skip();}return;}
  if(screen==Screen::Redesign){if(y>=196){if(x<160){trial.plan=(trial.plan+(x<80?device::RedesignTrial::kPlans-1:1))%device::RedesignTrial::kPlans;trial.load();}else if(x<236)trial.page=(trial.page+1)%trial.pages();else{trial.release();screen=Screen::Diagnostics;}}return;}
  if(screen==Screen::Diagnostics){if(y>=205){if(x<108){audio.stop();storage.images.clear();screen=Screen::Redesign;trial.load();}else if(x<212)prepareHangar();else{audio.setMuted(!audio.muted);device::saveMute(audio.muted);}}else if(y>=170&&y<196){if(x<108){if(calibrateTilt())message("TILT ZEROED");}else if(x<212){tilt.sens=(tilt.sens+1)%device::Tilt::kLevels;tilt.save();}else{tilt.on=!tilt.on;tilt.save();}}return;}
  if(screen==Screen::Hangar){
+  if(y>=225&&x<108&&storyPlayer.endingSeen()){
+   presenter.settle();
+   endingReplay=storyPlayer.beginEndingReplay();
+   return;
+  }
 #ifdef CHAOS_LAUNCHER
   if(x<76&&y<24){audio.stop();M5.Speaker.stop();launcher::back();}
 #endif
@@ -401,6 +406,15 @@ void runtimeLoop(){
  testDrive(now);
  bool narrativeFrame=storyPlayer.active();if(narrativeFrame)storyPlayer.update(dt);
  else if(screen==Screen::Battle&&storyPlayer.enabled&&storyPlayer.completedTrigger!=255){uint8_t done=storyPlayer.completedTrigger;storyPlayer.completedTrigger=255;if(done==8)storyPlayer.play(0);else if(done==0)storyPlayer.play(1);else if(done==4)storyPlayer.play(6);if(!storyPlayer.active())storyPlayer.nextQueued();narrativeFrame=storyPlayer.active();}
+ if(endingReplay&&!storyPlayer.active()&&storyPlayer.completedTrigger!=255){
+  const uint8_t trigger=storyPlayer.completedTrigger;
+  storyPlayer.completedTrigger=255;
+  if(trigger==4&&storyPlayer.play(6,true))narrativeFrame=true;
+  else{
+   endingReplay=false;
+   storyPlayer.clear();
+  }
+ }
  if(screen==Screen::Navigation&&!narrativeFrame){updateNavigation(dt);narrativeFrame=storyPlayer.active();}
  uint64_t storyPush=device::perf().secSum[device::PsPush],storyAudio=device::perf().secSum[device::PsAudio];
  if(screen==Screen::Battle&&!narrativeFrame){

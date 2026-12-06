@@ -6,16 +6,16 @@
   "portraitsAnimated": false,
   "files": {
     "chaoshead-browser-game.zip": {
-      "bytes": 60454676,
-      "sha256": "2eb9cff6f3109e13f0398dfa42dad0f8072c18e9cd1b7473e52b55c3a82a5edd"
+      "bytes": 60455952,
+      "sha256": "132b13ada9b3122171b8fab11c85ff6ef1ac2a5a83931937ec64ef8156dee251"
     },
     "chaoshead-cores3-sd.zip": {
-      "bytes": 47934621,
-      "sha256": "1a91dedcaa6aa9afb41c6e5b85ad1d8988ad9147f79a972010a41de820b6811c"
+      "bytes": 47935977,
+      "sha256": "dc053aafcfe97b0b758cc871cac100c4413555facd8af5bedaf3e575f28d13b0"
     },
     "chaoshead-story-portraits.zip": {
-      "bytes": 78737823,
-      "sha256": "fc5deb8386e531e17936f9f8ce3866d310e0d47e5fe4e4293f6c9b4c306598b1"
+      "bytes": 78739240,
+      "sha256": "3f02749ae1b18ffb073a4aebefcc5cdaf2e1e4ccea82da5363f42cf83af61e6f"
     },
     "chaoshead-story-expansion.zip": {
       "bytes": 44312132,
