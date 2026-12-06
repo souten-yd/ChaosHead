@@ -1,8 +1,8 @@
 {
  "summary": {
   "units": 500,
-  "unitsWithFindings": 0,
-  "findings": 0,
+  "unitsWithFindings": 2,
+  "findings": 2,
   "byKind": {
    "detached": {
     "findings": 0,
@@ -25,16 +25,16 @@
     "units": 0
    },
    "sunk": {
-    "findings": 0,
-    "units": 0
+    "findings": 1,
+    "units": 1
    },
    "levitate": {
     "findings": 0,
     "units": 0
    },
    "corpse": {
-    "findings": 0,
-    "units": 0
+    "findings": 1,
+    "units": 1
    },
    "clipped": {
     "findings": 0,
@@ -43,5 +43,20 @@
   },
   "source": "runtime/joints.json"
  },
- "units": {}
+ "units": {
+  "enemy-abyss-20": [
+   [
+    "sunk",
+    1,
+    -1
+   ]
+  ],
+  "enemy-swarm-03": [
+   [
+    "corpse",
+    30,
+    -1
+   ]
+  ]
+ }
 }

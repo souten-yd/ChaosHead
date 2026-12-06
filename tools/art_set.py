@@ -3,7 +3,7 @@
 The originals (assets/chaoshead-sprites, assets/expansion) are never modified.  The redesign
 lives in assets/redesign/ and lists the units it covers in manifest.json; every tool asks
 this module for the sheet, the 8-frame RGB565 body and, for units drawn from the parts book,
-the authored joint parts.  Set CHAOSHEAD_ART=original to build everything from the originals.
+the authored joint parts.  The originals are the default (user's choice 2026-12-06); set CHAOSHEAD_ART=redesign to build from the redesign.
 """
 from pathlib import Path
 import json,os
@@ -15,7 +15,7 @@ def manifest():
     global _manifest
     if _manifest is None:
         path=REDESIGN/'manifest.json'
-        _manifest=json.loads(path.read_text()) if path.exists() and os.environ.get('CHAOSHEAD_ART','redesign')!='original' else {}
+        _manifest=json.loads(path.read_text()) if path.exists() and os.environ.get('CHAOSHEAD_ART','original')=='redesign' else {}
     return _manifest
 def entries():
     global _cache
