@@ -2,10 +2,12 @@
 import argparse,hashlib,json,shutil,tempfile,zlib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
+import sys;sys.path.insert(0,str(ROOT))
+from cg_catalog import records as cg_records,added_enabled
 
 def install(output):
  manifest=json.loads((ROOT/'portrait_manifest.json').read_text());records=[]
- if (ROOT/'cg_manifest.json').exists():manifest['records']+=json.loads((ROOT/'cg_manifest.json').read_text())['records']
+ manifest['records']+=cg_records(ROOT)
  for record in manifest['records']:
   if record['format']!='rgb565le':continue
   source=(ROOT/record['path']).resolve()
@@ -22,7 +24,7 @@ def install(output):
   with tempfile.NamedTemporaryFile(dir=dest.parent,delete=False) as tmp:tmp.write(raw);path=Path(tmp.name)
   path.replace(dest)
  dst=output/'ChaosHead/story';dst.mkdir(parents=True,exist_ok=True)
- for name in ['portrait_manifest.json','cg_manifest.json','scenes.json','characters.json']:shutil.copyfile(ROOT/name,dst/name)
+ for name in ['portrait_manifest.json','cg_manifest.json','scenes.json','characters.json']+(['cg_added.json'] if added_enabled(ROOT) and (ROOT/'cg_added.json').exists() else []):shutil.copyfile(ROOT/name,dst/name)
  print(f'{len(records)} actual story RGB565 records installed; no animation layers claimed')
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('output',type=Path);install(p.parse_args().output)

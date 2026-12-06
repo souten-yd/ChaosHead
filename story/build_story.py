@@ -2,14 +2,16 @@
 Source scripts remain explicitly draft until individually authored and reviewed.
 """
 from pathlib import Path
-import base64,json
+import base64,json,sys
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from cg_catalog import records as cg_records
 ROOT=Path(__file__).resolve().parents[1]; S=ROOT/'story'
 TRIGGERS=['before','start','important','boss','victory','defeat','after','retreat']
 DIRECTIONS=['front','left','right'];EXPRESSIONS=['neutral','anger','sad','smile','shock','hurt'];POSES=['normal','salute','command','crossed','comms','hurt']
 chars=json.loads((S/'characters.json').read_text());campaign=json.loads((S/'campaign.json').read_text());ids={c['id']:i for i,c in enumerate(chars)}
 opening=json.loads((S/'opening.json').read_text()) if (S/'opening.json').exists() else []
 cgrefs=json.loads((S/'cg_refs.json').read_text()) if (S/'cg_refs.json').exists() else {}
-cg_manifest=json.loads((S/'cg_manifest.json').read_text()) if (S/'cg_manifest.json').exists() else {'records':[]}
+cg_manifest={'records':cg_records(S)}  # authored + claude-added (when switched on)
 cgids={r['path']:r['id'] for r in cg_manifest['records'] if r['format']=='rgb-png'}
 scenes=[]
 for stage in campaign:
@@ -66,7 +68,7 @@ portrait+=['};','}}']
 
 image_records={r['id']:r for r in cg_manifest['records'] if r['format']=='rgb565le'}
 header=['// Generated actual event CG references.','#pragma once','#include <stdint.h>','namespace chaos { namespace story {','struct CGAsset {const char*path;uint32_t bytes,crc;};','inline const CGAsset cgAssets[]={']
-for index in range(48):
+for index in range(max([47]+list(image_records))+1):
  r=image_records.get(index)
  header.append('{%s,%d,%du},'%(json.dumps('/ChaosHead/story/'+r['path']) if r else 'nullptr',r['bytes'] if r else 0,r['crc32'] if r else 0))
 header+=['};','}}'];(ROOT/'runtime/StoryCG.h').write_text('\n'.join(header)+'\n')
