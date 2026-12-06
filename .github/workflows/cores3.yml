@@ -66,6 +66,7 @@ jobs:
           python tools/build_combat_preview.py
           python story/build_story.py
           python story/verify.py --allow-incomplete
+          python story/check_release.py --sources --quiet
           g++ -std=c++17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer tests/story_player_test.cpp -o /tmp/story-tests
           /tmp/story-tests
           g++ -std=c++17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer tests/story_boss_test.cpp -o /tmp/story-boss-tests
@@ -73,6 +74,7 @@ jobs:
           g++ -std=c++17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer tests/travel_test.cpp -o /tmp/travel-tests
           /tmp/travel-tests
           python tools/build_browser_game.py
+          python story/check_release.py --quiet
       - name: Verify browser gameplay and existing labs
         run: |
           npm install --prefix .runtime/browser playwright@1.65.2
@@ -83,6 +85,7 @@ jobs:
           node tools/verify_browser_game.cjs
           node tools/verify_story.cjs
           node tools/verify_story_boss.cjs
+          node tools/verify_story_campaign.cjs
       - name: Decode and verify original audio files
         run: python tools/verify_audio.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
