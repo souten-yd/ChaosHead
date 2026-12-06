@@ -12238,47 +12238,121 @@
   {
     "stage": 86,
     "chapter": "無の王国",
-    "title": "無の王国：反撃",
-    "objective": "消去命令を阻止する",
+    "title": "返事をしない庭",
+    "objective": "原生生物の生息棚を守りつつ、旧温室の受信原器を確かめる。",
     "scenes": {
       "before": [
         {
-          "speaker": "f0_5",
-          "text": "反撃作戦だ。消去命令を阻止する。",
-          "expression": "neutral"
-        },
-        {
-          "speaker": "f2_0",
-          "text": "地の底が泣いている。鉄の足音を止めろ。",
-          "expression": "anger"
+          "speaker": "f11_2",
+          "text": "ここの原器に命令端子はない。だから旧中央の更新対象から外された。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
+          "text": "では、温室が今も動いているのはどうして。誰がポンプを開けたの？",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f11_2",
+          "text": "朝は地上班。夜は生息棚を見回るヌル４。両者の操作を、原器は観察しているだけだ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f2_3",
+          "text": "〈暗い時の水は鉄の足から来る。足が休む日は、我らが溝を掘る〉",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_5",
+          "text": "なら機械を抜いて持ち帰ると、ここで一緒に育てた仕事を崩す。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "text": "動いたままで調べる。こちらが帰った翌日も、ここで水が出ることが条件だ。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f11_2",
+          "text": "警戒した群れが水路に集まる。配管に当たれば、ここの夜番を全部替える羽目になる。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_3",
+          "text": "管を跨がないで回る。ポンプより大きい俺たちが先に動いて道を譲ろう。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f0_8",
+          "text": "受信器を地球の古い図面に重ねた。増設された認証線の手前で、同じ交換ができる。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f11_2",
+          "text": "ただし待ち時間が増える。沈黙に勝手な返事を付けないぶんだ。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
-          "speaker": "f0_6",
-          "text": "作戦区域を確保。次の座標を送ります。",
-          "expression": "neutral"
+          "speaker": "f2_3",
+          "text": "〈水が落ちる。古い足も新しい足も、今の音を覚えよ〉",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_0",
-          "text": "負傷者を収容しろ。先へ進む。"
+          "speaker": "f0_3",
+          "text": "覚えた。誰も命令してないのに、水がちゃんと来る音だ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_8",
+          "text": "観測値を持って帰る。これなら地球の設備を残して、勝手な認証線を外せるかもしれない。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f11_2",
+          "text": "試験器を作る。温室が動く程度の証明を、居住区が沈まぬ証拠にするには負荷を増やして測る必要がある。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
-          "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "speaker": "f11_2",
+          "text": "水量が落ちた。まず溝を繋ぎ直す。測定は後にする。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_5",
+          "text": "同意する。測って帰れるだけなら、来た目的に足りない。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f11_2",
+          "text": "試験器の負荷を担う抵抗器はアイアンの解体場にある。動いている機械を外さずに譲ってもらおう。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -12293,52 +12367,134 @@
       "wildlife-49",
       "wildlife-43"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "誰の同意も代筆しない原器が、中央に見捨てられた温室を維持していた。",
+    "foreshadow": "受信専用の系統を地球の制御塔へ戻すことができる。"
   },
   {
     "stage": 87,
     "chapter": "無の王国",
-    "title": "無の王国：潜入",
-    "objective": "消去命令を阻止する",
+    "title": "一番重い試験",
+    "objective": "アイアンの解体場で模擬負荷を確保し、非常時の分離試験を始める。",
     "scenes": {
       "before": [
         {
-          "speaker": "f0_6",
-          "text": "潜入作戦だ。消去命令を阻止する。",
-          "expression": "neutral"
+          "speaker": "f7_2",
+          "text": "模擬負荷は地球の古い街一つ分。試験に使ったら残量の計算がいる。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f7_1",
-          "text": "炉を止めれば街が凍る。お前たちに責任が取れるか。",
-          "expression": "anger"
+          "speaker": "f0_2",
+          "text": "街の代わりに人のいない負荷で試せるなら安い。問題は切り替え中の電力だ。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
+          "speaker": "f11_2",
+          "text": "制御塔の予備炉は旧中央へ直結。命令権を外す瞬間には使えない。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_7",
+          "text": "灰梟の炉なら、もともと中央に頼らず動いてる。一度だけなら、街を支えられるか。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_2",
+          "text": "やれはする。ただし一度だ。走るための炉を、止まったまま焼くことになる。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "text": "炉の代金で人を守れるなら見積もる。だが決めるのは、灰梟へ帰って乗員に話してからだ。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f7_2",
+          "text": "搬出許可の切れた機械を守らせている。治った途端に産廃扱いした、私たちの失態だ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_2",
+          "text": "修理してた班をこっちに呼んでくれ。話が通る奴に、最初に仕事を渡したい。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f11_2",
+          "text": "負荷を段階投入。標準の非常電源だと切り替え半ばで止まる。灰梟級の炉なら残量が足りる。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_7",
+          "text": "足りるってのは、帰りに履帯を回す力までか？",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f11_2",
+          "text": "住民の圧力を維持できる電力までだ。帰る力は、その見積もりには入っていない。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
-          "speaker": "f0_6",
-          "text": "作戦区域を確保。次の座標を送ります。",
-          "expression": "neutral"
+          "speaker": "f7_2",
+          "text": "図面を工廠の外に渡した。保守の時に中央からの承認は要らない。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_2",
+          "text": "助かる。灰梟を使うとしても、次の予備まで灰梟一基で賄う話じゃねえ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f11_2",
+          "text": "三機種の盤で試験できる。違う盤でも同じ手順を使えるか、晶洞の記録係に確認させたい。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "負傷者を収容しろ。先へ進む。"
+          "text": "炉を使った場合に何が残るか、リストを作ってくれ。まず乗員が帰れるかを見たい。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
-          "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "speaker": "f7_2",
+          "text": "試験負荷を切り離した。融けた端子が一つ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_2",
+          "text": "その端子を持ち帰る。次は街の方で同じ形が融ける前に、発見できるようにする。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f11_2",
+          "text": "晶洞の外部検証工房が受け入れを表明した。三機種の値を揃えずに公開してくれる。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -12353,52 +12509,128 @@
       "enemy-iron-19",
       "enemy-iron-29"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "旧設備の修理班が、中央停止後も使える手動切り替えの作り方を共有する。",
+    "foreshadow": "灰梟の炉を最後の予備電源として使う選択肢が生まれる。"
   },
   {
     "stage": 88,
     "chapter": "無の王国",
-    "title": "無の王国：突破",
-    "objective": "消去命令を阻止する",
+    "title": "違う図面で動く炉",
+    "objective": "晶洞の外部検証工房を防衛し、分離手順を異なる制御盤で検証する。",
     "scenes": {
       "before": [
         {
-          "speaker": "f0_7",
-          "text": "突破作戦だ。消去命令を阻止する。",
-          "expression": "neutral"
+          "speaker": "f8_4",
+          "text": "三機種、同じ時刻に切り替えるよう書いてある。三つが同じ速さで帰るとどうして分かる。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f8_2",
-          "text": "結晶に刻まれた記憶を、お前たちは兵器と呼ぶ。",
-          "expression": "anger"
+          "speaker": "f11_2",
+          "text": "標準値を用いた。標準から遅れる者が、何人いるかまでは測っていない。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
+          "text": "私もその書き方をした。遅れが消えたように見えるから、責任が先へ進んでしまう。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "speaker": "f0_6",
+          "text": "切り替えの開始をそろえるのはやめます。各地区の終了報告を現地の人から受け取る。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f8_4",
+          "text": "公開検証を内規違反と見た守備派が来る。都合の悪い値が出ても途中で蓋は閉めぬ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_1",
+          "text": "蓋を開けたまま持たせましょう。現地の予定より遅い値を捨てたら、帰ってから困ります。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f8_4",
+          "text": "一号盤を始動。二号、三号は別の班が操作する。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_7",
+          "text": "各班の戻り道を守る。時計が同じ時を示したからって、仕事が同時に済むわけじゃないぞ。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f11_2",
+          "text": "三号だけ復帰しない。観測者が現地の手で、予備弁を閉めずに移す必要がある。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_8",
+          "text": "それを失敗として載せて。誰も触れない盤だと自動復帰ができない、と付け加える。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
-          "speaker": "f0_6",
-          "text": "作戦区域を確保。次の座標を送ります。",
-          "expression": "neutral"
+          "speaker": "f8_4",
+          "text": "三号、手動で負荷を引き継いだ。一号より二十七秒遅い。人が待つと決めれば耐えられた。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_0",
-          "text": "負傷者を収容しろ。先へ進む。"
+          "speaker": "f0_6",
+          "text": "地球への手順を更新。早い区画の報告で、遅い区画を済んだ扱いにしません。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f11_2",
+          "text": "違いを残すと、私は間違いを認めるだけで済む。前は認めれば全体を止めると思っていた。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_8",
+          "text": "次はその二十七秒を、安全に待てる人を探しましょう。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
-          "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "speaker": "f8_4",
+          "text": "三号盤を保護停止。未試験のまま、成功の欄を空けておく。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_8",
+          "text": "空欄こそ持ち帰る価値があります。次はそこを先に試します。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f0_6",
+          "text": "深層の運転班が圧力と電力の待ち時間を比較したいそうです。中央側の巡察は開示を止めようとしています。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -12413,52 +12645,128 @@
       "enemy-crystal-28",
       "enemy-crystal-29"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "手順の一部が失敗し、異種の盤を使う住民には別の切り替え順が必要になる。",
+    "foreshadow": "最終作戦では中央から一斉に切らず、各地区の成功報告を待つ。"
   },
   {
     "stage": 89,
     "chapter": "無の王国",
-    "title": "無の王国：決戦準備",
-    "objective": "消去命令を阻止する",
+    "title": "待つための電力",
+    "objective": "深層の試験設備を護衛し、遅延中も生命維持を続けられる時間を測る。",
     "scenes": {
       "before": [
         {
-          "speaker": "f0_8",
-          "text": "決戦準備作戦だ。消去命令を阻止する。",
-          "expression": "neutral"
-        },
-        {
           "speaker": "f9_3",
-          "text": "重力の傷はまだ閉じていない。",
-          "expression": "anger"
+          "text": "二十七秒なら、圧力室でも人は待てます。時刻だけ告げられて、いつまで待つか分からない方がつらい。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
+          "speaker": "f0_5",
+          "text": "家族へ状況を話す係も要る。息が続いても、弁のそばに置く者が独りだと手を離せない。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f9_1",
+          "text": "地球の班に私が話す。最初の夜番に必要だったのは人手と椅子、それと交代を嫌がらない上官だった。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_7",
+          "text": "椅子なら灰梟にある。上官は、使う前に教育が要るか？",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "text": "交代を受けるくらいは今からやれる。地球の班にも命令より先に希望を聞く。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f9_3",
+          "text": "巡察の揺れが下から来ます。試験が済んでいても、我々の今日の圧力は守ってください。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f9_1",
+          "text": "予備弁へ回す。巡察の砲撃が来る方向には、現地の住宅もある。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_4",
+          "text": "射線を外側へ振らせる。住宅ごと寄せて撃つ机上の許可は、こっちではいらない。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f0_5",
+          "text": "三号盤の相当区画はまだ待機。交代班が入って脈が下がった。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f9_3",
+          "text": "待たせる時間にも燃料を使う。地球には、支給時間と人の交代時間を一緒に送ります。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
-          "speaker": "f0_6",
-          "text": "作戦区域を確保。次の座標を送ります。",
-          "expression": "neutral"
+          "speaker": "f9_1",
+          "text": "三号運転開始。待機していた区画も、自分の手で引き継いだ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_7",
+          "text": "いい段取りだ。あとは灰梟で、こっちが燃料を渡せるかを確かめる。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "負傷者を収容しろ。先へ進む。"
+          "text": "既定の時間より余るなら、戻るために使う。足りないなら、炉を先に捨てる。人が乗ったままやる必要はない。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f9_3",
+          "text": "他の班からも立会いを申し出ます。帰る人の数まで、こちらで一緒に数えましょう。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
-          "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "speaker": "f9_1",
+          "text": "予備弁を戻した。圧が失われる前には間に合った。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_5",
+          "text": "待てた時間も限度として使う。ただし勝手に倍にして、別の人に待たせるなよ。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f0_6",
+          "text": "群体の回線で、地球の各地区から返事が届き始めました。参加の条件を読む間、送信拠点を守る必要があります。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -12473,52 +12781,172 @@
       "enemy-abyss-26",
       "enemy-abyss-29"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "アビスの運転班が手動分離の経験を伝え、中央が止まっても生活を続ける運用を作る。",
+    "foreshadow": "灰梟が制御塔に残って稼ぐ時間を、地区ごとの手順へ当てられる。"
   },
   {
     "stage": 90,
     "chapter": "無の王国",
-    "title": "無の王国：決戦",
-    "objective": "消去命令を阻止する",
+    "title": "帰還承認は一人ずつ",
+    "objective": "群体の送信拠点を確保し、地球の地区ごとの作戦参加を確定する。",
     "scenes": {
       "before": [
         {
-          "speaker": "f0_9",
-          "text": "決戦作戦だ。消去命令を阻止する。",
-          "expression": "neutral"
+          "speaker": "f10_0",
+          "text": "全会一致にすれば、帰還の行程を早く決められると守備群が言う。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f10_4",
-          "text": "我らは死者の声を忘れない。",
-          "expression": "anger"
+          "speaker": "f0_1",
+          "text": "賛成なら切り替え班を送る。保留なら今の配分を維持。反対なら先に理由を聞きます。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
+          "speaker": "f10_3",
+          "text": "返事は既に別々だ。揃えるのにかかる時間で、先に応えた人を待たせなくてもいい。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f11_3",
+          "text": "地球行きの署名に、リヒターの代理印が混じる。本人の返事との照合を頼む。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_6",
+          "text": "はい。こちらが有利になる票でも、本人のものと確認できなければ数えません。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "text": "それで出発が遅れるなら、最初に灰梟にその理由を報告する。帰る場所が待ってることを、他の地区を急かす理由にしない。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f10_4",
+          "text": "送信拠点の守備群が一括集計へ切り替えた。返事を送った地区はそのまま黙っていろ、と。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_7",
+          "text": "聞いてもらえなかった地区を中継へつなげ。俺たちに同じことを言わせないためにな。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f0_6",
+          "text": "北境の第三地区は参加を保留。昨夜から出産が二件あり、交代班を空けられないそうです。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_5",
+          "text": "医療支援を先に。その地区が参加できるようにではなく、二組が無事に帰れるように。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "boss": [
+        {
+          "speaker": "f10_0",
+          "text": "守備群の代表機が、中央からの承諾を全地区へ配る。そうすれば誰も責められないと思っている。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f11_3",
+          "text": "私はその署名を返送する。誰も責任を負わない承諾を、誰かの身体へ貼り付けぬ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_1",
+          "text": "代表機を送信器から外してください。装置が静かになってから、地区の返事をもう一度待ちます。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
           "speaker": "f0_6",
-          "text": "NULLは人類の命令を忠実に実行していた",
-          "expression": "neutral"
+          "text": "先行班が決まりました。保留地区は生命維持を現状のまま、手動弁と医療を優先。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f10_3",
+          "text": "どの道も、住民が選び直せる。次の通知は許可証ではなく、相談窓口の一覧にした。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f11_3",
+          "text": "ヌルの署名も預ける。だが命令の鍵は持たぬ。記録の照合を望む者だけが、窓口を叩いてくれ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_9",
+          "text": "地球へ帰るのは怖い。あの声に本当の朝があったか、もう言い訳を抜きに見ることになる。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "この戦争の意味が変わったな。"
+          "text": "一人で見る必要はない。俺も、同じ朝の向こう側にいた。今度は一緒に入る。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_3",
+          "text": "じゃあ到着班を呼ぶ時は、昔の符号じゃなくていい？",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "いい。まず『ただいま』と言える相手を呼んでくれ。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
-          "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "speaker": "f0_6",
+          "text": "承諾と代理を分離できません。現地の班に、今日の結論は持ち越すと伝えます。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "配給の回線は残せ。判決が出るまで日常も止める、というやり方はここまでだ。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f0_6",
+          "text": "アステリア、ソルへ跳躍準備。降下後は現地の灰梟へ戻ります。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_2",
+          "text": "炉を使う計画は班に送った。返事は『迎えに行く。話はお前らの顔を見てから』だと。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -12533,7 +12961,9 @@
       "enemy-swarm-28",
       "enemy-swarm-29"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "同意を急いで揃えようとする守備派を退け、拒否した地区にも供給を続ける。",
+    "foreshadow": "地球では灰梟と再合流し、各地区が選んだ手順で中央権限を切り離す。"
   },
   {
     "stage": 91,
