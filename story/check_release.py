@@ -15,6 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import release  # noqa: E402
+import cg_catalog  # noqa: E402
 
 ROOT = release.ROOT
 CHARON_STAGES = {int(n) for n in re.findall(r'stage==(\d+)', re.search(r'charonEncounter\(uint16_t stage\)\{([^}]*)\}', (ROOT / 'runtime/StoryBoss.h').read_text()).group(1))}
@@ -52,8 +53,8 @@ def check_sources(root=ROOT):
     base = {r['id'] for r in portraits if r['format'] == 'rgba-png' and r['state']['expression'] == 'neutral'
             and (root / 'story' / r['path']).is_file()}
     variants = {(r['id'], r['state']['expression']) for r in portraits if r['format'] == 'rgba-png'}
-    cg_manifest = load(root, 'story/cg_manifest.json') if (root / 'story/cg_manifest.json').exists() else {'records': []}
-    cg_paths = {r['path'] for r in cg_manifest['records'] if r['format'] == 'rgb-png' and (root / 'story' / r['path']).is_file()}
+    cg_paths = {r['path'] for r in cg_catalog.records(root / 'story')
+                if r['format'] == 'rgb-png' and (root / 'story' / r['path']).is_file()}
     refs_path = release.cg_refs_path(root)
     cg_refs = json.loads(refs_path.read_text()) if refs_path.exists() else {}
 

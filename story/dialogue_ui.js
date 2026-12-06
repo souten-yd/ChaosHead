@@ -85,8 +85,10 @@ const style=document.createElement('style');style.textContent=`
 #storyDialog.has-cg .story-backdrop{filter:brightness(.62)}#storyDialog.cg-focus .story-backdrop{filter:none}
 .story-actors{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:flex-end;padding:0 4%;transition:opacity .3s}
 #storyDialog.cg-focus .story-actors{opacity:0}
-.story-actors figure{position:relative;margin:0;width:min(34%,260px);transition:opacity .2s,transform .2s,filter .2s;opacity:.55;filter:brightness(.7);transform:scale(.94);transform-origin:bottom center}
-.story-actors figure.speaking{opacity:1;filter:none;transform:none}.story-actors figure.empty{visibility:hidden}
+/* The speaker is shown by light only. Scaling the speaker up and the listener down made the two portraits
+   pump forward and back on every line (the opening alternates sides each line). */
+.story-actors figure{position:relative;margin:0;width:min(34%,260px);transition:opacity .25s ease-out,filter .25s ease-out;opacity:.6;filter:brightness(.7)}
+.story-actors figure.speaking{opacity:1;filter:none}.story-actors figure.empty{visibility:hidden}
 .story-actors img{display:block;width:100%;aspect-ratio:1;object-fit:contain;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
 .story-actors figure.missing img,.story-actors figure.pending img{visibility:hidden}.story-actors figure.pending::before{content:'';position:absolute;left:22%;right:22%;top:18%;bottom:8%;background:radial-gradient(circle at 50% 22%,#3a4450 0 17%,transparent 18%),radial-gradient(ellipse at 50% 100%,#3a4450 0 48%,transparent 49%);opacity:.85}.story-actors figure.missing::before{content:'立ち絵なし';position:absolute;inset:40% 0 auto;text-align:center;color:#99a5b1;font-size:13px}
 .story-actors figcaption{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:12px;color:#dfe5ea;text-shadow:0 1px 3px #000}

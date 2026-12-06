@@ -11,6 +11,8 @@ web += list((ROOT/'story/portraits').rglob('*.png'))
 web += list((ROOT/'story/cg').glob('*.png'))
 web += [ROOT/'story/boss/charon.png',ROOT/'story/charon_manifest.json']
 web += [ROOT/'story/cg_manifest.json',ROOT/'story/cg_refs.json']
+# Claude-added event CG (author claude-added) live apart from the authored ones; see story/cg_catalog.py.
+web += list((ROOT/'story/cg/added').glob('*.png')) + [p for p in (ROOT/'story/cg_added.json',ROOT/'story/cg_assign.json') if p.exists()]
 web += [ROOT/'story/navigation'/name for name in ('index.html','ui.js','galaxy.json','manifest.json')]
 web += list((ROOT/'story/navigation/sprites').glob('*.png'))
 with zipfile.ZipFile(dist/'chaoshead-browser-game.zip','w',zipfile.ZIP_DEFLATED) as z:
@@ -37,15 +39,17 @@ for name in ('chaoshead-browser-game.zip','chaoshead-cores3-sd.zip'):
 with zipfile.ZipFile(dist/'chaoshead-story-portraits.zip','w',zipfile.ZIP_DEFLATED) as z:
  for folder in ('art','portraits','boss','navigation','docs','evidence'):
   for p in sorted((ROOT/'story'/folder).rglob('*')):
-   if p.is_file() and not p.is_relative_to(ROOT/'story/art/cg'):z.write(p,p.relative_to(ROOT))
+   # story/evidence/motion は動きの検査の記録（GIF・コマ・数値）。配布の包みには入れない
+   if p.is_file() and not p.is_relative_to(ROOT/'story/art/cg') and not p.is_relative_to(ROOT/'story/evidence/motion'):z.write(p,p.relative_to(ROOT))
  for name in ('README.md','PROGRESS.md','characters.json','campaign.json','scenes.json','portrait_manifest.json','portrait_availability.json','charon_manifest.json','build_charon.py','build_portraits.py','build_story.py','install_sd.py','index.html','bundle.js','dialogue_ui.js','portrait_runtime.js'):
   p=ROOT/'story'/name;z.write(p,p.relative_to(ROOT))
 with zipfile.ZipFile(dist/'chaoshead-story-cg.zip','w',zipfile.ZIP_DEFLATED) as z:
  for folder in ('art/cg','cg'):
   for p in sorted((ROOT/'story'/folder).rglob('*')):
    if p.is_file():z.write(p,p.relative_to(ROOT))
- for name in ('cg_manifest.json','cg_refs.json','build_cg.py','attach_cg.py'):
-  p=ROOT/'story'/name;z.write(p,p.relative_to(ROOT))
+ for name in ('cg_manifest.json','cg_refs.json','build_cg.py','attach_cg.py','cg_catalog.py','build_cg_added.py','cg_added.json','cg_assign.json','cg_requests.json','cg_requests.py'):
+  p=ROOT/'story'/name
+  if p.exists():z.write(p,p.relative_to(ROOT))
 checks={}
 for name in ('chaoshead-browser-game.zip','chaoshead-cores3-sd.zip','chaoshead-story-portraits.zip','chaoshead-story-cg.zip'):
  p=dist/name

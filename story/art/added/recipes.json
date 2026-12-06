@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "author": "claude-added",
+  "note": "Claude が後から足したイベント CG。Codex の原画（art/cg/）と cg/NNN は書き換えない。作り直すときはこの表の行を消し、cg_assign.json の該当行の cg を fallback の絵へ戻すか新しい絵に替える。",
+  "pictures": [
+    {
+      "id": 200,
+      "scene": "31:before",
+      "method": "recrop",
+      "source": "art/cg/border.png",
+      "sourceCell": 8,
+      "rect": [
+        965,
+        181,
+        1448,
+        543
+      ],
+      "why": "作戦24（第3章）と同じ 008 の構図を避ける。同じ原画の下側（雪の輸送路を歩く隊列と配管）を切り出し、鋳造市の輸送路の絵にした。"
+    },
+    {
+      "id": 201,
+      "scene": "37:before",
+      "method": "recrop",
+      "source": "art/cg/verdant.png",
+      "sourceCell": 12,
+      "rect": [
+        80,
+        190,
+        400,
+        430
+      ],
+      "why": "作戦23 と同じ 012 の構図を避ける。原生生物と旧軍の線路を歩く隊に寄せた。"
+    },
+    {
+      "id": 202,
+      "scene": "44:before",
+      "method": "recrop",
+      "source": "art/cg/verdant.png",
+      "sourceCell": 13,
+      "rect": [
+        645,
+        230,
+        965,
+        470
+      ],
+      "why": "作戦30 と同じ 013 の構図を避ける。根の上に渡した金属の足場を歩く人（「金属部分だけ踏むよ」）に寄せた。"
+    },
+    {
+      "id": 203,
+      "scene": "47:before",
+      "method": "recrop",
+      "source": "art/cg/border.png",
+      "sourceCell": 10,
+      "rect": [
+        645,
+        730,
+        965,
+        970
+      ],
+      "why": "作戦26 と同じ 010 の構図を避ける。深層の水の窓と、その前で記録を受け渡す人に寄せた。"
+    },
+    {
+      "id": 204,
+      "scene": "46:before",
+      "method": "recrop",
+      "source": "art/cg/border.png",
+      "sourceCell": 9,
+      "rect": [
+        40,
+        743,
+        440,
+        1043
+      ],
+      "why": "作戦4 と同じ 009 の構図を避ける。晶洞の下の通路と水面の灯（測り手が立つ外周）に寄せた。"
+    },
+    {
+      "id": 205,
+      "scene": "38:before",
+      "method": "recrop",
+      "source": "art/cg/revelation.png",
+      "sourceCell": 40,
+      "rect": [
+        483,
+        543,
+        965,
+        905
+      ],
+      "why": "authored の 040 は CH-00（カロン）の頭と片側の重力輪が切れ、脚だけが映る。同じ原画の上側を切り出し、三角の胴と片側の重力輪（『片側重力輪の機体』）が入るようにした。"
+    }
+  ]
+}

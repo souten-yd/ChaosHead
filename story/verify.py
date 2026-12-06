@@ -2,6 +2,8 @@
 import argparse,collections,hashlib,json,struct,sys,zlib
 from pathlib import Path
 from PIL import Image
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import cg_catalog
 ROOT=Path(__file__).resolve().parents[1];S=ROOT/'story'
 DIRECTIONS=['front','left','right'];EXPRESSIONS=['neutral','anger','sad','smile','shock','hurt'];POSES=['normal','salute','command','crossed','comms','hurt'];MOUTHS=['closed','half','open','a','i','u','e','o'];EYES=['normal','half','closed']
 TRIGGERS=['before','start','important','boss','victory','defeat','after','retreat']
@@ -82,7 +84,9 @@ def verify(root=ROOT):
  cg_count=0
  if not (s/'cg_manifest.json').exists():pending.append('40-60 event CG not produced')
  else:
-  cg_manifest=read('story/cg_manifest.json');cg_hashes={}
+  cg_manifest={'records':cg_catalog.records(s)};cg_hashes={}
+  for r in cg_catalog.added_records(s):
+   if r.get('author')!='claude-added' or not r['path'].startswith('cg/added/') or not cg_catalog.ADDED_FIRST_ID<=r['id']<=cg_catalog.ADDED_LAST_ID:errors.append('Added CG must be marked claude-added under cg/added/ '+r['path'])
   for r in cg_manifest['records']:
    path=(s/r['path']).resolve()
    if not path.is_relative_to(s.resolve()) or not path.is_file():errors.append('Missing/unsafe CG '+r['path']);continue
