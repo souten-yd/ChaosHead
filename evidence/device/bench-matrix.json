@@ -1,0 +1,632 @@
+{
+ "full/rle-off": {
+  "fw": "0.2.0",
+  "launcher": 1,
+  "screen": "battle",
+  "stage": 100,
+  "battle": 1,
+  "present": "full",
+  "cap_ms": 0,
+  "since_ms": 20009,
+  "frames": 110,
+  "fps": 5.5,
+  "interval_ms": {
+   "avg": 180.21,
+   "max": 194.77,
+   "p95": 189.98,
+   "p99": 190.47
+  },
+  "work_ms": {
+   "avg": 181.19,
+   "max": 194.1,
+   "p95": 189.11,
+   "p99": 189.81
+  },
+  "sections_ms": {
+   "update": {
+    "avg": 1.929,
+    "max": 3.98,
+    "calls": 110
+   },
+   "draw": {
+    "avg": 144.1,
+    "max": 151.17,
+    "calls": 110
+   },
+   "push": {
+    "avg": 32.064,
+    "max": 32.3,
+    "calls": 220
+   },
+   "sd": {
+    "avg": 1.777,
+    "max": 3.81,
+    "calls": 110
+   },
+   "audio": {
+    "avg": 1.881,
+    "max": 3.91,
+    "calls": 110
+   }
+  },
+  "psram": {
+   "free": 3942936,
+   "min_ever": 0,
+   "min_since_reset": 3942936,
+   "largest": 3932148,
+   "largest_min_since_reset": 3932148
+  },
+  "internal": {
+   "free": 246720,
+   "min_ever": 246720,
+   "min_since_reset": 248580,
+   "largest": 204788,
+   "largest_min_since_reset": 204788
+  },
+  "battle_image_sd_reads": 0,
+  "blocked_image_reads": 0,
+  "image_sd_reads_total": 91,
+  "sd_read_max_ms": 138.6,
+  "art_kib": 1234,
+  "art_items": 48,
+  "sfx_kib": 1832,
+  "units": 60,
+  "peak_units": 60,
+  "deployed": 0,
+  "blocked_deploys": 0,
+  "audio_gaps": 109,
+  "audio_errors": 0,
+  "sd": "SD ASSETS READY",
+  "present_stats": {
+   "frames": 113,
+   "dirty_tile_ratio": 0.0,
+   "kib_per_frame": 150.0,
+   "full_fallbacks": 0
+  },
+  "rle": {
+   "on": 0,
+   "hits": 0,
+   "misses": 0,
+   "resets": 0,
+   "used_kib": 0,
+   "budget_kib": 0,
+   "entries": 0
+  },
+  "tilt": {
+   "on": 1,
+   "sens": 2,
+   "offset": 0.0
+  },
+  "test": {
+   "mode": "bench",
+   "elapsed_s": 20,
+   "battles": 0,
+   "stage": 1
+  }
+ },
+ "full/rle-on": {
+  "fw": "0.2.0",
+  "launcher": 1,
+  "screen": "battle",
+  "stage": 100,
+  "battle": 1,
+  "present": "full",
+  "cap_ms": 0,
+  "since_ms": 20090,
+  "frames": 85,
+  "fps": 4.23,
+  "interval_ms": {
+   "avg": 233.7,
+   "max": 260.09,
+   "p95": 255.8,
+   "p99": 258.99
+  },
+  "work_ms": {
+   "avg": 235.62,
+   "max": 259.2,
+   "p95": 255.18,
+   "p99": 258.35
+  },
+  "sections_ms": {
+   "update": {
+    "avg": 1.974,
+    "max": 4.31,
+    "calls": 85
+   },
+   "draw": {
+    "avg": 198.512,
+    "max": 220.78,
+    "calls": 85
+   },
+   "push": {
+    "avg": 32.065,
+    "max": 32.34,
+    "calls": 170
+   },
+   "sd": {
+    "avg": 1.749,
+    "max": 3.68,
+    "calls": 85
+   },
+   "audio": {
+    "avg": 1.862,
+    "max": 4.28,
+    "calls": 85
+   }
+  },
+  "psram": {
+   "free": 4235884,
+   "min_ever": 0,
+   "min_since_reset": 4235884,
+   "largest": 4194292,
+   "largest_min_since_reset": 4194292
+  },
+  "internal": {
+   "free": 246720,
+   "min_ever": 246720,
+   "min_since_reset": 248580,
+   "largest": 204788,
+   "largest_min_since_reset": 204788
+  },
+  "battle_image_sd_reads": 0,
+  "blocked_image_reads": 0,
+  "image_sd_reads_total": 141,
+  "sd_read_max_ms": 138.66,
+  "art_kib": 1234,
+  "art_items": 48,
+  "sfx_kib": 1832,
+  "units": 60,
+  "peak_units": 60,
+  "deployed": 0,
+  "blocked_deploys": 0,
+  "audio_gaps": 84,
+  "audio_errors": 0,
+  "sd": "SD ASSETS READY",
+  "present_stats": {
+   "frames": 88,
+   "dirty_tile_ratio": 0.0,
+   "kib_per_frame": 150.0,
+   "full_fallbacks": 0
+  },
+  "rle": {
+   "on": 1,
+   "hits": 7264,
+   "misses": 20332,
+   "resets": 117,
+   "used_kib": 410,
+   "budget_kib": 512,
+   "entries": 137
+  },
+  "tilt": {
+   "on": 1,
+   "sens": 2,
+   "offset": 0.0
+  },
+  "test": {
+   "mode": "bench",
+   "elapsed_s": 20,
+   "battles": 0,
+   "stage": 1
+  }
+ },
+ "diff/rle-off": {
+  "fw": "0.2.0",
+  "launcher": 1,
+  "screen": "battle",
+  "stage": 100,
+  "battle": 1,
+  "present": "diff",
+  "cap_ms": 0,
+  "since_ms": 20012,
+  "frames": 115,
+  "fps": 5.75,
+  "interval_ms": {
+   "avg": 172.52,
+   "max": 184.93,
+   "p95": 182.08,
+   "p99": 184.89
+  },
+  "work_ms": {
+   "avg": 173.29,
+   "max": 184.29,
+   "p95": 181.15,
+   "p99": 184.25
+  },
+  "sections_ms": {
+   "update": {
+    "avg": 1.935,
+    "max": 3.78,
+    "calls": 115
+   },
+   "draw": {
+    "avg": 143.783,
+    "max": 151.07,
+    "calls": 115
+   },
+   "push": {
+    "avg": 24.38,
+    "max": 51.92,
+    "calls": 230
+   },
+   "sd": {
+    "avg": 1.786,
+    "max": 3.81,
+    "calls": 115
+   },
+   "audio": {
+    "avg": 1.893,
+    "max": 3.89,
+    "calls": 115
+   }
+  },
+  "psram": {
+   "free": 4620908,
+   "min_ever": 0,
+   "min_since_reset": 4620908,
+   "largest": 4587508,
+   "largest_min_since_reset": 4587508
+  },
+  "internal": {
+   "free": 245616,
+   "min_ever": 245616,
+   "min_since_reset": 247476,
+   "largest": 204788,
+   "largest_min_since_reset": 204788
+  },
+  "battle_image_sd_reads": 0,
+  "blocked_image_reads": 0,
+  "image_sd_reads_total": 191,
+  "sd_read_max_ms": 138.66,
+  "art_kib": 1234,
+  "art_items": 48,
+  "sfx_kib": 1832,
+  "units": 60,
+  "peak_units": 60,
+  "deployed": 0,
+  "blocked_deploys": 0,
+  "audio_gaps": 114,
+  "audio_errors": 0,
+  "sd": "SD ASSETS READY",
+  "present_stats": {
+   "frames": 118,
+   "dirty_tile_ratio": 0.201,
+   "kib_per_frame": 32.9,
+   "full_fallbacks": 0
+  },
+  "rle": {
+   "on": 0,
+   "hits": 0,
+   "misses": 0,
+   "resets": 0,
+   "used_kib": 0,
+   "budget_kib": 0,
+   "entries": 0
+  },
+  "tilt": {
+   "on": 1,
+   "sens": 2,
+   "offset": 0.0
+  },
+  "test": {
+   "mode": "bench",
+   "elapsed_s": 20,
+   "battles": 0,
+   "stage": 1
+  }
+ },
+ "diff/rle-on": {
+  "fw": "0.2.0",
+  "launcher": 1,
+  "screen": "battle",
+  "stage": 100,
+  "battle": 1,
+  "present": "diff",
+  "cap_ms": 0,
+  "since_ms": 20227,
+  "frames": 88,
+  "fps": 4.35,
+  "interval_ms": {
+   "avg": 227.05,
+   "max": 253.95,
+   "p95": 249.66,
+   "p99": 252.68
+  },
+  "work_ms": {
+   "avg": 229.13,
+   "max": 253.34,
+   "p95": 249.04,
+   "p99": 252.09
+  },
+  "sections_ms": {
+   "update": {
+    "avg": 1.99,
+    "max": 4.11,
+    "calls": 88
+   },
+   "draw": {
+    "avg": 199.401,
+    "max": 223.76,
+    "calls": 88
+   },
+   "push": {
+    "avg": 24.521,
+    "max": 51.96,
+    "calls": 176
+   },
+   "sd": {
+    "avg": 1.807,
+    "max": 4.35,
+    "calls": 88
+   },
+   "audio": {
+    "avg": 1.948,
+    "max": 4.47,
+    "calls": 88
+   }
+  },
+  "psram": {
+   "free": 4080232,
+   "min_ever": 0,
+   "min_since_reset": 4080232,
+   "largest": 4063220,
+   "largest_min_since_reset": 4063220
+  },
+  "internal": {
+   "free": 245168,
+   "min_ever": 245168,
+   "min_since_reset": 247028,
+   "largest": 204788,
+   "largest_min_since_reset": 204788
+  },
+  "battle_image_sd_reads": 0,
+  "blocked_image_reads": 0,
+  "image_sd_reads_total": 241,
+  "sd_read_max_ms": 138.66,
+  "art_kib": 1234,
+  "art_items": 48,
+  "sfx_kib": 1832,
+  "units": 60,
+  "peak_units": 60,
+  "deployed": 0,
+  "blocked_deploys": 0,
+  "audio_gaps": 87,
+  "audio_errors": 0,
+  "sd": "SD ASSETS READY",
+  "present_stats": {
+   "frames": 92,
+   "dirty_tile_ratio": 0.196,
+   "kib_per_frame": 32.9,
+   "full_fallbacks": 0
+  },
+  "rle": {
+   "on": 1,
+   "hits": 7476,
+   "misses": 21112,
+   "resets": 122,
+   "used_kib": 154,
+   "budget_kib": 512,
+   "entries": 53
+  },
+  "tilt": {
+   "on": 1,
+   "sens": 2,
+   "offset": 0.0
+  },
+  "test": {
+   "mode": "bench",
+   "elapsed_s": 20,
+   "battles": 0,
+   "stage": 1
+  }
+ },
+ "dma/rle-off": {
+  "fw": "0.2.0",
+  "launcher": 1,
+  "screen": "battle",
+  "stage": 100,
+  "battle": 1,
+  "present": "dma",
+  "cap_ms": 0,
+  "since_ms": 20105,
+  "frames": 110,
+  "fps": 5.47,
+  "interval_ms": {
+   "avg": 181.07,
+   "max": 194.8,
+   "p95": 191.03,
+   "p99": 193.15
+  },
+  "work_ms": {
+   "avg": 182.06,
+   "max": 193.86,
+   "p95": 190.38,
+   "p99": 192.54
+  },
+  "sections_ms": {
+   "update": {
+    "avg": 1.948,
+    "max": 3.52,
+    "calls": 110
+   },
+   "draw": {
+    "avg": 144.956,
+    "max": 152.16,
+    "calls": 110
+   },
+   "push": {
+    "avg": 1.369,
+    "max": 1.55,
+    "calls": 220
+   },
+   "sd": {
+    "avg": 1.781,
+    "max": 3.78,
+    "calls": 110
+   },
+   "audio": {
+    "avg": 32.586,
+    "max": 34.56,
+    "calls": 110
+   }
+  },
+  "psram": {
+   "free": 4776560,
+   "min_ever": 0,
+   "min_since_reset": 4776560,
+   "largest": 4718580,
+   "largest_min_since_reset": 4718580
+  },
+  "internal": {
+   "free": 245168,
+   "min_ever": 245168,
+   "min_since_reset": 247028,
+   "largest": 204788,
+   "largest_min_since_reset": 204788
+  },
+  "battle_image_sd_reads": 0,
+  "blocked_image_reads": 0,
+  "image_sd_reads_total": 291,
+  "sd_read_max_ms": 138.95,
+  "art_kib": 1234,
+  "art_items": 48,
+  "sfx_kib": 1832,
+  "units": 60,
+  "peak_units": 60,
+  "deployed": 0,
+  "blocked_deploys": 0,
+  "audio_gaps": 109,
+  "audio_errors": 0,
+  "sd": "SD ASSETS READY",
+  "present_stats": {
+   "frames": 113,
+   "dirty_tile_ratio": 0.0,
+   "kib_per_frame": 150.0,
+   "full_fallbacks": 0
+  },
+  "rle": {
+   "on": 0,
+   "hits": 0,
+   "misses": 0,
+   "resets": 0,
+   "used_kib": 0,
+   "budget_kib": 0,
+   "entries": 0
+  },
+  "tilt": {
+   "on": 1,
+   "sens": 2,
+   "offset": 0.0
+  },
+  "test": {
+   "mode": "bench",
+   "elapsed_s": 20,
+   "battles": 0,
+   "stage": 1
+  }
+ },
+ "dma/rle-on": {
+  "fw": "0.2.0",
+  "launcher": 1,
+  "screen": "battle",
+  "stage": 100,
+  "battle": 1,
+  "present": "dma",
+  "cap_ms": 0,
+  "since_ms": 20109,
+  "frames": 85,
+  "fps": 4.23,
+  "interval_ms": {
+   "avg": 233.85,
+   "max": 257.45,
+   "p95": 256.29,
+   "p99": 257.44
+  },
+  "work_ms": {
+   "avg": 235.86,
+   "max": 256.86,
+   "p95": 255.64,
+   "p99": 256.55
+  },
+  "sections_ms": {
+   "update": {
+    "avg": 2.043,
+    "max": 4.0,
+    "calls": 85
+   },
+   "draw": {
+    "avg": 198.636,
+    "max": 222.61,
+    "calls": 85
+   },
+   "push": {
+    "avg": 1.358,
+    "max": 1.56,
+    "calls": 170
+   },
+   "sd": {
+    "avg": 1.759,
+    "max": 3.76,
+    "calls": 85
+   },
+   "audio": {
+    "avg": 32.639,
+    "max": 35.07,
+    "calls": 85
+   }
+  },
+  "psram": {
+   "free": 4235884,
+   "min_ever": 0,
+   "min_since_reset": 4235884,
+   "largest": 4194292,
+   "largest_min_since_reset": 4194292
+  },
+  "internal": {
+   "free": 245168,
+   "min_ever": 245168,
+   "min_since_reset": 247028,
+   "largest": 204788,
+   "largest_min_since_reset": 204788
+  },
+  "battle_image_sd_reads": 0,
+  "blocked_image_reads": 0,
+  "image_sd_reads_total": 341,
+  "sd_read_max_ms": 138.95,
+  "art_kib": 1234,
+  "art_items": 48,
+  "sfx_kib": 1832,
+  "units": 60,
+  "peak_units": 60,
+  "deployed": 0,
+  "blocked_deploys": 0,
+  "audio_gaps": 84,
+  "audio_errors": 0,
+  "sd": "SD ASSETS READY",
+  "present_stats": {
+   "frames": 88,
+   "dirty_tile_ratio": 0.0,
+   "kib_per_frame": 150.0,
+   "full_fallbacks": 0
+  },
+  "rle": {
+   "on": 1,
+   "hits": 7151,
+   "misses": 20526,
+   "resets": 118,
+   "used_kib": 420,
+   "budget_kib": 512,
+   "entries": 145
+  },
+  "tilt": {
+   "on": 1,
+   "sens": 2,
+   "offset": 0.0
+  },
+  "test": {
+   "mode": "bench",
+   "elapsed_s": 20,
+   "battles": 0,
+   "stage": 1
+  }
+ }
+}
