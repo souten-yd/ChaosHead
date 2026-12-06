@@ -10,13 +10,14 @@ the build but can never ship broken either.
     python3 story/check_release.py --sources  # skip generated-file checks (before building)
     python3 story/check_release.py --sources --script rewrite  # the restructured script (story/rewrite)
 """
-import argparse, json, os, sys
+import argparse, json, os, re, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import release  # noqa: E402
 
 ROOT = release.ROOT
+CHARON_STAGES = {int(n) for n in re.findall(r'stage==(\d+)', re.search(r'charonEncounter\(uint16_t stage\)\{([^}]*)\}', (ROOT / 'runtime/StoryBoss.h').read_text()).group(1))}
 TRIGGERS = ['before', 'start', 'important', 'boss', 'victory', 'defeat', 'after', 'retreat']
 SHIPPED_TRIGGERS = ('before', 'start', 'important', 'victory', 'defeat', 'after')
 STAGE_KEYS = {'stage', 'title', 'objective', 'incident', 'foreshadow', 'scenes'}
@@ -131,7 +132,14 @@ def check_sources(root=ROOT):
                 for trigger in SHIPPED_TRIGGERS:
                     if not scenes.get(trigger):
                         errors.append(f'{label}: released stage has no "{trigger}" scene')
-                boss = bool(stages[stage - 1].get('bossPercent'))
+                # Charon (runtime/StoryBoss.h) enters as a boss even on a stage without bossPercent,
+                # and leaves with a "retreat" event on every encounter except the last.
+                charon = stage in CHARON_STAGES
+                boss = bool(stages[stage - 1].get('bossPercent')) or charon
+                if charon and stage != max(CHARON_STAGES) and not scenes.get('retreat'):
+                    errors.append(f'{label}: Charon stage has no "retreat" scene')
+                if not charon and scenes.get('retreat'):
+                    errors.append(f'{label}: "retreat" scene on a stage without Charon')
                 if boss and not scenes.get('boss'):
                     errors.append(f'{label}: boss stage has no "boss" scene')
                 if not boss and scenes.get('boss'):
