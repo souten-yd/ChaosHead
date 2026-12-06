@@ -128,13 +128,17 @@ def make_loop(st, bpm, min_sec=45.0):
 
 
 def seam_ok(st):
+    """継ぎ目をまたいだ 1 秒の最小 50 ms RMS（全体比）と、同じ量を曲の中 40 か所で測った中央値。
+    継ぎ目の値が曲の中の普通の値と同じくらいなら、継ぎ目に穴は無い。"""
     mono = st.mean(0)
-    w = int(0.5 * SR)
-    seam = np.concatenate([mono[-w:], mono[:w]])
-    blk = int(0.05 * SR)
-    rms = np.sqrt(np.mean(mono ** 2))
-    mins = min(np.sqrt(np.mean(seam[i:i + blk] ** 2)) for i in range(0, len(seam) - blk, blk))
-    return round(float(mins / rms), 3)
+    n = len(mono); w = int(0.5 * SR); blk = int(0.05 * SR)
+    rms = np.sqrt(np.mean(mono ** 2)) or 1e-9
+
+    def metric(p):
+        seg = np.roll(mono, -p + w)[: 2 * w]
+        return min(np.sqrt(np.mean(seg[i:i + blk] ** 2)) for i in range(0, 2 * w - blk, blk)) / rms
+    body = [metric(p) for p in np.linspace(w, n - w, 40).astype(int)]
+    return round(float(metric(0)), 3), round(float(np.median(body)), 3)
 
 
 def lufs_of(st):
@@ -189,7 +193,7 @@ def reverb(st, decay, length, mix, seed=7):
     rng = np.random.default_rng(seed)
     il, ir = S.reverb_ir(length, decay, rng, 5000)
     n = st.shape[1] + len(il)
-    wl = signal.fftconvolve(st[0], il)[:n]; wr = signal.fftconvolve(st[1], ir)[:n]
+    wl = np.pad(signal.fftconvolve(st[0], il), (0, n))[:n]; wr = np.pad(signal.fftconvolve(st[1], ir), (0, n))[:n]
     out = np.pad(st, ((0, 0), (0, len(il))))
     out[0] += mix * wl; out[1] += mix * wr
     return out
@@ -261,10 +265,10 @@ def main():
         e = {"key": f"v2/{item_id}", "scene": item_id, "sceneName": scene, "group": group_of(item_id), "ogg": f"v2/bgm/{item_id}.ogg",
              "duration": round(st.shape[1] / SR, 2), "loop": loop, "lufs": r["lufs"], "truePeak": r["truePeak"], "bpm": bpm, **extra}
         if loop:
-            e["seamMinRms"] = seam_ok(st)
+            e["seamMinRms"], e["seamBodyMedian"] = seam_ok(st)
         man["bgm"].append(e)
         built[item_id] = st
-        print(f"bgm {item_id:22s} {e['duration']:7.2f}s LUFS {r['lufs']} TP {r['truePeak']} seam {e.get('seamMinRms')}", flush=True)
+        print(f"bgm {item_id:22s} {e['duration']:7.2f}s LUFS {r['lufs']} TP {r['truePeak']} seam {e.get('seamMinRms')} / body {e.get('seamBodyMedian')}", flush=True)
 
     for it in plan["items"]:
         wav = raw / f"{it['id']}.wav"

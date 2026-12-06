@@ -46,6 +46,81 @@
    "seamMinRms": 0.786
   },
   {
+   "key": "v2/prologue",
+   "scene": "prologue",
+   "sceneName": "プロローグ（無線・冬）",
+   "group": "prologue",
+   "ogg": "v2/bgm/prologue.ogg",
+   "duration": 54.85,
+   "loop": true,
+   "lufs": -16.0,
+   "truePeak": -4.6,
+   "bpm": 70,
+   "loopCut": {
+    "loopFrom": 8.55,
+    "loopTo": 63.39,
+    "similarity": 0.963
+   },
+   "prompt": "desolate frozen wasteland after collapse, solo piano and soft radio static texture, low sustained strings, cold wind, quiet hope, D minor, slow, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "maps": [],
+   "compare": [],
+   "generator": {
+    "engine": "SonicForge music.generate (ACE-Step 1.5 turbo)",
+    "job_id": "job:6d15caae-7888-43a8-9867-b238c537903b",
+    "seed": null,
+    "requested_sec": 80,
+    "placement": null,
+    "elapsed_sec": 248.6
+   },
+   "seamMinRms": 0.306
+  },
+  {
+   "key": "v2/hangar",
+   "scene": "hangar",
+   "sceneName": "格納庫・灰梟のテーマ",
+   "group": "hangar",
+   "ogg": "v2/bgm/hangar.ogg",
+   "duration": 62.38,
+   "loop": true,
+   "lufs": -16.0,
+   "truePeak": -3.7,
+   "bpm": 100,
+   "loopCut": {
+    "loopFrom": 2.4,
+    "loopTo": 64.78,
+    "similarity": 1.114
+   },
+   "prompt": "'Ash Owl' home theme: warm low strings melody over metallic hammer and anvil percussion, steady work groove in a fortress hangar, D dorian, hopeful craftsmanship, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "maps": [],
+   "compare": [],
+   "generator": {
+    "engine": "SonicForge music.generate (ACE-Step 1.5 turbo)",
+    "job_id": "job:47c9f14d-dbce-4c97-8249-81ce820a49bc",
+    "seed": null,
+    "requested_sec": 80,
+    "placement": null,
+    "elapsed_sec": 185.8
+   },
+   "seamMinRms": 0.294
+  },
+  {
+   "key": "v2/sunken_city",
+   "scene": "sunken_city",
+   "sceneName": "沈んだ街・時間の遅れ",
+   "group": "story",
+   "ogg": "v2/bgm/sunken_city.ogg",
+   "duration": 124.76,
+   "loop": true,
+   "lufs": -16.0,
+   "truePeak": -1.2,
+   "bpm": 50,
+   "derivedFrom": "hangar",
+   "dsp": "テープ 0.5 倍（時間の遅れ・1 オクターブ低く）・低い持続音・長い残響",
+   "maps": [],
+   "compare": [],
+   "seamMinRms": 0.605
+  },
+  {
    "key": "v2/title_call",
    "scene": "title_call",
    "sceneName": "タイトルコール（重い一打→無音→主題）",

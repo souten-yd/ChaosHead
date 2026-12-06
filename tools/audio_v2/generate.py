@@ -15,15 +15,22 @@ plan, raw = json.load(open(sys.argv[1])), pathlib.Path(sys.argv[2]); raw.mkdir(p
 only = set(sys.argv[3:])
 for it in plan["items"]:
     if only and it["id"] not in only: continue
+    if (raw / "STOP").exists(): print("STOP file found; stopping before", it["id"], flush=True); break  # 区切りで止める（GPU を空ける）
     out = raw / f"{it['id']}.wav"; rec = raw / f"{it['id']}.json"
     if out.exists(): continue
     if it["kind"] == "bgm":
         body = {"task": "music.generate", "quality": "quality", "input": {"prompt": it["prompt"], "duration_sec": it["duration_sec"], "bpm": it["bpm"], "instrumental": True, "loop": it.get("loop", False)}}
     else:
         body = {"task": it["task"], **it["body"]}
-    t0 = time.time(); res = post("/addon/v1/agent/generate", body)
-    while res.get("state") in ("queued", "running", "pending"):
-        time.sleep(5); res = json.loads(get(f"/addon/v1/jobs/{res['job_id'].split(':',1)[-1]}"))
+    t0 = time.time()
+    for attempt in range(4):  # HIP OOM など（他の班と GPU を分け合うとき）は、その曲だけ待ってやり直す
+        res = post("/addon/v1/agent/generate", body)
+        while res.get("state") in ("queued", "running", "pending"):
+            time.sleep(5); res = json.loads(get(f"/addon/v1/jobs/{urllib.parse.quote(res['job_id'], safe='')}"))
+        if res.get("asset_id") or res.get("state") == "canceled" or (raw / "STOP").exists():
+            break
+        print(it["id"], "retry after", (res.get("error") or {}).get("message", "")[:160], flush=True)
+        time.sleep(60)
     res["_elapsed_sec"] = round(time.time() - t0, 1); res["_request"] = body
     rec.write_text(json.dumps(res, ensure_ascii=False, indent=1))
     if res.get("asset_id"):

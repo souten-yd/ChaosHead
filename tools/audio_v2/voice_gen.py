@@ -65,6 +65,8 @@ def main():
             out = raw / f"{key}.wav"
             if out.exists():
                 continue
+            if (raw / "STOP").exists() or (raw.parent / "STOP").exists():
+                print("STOP file found", flush=True); return
             text = tts_text(line["text"], plan["readings"])
             t0 = time.time()
             res = wait(post("/addon/v1/agent/generate", {"task": "speech.tts.synthesize", "content_language": "ja", "quality": "quality",
