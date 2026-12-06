@@ -4,3 +4,9 @@
 *.zip binary
 *.ogg binary
 *.wav binary
+*.chr binary
+*.bin binary
+*.wasm binary
+*.py text eol=lf
+*.h text eol=lf
+*.json text eol=lf

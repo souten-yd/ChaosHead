@@ -1,0 +1,14 @@
+[
+  {"id":0,"key":"human-ally"},
+  {"id":1,"key":"human-enemy"},
+  {"id":2,"key":"wildlife"},
+  {"id":3,"key":"ally-prism"},
+  {"id":4,"key":"ally-orbit"},
+  {"id":5,"key":"ally-verdant"},
+  {"id":6,"key":"hybrid"},
+  {"id":7,"key":"enemy-iron"},
+  {"id":8,"key":"enemy-crystal"},
+  {"id":9,"key":"enemy-abyss"},
+  {"id":10,"key":"enemy-swarm"},
+  {"id":11,"key":"enemy-null"}
+]

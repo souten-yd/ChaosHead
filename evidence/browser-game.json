@@ -1,0 +1,20 @@
+{
+  "sharedCppCore": true,
+  "manualDeployment": true,
+  "actualBgmPlayback": true,
+  "pauseFreezesSimulation": true,
+  "blackholeDamagesEnemy": true,
+  "bossAppears": true,
+  "practiceDoesNotMutateProgress": true,
+  "ordinaryBattleVictory": true,
+  "defeat": true,
+  "rewardsOnce": true,
+  "nextStageUnlock": true,
+  "independentFortressUpgrades": true,
+  "independentEquipment": true,
+  "saveReload": true,
+  "corruptSavePreserved": true,
+  "mobileFits": true,
+  "offline": true,
+  "browserErrors": []
+}

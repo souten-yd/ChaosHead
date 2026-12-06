@@ -55,30 +55,31 @@ let dx=0,dy=0,tilt=0,alpha=1;
 if(act==='idle')dy=Math.round(Math.sin(t*3)*.6);
 if(act==='move'){dx=Math.sin(t*2)*4;dy=Math.round(Math.sin(t*(u.family===5?3:10))*(u.family===5?2:1));tilt=u.family===4?0:Math.sin(t*10)*.025}
 const attacking=act==='attack',charge=pulse(p,.04,.34),fire=p>=.34&&p<.67,impact=pulse(p,.56,.78);
-if(attacking){dx=-charge*2-(fire&&['beam','machinegun','strongest','finisher'].includes(type)?Math.abs(Math.sin(p*70))*2:0);if(type==='ram'||type==='sword')dx+=smooth((p-.22)/.22)*(1-smooth((p-.65)/.30))*(targetDistance-(type==='ram'?40:62));tilt=type==='ram'?-pulse(p,.18,.82)*.12:0}
+if(attacking){dx=-charge*2-(fire&&['beam','machinegun','strongest','finisher'].includes(type)?Math.abs(Math.sin(p*70))*2:0);if(type==='ram'||type==='sword')dx+=smooth((p-.22)/.22)*(1-smooth((p-.65)/.30))*Math.max(0,targetDistance-(type==='ram'?40:62));tilt=type==='ram'?-pulse(p,.18,.82)*.12:0}
 if(act==='hit'){dx=-pulse(p,.1,.7)*5;tilt=-pulse(p,.1,.7)*.15;alpha=p>.12&&p<.65&&Math.floor(p*20)%2===0?.35:1}
 if(act==='death'){dy=smooth(p)*10;tilt=smooth(p)*.65;alpha=1-smooth((p-.5)/.5)}
 if(act==='victory'){dy=-Math.abs(Math.sin(p*Math.PI*2))*3;tilt=Math.sin(p*Math.PI*2)*.04}
+if(u.rig){dy=0;tilt=0;}
 c.save();c.translate(x,y);c.scale(scale*facing,scale);c.translate(Math.round(dx),Math.round(dy)+44-u.bounds[3]);c.translate(24,44);c.rotate(tilt);c.translate(-24,-44);c.globalAlpha=alpha;c.imageSmoothingEnabled=false;
 const s=u.sockets;
 const fx=lv>0?({prism:'#b2f6ff',orbit:'#ffd38a',verdant:'#a1efad'}[technology(u)]||pal.light):pal.light;
 if((act==='move'||(attacking&&type==='ram'))&&lv>=2&&u.kind!=='organic'){poly(c,[[s.rear[0]-6,s.rear[1]+6],[s.rear[0]-6,s.rear[1]+10],[s.rear[0]-12-(Math.floor(t*12)%3),s.rear[1]+8]],pal.light)}
-c.drawImage(rig(u,lv),-8,-8);
+let port=s.weapon;if(u.rig)port=drawArticulated(c,u,lv,act,act==='move'?(t*12%8)/8:act==='idle'?(t*4%4)/4:act==='victory'?(t*8%4)/4:p);else c.drawImage(rig(u,lv),-8,-8);
 const moduleScale=.70+lv*.05;
 let angle=type==='sword'?(attacking?-1.5+smooth((p-.22)/.32)*2.5: -.45):0;
 let recoil=attacking&&fire?Math.round(Math.abs(Math.sin(p*75))*2):0;
 let expand=u.kind!=='organic'&&attacking&&['strongest','finisher'].includes(type)?smooth((p-.08)/.22)*3:0;
-c.save();c.translate(s.weapon[0],s.weapon[1]);c.rotate(angle);c.scale(moduleScale,moduleScale);c.drawImage(weapon(u.palette,type,lv),-8-recoil,-16);
+c.save();c.translate(port[0],port[1]);c.rotate(angle);c.scale(moduleScale,moduleScale);c.drawImage(weapon(u.palette,type,lv),-8-recoil,-16);
 if(expand){rect(c,6,-9-expand,18,2,pal.steel);rect(c,6,8+expand,18,2,pal.steel);line(c,5,-4,8,-8-expand,pal.mid);line(c,5,4,8,8+expand,pal.mid)}
 if(type==='finisher'){c.drawImage(weapon(u.palette,'beam',lv),-12,-28-expand)}
 c.restore();
-if(attacking){const mx=s.weapon[0]+((u.kind==='organic'?18:type==='special'?17:28)-recoil)*moduleScale,my=s.weapon[1];const end=24+targetDistance-dx;
+if(attacking){const mx=port[0]+((u.kind==='organic'?18:type==='special'?17:28)-recoil)*moduleScale,my=port[1];const end=24+targetDistance-dx;
 if(charge>0){const r=Math.max(1,Math.round(charge*3));rect(c,mx-r,my-r,r*2,r*2,fx);if(type==='finisher')rect(c,s.core[0]-2,s.core[1]-2,5,5,'#fff6d0')}
 if(fire){
-if(type==='beam'||type==='strongest'||type==='finisher'){const w=(type==='beam'?2:type==='strongest'?4:5)+(lv>=2?1:0);rect(c,mx,my-w/2,Math.max(1,end-mx),w,fx);rect(c,mx,my,Math.max(1,end-mx),1,'#fff');if(type==='finisher'){const ux=s.weapon[0]+(24-recoil)*moduleScale,uy=my+(-12-expand)*moduleScale;rect(c,ux,uy,Math.max(1,end-ux),2,fx);line(c,ux,uy,end,my,fx)}}
+if(type==='beam'||type==='strongest'||type==='finisher'){const w=(type==='beam'?2:type==='strongest'?4:5)+(lv>=2?1:0);rect(c,mx,my-w/2,Math.max(1,end-mx),w,fx);rect(c,mx,my,Math.max(1,end-mx),1,'#fff');if(type==='finisher'){const ux=port[0]+(24-recoil)*moduleScale,uy=my+(-12-expand)*moduleScale;rect(c,ux,uy,Math.max(1,end-ux),2,fx);line(c,ux,uy,end,my,fx)}}
 if(type==='machinegun'){for(let i=0;i<3;i++){const q=((p-.34)*8+i/3)%1;rect(c,mx+q*Math.max(8,end-mx),my+(i%2),u.kind==='organic'?2:4,u.kind==='organic'?2:1,u.kind==='organic'?fx:'#fff3be')}if(Math.floor(p*50)%2===0){if(u.kind==='organic')rect(c,mx,my-2,3,3,fx);else poly(c,[[mx,my-3],[mx+6,my],[mx,my+3]],'#ffe1a2')}}
 if(type==='special'){for(let i=0;i<2;i++){const q=clamp((p-.34-i*.07)/.25,0,1);const bx=mx+(end-mx)*q,by=my-Math.sin(q*Math.PI)*(12+i*6);if(u.kind==='organic'){poly(c,[[bx-4,by],[bx,by-2],[bx+3,by],[bx,by+3]],fx);rect(c,bx-7,by,3,1,pal.mid)}else{rect(c,bx-5,by,6,2,pal.steel);rect(c,bx-8,by,3,1,fx)}}}
-if(type==='sword'){const a=-1.5+smooth((p-.22)/.32)*2.5;for(let i=0;i<3;i++){const aa=a-i*.18;line(c,s.weapon[0]+Math.cos(aa)*17*moduleScale,s.weapon[1]+Math.sin(aa)*17*moduleScale,s.weapon[0]+Math.cos(aa)*31*moduleScale,s.weapon[1]+Math.sin(aa)*31*moduleScale,i?'#537d91':fx,2)}}
+if(type==='sword'){const a=-1.5+smooth((p-.22)/.32)*2.5;for(let i=0;i<3;i++){const aa=a-i*.18;line(c,port[0]+Math.cos(aa)*17*moduleScale,port[1]+Math.sin(aa)*17*moduleScale,port[0]+Math.cos(aa)*31*moduleScale,port[1]+Math.sin(aa)*31*moduleScale,i?'#537d91':fx,2)}}
 if(type==='ram'){line(c,4,34,-8,34,fx);line(c,7,39,-4,39,fx)}
 }
 if(impact>0){const size=Math.round(2+impact*5);line(c,end-size,my-size,end+size,my+size,fx,2);line(c,end-size,my+size,end+size,my-size,'#ffdf9b',2)}

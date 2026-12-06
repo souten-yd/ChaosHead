@@ -84,6 +84,10 @@ if (expansion/'manifest.json').exists():
             primary=organic_primary[family] if b['kind']=='organic' else ['beam','machinegun','sword','ram','special'][entry['id']%5],special='special',strongest='strongest',finisher='finisher',
             sockets=dict(weapon=socket(.88,.42) if b['kind']=='organic' else socket(.86,.56),shoulder=socket(.42,.40),rear=socket(.18,.57),core=socket(.5,.58)),bounds=[xmin,ymin,xmax,ymax],
             sheet='data:image/png;base64,'+base64.b64encode(path.read_bytes()).decode()))
+joint_path=ROOT/'runtime/joints.json'
+if joint_path.exists():
+    joint_data=json.loads(joint_path.read_text())['units']
+    for u in units:u['rig']=joint_data[u['key']]
 data = dict(version=1, technologyDefinitions={'native':{'name':'固有技術','power':1,'armor':1,'range':1}, 'prism':{'name':'光晶技術','power':1.25,'armor':1.05,'range':1.2}, 'orbit':{'name':'環星技術','power':1.1,'armor':1.3,'range':1.05}, 'verdant':{'name':'翠脈技術','power':1.15,'armor':1.2,'range':1.1}}, factions=(json.loads((expansion/'briefs.json').read_text()) if (expansion/'briefs.json').exists() else []), attacks=ATTACKS, upgrades=[
     dict(level=0,name='標準機',parts=[]),
     dict(level=1,name='武装改修',parts=['weapon_collar','shoulder_armor']),
@@ -112,7 +116,7 @@ for b in profiles['fortresses']:
     b['sheet']=f'../assets/fortresses/{b["key"]}/hull.png'
 (OUT/'combat-profiles.json').write_text(json.dumps(profiles,ensure_ascii=False,indent=2)+'\n')
 html = (OUT/'template.html').read_text().replace('/*__DATA__*/', 'const DATA = '+json.dumps(data,ensure_ascii=False)+';')
-html = html.replace('/*__RENDERER__*/',(OUT/'combat.js').read_text()+'\n'+(OUT/'fortress.js').read_text())
+html = html.replace('/*__RENDERER__*/',(OUT/'joints.js').read_text()+'\n'+(OUT/'combat.js').read_text()+'\n'+(OUT/'fortress.js').read_text())
 (OUT/'index.html').write_text(html)
 assert len(units)==500 and len({u['key'] for u in units})==500
 assert all(u['primary'] in ATTACKS for u in units)

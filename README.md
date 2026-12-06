@@ -1,34 +1,62 @@
 # CHAOS HEAD
-## Combat Lab: 500 characters and 10 mobile fortresses
-[Download the standalone HTML](preview/index.html) and open it locally, or use the [portable pack](dist/chaoshead-combat-lab.zip). The HTML embeds all artwork and works offline. [Viewer instructions and limitations](preview/README.md).
 
-- Original 200 characters plus 50 organic creatures, three friendly civilizations with 20 machines each, 40 technology hybrids, and five hostile civilizations with 30 machines each.
-- Seven attack families, four character modification stages, three exchange technologies, and previews of idle, movement, attack, hit, defeat and victory. Creatures use organic organs and evolutionary growth instead of metal weapons.
-- Ten mobile fortress hulls, five upgrade stages each, four environments, artillery, missiles, main cannon, shields and deployment. Final upgrades add full-battery salvos, charged-particle fire and a black-hole cannon.
-- Cached modular parts, per-character opaque attachment points, fixed-budget effects and a full-fleet drawing option. [Combat profiles](preview/combat-profiles.json) and [reusable part atlases](assets/modular/) are included.
+A playable siege prototype for the browser and M5Stack CoreS3. Both versions use the same C++ combat and progression kernel. **CoreS3 builds use Arduino-ESP32 3.3.13**, pinned to pioarduino platform `55.03.313`, M5Unified `0.3.1` and M5GFX `0.3.1`.
 
-![Black-hole cannon preview](preview/evidence/fortress-blackhole.png)
+## Play in a browser
 
-This is a browser asset and motion preview. Body motion uses translation and rotation; articulated walking, game balance and firmware integration are not included. The firmware below still selects IDs 0-39 per side. Browser verification and screenshots are in [preview/evidence](preview/evidence/); CoreS3 memory/FPS and hardware behavior remain unverified.
+Open [game/index.html](game/index.html) locally. It embeds the 500 character images, articulated rig definitions, 10 fortress hulls and WebAssembly combat kernel. Keep `assets/audio/` and `preview/audio/audio-engine.js` in their repository locations for audio. No server is required.
 
-## Original music and sound pack
-[Sound Lab](preview/audio.html) previews 12 faction themes with five eight-bar loops each (60 BGM), 44 effects and five twelve-second cinematic music cues. It includes charge, release and impact sequences for ultimate weapons, charged-particle fire and black-hole cannons, plus boss encounter and transformation cues.
+Choose a fortress, assemble a ten-unit deck and start an operation. Deploy with the cards or keys `1`–`9` / `0`; AUTO deploys automatically. `Q W E R T` activate fortress equipment, `P` pauses, arrows or dragging move the camera. Destroy the opposing base to earn credits, unlock operations and upgrade equipment. Practice uses final equipment in operation 5 without changing progression. Progress is saved in this browser; it is separate from device NVS.
 
-[Download sound pack](dist/chaoshead-sound-pack.zip). Extract it and open `preview/audio.html`; audio files are relative local assets. The source score, original synthesis code, stereo OGG, mono PCM WAV, hashes, measurements and playback checks are included. See [audio documentation](assets/audio/README.md). The sounds have not been tested through a CoreS3 amplifier or speaker.
+[Combat Lab](preview/index.html) inspects all characters, attacks, modifications and environments. [Sound Lab](preview/audio.html) previews 60 eight-bar BGM loops, 44 effects and five cinematic cues.
 
-## 200-unit sprite artwork
-The [sprite pack](assets/chaoshead-sprites/README.txt) contains 100 allied and 100 enemy designs, transparent PNG sheets, RGB565 SD files, source atlases, generation prompts, and a reproducible pack builder. [Download ZIP](assets/chaoshead-sprites/chaoshead-200-sprites.zip).
+## Build CoreS3 firmware
 
-![200-unit motion catalog](assets/chaoshead-sprites/motion-200.gif)
+```sh
+python3 -m venv .runtime/build-env
+.runtime/build-env/bin/pip install -r requirements-firmware.txt
+PLATFORMIO_CORE_DIR="$PWD/.runtime/pio-core" .runtime/build-env/bin/pio run -e cores3
+```
 
-Each unit has eight frames of simple whole-sprite translation and bobbing, not articulated walking. The current firmware uses IDs 0-39 per side; IDs 40-99 require firmware changes. This catalog is not a device capture. Hardware verification remains pending. To install, first generate stage backgrounds as below, then copy the pack's `sd/ChaosHead/units` over the SD unit directory (back up existing assets first).
+The firmware has a compile-time assertion rejecting any Arduino-ESP32 version other than **3.3.13**. `platformio.ini` selects CoreS3, 16MB flash, OPI PSRAM and a 320×240 RGB565 framebuffer. Build output is under `.pio/build/cores3/`. No connected device is flashed by the build command. Do not use a chip-wide erase when preserving an existing save.
 
-## Game
-SF siege game for M5Stack CoreS3 (320x240 landscape).
-Open ChaosHead/ChaosHead.ino in Arduino IDE, install M5Stack board package and M5Unified with M5GFX dependencies, select M5Stack CoreS3 and upload via USB.
-Tilt to scroll; tap cards to deploy; arrows change pages. ENERGY improves income; AUTO toggles automatic deployment; HANGAR abandons battle. Victory unlocks stages and awards credits. Four permanent upgrades are stored in Preferences.
-100 procedurally scaled stages, 40 configurations (8 archetypes x 5 tiers), pooled combatants and particles, animated procedural unit silhouettes and simple speaker tones. 33 ms frame scheduling target; full-screen RGB565 framebuffer uses 153600 bytes, internal allocation requested. No BGM, dirty-region rendering or gyro-rate control yet. Bitmap SD asset support is implemented but unverified on hardware. Tilt uses accelerometer. Firmware compilation, upload, memory availability and FPS are unverified.
+## Prepare microSD
 
-## SD asset pack
-Install Python Pillow (`python -m pip install Pillow`), then run `python tools/make_assets.py /path/to/sd`. Insert the card before boot. CoreS3 SD SPI pins: SCK36/MISO35/MOSI37/CS4. Stage start loads the selected background and all currently eligible ally/enemy frames into PSRAM. No SD reads during battle. Missing/truncated assets or allocation failure release the cache and use basic procedural art. Cache is freed on returning to hangar.
-Format: little-endian RGB565, magenta 0xf81f transparent for units; 8 contiguous 48x48 frames per unit, 640x132 opaque stage background. Maximum cache 3,118,080 bytes plus 153,600-byte framebuffer. Generator creates 80 unit files and 100 backgrounds, approximately 20 MB total. Artwork is procedural starter art, not the concept illustrations. No SD audio, manifest parsing, or SD save backup yet. Hardware and compile verification pending.
+```sh
+python3 -m venv .runtime/assets-env
+.runtime/assets-env/bin/pip install -r requirements-assets.txt
+.runtime/assets-env/bin/python tools/make_assets.py /path/to/sd-root
+```
+
+This installs a canonical `ChaosHead/` directory without deleting unrelated card files. It retains all **500 original eight-frame RGB565 bodies**, adds articulated component data, 336 weapon identities, 200 fortress-part identities, ten hulls, four backgrounds, 100 external stage files and PCM audio. It writes a CRC-checked binary manifest and a readable SHA256 manifest. Insert the card before boot; hot insertion recovery is not implemented.
+
+The original PNGs, manifests and RGB565 files remain in `assets/chaoshead-sprites/` and `assets/expansion/`. Stable IDs are `(faction_id << 8) | unit_id`; [runtime/factions.json](runtime/factions.json) fixes faction numbers. `0xffff` is reserved. [runtime/stages.json](runtime/stages.json) defines stage-specific enemy lineups. Regenerate the matching SD pack after changing asset formats or compiled metadata.
+
+`tools/import_sprite_pack.py pack.zip sd-root` supports both the current 384×48 PNG / 48×48×8 RGB format and legacy 64×64 single-frame packs. It writes canonical faction paths, verifies hashes and updates manifest records. A changed body loses only its obsolete rig reference; source files are retained. Legacy still images do not acquire invented joint motion.
+
+## CoreS3 controls and runtime
+
+The hangar provides stage selection, ten independent fortress modification levels (five states each), ten-unit deck editing, seven weapon families and per-slot weapon/armor/frame upgrades. The deck editor browses all 200 friendly machines. Technology exchange changes combat statistics and appearance. Wildlife uses organic glands, claws, chitin and muscle evolution; it receives no mechanical equipment. Bosses have a second phase, distinct effects and boss music.
+
+During battle, tap four deployment cards and use their arrows to browse the ten slots. ENERGY raises income; AUTO toggles deployment. The fortress button fires the selected equipment; its small arrow cycles unlocked artillery, shield, salvo, charged-particle cannon and black-hole cannon. Tilt or tap battlefield edges to scroll. HANGAR abandons the battle. Victory grants a single reward and unlocks progression.
+
+Characters explicitly track Idle, Move, Attack, Hit, Death and Victory. Death finishes before a pool slot is reused. New rigs split original pixels into limbs, wings, tails, wheels or turrets and define 35 poses. The rest pose is pixel-exact against the original RGB565 artwork. Rigs are automatically fitted; per-character seam and motion-range refinement remains an artistic review item.
+
+Only the deck, stage enemies/boss, selected backgrounds and required equipment are preloaded. Image cache: **4 MiB / 128 entries**; SFX cache: **2 MiB**. Application battle code uses fixed 64-fighter, 96-particle and 24-projectile pools, preallocated RLE scratch space and no image SD reads. Missing files, bad checksums, invalid manifests and allocation failures select fallback artwork instead of dereferencing missing assets.
+
+BGM streams 16kHz mono PCM from microSD through three fixed buffers. Effects are immutable preloaded PCM. Playback release callbacks protect buffer lifetimes; streams and the speaker task stop before cached sounds are freed. Card IO is serialized between completed display transactions. The pinned M5GFX CoreS3 driver manages shared LCD D/C / SD MISO pin 35. Full-frame display transfer remains in use; dirty rectangles and experimental DMA changes await device measurements.
+
+Legacy `stage`, `credits` and `up` NVS keys remain untouched. Migration preserves progression, credits, all legacy upgrade values and inherited combat bonuses. New CRC-protected saves have a backup; unknown/damaged blobs are preserved before recovery writes. Each fortress keeps its own modification level.
+
+## Verification and boundaries
+
+- Arduino-ESP32 **3.3.13 compilation: passed locally**; [build log](evidence/cores3-build.log).
+- Native runtime under ASan/UBSan: ID/deck/stage/save validation, cache budget/allocator failures, corrupt assets, directional movement, all seven damaging attacks, death lifetime, organic boss phases, pool capacity, win/loss, rewards and all 500 rig files.
+- All original 500 PNG/RGB pairs, checksums, references and exact rig rest poses: [asset report](evidence/runtime-assets.json). The largest tested stage image plan is about 1.5MB; this is a computed asset size, **not a device memory or FPS measurement**.
+- Browser manual deployment, actual audio playback, pause, damaging black-hole attacks, boss appearance, ordinary victory/defeat, independent upgrades, reward/unlock, save reload and corrupt-save recovery: [game report](evidence/browser-game.json).
+- Existing Combat Lab and Sound Lab checks remain available. All 218 distributed audio files are decoded and checked for format, clipping and near-silence.
+- GitHub Actions compiles the firmware and repeats native, asset and browser verification.
+
+**Device upload, real LCD/SD contention, speaker quality, sustained audio streaming, PSRAM fragmentation, actual FPS/frame times, touch/IMU behavior and NVS power-loss behavior are NOT TESTED on hardware.** The firmware DIAG screen and battle `D` overlay expose FPS, frame/work time, load time, PSRAM free space, cache usage, blocked image-read attempts and audio queue gaps. Browser timings are never device performance evidence. All 100 stages are structurally checked; full campaign balance has not been accepted.
+
+See [runtime/README.md](runtime/README.md) for formats and reproduction commands, and [evidence/](evidence/) for review evidence.

@@ -1,0 +1,54 @@
+#pragma once
+#include "Storage.h"
+#include "../runtime/Combat.h"
+namespace device {
+class Renderer {
+ Storage&storage;M5Canvas&canvas;alignas(16) uint16_t scratch[96*96]{};
+ const chaos::ImageDef*image(chaos::AssetKind kind,uint16_t id,const chaos::CachedAsset*&asset){asset=storage.images.get(kind,id);const auto*meta=chaos::imageDef(kind,id);if(!asset||!meta||asset->bytes!=size_t(meta->w)*meta->h*meta->frames*2)return nullptr;return meta;}
+ void basic(int x,int y,const chaos::UnitDef&def,uint8_t frame){uint16_t color=def.side?0xf986:0x07ff;
+  if(def.organic){canvas.fillEllipse(x+24,y+28,13,8,0x7c66);canvas.fillTriangle(x+10,y+23,x+4,y+31,x+15,y+29,0xbdd1);for(int i=0;i<3;i++)canvas.drawLine(x+16+i*8,y+33,x+14+i*8+(frame%2?2:-2),y+43,color);}
+  else{canvas.fillRect(x+17,y+17,15,17,0x9cf3);canvas.fillRect(x+20,y+10,12,9,0x4208);canvas.fillRect(x+22,y+12,8,3,color);canvas.drawLine(x+20,y+32,x+18+(frame%2?3:0),y+43,0xffff);canvas.drawLine(x+29,y+32,x+31-(frame%2?3:0),y+43,0xffff);}
+ }
+public:
+ Renderer(Storage&s,M5Canvas&c):storage(s),canvas(c){}
+ void background(uint8_t id,int camera){const chaos::CachedAsset*a;const auto*m=image(chaos::AssetKind::Background,id,a);if(m)canvas.pushImage(-(camera/2)%320,25,m->w,m->h,(uint16_t*)a->data);else {canvas.fillRect(0,25,320,132,0x10a4);for(int i=0;i<10;i++){int x=i*54-(camera/3)%54;canvas.fillRect(x,65+i%3*14,38,92-i%3*14,0x2167);}}canvas.fillRect(0,155,320,10,0x2104);canvas.drawFastHLine(0,155,320,0x4b8e);}
+ void fortress(uint8_t type,uint8_t level,uint8_t side,int x,int baseline=154){
+  if(x>360||x<-185)return;static constexpr uint8_t minLevel[]={0,1,0,2,3,3,2,2,4,4};bool any=false;
+  for(uint8_t part=0;part<10;part++)if(level>=minLevel[part]){uint16_t id=type*20+side*10+part;const chaos::CachedAsset*a;auto*m=image(chaos::AssetKind::Fortress,id,a);if(m){canvas.pushImage(x+(side?143:0)-m->pivotX,baseline-74-m->pivotY,m->w,m->h,(uint16_t*)a->data,(uint16_t)0xf81f);any=true;}}
+  if(!any){uint16_t c=side?0x7800:0x034f;canvas.fillRoundRect(x+12,baseline-45,116,43,5,c);canvas.fillRect(x+38,baseline-65,48,24,0x9cf3);canvas.fillRect(x+14,baseline-8,112,8,0x4208);}
+ }
+ void unit(const chaos::Fighter&u,int camera,uint8_t technology=0,int baseline=154){
+  if(!u.used)return;int x=int(u.x)-camera-24,y=baseline-44;if(x<-96||x>350)return;const auto&def=chaos::kUnits[u.catalogIndex];uint8_t pose=u.animation.pose();
+  if(u.animation.state==chaos::AnimState::Death&&u.animation.localFrame()>=6&&(u.animation.elapsed/60)%2)return;
+  const auto*asset=storage.images.get(chaos::AssetKind::Rig,def.key);const chaos::RigHeader*rh=asset?(const chaos::RigHeader*)asset->data:nullptr;
+  chaos::RigPort mount{int16_t(def.side?47-def.weaponX:def.weaponX),def.weaponY,0};
+  if(rh){const auto*parts=(const chaos::RigPart*)(rh+1);for(size_t i=0;i<rh->partCount;i++){const uint16_t*p=chaos::rigPartPixels(asset->data,i,pose,scratch,96*96);if(p)canvas.pushImage(x+parts[i].x,y+parts[i].y,parts[i].w,parts[i].h,p,(uint16_t)0xf81f);}mount=((const chaos::RigPort*)(parts+rh->partCount))[pose];}
+  else {const auto*body=storage.images.get(chaos::AssetKind::Body,def.key);if(body&&body->bytes==36864)canvas.pushImage(x,y,48,48,(uint16_t*)body->data+(u.animation.localFrame()%8)*48*48,(uint16_t)0xf81f);else basic(x,y,def,u.animation.localFrame());}
+  if(u.animation.state!=chaos::AnimState::Death){uint16_t light=def.organic?0xafea:def.side?0xf986:0x07ff;
+   if(u.armor){if(def.organic){for(int i=0;i<u.armor;i++)canvas.fillTriangle(x+12+i*5,y+22,x+10+i*5,y+15-i,x+15+i*5,y+23,0xbdd1);}else{canvas.fillRect(x+18,y+21,7+u.armor,5,0x6b8e);canvas.drawFastHLine(x+18,y+21,7+u.armor,0xbdf7);canvas.drawPixel(x+19,y+23,light);}}
+   if(u.frame&&!def.organic){int bx=x+(def.side?34:10);canvas.fillRect(bx,y+24,5,12,0x4208);if(u.animation.state==chaos::AnimState::Move)canvas.fillTriangle(bx,y+33,bx+5,y+33,bx+(def.side?9:-4),y+36+(u.animation.localFrame()%2),light);}
+   if(!def.side&&technology){canvas.drawCircle(x+22,y+24,3,technology==1?0x07ff:technology==2?0xfdc0:0x97f0);}
+  }
+  uint16_t weapon=(def.faction*7+u.attack)*4+u.weaponLevel;const chaos::CachedAsset*wa;auto*wm=image(chaos::AssetKind::Weapon,weapon,wa);
+  if(wm){uint8_t f=u.animation.state==chaos::AnimState::Death?8+u.animation.localFrame():u.animation.state==chaos::AnimState::Attack?u.animation.localFrame():0;f=f<wm->frames?f:0;canvas.pushImage(x+mount.x-wm->pivotX,y+mount.y-wm->pivotY,wm->w,wm->h,(uint16_t*)wa->data+size_t(f)*wm->w*wm->h,(uint16_t)0xf81f);}
+  if(u.animation.state==chaos::AnimState::Attack){float p=u.animation.localFrame()/7.f;int sx=x+mount.x,sy=y+mount.y,tx=int(u.targetX)-camera;uint16_t color=def.organic?0xafea:def.side?0xf986:0x07ff;
+   if(p>.3f&&p<.8f){switch(chaos::Attack(u.attack)){
+    case chaos::Attack::Beam:canvas.drawLine(sx,sy,tx,133,color);canvas.drawLine(sx,sy+1,tx,134,0xffff);break;
+    case chaos::Attack::Machinegun:for(int i=0;i<3;i++){int xx=sx+(tx-sx)*((u.animation.localFrame()+i*2)%8)/8;canvas.fillRect(xx,sy,def.organic?2:4,def.organic?2:1,color);}break;
+    case chaos::Attack::Sword:canvas.drawLine(sx,sy-10,tx,141,color);canvas.drawLine(sx,sy-7,tx,144,0xffff);break;
+    case chaos::Attack::Ram:canvas.drawLine(sx-7,sy+5,sx-17,sy+5,color);canvas.fillCircle(tx,140,2,color);break;
+    case chaos::Attack::Special:canvas.fillCircle((sx+tx)/2,sy-6,2,color);break;
+    case chaos::Attack::Strongest:canvas.fillRect(sx<tx?sx:tx,sy,abs(tx-sx),3,color);canvas.drawLine(sx,sy+1,tx,sy+1,0xffff);break;
+    case chaos::Attack::Finisher:canvas.drawLine(sx,sy-8,tx,135,color);canvas.drawLine(sx,sy,tx,135,0xffff);canvas.drawCircle(tx,135,5,color);break;
+   }}
+  }
+  if(u.flash)canvas.drawFastHLine(x+17,y+15,13,0xffff);
+  if(u.boss){canvas.drawRect(x+6,y-5,36,3,0xf800);canvas.fillRect(x+7,y-4,int(34*u.hp/u.maxHp),1,0xffe0);}
+ }
+ void ability(const chaos::Combat&game,int camera){if(!game.abilityActive)return;int sx=140-camera,sy=112,tx=int(game.abilityTarget)-camera;uint32_t elapsed=game.abilityElapsed();uint16_t color=game.ability==chaos::BaseAbility::Blackhole?0xeabf:0x07ff;
+  if(elapsed<3200){canvas.drawCircle(sx,sy,3+elapsed/500,color);canvas.drawCircle(sx,sy,1+elapsed/900,0xffff);}
+  else if(elapsed<4300){if(game.ability==chaos::BaseAbility::Blackhole){int xx=sx+(tx-sx)*int(elapsed-3200)/1100;canvas.fillCircle(xx,sy,5,0x0000);canvas.drawCircle(xx,sy,6,color);}else{canvas.drawLine(sx,sy,tx,137,color);canvas.drawLine(sx,sy-1,tx,136,0xffff);canvas.drawLine(sx,sy+1,tx,138,color);}}
+  else if(elapsed<6500){if(game.ability==chaos::BaseAbility::Blackhole){canvas.drawEllipse(tx,137,18,7,color);canvas.fillCircle(tx,137,10,0x0000);canvas.drawCircle(tx,137,11,0xeabf);}else for(int i=-1;i<=1;i++){canvas.drawLine(tx-i*8,128,tx+i*8,147,color);canvas.drawLine(tx-i*8,147,tx+i*8,128,0xffff);}}
+ }
+};
+}
