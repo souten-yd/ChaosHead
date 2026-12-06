@@ -73,6 +73,8 @@ jobs:
           /tmp/story-boss-tests
           g++ -std=c++17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer tests/travel_test.cpp -o /tmp/travel-tests
           /tmp/travel-tests
+          g++ -std=c++17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer tests/play_test.cpp -o /tmp/play-tests
+          /tmp/play-tests
           python tools/build_browser_game.py
           python story/check_release.py --quiet
       - name: Verify browser gameplay and existing labs
