@@ -12,5 +12,5 @@ with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:
 with zipfile.ZipFile(out) as z:
     assert z.testzip() is None
     assert 'preview/index.html' in z.namelist()
-    assert len([p for p in z.namelist() if '/sprites/' in p and p.endswith('.png')])==500
+    assert len([p for p in z.namelist() if '/sprites/' in p and p.endswith('.png') and not p.startswith('assets/redesign/')])==500  # the 500 originals (the redesign set is bundled beside them)
 print(f'Portable pack: {len(files)} files / {out.stat().st_size:,} bytes; ZIP CRC verified')

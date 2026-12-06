@@ -1,0 +1,587 @@
+{
+ "plans": {
+  "x_now": {
+   "units": 12,
+   "rle_bytes_per_frame": 2011,
+   "opaque_px": 448,
+   "colors": 445,
+   "colors_max": 684
+  },
+  "x": {
+   "units": 12,
+   "rle_bytes_per_frame": 2245,
+   "opaque_px": 613,
+   "colors": 30,
+   "colors_max": 66
+  },
+  "now": {
+   "units": 16,
+   "rle_bytes_per_frame": 2244,
+   "opaque_px": 532,
+   "colors": 526,
+   "colors_max": 835
+  },
+  "a": {
+   "units": 16,
+   "rle_bytes_per_frame": 1850,
+   "opaque_px": 676,
+   "colors": 11,
+   "colors_max": 12
+  },
+  "b": {
+   "units": 16,
+   "rle_bytes_per_frame": 1878,
+   "opaque_px": 730,
+   "colors": 18,
+   "colors_max": 22
+  },
+  "c": {
+   "units": 22,
+   "rle_bytes_per_frame": 1449,
+   "opaque_px": 659,
+   "colors": 18,
+   "colors_max": 23
+  },
+  "now_all500": {
+   "units": 500,
+   "rle_bytes_per_frame": 2018,
+   "opaque_px": 459,
+   "colors": 456,
+   "colors_max": 865
+  }
+ },
+ "factions": [
+  {
+   "id": 0,
+   "key": "human-ally",
+   "name": "人類・連合機甲軍",
+   "side": "ally",
+   "shape": "箱と傾斜装甲。直立。肩が角ばり、頭は小さなバイザー。",
+   "mark": "黄の山形（シェブロン）",
+   "glow": "水色",
+   "colors": {
+    "A": "#c4ced3",
+    "B": "#3f6694",
+    "F": "#2c3644",
+    "M": "#66737f",
+    "G": "#3fdcff",
+    "K": "#ffc53d"
+   }
+  },
+  {
+   "id": 1,
+   "key": "human-enemy",
+   "name": "人類・赤黒の叛軍",
+   "side": "enemy",
+   "shape": "前傾の猫背。片肩だけ大きい非対称。単眼、排気管と棘。",
+   "mark": "骨色の斜線",
+   "glow": "橙赤",
+   "colors": {
+    "A": "#806a72",
+    "B": "#cf2d36",
+    "F": "#2a2027",
+    "M": "#7a6a70",
+    "G": "#ff7a2e",
+    "K": "#eadfca"
+   }
+  },
+  {
+   "id": 2,
+   "key": "wildlife",
+   "name": "原生生物",
+   "side": "enemy",
+   "shape": "曲線だけ。背骨の弧と尾。金属・直線なし。",
+   "mark": "なし（背の棘の数）",
+   "glow": "黄緑の発光器",
+   "colors": {
+    "A": "#8f9450",
+    "B": "#dccba0",
+    "F": "#5a4058",
+    "M": "#b8a878",
+    "G": "#d6f08a",
+    "K": "#c86a9a"
+   }
+  },
+  {
+   "id": 3,
+   "key": "ally-prism",
+   "name": "友好文明・光晶",
+   "side": "ally",
+   "shape": "三角形だけ。浮いた欠片、脚は針。",
+   "mark": "三角",
+   "glow": "水色＋桃の屈折",
+   "colors": {
+    "A": "#eef6ff",
+    "B": "#86c8f2",
+    "F": "#5871a0",
+    "M": "#b9d6ee",
+    "G": "#8dfcff",
+    "K": "#ffffff",
+    "X": "#f7a8ff"
+   }
+  },
+  {
+   "id": 4,
+   "key": "ally-orbit",
+   "name": "友好文明・環星",
+   "side": "ally",
+   "shape": "黒い球と青銅の環。浮遊。",
+   "mark": "同心円",
+   "glow": "琥珀",
+   "colors": {
+    "A": "#4a4658",
+    "B": "#c9913f",
+    "F": "#211f29",
+    "M": "#8a6a3a",
+    "G": "#ffc64d",
+    "K": "#ffe9a8"
+   }
+  },
+  {
+   "id": 5,
+   "key": "ally-verdant",
+   "name": "友好文明・翠脈",
+   "side": "ally",
+   "shape": "象牙の畝のある殻。背に銅の葉の放熱板。",
+   "mark": "葉",
+   "glow": "翡翠",
+   "colors": {
+    "A": "#eadfc2",
+    "B": "#23877a",
+    "F": "#14463f",
+    "M": "#cf7440",
+    "G": "#74ffa6",
+    "K": "#cf7440"
+   }
+  },
+  {
+   "id": 6,
+   "key": "hybrid",
+   "name": "交流技術融合機",
+   "side": "ally",
+   "shape": "連合の機体に異星の部品を 1 つだけ載せる。",
+   "mark": "紫の帯",
+   "glow": "薄紫",
+   "colors": {
+    "A": "#b7bfd2",
+    "B": "#6b54b8",
+    "F": "#2b2c44",
+    "M": "#66737f",
+    "G": "#cbbaff",
+    "K": "#ffc53d",
+    "X": "#8dfcff"
+   }
+  },
+  {
+   "id": 7,
+   "key": "enemy-iron",
+   "name": "敵対文明・鉄骸",
+   "side": "enemy",
+   "shape": "錆びた箱と鋲。煙突、ドリル、炉の格子。",
+   "mark": "炉の十字",
+   "glow": "橙の炉火",
+   "colors": {
+    "A": "#96552e",
+    "B": "#5a443b",
+    "F": "#2c1e1a",
+    "M": "#7a6456",
+    "G": "#ffab26",
+    "K": "#ffd98a"
+   }
+  },
+  {
+   "id": 8,
+   "key": "enemy-crystal",
+   "name": "敵対文明・紫晶",
+   "side": "enemy",
+   "shape": "上へ尖る結晶の束。細い銀の脚。",
+   "mark": "菱形",
+   "glow": "桃紫",
+   "colors": {
+    "A": "#9355dd",
+    "B": "#d6d0e6",
+    "F": "#3f2c66",
+    "M": "#b7aed0",
+    "G": "#f0b4ff",
+    "K": "#ffffff"
+   }
+  },
+  {
+   "id": 9,
+   "key": "enemy-abyss",
+   "name": "敵対文明・深淵",
+   "side": "enemy",
+   "shape": "丸い頭と畝。垂れる触手。",
+   "mark": "光る舷窓の数",
+   "glow": "青白",
+   "colors": {
+    "A": "#51648f",
+    "B": "#2e3a5c",
+    "F": "#1a2138",
+    "M": "#6f83ad",
+    "G": "#9fe6ff",
+    "K": "#9fe6ff"
+   }
+  },
+  {
+   "id": 10,
+   "key": "enemy-swarm",
+   "name": "敵対文明・群針",
+   "side": "enemy",
+   "shape": "縞の腹と薄い翅、尻の針。",
+   "mark": "黄黒の縞の本数",
+   "glow": "赤い複眼",
+   "colors": {
+    "A": "#ecb824",
+    "B": "#34323a",
+    "F": "#1f1d22",
+    "M": "#8c8a92",
+    "G": "#ff4436",
+    "K": "#f3ecc4",
+    "X": "#f3ecc4"
+   }
+  },
+  {
+   "id": 11,
+   "key": "enemy-null",
+   "name": "敵対文明・虚環",
+   "side": "enemy",
+   "shape": "骨色の三日月が虚ろな核を囲む。胴が無い。",
+   "mark": "欠けた環",
+   "glow": "赤紫",
+   "colors": {
+    "A": "#efe4ea",
+    "B": "#55305e",
+    "F": "#2a1630",
+    "M": "#b9a6b6",
+    "G": "#ff5ade",
+    "K": "#ff5ade"
+   }
+  }
+ ],
+ "exp_samples": [
+  {
+   "id": "wildlife-00",
+   "name": "原生生物 00"
+  },
+  {
+   "id": "ally-prism-06",
+   "name": "友好文明・光晶 06"
+  },
+  {
+   "id": "ally-orbit-06",
+   "name": "友好文明・環星 06"
+  },
+  {
+   "id": "ally-verdant-06",
+   "name": "友好文明・翠脈 06"
+  },
+  {
+   "id": "hybrid-04",
+   "name": "交流技術融合機 04"
+  },
+  {
+   "id": "hybrid-22",
+   "name": "交流技術融合機 22"
+  },
+  {
+   "id": "enemy-iron-05",
+   "name": "敵対文明・鉄骸 05"
+  },
+  {
+   "id": "enemy-iron-29",
+   "name": "敵対文明・鉄骸 29"
+  },
+  {
+   "id": "enemy-crystal-06",
+   "name": "敵対文明・紫晶 06"
+  },
+  {
+   "id": "enemy-abyss-06",
+   "name": "敵対文明・深淵 06"
+  },
+  {
+   "id": "enemy-swarm-06",
+   "name": "敵対文明・群針 06"
+  },
+  {
+   "id": "enemy-null-06",
+   "name": "敵対文明・虚環 06"
+  }
+ ],
+ "rgb565_ok": true,
+ "samples": {
+  "now": [
+   "ally-00",
+   "ally-12",
+   "ally-20",
+   "ally-25",
+   "ally-29",
+   "ally-44",
+   "ally-55",
+   "ally-79",
+   "ally-99",
+   "enemy-20",
+   "enemy-25",
+   "enemy-29",
+   "enemy-14",
+   "enemy-44",
+   "enemy-79",
+   "enemy-99"
+  ],
+  "c": [
+   {
+    "id": "c-ua-scout",
+    "faction": "human-ally",
+    "cls": "偵察（二足）",
+    "tier": "量産",
+    "name": "偵察機"
+   },
+   {
+    "id": "c-ua-t0",
+    "faction": "human-ally",
+    "cls": "射撃（二足）",
+    "tier": "量産",
+    "name": "射撃機"
+   },
+   {
+    "id": "c-ua-t1",
+    "faction": "human-ally",
+    "cls": "射撃（二足）",
+    "tier": "精鋭",
+    "name": "射撃機・精鋭"
+   },
+   {
+    "id": "c-ua-t2",
+    "faction": "human-ally",
+    "cls": "射撃（二足）",
+    "tier": "指揮官",
+    "name": "射撃機・指揮官"
+   },
+   {
+    "id": "c-ua-tank",
+    "faction": "human-ally",
+    "cls": "戦車",
+    "tier": "量産",
+    "name": "主力戦車"
+   },
+   {
+    "id": "c-ua-air",
+    "faction": "human-ally",
+    "cls": "飛行",
+    "tier": "量産",
+    "name": "攻撃ヘリ"
+   },
+   {
+    "id": "c-ua-siege",
+    "faction": "human-ally",
+    "cls": "ボス級",
+    "tier": "指揮官",
+    "name": "重攻城機"
+   },
+   {
+    "id": "c-ue-t0",
+    "faction": "human-enemy",
+    "cls": "射撃（二足）",
+    "tier": "量産",
+    "name": "襲撃機"
+   },
+   {
+    "id": "c-ue-t1",
+    "faction": "human-enemy",
+    "cls": "射撃（二足）",
+    "tier": "精鋭",
+    "name": "襲撃機・精鋭"
+   },
+   {
+    "id": "c-ue-t2",
+    "faction": "human-enemy",
+    "cls": "射撃（二足）",
+    "tier": "指揮官",
+    "name": "襲撃機・指揮官"
+   },
+   {
+    "id": "c-ue-spider",
+    "faction": "human-enemy",
+    "cls": "多脚",
+    "tier": "量産",
+    "name": "多脚戦車"
+   },
+   {
+    "id": "c-ue-brute",
+    "faction": "human-enemy",
+    "cls": "ボス級",
+    "tier": "指揮官",
+    "name": "重装機"
+   },
+   {
+    "id": "c-wl",
+    "faction": "wildlife",
+    "cls": "生物",
+    "tier": "量産",
+    "name": "走竜"
+   },
+   {
+    "id": "c-pr",
+    "faction": "ally-prism",
+    "cls": "二足（浮遊）",
+    "tier": "量産",
+    "name": "光槍兵"
+   },
+   {
+    "id": "c-or",
+    "faction": "ally-orbit",
+    "cls": "浮遊",
+    "tier": "量産",
+    "name": "環砲"
+   },
+   {
+    "id": "c-vd",
+    "faction": "ally-verdant",
+    "cls": "四足",
+    "tier": "量産",
+    "name": "殻歩行機"
+   },
+   {
+    "id": "c-hy",
+    "faction": "hybrid",
+    "cls": "射撃（二足）",
+    "tier": "精鋭",
+    "name": "光晶砲搭載機"
+   },
+   {
+    "id": "c-ir",
+    "faction": "enemy-iron",
+    "cls": "戦車",
+    "tier": "量産",
+    "name": "掘削戦車"
+   },
+   {
+    "id": "c-cr",
+    "faction": "enemy-crystal",
+    "cls": "四足",
+    "tier": "量産",
+    "name": "晶棘"
+   },
+   {
+    "id": "c-ab",
+    "faction": "enemy-abyss",
+    "cls": "浮遊",
+    "tier": "量産",
+    "name": "漂う者"
+   },
+   {
+    "id": "c-sw",
+    "faction": "enemy-swarm",
+    "cls": "飛行",
+    "tier": "量産",
+    "name": "針蜂"
+   },
+   {
+    "id": "c-nu",
+    "faction": "enemy-null",
+    "cls": "浮遊",
+    "tier": "量産",
+    "name": "虚の鎌"
+   }
+  ],
+  "ab": [
+   {
+    "id": "ally-00",
+    "name": "A-00 偵察機",
+    "family": "偵察",
+    "tier": "量産"
+   },
+   {
+    "id": "ally-12",
+    "name": "A-12 防衛機",
+    "family": "防衛",
+    "tier": "量産"
+   },
+   {
+    "id": "ally-20",
+    "name": "A-20 射撃機",
+    "family": "射撃",
+    "tier": "量産"
+   },
+   {
+    "id": "ally-25",
+    "name": "A-25 射撃機",
+    "family": "射撃",
+    "tier": "精鋭"
+   },
+   {
+    "id": "ally-29",
+    "name": "A-29 射撃機",
+    "family": "射撃",
+    "tier": "指揮官"
+   },
+   {
+    "id": "ally-44",
+    "name": "A-44 戦車",
+    "family": "戦車",
+    "tier": "精鋭"
+   },
+   {
+    "id": "ally-55",
+    "name": "A-55 飛行機",
+    "family": "飛行",
+    "tier": "精鋭"
+   },
+   {
+    "id": "ally-79",
+    "name": "A-79 重装機",
+    "family": "重装",
+    "tier": "指揮官"
+   },
+   {
+    "id": "ally-99",
+    "name": "A-99 指揮機",
+    "family": "指揮",
+    "tier": "指揮官"
+   },
+   {
+    "id": "enemy-20",
+    "name": "E-20 射撃機",
+    "family": "射撃",
+    "tier": "量産"
+   },
+   {
+    "id": "enemy-25",
+    "name": "E-25 射撃機",
+    "family": "射撃",
+    "tier": "精鋭"
+   },
+   {
+    "id": "enemy-29",
+    "name": "E-29 射撃機",
+    "family": "射撃",
+    "tier": "指揮官"
+   },
+   {
+    "id": "enemy-14",
+    "name": "E-14 防衛機",
+    "family": "防衛",
+    "tier": "精鋭"
+   },
+   {
+    "id": "enemy-44",
+    "name": "E-44 戦車",
+    "family": "戦車",
+    "tier": "精鋭"
+   },
+   {
+    "id": "enemy-79",
+    "name": "E-79 重装機",
+    "family": "重装",
+    "tier": "指揮官"
+   },
+   {
+    "id": "enemy-99",
+    "name": "E-99 指揮機",
+    "family": "指揮",
+    "tier": "指揮官"
+   }
+  ]
+ }
+}

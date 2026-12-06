@@ -3,8 +3,12 @@ Reads original PNGs without changing the artwork. No dependencies beyond Pillow.
 """
 import base64
 import json
+import struct
 from pathlib import Path
+import sys
 from PIL import Image
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import art_set
 
 ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / 'assets/chaoshead-sprites'
@@ -23,7 +27,7 @@ ATTACKS = {
 units = []
 for side in ('ally', 'enemy'):
     for uid in range(100):
-        path = PACK / 'sprites' / side / f'{uid:02}.png'
+        path = art_set.sheet(f'{side}-{uid:02}', 'human-'+side, side, uid)      # redesigned sheet when the unit has one
         im = Image.open(path).convert('RGBA')
         # Normalize coordinates to face right, so every overlay uses the same rig.
         first = im.crop((0, 0, 48, 48))
@@ -66,7 +70,7 @@ if (expansion/'manifest.json').exists():
     organic_primary=['sword','ram','ram','beam','ram','ram','special','special','machinegun','strongest']
     for entry in entries:
         b=briefs[entry['faction']]
-        path=expansion/entry['sheet']
+        path=art_set.sheet(entry['key'],entry['faction'],b['side'],entry['id'])
         first=Image.open(path).convert('RGBA').crop((0,0,48,48))
         if b['side']=='enemy':first=first.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
         alpha=first.getchannel('A')
@@ -84,9 +88,13 @@ if (expansion/'manifest.json').exists():
             primary=organic_primary[family] if b['kind']=='organic' else ['beam','machinegun','sword','ram','special'][entry['id']%5],special='special',strongest='strongest',finisher='finisher',
             sockets=dict(weapon=socket(.88,.42) if b['kind']=='organic' else socket(.86,.56),shoulder=socket(.42,.40),rear=socket(.18,.57),core=socket(.5,.58)),bounds=[xmin,ymin,xmax,ymax],
             sheet='data:image/png;base64,'+base64.b64encode(path.read_bytes()).decode()))
+# Units drawn from the parts book carry exact sockets (weapon mount on the arm or turret).
+for u in units:
+    spec=art_set.authored(u['key'])
+    if spec:u['sockets']=spec['sockets']
 joint_path=ROOT/'runtime/joints.json'
 if joint_path.exists():
-    joint_data=json.loads(joint_path.read_text())['units']
+    joints=json.loads(joint_path.read_text());joint_data=joints['units']
     for u in units:u['rig']=joint_data[u['key']]
 data = dict(version=1, technologyDefinitions={'native':{'name':'固有技術','power':1,'armor':1,'range':1}, 'prism':{'name':'光晶技術','power':1.25,'armor':1.05,'range':1.2}, 'orbit':{'name':'環星技術','power':1.1,'armor':1.3,'range':1.05}, 'verdant':{'name':'翠脈技術','power':1.15,'armor':1.2,'range':1.1}}, factions=(json.loads((expansion/'briefs.json').read_text()) if (expansion/'briefs.json').exists() else []), attacks=ATTACKS, upgrades=[
     dict(level=0,name='標準機',parts=[]),
@@ -94,6 +102,7 @@ data = dict(version=1, technologyDefinitions={'native':{'name':'固有技術','p
     dict(level=2,name='重装強化',parts=['weapon_collar','shoulder_armor','backpack','reactor']),
     dict(level=3,name='最終改造',parts=['weapon_collar','shoulder_armor','backpack','reactor','wing','stabilizer'])
 ], units=units)
+data['motion']=joints['motion']
 data['bases']=[dict(side=side,levels=[
     dict(level=0,name='移動司令車',parts=['hull','turret'],actions=['move','artillery','hit']),
     dict(level=1,name='装甲・砲塔増設',parts=['hull','turret','armor'],actions=['move','artillery','hit']),
@@ -103,17 +112,25 @@ data['bases']=[dict(side=side,levels=[
 fortress_root=ROOT/'assets/fortresses'
 data['fortresses']=json.loads((fortress_root/'manifest.json').read_text())
 for b in data['fortresses']:
-    b['sheet']='data:image/png;base64,'+base64.b64encode((fortress_root/b['sheet']).read_bytes()).decode()
+    b['sheet']='data:image/png;base64,'+base64.b64encode(art_set.hull_sheet(b['key']).read_bytes()).decode()
 for base in data['bases']:
     base['levels'].append(dict(level=4,name='最終戦略改造',parts=['hull','turret','armor','missile','shield','reactor','main','hangar','capacitor','singularity'],actions=['move','artillery','missile','main','shield','deploy','hit','strongest','charged','blackhole']))
 data['environments']=[dict(key=k,parallaxSpeeds=[5,12,26],effects=e) for k,e in [('city','industrial skyline'),('desert','dunes'),('snow','snowflakes'),('volcano','lava seams')]]
 OUT.mkdir(exist_ok=True)
+if art_set.weapons_redesigned():
+    # Redesigned weapon overlay parts: RGBA pixels per key, drawn by weapon() instead of its own shapes.
+    art={}
+    for e in json.loads(art_set.weapons_json().read_text())['entries']:
+        raw=art_set.weapon_rgb(e['key']).read_bytes();rgba=bytearray()
+        for v in struct.unpack('<'+'H'*(len(raw)//2),raw):rgba+=bytes(((v>>11)*255//31,((v>>5)&63)*255//63,(v&31)*255//31,0 if v==0xf81f else 255))
+        art[e['key']]=[e['width'],e['height'],*e['pivot'],base64.b64encode(bytes(rgba)).decode()]
+    data['weaponArt']=art
 # JSON retains portable relative source paths instead of duplicated base64 data.
 profiles = json.loads(json.dumps(data))
 for u in profiles['units']:
-    u['sheet'] = (f'../assets/chaoshead-sprites/sprites/{u["side"]}/{u["id"]:02}.png' if u['faction'].startswith('human-') else f'../assets/expansion/{u["faction"]}/sprites/{u["id"]:02}.png')
+    u['sheet'] = art_set.relative_sheet(u['key'],u['faction'],u['side'],u['id'])
 for b in profiles['fortresses']:
-    b['sheet']=f'../assets/fortresses/{b["key"]}/hull.png'
+    b['sheet']='../'+art_set.hull_sheet(b['key']).relative_to(ROOT).as_posix()
 (OUT/'combat-profiles.json').write_text(json.dumps(profiles,ensure_ascii=False,indent=2)+'\n')
 html = (OUT/'template.html').read_text().replace('/*__DATA__*/', 'const DATA = '+json.dumps(data,ensure_ascii=False)+';')
 html = html.replace('/*__RENDERER__*/',(OUT/'joints.js').read_text()+'\n'+(OUT/'combat.js').read_text()+'\n'+(OUT/'fortress.js').read_text())

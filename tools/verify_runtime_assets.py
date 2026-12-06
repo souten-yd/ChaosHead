@@ -1,7 +1,9 @@
 """Cross-check preserved sources, joint rest poses, SD references and budgets."""
 from pathlib import Path
 from PIL import Image,ImageDraw
-import argparse,collections,hashlib,json,struct,zlib
+import argparse,collections,hashlib,json,struct,sys,zlib
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import art_set
 ROOT=Path(__file__).resolve().parents[1]
 p=argparse.ArgumentParser();p.add_argument('--sd',type=Path,default=ROOT/'.runtime/sd');a=p.parse_args();sd=a.sd.resolve()
 profiles=json.loads((ROOT/'runtime/catalog.json').read_text());manifest=json.loads((sd/'ChaosHead/manifest.json').read_text());records={(r['kind'],r['id']):r for r in manifest['records']}
@@ -39,16 +41,24 @@ def rig_rest(raw):
     assert moving>=1
     return result,parts
 
-contact=Image.new('RGB',(1000,math_height:=25*70),(9,18,29));draw=ImageDraw.Draw(contact);part_count=0
+contact=Image.new('RGB',(1000,math_height:=25*70),(9,18,29));draw=ImageDraw.Draw(contact);part_count=0;redesigned=0
 for i,u in enumerate(profiles['units']):
     entry=old[(u['side'],u['id'])] if u['faction'].startswith('human-') else expanded[u['key']]
     source=(ROOT/'assets/chaoshead-sprites'/entry['rgb']) if u['faction'].startswith('human-') else ROOT/'assets/expansion'/entry['rgb']
-    original=source.read_bytes();assert len(original)==36864 and hashlib.sha256(original).hexdigest()==entry['sha256']
-    png=Image.open((ROOT/'preview'/u['sheet']).resolve()).convert('RGBA');assert png.size==(384,48)
-    assert b''.join(struct.pack('<H',v) for v in [v for frame in range(8) for v in quantize(png.crop((frame*48,0,(frame+1)*48,48)))] )==original,u['key']+' PNG/RGB mismatch'
-    body=(sd/records[(1,u['runtimeKey'])]['path'].lstrip('/')).read_bytes();assert body==original
+    original=source.read_bytes();assert len(original)==36864 and hashlib.sha256(original).hexdigest()==entry['sha256'],u['key']+' original changed'
+    def sheet_bytes(path):
+        png=Image.open(path).convert('RGBA');assert png.size==(384,48)
+        return png,b''.join(struct.pack('<H',v) for v in [v for frame in range(8) for v in quantize(png.crop((frame*48,0,(frame+1)*48,48)))] )
+    # The preserved original sheet still matches its RGB565 file ...
+    assert sheet_bytes(art_set.original_sheet(u['faction'],u['side'],u['id']))[1]==original,u['key']+' original PNG/RGB mismatch'
+    # ... and the artwork in use (redesigned or original) is what the SD card carries.
+    new=art_set.redesigned(u['key']);active=art_set.rgb(u['key'],u['faction'],u['side'],u['id']).read_bytes();redesigned+=bool(new)
+    assert not new or hashlib.sha256(active).hexdigest()==new['sha256'],u['key']+' redesign manifest mismatch'
+    assert (ROOT/'preview'/u['sheet']).resolve()==art_set.sheet(u['key'],u['faction'],u['side'],u['id']).resolve(),u['key']+' profile points at another sheet'
+    png,packed=sheet_bytes((ROOT/'preview'/u['sheet']).resolve());assert packed==active,u['key']+' PNG/RGB mismatch'
+    body=(sd/records[(1,u['runtimeKey'])]['path'].lstrip('/')).read_bytes();assert body==active
     raw=(sd/records[(2,u['runtimeKey'])]['path'].lstrip('/')).read_bytes();rest,parts=rig_rest(raw);part_count+=parts
-    assert rest==list(struct.unpack('<2304H',body[:4608])),u['key']+' rest pose changed original pixels'
+    assert rest==list(struct.unpack('<2304H',body[:4608])),u['key']+' rest pose differs from the sheet'
     tile=png.crop((0,0,48,48));x=(i%20)*50;y=(i//20)*70;contact.paste(tile,(x,y),tile);draw.text((x+2,y+49),f'{u["runtimeKey"]:04x}',fill='#9dd3df')
 for r in records.values():
     file=sd/r['path'].lstrip('/');raw=file.read_bytes();assert len(raw)==r['bytes'];assert zlib.crc32(raw)==r['crc'];assert hashlib.sha256(raw).hexdigest()==r['sha256'];assert '..' not in r['path']
@@ -75,5 +85,5 @@ for stage in profiles['stages']:
 # Every enemy is reachable through the external 100-stage lineups or boss pool.
 reached={key for s in profiles['stages'] for key in s[7][:s[1]]}|{s[8] for s in profiles['stages']}
 assert reached=={u['runtimeKey'] for u in profiles['units'] if u['side']=='enemy'}
-result=dict(units=500,preservedPngSheets=500,preservedRgbFiles=500,jointParts=part_count,poses=35,restPosePixelExact=True,sdRecords=len(records),allChecksums=True,allEnemiesReferenced=True,stagePlans=plans,worstPlanBytes=max_bytes,maxCacheEntries=max_items,imageBudgetBytes=4*1024*1024,sfxBytes=sum(r['bytes'] for r in records.values() if r['kind']==9),hardwarePerformance='NOT TESTED')
-(ROOT/'evidence/runtime-assets.json').write_text(json.dumps(result,indent=2)+'\n');contact.save(ROOT/'evidence/joint-rest-500.png');print('Verified 500 unchanged originals and articulated rest poses;',part_count,'moving components;',max_bytes,'bytes worst tested stage image plan')
+result=dict(units=500,preservedPngSheets=500,preservedRgbFiles=500,redesignedUnits=redesigned,originalUnitsInUse=500-redesigned,jointParts=part_count,poses=35,restPosePixelExact=True,sdRecords=len(records),allChecksums=True,allEnemiesReferenced=True,stagePlans=plans,worstPlanBytes=max_bytes,maxCacheEntries=max_items,imageBudgetBytes=4*1024*1024,sfxBytes=sum(r['bytes'] for r in records.values() if r['kind']==9),hardwarePerformance='NOT TESTED')
+(ROOT/'evidence/runtime-assets.json').write_text(json.dumps(result,indent=2)+'\n');contact.save(ROOT/'evidence/joint-rest-500.png');print('Verified 500 unchanged originals,',redesigned,'redesigned units in use and articulated rest poses;',part_count,'moving components;',max_bytes,'bytes worst tested stage image plan')

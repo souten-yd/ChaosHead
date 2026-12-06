@@ -1,0 +1,30 @@
+"""配布物の整合: ZIP の中身が、リポジトリの生成物（ブラウザ版・wasm・目録・版）と一致しているか。
+目的: 生成物を作り直したのに dist/ を作り直し忘れる、版や catalogCrc がずれる、を CI で捕まえる（Phase 2 の配布の要件）。"""
+import hashlib, json, re, unittest, zipfile
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+DIST = ROOT / 'dist'
+def sha(b): return hashlib.sha256(b).hexdigest()
+
+@unittest.skipUnless((DIST / 'chaoshead-browser-game.zip').exists(), 'dist not built')
+class DistConsistency(unittest.TestCase):
+    def test_browser_zip_matches_repository(self):
+        with zipfile.ZipFile(DIST / 'chaoshead-browser-game.zip') as z:
+            for name in ('game/index.html', 'game/core.wasm'):
+                self.assertEqual(sha(z.read(name)), sha((ROOT / name).read_bytes()), f'{name} in the ZIP is stale: run tools/build_playable_packs.py')
+    def test_sd_zip_manifest_matches_catalog(self):
+        crc = json.loads((ROOT / 'runtime/catalog.json').read_text())['catalogCrc']
+        header = re.search(r'kCatalogCrc=(\d+)u', (ROOT / 'runtime/generated/Catalog.h').read_text()).group(1)
+        self.assertEqual(int(header), crc)
+        with zipfile.ZipFile(DIST / 'chaoshead-cores3-sd.zip') as z:
+            manifest = json.loads(z.read('ChaosHead/manifest.json'))
+            self.assertEqual(manifest.get('catalogCrc'), crc, 'SD pack built from another catalog')
+            app = json.loads(z.read('apps/chaoshead/app.json'))
+            self.assertEqual(app['sha256'], sha(z.read('apps/chaoshead/app.bin')))
+    def test_versions_agree(self):
+        version = re.search(r'CHAOS_VERSION\s+"([^"]+)"', (ROOT / 'ChaosHead/Version.h').read_text()).group(1)
+        with zipfile.ZipFile(DIST / 'chaoshead-cores3-sd.zip') as z:
+            self.assertEqual(json.loads(z.read('apps/chaoshead/app.json'))['version'], version)
+        self.assertIn(version, (ROOT / 'README.md').read_text(), 'README does not state the firmware version')
+
+if __name__ == '__main__': unittest.main()
