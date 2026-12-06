@@ -18,7 +18,7 @@ KNOTS = {
     'spawnEveryMs': {1: 3200, 25: 2700, 50: 2300, 75: 1900, 100: 1600},
     'baseHp': {1: 700, 25: 1300, 50: 2200, 75: 3400, 100: 5000},
     'income': {1: 16, 100: 20},
-    'reward': {1: 60, 100: 180},
+    'reward': {1: 55, 100: 115},
     # boss = line-up member at this position (0 = cheapest .. 1 = dearest), lifted by this fraction of the faction roster
     'bossPos': {1: 0.0, 50: 0.5, 100: 1.0},
     'bossLift': {1: 0.0, 100: 0.1},
@@ -27,6 +27,9 @@ KNOTS = {
 
 # Stage 1 is the tutorial and must be won by the autopilot with any one-slot change of the starting deck (tests/runtime_core_test.cpp).
 STAGE_OVERRIDES = {1: {'spawnEveryMs': 4000, 'baseHp': 600, 'reward': 100}}
+# Hand swaps of line-up members between two stages of the same faction (stage a gives `ka`, stage b gives `kb`); every enemy still appears somewhere.
+# 36/29: the dear leftover enemy-42 made stage 36 battles last ~105-130 s (the others 40-90 s); swapping it with the cheap enemy-01 brings both stages into range.
+LINEUP_SWAPS = [(36, 'enemy-42', 29, 'enemy-01')]
 TIER_EXPONENT = 0.6  # < 1: the line-up tier climbs fast early and flattens
 
 
@@ -100,6 +103,9 @@ def main():
     path = ROOT / 'runtime/stages.json'
     data = json.loads(path.read_text())
     lineups = build_lineups(data['stages'], units, price)
+    for a, ka, b, kb in LINEUP_SWAPS:
+        la, lb = lineups[a][0], lineups[b][0]
+        la[la.index(ka)], lb[lb.index(kb)] = kb, ka
     for s in data['stages']:
         n = s['id']
         s['enemyKeys'] = lineups[n][0]

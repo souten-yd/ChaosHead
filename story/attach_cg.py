@@ -24,7 +24,7 @@ for stage in range(1,101):
  else:cg=44 if stage<96 else 45 if stage<99 else 46
  path=f'cg/{cg:03}.png'
  if (ROOT/path).exists():refs[f'{stage}:before']=path
-for key,index in [('0:opening',0),('10:victory',5),('20:victory',14),('30:victory',17),('70:after',41),('100:after',47)]:
+for key,index in [('0:opening',0),('10:victory',5),('20:victory',14),('30:victory',17),('70:after',41),('100:victory',46),('100:after',47)]:
  path=f'cg/{index:03}.png'
  if (ROOT/path).exists() and (key=='0:opening' or campaign[int(key.split(':')[0])-1]['scenes'].get(key.split(':')[1])):refs[key]=path
 assign=json.loads((ROOT/'cg_assign.json').read_text()) if (ROOT/'cg_assign.json').exists() else {'scenes':{}}

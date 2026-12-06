@@ -18,7 +18,6 @@ import release  # noqa: E402
 import cg_catalog  # noqa: E402
 
 ROOT = release.ROOT
-CHARON_STAGES = {int(n) for n in re.findall(r'stage==(\d+)', re.search(r'charonEncounter\(uint16_t stage\)\{([^}]*)\}', (ROOT / 'runtime/StoryBoss.h').read_text()).group(1))}
 TRIGGERS = ['before', 'start', 'important', 'boss', 'victory', 'defeat', 'after', 'retreat']
 SHIPPED_TRIGGERS = ('before', 'start', 'important', 'victory', 'defeat', 'after')
 STAGE_KEYS = {'stage', 'title', 'objective', 'incident', 'foreshadow', 'scenes'}
@@ -31,6 +30,15 @@ OPTION_VALUES = {
     'eye': ['normal', 'half', 'closed'],
 }
 FREE_OPTIONS = {'reading', 'duration', 'skippable', 'cg', 'sfx', 'bgm', 'voice', 'background'}
+# Stages where CHARON enters as the boss (read from runtime/StoryBoss.h, the C++ that spawns it),
+# so a CHARON stage without a regular boss still has its "boss" moment.
+def charon_stages(root):
+    import re
+    text = (root / 'runtime/StoryBoss.h').read_text()
+    m = re.search(r'charonEncounter\(uint16_t stage\)\{return ([^;]*);', text)
+    return {int(n) for n in re.findall(r'stage==(\d+)', m.group(1))} if m else set()
+
+
 LONG_LINE = 120  # characters; about three lines in the game's text box at PC width
 
 
@@ -109,6 +117,7 @@ def check_sources(root=ROOT):
             if not isinstance(data, dict) or data.get('author') != release.REWRITE_AUTHOR:
                 errors.append(f'{path.name}: rewrite chapter must carry "author": "{release.REWRITE_AUTHOR}"')
 
+    charon = charon_stages(root)
     for number, rows in release.chapter_sources(root).items():
         expected = set(release.chapter_stages(number))
         ships = number in shipped
@@ -142,13 +151,12 @@ def check_sources(root=ROOT):
                 for trigger in SHIPPED_TRIGGERS:
                     if not scenes.get(trigger):
                         errors.append(f'{label}: released stage has no "{trigger}" scene')
-                # Charon (runtime/StoryBoss.h) enters as a boss even on a stage without bossPercent,
+                # Charon enters as a boss even on a stage without bossPercent,
                 # and leaves with a "retreat" event on every encounter except the last.
-                charon = stage in CHARON_STAGES
-                boss = bool(stages[stage - 1].get('bossPercent')) or charon
-                if charon and stage != max(CHARON_STAGES) and not scenes.get('retreat'):
+                boss = bool(stages[stage - 1].get('bossPercent')) or stage in charon
+                if stage in charon and stage != max(charon) and not scenes.get('retreat'):
                     errors.append(f'{label}: Charon stage has no "retreat" scene')
-                if not charon and scenes.get('retreat'):
+                if stage not in charon and scenes.get('retreat'):
                     errors.append(f'{label}: "retreat" scene on a stage without Charon')
                 if boss and not scenes.get('boss'):
                     errors.append(f'{label}: boss stage has no "boss" scene')

@@ -3,7 +3,7 @@
    → text box (name plate, text, continue mark) → controls. Production notes only appear with
    {debug:true} (Story Lab default), never in the game. */
 (function(){'use strict';
-const TRIGGER_LABELS={before:'出撃前',start:'作戦開始',important:'戦況',boss:'大型機接近',victory:'作戦成功',defeat:'作戦失敗',after:'帰投',retreat:'敵機離脱',opening:'オープニング'};
+const TRIGGER_LABELS={before:'出撃前',start:'作戦開始',important:'戦況',boss:'大型機接近',victory:'作戦成功',defeat:'作戦失敗',after:'帰投',retreat:'敵機離脱',opening:'オープニング',transit:'航行中・船内'};
 const CHAPTER_DIGITS='〇一二三四五六七八九十';
 function chapterLabel(n){return '第'+(n<=10?CHAPTER_DIGITS[n]:n)+'章'}
 window.ChaosDialogueUI=class {

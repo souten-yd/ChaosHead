@@ -23,6 +23,11 @@ for stage in campaign:
   if lines:scenes.append(dict(id=(stage['stage']-1)*8+index,stage=stage['stage'],trigger=trigger,lines=lines,status=stage.get('scriptStatus','draft')))
 if opening and cgrefs.get('0:opening'):opening[0]['cg']=cgrefs['0:opening']
 if opening:scenes.append(dict(id=800,stage=0,trigger='opening',lines=opening,status='authored-unreviewed'))
+transit=release.transit_source(ROOT)  # codex: story/navigation/transit.json, rewrite: story/rewrite/transit.json
+for scene in transit:
+ lines=[dict(line) for line in scene['lines']]
+ if scene.get('cg'):lines[0]['cg']=scene['cg']
+ scenes.append(dict(id=scene['id'],stage=scene['stage'],trigger='transit',lines=lines,status='authored-unreviewed'))
 scenes.sort(key=lambda s:s['id'])
 for scene in scenes:
  slots=[None,None];previous=1
@@ -37,7 +42,7 @@ for scene in scenes:
  out.append('};')
 out.append('inline const Scene scenes[]={')
 for s in scenes:
- trigger=TRIGGERS.index(s['trigger']) if s['trigger'] in TRIGGERS else 8
+ trigger=TRIGGERS.index(s['trigger']) if s['trigger'] in TRIGGERS else 10 if s['trigger']=='transit' else 8
  out.append('{%d,%d,Trigger(%d),lines%d,%d},'%(s['id'],s['stage'],trigger,s['id'],len(s['lines'])))
 out+=['};','inline const Scene*find(uint16_t id){for(const auto&s:scenes)if(s.id==id)return &s;return nullptr;}','inline const char*names[]={'+','.join(json.dumps(c['name'],ensure_ascii=False) for c in chars)+'};','inline const char*characterIds[]={'+','.join(json.dumps(c['id']) for c in chars)+'};','}}']
 (ROOT/'runtime/StoryData.h').write_text('\n'.join(out)+'\n')
@@ -56,7 +61,16 @@ navigation=json.loads((S/'navigation/galaxy.json').read_text());nav_images={}
 for key in ['interstellar','shuttle']:
  path=S/'navigation/sprites'/f'{key}.png'
  if path.exists():nav_images[key]='data:image/png;base64,'+base64.b64encode(path.read_bytes()).decode()
-data=dict(**({'titleCall':title_call} if title_call else {}),navigation=navigation,navImages=nav_images,charon='data:image/png;base64,'+charon if charon else None,portraitStates=portrait_states,cgs=cgs,wasm=base64.b64encode((ROOT/'game/core.wasm').read_bytes()).decode(),version=1,title='CHAOS HEAD — ASHEN HORIZON',characters=chars,campaign=campaign,scenes=scenes,portraits=art,artworkStatus='Base portraits only; animation layers pending',scriptStatus='Mixed authored and templated draft; see each stage status')
+data=dict(**({'titleCall':title_call} if title_call else {}),navigation=navigation,navImages=nav_images,charon='data:image/png;base64,'+charon if charon else None,portraitStates=portrait_states,cgs=cgs,wasm=base64.b64encode((ROOT/'game/core.wasm').read_bytes()).decode(),version=1,title='CHAOS HEAD — ASHEN HORIZON',characters=chars,campaign=campaign,scenes=scenes,portraits=art,artworkStatus='Base portraits only; animation layers pending',scriptStatus='All 100 stages authored; editorial review pending' if all(stage.get('scriptStatus')=='authored-unreviewed' for stage in campaign) else 'Mixed authored and templated draft; see each stage status')
+expansion=S/'expansion'
+expansion_manifest=expansion/'manifest.json'
+if expansion_manifest.is_file():
+ records=json.loads(expansion_manifest.read_text())['records']
+ expansion_art={record['id']:'data:image/png;base64,'+base64.b64encode((expansion/record['path']).read_bytes()).decode()
+                for record in records if record['format']=='rgba-png'}
+ data['expansionCharacters']=[dict(character,portraitImage=expansion_art[character['id']])
+                              for character in json.loads((expansion/'characters.json').read_text())
+                              if character['id'] in expansion_art]
 (S/'bundle.js').write_text('window.ChaosStoryData='+json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+';\n')
 print(f'{len(scenes)} scenes compiled; {len(art)} actual base portraits; draft status retained')
 

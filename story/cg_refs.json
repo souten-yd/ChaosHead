@@ -102,5 +102,8 @@
   "0:opening": "cg/000.png",
   "10:victory": "cg/005.png",
   "20:victory": "cg/014.png",
-  "30:victory": "cg/017.png"
+  "30:victory": "cg/017.png",
+  "70:after": "cg/041.png",
+  "100:victory": "cg/046.png",
+  "100:after": "cg/047.png"
 }

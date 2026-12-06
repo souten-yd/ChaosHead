@@ -111,23 +111,72 @@ footer{padding:16px 0;font-size:11px;color:var(--muted)}
 #titleCall{max-width:none;width:min(680px,94vw);padding:44px 24px 30px;border-color:#9c8461;background:radial-gradient(#221d16,#07090c);font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif;cursor:pointer;text-align:center}
 #titleCall small{color:var(--muted);letter-spacing:.3em;font-size:12px}#titleCall h2{font-size:clamp(30px,7vw,52px);letter-spacing:.24em;margin:12px 0 4px;color:#f3e2c2}#titleCall p{color:#b9c4cd;margin:6px 0 0;font-size:14px}#titleCall p.sub{color:var(--amber);letter-spacing:.32em;font-size:clamp(14px,2.6vw,18px)}#titleCall p.ja{color:#f3e2c2;font-size:clamp(20px,4vw,28px);letter-spacing:.3em;margin:14px 0 10px}#titleCall p.small{font-size:11px;color:var(--muted);margin-top:22px}
 #chapterCard.end h2{color:var(--cyan)}#chapterCard h2+p{font-size:clamp(18px,3.4vw,22px);color:#f3e2c2;letter-spacing:.12em}#chapterCard p.small{font-size:11px;color:var(--muted);margin-top:18px}
+/* Title (ASHEN HORIZON): the entrance. Slow light, ash particles, low brightness. Logic: runtime/Title.h (shared with CoreS3). */
+#title{position:fixed;inset:0;z-index:40;background:#030508;color:var(--ink);overflow:hidden;font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif;user-select:none}
+#title[hidden]{display:none}
+#titleSky{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#title .veil{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 62%,transparent 0 30%,#030508c0 78%),linear-gradient(#030508 0,transparent 22%,transparent 70%,#030508e6 100%);pointer-events:none}
+#title .stack{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:24px;text-align:center}
+#title .mark{font:600 11px/1 var(--mono);letter-spacing:.5em;color:#8f7a52;opacity:0;animation:tIn 2.4s .3s ease forwards}
+#title h1{font:700 clamp(30px,7.4vw,76px)/1.05 var(--mono);letter-spacing:.22em;margin:.32em 0 .12em;padding-left:.22em;color:#e9dcc0;text-shadow:0 0 18px #c9934a55,0 0 2px #fff6;opacity:0;animation:tLogo 3.2s .6s cubic-bezier(.2,.6,.2,1) forwards}
+#title h1 b{color:#f2c98a;font-weight:700}
+#title .ja{font-size:clamp(15px,2.6vw,22px);letter-spacing:.9em;padding-left:.9em;color:#b9a888;opacity:0;animation:tIn 2.4s 1.6s ease forwards}
+#title .rule{width:min(520px,70vw);height:1px;margin:22px 0 26px;background:linear-gradient(90deg,transparent,#c9934a 30%,#f6dfb0 50%,#c9934a 70%,transparent);opacity:0;animation:tRule 2.6s 1.2s ease forwards}
+#title .menu{display:flex;flex-direction:column;gap:10px;width:min(320px,82vw);opacity:0;animation:tIn 1.4s 2.4s ease forwards}
+#title .menu button{font:600 15px/1 inherit;font-family:inherit;letter-spacing:.42em;padding:15px 12px 15px calc(12px + .42em);background:#0b1016cc;border:1px solid #3a3226;color:#cdbf9f;clip-path:var(--notch);transition:background .25s,border-color .25s,color .25s}
+#title .menu button small{display:block;margin-top:6px;font:11px/1.2 var(--mono);letter-spacing:.08em;color:#8a8070}
+#title .menu button.cursor,#title .menu button:hover:not(:disabled){background:#2a2114e6;border-color:#d9a95a;color:#fbe7c0}
+#title .menu button:disabled{opacity:.35}
+#title .menu button.cursor::before{content:"";position:absolute;left:-14px;top:50%;width:6px;height:6px;margin-top:-3px;background:#f2c14e;box-shadow:0 0 8px #f2c14e;animation:tBlink 1.6s infinite}
+#title .press{margin-top:24px;font:12px/1 var(--mono);letter-spacing:.3em;color:#9b8c70;opacity:0;animation:tIn 1s 2.6s forwards,tBlink 2.4s 3.6s infinite}
+#title .panel2{width:min(420px,90vw);background:#0a0f15ee;border:1px solid #6b5a41;padding:20px 18px;text-align:left;clip-path:var(--notch)}
+#title .panel2 h2{font-size:14px;letter-spacing:.3em;color:#f2c98a;margin:0 0 12px}
+#title .panel2 p{color:#c4bba8;font-size:13px;line-height:1.7}
+#title .panel2 .row{margin-top:14px}
+#title .panel2 button{font-family:inherit;letter-spacing:.12em}
+#title .foot{position:absolute;left:0;right:0;bottom:12px;font:10px/1.4 var(--mono);letter-spacing:.16em;color:#5f5a50;text-align:center;pointer-events:none}
+@keyframes tIn{to{opacity:1}}
+@keyframes tLogo{0%{opacity:0;letter-spacing:.6em;filter:blur(6px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;letter-spacing:.22em}}
+@keyframes tRule{0%{opacity:0;transform:scaleX(.1)}100%{opacity:1;transform:scaleX(1)}}
+@keyframes tBlink{50%{opacity:.35}}
+#title.calm *{animation-duration:.01s!important;animation-delay:0s!important}
+@media(prefers-reduced-motion:reduce){#title *{animation-duration:.01s!important;animation-delay:0s!important}}
+@media(max-width:600px){#title .mark{letter-spacing:.24em;font-size:10px}#title .stack{justify-content:flex-start;padding-top:18vh}}
+@media(pointer:coarse){#title .press{display:none}}
+@media(max-height:560px){#title .rule{margin:12px 0 14px}#title .menu button{padding:11px 12px}}
+
+/* ---------- feel: cues, result badges, reduced motion ---------- */
+.bar i#bossMark{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:#ffd27a;box-shadow:0 0 5px #ffd27a;z-index:2;pointer-events:none}
+#alarm{position:absolute;inset:0;pointer-events:none;z-index:3;box-shadow:inset 0 0 0 0 #ff2e1f00;opacity:0}
+#alarm.on{animation:alarm 2.4s ease-out 1 both}@keyframes alarm{0%,40%,80%{box-shadow:inset 0 0 38px 10px #ff2e1fcc;opacity:1}20%,60%,100%{box-shadow:inset 0 0 6px 1px #ff2e1f55;opacity:.55}100%{opacity:0}}
+#resultBadges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 0}#resultBadges:empty{display:none}
+#resultBadges span{border:1px solid var(--amber);color:var(--amber);padding:2px 10px;letter-spacing:.1em;font-size:12px}
+#resultBadges span.rank{font-size:20px;font-weight:700;border-color:var(--cyan);color:var(--cyan);padding:0 14px}#resultBadges span.rank.S{color:#ffd27a;border-color:#ffd27a}
+#resultBadges span.first{background:#2a2410}
+#hangarStatus:empty{display:none}
+.hint{color:var(--green);letter-spacing:.04em;margin:8px 0}
+dialog button.primary{font-weight:700}
+.brief dd .first{color:var(--amber);margin-left:6px;font-size:10px;border:1px solid var(--amber);padding:0 4px}
+@media(prefers-reduced-motion:reduce){#alarm.on{animation:none;box-shadow:inset 0 0 18px 4px #ff2e1faa;opacity:.8}.bar.hurt,.deploy.pulse{animation:none}}
 </style>
-<main><header><div><div class="eyebrow">MOBILE FORTRESS SIEGE / 500 UNITS</div><h1>CHAOS <b>HEAD</b></h1></div><div style="text-align:right"><a href="../preview/poses.html">ポーズ一覧</a> · <a href="../preview/index.html">機体ラボ</a> · <a href="../preview/audio.html">サウンドラボ</a><br><small id="saveState">ローカルセーブ</small> · <span id="loading" role="status">戦闘システムと素材を読み込み中…</span></div></header>
-<section class="panel" id="battle"><div class="hud"><div class="gauge"><small><span>自軍要塞</span><span id="ownHP"></span></small><div class="bar" id="ownGauge"><span id="ownBar"></span></div></div><div class="core"><div id="resource">E 180</div><div id="hudStage" class="small">STAGE 01 / 00:00</div></div><div class="gauge enemy"><small><span>敵拠点</span><span id="enemyHP"></span></small><div class="bar" id="enemyGauge"><span id="enemyBar"></span></div></div></div>
-<div class="arena-wrap"><canvas id="arena" width="1000" height="260" tabindex="0" aria-label="横スクロール戦場。左右キーまたはドラッグで視点移動。数字1から0で出撃。"></canvas><div class="intro" id="intro"><div><h2>拠点を選び、10 機で出撃。</h2><p>カードで出撃 → 前線を押し上げる → 敵拠点を破壊。<br>AUTO 出撃も使えます。演習では最終兵装をすぐ試せます。</p></div></div></div>
+<section id="title" hidden aria-label="タイトル"><canvas id="titleSky" width="480" height="270" aria-hidden="true"></canvas><div class="veil"></div><div class="stack" id="titleStack"></div><div class="foot" id="titleFoot"></div></section>
+<main><header><div><div class="eyebrow">MOBILE FORTRESS SIEGE / 500 UNITS</div><h1>CHAOS <b>HEAD</b></h1></div><div style="text-align:right"><a href="#" id="toTitle">タイトル</a> · <a href="../preview/poses.html">ポーズ一覧</a> · <a href="../preview/index.html">機体ラボ</a> · <a href="../preview/audio.html">サウンドラボ</a><br><small id="saveState">ローカルセーブ</small> · <span id="loading" role="status">戦闘システムと素材を読み込み中…</span></div></header>
+<div id="hangarStatus" class="status" role="status"></div>
+<section class="panel hide" id="battle"><div class="hud"><div class="gauge"><small><span>自軍要塞</span><span id="ownHP"></span></small><div class="bar" id="ownGauge"><span id="ownBar"></span></div></div><div class="core"><div id="resource">E 180</div><div id="hudStage" class="small">STAGE 01 / 00:00</div></div><div class="gauge enemy"><small><span>敵拠点</span><span id="enemyHP"></span></small><div class="bar" id="enemyGauge"><span id="enemyBar"></span><i id="bossMark" class="hide" title="大型機の出現ライン"></i></div></div></div>
+<div class="arena-wrap"><div id="alarm" aria-hidden="true"></div><canvas id="arena" width="1000" height="260" tabindex="0" aria-label="横スクロール戦場。左右キーまたはドラッグで視点移動。数字1から0で出撃。"></canvas><div class="intro" id="intro"><div><h2>拠点を選び、10 機で出撃。</h2><p>カードで出撃 → 前線を押し上げる → 敵拠点を破壊。<br>AUTO 出撃も使えます。演習では最終兵装をすぐ試せます。</p></div></div></div>
 <div class="toolbar"><button id="pause" disabled>一時停止</button><button id="auto" disabled>AUTO 出撃 OFF</button><button id="boost" disabled>収入強化 / E100</button><button id="retreat" disabled>帰還</button><span class="spacer"></span><button id="panLeft" aria-label="視点を左へ">◀</button><button id="follow" class="active">前線に追従</button><button id="panRight" aria-label="視点を右へ">▶</button><button id="sound">音 ON</button></div>
 <div class="decks" id="deployments"></div><div class="abilities" id="abilities"></div><progress id="charge" max="7500" value="0" aria-label="必殺技進行"></progress><div id="status" class="status" role="status"></div><small id="battleInfo">出撃キー：1〜9・0 / 視点：← → / 一時停止：P</small></section>
 <section class="hangar" id="hangar"><div class="col">
 <div class="panel"><div class="eyebrow">OPERATION</div><h2>作戦選択</h2><div class="row"><label>作戦<select id="stage"></select></label><div class="pager"><button id="opsPrev" aria-label="前の作戦群">◀</button><span id="opsPage" class="small"></span><button id="opsNext" aria-label="次の作戦群">▶</button></div></div>
 <div id="storyBrief" class="story-brief" hidden></div><div class="ops" id="ops"></div><div class="brief"><dl id="brief"></dl><div id="lineup" aria-label="敵編成"></div></div>
-<div class="row" style="margin-top:10px"><button id="continueStory" class="primary" hidden>続きから</button><button id="start" class="primary" disabled>作戦開始</button><label><input id="storyMode" type="checkbox" checked>ストーリー</label><button id="storyOpening">オープニング／回想</button><button id="practice" class="gold" disabled>演習 / 最終装備</button></div><p class="small">演習は第 5 作戦・ボスあり・報酬なし。セーブを変更せず最終兵装を試せます。</p></div>
+<div class="row" style="margin-top:10px"><button id="continueStory" class="primary" hidden>続きから</button><button id="start" class="primary" disabled>作戦開始</button><label><input id="storyMode" type="checkbox" checked>ストーリー</label><button id="storyOpening">オープニング／回想</button><button id="storyEnding" hidden>エンディング／回想</button><button id="practice" class="gold" disabled>演習 / 最終装備</button></div><p class="small">演習は第 5 作戦・ボスあり・報酬なし。セーブを変更せず最終兵装を試せます。</p></div>
 <div class="panel"><div class="eyebrow">MOBILE FORTRESS</div><h2>移動要塞</h2><div class="row"><label>移動要塞<select id="fortress"></select></label><div><span class="credits" id="credits">CR 0</span></div></div>
 <div class="bay"><canvas id="bay" width="360" height="130"></canvas></div><p id="fortressInfo"></p><div class="row"><button id="baseUpgrade">要塞改造</button></div>
 <h2 style="margin-top:14px">文明との技術交流</h2><div id="research" class="tech"></div><label>適用する外観技術<select id="technology"><option value="0">光晶</option><option value="1">環星</option><option value="2">翠脈</option></select></label><p class="small">光晶：攻撃・射程 / 環星：装甲 / 翠脈：機動。交流を進めると全味方機に反映されます。</p></div></div>
 <div class="col"><div class="panel"><div class="eyebrow">TEN-UNIT DECK</div><h2>デッキ編成・個別改造</h2><div id="deckslots" class="deckslots"></div>
 <div class="unit"><canvas id="showcase" width="180" height="150"></canvas><div><p id="selectedSlot" style="color:var(--ink)"></p><div class="stats" id="unitStats"></div><label>装備兵装<select id="weapon"><option value="255">固有兵装</option><option value="0">ビーム</option><option value="1">マシンガン</option><option value="2">ソード</option><option value="3">体当たり</option><option value="4">特殊兵装</option><option value="5">最強武器</option><option value="6">必殺技</option></select></label><div id="partUpgrades" class="upgrades"></div></div></div>
 <details id="rosterPanel" style="margin-top:10px"><summary>機体を選ぶ / 味方 200 種類</summary><label>系統<select id="faction"><option value="all">全味方</option></select></label><div id="roster" class="roster"></div><div class="row pager" style="margin-top:8px"><button id="previousRoster">前へ</button><span id="rosterPage" class="small"></span><button id="nextRoster">次へ</button></div></details></div></div></section>
-<dialog id="result"><div class="eyebrow">OPERATION RESULT</div><h2 id="resultTitle"></h2><p id="resultText"></p><div id="resultStats"></div><div class="row"><button id="nextStage" class="primary">次の作戦</button><button id="backHangar">格納庫へ</button></div></dialog>
+<dialog id="result"><div class="eyebrow">OPERATION RESULT</div><h2 id="resultTitle"></h2><p id="resultText"></p><div id="resultBadges"></div><div id="resultStats"></div><p id="resultHint" class="hint hide"></p><div class="row"><button id="nextStage" class="primary">次の作戦</button><button id="backHangar">格納庫へ</button></div></dialog>
 <footer>ブラウザ版と CoreS3 版は同じ C++ 戦闘ロジックを使用。画像・音源はオリジナル素材です。セーブはこのブラウザに保存され、CoreS3 の既存セーブとは別です。関節リグは元画像のピクセルから作った派生物で、全ポーズを自動検査しています。</footer></main>
 <script src="../preview/audio/audio-engine.js"></script><script>
 /*__GAME_DATA__*/
@@ -135,5 +184,7 @@ footer{padding:16px 0;font-size:11px;color:var(--muted)}
 /*__STORY_DATA__*/
 /*__STORY_UI__*/
 /*__NAV_UI__*/
+/*__ARC_RIG__*/
 /*__GAME_APP__*/
+/*__GAME_TITLE__*/
 </script></html>

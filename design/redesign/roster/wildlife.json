@@ -1,0 +1,5 @@
+[
+ {"id":"wildlife-stoneshovel","name":"イワスキ","faction":"wildlife","role":"乾燥地の群れを先導する掘削生物","silhouette":"前傾した砂岩の甲殻、幅広い鼻先、地面を押す短い六脚","motionPlan":"前脚を踏ん張って頭部を下げる砂掘り、甲殻を傾けて仲間を守る姿勢"},
+ {"id":"wildlife-reedstrider","name":"アシバネ","faction":"wildlife","role":"湿地の高速遊撃生物","silhouette":"細長い逆関節の二脚、カマキリ状の頭、背後に伸びる釣り合い尾","motionPlan":"踵を沈めてから跳ぶ、尾で姿勢を戻す、着地の一拍だけ背を下げる"},
+ {"id":"wildlife-ribbonray","name":"アカヒラ","faction":"wildlife","role":"渓谷の気流を渡る飛行生物","silhouette":"脚を持たず、横に広い薄い皮膜と鋭い尾が風を受ける","motionPlan":"翼膜の波を前から後へ伝える滑空、片翼をすぼめて横滑り、谷へ急降下"}
+]

@@ -1,0 +1,5 @@
+[
+  {"id":"iron-talusrigger","name":"タルス・リガー","faction":"enemy-iron","role":"回収・障害物処理","silhouette":"低い六脚、車輪付きの足、長い折り畳み式回収腕","motionPlan":"車輪巡航、脚を開く段差越え、支持脚を固定して回収腕を展開"},
+  {"id":"orbit-mantascout","name":"マンタ・スカウト","faction":"ally-orbit","role":"空中測量・前方偵察","silhouette":"扁平な翼胴、折り翼、傾く推進環と収納脚","motionPlan":"脚を畳んで離陸、翼を開いて高速巡航、翼を立てて制動後に着地"},
+  {"id":"prism-arcindex","name":"アーク・インデックス","faction":"ally-prism","role":"観測・信号中継","silhouette":"浮遊する非対称の弧と、中心核の周りの結晶片","motionPlan":"結晶片の位相をずらす浮遊移動、測定前の収束、妨害を受けた際の分散と復帰"}
+]
