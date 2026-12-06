@@ -10100,47 +10100,121 @@
   {
     "stage": 71,
     "chapter": "群体の意志",
-    "title": "群体の意志：偵察",
-    "objective": "群体との停戦を成立させる",
+    "title": "灯の返事は三つ",
+    "objective": "ハイヴの降下誘導塔を人類軍の封鎖から解放する。",
     "scenes": {
       "before": [
         {
+          "speaker": "f0_3",
+          "text": "同じ星の下にいたって、ここまで来ないと隣の惑星はこんなに大きく見えないんだな。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_2",
+          "text": "降りる時はカイトで三十秒に一度は計器を見ろ。見とれるのは地面に着いてからでいい。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f10_1",
+          "text": "誘導の灯は三組。私が今見せるのは、地上基地へ続く一組だ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_6",
+          "text": "残りは帰投灯と軍用の止まれ信号。同じ色なのに拍が違う。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f10_1",
+          "text": "隊の命令通りなら帰投させた。だが私は、帰った艇が先で撃たれるのを見た。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
           "speaker": "f0_0",
-          "text": "偵察作戦だ。群体との停戦を成立させる。",
-          "expression": "neutral"
+          "text": "分かった。見た者の誘導を採る。間違っていれば、お前を一人で責めるつもりはない。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f10_1",
+          "text": "地表基地を廃渠へ回した。鉄扉から奥には人がいる。人類軍に扉を閉じさせるな。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f1_0",
-          "text": "命令書には避難民の名前など載っていない。",
-          "expression": "anger"
+          "speaker": "f0_7",
+          "text": "見えたぞ。こっちの着陸を最後にしろ。あとは敵の着地点を変えてやる。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f0_6",
+          "text": "退避灯が複製されています。一秒ずつ遅れて、次の塔へ。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
-        },
-        {
-          "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "speaker": "f10_1",
+          "text": "私の灯は一つで足りる。あなたの名前を呼ばない灯は、追わないでくれ。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
-          "speaker": "f0_6",
-          "text": "作戦区域を確保。次の座標を送ります。",
-          "expression": "neutral"
+          "speaker": "f0_3",
+          "text": "ハイヴの基地は床に灯があるんだ。これなら転びそうな時に助かる。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_0",
-          "text": "負傷者を収容しろ。先へ進む。"
+          "speaker": "f10_1",
+          "text": "消すこともできる。他の隊員は同じ明るさが好きだが、私は暗い方が眠れる。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_6",
+          "text": "先導記録にはあなたの違う灯も残したい。許可してもらえますか。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f10_1",
+          "text": "どうぞ。今日の私を、明日も唯一正しい灯にしなければ。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
-          "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "speaker": "f10_1",
+          "text": "廃渠が見つかった。灯は私が切る。沖側へ戻ってくれ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_3",
+          "text": "戻るけど、次もあなたに聞くから。別の灯が正しいふりをしても。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f10_1",
+          "text": "降下路が空いた。次は熱を覚えている幼生の群れへ向かえ。軍の排熱も、生き物の道に落ちる。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -10155,52 +10229,128 @@
       "enemy-90",
       "enemy-79"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "群体の中で別々の誘導灯を出した個体が、敵の偽装を見分ける。",
+    "foreshadow": "全員が同じ返事をしないことで、帰還口の観測網を守れる。"
   },
   {
     "stage": 72,
     "chapter": "群体の意志",
-    "title": "群体の意志：接触",
-    "objective": "群体との停戦を成立させる",
+    "title": "冷たいところを歩く",
+    "objective": "原生生物と幼生の棲み分けを守りながら、排熱の時系列を採取する。",
     "scenes": {
       "before": [
         {
+          "speaker": "f2_3",
+          "text": "〈岩が熱い日、子は冷たい割れ目を選んだ。だが別の子は温かい側で眠る〉",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f10_2",
+          "text": "一斉に北へ逃げたという報告は誤っている。暖かさの違いを、幼生の体が分けていた。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_6",
+          "text": "逃げた向きより、どこが先に温かくなったかが欲しいんです。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_5",
+          "text": "調べる前に両方の群れの出口を見つけよう。片方の住み方を誤りとして扱えば、観測まで狂う。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_3",
+          "text": "冷えた穴の上に基地を駐めたら、俺が運転手を降ろすよ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
           "speaker": "f0_1",
-          "text": "接触作戦だ。群体との停戦を成立させる。",
-          "expression": "neutral"
+          "text": "なら行きは歩いて測りましょう。戻る時には、どこを通ってはいけないか分かります。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f2_3",
+          "text": "〈近い足は冷たい道に慣れぬ。横へ通す。前に立つな〉",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f2_1",
-          "text": "地の底が泣いている。鉄の足音を止めろ。",
-          "expression": "anger"
+          "speaker": "f0_3",
+          "text": "誘導灯を足元へ。群れを追い払うんじゃなく、先に道を見せる。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f10_2",
+          "text": "最初の温度上昇は、カロン離脱の三分前。向こう側で扉が開く準備をしていた。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
-        },
-        {
-          "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "speaker": "f0_6",
+          "text": "次は動いた機体を待たなくても、開き始めた側を観測できます。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
-          "speaker": "f0_6",
-          "text": "作戦区域を確保。次の座標を送ります。",
-          "expression": "neutral"
+          "speaker": "f2_3",
+          "text": "〈二つの群れを分けた。冷たい道にも、温かい巣にも帰れた〉",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_0",
-          "text": "負傷者を収容しろ。先へ進む。"
+          "speaker": "f0_5",
+          "text": "観測器も壊さず置けた。ここはもう足跡を増やさないで帰ろう。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f10_2",
+          "text": "私の答えは役に立ったか。全員同時に北へ逃げた方が、書類は簡単だった。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_6",
+          "text": "違ってよかったです。私たちは、逃げた相手の時刻表を書き直せます。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
-          "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "speaker": "f2_3",
+          "text": "〈冷たい道へ鉄が来た。温かい巣も空かぬ。足を退けよ〉",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_3",
+          "text": "下がる。調査に来て、こっちが新しい熱源になったら駄目だ。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f0_6",
+          "text": "観測器の時計が足りません。アイアンの時刻部品を追加できれば、三分を別地点でも測れます。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -10215,52 +10365,128 @@
       "wildlife-40",
       "wildlife-47"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "カロンの離脱熱は生息域を暖め、複数の群れの進路を変えていた。",
+    "foreshadow": "排熱はカロンの行き先だけでなく、帰還口の準備時刻も示す。"
   },
   {
     "stage": 73,
     "chapter": "群体の意志",
-    "title": "群体の意志：救出",
-    "objective": "群体との停戦を成立させる",
+    "title": "貸借表の余白",
+    "objective": "アイアンの補給路を回復し、独立した観測時計を搬入する。",
     "scenes": {
       "before": [
         {
+          "speaker": "f7_3",
+          "text": "中央経由なら時計がすぐ買えます。代金の代わりに、観測網を先に貸せとの条件です。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f10_3",
+          "text": "私はハイブ。契約を持ち回る係だ。私が明日いなくなっても、返せと要求できる形にしてほしい。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
           "speaker": "f0_2",
-          "text": "救出作戦だ。群体との停戦を成立させる。",
-          "expression": "neutral"
+          "text": "レンが起こした図面だと、船ごとの部品で時計を三つ組める。借りるのは空いた工作台だけ。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f7_2",
-          "text": "炉を止めれば街が凍る。お前たちに責任が取れるか。",
-          "expression": "anger"
+          "speaker": "f6_1",
+          "text": "貸します。うちの最初の量産品が時計だなんて、グレッグには予定が狂っただろうけど。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
+          "speaker": "f0_2",
+          "text": "予定が合ったことなんてねえ。不具合が出たら売り手に電話する。出ろよ。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "speaker": "f0_1",
+          "text": "補給路を開きます。契約は基地へ戻ってから、相手を増やして書きましょう。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f7_3",
+          "text": "旧契約の回収機が搬送台を止めた。今回は取り戻すのでなく、新しい受取人へ届ける。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_7",
+          "text": "じゃあ受取印は最後だ。護送する奴は荷下ろしの腕まで残せよ。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f10_3",
+          "text": "観測網の一部が撤回を出した。最初の時計は別の殻へ回していいか。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_1",
+          "text": "もちろんです。なくなった一台分の穴も、公開した計画に反映します。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
-          "speaker": "f0_6",
-          "text": "作戦区域を確保。次の座標を送ります。",
-          "expression": "neutral"
+          "speaker": "f7_3",
+          "text": "三台検収。一台は保守用に群体へ直接引き渡す。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_0",
-          "text": "負傷者を収容しろ。先へ進む。"
+          "speaker": "f6_1",
+          "text": "保守の窓口も書いた。今度は借りた側が修理していいってこともな。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f10_3",
+          "text": "受け取った。約束が一枚限りのものでなければ、私が席を外せる。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_2",
+          "text": "そりゃ良かった。時計を持って走る奴まで、予定表の部品になっちゃかなわねえ。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
-          "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "speaker": "f7_3",
+          "text": "荷を止められました。次は台数を絞って、別の組合と分担します。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_2",
+          "text": "組み立て方はもう向こうにある。時計を一箱守る仕事に戻る必要はねえ。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f10_3",
+          "text": "晶洞の反射面を借りて三台の時計を試す。揃えずに並べて比べられる場所だ。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -10275,52 +10501,128 @@
       "enemy-iron-28",
       "enemy-iron-19"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "一括契約の解除を機に、修理班が現地で供給を引き受ける。",
+    "foreshadow": "自治契約が緊急物資の代替経路にもなる。"
   },
   {
     "stage": 74,
     "chapter": "群体の意志",
-    "title": "群体の意志：補給",
-    "objective": "群体との停戦を成立させる",
+    "title": "誰の時刻にも揃えない",
+    "objective": "晶洞の反射場を確保し、時計を別々の原器で校正する。",
     "scenes": {
       "before": [
         {
-          "speaker": "f0_3",
-          "text": "補給作戦だ。群体との停戦を成立させる。",
-          "expression": "neutral"
+          "speaker": "f8_2",
+          "text": "時計を同じ値にそろえれば検収は早い。だがどの器がずれたか、後から分からなくなる。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f8_3",
-          "text": "結晶に刻まれた記憶を、お前たちは兵器と呼ぶ。",
-          "expression": "anger"
+          "speaker": "f4_2",
+          "text": "今日はずれを保存する。反射光が二回戻るぶんも、誤差として捨てないでくれ。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
+          "speaker": "f10_2",
+          "text": "ハイヴで聞いた声は、命令と反響が同時に来たようだった。光もそう見えるか。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_6",
+          "text": "反射面が一つしか見えていなければ、同じ光が二つの場所から出たように見えます。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f8_2",
+          "text": "反射面を守るために測定を止めろと、晶洞の守備隊が来る。光が通る間だけ頼みたい。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "text": "了解。壊れた反射面を測っても正解にはならない。撃つ方向を選べ。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f4_2",
+          "text": "測定開始。光が帰るまで、こちらの時計には触らない。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_4",
+          "text": "私が足音を揃えなくても怒らない？　守備隊と同じところに立ちたくないの。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f0_6",
+          "text": "本来の命令波に反響が一つ。発信はヌルの原器でも、許可は別の鍵から付け足されています。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f10_2",
+          "text": "ヌルが届けたことと、ヌルが命じたことは違うのだな。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
+          "speaker": "f8_2",
+          "text": "反射面は残った。ずれを刻んだまま公開する。次の観測者は、我々のずれも検査してよい。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f4_2",
+          "text": "ありがとう。いつか向こうの誤差を測る仕事も手伝ってくれ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
           "speaker": "f0_6",
-          "text": "作戦区域を確保。次の座標を送ります。",
-          "expression": "neutral"
+          "text": "次に調べるのは深層からハイヴへ抜ける伝送境界。片方だけでは反響を切り分けられません。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "負傷者を収容しろ。先へ進む。"
+          "text": "話が複雑になってきたが、やることは一つだ。届いた声で、話した奴を勝手に決めない。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
-          "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "speaker": "f8_2",
+          "text": "反射面が動いた。このまま計算すれば、犯人に見える方を作れる。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_6",
+          "text": "もうそれはしません。この試験の値は捨てずに、採用しないと書きます。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f4_2",
+          "text": "深層との次の測定は、船が見えない低い位置でやる。そこで同じ波が聞こえれば、わざと聞かせた音じゃない。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -10335,52 +10637,142 @@
       "enemy-crystal-26",
       "enemy-crystal-28"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "反射場でカロンの帰還準備が単一の発信元に見える理由を突き止める。",
+    "foreshadow": "ヌルの中継原器は発信の主と命令の発令者を区別できる。"
   },
   {
     "stage": 75,
     "chapter": "群体の意志",
-    "title": "群体の意志：交渉",
-    "objective": "群体との停戦を成立させる",
+    "title": "向こう側からも聞く",
+    "objective": "深層の現地観測所を防衛し、帰還口の方位を双方向から測る。",
     "scenes": {
       "before": [
         {
-          "speaker": "f0_4",
-          "text": "交渉作戦だ。群体との停戦を成立させる。",
-          "expression": "neutral"
+          "speaker": "f9_4",
+          "text": "アビスの弁は今も手動で運転している。夜番が増えたが、命令も待たずに暮らせている。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_7",
+          "text": "回ってるなら礼を言いに寄りたい。ここから先の観測は任せられるか。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f9_4",
-          "text": "重力の傷はまだ閉じていない。",
-          "expression": "anger"
+          "text": "任せてくれ。だが観測拠点を我々の管制に組み込めと、巡察の司令が言っている。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
+          "speaker": "f10_3",
+          "text": "両方から抜けられる契約で借ります。アビスの湾を運転した時と同じです。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_1",
+          "text": "記録を二か所に置きます。違う値が出たら、統合する前に読み合わせを。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "text": "守るのは両側の席だ。意見が割れるたびに撃ち合わずに済むように。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f9_4",
+          "text": "巡察の識別が出た。ここは住民と群体の観測席だ。どちらにも入るな。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_7",
+          "text": "話を聞かない相手を外へ出す。聞き直しに来た奴なら、後で席に座らせよう。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f0_6",
+          "text": "ハイヴ側で受信。そちらから見える方向と合わせます。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f9_4",
+          "text": "こちらも受信。方位が交わる先はエレボス。ヌルの旧中央領だ。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "boss": [
+        {
+          "speaker": "f9_4",
+          "text": "巡察の旗艦から、観測盤の提出命令。断るのは今日が初めてだ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_1",
+          "text": "拒否を受信。私たちが受け取った時刻も送ります。あとは守ります。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
-          "speaker": "f0_6",
-          "text": "作戦区域を確保。次の座標を送ります。",
-          "expression": "neutral"
+          "speaker": "f9_4",
+          "text": "拒否は取り消さなかった。港の弁を動かした時と同じだな。最初だけ手が震えた。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_0",
-          "text": "負傷者を収容しろ。先へ進む。"
+          "speaker": "f0_7",
+          "text": "手が震えても押せたんなら上出来だ。次の夜番では、その押し方を教えてやれ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f10_3",
+          "text": "方位の写しは次の代表へ引き継ぐ。次の代表自身が公表を拒んでも、ここの写しは撤回しない。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_6",
+          "text": "そして、場所を特定しただけでは終わりません。向こうの原器で命令を出した鍵を検査します。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
+          "speaker": "f9_4",
+          "text": "観測盤の電源が落ちた。独立弁の非常電源へつなぐな、住民の方へ残せ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
           "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "text": "撤収します。次に戻る時も、観測が暮らしより先にはなりません。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f10_3",
+          "text": "旧中央領へ行く前に、ハイヴでも観測網を誰のものとするか決めねば。守備群が、同じ声でなければ信用できぬと言っている。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -10395,7 +10787,9 @@
       "enemy-abyss-28",
       "enemy-abyss-26"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "アビスの分離運用が続いていると判明し、観測に住民の協力が加わる。",
+    "foreshadow": "帰還口の座標はヌル旧中央領へ続いている。"
   },
   {
     "stage": 76,
