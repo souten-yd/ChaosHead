@@ -39,7 +39,8 @@ for name in ('chaoshead-browser-game.zip','chaoshead-cores3-sd.zip'):
 with zipfile.ZipFile(dist/'chaoshead-story-portraits.zip','w',zipfile.ZIP_DEFLATED) as z:
  for folder in ('art','portraits','boss','navigation','docs','evidence'):
   for p in sorted((ROOT/'story'/folder).rglob('*')):
-   if p.is_file() and not p.is_relative_to(ROOT/'story/art/cg'):z.write(p,p.relative_to(ROOT))
+   # story/evidence/motion は動きの検査の記録（GIF・コマ・数値）。配布の包みには入れない
+   if p.is_file() and not p.is_relative_to(ROOT/'story/art/cg') and not p.is_relative_to(ROOT/'story/evidence/motion'):z.write(p,p.relative_to(ROOT))
  for name in ('README.md','PROGRESS.md','characters.json','campaign.json','scenes.json','portrait_manifest.json','portrait_availability.json','charon_manifest.json','build_charon.py','build_portraits.py','build_story.py','install_sd.py','index.html','bundle.js','dialogue_ui.js','portrait_runtime.js'):
   p=ROOT/'story'/name;z.write(p,p.relative_to(ROOT))
 with zipfile.ZipFile(dist/'chaoshead-story-cg.zip','w',zipfile.ZIP_DEFLATED) as z:

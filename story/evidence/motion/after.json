@@ -1,0 +1,194 @@
+{
+ "label": "after",
+ "url": "game/index.html",
+ "journeys": {
+  "opening-ground": {
+   "steady": {
+    "frames": 153,
+    "phases": [
+     1,
+     11
+    ],
+    "summary": {},
+    "issues": []
+   },
+   "slow": {
+    "frames": 82,
+    "phases": [
+     1,
+     11
+    ],
+    "summary": {},
+    "issues": []
+   },
+   "jitter": {
+    "frames": 43,
+    "phases": [
+     1,
+     11
+    ],
+    "summary": {},
+    "issues": []
+   },
+   "gap": {
+    "frames": 154,
+    "phases": [
+     1,
+     11
+    ],
+    "summary": {},
+    "issues": []
+   }
+  },
+  "planet-cruise": {
+   "steady": {
+    "frames": 653,
+    "phases": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "summary": {},
+    "issues": []
+   },
+   "slow": {
+    "frames": 337,
+    "phases": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "summary": {},
+    "issues": []
+   },
+   "jitter": {
+    "frames": 176,
+    "phases": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "summary": {},
+    "issues": []
+   },
+   "gap": {
+    "frames": 649,
+    "phases": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "summary": {},
+    "issues": []
+   }
+  },
+  "star-jump": {
+   "steady": {
+    "frames": 748,
+    "phases": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "summary": {},
+    "issues": []
+   },
+   "slow": {
+    "frames": 385,
+    "phases": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "summary": {},
+    "issues": []
+   },
+   "jitter": {
+    "frames": 206,
+    "phases": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "summary": {},
+    "issues": []
+   },
+   "gap": {
+    "frames": 743,
+    "phases": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "summary": {},
+    "issues": []
+   }
+  }
+ },
+ "opening": {
+  "samples": 180,
+  "lines": 12,
+  "portraitMoves": []
+ },
+ "errors": []
+}
