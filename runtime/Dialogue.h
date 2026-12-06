@@ -1,7 +1,7 @@
 #pragma once
 #include "Types.h"
 namespace chaos { namespace story {
-enum class Trigger:uint8_t {Before,Start,Important,Boss,Victory,Defeat,After,Retreat,Opening,Ending};
+enum class Trigger:uint8_t {Before,Start,Important,Boss,Victory,Defeat,After,Retreat,Opening,Ending,Transit};
 struct Line {uint8_t speaker,direction,expression,pose,position;const char*text;const char*reading;uint16_t durationMs;bool skippable;uint8_t cg=255;};
 struct Scene {uint16_t id,stage;Trigger trigger;const Line*lines;uint16_t count;};
 constexpr size_t kStoryBits=816;

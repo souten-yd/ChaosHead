@@ -167,7 +167,7 @@ dialog button.primary{font-weight:700}
 <section class="hangar" id="hangar"><div class="col">
 <div class="panel"><div class="eyebrow">OPERATION</div><h2>作戦選択</h2><div class="row"><label>作戦<select id="stage"></select></label><div class="pager"><button id="opsPrev" aria-label="前の作戦群">◀</button><span id="opsPage" class="small"></span><button id="opsNext" aria-label="次の作戦群">▶</button></div></div>
 <div id="storyBrief" class="story-brief" hidden></div><div class="ops" id="ops"></div><div class="brief"><dl id="brief"></dl><div id="lineup" aria-label="敵編成"></div></div>
-<div class="row" style="margin-top:10px"><button id="continueStory" class="primary" hidden>続きから</button><button id="start" class="primary" disabled>作戦開始</button><label><input id="storyMode" type="checkbox" checked>ストーリー</label><button id="storyOpening">オープニング／回想</button><button id="practice" class="gold" disabled>演習 / 最終装備</button></div><p class="small">演習は第 5 作戦・ボスあり・報酬なし。セーブを変更せず最終兵装を試せます。</p></div>
+<div class="row" style="margin-top:10px"><button id="continueStory" class="primary" hidden>続きから</button><button id="start" class="primary" disabled>作戦開始</button><label><input id="storyMode" type="checkbox" checked>ストーリー</label><button id="storyOpening">オープニング／回想</button><button id="storyEnding" hidden>エンディング／回想</button><button id="practice" class="gold" disabled>演習 / 最終装備</button></div><p class="small">演習は第 5 作戦・ボスあり・報酬なし。セーブを変更せず最終兵装を試せます。</p></div>
 <div class="panel"><div class="eyebrow">MOBILE FORTRESS</div><h2>移動要塞</h2><div class="row"><label>移動要塞<select id="fortress"></select></label><div><span class="credits" id="credits">CR 0</span></div></div>
 <div class="bay"><canvas id="bay" width="360" height="130"></canvas></div><p id="fortressInfo"></p><div class="row"><button id="baseUpgrade">要塞改造</button></div>
 <h2 style="margin-top:14px">文明との技術交流</h2><div id="research" class="tech"></div><label>適用する外観技術<select id="technology"><option value="0">光晶</option><option value="1">環星</option><option value="2">翠脈</option></select></label><p class="small">光晶：攻撃・射程 / 環星：装甲 / 翠脈：機動。交流を進めると全味方機に反映されます。</p></div></div>
@@ -182,6 +182,7 @@ dialog button.primary{font-weight:700}
 /*__STORY_DATA__*/
 /*__STORY_UI__*/
 /*__NAV_UI__*/
+/*__ARC_RIG__*/
 /*__GAME_APP__*/
 /*__GAME_TITLE__*/
 </script></html>
