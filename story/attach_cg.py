@@ -1,0 +1,21 @@
+"""Map actual event pictures to scenes; never register missing pictures."""
+import json
+from pathlib import Path
+ROOT=Path(__file__).resolve().parent
+campaign=json.loads((ROOT/'campaign.json').read_text());refs={};base=[1,12,8,9,10,11,3,6,12,2,7,10,11,19,6,12,8,9,10,11,16,16,12,8,18,10,15,16,6,13]
+for stage in range(1,101):
+ if stage<=30:cg=base[stage-1]
+ elif stage<=40:cg=18+(stage-31)%6
+ elif stage<=50:cg=24+(stage-41)%6
+ elif stage<=60:cg=30+(stage-51)%6
+ elif stage<=70:cg=[36,37,36,33,3,36,37,38,39,40][stage-61]
+ elif stage<=80:cg=42+(stage-71)%3
+ elif stage<=90:cg=45 if stage>85 else 36
+ else:cg=44 if stage<96 else 45 if stage<99 else 46
+ path=f'cg/{cg:03}.png'
+ if (ROOT/path).exists():refs[f'{stage}:before']=path
+for key,index in [('0:opening',0),('10:victory',5),('20:victory',14),('30:victory',17),('70:after',41),('100:after',47)]:
+ path=f'cg/{index:03}.png'
+ if (ROOT/path).exists() and (key=='0:opening' or campaign[int(key.split(':')[0])-1]['scenes'].get(key.split(':')[1])):refs[key]=path
+(ROOT/'cg_refs.json').write_text(json.dumps(refs,ensure_ascii=False,indent=2)+'\n')
+print(f'{len(refs)} scene references to actual CG')

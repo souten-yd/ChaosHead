@@ -25,7 +25,7 @@ void storyNext(){dialogue.next();}
 int storySkip(){return dialogue.skip();}
 void storyCancel(){dialogue.cancel();}
 void storyAuto(int enabled){narrative.autoMode=enabled?1:0;story::seal(narrative);}
-int storyMetric(int field){switch(field){case 0:return dialogue.active();case 1:return dialogue.index();case 2:return dialogue.visibleBytes();case 3:return dialogue.mouth();case 4:return dialogue.eye();case 5:return dialogue.completeText();case 6:return narrative.autoMode;default:return 0;}}
+int storyMetric(int field){switch(field){case 0:return dialogue.active();case 1:return dialogue.index();case 2:return dialogue.visibleBytes();case 3:return dialogue.mouth();case 4:return dialogue.eye();case 5:return dialogue.completeText();case 6:return narrative.autoMode;case 7:return dialogue.cg();default:return 0;}}
 void initialize(){saved=defaultSave();game.start(saved,kStages[0],17);}
 uint32_t saveAddress(){return (uintptr_t)&saved;}uint32_t saveBytes(){return sizeof saved;}
 int restoreSave(){if(validDeck(saved))return 1;saved=defaultSave();return 0;}
@@ -34,13 +34,14 @@ int chooseFortress(int type){return type>=0&&type<10&&setFortress(saved,type);}i
 void chooseTech(int tech){if(tech>=0&&tech<3){saved.activeTech=tech;sealSave(saved);}}
 int startStage(int id,int training){if(id<1||id>100||!training&&id>saved.unlocked)return 0;SaveData session=saved;practice=training;if(practice){session.baseLevel=4;session.fortressLevels[session.fortress]=4;for(size_t i=0;i<10;i++)session.armor[i]=session.frame[i]=session.weaponLevel[i]=3;sealSave(session);}int ok=game.start(session,kStages[id-1],17+id*971);if(ok&&practice)game.energy=9999;game.autoMode=false;return ok;}
 void tick(int dt){if(dt<0)return;game.update(dt);if(!practice)game.claimReward(saved);}
+void storyBattle(int enabled){game.storyMode=!practice&&enabled;}
 int deploy(int slot){return slot>=0&&game.deploy(slot);}int boost(){return game.boost();}int activate(int type){return type>=0&&type<5&&game.activate(BaseAbility(type));}void toggleAuto(){game.autoMode=!game.autoMode;}
 float metric(int i){switch(i){case 0:return game.ownHp;case 1:return game.enemyHp;case 2:return game.energy;case 3:return game.incomeLevel;case 4:return game.elapsed;case 5:return game.done;case 6:return game.won;case 7:return game.abilityActive;case 8:return int(game.ability);case 9:return game.abilityElapsed();case 10:return game.abilityCooldown;case 11:return game.shieldMs;case 12:return game.settings.baseLevel;case 13:return game.stage.id;case 14:return game.settings.fortress;case 15:return game.stage.fortress;case 16:return game.stage.fortressLevel;case 17:return game.salvage;case 18:return game.activeCount();case 19:return game.autoMode;case 20:return game.stage.baseHp;case 21:return game.stage.background;case 22:return game.stage.faction;case 23:return game.abilityTarget;case 24:return game.settings.activeTech;case 25:return game.settings.technology[game.settings.activeTech];case 26:return game.ownMaxHp;default:return 0;}}
 int deployError(){return int(game.lastDeployError);}
 int sideUnits(int side){return side==0||side==1?int(game.sideUnits(side)):0;}
 uint32_t battleStat(int i){const auto&s=game.stats;switch(i){case 0:return s.deployed;case 1:return s.lost;case 2:return s.kills;case 3:return s.bossKills;case 4:return s.spentEnergy;case 5:return s.earnedEnergy;case 6:return s.boosts;case 7:return s.abilities;case 8:return s.blockedEnemySpawns;case 9:return s.blockedDeploys;case 10:return s.whiffs;case 11:return s.retargets;case 12:return s.peakUnits;default:return 0;}}
 int deckCooldown(int slot){return slot>=0&&slot<10?game.deckCooldown[slot]:0;}
-uint32_t unitAddress(){for(size_t i=0;i<64;i++){auto&u=game.units[i];view[i]={u.used,uint32_t(u.used?kUnits[u.catalogIndex].key:kNoKey),u.catalogIndex,u.side,u.attack,uint32_t(u.animation.state),u.animation.pose(),u.animation.localFrame(),u.animation.elapsed,u.boss,u.slot,u.armor,u.frame,u.weaponLevel,u.x,u.hp,u.maxHp,u.targetX,u.cooldown,u.flash};}return (uintptr_t)view;}
+uint32_t unitAddress(){for(size_t i=0;i<64;i++){auto&u=game.units[i];view[i]={u.used,uint32_t(u.used?combatUnit(u.catalogIndex).key:kNoKey),u.catalogIndex,u.side,u.attack,uint32_t(u.animation.state),u.animation.pose(),u.animation.localFrame(),u.animation.elapsed,u.boss,u.slot,u.armor,u.frame,u.weaponLevel,u.x,u.hp,u.maxHp,u.targetX,u.cooldown,u.flash};}return (uintptr_t)view;}
 int drainEvents(){int n=0;Event e;while(n<64&&game.popEvent(e)){events[n++]={uint32_t(e.type),e.key,e.attack,e.side,e.x,e.value};}return n;}uint32_t eventAddress(){return (uintptr_t)events;}
 uint32_t projectileAddress(){for(size_t i=0;i<24;i++){auto&p=game.projectiles[i];projectiles[i]={p.used,p.x,p.targetX,p.remaining,p.side,p.attack};}return (uintptr_t)projectiles;}
 }

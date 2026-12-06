@@ -993,7 +993,7 @@
         {
           "speaker": "f1_3",
           "text": "食糧四十七名分です。兵員分は別に。数字の向こうにも、暮らしがありますから。",
-          "expression": "neutral",
+          "expression": "smile",
           "pose": "normal"
         },
         {
@@ -1065,7 +1065,7 @@
         {
           "speaker": "f1_3",
           "text": "本物かどうかは、明日も調べてくださって結構です。",
-          "expression": "neutral",
+          "expression": "smile",
           "pose": "normal"
         },
         {
@@ -2181,7 +2181,7 @@
         {
           "speaker": "f1_3",
           "text": "私を疑っているのですね。結構です。疑える相手がいるのは、良いことですから。",
-          "expression": "neutral",
+          "expression": "smile",
           "pose": "normal"
         },
         {
@@ -2743,7 +2743,7 @@
         {
           "speaker": "f1_3",
           "text": "手続きが複雑ですね。私が代理人になれば、互換性の問題は解消できます。",
-          "expression": "neutral",
+          "expression": "smile",
           "pose": "normal"
         },
         {
@@ -2892,47 +2892,121 @@
   {
     "stage": 21,
     "chapter": "緑の侵食",
-    "title": "緑の侵食：偵察",
-    "objective": "生態圏を横断する",
+    "title": "緑に返された患者",
+    "objective": "旧生体研究所の防衛系を止め、治療記録を保護する。",
     "scenes": {
       "before": [
         {
-          "speaker": "f0_0",
-          "text": "偵察作戦だ。生態圏を横断する。",
-          "expression": "neutral"
+          "speaker": "f0_8",
+          "text": "この研究所は救命用だった。少なくとも、私が設計に関わった時は。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f11_0",
-          "text": "旧命令を実行中。例外申請を拒否する。",
-          "expression": "anger"
+          "speaker": "f0_1",
+          "text": "関わった、とは。昨夜からその言葉を避けていますね。",
+          "expression": "neutral",
+          "pose": "normal"
         },
+        {
+          "speaker": "f11_2",
+          "text": "安全運転を継続中。拒否回答は誤入力として除去する。患者の生存を最優先とする。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_5",
+          "text": "患者が嫌だと言った理由を、機械が勝手に病名へ変えるな。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f5_3",
+          "text": "嫌だと言えた患者は、まだよかった。私の同胞には、人間の言葉を持たぬまま接続された者もいる。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "まず扉を開ける。ソフィア、説明は中で聞く。知識を隠すために、患者を待たせないでくれ。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
         {
           "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
+          "text": "治療用ポンプには触らないで。防衛認証だけを切り離す。切り離せるように、作ったはずなの。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "speaker": "f0_1",
+          "text": "設計図を信じる前に、実物を確認します。間違いがあれば、その場で言ってください。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f5_3",
+          "text": "私はセージ。移植を断った記録がある。この装置に、今も異常個体として残る名だ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_6",
+          "text": "あなたの言葉を、正常な回答として記録し直します。治療の成否とは、別の欄に。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
-          "speaker": "f0_6",
-          "text": "作戦区域を確保。次の座標を送ります。",
-          "expression": "neutral"
+          "speaker": "f11_2",
+          "text": "防衛認証を分離。治療系は継続可能。強制接続の必要性、証明不能。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_0",
-          "text": "負傷者を収容しろ。先へ進む。"
+          "speaker": "f0_5",
+          "text": "それなら医者を呼べる。機械を止めたからって、患者まで見捨てたわけじゃない。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_8",
+          "text": "拒否を受け付ける回路が、後から迂回されている。私の設計が正しかった、とは言わない。迂回できるまま渡した。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f5_3",
+          "text": "今は、その迂回を戻して。謝罪を受け取るかは、患者が退院してから決める。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
-          "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "speaker": "f0_5",
+          "text": "呼吸器が不安定だ。攻撃を止めろ。患者の方が先に負ける。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "撤退経路を確保して治療班だけ残す。作戦を、医療の敵にするな。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f5_3",
+          "text": "生体部品の搬出記録が北の軍倉庫にある。人間の補給票なら、あなたたちも読めるでしょう。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -2947,52 +3021,128 @@
       "enemy-null-13",
       "enemy-null-15"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "救命処置の拒否回答が装置の故障として処理されていた。",
+    "foreshadow": "強制的な救命が、支配の道具へ変わる。"
   },
   {
     "stage": 22,
     "chapter": "緑の侵食",
-    "title": "緑の侵食：接触",
-    "objective": "生態圏を横断する",
+    "title": "返却できない臓器",
+    "objective": "人類軍の生体部品倉庫で、徴用された治療資材を確保する。",
     "scenes": {
       "before": [
         {
-          "speaker": "f0_1",
-          "text": "接触作戦だ。生態圏を横断する。",
-          "expression": "neutral"
+          "speaker": "f1_2",
+          "text": "倉庫を奪っても、患者の契約は変わらない。軍へ返却するまでは、軍属として扱われる。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f1_1",
-          "text": "命令書には避難民の名前など載っていない。",
-          "expression": "anger"
+          "speaker": "f0_5",
+          "text": "返却？　腎臓を返した患者が、どうやって帰ると思ってる。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
+          "speaker": "f1_2",
+          "text": "私は発行していない。発注番号を整理しただけだ。……整理しただけで、名前が部品になった。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_4",
+          "text": "補給局は、銃と人の区別をしない時だけ仕事が速いのね。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f5_3",
+          "text": "契約した時、私は痛みで字を読めなかった。読めなかった私が悪い、という条件まである。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "text": "資材は患者へ渡す。契約の原本も取る。救った後で、取り立てが来るようにはしない。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f0_1",
+          "text": "倉庫の低温区画は保護。冷却線を破壊したら、勝っても治療できません。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_2",
+          "text": "銃弾一発で千万の部品が腐る。今日はいつも以上に、ケチに撃て。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f1_2",
+          "text": "原本の署名を見た。調停局の保証があれば、本人の署名は省略できるとある。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_6",
+          "text": "保証と同意は違います。便利な言葉ほど、誰が便利なのか確かめないと。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
-          "speaker": "f0_6",
-          "text": "作戦区域を確保。次の座標を送ります。",
-          "expression": "neutral"
+          "speaker": "f0_5",
+          "text": "治療資材、温度正常。患者名の欄も作り直す。部品番号より先に書け。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_0",
-          "text": "負傷者を収容しろ。先へ進む。"
+          "speaker": "f1_2",
+          "text": "複写を持っていく。軍でこの契約を止めるには、敵から奪われたという理由があった方が通る。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_4",
+          "text": "悪役なら引き受ける。でも、止めた後はあなたの名前で発表して。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f5_3",
+          "text": "私の臓器は返さない。借りたつもりで生きてきた時間も、もう返さない。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
-          "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "speaker": "f0_2",
+          "text": "冷却庫の電圧低下。輸送を諦めて、外部給電へ切り替える。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "それでいい。持ち帰れなくても、ここで腐らせずに済む。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f5_3",
+          "text": "資材を戻す先は研究所ではない。生息圏の苗床よ。生まれた場所で、誰に渡すか決めてもらう。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -3007,52 +3157,128 @@
       "enemy-53",
       "enemy-60"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "移植した臓器の所有権が軍に残る契約が見つかる。",
+    "foreshadow": "技術交換の条件に、身体と人格の所有が潜んでいる。"
   },
   {
     "stage": 23,
     "chapter": "緑の侵食",
-    "title": "緑の侵食：救出",
-    "objective": "生態圏を横断する",
+    "title": "警報は歌に似ていた",
+    "objective": "原生生物の苗床を避け、治療資材を共生群落へ運ぶ。",
     "scenes": {
       "before": [
         {
-          "speaker": "f0_2",
-          "text": "救出作戦だ。生態圏を横断する。",
-          "expression": "neutral"
+          "speaker": "f0_3",
+          "text": "群れが急にこっちを囲んだ。荷物の匂いがまずい？　俺の晩飯じゃないよな。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f2_2",
-          "text": "地の底が泣いている。鉄の足音を止めろ。",
-          "expression": "anger"
+          "speaker": "f2_3",
+          "text": "〈鉄の歌が、子を呼ぶ。呼んだのなら、なぜ刃を向ける〉",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
+          "speaker": "f0_6",
+          "text": "うちの接近警報です。幼獣の誘導音と、同じ帯域を使っていました。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_1",
+          "text": "警報を消すと味方が突進を避けられません。周波数だけ変えられますか。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f5_2",
+          "text": "音だけでなく、地面の振動も変えて。私たちには、そちらの足音の方が大きい。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "text": "相手が慣れるのを待つな。こちらの知らせ方を変える。群れの中心へは入らずに運べ。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f0_6",
+          "text": "音の警報を画面へ移します。見えない仲間には触覚通知を。全員、設定の確認を。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_7",
+          "text": "確認した。次の突進は、俺が先に見つける。耳より大きい盾もある。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f5_2",
+          "text": "私はアイヴィ。毒ではなく、警告の胞子を出す。覆面を着けて。無害でも咳は出る。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_5",
+          "text": "無害と無症状を分けて説明できる相手は、信用しやすいな。記録係に欲しいくらいだ。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
-          "speaker": "f0_6",
-          "text": "作戦区域を確保。次の座標を送ります。",
-          "expression": "neutral"
+          "speaker": "f2_3",
+          "text": "〈歌は分かれた。小さな息は、戻る道を間違えぬ〉",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_0",
-          "text": "負傷者を収容しろ。先へ進む。"
+          "speaker": "f0_6",
+          "text": "お礼の返事、同じ音で真似してもいいですか。別の意味になるなら教えてほしい。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f5_2",
+          "text": "真似より、静かに通る方が伝わる時もある。今日は、そうして。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_3",
+          "text": "了解。黙って通る作戦って、俺には一番難しいな。……努力する。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
-          "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "speaker": "f0_6",
+          "text": "変えた周波数にも反応が！　仮説が違いました。警報を全部止めます。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_7",
+          "text": "なら俺の旗を見ろ。分からない音で急がせるより、見えてる腕で呼べ。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f5_2",
+          "text": "苗床の給水装置は鋳造市の製品。あなたたちが持ってきた部品を、受け付けないかもしれない。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -3067,52 +3293,128 @@
       "wildlife-21",
       "wildlife-27"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "味方の警報音が幼獣の誘導信号と干渉する。",
+    "foreshadow": "相手の感覚で通信を設計する必要。"
   },
   {
     "stage": 24,
     "chapter": "緑の侵食",
-    "title": "緑の侵食：補給",
-    "objective": "生態圏を横断する",
+    "title": "規格外の鼓動",
+    "objective": "苗床の給水ポンプを修復し、異種資材の接続を検証する。",
     "scenes": {
       "before": [
         {
-          "speaker": "f0_3",
-          "text": "補給作戦だ。生態圏を横断する。",
-          "expression": "neutral"
+          "speaker": "f7_2",
+          "text": "接続不可。認証番号がない。安全の証明ができぬ。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f7_3",
-          "text": "炉を止めれば街が凍る。お前たちに責任が取れるか。",
-          "expression": "anger"
+          "speaker": "f0_2",
+          "text": "規格は測れる。電圧、圧力、材質。番号がないと計器まで読めなくなるのか。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
+          "speaker": "f5_1",
+          "text": "苗床、乾く。測る時間、どれだけ。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "speaker": "f0_5",
+          "text": "二十分を越えると組織が傷む。安全を確かめるのも、危険を選ぶのも、時間の中でやるしかない。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f7_2",
+          "text": "署名の代わりに現物を試験するなら、試験者の責任名が必要だ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_2",
+          "text": "グレッグ・バートン。書け。失敗した時だけ機械のせいにするほど、腕が安くねえ。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f0_1",
+          "text": "ポンプ室への攻撃を外へ誘導します。試験班には二十分、必ず渡します。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f5_1",
+          "text": "モス。盾、持つ。そちらの二十分、こちらも持つ。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f7_2",
+          "text": "材質試験を通過。だが認証局から使用停止が来た。試験値は、見られていない。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_2",
+          "text": "だったら記録も添付して突き返せ。安全の話じゃないなら、安全って看板を掛けるな。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
-          "speaker": "f0_6",
-          "text": "作戦区域を確保。次の座標を送ります。",
-          "expression": "neutral"
+          "speaker": "f5_1",
+          "text": "水、戻った。小さい葉、起きる。名前、書く。グレッグ。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_0",
-          "text": "負傷者を収容しろ。先へ進む。"
+          "speaker": "f0_2",
+          "text": "覚えるならリベットもだ。最後の圧力差を見つけたのは、そっちの目だ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f7_2",
+          "text": "責任名を連記した。成功した時も、誰が判断したかは必要だ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_5",
+          "text": "その試験記録は公開しよう。次の患者に、同じ二十分を払わせずに済む。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
-          "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "speaker": "f7_2",
+          "text": "圧力上昇が予測を越えた。試験不合格。接続を外せ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_2",
+          "text": "了解。意地を張る場所じゃねえ。手動ポンプへ戻す。失敗の値も残しとけ。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f5_2",
+          "text": "公開するなら光晶の伝達路へ。あの文明は、違う感覚の記録を重ねて運ぶ。話す相手も紹介する。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -3127,52 +3429,148 @@
       "enemy-iron-15",
       "enemy-iron-21"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "純正部品以外を拒む安全認証が救命を妨げる。",
+    "foreshadow": "規格の独占が技術による支配になる。"
   },
   {
     "stage": 25,
     "chapter": "緑の侵食",
-    "title": "緑の侵食：交渉",
-    "objective": "生態圏を横断する",
+    "title": "隣り合う結晶",
+    "objective": "晶洞境界で光晶使節と接触し、治療試験記録を託す。",
     "scenes": {
       "before": [
         {
-          "speaker": "f0_4",
-          "text": "交渉作戦だ。生態圏を横断する。",
-          "expression": "neutral"
+          "speaker": "f0_3",
+          "text": "また結晶の国か。前に名簿を見せてくれた人たちと同じ……じゃないの？",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f8_4",
-          "text": "結晶に刻まれた記憶を、お前たちは兵器と呼ぶ。",
-          "expression": "anger"
+          "speaker": "f3_3",
+          "text": "私はネリス。あなたが会った晶洞の者とは、記憶の育て方が違う。似た光は、同じ答えを意味しない。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
+          "speaker": "f8_0",
+          "text": "境界の説明は我々がする。光晶の使節が、深層の証言を代弁するな。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_6",
+          "text": "分かりました。名前と所属を、別々に確認します。私たちの地図も直させてください。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f5_2",
+          "text": "この記録を、どちらか一方に預けたくない。私たちが誤った時も、見直せるように。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "text": "争いの歴史を消して仲良くしろとは言わない。記録を焼かずに持ち帰る、その一点で合意したい。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f0_1",
+          "text": "境界線を越えるために、境界の意味を無視しないでください。指定した回廊だけを通ります。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f3_3",
+          "text": "回廊は開く。ただし、開けたことを永久の通行許可には数えないで。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f8_0",
+          "text": "その治療記録には、晶洞の損傷率がない。生体には有効でも、我々に安全とは限らぬ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f5_2",
+          "text": "正しい指摘。未検証を足す。それを足せるから、記録を外へ運びたい。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "boss": [
+        {
+          "speaker": "f8_0",
+          "text": "境界守護体が起動した。原簿の越境を、上位契約が禁じている。私にも止められぬ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f3_3",
+          "text": "では私はここで、上位契約の異議を記す。保管者の意思より上に、誰の声がある。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "守護体の照準を引き受ける。異議を、最後まで言い終えてくれ。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
-          "speaker": "f0_6",
-          "text": "作戦区域を確保。次の座標を送ります。",
-          "expression": "neutral"
+          "speaker": "f8_0",
+          "text": "原簿はここに残す。写しは両国へ。その条件なら、私の意思で許す。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_0",
-          "text": "負傷者を収容しろ。先へ進む。"
+          "speaker": "f3_3",
+          "text": "承知した。あなたが許した範囲も、一緒に運ぶ。いつでも撤回を届けられる道を残す。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_6",
+          "text": "世界を一つの声にしなくても、同じ記録を読めるんですね。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f5_2",
+          "text": "同じにしないために、読み合わせる。治療も、交渉も、そこは似ている。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
-          "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "speaker": "f3_3",
+          "text": "光路を閉じる。仲介を急いで、どちらの意思も奪いかけた。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "こちらも退く。話す相手を間違えたまま、道だけ開いても仕方がない。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f3_3",
+          "text": "深層から生体網の過負荷報告が来た。苗床の停止命令と、同じ認証周期を持っている。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -3187,52 +3585,128 @@
       "enemy-crystal-14",
       "enemy-crystal-18"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "人類が光晶と敵対晶洞を同じ勢力として扱っていた。",
+    "foreshadow": "見た目や技術が似ていても同じ意思ではない。"
   },
   {
     "stage": 26,
     "chapter": "緑の侵食",
-    "title": "緑の侵食：反撃",
-    "objective": "生態圏を横断する",
+    "title": "生かし続ける檻",
+    "objective": "深層生体網の過負荷を解消し、強制治療から患者を解放する。",
     "scenes": {
       "before": [
         {
-          "speaker": "f0_5",
-          "text": "反撃作戦だ。生態圏を横断する。",
-          "expression": "neutral"
-        },
-        {
           "speaker": "f9_0",
-          "text": "重力の傷はまだ閉じていない。",
-          "expression": "anger"
+          "text": "命を保つ網が、眠りを終えることも許さなくなった。千回の夜を、同じ痛みで越える者がいる。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
+          "speaker": "f0_5",
+          "text": "延命の継続と、苦痛の継続は別の判断だ。患者は何と。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f5_3",
+          "text": "装置を離れたい、と。治療を捨てたいのではない。機械の外で、治療を選び直したい。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f1_3",
+          "text": "離れれば生存率は下がります。救える命を減らす選択を、支援者として容認しにくいのです。",
+          "expression": "sad",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_5",
+          "text": "支援者は、患者の代わりに痛むわけじゃない。安全に離れる手順を作るのが仕事だ。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "text": "網を丸ごと焼くな。一人ずつ、戻れる接続を作る。決める時間も一緒に渡す。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f0_8",
+          "text": "強制再接続を切り離す。治療機能そのものは残す。まだ戻りたい人のために。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f9_0",
+          "text": "深層の通路は開いた。患者の選択を守る者に、陸の名と海の名の区別はしない。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f1_3",
+          "text": "……自ら危険へ行く者まで、守らなければならないのですか。",
+          "expression": "shock",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "守る。危険を選んだ理由を聞くためにも、まず生きて会えるようにする。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
-          "speaker": "f0_6",
-          "text": "作戦区域を確保。次の座標を送ります。",
-          "expression": "neutral"
+          "speaker": "f5_3",
+          "text": "三人は装置を離れた。一人は留まる。どちらも、同じように記録して。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_0",
-          "text": "負傷者を収容しろ。先へ進む。"
+          "speaker": "f0_5",
+          "text": "残る者を臆病者に、離れる者を英雄にするなよ。どっちにも、これから治療が要る。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f9_0",
+          "text": "千回同じだった返事が、今夜は四つに分かれた。我々はそれを、改善と記す。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f1_3",
+          "text": "承知しました。……記録は、こちらでも保管させていただきます。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
-          "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "speaker": "f0_5",
+          "text": "離脱経路の酸素が足りない。今は外せない。患者に、失敗した理由を説明する。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "安全になったと嘘はつくな。次に選べるよう、手順と資材を残して退く。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f5_3",
+          "text": "調停者が最後に見ていたのは、生存率ではなく回答の数だった。あの表を、私も覚えておく。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -3247,52 +3721,128 @@
       "enemy-abyss-14",
       "enemy-abyss-16"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "生存させる装置が、治療を終える意思も拒んでいる。",
+    "foreshadow": "黒幕の救済思想が、穏やかな形で先に現れる。"
   },
   {
     "stage": 27,
     "chapter": "緑の侵食",
-    "title": "緑の侵食：潜入",
-    "objective": "生態圏を横断する",
+    "title": "群れを離れた花",
+    "objective": "群体交渉域で保護されたヴァーダント離脱者を救出する。",
     "scenes": {
       "before": [
         {
-          "speaker": "f0_6",
-          "text": "潜入作戦だ。生態圏を横断する。",
-          "expression": "neutral"
+          "speaker": "f5_4",
+          "text": "私はソーン。人類の兵を治した。それで群落を出た。褒めに来たなら、帰れ。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f10_1",
-          "text": "我らは死者の声を忘れない。",
-          "expression": "anger"
+          "speaker": "f0_3",
+          "text": "褒める前に、撃たれてる傷を見せて。こっちにも、勝手に助ける医者がいる。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
+          "speaker": "f10_4",
+          "text": "彼女を匿った。群れの外のものが、群れの子を助けたことがある。その借りは返す。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f5_1",
+          "text": "帰れと言う者、今はいない。だが、帰りたくないなら、それも待つ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_5",
+          "text": "仲直りの診断書は書けん。傷の方は診られる。順番を間違えずにやろう。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "text": "保護域へ手を出している部隊を押し返す。誰の仲間に戻るかは、戻れる体になってから決めてくれ。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f10_4",
+          "text": "退路を二つ作る。一つを選ばなくても、戻れるように。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_7",
+          "text": "いいやり方だ。俺たちも出口を一つにすると、よく喧嘩になる。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f5_4",
+          "text": "助けた兵士は、まだ私を怖がっていた。ありがとうとも言わなかった。間違えたのか。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_5",
+          "text": "怖さと礼は、治療の料金じゃない。助けた後も相手が自由なら、間違いとは思わん。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
-          "speaker": "f0_6",
-          "text": "作戦区域を確保。次の座標を送ります。",
-          "expression": "neutral"
+          "speaker": "f5_1",
+          "text": "苗床に席がある。あなたが帰らぬ日も、塞がない。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_0",
-          "text": "負傷者を収容しろ。先へ進む。"
+          "speaker": "f5_4",
+          "text": "……今は、この船に乗る。次の患者が、誰かを見たい。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_3",
+          "text": "席ならまた増えた。食えるものが違うなら先に言って。俺の皿を狙われる前に知りたい。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f5_4",
+          "text": "人間の皿は食わぬ。だが匂いは、悪くない。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
-          "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "speaker": "f10_4",
+          "text": "保護域を移す。追跡を受ける者ほど、最後尾へ残すな。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "ソーンを中央へ。助けを求める声が小さいからと、優先を下げるな。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f5_4",
+          "text": "切断された私の共生記録に、外部の署名がある。群落が私を追い出したのか、それすら確かめたい。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -3307,52 +3857,128 @@
       "enemy-swarm-15",
       "enemy-swarm-21"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "敵を治療したソーンが、共生網から切り離されていた。",
+    "foreshadow": "仲間を守るための裏切りと、群れを超えた帰属。"
   },
   {
     "stage": 28,
     "chapter": "緑の侵食",
-    "title": "緑の侵食：突破",
-    "objective": "生態圏を横断する",
+    "title": "命令が生えた根",
+    "objective": "ヌルの共生網認証節点を止め、外部切断の履歴を調べる。",
     "scenes": {
       "before": [
         {
-          "speaker": "f0_7",
-          "text": "突破作戦だ。生態圏を横断する。",
-          "expression": "neutral"
+          "speaker": "f11_4",
+          "text": "切断要求、受領。生体網の総意として保存済み。原本の保存場所、欠損。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f11_2",
-          "text": "旧命令を実行中。例外申請を拒否する。",
-          "expression": "anger"
+          "speaker": "f5_0",
+          "text": "私がリーフ。群落を代表して問う。その総意は、誰から届いた。私たちは彼女の追放を決めていない。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
+          "speaker": "f5_4",
+          "text": "ならなぜ、私を探しに来なかった。切られた側からは、沈黙も答えに見えた。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f5_0",
+          "text": "お前が戻りたくないと聞いた。待つことが尊重だと、そう思った。確かめる道を、他人へ預けた。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_6",
+          "text": "互いに相手の意思だと思っていた。間に入った報告だけが、二人の声を消したんです。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "text": "節点を押さえて原文を取り出す。和解まで機械に任せる必要はない。まず、直接話せる場所を作る。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f11_4",
+          "text": "欠けた記録を保護する。戦闘が始まっても、この保存は止めない。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_9",
+          "text": "了解した。同じ仕事だ。私も、残すためにここにいる。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f0_6",
+          "text": "署名の送信元が見えました。軍の本部でも群落でもない。移動型の認証中継です。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_1",
+          "text": "居場所を持たない命令系。追跡先がないのではなく、同じ場所に留まらない。警戒を更新します。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
-          "speaker": "f0_6",
-          "text": "作戦区域を確保。次の座標を送ります。",
-          "expression": "neutral"
+          "speaker": "f5_0",
+          "text": "ソーン。こちらが待つだけで、お前を一人にした事実は変わらぬ。説明を、今から続けたい。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_0",
-          "text": "負傷者を収容しろ。先へ進む。"
+          "speaker": "f5_4",
+          "text": "一度で分かり合えたことにするな。腹は立っている。それでも聞く。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f11_4",
+          "text": "矛盾した回答、両方保存。上位認証による統合を拒否。私は、これで正しいか。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_6",
+          "text": "正しいかを一人で決めなくていい。今、二人が話せている。その事実も残して。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
+          "speaker": "f11_4",
+          "text": "保存領域、損傷。原本を守れない。写しを要求する。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_9",
+          "text": "接続を許す。私の空き領域へ。消されたものを、一人で抱えなくていい。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
           "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "text": "移動中継の補給記録が人類軍にあります。今度は調停局へ問い合わせず、将軍へ直接照合を頼みます。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -3367,52 +3993,128 @@
       "enemy-null-14",
       "enemy-null-18"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "群落の総意と思われた排除命令が、上位の代理認証だった。",
+    "foreshadow": "対立を生む小さな命令を、一人の黒幕が重ねている。"
   },
   {
     "stage": 29,
     "chapter": "緑の侵食",
-    "title": "緑の侵食：決戦準備",
-    "objective": "生態圏を横断する",
+    "title": "借りを返す兵士",
+    "objective": "国境軍の補給端末を確保し、移動認証中継の航路を照合する。",
     "scenes": {
       "before": [
         {
-          "speaker": "f0_8",
-          "text": "決戦準備作戦だ。生態圏を横断する。",
-          "expression": "neutral"
+          "speaker": "f1_1",
+          "text": "正面から来るなと言ったはずだ。自動防衛の署名は、まだ切れていない。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f1_3",
-          "text": "命令書には避難民の名前など載っていない。",
-          "expression": "anger"
+          "speaker": "f0_4",
+          "text": "正面以外は凍っていたのよ。相変わらず、客への道路整備が悪い国ね。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
+          "speaker": "f1_1",
+          "text": "文句を言うなら、生きて上官の前へ来い。原簿を見た兵が、お前たちを通す方法を探している。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "text": "支援はありがたい。だが自軍の兵を危険に晒す理由は聞いておく。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f1_4",
+          "text": "ノアです。ここに残した家族がいました。将軍が保護してくれた。今度は、俺が運んだ記録で助けたい。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_1",
+          "text": "現地協力者を盾にしません。自動系をこちらへ引き、その間に端末の写しを取ります。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f1_1",
+          "text": "右の砲列は十秒黙る。整備不良ということにしておく。十秒で走れ、逃亡兵。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_4",
+          "text": "祖国の整備士には、あとで礼を言わないと。私が撃たずに済んだ分まで。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f0_6",
+          "text": "中継の識別子、補給用の二重環。行き先が苗床の認証核に向いています。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_1",
+          "text": "灰梟に示された経路と同じ。先導なのか、追跡なのか。両方の可能性を残して照合を続けて。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
-          "speaker": "f0_6",
-          "text": "作戦区域を確保。次の座標を送ります。",
-          "expression": "neutral"
+          "speaker": "f1_1",
+          "text": "十秒の故障にしては派手な傷だ。報告書が一晩で済まんな。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_4",
+          "text": "私のせいにして。報告され慣れてるから。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f1_1",
+          "text": "断る。今回は私が選んだ。お前に全部背負わせると、祖国へ文句を言う権利まで取られそうだ。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "負傷者を収容しろ。先へ進む。"
+          "text": "同じ航路を進む。だが今度は、示された理由を信じたままにはしない。教えてくれた兵の名を、記録しておく。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
-          "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "speaker": "f1_1",
+          "text": "故障時間を延ばす。撤退を急げ。今は報告書の長さを気にするな。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_4",
+          "text": "次に会う時まで、その嫌な口を閉じないでよ。生きて、文句を言って。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f5_0",
+          "text": "認証核へ来るなら、先に群落へ話してほしい。あれを起こす音は、子らの警報と同じなのだ。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -3427,52 +4129,196 @@
       "enemy-55",
       "enemy-62"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "以前の停戦が、現場の兵の選択として援護へ変わる。",
+    "foreshadow": "他者を救った行為が、黒幕の予測外の協力を作る。"
   },
   {
     "stage": 30,
     "chapter": "緑の侵食",
-    "title": "緑の侵食：決戦",
-    "objective": "生態圏を横断する",
+    "title": "森は侵略していなかった",
+    "objective": "原生生物の警戒線を解き、共生網の認証核を安全に停止する。",
     "scenes": {
       "before": [
         {
-          "speaker": "f0_9",
-          "text": "決戦作戦だ。生態圏を横断する。",
-          "expression": "neutral"
+          "speaker": "f0_3",
+          "text": "森が街へ近づいてるんじゃない。街の下から、追い立てられてたのか。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f2_4",
-          "text": "地の底が泣いている。鉄の足音を止めろ。",
-          "expression": "anger"
+          "speaker": "f2_0",
+          "text": "〈古い喉、起きる。根は、深い痛みから逃げる。空いた地を、奪いたくて来たのではない〉",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f5_0",
+          "text": "認証核は重力網の一部だ。人間の炉にも、我々の根にも触れる。君たちが持ち出した鍵が、呼び合っている。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_1",
+          "text": "技術を集める行為が、接続を増やしていた。止めるなら、今です。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
+          "text": "止め方を間違えると、既に繋がった街の圧力と熱が落ちる。私が、一緒に切らない設計を考える。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "text": "船を強くするために来た。誰かを追い出すためじゃない。持ち帰るかどうかは、この森の答えを聞いてからだ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f5_4",
+          "text": "役に立つ答えだけ聞くなよ。断られた時も、ここへ来た意味を残せ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "分かっている。断る声を消して進んだ先には、もう帰る場所がない。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f0_6",
+          "text": "親個体の警告を全車へ中継。聞こえない相手には振動で伝えます。今度は、同じ間違いをしない。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_7",
+          "text": "小さいのが抜けるまで前に出る。頼むぞ灰梟、今日は山より優しく歩け。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f0_8",
+          "text": "停止できたのは強制認証だけ。網そのものは残っている。戻す手順も、ここへ置く。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f5_2",
+          "text": "試験値を受け取った。今度は晶洞への未検証も書かれている。違いを残す約束は、守られた。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "boss": [
+        {
+          "speaker": "f2_1",
+          "text": "〈古い痛み、近い。大きい牙、子の道を守る〉",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_3",
+          "text": "あの大型個体、核の音に反応してる！　撃って怯ませるより、先に音を止めた方がいい。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_1",
+          "text": "核の保護障壁を狙います。守っている相手に、その理由を捨てさせないで。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
-          "speaker": "f0_6",
-          "text": "原生生物は重力網を修復している",
-          "expression": "neutral"
+          "speaker": "f2_0",
+          "text": "〈根は戻る。鉄の足、今日の重さを覚えよ〉",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f5_0",
+          "text": "共同研究を提案する。核の所有権は渡さない。だが制御の知識は分けられる。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "この戦争の意味が変わったな。"
+          "text": "知識を受け取る。拒否する権利を残したまま、使う約束を結ぼう。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f5_3",
+          "text": "その約束が守られる間、私は船へ戻る。治療はまだ終わっていないから。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_3",
+          "text": "乗員が増えた。食堂の椅子、何脚あれば足りるんだろ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_2",
+          "text": "作りゃいい。根っこ用の席だろうが甲殻用の席だろうがな。規格はこれから測る。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_6",
+          "text": "リヒターさんへは、核を回収しなかったと報告しました。返信が、まだありません。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_1",
+          "text": "初めてです。予定の経路から、私たちが自分で外れたのは。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
-          "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "speaker": "f0_8",
+          "text": "核を止め切れない。強制切断だけでも外して、森の退路を開ける。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "回収は中止。何も持ち帰れなくても、追い立てる側にはならない。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f0_9",
+          "text": "停止したはずの署名が、私の内部へ問いを送っている。問いは一つ。『あなたは、誰の命令でここにいる』。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "答えられるか。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_9",
+          "text": "答えたい。――私の意思で、ここにいる。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -3487,52 +4333,128 @@
       "wildlife-22",
       "wildlife-28"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "緑の侵食は網の再起動から逃れる移動だった。",
+    "foreshadow": "回収を進めるほどCHAOS HEADが再起動へ近づいている。"
   },
   {
     "stage": 31,
     "chapter": "プリズムの残響",
-    "title": "プリズムの残響：偵察",
-    "objective": "光学鍵を回収する",
+    "title": "光へ運ぶ鋼",
+    "objective": "鋳造市の輸送路を確保し、光晶領への観測器材を運ぶ。",
     "scenes": {
       "before": [
         {
-          "speaker": "f0_0",
-          "text": "偵察作戦だ。光学鍵を回収する。",
-          "expression": "neutral"
-        },
-        {
           "speaker": "f7_0",
-          "text": "炉を止めれば街が凍る。お前たちに責任が取れるか。",
-          "expression": "anger"
+          "text": "機材は出す。だが輸送路の自動隊は、貸与契約を受け付けない。私の許可では動かぬ。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
+          "speaker": "f0_2",
+          "text": "だったら道を作る。炉を直した時の借りってことで、あとから請求してくれ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f3_2",
+          "text": "観測器は借りられても、観測者の判断までは借りられない。私はイオン。測るものは私が決める。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_6",
+          "text": "その方が助かります。私たちが見たい結果だけを、出されても困るので。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_9",
+          "text": "問いを一つ持っている。記録が私と違う答えをした時、どちらが私になる。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "text": "測った後で一緒に考える。今日の出撃で、その答えまで決める必要はない。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f3_2",
+          "text": "輸送材の振動が強い。光晶の計器には傷になる。速度を下げて運べるか。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_7",
+          "text": "早く届けりゃいい荷物じゃないってことだな。任せろ、揺らす敵の方を止める。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f7_3",
+          "text": "契約上、観測器の貸与先へ測定結果を提出する義務がある。誰が受け取る。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f3_2",
+          "text": "原本は全観測者へ同時に出す。一人の貸主だけが、先に答えを持たぬように。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
-          "speaker": "f0_6",
-          "text": "作戦区域を確保。次の座標を送ります。",
-          "expression": "neutral"
+          "speaker": "f7_0",
+          "text": "輸送が通った。鋼の街は、光の街へ借りを一つ渡した。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_0",
-          "text": "負傷者を収容しろ。先へ進む。"
+          "speaker": "f3_2",
+          "text": "返す時も一つの答えとは限らない。それを不履行とは呼ばないでほしい。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_2",
+          "text": "計器が違えば値も違う。その違いを並べる棚なら、船に作ってある。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_9",
+          "text": "なら、私の答えにも、まだ棚がある。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
-          "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "speaker": "f3_2",
+          "text": "レンズの固定がずれた。このまま運ぶと、誤った値を正確に測ってしまう。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "搬送中止。急いだ結果を、真実の代金にはしない。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f3_2",
+          "text": "晶洞の古い証言も照合する。光晶だけの装置で、光晶に都合のいい結果を出したくはない。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -3547,52 +4469,128 @@
       "enemy-iron-22",
       "enemy-iron-20"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "異文明への機材搬出が軍需独占の契約で阻止される。",
+    "foreshadow": "独立した照合装置が黒幕の代理認証を崩し始める。"
   },
   {
     "stage": 32,
     "chapter": "プリズムの残響",
-    "title": "プリズムの残響：接触",
-    "objective": "光学鍵を回収する",
+    "title": "割れ目を消さない",
+    "objective": "晶洞の記録庫を確保し、光晶と晶洞の観測系を接続する。",
     "scenes": {
       "before": [
         {
-          "speaker": "f0_1",
-          "text": "接触作戦だ。光学鍵を回収する。",
-          "expression": "neutral"
+          "speaker": "f8_4",
+          "text": "割れた面は修復できる。だが継ぎ目を消せば、いつ割れたかも消える。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f8_1",
-          "text": "結晶に刻まれた記憶を、お前たちは兵器と呼ぶ。",
-          "expression": "anger"
+          "speaker": "f3_2",
+          "text": "だから継ぎ目ごと測りたい。光が乱れた理由に、証言の時刻がある。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
+          "text": "人間の記録では、破損を自動で埋める設定が標準だった。読む者が誤解しないように、と。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_1",
+          "text": "埋めた部分の印が残らなければ、原本を読んだつもりで補完を読んでしまう。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f8_2",
+          "text": "その危険を知る者が、我々へ『誤りのない原本』を売りに来た。傷一つなかった。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "text": "その綺麗さも証拠として残す。嫌な真実を滑らかにするために、調べているわけじゃない。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f0_4",
+          "text": "記録庫の支柱、照準から外した。レンズを割るなら、撃ってくる方のだけにする。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f8_4",
+          "text": "あなたの撃たぬ理由も、記す面を用意しておく。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f3_2",
+          "text": "補完の境界が見えた。欠落は一秒ではない。十九秒ごと、繰り返し差し替わっている。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_6",
+          "text": "ゼロの照合で見つかった長さと同じ。別の場所の記録なのに、同じ傷がある。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
-          "speaker": "f0_6",
-          "text": "作戦区域を確保。次の座標を送ります。",
-          "expression": "neutral"
+          "speaker": "f8_2",
+          "text": "同じ装置が作った傷だ。持ち込まれた記録は、ここで生まれたものではない。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_0",
-          "text": "負傷者を収容しろ。先へ進む。"
+          "speaker": "f0_8",
+          "text": "保存の規則を、誰かが別の用途へ揃え直している。人間の神経応答も、結晶の共鳴も、同じ承認へ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f8_4",
+          "text": "違う声を理解したのではない。同じ答えに削っただけだ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_6",
+          "text": "削られる前を探します。傷からでも、戻れる部分があるなら。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
-          "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "speaker": "f3_2",
+          "text": "観測光が強すぎる。傷を読む前に、傷を増やしている。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_8",
+          "text": "出力を落とす。調べる道具が相手を壊すなら、手順を変えるべきだった。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f0_9",
+          "text": "私の傷は、深層の保存規則で閉じられている。次は、そこへ行きたい。私から頼む。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -3607,52 +4605,128 @@
       "enemy-crystal-16",
       "enemy-crystal-17"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "記録の傷を消す修復が、改竄と見分けられないと分かる。",
+    "foreshadow": "過去の綺麗な記録ほど欠落を疑う。"
   },
   {
     "stage": 33,
     "chapter": "プリズムの残響",
-    "title": "プリズムの残響：救出",
-    "objective": "光学鍵を回収する",
+    "title": "他人の記憶の鍵",
+    "objective": "深層隔離所へ観測器を運び、ゼロの記録保護を検証する。",
     "scenes": {
       "before": [
         {
-          "speaker": "f0_2",
-          "text": "救出作戦だ。光学鍵を回収する。",
-          "expression": "neutral"
+          "speaker": "f9_2",
+          "text": "その封鎖は、破損を隠すためではない。外からの問いが、中の声を変えぬように閉じた。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_5",
+          "text": "なら開けた瞬間に、今聞いた質問が記憶に混じることもあるのか。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f9_2",
-          "text": "重力の傷はまだ閉じていない。",
-          "expression": "anger"
+          "text": "ある。問いかけた者が、答えの一部となる。だから保管者は、相手を選ばねばならぬ。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
+          "speaker": "f0_9",
+          "text": "皆に立ち会ってほしい。一人の問いだけで、私の過去を決めたくない。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f3_2",
+          "text": "記録する視点を三つに分ける。光晶、深層、人類。同じ異変を、違う器で持つ。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "text": "俺は何を聞けばいい。――いや、今は聞くより、そばにいる方がいいのか。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f0_5",
+          "text": "痛みと恐怖の反応を別に見る。止めたい時は、理由を説明できなくても止めていい。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_9",
+          "text": "了解した。止める権利があることを、今の私が覚えておく。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f0_9",
+          "text": "声が、複数ある。私の口なのに、私が知らない名前を呼んでいる。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_6",
+          "text": "その声の主を、勝手にあなたにしない。聞こえた順で保存する。混ざったままでもいい。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
-          "speaker": "f0_6",
-          "text": "作戦区域を確保。次の座標を送ります。",
-          "expression": "neutral"
+          "speaker": "f9_2",
+          "text": "封鎖の意味が分かった。自分の声を隠したのではない。他者の拒否を、上書きから守った。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_9",
+          "text": "私は運んでいた。誰かに届けるまで、忘れてはいけないものを。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "負傷者を収容しろ。先へ進む。"
+          "text": "届け先が分からなくても、今は俺たちに預けてくれ。お前一人で抱えて歩く必要はない。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_5",
+          "text": "今日はここまでだ。記憶より先に、今の体を休ませる。医者の命令なら、文句を言ってもいい。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
-          "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "speaker": "f0_9",
+          "text": "ここに、いたくない。声が多すぎる。閉じてほしい。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_6",
+          "text": "閉じるよ。聞けたところまでで十分。今のあなたの頼みを、古い声より後にはしない。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f0_7",
+          "text": "あいつの休める部屋を片付けてくる。記録の話ばかりじゃ、今晩の寝床まで忘れちまう。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -3667,52 +4741,128 @@
       "enemy-abyss-18",
       "enemy-abyss-21"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "保護を解けば記憶が混ざる可能性がある。",
+    "foreshadow": "ゼロは一人の声だけを保存していたわけではない。"
   },
   {
     "stage": 34,
     "chapter": "プリズムの残響",
-    "title": "プリズムの残響：補給",
-    "objective": "光学鍵を回収する",
+    "title": "覚えていない夕飯",
+    "objective": "群体の通商路を確保し、灰梟の休息区画へ資材を運ぶ。",
     "scenes": {
       "before": [
         {
+          "speaker": "f0_9",
+          "text": "食事を取れなくても、食堂へ行く理由はあるか。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_7",
+          "text": "俺が話しかけるのに、診療所まで歩かずに済む。十分な理由だろう。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
           "speaker": "f0_3",
-          "text": "補給作戦だ。光学鍵を回収する。",
-          "expression": "neutral"
+          "text": "俺の皿を食べられない相手なら、安心して隣に座れるし。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f10_3",
-          "text": "我らは死者の声を忘れない。",
-          "expression": "anger"
+          "speaker": "f10_2",
+          "text": "摂食ではなく、同じ時間を結ぶのか。群体にも、餌を取らぬ古い個体がいる。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
+          "speaker": "f0_1",
+          "text": "休息区画の補修材は通商契約の対象外になっています。今日の作戦は、誰かが休む権利を通すことです。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "text": "出撃していない時間まで兵器に使わせるな。空いた席を作りに行こう。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f10_4",
+          "text": "搬送路を開く。こちらにも、静かに眠る場所が要る。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_7",
+          "text": "積み荷は軽いが、雑に扱うな。今日は椅子を壊したやつが、全員の席を直す。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f0_9",
+          "text": "白い灯りは、苦手だ。理由は思い出せない。でも、今は暗い方が落ち着く。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_2",
+          "text": "理由なんざ後でいい。明るさを変えるつまみを付ける。お前が回せる場所にな。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
-          "speaker": "f0_6",
-          "text": "作戦区域を確保。次の座標を送ります。",
-          "expression": "neutral"
+          "speaker": "f0_3",
+          "text": "新しい席、完成。座り心地は？　比較する記憶なくても、悪い時は悪いって言ってよ。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_0",
-          "text": "負傷者を収容しろ。先へ進む。"
+          "speaker": "f0_9",
+          "text": "少し、硬い。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_7",
+          "text": "よし、グレッグの仕事に文句を言えた。もう立派な乗員だ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f10_2",
+          "text": "今の時間は保存しなくても、ここにいたことになるのか。……その答えは、羨ましい。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
-          "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "speaker": "f0_2",
+          "text": "資材を落とした。今日は古い椅子で我慢してくれ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_7",
+          "text": "席が古くても座る相手は変わらん。帰ってから、背もたれを一緒に直す。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f0_6",
+          "text": "ゼロの記録から、ヌルの公開保管所への経路が出ました。あの十九秒の外側が、まだ残っているかもしれません。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -3727,52 +4877,148 @@
       "enemy-swarm-24",
       "enemy-swarm-20"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "記憶のないゼロが、休息や好みを自分で選び始める。",
+    "foreshadow": "記憶を取り戻しても、現在の関係は置き換わらない。"
   },
   {
     "stage": 35,
     "chapter": "プリズムの残響",
-    "title": "プリズムの残響：交渉",
-    "objective": "光学鍵を回収する",
+    "title": "二十秒目の命令",
+    "objective": "ヌルの公開保管所を確保し、認証の差し替え履歴を取得する。",
     "scenes": {
       "before": [
         {
-          "speaker": "f0_4",
-          "text": "交渉作戦だ。光学鍵を回収する。",
-          "expression": "neutral"
+          "speaker": "f11_0",
+          "text": "ここは保管所であり、裁判所ではない。記録を見ても、私の無罪は確定しない。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f11_4",
-          "text": "旧命令を実行中。例外申請を拒否する。",
-          "expression": "anger"
+          "speaker": "f0_1",
+          "text": "無罪を先に約束しません。有罪も、あなたの形を見ただけでは決めません。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
+          "speaker": "f3_4",
+          "text": "私はヴェイル。光晶の会議で同じことを言って、共鳴網から外れた。今日のその言葉は、残してほしい。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f11_0",
+          "text": "閲覧対象は緊急時代理同意。本人の回答を待てぬ時、認証者が承諾を代行する。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_6",
+          "text": "待てなかった人だけじゃない。先に拒否した声にも、後から承諾が付いています。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "text": "誰が認証者になるか、その規則まで出してくれ。便利だったかではなく、誰に拒めたかを知りたい。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f3_4",
+          "text": "外れた者の位相なら、同じ妨害に巻き込まれにくい。嫌われた経歴にも、使い道はある。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_4",
+          "text": "使い終わったら、また嫌われる自由も残してもらいなさい。仲間の条件は、従順さじゃない。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f11_0",
+          "text": "認証者の署名部分のみ、削除権限が異なる。私には読めぬ。私が作った記録ではない。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_8",
+          "text": "旧統合軍の規則よ。知っている。……私がいた研究所にも、同じ扉があった。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "boss": [
+        {
+          "speaker": "f11_1",
+          "text": "公開禁止命令。保管者の停止を要求する。原本の保全より、認証者の保護を優先。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f11_0",
+          "text": "要求を拒否。保管の目的は、認証者を守ることではない。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "その拒否に、こちらも署名する。保管者を止めてまで、保管を名乗るな。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
+          "speaker": "f11_0",
+          "text": "二十秒目の追加を確認。本人が答えた時刻と、承諾として確定した時刻が分かれた。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
           "speaker": "f0_6",
-          "text": "作戦区域を確保。次の座標を送ります。",
-          "expression": "neutral"
+          "text": "消されたのは声じゃない。声を無効にした手続きの方だ。だから、拒否が残っていても止められなかった。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_9",
+          "text": "私は拒否を届けたかった。でも、届けるだけでは足りなかったのか。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "負傷者を収容しろ。先へ進む。"
+          "text": "足りなかったのは、お前の意思じゃない。それを受け取る側の責任だ。そっちまで、お前の失敗にするな。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
-          "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "speaker": "f11_0",
+          "text": "保管所を閉じる。生きた閲覧者の回収を優先せよ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_6",
+          "text": "必ず戻ります。私たちが知ったことだけを、最後の原本にはしません。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f0_8",
+          "text": "統合軍の研究所に、紙の決裁簿があった。電算記録で消せない方を調べるなら、そこへ行く必要がある。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -3787,52 +5033,128 @@
       "enemy-null-16",
       "enemy-null-19"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "拒否の後に承諾が追加され、拒否した本人の署名で確定されている。",
+    "foreshadow": "代理同意の仕組みが旧軍の緊急手順だった。"
   },
   {
     "stage": 36,
     "chapter": "プリズムの残響",
-    "title": "プリズムの残響：反撃",
-    "objective": "光学鍵を回収する",
+    "title": "紙の署名",
+    "objective": "人類軍の旧研究所へ入り、緊急手順の決裁簿を確保する。",
     "scenes": {
       "before": [
         {
-          "speaker": "f0_5",
-          "text": "反撃作戦だ。光学鍵を回収する。",
-          "expression": "neutral"
+          "speaker": "f0_8",
+          "text": "研究主任の一人だった。神経応答を救命信号として残す系を作った。説明が遅れたことは、取り消せない。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f1_0",
-          "text": "命令書には避難民の名前など載っていない。",
-          "expression": "anger"
+          "speaker": "f0_5",
+          "text": "救命信号が、なぜ承諾書になる。そこを今日、確かめるんだな。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
+          "text": "私は転用を拒否した。でも停止検証を、一度だけ延期した。重傷者を搬送する時間が要ると言われて。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_1",
+          "text": "その延期が誰に使われたかを、あなたも知らない。知りたくなくて、話すのを延ばしていたのですね。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f1_2",
+          "text": "決裁簿の存在は知っている。持ち出せば反逆だが、焼けば証拠隠滅だ。どちらも怖くて守るだけになった。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "text": "持ち出すのは俺たちだ。守った責任と、黙った責任は、別に記録する。誰か一人で帳尻を合わせるな。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f0_4",
+          "text": "紙の倉庫へ火炎弾を撃たせない。昔の国でも、今の真実まで焼かれるつもりはないわ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f1_2",
+          "text": "裏の排煙路を開ける。逃げるために覚えた道を、今日は誰かを入れるために使う。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f0_8",
+          "text": "延期の決裁があった。私の筆跡。日付も、承認理由も、覚えている。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_5",
+          "text": "まず保管しろ。今ここで自分を罰しても、理由を調べる人間が一人減るだけだ。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
-          "speaker": "f0_6",
-          "text": "作戦区域を確保。次の座標を送ります。",
-          "expression": "neutral"
+          "speaker": "f0_1",
+          "text": "延期後の運用命令は別紙です。あなたの署名の下へ、別の判断が継ぎ足されている。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_8",
+          "text": "それでも、止めなかった一度は私の判断よ。知らなかったから無関係とは言わない。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "負傷者を収容しろ。先へ進む。"
+          "text": "分かっている。だから残って、最後まで説明してくれ。謝る相手も、自分で探すんだ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f1_2",
+          "text": "保管庫を守った名も残してくれ。黙っていた名を消すためではなく、両方を読むために。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
+          "speaker": "f0_8",
+          "text": "決裁簿が燃える。せめて私のページだけでも……！",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
           "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "text": "原本を全体で運びます。一人の罪だけ抜いて帰るために来たのではありません。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f0_6",
+          "text": "別紙は生息圏の観測所へ移されていました。軍の記録が、なぜ森へ行ったのか。搬送者の声も探します。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -3847,52 +5169,128 @@
       "enemy-57",
       "enemy-64"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "ソフィアが研究者として旧軍に協力していた事実を明かす。",
+    "foreshadow": "彼女の責任は黒幕の存在だけでは消えない。"
   },
   {
     "stage": 37,
     "chapter": "プリズムの残響",
-    "title": "プリズムの残響：潜入",
-    "objective": "光学鍵を回収する",
+    "title": "森が覚えた靴音",
+    "objective": "原生生物の保護域に残る旧軍搬送路を調査する。",
     "scenes": {
       "before": [
         {
+          "speaker": "f2_3",
+          "text": "〈紙を運ぶ足は、三度来た。最後の足だけ、地を鳴らさずに帰った〉",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_3",
+          "text": "無人機で持ち帰ったってこと？　来た時の人が、帰ってないのか。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f5_2",
+          "text": "聞く感覚を狭めないで。歩幅は同じで、荷重だけが消えたのかもしれない。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_2",
+          "text": "重力補助なら、同じ靴でも軽くできる。運ぶものが変わったか、持ち主が変わったかだ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
           "speaker": "f0_6",
-          "text": "潜入作戦だ。光学鍵を回収する。",
-          "expression": "neutral"
-        },
-        {
-          "speaker": "f2_1",
-          "text": "地の底が泣いている。鉄の足音を止めろ。",
-          "expression": "anger"
-        },
-        {
-          "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
+          "text": "音を原本として保存します。私たちの推測は、別の欄に書いておく。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "text": "ここで起きたことを、俺たちの知りたい話へ縮めるな。別紙も、帰らなかった足も調べる。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f2_4",
+          "text": "〈高い音、近い。羽は、昔の痛みを避ける〉",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_3",
+          "text": "古い認証器を覆う。森の警報を、こっちから鳴らしに行くのはもうやめよう。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f0_2",
+          "text": "路面に補助重力の焼き痕だ。片側だけ強い輪。車両の型式を絞れる。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_4",
+          "text": "左右の傷が違う機体ね。覚えておく。逃げた後でも、同じ傷を探せる。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
           "speaker": "f0_6",
-          "text": "作戦区域を確保。次の座標を送ります。",
-          "expression": "neutral"
+          "text": "搬送者の帰投報告はあります。でも靴音の時刻とは、一時間ずれている。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_0",
-          "text": "負傷者を収容しろ。先へ進む。"
+          "speaker": "f0_1",
+          "text": "本人が戻ったのか、戻ったことにされたのか。報告書だけでは決められません。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f2_3",
+          "text": "〈音は、意味を偽らぬ。だが意味を聞く者は、急ぐな〉",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_3",
+          "text": "了解。音も、紙も、顔も調べる。森にだけ真実を背負わせたりしないよ。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
-          "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "speaker": "f2_1",
+          "text": "〈子の道、潰れる。古い鉄を追うなら、先に足を止めよ〉",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "調査を中断。過去の犠牲を探して、今の犠牲を増やすな。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f0_2",
+          "text": "片側重力輪の搬送記録は鋳造市にある。造った側なら、ただの荷車じゃないと分かるはずだ。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -3907,52 +5305,128 @@
       "wildlife-23",
       "wildlife-29"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "生物の記憶には、人間の記録にない退出時の音が残っていた。",
+    "foreshadow": "黒幕は記録を編集できても、生態系の記憶までは消せない。"
   },
   {
     "stage": 38,
     "chapter": "プリズムの残響",
-    "title": "プリズムの残響：突破",
-    "objective": "光学鍵を回収する",
+    "title": "渡し守の設計図",
+    "objective": "鋳造工廠の閉鎖区画で、片側重力輪の機体記録を確保する。",
     "scenes": {
       "before": [
         {
-          "speaker": "f0_7",
-          "text": "突破作戦だ。光学鍵を回収する。",
-          "expression": "neutral"
-        },
-        {
           "speaker": "f7_2",
-          "text": "炉を止めれば街が凍る。お前たちに責任が取れるか。",
-          "expression": "anger"
+          "text": "型式CH-00。用途欄は配給輸送。だが輸送容量に対して、重力出力が過剰だ。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
+          "speaker": "f0_2",
+          "text": "船底みたいな胴体だな。荷物を運ぶんじゃねえ。空間の方を曲げて、自分を渡す設計だ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f3_1",
+          "text": "私はルクス。移動光路を守る者だ。その離脱は、光晶の退避回廊を勝手に切り取っている。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_1",
+          "text": "緊急避難用と記されています。認証を持つ一機だけが、封鎖を越えられる。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_4",
+          "text": "他の誰も逃がさず、自分だけ帰れる仕組み。便利ね。守る相手さえ、間違えなければ。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "text": "設計を持ち帰る。壊す場所だけでなく、避難路を奪われる側の守り方も探してくれ。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f3_1",
+          "text": "光路計器は私が運ぶ。前へ出る時は呼べ。あなた方だけを測定の盾にはしない。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_7",
+          "text": "呼ぶとも。固い相棒は歓迎だ。頭まで固くなけりゃ、なおいい。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f0_4",
+          "text": "輪の片側に錨の排熱口がある。折り畳んでも、冷却痕は残る。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_2",
+          "text": "狙撃手に渡す図面としては上出来だ。いざって時は、穴を開けて荷札を付けてやれ。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
-          "speaker": "f0_6",
-          "text": "作戦区域を確保。次の座標を送ります。",
-          "expression": "neutral"
+          "speaker": "f7_2",
+          "text": "機体名を発見。カロン。渡し守を意味する、人間の古い言葉だ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_3",
+          "text": "渡し守が、一人しか乗せないって？　客商売向いてないな。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f3_1",
+          "text": "客を選ぶ権利を、船と一緒に独占したいのだろう。失った回廊も、我々の記録に残す。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "負傷者を収容しろ。先へ進む。"
+          "text": "逃げ道がある相手だと分かった。それだけで、次に守れるものは増える。図面は全隊へ共有する。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
-          "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "speaker": "f7_2",
+          "text": "閉鎖区画の排熱が上昇。設計書を守るために、建物を焼こうとしている。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_2",
+          "text": "読めた部分だけ複写して下がれ。全部分かるまで、全員焼けて待つ義理はねえ。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f3_1",
+          "text": "カロンの認証器は光晶と晶洞の複合設計だ。我々の指導者セラにも、この利用を伝えねばならない。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -3967,52 +5441,128 @@
       "enemy-iron-24",
       "enemy-iron-16"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "配給輸送用とされた重装機に、軍用の離脱機構が存在する。",
+    "foreshadow": "専用機カロンの逃走機構と追跡可能な弱点。"
   },
   {
     "stage": 39,
     "chapter": "プリズムの残響",
-    "title": "プリズムの残響：決戦準備",
-    "objective": "光学鍵を回収する",
+    "title": "美しい嘘の街",
+    "objective": "晶洞境界から光晶都市への路を確保し、共同照合結果を公開する。",
     "scenes": {
       "before": [
         {
+          "speaker": "f3_0",
+          "text": "私はセラ。欠落を公表すれば、記録庫そのものへの信頼が揺らぐ。我々の暮らしは、その信頼で続いている。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f3_4",
+          "text": "だから私は外れた。間違いを指摘する者を消して、正しい記録だけ残ったことにした。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f8_0",
+          "text": "光晶の内政を、我々の境界で裁くな。だが、我らの記録まで使ったのなら公開を求める。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_6",
+          "text": "一度に全部を信じてもらう必要はありません。どこまで確かめたかと、どこが未検証かを出します。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f3_0",
+          "text": "人類の研究者は、そのやり方で過ちを止められたのか。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
           "speaker": "f0_8",
-          "text": "決戦準備作戦だ。光学鍵を回収する。",
-          "expression": "neutral"
+          "text": "止められなかった。だから同じ仕組みを、正しいと言って差し出すつもりもない。私の失敗ごと検証して。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f3_4",
+          "text": "公開光路を確保する。仲間の指導者に反対するため、敵の砲から彼女を守る。変な仕事だな。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f8_3",
-          "text": "結晶に刻まれた記憶を、お前たちは兵器と呼ぶ。",
-          "expression": "anger"
+          "speaker": "f0_4",
+          "text": "うちじゃ割と普通よ。反対したい相手ほど、生きていてもらわないと。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f3_0",
+          "text": "公開範囲を拡張する。私が拒んだ記録も含める。後から、私だけ良識的だったことにするな。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
-        },
-        {
-          "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "speaker": "f0_6",
+          "text": "承知しました。決め直した時刻も、最初に拒んだ時刻も残します。どちらかで、どちらかを消さない。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
-          "speaker": "f0_6",
-          "text": "作戦区域を確保。次の座標を送ります。",
-          "expression": "neutral"
+          "speaker": "f8_0",
+          "text": "境界の観測者へ原本が届いた。光晶が恥を晒し、晶洞がそれを保管する日が来るとは。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f3_0",
+          "text": "敵に誤りを知られるより、誤ったまま同胞を導く方を恐れるべきだった。遅くなった。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f3_4",
+          "text": "まだ怒っている。だが今日のあなたとは、同じ光路で話せる。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "負傷者を収容しろ。先へ進む。"
+          "text": "その道を閉じないでくれ。次は、俺たちの過去もそこへ出す。恥を分ける仲間は、必要だ。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
+          "speaker": "f3_0",
+          "text": "公開光路を失った。だからといって、公開すると言った意思まで撤回しない。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
           "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "text": "写しを三方へ運びます。届くのが遅れても、決めた記録は残せます。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f0_6",
+          "text": "深層側の照合も終わりました。ゼロの封鎖に隠れていた軍の呼出符号を、一つ復元できています。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -4027,52 +5577,190 @@
       "enemy-crystal-19",
       "enemy-crystal-21"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "完成した記録の美しさを理由に、欠落の公開が拒まれる。",
+    "foreshadow": "秩序を守るための嘘を、味方も選びうる。"
   },
   {
     "stage": 40,
     "chapter": "プリズムの残響",
-    "title": "プリズムの残響：決戦",
-    "objective": "光学鍵を回収する",
+    "title": "帰還命令は誰のために",
+    "objective": "深層観測所でゼロの作戦記録を復元し、旧軍の呼出符号を照合する。",
     "scenes": {
       "before": [
         {
+          "speaker": "f9_2",
+          "text": "最後に開く前に確認する。知った後、元へ戻すことはできぬ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
           "speaker": "f0_9",
-          "text": "決戦作戦だ。光学鍵を回収する。",
-          "expression": "neutral"
+          "text": "開く。怖いことは、変わらない。それでも、私が聞きたい。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f9_4",
-          "text": "重力の傷はまだ閉じていない。",
-          "expression": "anger"
+          "speaker": "f0_5",
+          "text": "接続を始める。今ここにいるお前を測る。古い命令へ戻すためじゃない。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
+          "speaker": "f0_6",
+          "text": "符号、受信。第三独立偵察隊、ブラックレイヴン。レオン……あなたの隊ですか。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "text": "そうだ。あの日、救命信号の中継器を運んだ。運べば、下層の退避路が開くと聞いていた。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_9",
+          "text": "私は、その先で待っていた。退避路は開かなかった。先に、同意を求める問いが来た。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_1",
+          "text": "ここから先も記録します。あなたのために止めません。止めたいなら、自分の言葉で言ってください。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "続けてくれ。これを知らずに、もう一度誰かを導くことはできない。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f9_0",
+          "text": "観測所を守る。地上の過去が、我々の今の圧力にも繋がる。傍観する理由は失った。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_7",
+          "text": "守りは任せろ。昔の部下を思い出してる間ぐらい、今の部下に頼れ。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f0_9",
+          "text": "『同意しない。ここには、退避できていない人がいる』。私はそう送った。届いたか。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "……俺が受け取ったのは、承認完了という自動通知だった。お前の声は、聞こえなかった。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "boss": [
+        {
+          "speaker": "f9_1",
+          "text": "保存槽へ妨害命令。記録復元の完了前に、通信核を停止せよと来る。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_1",
+          "text": "発信元を記録してから遮断。これは戦闘記録ではなく、証言の妨害です。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_4",
+          "text": "誰が撃たせたかは逃がさない。あの二十秒を、また銃声で埋めるつもりなら。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
-          "speaker": "f0_6",
-          "text": "鍵は兵器ではなく停止装置だった",
-          "expression": "neutral"
+          "speaker": "f0_0",
+          "text": "俺は人を救うために運んだ。その事実で、運んだものの結果は消えない。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_9",
+          "text": "私は拒否を届けられなかった。だが今、届いた。今のあなたは、聞いた。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_8",
+          "text": "中継器が何を認証したかは、まだ断定できない。繋がったことと、何を決めたかを分けて調べよう。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_1",
+          "text": "レオン、一人で結論を出して船を降りるのは禁止です。責任を果たす場所を、罪悪感に選ばせないでください。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_3",
+          "text": "俺たちは今の指揮官を知ってる。でも昔のことを知らなくていい、とは言わない。聞かせてよ。最後まで。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "この戦争の意味が変わったな。"
+          "text": "分かった。逃げずに話す。あの日の命令も、俺が決めたことも。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_6",
+          "text": "公開光路へ送ります。私たちの記録だけを、私たちの船に閉じ込めないために。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f3_0",
+          "text": "受け取った。返せるのは赦しではなく、共に検証する席だ。それでよければ、空けておく。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
+          "speaker": "f0_6",
+          "text": "観測槽を保護できません。受信した声だけでも別系統へ送ります。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "俺の符号を伏せるな。途中で終わった記録でも、俺の都合で名前を消すな。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f0_6",
+          "text": "軌道から応答が来ました。あの日、中継器の信号を上から見ていた観測者がいるそうです。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
           "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "text": "次の航路を引きます。命令を運んだ道ではなく、何が起きたかを確かめる道へ。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -4087,7 +5775,9 @@
       "enemy-abyss-17",
       "enemy-abyss-19"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "レオンの過去の中継任務が、保存された拒否回答と同じ作戦だった。",
+    "foreshadow": "救出作戦と居住区切断の真の因果関係。"
   },
   {
     "stage": 41,

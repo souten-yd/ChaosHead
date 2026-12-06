@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "id": "story-boss:charon",
+  "runtimeKey": 356,
+  "catalogIndex": 500,
+  "width": 96,
+  "height": 96,
+  "frames": [
+    {
+      "index": 0,
+      "state": "idle",
+      "sourceRect": [
+        0,
+        0,
+        444,
+        444
+      ]
+    },
+    {
+      "index": 1,
+      "state": "move-left",
+      "sourceRect": [
+        444,
+        0,
+        887,
+        444
+      ]
+    },
+    {
+      "index": 2,
+      "state": "move-right",
+      "sourceRect": [
+        887,
+        0,
+        1330,
+        444
+      ]
+    },
+    {
+      "index": 3,
+      "state": "charge",
+      "sourceRect": [
+        1330,
+        0,
+        1774,
+        444
+      ]
+    },
+    {
+      "index": 4,
+      "state": "fire",
+      "sourceRect": [
+        0,
+        444,
+        444,
+        887
+      ]
+    },
+    {
+      "index": 5,
+      "state": "hit",
+      "sourceRect": [
+        444,
+        444,
+        887,
+        887
+      ]
+    },
+    {
+      "index": 6,
+      "state": "damaged",
+      "sourceRect": [
+        887,
+        444,
+        1330,
+        887
+      ]
+    },
+    {
+      "index": 7,
+      "state": "retreat",
+      "sourceRect": [
+        1330,
+        444,
+        1774,
+        887
+      ]
+    }
+  ],
+  "records": [
+    {
+      "path": "boss/charon.png",
+      "format": "rgba-png-sheet",
+      "bytes": 143410,
+      "sha256": "da167f4b06419c6347c0626bbe64ff25db34a3ec12a84d0423a0659bbf16333a",
+      "crc32": 2148683104
+    },
+    {
+      "path": "boss/charon.rgb",
+      "format": "rgb565le-frames",
+      "bytes": 147456,
+      "sha256": "bf9c4f351d7b192ddaa93c5173a843d9fdab956f9fa5a7bc16222b229a6bcd8c",
+      "crc32": 778674206
+    }
+  ]
+}

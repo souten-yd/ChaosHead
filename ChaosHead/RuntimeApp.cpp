@@ -47,8 +47,8 @@ void enterDeck(){audio.stop();screen=Screen::Deck;filtered();prepareRoster();}
 void startBattle(bool training,uint16_t stageOverride=0){
  audio.stop();storage.images.clear();renderer.flushRle();canvas.fillScreen(ui::kBg);kit.plate(40,92,240,50);text(160,108,"LOADING OPERATION",ui::kSand);text(160,126,"NO IMAGE SD READS IN BATTLE",ui::kDim);presenter.settle();canvas.pushSprite(0,0);presenter.invalidate();uint32_t start=millis();
  practice=training;storyPlayer.enabled=!training&&storyEnabled;storyImportant=storyOutcome=false;uint16_t stageId=stageOverride?stageOverride:training?5:selectedStage;auto c=storage.stage(stageId);SaveData session=save;if(training){session.baseLevel=4;session.fortressLevels[session.fortress]=4;for(size_t i=0;i<kDeckSize;i++)session.armor[i]=session.frame[i]=session.weaponLevel[i]=3;sealSave(session);}
- if(storyPlayer.enabled)storyPlayer.prepare(stageId,!storyPlayer.openingSeen());else storyPlayer.clear();storage.prepare(session,c);audio.prepare(c.faction);storage.images.lock(true);if(!battle.start(session,c,fixedSeed?fixedSeed:(millis()|1))){message("INVALID STAGE / DECK");prepareHangar();return;}if(training)battle.energy=9999;
- loadMs=millis()-start;imageReadsAtBattle=storage.images.readCount;camera=0;deckPage=0;selectedAbility=BaseAbility::Artillery;screen=Screen::Battle;banner[0]=0;lastFrame=millis();lastFrameUs=micros();if(test.mode!=TestMode::Soak)device::perf().reset();if(storyPlayer.enabled){if(!storyPlayer.openingSeen())storyPlayer.play(7);else if(!storyPlayer.play(0))storyPlayer.play(1);}
+ if(storyPlayer.enabled)storyPlayer.prepare(stageId,!storyPlayer.openingSeen());else storyPlayer.clear();storage.prepare(session,c);audio.prepare(c.faction);storage.images.lock(true);if(!battle.start(session,c,fixedSeed?fixedSeed:(millis()|1))){message("INVALID STAGE / DECK");prepareHangar();return;}battle.storyMode=storyPlayer.enabled;if(training)battle.energy=9999;
+ loadMs=millis()-start;imageReadsAtBattle=storage.images.readCount;camera=0;deckPage=0;selectedAbility=BaseAbility::Artillery;screen=Screen::Battle;banner[0]=0;lastFrame=millis();lastFrameUs=micros();if(test.mode!=TestMode::Soak)device::perf().reset();if(storyPlayer.enabled){if(!storyPlayer.openingSeen())storyPlayer.play(8);else if(!storyPlayer.play(0))storyPlayer.play(1);}
 }
 void effects(){Event e;while(battle.popEvent(e)){
  int n=unitIndex(e.key);bool organic=n>=0&&kUnits[n].organic;
@@ -57,6 +57,7 @@ void effects(){Event e;while(battle.popEvent(e)){
   // 破片: 撃破は 5 個（大型機 14 個）を上へ散らす。機械は鋼と橙、生物は淡い緑。被弾は火花 2 個。
   int count=death?(e.value?14:5):2;for(auto&p:battle.particles)if(!p.life){p={e.x+float(random(-6,7)),float(death?random(126,140):134),float(random(-42,43)),float(death?random(-58,-14):random(-30,2)),uint16_t(organic?(count&1?ui::kOlive:ui::kDim):(count&1?ui::kAmber:ui::kDim)),uint16_t(death?750:220)};if(!--count)break;}}
  else if(e.type==EventType::Boss){storyPlayer.play(3);audio.boss();audio.play("boss_enter",true);}
+ else if(e.type==EventType::Retreat){storyPlayer.play(7);message("CHARON RETREAT / TRACK RECORDED");}
  else if(e.type==EventType::BossPhase)audio.play("boss_phase",true);
  else if(e.type==EventType::Victory)audio.play("victory",true);
  else if(e.type==EventType::Defeat)audio.play("defeat",true);
@@ -95,7 +96,7 @@ void deployCard(int x,size_t index){
 void drawBattle(){
  {device::Timed t(device::PsBg);renderer.background(battle.stage.background,int(camera));canvas.setClipRect(0,25,320,140);}
  {device::Timed t(device::PsFort);renderer.fortress(battle.settings.fortress,battle.settings.baseLevel,0,-int(camera));renderer.fortress(battle.stage.fortress,battle.stage.fortressLevel,1,1056-int(camera));}
- {device::Timed t(device::PsUnits);for(const auto&u:battle.units)renderer.unit(u,int(camera),battle.settings.technology[battle.settings.activeTech]?battle.settings.activeTech+1:0);}
+ {device::Timed t(device::PsUnits);for(const auto&u:battle.units){if(u.used&&u.catalogIndex==kCharonIndex)storyPlayer.drawBoss(canvas,u,int(camera));else renderer.unit(u,int(camera),battle.settings.technology[battle.settings.activeTech]?battle.settings.activeTech+1:0);}}
  {device::Timed t(device::PsFx);for(const auto&p:battle.projectiles)if(p.used&&!(device::opt.cull&&(p.x-camera<-4||p.x-camera>324)))canvas.fillCircle(int(p.x-camera),128,2,ui::kAmber);
  int lodSkip=device::opt.lod&&lastIntervalUs>50000?1:0,pi=0;for(const auto&p:battle.particles)if(p.life){if(lodSkip&&(pi++&1))continue;int px=int(p.x-camera),py=int(p.y);if(device::opt.cull&&(px<-2||px>321))continue;if(p.life>300)canvas.fillRect(px,py<152?py:152,2,2,p.color);else canvas.drawPixel(px,py<153?py:153,p.color);}
  renderer.impacts(int(camera));
@@ -336,7 +337,7 @@ void runtimeLoop(){
  uint32_t dt=now-lastFrame;if(!dt)dt=1;lastFrame=now;uint32_t start=micros(),interval=start-lastFrameUs;lastFrameUs=start;lastIntervalUs=interval;frameNo++;
  testDrive(now);
  bool narrativeFrame=storyPlayer.active();if(narrativeFrame)storyPlayer.update(dt);
- else if(screen==Screen::Battle&&storyPlayer.enabled&&storyPlayer.completedTrigger!=255){uint8_t done=storyPlayer.completedTrigger;storyPlayer.completedTrigger=255;if(done==7)storyPlayer.play(0);else if(done==0)storyPlayer.play(1);else if(done==4)storyPlayer.play(6);narrativeFrame=storyPlayer.active();}
+ else if(screen==Screen::Battle&&storyPlayer.enabled&&storyPlayer.completedTrigger!=255){uint8_t done=storyPlayer.completedTrigger;storyPlayer.completedTrigger=255;if(done==8)storyPlayer.play(0);else if(done==0)storyPlayer.play(1);else if(done==4)storyPlayer.play(6);if(!storyPlayer.active())storyPlayer.nextQueued();narrativeFrame=storyPlayer.active();}
  uint64_t storyPush=device::perf().secSum[device::PsPush],storyAudio=device::perf().secSum[device::PsAudio];
  if(screen==Screen::Battle&&!narrativeFrame){
   {device::Timed t(device::PsUpdate);if(!battle.done){if(device::opt.substep){uint32_t left=dt;int guard=0;while(left&&guard++<8){uint32_t step=left>33?33:left;battle.update(step);left-=step;}}else battle.update(dt);effects();if(!practice&&battle.claimReward(save))persist();}else battle.update(dt);}

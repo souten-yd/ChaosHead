@@ -70,4 +70,14 @@ inline const Portrait portraits[]={
 {"/ChaosHead/story/portraits/f11_3/front.rgb",51200,3825895012u},
 {"/ChaosHead/story/portraits/f11_4/front.rgb",51200,1692808826u},
 };
+struct PortraitVariant {uint8_t character,expression;Portrait asset;};
+inline const PortraitVariant portraitVariants[]={{255,255,{nullptr,0,0}},
+{13,1,{"/ChaosHead/story/portraits/f1_3/expression/anger.rgb",51200,845332029u}},
+{13,2,{"/ChaosHead/story/portraits/f1_3/expression/sad.rgb",51200,390199516u}},
+{13,3,{"/ChaosHead/story/portraits/f1_3/expression/smile.rgb",51200,2945736504u}},
+{13,4,{"/ChaosHead/story/portraits/f1_3/expression/shock.rgb",51200,2722096937u}},
+{13,5,{"/ChaosHead/story/portraits/f1_3/expression/hurt.rgb",51200,1565028931u}},
+};
+inline uint16_t portraitKey(uint8_t id,uint8_t expression){for(const auto&v:portraitVariants)if(v.character==id&&v.expression==expression)return id*6+expression;return id*6;}
+inline const Portrait&portraitAsset(uint16_t key){for(const auto&v:portraitVariants)if(v.character==key/6&&v.expression==key%6)return v.asset;return portraits[key/6];}
 }}

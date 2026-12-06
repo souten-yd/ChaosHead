@@ -8,6 +8,9 @@ web=[ROOT/'game/index.html',ROOT/'game/core.wasm',ROOT/'game/README.md',ROOT/'pr
 web+=list((ROOT/'assets/audio').rglob('*.ogg'))
 web += [ROOT/'story'/name for name in ('index.html','bundle.js','dialogue_ui.js','portrait_runtime.js','README.md','portrait_manifest.json','scenes.json','characters.json','campaign.json','PROGRESS.md')]
 web += list((ROOT/'story/portraits').rglob('*.png'))
+web += list((ROOT/'story/cg').glob('*.png'))
+web += [ROOT/'story/boss/charon.png',ROOT/'story/charon_manifest.json']
+web += [ROOT/'story/cg_manifest.json',ROOT/'story/cg_refs.json']
 with zipfile.ZipFile(dist/'chaoshead-browser-game.zip','w',zipfile.ZIP_DEFLATED) as z:
  for p in sorted(web):z.write(p,p.relative_to(ROOT))
  z.writestr('PLAY.txt','Extract this archive and open game/index.html. Keep the folders together. The game runs offline. The browser bundle includes OGG audio; CoreS3 WAV/RGB assets are in the separate SD pack.\n')
@@ -30,13 +33,19 @@ for name in ('chaoshead-browser-game.zip','chaoshead-cores3-sd.zip'):
 
 # A review/development art pack retains actual source art and only produced states.
 with zipfile.ZipFile(dist/'chaoshead-story-portraits.zip','w',zipfile.ZIP_DEFLATED) as z:
- for folder in ('art','portraits','docs','evidence'):
+ for folder in ('art','portraits','boss','navigation','docs','evidence'):
+  for p in sorted((ROOT/'story'/folder).rglob('*')):
+   if p.is_file() and not p.is_relative_to(ROOT/'story/art/cg'):z.write(p,p.relative_to(ROOT))
+ for name in ('README.md','PROGRESS.md','characters.json','campaign.json','scenes.json','portrait_manifest.json','portrait_availability.json','charon_manifest.json','build_charon.py','build_portraits.py','build_story.py','install_sd.py','index.html','bundle.js','dialogue_ui.js','portrait_runtime.js'):
+  p=ROOT/'story'/name;z.write(p,p.relative_to(ROOT))
+with zipfile.ZipFile(dist/'chaoshead-story-cg.zip','w',zipfile.ZIP_DEFLATED) as z:
+ for folder in ('art/cg','cg'):
   for p in sorted((ROOT/'story'/folder).rglob('*')):
    if p.is_file():z.write(p,p.relative_to(ROOT))
- for name in ('README.md','PROGRESS.md','characters.json','campaign.json','scenes.json','portrait_manifest.json','build_portraits.py','build_story.py','install_sd.py','index.html','bundle.js','dialogue_ui.js','portrait_runtime.js'):
+ for name in ('cg_manifest.json','cg_refs.json','build_cg.py','attach_cg.py'):
   p=ROOT/'story'/name;z.write(p,p.relative_to(ROOT))
 checks={}
-for name in ('chaoshead-browser-game.zip','chaoshead-cores3-sd.zip','chaoshead-story-portraits.zip'):
+for name in ('chaoshead-browser-game.zip','chaoshead-cores3-sd.zip','chaoshead-story-portraits.zip','chaoshead-story-cg.zip'):
  p=dist/name
  with zipfile.ZipFile(p) as z:assert z.testzip() is None
  assert p.stat().st_size<95_000_000

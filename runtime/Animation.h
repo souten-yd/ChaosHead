@@ -2,9 +2,9 @@
 #include <stdint.h>
 namespace chaos {
 // Defeat (6): survivors of the losing side brace and freeze on the last Hit pose.
-enum class AnimState : uint8_t { Idle, Move, Attack, Hit, Death, Victory, Defeat };
+enum class AnimState : uint8_t { Idle, Move, Attack, Hit, Death, Victory, Defeat, Retreat };
 struct Clip { uint8_t first,count,fps; bool loop; };
-static constexpr Clip kClips[]={{0,4,4,true},{4,8,12,true},{12,8,16,false},{20,3,15,false},{23,8,12,false},{31,4,8,true},{20,3,4,false}};
+static constexpr Clip kClips[]={{0,4,4,true},{4,8,12,true},{12,8,16,false},{20,3,15,false},{23,8,12,false},{31,4,8,true},{20,3,4,false},{23,8,8,false}};
 static constexpr uint8_t kPoseCount=35;
 struct Animation {
  AnimState state=AnimState::Idle; uint32_t elapsed=0;

@@ -24,7 +24,25 @@ for i,c in enumerate(characters):
  (ROOT/path.with_suffix('.rgb')).write_bytes(rgb)
  for p,fmt in [(path,'rgba-png'),(path.with_suffix('.rgb'),'rgb565le')]:
   raw=(ROOT/p).read_bytes();records.append(dict(id=c['id'],state=dict(direction='front',expression='neutral',pose='normal',mouth='closed',eye='normal'),path=str(p),format=fmt,width=160,height=160,bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest(),crc32=__import__('zlib').crc32(raw),anchor=[0,0],drawOrder=0,source=source,sourceRect=box))
-manifest=dict(version=1,complete=False,logicalTargetStates=3900,actualBasePortraits=len(records)//2,missingCharacters=65-len(records)//2,animationLayersComplete=False,records=records)
+# Five real full-portrait expression differences for Richter (neutral stays original).
+source='art/expressions/richter-front.png'
+if (ROOT/source).exists():
+ im=Image.open(ROOT/source).convert('RGBA')
+ for index,expression in enumerate(['neutral','anger','sad','smile','shock','hurt']):
+  if not index:continue
+  x,y=index%2,index//2;box=(round(x*im.width/2),round(y*im.height/3),round((x+1)*im.width/2),round((y+1)*im.height/3))
+  tile=im.crop(box).resize((160,160),Image.Resampling.LANCZOS)
+  tile.putalpha(tile.getchannel('A').point(lambda value:0 if value<24 else 255 if value>=250 else value))
+  path=Path(f'portraits/f1_3/expression/{expression}.png');(ROOT/path).parent.mkdir(parents=True,exist_ok=True);tile.save(ROOT/path)
+  rgb=bytearray()
+  for red,green,blue,alpha in tile.getdata():
+   value=(red>>3)<<11|(green>>2)<<5|blue>>3 if alpha>=128 else 0xf81f
+   if alpha>=128 and value==0xf81f:value=0xf81e
+   rgb.extend(struct.pack('<H',value))
+  (ROOT/path.with_suffix('.rgb')).write_bytes(rgb)
+  for target,fmt in [(path,'rgba-png'),(path.with_suffix('.rgb'),'rgb565le')]:
+   raw=(ROOT/target).read_bytes();records.append(dict(id='f1_3',state=dict(direction='front',expression=expression,pose='normal',mouth='closed',eye='normal'),path=str(target),format=fmt,width=160,height=160,bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest(),crc32=__import__('zlib').crc32(raw),anchor=[0,0],drawOrder=0,source=source,sourceRect=box))
+manifest=dict(version=1,complete=False,logicalTargetStates=3900,actualBasePortraits=sum(r['format']=='rgba-png' and r['state']['expression']=='neutral' for r in records),actualExpressionVariants=sum(r['format']=='rgba-png' and r['state']['expression']!='neutral' for r in records),missingCharacters=65-sum(r['format']=='rgba-png' and r['state']['expression']=='neutral' for r in records),animationLayersComplete=False,records=records)
 (ROOT/'portrait_manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
 contact=Image.new('RGB',(800,13*184),(23,27,32))
 from PIL import ImageDraw
@@ -35,4 +53,4 @@ for i,c in enumerate(characters):
   pic=Image.open(p);contact.paste(pic,(i%5*160,i//5*184),pic)
  draw.text((i%5*160+4,i//5*184+163),c['id'],fill='white')
 contact.save(ROOT/'evidence/characters-65-contact.png')
-print(f'{len(records)//2} real front portraits and RGB565; all animation layers pending')
+print(f'65 real base portraits; {len(records)//2-65} actual expression variants; directions and speech layers pending')

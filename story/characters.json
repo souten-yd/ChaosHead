@@ -44,7 +44,7 @@
     "appearance": "左頬の斜め傷、白髪交じりの短髪、傷んだ指揮官外套",
     "factionKey": "human-ally",
     "firstAppearance": 1,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "radio-text",
       "recording": null
@@ -109,7 +109,7 @@
     "appearance": "黒いボブ、右襟の真鍮階級章、古い紙の作戦手帳",
     "factionKey": "human-ally",
     "firstAppearance": 1,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "radio-text",
       "recording": null
@@ -174,7 +174,7 @@
     "appearance": "灰色の髭、額の溶接眼鏡、煤けた整備ハーネス",
     "factionKey": "human-ally",
     "firstAppearance": 2,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "radio-text",
       "recording": null
@@ -239,7 +239,7 @@
     "appearance": "赤褐色の乱れ髪、偵察ヘッドセット、補修した斥候服",
     "factionKey": "human-ally",
     "firstAppearance": 1,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "radio-text",
       "recording": null
@@ -304,7 +304,7 @@
     "appearance": "白金の短髪、左の義眼、使い込んだ狙撃外套",
     "factionKey": "human-ally",
     "firstAppearance": 11,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "radio-text",
       "recording": null
@@ -369,7 +369,7 @@
     "appearance": "濃い肌、剃った頭、擦れた医療鞄と青灰色の救護標識",
     "factionKey": "human-ally",
     "firstAppearance": 1,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "radio-text",
       "recording": null
@@ -434,7 +434,7 @@
     "appearance": "巻いた黒髪、小さな丸眼鏡、古い無線ヘッドセット",
     "factionKey": "human-ally",
     "firstAppearance": 1,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "radio-text",
       "recording": null
@@ -499,7 +499,7 @@
     "appearance": "折れた鼻、灰色の短髪、継ぎ接ぎの重装甲",
     "factionKey": "human-ally",
     "firstAppearance": 6,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "radio-text",
       "recording": null
@@ -564,7 +564,7 @@
     "appearance": "低く結った暗い金髪、汚れた研究外套、手書きの警告札",
     "factionKey": "human-ally",
     "firstAppearance": 14,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "radio-text",
       "recording": null
@@ -629,7 +629,7 @@
     "appearance": "黒い合成短髪、右顎の露出金属、弱い青緑の義眼",
     "factionKey": "human-ally",
     "firstAppearance": 6,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "radio-text",
       "recording": null
@@ -694,7 +694,7 @@
     "appearance": "灰色の髭、古い元帥外套、左肩の戦傷",
     "factionKey": "human-enemy",
     "firstAppearance": 15,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "radio-text",
       "recording": null
@@ -759,7 +759,7 @@
     "appearance": "赤髪、頬の火傷、戦車兵の重い襟",
     "factionKey": "human-enemy",
     "firstAppearance": 15,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "radio-text",
       "recording": null
@@ -824,7 +824,7 @@
     "appearance": "細い眼鏡、首の防塵器、油染みの作業服",
     "factionKey": "human-enemy",
     "firstAppearance": 15,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "radio-text",
       "recording": null
@@ -889,7 +889,7 @@
     "appearance": "銀髪、淡い襟、銅の指輪、隠した旧軍認証器",
     "factionKey": "human-enemy",
     "firstAppearance": 8,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "radio-text",
       "recording": null
@@ -954,7 +954,7 @@
     "appearance": "刈り上げ、裂いた階級章、借り物の防寒服",
     "factionKey": "human-enemy",
     "firstAppearance": 1,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "radio-text",
       "recording": null
@@ -1019,7 +1019,7 @@
     "appearance": "菌の冠、琥珀の樹液感覚器、太い根の胸郭",
     "factionKey": "wildlife",
     "firstAppearance": 16,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -1084,7 +1084,7 @@
     "appearance": "灰色の鱗毛、折れた片角、長い牙",
     "factionKey": "wildlife",
     "firstAppearance": 9,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -1149,7 +1149,7 @@
     "appearance": "半透明の菌冠、輪状光器、胞子触手",
     "factionKey": "wildlife",
     "firstAppearance": 9,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -1213,8 +1213,8 @@
     "speech": "緩い低周波、長い沈黙も発話として扱う。",
     "appearance": "樹皮甲殻、片側の苔、共生光菌",
     "factionKey": "wildlife",
-    "firstAppearance": 44,
-    "storyRole": "既存草稿登場",
+    "firstAppearance": 23,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -1279,7 +1279,7 @@
     "appearance": "黒い羽膜、白い片眼、音響喉袋",
     "factionKey": "wildlife",
     "firstAppearance": 2,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -1343,8 +1343,8 @@
     "speech": "光の重なりを詩的な短文に翻訳。",
     "appearance": "六放の白い結晶冠、琥珀の中心核",
     "factionKey": "ally-prism",
-    "firstAppearance": null,
-    "storyRole": "設定済み・個別脚本への登場は未執筆",
+    "firstAppearance": 39,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -1408,8 +1408,8 @@
     "speech": "断言の後に相手の同意を一度だけ問う。",
     "appearance": "幅広い青い水晶殻、欠けた面",
     "factionKey": "ally-prism",
-    "firstAppearance": null,
-    "storyRole": "設定済み・個別脚本への登場は未執筆",
+    "firstAppearance": 38,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -1473,8 +1473,8 @@
     "speech": "波形を比喩にせず差として説明。",
     "appearance": "枝分かれした紫の稜線、複眼レンズ",
     "factionKey": "ally-prism",
-    "firstAppearance": null,
-    "storyRole": "設定済み・個別脚本への登場は未執筆",
+    "firstAppearance": 31,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -1538,8 +1538,8 @@
     "speech": "穏やかに条件を一つずつ確認する。",
     "appearance": "透明な帯状の体、緑の核、細い触角",
     "factionKey": "ally-prism",
-    "firstAppearance": null,
-    "storyRole": "設定済み・個別脚本への登場は未執筆",
+    "firstAppearance": 25,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -1603,8 +1603,8 @@
     "speech": "ぶっきらぼうな単語を淡い光で補う。",
     "appearance": "白黒に割れた非対称結晶、淡い桃色の光",
     "factionKey": "ally-prism",
-    "firstAppearance": null,
-    "storyRole": "設定済み・個別脚本への登場は未執筆",
+    "firstAppearance": 35,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -1993,8 +1993,8 @@
     "speech": "ゆっくり相手の言葉を言い換えて返す。",
     "appearance": "樹皮の顔板、シダの冠、樹液の脈",
     "factionKey": "ally-verdant",
-    "firstAppearance": null,
-    "storyRole": "設定済み・個別脚本への登場は未執筆",
+    "firstAppearance": 28,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -2058,8 +2058,8 @@
     "speech": "少ない語を身体の向きと合わせて伝える。",
     "appearance": "葉状の頭殻、苔の鱗、幅広い首",
     "factionKey": "ally-verdant",
-    "firstAppearance": null,
-    "storyRole": "設定済み・個別脚本への登場は未執筆",
+    "firstAppearance": 24,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -2123,8 +2123,8 @@
     "speech": "断定に培養条件を添える。",
     "appearance": "多眼の触手冠、発光花粉嚢",
     "factionKey": "ally-verdant",
-    "firstAppearance": null,
-    "storyRole": "設定済み・個別脚本への登場は未執筆",
+    "firstAppearance": 23,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -2188,8 +2188,8 @@
     "speech": "柔らかいが同意の確認は省略しない。",
     "appearance": "木質の首、非対称の蔓髪",
     "factionKey": "ally-verdant",
-    "firstAppearance": null,
-    "storyRole": "設定済み・個別脚本への登場は未執筆",
+    "firstAppearance": 21,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -2253,8 +2253,8 @@
     "speech": "鋭い単語の後に行動で補う。",
     "appearance": "顎状の花弁、棘の殻、蜜の感覚器",
     "factionKey": "ally-verdant",
-    "firstAppearance": null,
-    "storyRole": "設定済み・個別脚本への登場は未執筆",
+    "firstAppearance": 27,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -2644,7 +2644,7 @@
     "appearance": "炉扉の頭、橙の光学溝、鋼滓の肌",
     "factionKey": "enemy-iron",
     "firstAppearance": 3,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -2709,7 +2709,7 @@
     "appearance": "重機装甲、段違いの二眼",
     "factionKey": "enemy-iron",
     "firstAppearance": 10,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -2774,7 +2774,7 @@
     "appearance": "小さな真鍮円頭、三本の修理腕",
     "factionKey": "enemy-iron",
     "firstAppearance": 3,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -2839,7 +2839,7 @@
     "appearance": "長い黒鋼の頭、小さな青緑のレンズ",
     "factionKey": "enemy-iron",
     "firstAppearance": 17,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -2904,7 +2904,7 @@
     "appearance": "露出した銅冷却管、破損盾の肩",
     "factionKey": "enemy-iron",
     "firstAppearance": 17,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -2968,8 +2968,8 @@
     "speech": "長い記憶を短い断片として語る。",
     "appearance": "白水晶の段冠、深紅の屈折孔",
     "factionKey": "enemy-crystal",
-    "firstAppearance": 46,
-    "storyRole": "既存草稿登場",
+    "firstAppearance": 25,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -3034,7 +3034,7 @@
     "appearance": "甲虫状の蛋白石装甲、虹色の傷",
     "factionKey": "enemy-crystal",
     "firstAppearance": 4,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -3099,7 +3099,7 @@
     "appearance": "紅玉の格子体、三つの浮遊レンズ",
     "factionKey": "enemy-crystal",
     "firstAppearance": 4,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -3164,7 +3164,7 @@
     "appearance": "玄武岩の殻、内側の紫晶洞",
     "factionKey": "enemy-crystal",
     "firstAppearance": 18,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -3229,7 +3229,7 @@
     "appearance": "黒赤の尖晶石、琥珀の亀裂",
     "factionKey": "enemy-crystal",
     "firstAppearance": 11,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -3294,7 +3294,7 @@
     "appearance": "紫の脳膜、環状の眼、圧力痕",
     "factionKey": "enemy-abyss",
     "firstAppearance": 5,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -3359,7 +3359,7 @@
     "appearance": "鰓の扇冠、青い光器、長い顎",
     "factionKey": "enemy-abyss",
     "firstAppearance": 5,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -3424,7 +3424,7 @@
     "appearance": "透明神経膜、黒い耐圧殻、細い触手",
     "factionKey": "enemy-abyss",
     "firstAppearance": 19,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -3489,7 +3489,7 @@
     "appearance": "盲目の顔、振動髭、銅灰色の皮板",
     "factionKey": "enemy-abyss",
     "firstAppearance": 5,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -3554,7 +3554,7 @@
     "appearance": "フジツボ傷、折れた触角、淡い琥珀光",
     "factionKey": "enemy-abyss",
     "firstAppearance": 12,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -3619,7 +3619,7 @@
     "appearance": "象牙と黒の蟻后甲殻、感覚冠",
     "factionKey": "enemy-swarm",
     "firstAppearance": 20,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -3684,7 +3684,7 @@
     "appearance": "茶色の兵甲、折れた片顎",
     "factionKey": "enemy-swarm",
     "firstAppearance": 6,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -3749,7 +3749,7 @@
     "appearance": "蛾の羽毛触角、白い羽襟、多眼",
     "factionKey": "enemy-swarm",
     "firstAppearance": 13,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -3814,7 +3814,7 @@
     "appearance": "編み巣の外殻、複数の小さな頭",
     "factionKey": "enemy-swarm",
     "firstAppearance": 13,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -3879,7 +3879,7 @@
     "appearance": "細い蜂甲、損傷した触角、透明喉",
     "factionKey": "enemy-swarm",
     "firstAppearance": 20,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -3943,8 +3943,8 @@
     "speech": "事実を先に、感情は最後に一語。",
     "appearance": "陶材神経核、黒い分節輪、白い光学溝",
     "factionKey": "enemy-null",
-    "firstAppearance": 21,
-    "storyRole": "既存草稿登場",
+    "firstAppearance": 35,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -4009,7 +4009,7 @@
     "appearance": "黒い重装体、角張った白い下顎板",
     "factionKey": "enemy-null",
     "firstAppearance": 7,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -4073,8 +4073,8 @@
     "speech": "仮説には必ず未検証と添える。",
     "appearance": "蜘蛛状光学体、細い神経帯",
     "factionKey": "enemy-null",
-    "firstAppearance": 28,
-    "storyRole": "既存草稿登場",
+    "firstAppearance": 21,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -4139,7 +4139,7 @@
     "appearance": "風化した合成人顔、幾何学の継ぎ目、黒衣",
     "factionKey": "enemy-null",
     "firstAppearance": 14,
-    "storyRole": "既存草稿登場",
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null
@@ -4203,8 +4203,8 @@
     "speech": "音欠けを待ってから続きを話す。",
     "appearance": "傷んだ球体、露出神経ゲル、淡い琥珀眼",
     "factionKey": "enemy-null",
-    "firstAppearance": 35,
-    "storyRole": "既存草稿登場",
+    "firstAppearance": 28,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
       "recording": null

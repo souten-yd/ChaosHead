@@ -3,6 +3,7 @@
   "complete": false,
   "logicalTargetStates": 3900,
   "actualBasePortraits": 65,
+  "actualExpressionVariants": 5,
   "missingCharacters": 0,
   "animationLayersComplete": false,
   "records": [
@@ -3774,6 +3775,296 @@
         0,
         2172,
         724
+      ]
+    },
+    {
+      "id": "f1_3",
+      "state": {
+        "direction": "front",
+        "expression": "anger",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f1_3/expression/anger.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 31636,
+      "sha256": "f62eee565d9076ea0a0f879b8a74e8a87a6fb205c91bddae442fcb797da956c2",
+      "crc32": 2927192151,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/expressions/richter-front.png",
+      "sourceRect": [
+        512,
+        0,
+        1024,
+        512
+      ]
+    },
+    {
+      "id": "f1_3",
+      "state": {
+        "direction": "front",
+        "expression": "anger",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f1_3/expression/anger.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "6a5a156f04904b4d6abc050f12d8b08ce1098463fcfedf2d643492f5b13b91f9",
+      "crc32": 845332029,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/expressions/richter-front.png",
+      "sourceRect": [
+        512,
+        0,
+        1024,
+        512
+      ]
+    },
+    {
+      "id": "f1_3",
+      "state": {
+        "direction": "front",
+        "expression": "sad",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f1_3/expression/sad.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 31507,
+      "sha256": "b84d4f0edac8bc59f0a5601178ba2c6feee2b5fcf2546b5e30fa653a282ac0a7",
+      "crc32": 1853832135,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/expressions/richter-front.png",
+      "sourceRect": [
+        0,
+        512,
+        512,
+        1024
+      ]
+    },
+    {
+      "id": "f1_3",
+      "state": {
+        "direction": "front",
+        "expression": "sad",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f1_3/expression/sad.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "8e3aea116fb469da057ea6152fe89ee4aa549e665d3a9ca78ed51e4f365619c4",
+      "crc32": 390199516,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/expressions/richter-front.png",
+      "sourceRect": [
+        0,
+        512,
+        512,
+        1024
+      ]
+    },
+    {
+      "id": "f1_3",
+      "state": {
+        "direction": "front",
+        "expression": "smile",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f1_3/expression/smile.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 31375,
+      "sha256": "4bf542810c33524308d1854ab0e7d817c1c22ad0891a2168c8b92a358a15063a",
+      "crc32": 3562249631,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/expressions/richter-front.png",
+      "sourceRect": [
+        512,
+        512,
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "f1_3",
+      "state": {
+        "direction": "front",
+        "expression": "smile",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f1_3/expression/smile.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "610838f56550ec7d34978fbf05b0644e3eb93b700e5835842edd232aadd5c04c",
+      "crc32": 2945736504,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/expressions/richter-front.png",
+      "sourceRect": [
+        512,
+        512,
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "f1_3",
+      "state": {
+        "direction": "front",
+        "expression": "shock",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f1_3/expression/shock.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 31381,
+      "sha256": "9fefa4118c0b48ff23b5bc169349020a2ff20114c65d59db2908d27f9dd8900f",
+      "crc32": 752935912,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/expressions/richter-front.png",
+      "sourceRect": [
+        0,
+        1024,
+        512,
+        1536
+      ]
+    },
+    {
+      "id": "f1_3",
+      "state": {
+        "direction": "front",
+        "expression": "shock",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f1_3/expression/shock.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "362748d1a737ab9adeb7f335a25fa7e31c1e9184391e6a20d9e990bdd16a54e8",
+      "crc32": 2722096937,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/expressions/richter-front.png",
+      "sourceRect": [
+        0,
+        1024,
+        512,
+        1536
+      ]
+    },
+    {
+      "id": "f1_3",
+      "state": {
+        "direction": "front",
+        "expression": "hurt",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f1_3/expression/hurt.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 31726,
+      "sha256": "fe29fc7de4cc1138587e16703a172f008a8ea1e1416c9e6dd9097c0cbf1298db",
+      "crc32": 1160047743,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/expressions/richter-front.png",
+      "sourceRect": [
+        512,
+        1024,
+        1024,
+        1536
+      ]
+    },
+    {
+      "id": "f1_3",
+      "state": {
+        "direction": "front",
+        "expression": "hurt",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f1_3/expression/hurt.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "e87a4e26bbd1b3efef5611f9acb528237157406e9c5024e10fe168cf1822a266",
+      "crc32": 1565028931,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/expressions/richter-front.png",
+      "sourceRect": [
+        512,
+        1024,
+        1024,
+        1536
       ]
     }
   ]

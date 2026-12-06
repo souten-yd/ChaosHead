@@ -1,8 +1,8 @@
 #pragma once
 #include "Types.h"
 namespace chaos { namespace story {
-enum class Trigger:uint8_t {Before,Start,Important,Boss,Victory,Defeat,After,Opening,Ending};
-struct Line {uint8_t speaker,direction,expression,pose,position;const char*text;const char*reading;uint16_t durationMs;bool skippable;};
+enum class Trigger:uint8_t {Before,Start,Important,Boss,Victory,Defeat,After,Retreat,Opening,Ending};
+struct Line {uint8_t speaker,direction,expression,pose,position;const char*text;const char*reading;uint16_t durationMs;bool skippable;uint8_t cg=255;};
 struct Scene {uint16_t id,stage;Trigger trigger;const Line*lines;uint16_t count;};
 constexpr size_t kStoryBits=816;
 #pragma pack(push,1)
@@ -34,6 +34,7 @@ public:
  bool skip(){if(!active_)return false;for(size_t i=index_;i<scene_->count;i++)if(!scene_->lines[i].skippable)return false;finish();return true;}
  void update(uint32_t ms){if(!active_)return;if(ms>1000)ms=1000;age_+=ms;carry_+=ms;const auto*l=line();while(l->text[bytes_]&&carry_>=save_->textSpeed){carry_-=save_->textSpeed;bytes_=utf8Next(l->text,bytes_);letters_++;}if(!l->text[bytes_]){carry_=0;hold_+=ms;if(save_->autoMode&&hold_>=uint32_t(l->durationMs)+700)next();}}
  uint8_t mouth()const{if(!active_||completeText()||!bytes_)return 0;const auto*l=line();const char*s=l->reading&&l->reading[0]?l->reading:l->text;size_t p=0,target=letters_?letters_-1:0;while(target--&&s[p])p=utf8Next(s,p);return vowel(codepoint(s,p),age_/90);}
+ uint8_t cg()const{if(!scene_)return 255;int p=index_<scene_->count?index_:scene_->count-1;for(;p>=0;p--)if(scene_->lines[p].cg!=255)return scene_->lines[p].cg;return 255;}
  uint8_t eye()const{uint32_t p=age_%3700;return p<90?1:p<180?2:p<240?1:0;}
 };
 }}
