@@ -26,6 +26,10 @@ LAN の `http://<この機械>:8802/game/` で配っている「次の版」の�
 | 新しい版の CG 依頼（`docs/STORY_CG_REQUESTS.md`） | 絵の班の作成待ち |
 | CoreS3 に要塞 v2・音 v2 | 未着手（次の版はブラウザだけ） |
 
+## 次の版で通らない試験
+
+- `tools/verify_story.cjs` は Codex 版の流れ（作戦 1 からすぐ航行）を前提にしている。新しい版は最初にタイトルコールとプロローグが出るため、航行の「中止」が押せず止まる。新しい版の通しは `tools/verify_story_campaign.cjs`（100 作戦）で確かめている。
+
 ## 組み直すたびにやること
 
 1. `python3 story/build_all.py`（`default_script.txt` で新しい版になる）→ `pio run -e cores3 -e cores3-launcher` → `python3 tools/make_assets.py .runtime/sd` → `python3 tools/build_playable_packs.py`
@@ -38,4 +42,4 @@ LAN の `http://<この機械>:8802/game/` で配っている「次の版」の�
 
 | 日時 | コミット | 入れた物 | 試験 |
 |---|---|---|---|
-| 2026-12-07 | （下で更新） | integrate-codex（Codex＋#10）・新しい版の台本・音 v2・要塞 v2 | 下で更新 |
+| 2026-12-07 | 936783a | integrate-codex（Codex＋#10）・新しい版の台本（8649bb4）・音 v2（8fd4f0d）・要塞 v2（a5bc3fa） | unittest 30（1 件は次の版で省略）・check_release（rewrite 0 エラー、警告 87 は立ち絵待ち）・verify / expansion verify・C++ 4 本・pio 2 本・verify_story_boss / story_campaign（100 作戦）/ motion / browser_game / combat_preview / sound_lab / title / audio_v2 合格。実画面: PC と 390px で会話（expansion の人物）・船内会話・要塞 v2（鉄骸・群針）を目で確認、エラー 0 |
