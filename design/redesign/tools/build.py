@@ -106,6 +106,44 @@ def battle(placed, title):
     return im
 
 
+def export_cores3():
+    """実機の「刷新トライ」画面用: ゲームの元絵と同じ形式（48x48・8 コマ・RGB565 LE・透過 0xf81f・36864 バイト）。"""
+    import hashlib
+    from px import FRAMES8, FRAME8_NAMES
+    fam = lambda k: alt.FAMILY_NAME[alt.CATALOG[k]['family']]
+    tier = lambda k: ('量産', '精鋭', '指揮官')[alt.tier_of(alt.CATALOG[k]['variant'])]
+    plans = [
+        ('c', '案 C 部品帳（推奨）', [(u[0], u[4], u[1], u[2], u[3], None, [kit.draw(u, t).render(BY_KEY[u[1]]['pal'], flip=BY_KEY[u[1]]['side'] == 'enemy') for t in FRAMES8]) for u in kit.UNITS]),
+        ('a', '案 A 塗り替え', [(k, alt.CATALOG[k]['name'], alt.CATALOG[k]['faction'], fam(k), tier(k), k, [alt.render(k, 'A', t) for t in FRAMES8]) for k in alt.SAMPLES]),
+        ('b', '案 B 改修キット', [(k, alt.CATALOG[k]['name'], alt.CATALOG[k]['faction'], fam(k), tier(k), k, [alt.render(k, 'B', t) for t in FRAMES8]) for k in alt.SAMPLES]),
+        ('x', '拡張の仕上げ直し', [(k, alt.CATALOG[k]['name'], alt.CATALOG[k]['faction'], alt.CATALOG[k]['locomotion'], '', k, [alt.snap(k, f) for f in range(8)]) for k in alt.EXP_SAMPLES]),
+        ('now', '今の機体（比較用の写し）', [(k, alt.CATALOG[k]['name'], alt.CATALOG[k]['faction'], fam(k), tier(k), k, None) for k in alt.SAMPLES]),
+    ]
+    items = []
+    for plan, title, units in plans:
+        os.makedirs(os.path.join(OUT, 'cores3', plan), exist_ok=True)
+        for n, (uid, name, faction, cls, tr, src, frames) in enumerate(units):
+            if frames is None:   # 今の絵はゲームと同じ変換（アルファ 128 未満を透過）でそのまま写す
+                u = alt.CATALOG[uid]; sheet = Image.open(os.path.normpath(os.path.join(alt.ROOT, 'runtime', u['sheet']))).convert('RGBA')
+                frames = [sheet.crop((48 * i, 0, 48 * i + 48, 48)) for i in range(8)]
+                names = ['元の 8 コマ（全体の移動と上下）'] * 8
+            elif plan == 'x':
+                names = ['元の 8 コマを仕上げ直し'] * 8
+            else:
+                names = FRAME8_NAMES
+            raw = b''.join(to_rgb565(f) for f in frames)
+            assert len(raw) == 36864
+            rel = f'cores3/{plan}/{n:02d}.rgb'
+            open(os.path.join(OUT, rel), 'wb').write(raw)
+            f = BY_KEY[faction]
+            items.append(dict(plan=plan, planName=title, index=n, file=rel, id=uid, name=name, faction=faction, factionId=f['id'], factionName=f['name'],
+                              side=f['side'], cls=cls, tier=tr, source=src, frames=names, sha256=hashlib.sha256(raw).hexdigest()))
+    man = dict(version=1, format=dict(width=48, height=48, frames=8, pixel='RGB565 little endian', transparent='0xf81f', bytes=36864,
+                                      clips=dict(idle=[0, 4], attack=[4, 4]), facing='味方は右向き・敵は左向き（今の絵と同じ）'),
+               plans=[dict(key=p, name=t, count=len(u)) for p, t, u in plans], units=items)
+    json.dump(man, open(os.path.join(OUT, 'cores3', 'manifest.json'), 'w'), ensure_ascii=False, indent=1)
+
+
 def main():
     for d in ('now', 'a', 'b', 'c'):
         os.makedirs(os.path.join(OUT, 'sprites', d), exist_ok=True)
@@ -159,6 +197,7 @@ def main():
     for k, im in shots.items(): im.convert('RGB').save(os.path.join(OUT, f'battle-{k}.png'))
     data['samples'] = dict(now=alt.SAMPLES, c=[dict(id=u[0], faction=u[1], cls=u[2], tier=u[3], name=u[4]) for u in kit.UNITS],
                            ab=[dict(id=k, name=alt.CATALOG[k]['name'], family=alt.FAMILY_NAME[alt.CATALOG[k]['family']], tier=('量産', '精鋭', '指揮官')[alt.tier_of(alt.CATALOG[k]['variant'])]) for k in alt.SAMPLES])
+    export_cores3()
     json.dump(data, open(os.path.join(OUT, 'stats.json'), 'w'), ensure_ascii=False, indent=1)
     print(json.dumps(data['plans'], ensure_ascii=False, indent=1))
 

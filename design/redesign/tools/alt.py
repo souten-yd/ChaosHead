@@ -6,7 +6,7 @@ B: A の上に、案 C の部品帳の部品（肩・背・旗・武器）を既
 """
 import colorsys, json, os
 from PIL import Image
-from px import Pal, Cv, q565, FRAMES, W, H
+from px import Pal, Cv, q565, FRAMES, T, W, H
 import kit
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
@@ -128,8 +128,8 @@ def gear(cv, u, t):
 
 def render(key, plan, frame):
     """plan='A' か 'B'。frame は px.FRAMES の番号（待機2・攻撃2）。"""
-    t = FRAMES[frame]
-    body, pal, u = repaint(key, 0, (-t.rec, t.bob if frame == 1 else 0))
+    t = frame if isinstance(frame, T) else FRAMES[frame]
+    body, pal, u = repaint(key, 0, (-t.rec, t.bob))
     if plan == 'B':
         cv = Cv(); gear(cv, u, t)
         body.alpha_composite(cv.render(pal, outline=False))

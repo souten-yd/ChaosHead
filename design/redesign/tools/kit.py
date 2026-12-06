@@ -486,5 +486,5 @@ UNITS = [
 def draw(unit, frame):
     from px import FRAMES
     cv = Cv()
-    unit[5](cv, FRAMES[frame], **unit[6])
+    unit[5](cv, frame if isinstance(frame, T) else FRAMES[frame], **unit[6])
     return cv

@@ -259,6 +259,7 @@ button{background:#15232f;color:var(--ink);border:1px solid var(--line);border-r
 <li>.chr の実際の大きさ（見本は関節の抽出に通していない）。</li>
 <li>関節リグとの組み合わせ。リグとゲームの描画コードは変えていません。</li>
 </ul>
+<p class="note">実機で見るための書き出し: <code>cores3/&lt;案&gt;/&lt;連番&gt;.rgb</code>（48×48・8 コマ＝待機 4＋攻撃 4・RGB565 リトルエンディアン・透過 0xf81f・36864 バイト）と一覧 <code>cores3/manifest.json</code>。案 C 22 体・A 16 体・B 16 体・仕上げ直し 12 体・今の機体の写し 16 体。既存の 500 体は置き換えていません。</p>
 <p class="note">作り直し: <code>python3 design/redesign/tools/build.py</code>（Pillow だけ。外部の素材・画像生成は使っていない）。部品と配色表は <code>tools/kit.py</code>・<code>tools/factions.py</code>、塗り替えと改修キットは <code>tools/alt.py</code>。</p>
 </main>
 <script>
