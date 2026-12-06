@@ -1,8 +1,8 @@
 {
  "lines": 120,
- "voices": 21,
- "missing_voice": 99,
- "voice_ms": 174072,
+ "voices": 37,
+ "missing_voice": 83,
+ "voice_ms": 301138,
  "bgm": {
   "battle_enemy-iron": {
    "bytes": 532284,
