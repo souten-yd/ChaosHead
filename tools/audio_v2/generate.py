@@ -11,6 +11,22 @@ def post(path, body, timeout=1800):
     except urllib.error.HTTPError as e: return {"state": "http_error", "error": e.read().decode()[:500]}
 def get(path, timeout=60):
     with urllib.request.urlopen(BASE + path, timeout=timeout) as r: return r.read()
+def free_vram_gb():
+    import subprocess, re
+    out = subprocess.run(["rocm-smi", "--showmeminfo", "vram"], capture_output=True, text=True).stdout
+    tot = re.search(r"GPU\[0\].*Total Memory \(B\):\s*(\d+)", out); used = re.search(r"GPU\[0\].*Total Used Memory \(B\):\s*(\d+)", out)
+    return (int(tot.group(1)) - int(used.group(1))) / 1e9 if tot and used else 99.0
+
+
+def wait_for_vram(need_gb=22.0, tag=""):
+    """音楽は全部載る（約 20 GiB）ときだけ投げる。足りないと SonicForge は int8 の道へ落ち、optimum 欠けで必ず失敗する（ISSUES に記録済み）。"""
+    t0 = time.time(); said = False
+    while free_vram_gb() < need_gb:
+        if not said: print(tag, f"waiting for {need_gb} GB free VRAM (now {free_vram_gb():.1f})", flush=True); said = True
+        time.sleep(20)
+    if said: print(tag, f"VRAM free after {time.time() - t0:.0f}s", flush=True)
+
+
 plan, raw = json.load(open(sys.argv[1])), pathlib.Path(sys.argv[2]); raw.mkdir(parents=True, exist_ok=True)
 only = set(sys.argv[3:])
 for it in plan["items"]:
@@ -23,7 +39,9 @@ for it in plan["items"]:
     else:
         body = {"task": it["task"], **it["body"]}
     t0 = time.time()
-    for attempt in range(4):  # HIP OOM など（他の班と GPU を分け合うとき）は、その曲だけ待ってやり直す
+    for attempt in range(8):  # HIP OOM など（他の班と GPU を分け合うとき）は、その曲だけ待ってやり直す
+        if body["task"] == "music.generate":
+            wait_for_vram(22.0, it["id"])
         res = post("/addon/v1/agent/generate", body)
         while res.get("state") in ("queued", "running", "pending"):
             time.sleep(5); res = json.loads(get(f"/addon/v1/jobs/{urllib.parse.quote(res['job_id'], safe='')}"))

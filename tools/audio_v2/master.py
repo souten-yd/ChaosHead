@@ -76,11 +76,19 @@ def _spec(mono, i, n):
     return v / (np.linalg.norm(v) or 1)
 
 
+def _crossfade_loop(st, a, b, xf):
+    t = np.linspace(0, np.pi / 2, xf)
+    head = st[:, a:a + xf] * np.sin(t) + st[:, b:b + xf] * np.cos(t)
+    return np.concatenate([head, st[:, a + xf:b]], axis=1)
+
+
 def make_loop(st, bpm, min_sec=45.0):
     """曲の中ほどからループを切り出す（生成の両端のフェードを使わない）。
 
-    a = 音が十分に鳴り始めてから 1 小節後。b = a + 4 拍の整数倍のうち、b の 1 拍が a の 1 拍と最も似ている所。
-    継ぎ目は b から先の音を a の頭へ 1 拍ぶん等電力で重ねる（終わりの次に自然に続く音が頭に来る）。
+    候補: a = 音が十分に鳴ってから 1〜4 小節後、b = a + 4 拍の整数倍（min_sec 以上）。
+    1 拍ぶんの音色（対数帯域のスペクトル）が似ていて、音量も近い組を上位 6 つ選ぶ。
+    その 6 つを実際に重ねて継ぎ目の RMS を測り、曲の中の普通の値に最も近いものを採る。
+    継ぎ目は b から先の音を a の頭へ 1 拍ぶん等電力で重ねる。
     """
     mono = st.mean(0)
     win = int(0.05 * SR)
@@ -94,37 +102,40 @@ def make_loop(st, bpm, min_sec=45.0):
     strong = np.where(env > ref * 0.6)[0]
     if not len(strong):
         return st, None
-    a = strong[0] + bar
-    last = strong[-1] - xf  # b+xf がまだ十分に鳴っている所まで
-    sa = _spec(mono, a, xf)
+    last = strong[-1] - xf
+    beat_rms = lambda i: float(np.sqrt(np.mean(mono[i:i + xf] ** 2)) + 1e-9)
+    cands = []
+    for ka in range(1, 5):
+        a0 = strong[0] + ka * bar
+        sa = _spec(mono, a0, xf)
+        if sa is None:
+            continue
+        k = 4
+        while True:
+            bb = a0 + int(k * beat * SR)
+            if bb > last:
+                break
+            if (bb - a0) / SR >= min_sec:
+                sb = _spec(mono, bb, xf)
+                if sb is not None:
+                    score = float(sa @ sb) - 0.3 * abs(np.log(beat_rms(a0) / beat_rms(bb))) + 0.1 * (bb - a0) / n
+                    cands.append((score, a0, bb))
+            k += 4
+    if not cands:
+        return make_loop(st, bpm, min_sec - 10) if min_sec > 25 else (st, None)
+    cands.sort(reverse=True)
     best = None
-    k = 4
-    while True:
-        bb = a + int(k * beat * SR)
-        if bb > last:
-            break
-        if (bb - a) / SR >= min_sec:
-            sb = _spec(mono, bb, xf)
-            if sb is not None:
-                score = float(sa @ sb) + 0.15 * (bb - a) / n  # 似ていて、長いほど良い
-                if best is None or score > best[0]:
-                    best = (score, bb)
-        k += 4
-    if best is None:  # 素材が短い: 取れる最長で
-        bb = a + int(((last - a) / SR) // (4 * beat) * 4 * beat * SR)
-        if bb - a < 4 * bar:
-            return st, None
-        best = (0.0, bb)
-    b = best[1]
-    # 位相を合わせる: b の前後 ±20 ms で波形の相関が最大の所
-    r = int(0.02 * SR)
-    ref_seg = mono[a:a + int(0.04 * SR)]
-    cands = [(float(np.dot(ref_seg, mono[b + d:b + d + len(ref_seg)])), d) for d in range(-r, r + 1, 8)]
-    b += max(cands)[1]
-    t = np.linspace(0, np.pi / 2, xf)
-    head = st[:, a:a + xf] * np.sin(t) + st[:, b:b + xf] * np.cos(t)
-    loop = np.concatenate([head, st[:, a + xf:b]], axis=1)
-    return loop, {"loopFrom": round(a / SR, 2), "loopTo": round(b / SR, 2), "similarity": round(best[0], 3)}
+    for score, a0, bb in cands[:6]:
+        r = int(0.02 * SR)
+        ref_seg = mono[a0:a0 + int(0.04 * SR)]
+        bb += max((float(np.dot(ref_seg, mono[bb + d:bb + d + len(ref_seg)])), d) for d in range(-r, r + 1, 8))[1]
+        loop = _crossfade_loop(st, a0, bb, xf)
+        seam, body = seam_ok(loop)
+        ratio = seam / (body or 1e-9)
+        quality = min(ratio, 1.0) + 0.05 * score
+        if best is None or quality > best[0]:
+            best = (quality, loop, {"loopFrom": round(a0 / SR, 2), "loopTo": round(bb / SR, 2), "similarity": round(score, 3), "seamRatio": round(ratio, 2)})
+    return best[1], best[2]
 
 
 def seam_ok(st):

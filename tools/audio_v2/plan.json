@@ -107,9 +107,9 @@
    "prompt": "rallying counterattack, rising snare roll and building brass, heroic choir, hope rekindled, uplifting and thrilling, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
    "duration_sec": 72,
    "bpm": 120,
-   "loop": true,
+   "loop": false,
    "maps": [],
-   "note": ""
+   "note": "盛り上がり続ける曲なのでループにしない（一度鳴らして終わる。ループ点を作ると静かな頭へ急に戻るため）"
   },
   {
    "id": "battle_human-ally",
