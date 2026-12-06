@@ -53,27 +53,11 @@
     "Stage 48: retreat not authored",
     "Stage 49: retreat not authored",
     "Stage 50: retreat not authored",
-    "Stage 51: start not authored",
-    "Stage 51: important not authored",
-    "Stage 51: after not authored",
     "Stage 51: retreat not authored",
-    "Stage 52: start not authored",
-    "Stage 52: important not authored",
-    "Stage 52: after not authored",
     "Stage 52: retreat not authored",
-    "Stage 53: start not authored",
-    "Stage 53: important not authored",
-    "Stage 53: after not authored",
     "Stage 53: retreat not authored",
-    "Stage 54: start not authored",
-    "Stage 54: important not authored",
-    "Stage 54: after not authored",
     "Stage 54: retreat not authored",
-    "Stage 55: start not authored",
-    "Stage 55: important not authored",
-    "Stage 55: after not authored",
     "Stage 55: retreat not authored",
-    "Stage 55: boss scene missing",
     "Stage 56: start not authored",
     "Stage 56: important not authored",
     "Stage 56: after not authored",
@@ -264,15 +248,14 @@
     "Stage 100: retreat not authored",
     "Stage 100: boss scene missing",
     "Direction/expression/mouth/eye/pose layers are not produced",
-    "50 stages remain templated drafts",
-    "No appearance: f6_0,f6_1,f6_2,f6_3,f6_4",
+    "45 stages remain templated drafts",
     "Repeated templated dialogue remains"
   ],
   "characters": 65,
   "stages": 100,
-  "lines": 1265,
-  "uniqueTexts": 984,
-  "speakersUsed": 60,
+  "lines": 1317,
+  "uniqueTexts": 1066,
+  "speakersUsed": 65,
   "actualBasePortraits": 65,
   "actualRgb565": 70,
   "actualExpressionVariants": 5,
@@ -328,14 +311,14 @@
     47,
     48,
     49,
-    50
-  ],
-  "templatedDraftStages": [
+    50,
     51,
     52,
     53,
     54,
-    55,
+    55
+  ],
+  "templatedDraftStages": [
     56,
     57,
     58,
@@ -385,43 +368,23 @@
   "repeatedTexts": [
     {
       "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-      "count": 50
+      "count": 45
     },
     {
       "text": "全員、配置につけ。生きて帰るぞ。",
-      "count": 50
+      "count": 45
     },
     {
       "text": "撤退命令。要塞を失えば全てが終わる。",
-      "count": 50
+      "count": 45
     },
     {
       "text": "作戦区域を確保。次の座標を送ります。",
-      "count": 45
+      "count": 40
     },
     {
       "text": "負傷者を収容しろ。先へ進む。",
-      "count": 45
-    },
-    {
-      "text": "地の底が泣いている。鉄の足音を止めろ。",
-      "count": 8
-    },
-    {
-      "text": "炉を止めれば街が凍る。お前たちに責任が取れるか。",
-      "count": 7
-    },
-    {
-      "text": "結晶に刻まれた記憶を、お前たちは兵器と呼ぶ。",
-      "count": 7
-    },
-    {
-      "text": "重力の傷はまだ閉じていない。",
-      "count": 7
-    },
-    {
-      "text": "我らは死者の声を忘れない。",
-      "count": 7
+      "count": 40
     },
     {
       "text": "旧命令を実行中。例外申請を拒否する。",
@@ -430,6 +393,26 @@
     {
       "text": "命令書には避難民の名前など載っていない。",
       "count": 7
+    },
+    {
+      "text": "地の底が泣いている。鉄の足音を止めろ。",
+      "count": 7
+    },
+    {
+      "text": "炉を止めれば街が凍る。お前たちに責任が取れるか。",
+      "count": 6
+    },
+    {
+      "text": "結晶に刻まれた記憶を、お前たちは兵器と呼ぶ。",
+      "count": 6
+    },
+    {
+      "text": "重力の傷はまだ閉じていない。",
+      "count": 6
+    },
+    {
+      "text": "我らは死者の声を忘れない。",
+      "count": 6
     },
     {
       "text": "この戦争の意味が変わったな。",

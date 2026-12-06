@@ -2318,8 +2318,8 @@
     "speech": "落ち着いた日常語。所属より人名を使う。",
     "appearance": "銀の髭、光晶の襟、生体肩甲",
     "factionKey": "hybrid",
-    "firstAppearance": null,
-    "storyRole": "設定済み・個別脚本への登場は未執筆",
+    "firstAppearance": 54,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "radio-text",
       "recording": null
@@ -2383,8 +2383,8 @@
     "speech": "冗談の形で法的な穴を突く。",
     "appearance": "黒髪、左頬の結晶義体、圧力装備",
     "factionKey": "hybrid",
-    "firstAppearance": null,
-    "storyRole": "設定済み・個別脚本への登場は未執筆",
+    "firstAppearance": 52,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "radio-text",
       "recording": null
@@ -2448,8 +2448,8 @@
     "speech": "相手が理解するまで言い方を変える。",
     "appearance": "巻いた黒髪、光る蔦の袖、培養手袋",
     "factionKey": "hybrid",
-    "firstAppearance": null,
-    "storyRole": "設定済み・個別脚本への登場は未執筆",
+    "firstAppearance": 51,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "radio-text",
       "recording": null
@@ -2513,8 +2513,8 @@
     "speech": "静かな敬語。交渉条件を記録して読み返す。",
     "appearance": "禿頭、陶材と樹皮の半面、呼吸器",
     "factionKey": "hybrid",
-    "firstAppearance": null,
-    "storyRole": "設定済み・個別脚本への登場は未執筆",
+    "firstAppearance": 53,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "radio-text",
       "recording": null
@@ -2578,8 +2578,8 @@
     "speech": "軽口が途切れる時に嘘が出る。和解後は先に事実を言う。",
     "appearance": "白い短髪、非対称の青緑の鰓、継ぎ斥候服",
     "factionKey": "hybrid",
-    "firstAppearance": null,
-    "storyRole": "設定済み・個別脚本への登場は未執筆",
+    "firstAppearance": 55,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "radio-text",
       "recording": null
