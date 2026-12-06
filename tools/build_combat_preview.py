@@ -86,7 +86,7 @@ if (expansion/'manifest.json').exists():
             sheet='data:image/png;base64,'+base64.b64encode(path.read_bytes()).decode()))
 joint_path=ROOT/'runtime/joints.json'
 if joint_path.exists():
-    joint_data=json.loads(joint_path.read_text())['units']
+    joints=json.loads(joint_path.read_text());joint_data=joints['units']
     for u in units:u['rig']=joint_data[u['key']]
 data = dict(version=1, technologyDefinitions={'native':{'name':'固有技術','power':1,'armor':1,'range':1}, 'prism':{'name':'光晶技術','power':1.25,'armor':1.05,'range':1.2}, 'orbit':{'name':'環星技術','power':1.1,'armor':1.3,'range':1.05}, 'verdant':{'name':'翠脈技術','power':1.15,'armor':1.2,'range':1.1}}, factions=(json.loads((expansion/'briefs.json').read_text()) if (expansion/'briefs.json').exists() else []), attacks=ATTACKS, upgrades=[
     dict(level=0,name='標準機',parts=[]),
@@ -94,6 +94,7 @@ data = dict(version=1, technologyDefinitions={'native':{'name':'固有技術','p
     dict(level=2,name='重装強化',parts=['weapon_collar','shoulder_armor','backpack','reactor']),
     dict(level=3,name='最終改造',parts=['weapon_collar','shoulder_armor','backpack','reactor','wing','stabilizer'])
 ], units=units)
+data['motion']=joints['motion']
 data['bases']=[dict(side=side,levels=[
     dict(level=0,name='移動司令車',parts=['hull','turret'],actions=['move','artillery','hit']),
     dict(level=1,name='装甲・砲塔増設',parts=['hull','turret','armor'],actions=['move','artillery','hit']),
