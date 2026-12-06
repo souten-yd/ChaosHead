@@ -2,9 +2,9 @@
   "units": 500,
   "preservedPngSheets": 500,
   "preservedRgbFiles": 500,
-  "redesignedUnits": 100,
-  "originalUnitsInUse": 400,
-  "jointParts": 2866,
+  "redesignedUnits": 200,
+  "originalUnitsInUse": 300,
+  "jointParts": 2967,
   "poses": 35,
   "restPosePixelExact": true,
   "sdRecords": 1759,
@@ -13,7 +13,7 @@
   "stagePlans": [
     {
       "stage": 1,
-      "bytes": 1884004,
+      "bytes": 1854828,
       "cacheEntries": 38
     },
     {
@@ -48,7 +48,7 @@
     },
     {
       "stage": 8,
-      "bytes": 2028636,
+      "bytes": 1918868,
       "cacheEntries": 39
     },
     {
@@ -83,7 +83,7 @@
     },
     {
       "stage": 15,
-      "bytes": 2079928,
+      "bytes": 1931852,
       "cacheEntries": 39
     },
     {
@@ -118,7 +118,7 @@
     },
     {
       "stage": 22,
-      "bytes": 1926084,
+      "bytes": 1897816,
       "cacheEntries": 41
     },
     {
@@ -153,7 +153,7 @@
     },
     {
       "stage": 29,
-      "bytes": 1828440,
+      "bytes": 1823316,
       "cacheEntries": 40
     },
     {
@@ -188,7 +188,7 @@
     },
     {
       "stage": 36,
-      "bytes": 1899044,
+      "bytes": 1826788,
       "cacheEntries": 40
     },
     {
@@ -223,7 +223,7 @@
     },
     {
       "stage": 43,
-      "bytes": 1967392,
+      "bytes": 1913036,
       "cacheEntries": 44
     },
     {
@@ -258,7 +258,7 @@
     },
     {
       "stage": 50,
-      "bytes": 2127868,
+      "bytes": 1979108,
       "cacheEntries": 46
     },
     {
@@ -293,7 +293,7 @@
     },
     {
       "stage": 57,
-      "bytes": 2119874,
+      "bytes": 2006470,
       "cacheEntries": 45
     },
     {
@@ -328,7 +328,7 @@
     },
     {
       "stage": 64,
-      "bytes": 1995372,
+      "bytes": 1934280,
       "cacheEntries": 45
     },
     {
@@ -363,7 +363,7 @@
     },
     {
       "stage": 71,
-      "bytes": 2017260,
+      "bytes": 1974052,
       "cacheEntries": 45
     },
     {
@@ -398,7 +398,7 @@
     },
     {
       "stage": 78,
-      "bytes": 1959400,
+      "bytes": 1999992,
       "cacheEntries": 45
     },
     {
@@ -433,7 +433,7 @@
     },
     {
       "stage": 85,
-      "bytes": 2034902,
+      "bytes": 2088490,
       "cacheEntries": 48
     },
     {
@@ -468,7 +468,7 @@
     },
     {
       "stage": 92,
-      "bytes": 1976332,
+      "bytes": 2006332,
       "cacheEntries": 46
     },
     {
@@ -503,7 +503,7 @@
     },
     {
       "stage": 99,
-      "bytes": 2027808,
+      "bytes": 2024036,
       "cacheEntries": 46
     },
     {
