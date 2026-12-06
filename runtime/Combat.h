@@ -24,6 +24,9 @@ constexpr int kAttackRange[]={95,82,27,23,120,145,105};
 // Balance table per attack family (Beam,Machinegun,Sword,Ram,Special,Strongest,Finisher): damage scale and extra recovery after the 500 ms swing.
 constexpr float kAttackPower[]={1.1f,1.2f,1.15f,5.0f,.65f,.9f,.95f};
 constexpr float kRamKnockback=3.f;
+// Autopilot spreads deployments over the whole deck: a slot's value is divided by (1 + kAutoSpread * its units on the field);
+// it waits up to kAutoWaitSeconds of income for a slot that is kAutoWaitGain times better than the best affordable one.
+constexpr float kAutoSpread=1.f,kAutoWaitSeconds=8.f,kAutoWaitGain=1.f;
 // Credits scrapped from each destroyed enemy (a defeat still pays the salvage).
 constexpr int kKillSalvage=3,kBossSalvage=40;
 // Enemy growth per stage number (on top of the stage line-up, fortress level armor and frame).
@@ -96,13 +99,13 @@ class Combat {
   int boostCost=100+incomeLevel*60;
   if(incomeLevel<8&&energy>=boostCost&&(calm||energy>=boostCost+200)&&!danger&&elapsed<240000){if(boost())return;}
   if(sideCount(0)>=kSideLimit)return;
-  int best=-1,bestAny=-1;float bestValue=0,bestAnyValue=0;
-  for(size_t i=0;i<kDeckSize;i++){int n=unitIndex(settings.deck[i]);if(n<0)continue;float v=roleValue(i,s);
+  int best=-1,bestAny=-1;float bestValue=0,bestAnyValue=0;int onField[kDeckSize]{};for(const auto&u:units)if(alive(u)&&!u.side&&u.slot<kDeckSize)onField[u.slot]++;
+  for(size_t i=0;i<kDeckSize;i++){int n=unitIndex(settings.deck[i]);if(n<0)continue;float v=roleValue(i,s)/(1.f+kAutoSpread*onField[i]);
    if(!deckCooldown[i]&&energy>=kUnits[n].cost&&v>bestValue){bestValue=v;best=int(i);}
    if(v>bestAnyValue&&deckCooldown[i]<2500){bestAnyValue=v;bestAny=int(i);}}
   if(best<0)return;
   // Save energy for a clearly better unit that becomes affordable soon, unless the base is threatened.
-  if(!danger&&bestAny>=0&&bestAny!=best&&bestAnyValue>bestValue*1.35f){int n=unitIndex(settings.deck[bestAny]);float rate=float(stage.income+incomeLevel*4);if(rate>0&&(kUnits[n].cost-energy)/rate<3.f)return;}
+  if(!danger&&bestAny>=0&&bestAny!=best&&bestAnyValue>bestValue*kAutoWaitGain){int n=unitIndex(settings.deck[bestAny]);float rate=float(stage.income+incomeLevel*4);if(rate>0&&(kUnits[n].cost-energy)/rate<kAutoWaitSeconds)return;}
   // Do not flood when ahead: keep a reserve once our line clearly outweighs theirs.
   if(!danger&&s.allies>s.enemies+6&&energy<300)return;
   deploy(best);

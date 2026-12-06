@@ -91,14 +91,14 @@ int main(int argc, char** argv) {
   if (mode == "tune" && argc >= 4) {
     // Stage auto-calibration. argv: tune <firstSeed> <seedCount> [targetEarly targetLate]
     // Players follow the focused purchase policy. The first tutorialStages stages are calibrated on the *unupgraded* starting deck instead
-    // (targets 0.85 down to 0.6), so a player who has not yet put credits into the units the autopilot uses is not walled early.
+    // (targets 1.0 for stage 1, then 0.9 down to 0.7; stage 1 must survive any one-slot deck change), so a player who has not yet put credits into the units the autopilot uses is not walled early.
     // For stage n the knob d (>1 = harder: spawn interval / d, base hp * d^0.6) is bisected so that the first-attempt
     // win rate of the simulated campaigns at that point equals the target; every campaign then plays the stage to a win.
     int count = atoi(argv[3]); double tEarly = argc > 4 ? atof(argv[4]) : 0.92, tLate = argc > 5 ? atof(argv[5]) : 0.55;
     std::vector<SaveData> st(count, defaultSave());
     puts("stage,d,spawnEveryMs,baseHp,first_try_win,mean_attempts,mean_ladder");
     for (int n = 1; n <= 100; n++) {
-      bool tutorial = n <= 6; double target = tutorial ? 0.85 - 0.05 * (n - 1) : tEarly + (tLate - tEarly) * std::min(1.0, std::max(0.0, (n - 1) / 79.0));
+      bool tutorial = n <= 6; double target = tutorial ? (n == 1 ? 1.0 : 0.9 - 0.05 * (n - 2)) : tEarly + (tLate - tEarly) * std::min(1.0, std::max(0.0, (n - 1) / 79.0));
       auto scaled = [&](double d) { StageConfig c = kStages[n - 1]; c.spawnEveryMs = uint32_t(std::min(8000.0, std::max(600.0, std::round(c.spawnEveryMs / d)))); c.baseHp = int32_t(std::min(200000.0, std::max(200.0, std::round(c.baseHp * std::pow(d, 0.6))))); return c; };
       auto rate = [&](double d, int salt) { StageConfig c = scaled(d); int w = 0; for (int i = 0; i < count; i++) { Result r = battle(tutorial ? defaultSave() : st[i], c, (seed + 1) * 1000003u + i * 7919u + n * 131u + salt); w += r.won; } return double(w) / count; };
       double lo = std::log(0.2), hi = std::log(6.0), d;

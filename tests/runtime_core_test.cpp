@@ -77,6 +77,10 @@ int main(int argc,char**argv){
   {int bare=0,full=0;for(uint32_t seed=1;seed<=6;seed++){bare+=fight(defaultSave(),30,seed);full+=fight(maxed,30,seed);}assert(bare==0&&full>=4);}
   // The last stage is beatable with full equipment (some seed wins), and is not a pushover.
   {int wins=0;for(uint32_t seed=1;seed<=12;seed++)wins+=fight(maxed,100,seed);std::cout<<"Stage 100 with full equipment: "<<wins<<"/12 seeds won\n";assert(wins>=3&&wins<12);}
+  // The autopilot copes with any deck: replacing any one slot by any other friendly unit still wins stage 1 (50 pseudo-random cases).
+  {uint32_t r=12345;auto next=[&]{r=r*1664525u+1013904223u;return r>>8;};int won=0,cases=0;
+   while(cases<50){size_t slot=next()%kDeckSize;const auto&d=kUnits[next()%kCatalogCount];if(d.side)continue;SaveData sv=defaultSave();if(!setDeckSlot(sv,slot,d.key))continue;cases++;bool w=fight(sv,1,uint32_t(cases*37+5));won+=w;if(!w)std::cerr<<"swap slot "<<slot<<" key "<<d.key<<" lost\n";}
+   std::cout<<"Stage 1 with one swapped slot: "<<won<<"/50 won\n";if(won<50)std::cerr<<"WON "<<won<<"\n";assert(won==50);}
   // Campaign pace: with a deck-focused purchase order, stages 1..10 are cleared in a few attempts on several seeds (total attempts bounded).
   {static const double weight[kDeckSize]={1,.9,0,.1,0,0,0,0,0,0};int totalAttempts=0;
    for(uint32_t salt=0;salt<4;salt++){SaveData sv=defaultSave();
