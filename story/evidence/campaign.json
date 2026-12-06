@@ -10,7 +10,7 @@
   "story": 0
  },
  "browserErrors": [],
- "seconds": 26,
+ "seconds": 28,
  "harness": "credits granted through a sealed save and spent with the game purchase path; battles accelerated with AUTO",
  "steps": [
   {
@@ -809,16 +809,15 @@
   {
    "stage": 49,
    "title": "読み上げない名前",
-   "won": false,
-   "retries": 2,
-   "forcedUnlock": true,
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
    "chapterCard": false,
    "travel": "第五章　軌道からの使者\n作戦 49「読み上げない名前」へ　オルビス軌道拠点（地上移動）",
    "scenes": [
     "before",
     "start",
     "important",
-    "defeat",
     "victory",
     "after"
    ]
