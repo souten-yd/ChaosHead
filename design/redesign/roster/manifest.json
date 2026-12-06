@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "id": "iron-talusrigger",
+      "name": "タルス・リガー",
+      "faction": "enemy-iron",
+      "role": "回収・障害物処理",
+      "silhouette": "低い六脚、車輪付きの足、長い折り畳み式回収腕",
+      "motionPlan": "車輪巡航、脚を開く段差越え、支持脚を固定して回収腕を展開",
+      "path": "sprites/iron-talusrigger.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "5b748d4a4cc95b5d6761ef280f43561478664cc8bfa9ce0503ee93432f07e725",
+      "sourceRect": [
+        0,
+        0,
+        760,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "orbit-mantascout",
+      "name": "マンタ・スカウト",
+      "faction": "ally-orbit",
+      "role": "空中測量・前方偵察",
+      "silhouette": "扁平な翼胴、折り翼、傾く推進環と収納脚",
+      "motionPlan": "脚を畳んで離陸、翼を開いて高速巡航、翼を立てて制動後に着地",
+      "path": "sprites/orbit-mantascout.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "2dc2f9848c2407d89f8b94d597d553c19804b8e3e55e8479f9c27ce546c4172f",
+      "sourceRect": [
+        760,
+        0,
+        1475,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "prism-arcindex",
+      "name": "アーク・インデックス",
+      "faction": "ally-prism",
+      "role": "観測・信号中継",
+      "silhouette": "浮遊する非対称の弧と、中心核の周りの結晶片",
+      "motionPlan": "結晶片の位相をずらす浮遊移動、測定前の収束、妨害を受けた際の分散と復帰",
+      "path": "sprites/prism-arcindex.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "b234fd3b2d4254d4dd98ff4756a18218f2ae27ee8d9fb214478f7eb64e5a6686",
+      "sourceRect": [
+        1475,
+        0,
+        2172,
+        724
+      ],
+      "status": "static-prototype"
+    }
+  ]
+}
