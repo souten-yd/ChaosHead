@@ -20,6 +20,16 @@ class Renderer {
  Clip clip(){int32_t x,y,w,h;canvas.getClipRect(&x,&y,&w,&h);int x1=x+w,y1=y+h;if(x<0)x=0;if(y<0)y=0;if(x1>320)x1=320;if(y1>240)y1=240;return {x,y,x1,y1,(uint16_t*)canvas.getBuffer()};}
  void blitRle(const Clip&c,const uint8_t*stream,size_t len,int x0,int y0,int w,int h){
   if(x0>=c.x1||x0+w<=c.x0||y0>=c.y1||y0+h<=c.y0)return;int row=0,col=0;
+#ifdef CHAOS_PROBE // 計測専用（-DCHAOS_PROBE）。docs/PERF_OPTIONS.md の「PSRAM 読みの割合」
+  if(probe){ // 計測専用。1: 4B/連を読むだけ 2: 2B/連だけ読む（8bit パレット化の下限）3: 展開の分岐だけで画素は書かない 5: 4B/連を 2 回読む（2 回目は PSRAM のキャッシュ）
+   static volatile uint32_t sink;uint32_t acc=0;
+   if(probe==1||probe==5){for(int rep=probe==5?2:1;rep>0;rep--)for(size_t i=0;i<len;i+=4)acc+=uint32_t(stream[i]|stream[i+1]<<8)+uint32_t(stream[i+2]|stream[i+3]<<8);}
+   else if(probe==2){for(size_t i=0;i<len;i+=8)acc+=uint32_t(stream[i]|stream[i+1]<<8);}
+   else if(probe==6){for(size_t i=0;i+4<=len/2;i+=4)acc+=uint32_t(stream[i]|stream[i+1]<<8)+uint32_t(stream[i+2]|stream[i+3]<<8);} // 6: ストリーム長の半分を連続で読む（パレット 2B/連の読み量）
+   else if(probe==7){for(size_t i=0;i+4<=len*3/4;i+=4)acc+=uint32_t(stream[i]|stream[i+1]<<8)+uint32_t(stream[i+2]|stream[i+3]<<8);} // 7: 3/4（3B/連）
+   else if(probe==3){for(size_t i=0;i<len;i+=4){uint16_t n=uint16_t(stream[i]|stream[i+1]<<8),v=uint16_t(stream[i+2]|stream[i+3]<<8);if(v!=0xf81f)acc+=n;}}
+   sink=acc;return;} // 4: 何も読まず即 return（呼び出し側の固定費）
+#endif
   for(size_t i=0;i<len;i+=4){uint16_t n=uint16_t(stream[i]|stream[i+1]<<8),v=uint16_t(stream[i+2]|stream[i+3]<<8);int y=y0+row;
    while(n){int seg=w-col;if(seg>n)seg=n;
     if(v!=0xf81f&&y>=c.y0&&y<c.y1){int xs=x0+col,xe=xs+seg;if(xs<c.x0)xs=c.x0;if(xe>c.x1)xe=c.x1;if(xs<xe){uint16_t s=sw(v);uint16_t*d=c.fb+y*320+xs;for(int k=xe-xs;k>0;k--)*d++=s;}}

@@ -11,4 +11,6 @@ struct Opts {
  bool substep = false;   // G: 長いフレームの戦闘更新を 33ms 刻みに分ける（Combat は dt を 100ms で打ち切るため、遅い描画でゲームが遅くならない）
 };
 inline Opts opt;
+inline int probe=0; // 実験用（`probe N`）: RLE 描画の中身を差し替えて PSRAM 読みの割合を測る。画は正しく出ない。0 = 通常
+
 }

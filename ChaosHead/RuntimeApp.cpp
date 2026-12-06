@@ -286,6 +286,9 @@ void handleCommand(char*line){
    else if(!strcmp(arg[1],"hot")){size_t kib=size_t(num(3,40));if(!renderer.setHot(on,kib*1024)){Serial.println("ERR memory (internal RAM)");return;}o.hot=on;}
    else{Serial.println("ERR opt cull|bgcache|hud2|hot|lod|substep on|off");return;}}
   auto&o=device::opt;Serial.printf("OK opt cull=%d bgcache=%d hud2=%d hot=%d lod=%d substep=%d\n",o.cull,o.bgcache,o.hud2,o.hot,o.lod,o.substep);}
+ #ifdef CHAOS_PROBE
+ else if(is("probe")){if(n>=2)device::probe=int(num(1));Serial.printf("OK probe %d\n",device::probe);}
+ #endif
  else if(is("seed")&&n>=2){fixedSeed=uint32_t(strtoul(arg[1],nullptr,0));randomSeed(fixedSeed);Serial.printf("OK seed %lu (0 = clock)\n",(unsigned long)fixedSeed);}
  else if(is("lcdfreq")){ // 実験: LCD の SPI 書き込みクロック。引数なしで現在値。変更後は lcdcmp で GRAM を確かめる（見た目の確認は人の目）
   auto*bus=(lgfx::Bus_SPI*)M5.Display.getPanel()->getBus();auto cfg=bus->config();
