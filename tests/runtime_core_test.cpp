@@ -5,6 +5,7 @@
 #include <fstream>
 #include <filesystem>
 #include "../runtime/Combat.h"
+#include "../runtime/Progression.h"
 #include "../runtime/AssetCache.h"
 using namespace chaos;
 struct MemorySource:AssetSource {std::vector<uint8_t> bytes;int reads=0;bool fail=false;bool read(const AssetRecord&r,void*p,size_t n)override{reads++;if(fail||n!=bytes.size()||n!=r.bytes)return false;memcpy(p,bytes.data(),n);return true;}};
@@ -58,6 +59,31 @@ int main(int argc,char**argv){
  // Run a deterministic full battle with ordinary deployment/income.
  auto normal=defaultSave();assert(game.start(normal,kStages[0],17));game.autoMode=true;for(int i=0;i<16000&&!game.done;i++){game.update(32);Event event;while(game.popEvent(event)){};}assert(game.done);std::cout<<"Stage 1 simulation: "<<(game.won?"victory":"defeat")<<" in "<<game.elapsed<<" ms\n";
  assert(game.start(normal,kStages[1],17));for(int i=0;i<16000&&!game.done;i++){game.update(32);Event e;while(game.popEvent(e)){};}assert(game.done&&!game.won&&game.ownHp==0);
+ // ---- Campaign balance invariants (fixed seeds, auto-battle, dt 33 ms; the full study is tools/simulate_campaign.py) ----
+ {
+  auto fight=[&](const SaveData&sv,int stage,uint32_t seed){assert(game.start(sv,kStages[stage-1],seed));game.autoMode=true;for(int i=0;i<18000&&!game.done;i++){game.update(33);Event e;while(game.popEvent(e)){}}if(!game.done){game.done=true;game.won=false;}return game.won;};
+  // Catalog: every unit is priced for its strength (hp x damage per energy^2 stays within a narrow band) and stays inside sane limits.
+  {float lo=1e9f,hi=0;std::vector<float> idx;for(size_t i=0;i<kCatalogCount;i++){const auto&d=kUnits[i];assert(d.cost>=30&&d.cost<=260&&d.hp>=30&&d.damage>=5&&d.speed>=20&&d.speed<=90&&d.range>0);float v=(float)d.hp*d.damage/(float(d.cost)*d.cost);idx.push_back(v);lo=v<lo?v:lo;hi=v>hi?v:hi;}
+   float mid=idx[0];std::vector<float> sorted=idx;for(size_t i=0;i<sorted.size();i++)for(size_t j=i+1;j<sorted.size();j++)if(sorted[j]<sorted[i]){float t=sorted[i];sorted[i]=sorted[j];sorted[j]=t;}mid=sorted[sorted.size()/2];assert(lo>=mid*0.6f&&hi<=mid*1.3f);
+   // Bodies matter: fast fliers are fragile, tracks are tough and slow (compared with bipeds of the same role).
+   float flyHp=0,trackHp=0,bipedHp=0,flySpeed=0,trackSpeed=0,bipedSpeed=0;int nf=0,nt=0,nb=0;for(size_t i=0;i<kCatalogCount;i++){const auto&d=kUnits[i];float r=float(d.hp)/d.cost;if(d.locomotion==uint8_t(Locomotion::Fly)){flyHp+=r;flySpeed+=d.speed;nf++;}else if(d.locomotion==uint8_t(Locomotion::Tracks)){trackHp+=r;trackSpeed+=d.speed;nt++;}else if(d.locomotion==uint8_t(Locomotion::Biped)){bipedHp+=r;bipedSpeed+=d.speed;nb++;}}
+   assert(flyHp/nf<bipedHp/nb&&trackHp/nt>bipedHp/nb&&flySpeed/nf>bipedSpeed/nb&&trackSpeed/nt<bipedSpeed/nb);}
+  // The two heavy weapons are not free upgrades: they recover slower than the common weapons.
+  assert(kAttackRecovery[uint8_t(Attack::Strongest)]>=2*kAttackRecovery[uint8_t(Attack::Beam)]&&kAttackRecovery[uint8_t(Attack::Finisher)]>=kAttackRecovery[uint8_t(Attack::Strongest)]);
+  // Stage 1 is a tutorial: the untouched starting deck wins it on several seeds.
+  {int wins=0;for(uint32_t seed=1;seed<=4;seed++)wins+=fight(defaultSave(),1,seed*17);assert(wins>=3);}
+  // Upgrades are needed: the untouched deck cannot clear a mid-campaign stage that the maxed deck clears.
+  SaveData maxed=defaultSave();maxed.credits=1000000;for(bool again=true;again;){again=false;for(int c=0;c<7;c++)for(size_t sl=0;sl<kDeckSize;sl++)if(upgrade(maxed,c,sl))again=true;}assert(validDeck(maxed)&&maxed.baseLevel==4&&maxed.weaponLevel[0]==3&&maxed.technology[2]==3);
+  {int bare=0,full=0;for(uint32_t seed=1;seed<=6;seed++){bare+=fight(defaultSave(),30,seed);full+=fight(maxed,30,seed);}assert(bare==0&&full>=4);}
+  // The last stage is beatable with full equipment (some seed wins), and is not a pushover.
+  {int wins=0;for(uint32_t seed=1;seed<=12;seed++)wins+=fight(maxed,100,seed);std::cout<<"Stage 100 with full equipment: "<<wins<<"/12 seeds won\n";assert(wins>=3&&wins<12);}
+  // Campaign pace: with a deck-focused purchase order, stages 1..10 are cleared in a few attempts on several seeds (total attempts bounded).
+  {static const double weight[kDeckSize]={1,.9,0,.1,0,0,0,0,0,0};int totalAttempts=0;
+   for(uint32_t salt=0;salt<4;salt++){SaveData sv=defaultSave();
+    auto buyBest=[&]{double best=1e18;int bc=-1;size_t bs=0;auto consider=[&](int c,size_t sl){int p=upgradePrice(sv,c,sl);if(!p)return;double w=(c>=1&&c<=3)?0.1+0.9*weight[sl]:0.7;if(p/w<best-1e-9){best=p/w;bc=c;bs=sl;}};consider(0,0);for(int c=1;c<=3;c++)for(size_t sl=0;sl<kDeckSize;sl++)consider(c,sl);for(int c=4;c<7;c++)consider(c,0);if(bc<0)return false;return upgrade(sv,bc,bs);};
+    for(int stage=1;stage<=10;stage++){int attempts=0;bool won=false;while(!won){assert(++attempts<=8);won=fight(sv,stage,uint32_t(salt*7919+stage*131+attempts*7+1));game.claimReward(sv);while(buyBest()){}}totalAttempts+=attempts;assert(sv.unlocked>=stage+1);}}
+   std::cout<<"Stages 1-10, 4 seeds: "<<totalAttempts<<" attempts for 40 clears\n";assert(totalAttempts<=70);}
+ }
  if(argc>1){
   std::filesystem::path root(argv[1]);std::ifstream f(root/"ChaosHead/manifest.bin",std::ios::binary);ManifestHeader h{};assert(f.read((char*)&h,sizeof h));std::vector<AssetRecord> records(h.count);assert(h.count<=2048);assert(f.read((char*)records.data(),records.size()*sizeof(AssetRecord)));assert(validManifest(h,records.data(),records.size()*sizeof(AssetRecord),kCatalogCrc));DiskSource disk;disk.root=root.string();AssetCache cache(disk,4*1024*1024);cache.records(records.data(),records.size());uint16_t scratch[96*96];size_t rigs=0;
   for(const auto&r:records)if(r.kind==uint16_t(AssetKind::Rig)){cache.clear();auto*c=cache.load(AssetKind::Rig,r.id);assert(c&&validRig(c->data,c->bytes));auto*rh=(const RigHeader*)c->data;for(size_t part=0;part<rh->partCount;part++)for(uint8_t pose=0;pose<35;pose++)assert(rigPartPixels(c->data,part,pose,scratch,96*96));rigs++;}assert(rigs==500);std::cout<<"All 500 articulated files and every component pose decoded\n";

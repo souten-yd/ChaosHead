@@ -21,6 +21,14 @@ struct BattleStats {uint32_t deployed=0,lost=0,kills=0,bossKills=0,spentEnergy=0
 constexpr size_t kSideLimit=30;
 static_assert(kSideLimit*2+1<=kUnitCapacity,"boss reserve");
 constexpr int kAttackRange[]={95,82,27,23,120,145,105};
+// Balance table per attack family (Beam,Machinegun,Sword,Ram,Special,Strongest,Finisher): damage scale and extra recovery after the 500 ms swing.
+constexpr float kAttackPower[]={1.1f,1.2f,1.15f,5.0f,.65f,.9f,.95f};
+constexpr float kRamKnockback=3.f;
+// Credits scrapped from each destroyed enemy (a defeat still pays the salvage).
+constexpr int kKillSalvage=3,kBossSalvage=40;
+// Enemy growth per stage number (on top of the stage line-up, fortress level armor and frame).
+constexpr float kStageDamageGrowth=.004f,kStageHpGrowth=.005f;
+constexpr uint16_t kAttackRecovery[]={500,500,350,400,1100,2500,3200};
 class Combat {
  uint32_t rng_=1,spawnClock_=0,incomeClock_=0,autoClock_=0;Event events_[64]{};uint8_t eventHead_=0,eventTail_=0;
  bool bossSpawned_=false,rewardClaimed_=false;uint32_t abilityElapsed_=0;bool abilityFire_=false,abilityHit_=false;uint16_t generation_[kUnitCapacity]{};
@@ -29,12 +37,12 @@ class Combat {
  int slotFor(uint16_t key)const{for(size_t i=0;i<kDeckSize;i++)if(settings.deck[i]==key)return i;return -1;}
  static bool alive(const Fighter&v){return v.used&&v.animation.state!=AnimState::Death;}
  float rangeOf(const Fighter&u)const{return kAttackRange[u.attack]*(1+.06f*u.weaponLevel+(!u.side?.06f*settings.technology[0]:0));}
- float damageOf(const Fighter&u)const{const auto&d=kUnits[u.catalogIndex];float legacy=!u.side?clampi(settings.legacyUpgrades[0],0,50)*4.f+clampi(settings.legacyUpgrades[2],0,50)*2.f:0;float damage=(d.damage+legacy)*(1+.25f*u.weaponLevel+.1f*u.frame);if(u.side)damage*=1+stage.id*.008f;if(!u.side)damage*=1+.08f*settings.technology[0];if(u.boss)damage*=2.2f;return damage;}
+ float damageOf(const Fighter&u)const{const auto&d=kUnits[u.catalogIndex];float legacy=!u.side?clampi(settings.legacyUpgrades[0],0,50)*4.f+clampi(settings.legacyUpgrades[2],0,50)*2.f:0;float damage=(d.damage+legacy)*(1+.25f*u.weaponLevel+.1f*u.frame);if(u.side)damage*=1+stage.id*kStageDamageGrowth;if(!u.side)damage*=1+.08f*settings.technology[0];if(u.boss)damage*=2.2f;return damage;}
  UnitHandle handleOf(size_t i)const{return UnitHandle{int16_t(i),units[i].generation};}
  // Nearest living opponent in front of u (small tolerance behind) within maxGap.
  UnitHandle nearestOpponent(const Fighter&u,float maxGap,float*gapOut=nullptr)const{UnitHandle best{};float dist=maxGap;for(size_t j=0;j<kUnitCapacity;j++){const auto&v=units[j];if(!alive(v)||v.side==u.side)continue;float ahead=(v.x-u.x)*(u.side?-1:1),gap=absolute(v.x-u.x);if(ahead>=-8&&gap<=dist){best=handleOf(j);dist=gap;}}if(gapOut)*gapOut=dist;return best;}
  void hurt(Fighter&v,float damage){if(!alive(v))return;damage*=1.f/(1+.2f*v.armor);v.hp-=damage;v.flash=100;emit(EventType::Hit,&v,int(damage));
-  if(v.hp<=0){v.hp=0;v.animation.restart(AnimState::Death);v.cooldown=0;v.target={};emit(EventType::Death,&v,v.boss?1:0);if(v.side){energy=clampi(energy+12,0,9999);stats.earnedEnergy+=12;salvage+=v.boss?80:8;stats.kills++;if(v.boss)stats.bossKills++;}else stats.lost++;}
+  if(v.hp<=0){v.hp=0;v.animation.restart(AnimState::Death);v.cooldown=0;v.target={};emit(EventType::Death,&v,v.boss?1:0);if(v.side){energy=clampi(energy+12,0,9999);stats.earnedEnergy+=12;salvage+=v.boss?kBossSalvage:kKillSalvage;stats.kills++;if(v.boss)stats.bossKills++;}else stats.lost++;}
   else {if(v.boss&&!v.enraged&&v.hp<v.maxHp*.5f){v.enraged=true;v.armor=clampi(v.armor+1,0,3);v.frame=clampi(v.frame+1,0,3);emit(EventType::BossPhase,&v);}
    // Flinch at most once per 700 ms: rapid fire must not lock a unit in Hit forever.
    if(v.animation.state!=AnimState::Attack&&!v.stagger&&!v.boss){v.animation.restart(AnimState::Hit);v.stagger=700;}}
@@ -51,13 +59,13 @@ class Combat {
   if(!t&&!baseInRange){stats.whiffs++;if(u.hits==1)emit(EventType::Attack,&u);return;}
   float x=t?t->x:base;u.targetX=x;
   switch(Attack(u.attack)){
-   case Attack::Machinegun:damage/=3;break;
-   case Attack::Sword:area(u.side,x,24,damage*.9f);emit(EventType::Attack,&u);return;
-   case Attack::Ram:damage*=1.3f;if(t&&!t->boss)t->x=clampf(t->x+(u.side?-8.f:8.f),50,1150);break;
-   case Attack::Special:{for(auto&p:projectiles)if(!p.used){p={true,u.x,x,uint32_t(180+absolute(x-u.x)*2),int(damage),u.side,u.attack};emit(EventType::Attack,&u);return;}break;}
-   case Attack::Strongest:{int hit=0;for(auto&v:units)if(alive(v)&&v.side!=u.side&&(v.x-u.x)*(u.side?-1:1)>=0&&absolute(v.x-u.x)<165){hurt(v,damage*1.7f);if(++hit==3)break;}if(!hit)hurtBase(u.side?0:1,damage*1.7f);emit(EventType::Attack,&u);return;}
-   case Attack::Finisher:area(u.side,x,52,damage*1.6f);emit(EventType::Attack,&u);return;
-   default:damage*=1.1f;break;
+   case Attack::Machinegun:damage*=kAttackPower[1]/3;break;
+   case Attack::Sword:area(u.side,x,24,damage*kAttackPower[2]);emit(EventType::Attack,&u);return;
+   case Attack::Ram:damage*=kAttackPower[3];if(t&&!t->boss)t->x=clampf(t->x+(u.side?-kRamKnockback:kRamKnockback),50,1150);break;
+   case Attack::Special:{for(auto&p:projectiles)if(!p.used){p={true,u.x,x,uint32_t(180+absolute(x-u.x)*2),int(damage*kAttackPower[4]),u.side,u.attack};emit(EventType::Attack,&u);return;}break;}
+   case Attack::Strongest:{int hit=0;for(auto&v:units)if(alive(v)&&v.side!=u.side&&(v.x-u.x)*(u.side?-1:1)>=0&&absolute(v.x-u.x)<165){hurt(v,damage*kAttackPower[5]);if(++hit==3)break;}if(!hit)hurtBase(u.side?0:1,damage*kAttackPower[5]);emit(EventType::Attack,&u);return;}
+   case Attack::Finisher:area(u.side,x,52,damage*(u.boss?1.6f:kAttackPower[6]));emit(EventType::Attack,&u);return;
+   default:damage*=kAttackPower[0];break;
   }
   if(t)hurt(*t,damage);else hurtBase(u.side?0:1,damage);if(u.attack!=uint8_t(Attack::Machinegun)||u.hits==1)emit(EventType::Attack,&u);
  }
@@ -70,7 +78,7 @@ class Combat {
  Situation assess()const{Situation s;for(const auto&u:units){if(!alive(u))continue;float dps=damageOf(u);if(u.side){s.enemies++;s.enemyFront=u.x<s.enemyFront?u.x:s.enemyFront;s.enemyHp+=u.hp;s.enemyDps+=dps;s.boss|=u.boss;}else{s.allies++;s.allyFront=maximum(s.allyFront,u.x);s.allyHp+=u.hp;s.allyDps+=dps;}}
   for(const auto&u:units){if(!alive(u)||!u.side)continue;int n=0;for(const auto&v:units)if(alive(v)&&v.side&&absolute(v.x-u.x)<=60)n++;if(n>s.cluster){s.cluster=n;s.clusterX=u.x;}}return s;}
  float roleValue(size_t slot,const Situation&s)const{int n=unitIndex(settings.deck[slot]);if(n<0)return 0;const auto&d=kUnits[n];uint8_t attack=settings.weapon[slot]==255?d.attack:settings.weapon[slot];
-  static constexpr float hitFactor[]={1.1f,1.f,.9f,1.3f,1.f,1.7f,1.6f},areaFactor[]={1,1,1.6f,1,1.4f,2.2f,2.1f};
+  static constexpr float hitFactor[]={1.1f,1.f,.9f,1.3f,1.f,1.f,1.f},areaFactor[]={1,1,1.6f,1,1.4f,1.5f,1.5f}; // Strongest/Finisher recover slowly (kAttackRecovery), so their old 1.7x/1.6x bias is gone.
   float damage=d.damage*(1+.25f*settings.weaponLevel[slot]+.1f*settings.frame[slot])*hitFactor[attack],hp=d.hp*(1+.3f*settings.armor[slot]+.1f*settings.frame[slot]);
   float value=damage*(s.enemies>=4?areaFactor[attack]:1.f);
   if(s.boss)value*=attack==uint8_t(Attack::Strongest)||attack==uint8_t(Attack::Beam)?1.35f:1.f;
@@ -116,7 +124,7 @@ public:
    // Wildlife ranks represent chitin and muscle evolution; renderers never attach machinery.
    if(d.side){u.armor=clampi(stage.fortressLevel+(boss?1:0),0,3);u.frame=clampi(stage.id/25,0,3);}
    int slot=slotFor(key);if(!d.side&&slot>=0){u.slot=slot;u.attack=settings.weapon[slot]==255?d.attack:settings.weapon[slot];u.armor=settings.armor[slot];u.frame=settings.frame[slot];u.weaponLevel=settings.weaponLevel[slot];}
-   u.maxHp=(d.hp+(!d.side?clampi(settings.legacyUpgrades[1],0,50)*18.f+clampi(settings.legacyUpgrades[2],0,50)*12.f:0))*(1+.3f*u.armor+.1f*u.frame)*(boss?7.f:1.f);if(!u.side)u.maxHp*=1+.08f*settings.technology[1];if(d.side)u.maxHp*=1+stage.id*.01f;u.hp=u.maxHp;u.animation.restart(AnimState::Idle);emit(boss?EventType::Boss:EventType::Deploy,&u);
+   u.maxHp=(d.hp+(!d.side?clampi(settings.legacyUpgrades[1],0,50)*18.f+clampi(settings.legacyUpgrades[2],0,50)*12.f:0))*(1+.3f*u.armor+.1f*u.frame)*(boss?7.f:1.f);if(!u.side)u.maxHp*=1+.08f*settings.technology[1];if(d.side)u.maxHp*=1+stage.id*kStageHpGrowth;u.hp=u.maxHp;u.animation.restart(AnimState::Idle);emit(boss?EventType::Boss:EventType::Deploy,&u);
    size_t active=activeCount();if(active>stats.peakUnits)stats.peakUnits=active;return true;}return false;
  }
  bool deploy(size_t slot){
@@ -158,7 +166,7 @@ public:
     if(const Fighter*t=resolve(u.target))u.targetX=t->x;
     uint8_t wanted=u.attack==uint8_t(Attack::Machinegun)?uint8_t(clampi(int(u.animation.elapsed/100),0,3)):uint8_t(u.animation.elapsed>=250?1:0);
     while(u.hits<wanted&&alive(u)){u.hits++;strike(u);}
-    if(u.animation.finished()){u.animation.restart(AnimState::Idle);u.cooldown=uint32_t(500-u.frame*70);u.target={};}
+    if(u.animation.finished()){u.animation.restart(AnimState::Idle);u.cooldown=uint32_t((u.boss?500:kAttackRecovery[u.attack])-u.frame*70);u.target={};}
     continue;
    }
    float range=rangeOf(u),dist=1e9f;UnitHandle target=nearestOpponent(u,1e9f,&dist);float base=u.side?80.f:1120.f;bool nearBase=absolute(base-u.x)<=range;
