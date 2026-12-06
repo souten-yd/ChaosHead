@@ -10,6 +10,12 @@ inline const Voice voices[]={{65535,255,nullptr,0,0},
 {75,0,"/ChaosHead/demo/voice/75_0.wav",52028,6433},
 {76,0,"/ChaosHead/demo/voice/76_0.wav",43836,5425},
 {152,0,"/ChaosHead/demo/voice/152_0.wav",65852,8128},
+{152,1,"/ChaosHead/demo/voice/152_1.wav",108860,13445},
+{155,0,"/ChaosHead/demo/voice/155_0.wav",33852,4171},
+{156,0,"/ChaosHead/demo/voice/156_0.wav",64828,8012},
+{232,0,"/ChaosHead/demo/voice/232_0.wav",42044,5188},
+{235,0,"/ChaosHead/demo/voice/235_0.wav",40252,4960},
+{236,0,"/ChaosHead/demo/voice/236_0.wav",36924,4561},
 {800,0,"/ChaosHead/demo/voice/800_0.wav",95036,11730},
 {800,1,"/ChaosHead/demo/voice/800_1.wav",115260,14210},
 {800,3,"/ChaosHead/demo/voice/800_3.wav",122172,15071},
@@ -34,9 +40,9 @@ constexpr uint8_t kStepCount=7;
 inline const char*const kTitleCallBgm="/ChaosHead/demo/bgm/title_call.wav";
 inline const char*const kTitleBgm="/ChaosHead/demo/bgm/title.wav";
 inline const char*const kPrologueBgm="/ChaosHead/demo/bgm/prologue.wav";
-inline const char*const kFinaleBgm="/ChaosHead/demo/bgm/title.wav";
+inline const char*const kFinaleBgm="/ChaosHead/demo/bgm/finale.wav";
 inline const char*const kVictoryBgm="/ChaosHead/demo/bgm/victory.wav";
-inline const char*const kChapterEndBgm="/ChaosHead/demo/bgm/talk_daily.wav";
+inline const char*const kChapterEndBgm="/ChaosHead/demo/bgm/chapter_end.wav";
 inline const char*const kTitleKicker="2186 — 重力の網が切れた冬";
 inline const char*const kTitleMain="CHAOS HEAD";
 inline const char*const kTitleSub="ASHEN HORIZON";
