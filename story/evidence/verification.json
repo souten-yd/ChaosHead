@@ -91,27 +91,11 @@
     "Stage 88: retreat not authored",
     "Stage 89: retreat not authored",
     "Stage 90: retreat not authored",
-    "Stage 91: start not authored",
-    "Stage 91: important not authored",
-    "Stage 91: after not authored",
     "Stage 91: retreat not authored",
-    "Stage 92: start not authored",
-    "Stage 92: important not authored",
-    "Stage 92: after not authored",
     "Stage 92: retreat not authored",
-    "Stage 93: start not authored",
-    "Stage 93: important not authored",
-    "Stage 93: after not authored",
     "Stage 93: retreat not authored",
-    "Stage 94: start not authored",
-    "Stage 94: important not authored",
-    "Stage 94: after not authored",
     "Stage 94: retreat not authored",
-    "Stage 95: start not authored",
-    "Stage 95: important not authored",
-    "Stage 95: after not authored",
     "Stage 95: retreat not authored",
-    "Stage 95: boss scene missing",
     "Stage 96: start not authored",
     "Stage 96: important not authored",
     "Stage 96: after not authored",
@@ -134,13 +118,13 @@
     "Stage 100: retreat not authored",
     "Stage 100: boss scene missing",
     "Direction/expression/mouth/eye/pose layers are not produced",
-    "10 stages remain templated drafts",
+    "5 stages remain templated drafts",
     "Repeated templated dialogue remains"
   ],
   "characters": 65,
   "stages": 100,
-  "lines": 1714,
-  "uniqueTexts": 1668,
+  "lines": 1767,
+  "uniqueTexts": 1749,
   "speakersUsed": 65,
   "actualBasePortraits": 65,
   "actualRgb565": 70,
@@ -237,14 +221,14 @@
     87,
     88,
     89,
-    90
-  ],
-  "templatedDraftStages": [
+    90,
     91,
     92,
     93,
     94,
-    95,
+    95
+  ],
+  "templatedDraftStages": [
     96,
     97,
     98,
@@ -254,23 +238,23 @@
   "repeatedTexts": [
     {
       "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-      "count": 10
+      "count": 5
     },
     {
       "text": "全員、配置につけ。生きて帰るぞ。",
-      "count": 10
+      "count": 5
     },
     {
       "text": "撤退命令。要塞を失えば全てが終わる。",
-      "count": 10
+      "count": 5
     },
     {
       "text": "作戦区域を確保。次の座標を送ります。",
-      "count": 9
+      "count": 4
     },
     {
       "text": "負傷者を収容しろ。先へ進む。",
-      "count": 9
+      "count": 4
     }
   ],
   "artVisualReview": "Source contact sheet reviewed; per-state continuity and background cleanup remain pending",
