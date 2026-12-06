@@ -55,5 +55,5 @@ for name in ('chaoshead-browser-game.zip','chaoshead-cores3-sd.zip','chaoshead-s
  with zipfile.ZipFile(p) as z:assert z.testzip() is None
  assert p.stat().st_size<95_000_000
  checks[name]={'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
-(dist/'story-distribution.json').write_text(json.dumps({'firmwareVersion':version,'storyVersion':'0.1.0-dev.1','productionComplete':False,'hardwareStoryTested':False,'portraitsAnimated':False,'files':checks},indent=2)+'\n')
+(dist/'story-distribution.json').write_text(json.dumps({'firmwareVersion':version,'storyVersion':'0.1.0-dev.1','productionComplete':False,'hardwareStoryTested':True,'portraitsAnimated':False,'files':checks},indent=2)+'\n')
 print('Review distributions packaged with explicit incomplete-production flags')

@@ -2,20 +2,20 @@
   "firmwareVersion": "0.3.0-dev.1",
   "storyVersion": "0.1.0-dev.1",
   "productionComplete": false,
-  "hardwareStoryTested": false,
+  "hardwareStoryTested": true,
   "portraitsAnimated": false,
   "files": {
     "chaoshead-browser-game.zip": {
-      "bytes": 56485500,
-      "sha256": "2dc0b1301633299133ce3adeb7396d51d34a9227a4a4450a072002b17502df13"
+      "bytes": 56486678,
+      "sha256": "bd0ed0efff3a939fc7d9ea0a00a482b828f973e2bf4d8b22a3e0aba53d8d0a37"
     },
     "chaoshead-cores3-sd.zip": {
-      "bytes": 47731374,
-      "sha256": "8cec3284d3f53e43847a937c8caffaa31e3e86d116d00549a011720115cd56dd"
+      "bytes": 47799841,
+      "sha256": "547c8100bc1dc424508c7c476317815d96376d2bcd6da5e16ad6ddfd7c100f6e"
     },
     "chaoshead-story-portraits.zip": {
-      "bytes": 88641835,
-      "sha256": "2a20ce1332f5b31e7ea23499d9472d02ec35cf5e35cbba651b1f17d41568c655"
+      "bytes": 89204307,
+      "sha256": "1f54d14ec3622f6d8570ff56a41a3a04e8ed2f51ab9634f14fc55311d37075e9"
     },
     "chaoshead-story-cg.zip": {
       "bytes": 37226402,
