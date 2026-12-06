@@ -13,6 +13,15 @@ def install(output):
   raw=source.read_bytes()
   if len(raw)!=record['width']*record['height']*2 or hashlib.sha256(raw).hexdigest()!=record['sha256'] or zlib.crc32(raw)!=record['crc32']:raise ValueError('Asset integrity failure')
   records.append((record,raw))
+ # 航行の乗り物（runtime/NavArt.h の /ChaosHead/story/navigation/sprites/*.rgb。CoreS3 の航行の画面が読む）
+ if (ROOT/'navigation/manifest.json').exists():
+  for record in json.loads((ROOT/'navigation/manifest.json').read_text())['records']:
+   if record['format']!='rgb565le-frames':continue
+   source=(ROOT/record['path']).resolve()
+   if not source.is_relative_to(ROOT) or not source.is_file():raise ValueError('Unsafe or missing path')
+   raw=source.read_bytes()
+   if len(raw)!=record['width']*record['height']*2*record['frames'] or hashlib.sha256(raw).hexdigest()!=record['sha256'] or zlib.crc32(raw)!=record['crc32']:raise ValueError('Navigation art integrity failure')
+   records.append((record,raw))
  if (ROOT/'boss/charon.rgb').exists():
   boss=json.loads((ROOT/'charon_manifest.json').read_text());record=next(r for r in boss['records'] if r['format']=='rgb565le-frames');raw=(ROOT/record['path']).read_bytes()
   if len(raw)!=147456 or hashlib.sha256(raw).hexdigest()!=record['sha256']:raise ValueError('CHARON integrity failure')

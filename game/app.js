@@ -17,11 +17,12 @@ function storyLoad(){try{const raw=localStorage.getItem(STORY_KEY);if(!raw)retur
 const RELEASE=window.ChaosStoryRelease||{releasedThrough:0,releasedChapters:0,chapters:[]};
 const KANJI='〇一二三四五六七八九十';function chapterName(n){return '第'+(n<=10?KANJI[n]:n)+'章'}
 function storyChapter(stage){return RELEASE.chapters[Math.ceil(stage/10)-1]}
-function storyReleased(stage){return stage>=1&&stage<=RELEASE.releasedThrough}
+/* The release decisions live in the shared C++ (runtime/Campaign.h); CoreS3 uses the same code. */
+function storyReleased(stage){return !!core?.storyReleased(stage)}
 function storyOn(stage){return !!$('storyMode')?.checked&&storyReleased(stage)}
 function storyRow(stage){return window.ChaosStoryData?.campaign?.[stage-1]}
 function chapterCard(stage,ending,onDone){const chapter=storyChapter(stage);if(!chapter){onDone();return}let card=$('chapterCard');if(!card){card=element('dialog',{id:'chapterCard'});card.setAttribute('aria-label','章の表示');card.addEventListener('cancel',e=>e.preventDefault());document.body.append(card)}
- const next=storyChapter(stage+1),closing=ending?(next&&next.status==='released'?`次は${chapterName(next.number)}「${next.name}」`:`${chapterName(chapter.number+1)}は制作中です。作戦 ${String(chapter.last+1).padStart(2,'0')} 以降は戦闘のみで遊べます。`):`${chapter.planet||''}　作戦 ${String(chapter.first).padStart(2,'0')}–${String(chapter.last).padStart(2,'0')}`;
+ const next=storyChapter(stage+1),closing=ending?(next&&storyReleased(chapter.last+1)?`次は${chapterName(next.number)}「${next.name}」`:`${chapterName(chapter.number+1)}は制作中です。作戦 ${String(chapter.last+1).padStart(2,'0')} 以降は戦闘のみで遊べます。`):`${chapter.planet||''}　作戦 ${String(chapter.first).padStart(2,'0')}–${String(chapter.last).padStart(2,'0')}`;
  card.className=ending?'end':'';card.replaceChildren(element('small',{textContent:ending?'CHAPTER COMPLETE':'CHAPTER '+chapter.number}),element('h2',{textContent:chapterName(chapter.number)+(ending?'　完':'')}),element('p',{textContent:ending?'「'+chapter.name+'」':chapter.name}),element('p',{textContent:closing}),element('p',{className:'small',textContent:'クリック／タップで続ける'}));
  let done=false;const finish=()=>{if(done)return;done=true;clearTimeout(timer);card.close();onDone()};const timer=setTimeout(finish,ending?6000:3500);card.onclick=finish;card.onkeydown=e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();finish()}};card.showModal()}
 /* Title call before the prologue, only when the story script defines one (story/rewrite/prologue.json). */
@@ -57,8 +58,8 @@ function pips(value,max){const p=element('span',{className:'pips'});for(let i=0;
 
 /* ------------------------------------------------------------------ hangar */
 function stageRow(id){return DATA.stages[id-1]}
-function updateStoryBrief(stage){const box=$('storyBrief'),chapter=storyChapter(stage),row=storyRow(stage),unlocked=setting(0),target=Math.min(unlocked,100),cont=$('continueStory');
- box.hidden=!$('storyMode').checked||!chapter;cont.hidden=!$('storyMode').checked||!storyReleased(target)||!storyRow(target);
+function updateStoryBrief(stage){const box=$('storyBrief'),chapter=storyChapter(stage),row=storyRow(stage),unlocked=setting(0),target=core.storyContinueStage(unlocked),cont=$('continueStory');
+ box.hidden=!$('storyMode').checked||!chapter;cont.hidden=!$('storyMode').checked||!target||!storyRow(target);
  if(!cont.hidden)cont.textContent=`続きから 作戦${String(target).padStart(2,'0')}`;
  if(box.hidden)return;
  if(storyReleased(stage)&&row)box.replaceChildren(element('div',{className:'chapter',textContent:`${chapterName(chapter.number)}　${chapter.name}　／　${chapter.planet||''}`}),element('h3',{textContent:`作戦 ${String(stage).padStart(2,'0')}「${row.title}」`}),element('p',{textContent:row.objective}));
@@ -90,7 +91,7 @@ function setupUI(){DATA.fortresses.forEach((f,i)=>$('fortress').append(element('
  $('stage').onchange=()=>{opsPage=Math.floor((+$('stage').value-1)/20);updateOperations()};$('opsPrev').onclick=()=>{opsPage--;updateOperations()};$('opsNext').onclick=()=>{opsPage++;updateOperations()};
  $('fortress').onchange=()=>{core.chooseFortress(+$('fortress').value);saveLocal();icons.clear();updateHangar();updateDeck()};$('technology').onchange=()=>{core.chooseTech(+$('technology').value);saveLocal();icons.clear();updateHangar();updateDeck()};$('weapon').onchange=()=>{core.chooseWeapon(selectedSlot,+$('weapon').value);saveLocal();icons.clear();updateHangar();updateDeck()};$('baseUpgrade').onclick=()=>{if(core.buyUpgrade(0,0)){saveLocal();updateHangar();sound.playEffect('upgrade')}};
  $('faction').onchange=()=>{rosterPage=0;renderRoster()};$('previousRoster').onclick=()=>{rosterPage--;renderRoster()};$('nextRoster').onclick=()=>{rosterPage++;renderRoster()};$('rosterPanel').ontoggle=()=>{if($('rosterPanel').open)renderRoster()};
- $('storyMode').onchange=()=>updateHangar();$('continueStory').onclick=()=>{$('stage').value=Math.min(setting(0),100);updateOperations();start(false)};$('storyOpening').onclick=()=>titleCall(()=>storyUI.play(800,{replay:true}));$('start').onclick=()=>start(false);$('practice').onclick=()=>start(true);$('pause').onclick=togglePause;$('auto').onclick=()=>{if(running&&!paused){core.toggleAuto();refreshUI()}};$('boost').onclick=()=>{if(running&&!paused&&!core.boost())say('収入強化に必要なエネルギーが足りません。')};$('retreat').onclick=returnHangar;
+ $('storyMode').onchange=()=>updateHangar();$('continueStory').onclick=()=>{$('stage').value=core.storyContinueStage(setting(0))||Math.min(setting(0),100);updateOperations();start(false)};$('storyOpening').onclick=()=>titleCall(()=>storyUI.play(800,{replay:true}));$('start').onclick=()=>start(false);$('practice').onclick=()=>start(true);$('pause').onclick=togglePause;$('auto').onclick=()=>{if(running&&!paused){core.toggleAuto();refreshUI()}};$('boost').onclick=()=>{if(running&&!paused&&!core.boost())say('収入強化に必要なエネルギーが足りません。')};$('retreat').onclick=returnHangar;
  const pan=d=>{following=false;camera=Math.max(0,Math.min(WORLD-view.w,camera+d));$('follow').classList.remove('active')};$('panLeft').onclick=()=>pan(-140);$('panRight').onclick=()=>pan(140);$('follow').onclick=()=>{following=!following;$('follow').classList.toggle('active',following)};
  $('sound').onclick=()=>{sound.muted=!sound.muted;$('sound').textContent=sound.muted?'音 OFF':'音 ON'};$('nextStage').onclick=()=>{const id=+metrics[13];$('result').close();$('stage').value=Math.min(setting(0),id+1);start(false)};$('backHangar').onclick=()=>{$('result').close();returnHangar()};
  $('abilities').replaceChildren(...abilityNames.map((name,i)=>{const b=element('button',{},abilityIcon(i),element('b',{textContent:name}),element('small',{textContent:`${abilityKeys[i]} / E${abilityCosts[i]}`}),element('span',{className:'cd'}));b.dataset.ability=i;b.onclick=()=>ability(i);return b}));
@@ -160,7 +161,7 @@ function start(isTraining,arrival=0,skipCard=false){
  const stage=isTraining?5:arrival||+$('stage').value;
  if(!isTraining&&!arrival&&storyOn(stage)){
   if(storyUI.busy||travelDialog.open||$('chapterCard')?.open||$('titleCall')?.open)return;
-  if(stage%10===1&&!skipCard){const card=()=>chapterCard(stage,false,()=>start(false,0,true));
+  if(core.storyOpensChapter(stage)&&!skipCard){const card=()=>chapterCard(stage,false,()=>start(false,0,true));
    /* With a title call the game opens on it and the prologue, then the first chapter card. */
    if(stage===1&&window.ChaosStoryData?.titleCall&&!core.storySeen(800))titleCall(()=>{if(!storyUI.play(800,{onDone:card}))card()});else card();return;}
   const map=window.ChaosStoryData.navigation;
@@ -211,7 +212,7 @@ function events(){const n=core.drainEvents(),base=core.eventAddress(),view8=data
 function readUnits(){const base=core.unitAddress(),v=data();for(let i=0;i<64;i++){const p=base+i*80,u=fighters[i],used=v.getUint32(p,true);if(!used){u.used=0;u.seen=-1;continue}const key=v.getUint32(p+4,true),x=v.getFloat32(p+56,true),fresh=!u.used||u.key!==key||Math.abs(x-u.x)>40;u.px=fresh?x:u.x;u.used=used;u.seen=0;u.key=key;u.index=v.getUint32(p+8,true);u.side=v.getUint32(p+12,true);u.attack=v.getUint32(p+16,true);u.state=v.getUint32(p+20,true);u.pose=v.getUint32(p+24,true);u.frameIndex=v.getUint32(p+28,true);u.animMs=v.getUint32(p+32,true);u.boss=v.getUint32(p+36,true);u.slot=v.getUint32(p+40,true);u.armor=v.getUint32(p+44,true);u.frame=v.getUint32(p+48,true);u.weaponLevel=v.getUint32(p+52,true);u.x=x;u.hp=v.getFloat32(p+60,true);u.maxHp=v.getFloat32(p+64,true);u.target=v.getFloat32(p+68,true);u.cooldown=v.getUint32(p+72,true);u.flash=v.getUint32(p+76,true)}
  /* Drawing-load test only (ChaosGame.stress=n): fills free view slots with copies of living units. The kernel never sees them. */
  if(stress){const real=fighters.filter(u=>u.used&&u.seen!==-2);let k=0,n=real.length;for(const u of fighters){if(n>=stress||!real.length)break;if(u.used)continue;Object.assign(u,real[k%real.length]);u.x=u.px=camera+40+((k*53)%Math.max(60,view.w-80));u.state=[1,2,2,3,0][k%5];u.boss=0;u.seen=-2;k++;n++}}}
-function result(){if(wonSaved)return;wonSaved=true;saveLocal();const stage=Math.round(metrics[13]),closing=()=>{if(!training&&metrics[6]&&stage%10===0&&storyOn(stage))chapterCard(stage,true,showResult);else showResult()};storyPlay(metrics[6]?'victory':'defeat',()=>{if(metrics[6])storyPlay('after',closing);else showResult();});}
+function result(){if(wonSaved)return;wonSaved=true;saveLocal();const stage=Math.round(metrics[13]),closing=()=>{if(!training&&metrics[6]&&core.storyClosesChapter(stage)&&storyOn(stage))chapterCard(stage,true,showResult);else showResult()};storyPlay(metrics[6]?'victory':'defeat',()=>{if(metrics[6])storyPlay('after',closing);else showResult();});}
 function showResult(){const won=!!metrics[6];$('result').className=won?'won':'lost';$('resultTitle').textContent=won?'作戦成功':'作戦失敗';$('resultText').textContent=training?'演習終了。報酬・改造データへの変更はありません。':`報酬 CR ${setting(1)-startCredits} / 合計 CR ${setting(1)}。${won?'次の作戦が解放されました。':'編成と改造を見直して再出撃できます。'}`;
  const stat=i=>core.battleStat?core.battleStat(i):0,s=Math.floor(metrics[4]/1000);$('resultStats').replaceChildren(...[['出撃',stat(0)],['撃破',stat(2)],['損失',stat(1)],['大型機',stat(3)],['兵装使用',stat(7)],['時間',`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`]].map(([k,v])=>element('div',{},element('b',{textContent:v}),k)));
  $('nextStage').disabled=training||!won||metrics[13]>=100;$('result').showModal()}

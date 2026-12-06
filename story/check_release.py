@@ -179,6 +179,9 @@ def check_generated(root=ROOT, info=None):
                         errors.append(f'作戦{stage:02d} {trigger}: game/core.wasm is stale (rebuild WebAssembly)')
                     elif game and json.dumps(texts[-1], ensure_ascii=False).replace('<', '\\u003c') not in game:
                         errors.append(f'作戦{stage:02d} {trigger}: game/index.html is stale (run tools/build_browser_game.py)')
+    table = root / 'runtime/StoryRelease.h'
+    if (root / 'runtime/StoryData.h').exists() and (not table.exists() or table.read_text() != release.header(info, root)):
+        errors.append('runtime/StoryRelease.h is stale (run story/build_story.py; CoreS3 and WebAssembly read it)')
     marker = 'window.ChaosStoryRelease='
     if game:
         start = game.find(marker)

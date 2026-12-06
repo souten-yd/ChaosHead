@@ -14,6 +14,15 @@ grep -aq "CDLAUNCHER-SHIM:1" "$BIN" || { echo "ERR: shim の目印が無い（co
 PORT=""
 for d in /dev/ttyACM*; do udevadm info -q property -n "$d" | grep -q "ID_SERIAL=.*_${MAC}$" && PORT=$d; done
 [ -n "$PORT" ] || { echo "ERR: CoreS3（$MAC）が見つからない"; exit 2; }
+# 区画表を読み、SLOT に同じ大きさの面があることを確かめる（ランチャーは区画表を作り直す。2026-12-07 に ChaosHead の面は 0x900000 へ移った）
+systemctl --user stop chaoshead-bridge 2>/dev/null || true; sleep 1
+"$ESPTOOL" --port "$PORT" read-flash 0x8000 0xc00 "$WORK/pt.bin" >/dev/null 2>&1 || { echo "ERR: 区画表を読めない"; exit 2; }
+"$PY" - "$WORK/pt.bin" "$SLOT" <<'EOF2' || { echo "ERR: 区画表に $SLOT（0xE0000）の面が無い。ランチャーの SD 導入（sdctl.py push-app --install）を使う"; exit 2; }
+import struct,sys
+d=open(sys.argv[1],'rb').read();slot=int(sys.argv[2],16)
+ok=any(d[i:i+2]==b'\xaa\x50' and struct.unpack('<II',d[i+4:i+12])==(slot,0xE0000) for i in range(0,len(d),32))
+sys.exit(0 if ok else 1)
+EOF2
 # 1 回だけ ota_3 で起動させる otadata（seq=4、面は 4 つ）。shim が起動の最初に消す
 "$PY" - "$WORK/otadata.bin" <<'EOF'
 import struct,binascii,sys
