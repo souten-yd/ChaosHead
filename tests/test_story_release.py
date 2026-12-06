@@ -28,6 +28,8 @@ def sandbox(keep_chapters=None):
     (root / 'runtime').mkdir()
     shutil.copyfile(ROOT / 'runtime/stages.json', root / 'runtime/stages.json')
     shutil.copyfile(ROOT / 'runtime/StoryBoss.h', root / 'runtime/StoryBoss.h')
+    # The repository may hold chapters back (story/release.json); the sandbox starts without a cap.
+    (root / 'story/release.json').unlink(missing_ok=True)
     if keep_chapters is not None:
         for path in (root / 'story').glob('chapter[0-9][0-9].json'):
             if int(path.stem[7:]) > keep_chapters:
