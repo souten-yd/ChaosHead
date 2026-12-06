@@ -1,0 +1,13 @@
+{
+  "themes": 12,
+  "tracksPerTheme": 5,
+  "effects": 44,
+  "cues": 5,
+  "musicActuallyPlayed": true,
+  "effectActuallyPlayed": true,
+  "cueActuallyPlayed": true,
+  "sequenceTimingVerified": true,
+  "stopCancelsTimers": true,
+  "mobileFits": true,
+  "browserErrors": []
+}

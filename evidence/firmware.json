@@ -1,0 +1,10 @@
+{
+  "arduinoEsp32": "3.3.13",
+  "platform": "55.03.313",
+  "m5Unified": "0.3.1",
+  "m5gfx": "0.3.1",
+  "appBytes": 721984,
+  "sha256": "67c65953fa701c73d41f527d40dc1bebbf819ac613508140f77568df286dce53",
+  "catalogCrc": 3985264688,
+  "hardwareTested": false
+}

@@ -1,0 +1,7511 @@
+{
+  "format": "little-endian RGB565",
+  "transparentKey": "0xf81f",
+  "entries": [
+    {
+      "family": "weapons",
+      "key": "ally/machinegun/0",
+      "x": 3,
+      "y": 11,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/ally/machinegun/0.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "ally/machinegun/1",
+      "x": 51,
+      "y": 11,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/ally/machinegun/1.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "ally/machinegun/2",
+      "x": 99,
+      "y": 11,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/ally/machinegun/2.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "ally/machinegun/3",
+      "x": 147,
+      "y": 11,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/ally/machinegun/3.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "ally/beam/0",
+      "x": 195,
+      "y": 10,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/ally/beam/0.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "ally/beam/1",
+      "x": 243,
+      "y": 10,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/ally/beam/1.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "ally/beam/2",
+      "x": 291,
+      "y": 10,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/ally/beam/2.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "ally/beam/3",
+      "x": 339,
+      "y": 10,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/ally/beam/3.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "ally/sword/0",
+      "x": 387,
+      "y": 11,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/ally/sword/0.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "ally/sword/1",
+      "x": 435,
+      "y": 11,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/ally/sword/1.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "ally/sword/2",
+      "x": 483,
+      "y": 11,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/ally/sword/2.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "ally/sword/3",
+      "x": 531,
+      "y": 11,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/ally/sword/3.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "ally/ram/0",
+      "x": 579,
+      "y": 10,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/ally/ram/0.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "ally/ram/1",
+      "x": 627,
+      "y": 10,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/ally/ram/1.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "ally/ram/2",
+      "x": 675,
+      "y": 10,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/ally/ram/2.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "ally/ram/3",
+      "x": 723,
+      "y": 10,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/ally/ram/3.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "ally/special/0",
+      "x": 3,
+      "y": 40,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally/special/0.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "ally/special/1",
+      "x": 51,
+      "y": 40,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally/special/1.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "ally/special/2",
+      "x": 99,
+      "y": 40,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally/special/2.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "ally/special/3",
+      "x": 147,
+      "y": 40,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally/special/3.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "ally/strongest/0",
+      "x": 195,
+      "y": 40,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally/strongest/0.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "ally/strongest/1",
+      "x": 243,
+      "y": 40,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally/strongest/1.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "ally/strongest/2",
+      "x": 291,
+      "y": 40,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally/strongest/2.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "ally/strongest/3",
+      "x": 339,
+      "y": 40,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally/strongest/3.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "ally/finisher/0",
+      "x": 387,
+      "y": 40,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally/finisher/0.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "ally/finisher/1",
+      "x": 435,
+      "y": 40,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally/finisher/1.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "ally/finisher/2",
+      "x": 483,
+      "y": 40,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally/finisher/2.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "ally/finisher/3",
+      "x": 531,
+      "y": 40,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally/finisher/3.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy/beam/0",
+      "x": 579,
+      "y": 42,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy/beam/0.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "enemy/beam/1",
+      "x": 627,
+      "y": 42,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy/beam/1.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "enemy/beam/2",
+      "x": 675,
+      "y": 42,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy/beam/2.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "enemy/beam/3",
+      "x": 723,
+      "y": 42,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy/beam/3.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "enemy/machinegun/0",
+      "x": 3,
+      "y": 75,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy/machinegun/0.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "enemy/machinegun/1",
+      "x": 51,
+      "y": 75,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy/machinegun/1.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "enemy/machinegun/2",
+      "x": 99,
+      "y": 75,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy/machinegun/2.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "enemy/machinegun/3",
+      "x": 147,
+      "y": 75,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy/machinegun/3.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "enemy/sword/0",
+      "x": 195,
+      "y": 75,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy/sword/0.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "enemy/sword/1",
+      "x": 243,
+      "y": 75,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy/sword/1.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "enemy/sword/2",
+      "x": 291,
+      "y": 75,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy/sword/2.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "enemy/sword/3",
+      "x": 339,
+      "y": 75,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy/sword/3.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "enemy/ram/0",
+      "x": 387,
+      "y": 74,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy/ram/0.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "enemy/ram/1",
+      "x": 435,
+      "y": 74,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy/ram/1.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "enemy/ram/2",
+      "x": 483,
+      "y": 74,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy/ram/2.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "enemy/ram/3",
+      "x": 531,
+      "y": 74,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy/ram/3.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "enemy/special/0",
+      "x": 579,
+      "y": 72,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy/special/0.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "enemy/special/1",
+      "x": 627,
+      "y": 72,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy/special/1.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "enemy/special/2",
+      "x": 675,
+      "y": 72,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy/special/2.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "enemy/special/3",
+      "x": 723,
+      "y": 72,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy/special/3.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "enemy/strongest/0",
+      "x": 3,
+      "y": 104,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy/strongest/0.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy/strongest/1",
+      "x": 51,
+      "y": 104,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy/strongest/1.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy/strongest/2",
+      "x": 99,
+      "y": 104,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy/strongest/2.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy/strongest/3",
+      "x": 147,
+      "y": 104,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy/strongest/3.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy/finisher/0",
+      "x": 195,
+      "y": 104,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy/finisher/0.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy/finisher/1",
+      "x": 243,
+      "y": 104,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy/finisher/1.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy/finisher/2",
+      "x": 291,
+      "y": 104,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy/finisher/2.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy/finisher/3",
+      "x": 339,
+      "y": 104,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy/finisher/3.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "wildlife/beam/0",
+      "x": 387,
+      "y": 106,
+      "width": 22,
+      "height": 11,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/wildlife/beam/0.rgb",
+      "bytes": 484
+    },
+    {
+      "family": "weapons",
+      "key": "wildlife/beam/1",
+      "x": 435,
+      "y": 106,
+      "width": 22,
+      "height": 11,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/wildlife/beam/1.rgb",
+      "bytes": 484
+    },
+    {
+      "family": "weapons",
+      "key": "wildlife/beam/2",
+      "x": 483,
+      "y": 106,
+      "width": 22,
+      "height": 11,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/wildlife/beam/2.rgb",
+      "bytes": 484
+    },
+    {
+      "family": "weapons",
+      "key": "wildlife/beam/3",
+      "x": 531,
+      "y": 106,
+      "width": 22,
+      "height": 11,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/wildlife/beam/3.rgb",
+      "bytes": 484
+    },
+    {
+      "family": "weapons",
+      "key": "wildlife/machinegun/0",
+      "x": 579,
+      "y": 106,
+      "width": 22,
+      "height": 11,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/wildlife/machinegun/0.rgb",
+      "bytes": 484
+    },
+    {
+      "family": "weapons",
+      "key": "wildlife/machinegun/1",
+      "x": 627,
+      "y": 106,
+      "width": 22,
+      "height": 11,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/wildlife/machinegun/1.rgb",
+      "bytes": 484
+    },
+    {
+      "family": "weapons",
+      "key": "wildlife/machinegun/2",
+      "x": 675,
+      "y": 106,
+      "width": 22,
+      "height": 11,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/wildlife/machinegun/2.rgb",
+      "bytes": 484
+    },
+    {
+      "family": "weapons",
+      "key": "wildlife/machinegun/3",
+      "x": 723,
+      "y": 106,
+      "width": 22,
+      "height": 11,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/wildlife/machinegun/3.rgb",
+      "bytes": 484
+    },
+    {
+      "family": "weapons",
+      "key": "wildlife/sword/0",
+      "x": 4,
+      "y": 140,
+      "width": 28,
+      "height": 11,
+      "pivot": [
+        4,
+        4
+      ],
+      "rgb": "rgb/weapons/wildlife/sword/0.rgb",
+      "bytes": 616
+    },
+    {
+      "family": "weapons",
+      "key": "wildlife/sword/1",
+      "x": 52,
+      "y": 140,
+      "width": 28,
+      "height": 11,
+      "pivot": [
+        4,
+        4
+      ],
+      "rgb": "rgb/weapons/wildlife/sword/1.rgb",
+      "bytes": 616
+    },
+    {
+      "family": "weapons",
+      "key": "wildlife/sword/2",
+      "x": 100,
+      "y": 140,
+      "width": 28,
+      "height": 11,
+      "pivot": [
+        4,
+        4
+      ],
+      "rgb": "rgb/weapons/wildlife/sword/2.rgb",
+      "bytes": 616
+    },
+    {
+      "family": "weapons",
+      "key": "wildlife/sword/3",
+      "x": 148,
+      "y": 140,
+      "width": 28,
+      "height": 11,
+      "pivot": [
+        4,
+        4
+      ],
+      "rgb": "rgb/weapons/wildlife/sword/3.rgb",
+      "bytes": 616
+    },
+    {
+      "family": "weapons",
+      "key": "wildlife/ram/0",
+      "x": 196,
+      "y": 140,
+      "width": 28,
+      "height": 11,
+      "pivot": [
+        4,
+        4
+      ],
+      "rgb": "rgb/weapons/wildlife/ram/0.rgb",
+      "bytes": 616
+    },
+    {
+      "family": "weapons",
+      "key": "wildlife/ram/1",
+      "x": 244,
+      "y": 140,
+      "width": 28,
+      "height": 11,
+      "pivot": [
+        4,
+        4
+      ],
+      "rgb": "rgb/weapons/wildlife/ram/1.rgb",
+      "bytes": 616
+    },
+    {
+      "family": "weapons",
+      "key": "wildlife/ram/2",
+      "x": 292,
+      "y": 140,
+      "width": 28,
+      "height": 11,
+      "pivot": [
+        4,
+        4
+      ],
+      "rgb": "rgb/weapons/wildlife/ram/2.rgb",
+      "bytes": 616
+    },
+    {
+      "family": "weapons",
+      "key": "wildlife/ram/3",
+      "x": 340,
+      "y": 140,
+      "width": 28,
+      "height": 11,
+      "pivot": [
+        4,
+        4
+      ],
+      "rgb": "rgb/weapons/wildlife/ram/3.rgb",
+      "bytes": 616
+    },
+    {
+      "family": "weapons",
+      "key": "wildlife/special/0",
+      "x": 387,
+      "y": 138,
+      "width": 22,
+      "height": 11,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/wildlife/special/0.rgb",
+      "bytes": 484
+    },
+    {
+      "family": "weapons",
+      "key": "wildlife/special/1",
+      "x": 435,
+      "y": 138,
+      "width": 22,
+      "height": 11,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/wildlife/special/1.rgb",
+      "bytes": 484
+    },
+    {
+      "family": "weapons",
+      "key": "wildlife/special/2",
+      "x": 483,
+      "y": 138,
+      "width": 22,
+      "height": 11,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/wildlife/special/2.rgb",
+      "bytes": 484
+    },
+    {
+      "family": "weapons",
+      "key": "wildlife/special/3",
+      "x": 531,
+      "y": 138,
+      "width": 22,
+      "height": 11,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/wildlife/special/3.rgb",
+      "bytes": 484
+    },
+    {
+      "family": "weapons",
+      "key": "wildlife/strongest/0",
+      "x": 579,
+      "y": 138,
+      "width": 22,
+      "height": 11,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/wildlife/strongest/0.rgb",
+      "bytes": 484
+    },
+    {
+      "family": "weapons",
+      "key": "wildlife/strongest/1",
+      "x": 627,
+      "y": 138,
+      "width": 22,
+      "height": 11,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/wildlife/strongest/1.rgb",
+      "bytes": 484
+    },
+    {
+      "family": "weapons",
+      "key": "wildlife/strongest/2",
+      "x": 675,
+      "y": 138,
+      "width": 22,
+      "height": 11,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/wildlife/strongest/2.rgb",
+      "bytes": 484
+    },
+    {
+      "family": "weapons",
+      "key": "wildlife/strongest/3",
+      "x": 723,
+      "y": 138,
+      "width": 22,
+      "height": 11,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/wildlife/strongest/3.rgb",
+      "bytes": 484
+    },
+    {
+      "family": "weapons",
+      "key": "wildlife/finisher/0",
+      "x": 3,
+      "y": 170,
+      "width": 22,
+      "height": 11,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/wildlife/finisher/0.rgb",
+      "bytes": 484
+    },
+    {
+      "family": "weapons",
+      "key": "wildlife/finisher/1",
+      "x": 51,
+      "y": 170,
+      "width": 22,
+      "height": 11,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/wildlife/finisher/1.rgb",
+      "bytes": 484
+    },
+    {
+      "family": "weapons",
+      "key": "wildlife/finisher/2",
+      "x": 99,
+      "y": 170,
+      "width": 22,
+      "height": 11,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/wildlife/finisher/2.rgb",
+      "bytes": 484
+    },
+    {
+      "family": "weapons",
+      "key": "wildlife/finisher/3",
+      "x": 147,
+      "y": 170,
+      "width": 22,
+      "height": 11,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/wildlife/finisher/3.rgb",
+      "bytes": 484
+    },
+    {
+      "family": "weapons",
+      "key": "ally-prism/beam/0",
+      "x": 195,
+      "y": 170,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/ally-prism/beam/0.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "ally-prism/beam/1",
+      "x": 243,
+      "y": 170,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/ally-prism/beam/1.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "ally-prism/beam/2",
+      "x": 291,
+      "y": 170,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/ally-prism/beam/2.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "ally-prism/beam/3",
+      "x": 339,
+      "y": 170,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/ally-prism/beam/3.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "ally-prism/machinegun/0",
+      "x": 387,
+      "y": 171,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/ally-prism/machinegun/0.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "ally-prism/machinegun/1",
+      "x": 435,
+      "y": 171,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/ally-prism/machinegun/1.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "ally-prism/machinegun/2",
+      "x": 483,
+      "y": 171,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/ally-prism/machinegun/2.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "ally-prism/machinegun/3",
+      "x": 531,
+      "y": 171,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/ally-prism/machinegun/3.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "ally-prism/sword/0",
+      "x": 579,
+      "y": 171,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/ally-prism/sword/0.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "ally-prism/sword/1",
+      "x": 627,
+      "y": 171,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/ally-prism/sword/1.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "ally-prism/sword/2",
+      "x": 675,
+      "y": 171,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/ally-prism/sword/2.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "ally-prism/sword/3",
+      "x": 723,
+      "y": 171,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/ally-prism/sword/3.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "ally-prism/ram/0",
+      "x": 3,
+      "y": 202,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/ally-prism/ram/0.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "ally-prism/ram/1",
+      "x": 51,
+      "y": 202,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/ally-prism/ram/1.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "ally-prism/ram/2",
+      "x": 99,
+      "y": 202,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/ally-prism/ram/2.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "ally-prism/ram/3",
+      "x": 147,
+      "y": 202,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/ally-prism/ram/3.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "ally-prism/special/0",
+      "x": 195,
+      "y": 200,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-prism/special/0.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "ally-prism/special/1",
+      "x": 243,
+      "y": 200,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-prism/special/1.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "ally-prism/special/2",
+      "x": 291,
+      "y": 200,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-prism/special/2.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "ally-prism/special/3",
+      "x": 339,
+      "y": 200,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-prism/special/3.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "ally-prism/strongest/0",
+      "x": 387,
+      "y": 200,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-prism/strongest/0.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "ally-prism/strongest/1",
+      "x": 435,
+      "y": 200,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-prism/strongest/1.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "ally-prism/strongest/2",
+      "x": 483,
+      "y": 200,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-prism/strongest/2.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "ally-prism/strongest/3",
+      "x": 531,
+      "y": 200,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-prism/strongest/3.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "ally-prism/finisher/0",
+      "x": 579,
+      "y": 200,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-prism/finisher/0.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "ally-prism/finisher/1",
+      "x": 627,
+      "y": 200,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-prism/finisher/1.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "ally-prism/finisher/2",
+      "x": 675,
+      "y": 200,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-prism/finisher/2.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "ally-prism/finisher/3",
+      "x": 723,
+      "y": 200,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-prism/finisher/3.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "ally-orbit/beam/0",
+      "x": 3,
+      "y": 234,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/ally-orbit/beam/0.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "ally-orbit/beam/1",
+      "x": 51,
+      "y": 234,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/ally-orbit/beam/1.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "ally-orbit/beam/2",
+      "x": 99,
+      "y": 234,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/ally-orbit/beam/2.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "ally-orbit/beam/3",
+      "x": 147,
+      "y": 234,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/ally-orbit/beam/3.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "ally-orbit/machinegun/0",
+      "x": 195,
+      "y": 235,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/ally-orbit/machinegun/0.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "ally-orbit/machinegun/1",
+      "x": 243,
+      "y": 235,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/ally-orbit/machinegun/1.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "ally-orbit/machinegun/2",
+      "x": 291,
+      "y": 235,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/ally-orbit/machinegun/2.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "ally-orbit/machinegun/3",
+      "x": 339,
+      "y": 235,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/ally-orbit/machinegun/3.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "ally-orbit/sword/0",
+      "x": 387,
+      "y": 235,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/ally-orbit/sword/0.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "ally-orbit/sword/1",
+      "x": 435,
+      "y": 235,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/ally-orbit/sword/1.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "ally-orbit/sword/2",
+      "x": 483,
+      "y": 235,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/ally-orbit/sword/2.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "ally-orbit/sword/3",
+      "x": 531,
+      "y": 235,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/ally-orbit/sword/3.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "ally-orbit/ram/0",
+      "x": 579,
+      "y": 234,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/ally-orbit/ram/0.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "ally-orbit/ram/1",
+      "x": 627,
+      "y": 234,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/ally-orbit/ram/1.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "ally-orbit/ram/2",
+      "x": 675,
+      "y": 234,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/ally-orbit/ram/2.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "ally-orbit/ram/3",
+      "x": 723,
+      "y": 234,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/ally-orbit/ram/3.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "ally-orbit/special/0",
+      "x": 3,
+      "y": 264,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-orbit/special/0.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "ally-orbit/special/1",
+      "x": 51,
+      "y": 264,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-orbit/special/1.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "ally-orbit/special/2",
+      "x": 99,
+      "y": 264,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-orbit/special/2.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "ally-orbit/special/3",
+      "x": 147,
+      "y": 264,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-orbit/special/3.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "ally-orbit/strongest/0",
+      "x": 195,
+      "y": 264,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-orbit/strongest/0.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "ally-orbit/strongest/1",
+      "x": 243,
+      "y": 264,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-orbit/strongest/1.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "ally-orbit/strongest/2",
+      "x": 291,
+      "y": 264,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-orbit/strongest/2.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "ally-orbit/strongest/3",
+      "x": 339,
+      "y": 264,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-orbit/strongest/3.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "ally-orbit/finisher/0",
+      "x": 387,
+      "y": 264,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-orbit/finisher/0.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "ally-orbit/finisher/1",
+      "x": 435,
+      "y": 264,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-orbit/finisher/1.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "ally-orbit/finisher/2",
+      "x": 483,
+      "y": 264,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-orbit/finisher/2.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "ally-orbit/finisher/3",
+      "x": 531,
+      "y": 264,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-orbit/finisher/3.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "ally-verdant/beam/0",
+      "x": 579,
+      "y": 266,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/ally-verdant/beam/0.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "ally-verdant/beam/1",
+      "x": 627,
+      "y": 266,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/ally-verdant/beam/1.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "ally-verdant/beam/2",
+      "x": 675,
+      "y": 266,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/ally-verdant/beam/2.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "ally-verdant/beam/3",
+      "x": 723,
+      "y": 266,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/ally-verdant/beam/3.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "ally-verdant/machinegun/0",
+      "x": 3,
+      "y": 299,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/ally-verdant/machinegun/0.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "ally-verdant/machinegun/1",
+      "x": 51,
+      "y": 299,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/ally-verdant/machinegun/1.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "ally-verdant/machinegun/2",
+      "x": 99,
+      "y": 299,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/ally-verdant/machinegun/2.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "ally-verdant/machinegun/3",
+      "x": 147,
+      "y": 299,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/ally-verdant/machinegun/3.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "ally-verdant/sword/0",
+      "x": 195,
+      "y": 299,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/ally-verdant/sword/0.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "ally-verdant/sword/1",
+      "x": 243,
+      "y": 299,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/ally-verdant/sword/1.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "ally-verdant/sword/2",
+      "x": 291,
+      "y": 299,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/ally-verdant/sword/2.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "ally-verdant/sword/3",
+      "x": 339,
+      "y": 299,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/ally-verdant/sword/3.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "ally-verdant/ram/0",
+      "x": 387,
+      "y": 298,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/ally-verdant/ram/0.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "ally-verdant/ram/1",
+      "x": 435,
+      "y": 298,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/ally-verdant/ram/1.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "ally-verdant/ram/2",
+      "x": 483,
+      "y": 298,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/ally-verdant/ram/2.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "ally-verdant/ram/3",
+      "x": 531,
+      "y": 298,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/ally-verdant/ram/3.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "ally-verdant/special/0",
+      "x": 579,
+      "y": 296,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-verdant/special/0.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "ally-verdant/special/1",
+      "x": 627,
+      "y": 296,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-verdant/special/1.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "ally-verdant/special/2",
+      "x": 675,
+      "y": 296,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-verdant/special/2.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "ally-verdant/special/3",
+      "x": 723,
+      "y": 296,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-verdant/special/3.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "ally-verdant/strongest/0",
+      "x": 3,
+      "y": 328,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-verdant/strongest/0.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "ally-verdant/strongest/1",
+      "x": 51,
+      "y": 328,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-verdant/strongest/1.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "ally-verdant/strongest/2",
+      "x": 99,
+      "y": 328,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-verdant/strongest/2.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "ally-verdant/strongest/3",
+      "x": 147,
+      "y": 328,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-verdant/strongest/3.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "ally-verdant/finisher/0",
+      "x": 195,
+      "y": 328,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-verdant/finisher/0.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "ally-verdant/finisher/1",
+      "x": 243,
+      "y": 328,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-verdant/finisher/1.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "ally-verdant/finisher/2",
+      "x": 291,
+      "y": 328,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-verdant/finisher/2.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "ally-verdant/finisher/3",
+      "x": 339,
+      "y": 328,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/ally-verdant/finisher/3.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "hybrid/beam/0",
+      "x": 387,
+      "y": 330,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/hybrid/beam/0.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "hybrid/beam/1",
+      "x": 435,
+      "y": 330,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/hybrid/beam/1.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "hybrid/beam/2",
+      "x": 483,
+      "y": 330,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/hybrid/beam/2.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "hybrid/beam/3",
+      "x": 531,
+      "y": 330,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/hybrid/beam/3.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "hybrid/machinegun/0",
+      "x": 579,
+      "y": 331,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/hybrid/machinegun/0.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "hybrid/machinegun/1",
+      "x": 627,
+      "y": 331,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/hybrid/machinegun/1.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "hybrid/machinegun/2",
+      "x": 675,
+      "y": 331,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/hybrid/machinegun/2.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "hybrid/machinegun/3",
+      "x": 723,
+      "y": 331,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/hybrid/machinegun/3.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "hybrid/sword/0",
+      "x": 3,
+      "y": 363,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/hybrid/sword/0.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "hybrid/sword/1",
+      "x": 51,
+      "y": 363,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/hybrid/sword/1.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "hybrid/sword/2",
+      "x": 99,
+      "y": 363,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/hybrid/sword/2.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "hybrid/sword/3",
+      "x": 147,
+      "y": 363,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/hybrid/sword/3.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "hybrid/ram/0",
+      "x": 195,
+      "y": 362,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/hybrid/ram/0.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "hybrid/ram/1",
+      "x": 243,
+      "y": 362,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/hybrid/ram/1.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "hybrid/ram/2",
+      "x": 291,
+      "y": 362,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/hybrid/ram/2.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "hybrid/ram/3",
+      "x": 339,
+      "y": 362,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/hybrid/ram/3.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "hybrid/special/0",
+      "x": 387,
+      "y": 360,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/hybrid/special/0.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "hybrid/special/1",
+      "x": 435,
+      "y": 360,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/hybrid/special/1.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "hybrid/special/2",
+      "x": 483,
+      "y": 360,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/hybrid/special/2.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "hybrid/special/3",
+      "x": 531,
+      "y": 360,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/hybrid/special/3.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "hybrid/strongest/0",
+      "x": 579,
+      "y": 360,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/hybrid/strongest/0.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "hybrid/strongest/1",
+      "x": 627,
+      "y": 360,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/hybrid/strongest/1.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "hybrid/strongest/2",
+      "x": 675,
+      "y": 360,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/hybrid/strongest/2.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "hybrid/strongest/3",
+      "x": 723,
+      "y": 360,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/hybrid/strongest/3.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "hybrid/finisher/0",
+      "x": 3,
+      "y": 392,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/hybrid/finisher/0.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "hybrid/finisher/1",
+      "x": 51,
+      "y": 392,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/hybrid/finisher/1.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "hybrid/finisher/2",
+      "x": 99,
+      "y": 392,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/hybrid/finisher/2.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "hybrid/finisher/3",
+      "x": 147,
+      "y": 392,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/hybrid/finisher/3.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-iron/beam/0",
+      "x": 195,
+      "y": 394,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-iron/beam/0.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-iron/beam/1",
+      "x": 243,
+      "y": 394,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-iron/beam/1.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-iron/beam/2",
+      "x": 291,
+      "y": 394,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-iron/beam/2.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-iron/beam/3",
+      "x": 339,
+      "y": 394,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-iron/beam/3.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-iron/machinegun/0",
+      "x": 387,
+      "y": 395,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-iron/machinegun/0.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-iron/machinegun/1",
+      "x": 435,
+      "y": 395,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-iron/machinegun/1.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-iron/machinegun/2",
+      "x": 483,
+      "y": 395,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-iron/machinegun/2.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-iron/machinegun/3",
+      "x": 531,
+      "y": 395,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-iron/machinegun/3.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-iron/sword/0",
+      "x": 579,
+      "y": 395,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-iron/sword/0.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-iron/sword/1",
+      "x": 627,
+      "y": 395,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-iron/sword/1.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-iron/sword/2",
+      "x": 675,
+      "y": 395,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-iron/sword/2.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-iron/sword/3",
+      "x": 723,
+      "y": 395,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-iron/sword/3.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-iron/ram/0",
+      "x": 3,
+      "y": 426,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-iron/ram/0.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-iron/ram/1",
+      "x": 51,
+      "y": 426,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-iron/ram/1.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-iron/ram/2",
+      "x": 99,
+      "y": 426,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-iron/ram/2.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-iron/ram/3",
+      "x": 147,
+      "y": 426,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-iron/ram/3.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-iron/special/0",
+      "x": 195,
+      "y": 424,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-iron/special/0.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-iron/special/1",
+      "x": 243,
+      "y": 424,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-iron/special/1.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-iron/special/2",
+      "x": 291,
+      "y": 424,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-iron/special/2.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-iron/special/3",
+      "x": 339,
+      "y": 424,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-iron/special/3.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-iron/strongest/0",
+      "x": 387,
+      "y": 424,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-iron/strongest/0.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-iron/strongest/1",
+      "x": 435,
+      "y": 424,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-iron/strongest/1.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-iron/strongest/2",
+      "x": 483,
+      "y": 424,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-iron/strongest/2.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-iron/strongest/3",
+      "x": 531,
+      "y": 424,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-iron/strongest/3.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-iron/finisher/0",
+      "x": 579,
+      "y": 424,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-iron/finisher/0.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-iron/finisher/1",
+      "x": 627,
+      "y": 424,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-iron/finisher/1.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-iron/finisher/2",
+      "x": 675,
+      "y": 424,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-iron/finisher/2.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-iron/finisher/3",
+      "x": 723,
+      "y": 424,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-iron/finisher/3.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-crystal/beam/0",
+      "x": 3,
+      "y": 458,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-crystal/beam/0.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-crystal/beam/1",
+      "x": 51,
+      "y": 458,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-crystal/beam/1.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-crystal/beam/2",
+      "x": 99,
+      "y": 458,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-crystal/beam/2.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-crystal/beam/3",
+      "x": 147,
+      "y": 458,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-crystal/beam/3.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-crystal/machinegun/0",
+      "x": 195,
+      "y": 459,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-crystal/machinegun/0.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-crystal/machinegun/1",
+      "x": 243,
+      "y": 459,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-crystal/machinegun/1.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-crystal/machinegun/2",
+      "x": 291,
+      "y": 459,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-crystal/machinegun/2.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-crystal/machinegun/3",
+      "x": 339,
+      "y": 459,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-crystal/machinegun/3.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-crystal/sword/0",
+      "x": 387,
+      "y": 459,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-crystal/sword/0.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-crystal/sword/1",
+      "x": 435,
+      "y": 459,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-crystal/sword/1.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-crystal/sword/2",
+      "x": 483,
+      "y": 459,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-crystal/sword/2.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-crystal/sword/3",
+      "x": 531,
+      "y": 459,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-crystal/sword/3.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-crystal/ram/0",
+      "x": 579,
+      "y": 458,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-crystal/ram/0.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-crystal/ram/1",
+      "x": 627,
+      "y": 458,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-crystal/ram/1.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-crystal/ram/2",
+      "x": 675,
+      "y": 458,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-crystal/ram/2.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-crystal/ram/3",
+      "x": 723,
+      "y": 458,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-crystal/ram/3.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-crystal/special/0",
+      "x": 3,
+      "y": 488,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-crystal/special/0.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-crystal/special/1",
+      "x": 51,
+      "y": 488,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-crystal/special/1.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-crystal/special/2",
+      "x": 99,
+      "y": 488,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-crystal/special/2.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-crystal/special/3",
+      "x": 147,
+      "y": 488,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-crystal/special/3.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-crystal/strongest/0",
+      "x": 195,
+      "y": 488,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-crystal/strongest/0.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-crystal/strongest/1",
+      "x": 243,
+      "y": 488,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-crystal/strongest/1.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-crystal/strongest/2",
+      "x": 291,
+      "y": 488,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-crystal/strongest/2.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-crystal/strongest/3",
+      "x": 339,
+      "y": 488,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-crystal/strongest/3.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-crystal/finisher/0",
+      "x": 387,
+      "y": 488,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-crystal/finisher/0.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-crystal/finisher/1",
+      "x": 435,
+      "y": 488,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-crystal/finisher/1.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-crystal/finisher/2",
+      "x": 483,
+      "y": 488,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-crystal/finisher/2.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-crystal/finisher/3",
+      "x": 531,
+      "y": 488,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-crystal/finisher/3.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-abyss/beam/0",
+      "x": 579,
+      "y": 490,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-abyss/beam/0.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-abyss/beam/1",
+      "x": 627,
+      "y": 490,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-abyss/beam/1.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-abyss/beam/2",
+      "x": 675,
+      "y": 490,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-abyss/beam/2.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-abyss/beam/3",
+      "x": 723,
+      "y": 490,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-abyss/beam/3.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-abyss/machinegun/0",
+      "x": 3,
+      "y": 523,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-abyss/machinegun/0.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-abyss/machinegun/1",
+      "x": 51,
+      "y": 523,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-abyss/machinegun/1.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-abyss/machinegun/2",
+      "x": 99,
+      "y": 523,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-abyss/machinegun/2.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-abyss/machinegun/3",
+      "x": 147,
+      "y": 523,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-abyss/machinegun/3.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-abyss/sword/0",
+      "x": 195,
+      "y": 523,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-abyss/sword/0.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-abyss/sword/1",
+      "x": 243,
+      "y": 523,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-abyss/sword/1.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-abyss/sword/2",
+      "x": 291,
+      "y": 523,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-abyss/sword/2.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-abyss/sword/3",
+      "x": 339,
+      "y": 523,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-abyss/sword/3.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-abyss/ram/0",
+      "x": 387,
+      "y": 522,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-abyss/ram/0.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-abyss/ram/1",
+      "x": 435,
+      "y": 522,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-abyss/ram/1.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-abyss/ram/2",
+      "x": 483,
+      "y": 522,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-abyss/ram/2.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-abyss/ram/3",
+      "x": 531,
+      "y": 522,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-abyss/ram/3.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-abyss/special/0",
+      "x": 579,
+      "y": 520,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-abyss/special/0.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-abyss/special/1",
+      "x": 627,
+      "y": 520,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-abyss/special/1.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-abyss/special/2",
+      "x": 675,
+      "y": 520,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-abyss/special/2.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-abyss/special/3",
+      "x": 723,
+      "y": 520,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-abyss/special/3.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-abyss/strongest/0",
+      "x": 3,
+      "y": 552,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-abyss/strongest/0.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-abyss/strongest/1",
+      "x": 51,
+      "y": 552,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-abyss/strongest/1.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-abyss/strongest/2",
+      "x": 99,
+      "y": 552,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-abyss/strongest/2.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-abyss/strongest/3",
+      "x": 147,
+      "y": 552,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-abyss/strongest/3.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-abyss/finisher/0",
+      "x": 195,
+      "y": 552,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-abyss/finisher/0.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-abyss/finisher/1",
+      "x": 243,
+      "y": 552,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-abyss/finisher/1.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-abyss/finisher/2",
+      "x": 291,
+      "y": 552,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-abyss/finisher/2.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-abyss/finisher/3",
+      "x": 339,
+      "y": 552,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-abyss/finisher/3.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-swarm/beam/0",
+      "x": 387,
+      "y": 554,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-swarm/beam/0.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-swarm/beam/1",
+      "x": 435,
+      "y": 554,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-swarm/beam/1.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-swarm/beam/2",
+      "x": 483,
+      "y": 554,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-swarm/beam/2.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-swarm/beam/3",
+      "x": 531,
+      "y": 554,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-swarm/beam/3.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-swarm/machinegun/0",
+      "x": 579,
+      "y": 555,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-swarm/machinegun/0.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-swarm/machinegun/1",
+      "x": 627,
+      "y": 555,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-swarm/machinegun/1.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-swarm/machinegun/2",
+      "x": 675,
+      "y": 555,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-swarm/machinegun/2.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-swarm/machinegun/3",
+      "x": 723,
+      "y": 555,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-swarm/machinegun/3.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-swarm/sword/0",
+      "x": 3,
+      "y": 587,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-swarm/sword/0.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-swarm/sword/1",
+      "x": 51,
+      "y": 587,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-swarm/sword/1.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-swarm/sword/2",
+      "x": 99,
+      "y": 587,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-swarm/sword/2.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-swarm/sword/3",
+      "x": 147,
+      "y": 587,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-swarm/sword/3.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-swarm/ram/0",
+      "x": 195,
+      "y": 586,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-swarm/ram/0.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-swarm/ram/1",
+      "x": 243,
+      "y": 586,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-swarm/ram/1.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-swarm/ram/2",
+      "x": 291,
+      "y": 586,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-swarm/ram/2.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-swarm/ram/3",
+      "x": 339,
+      "y": 586,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-swarm/ram/3.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-swarm/special/0",
+      "x": 387,
+      "y": 584,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-swarm/special/0.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-swarm/special/1",
+      "x": 435,
+      "y": 584,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-swarm/special/1.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-swarm/special/2",
+      "x": 483,
+      "y": 584,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-swarm/special/2.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-swarm/special/3",
+      "x": 531,
+      "y": 584,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-swarm/special/3.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-swarm/strongest/0",
+      "x": 579,
+      "y": 584,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-swarm/strongest/0.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-swarm/strongest/1",
+      "x": 627,
+      "y": 584,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-swarm/strongest/1.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-swarm/strongest/2",
+      "x": 675,
+      "y": 584,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-swarm/strongest/2.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-swarm/strongest/3",
+      "x": 723,
+      "y": 584,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-swarm/strongest/3.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-swarm/finisher/0",
+      "x": 3,
+      "y": 616,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-swarm/finisher/0.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-swarm/finisher/1",
+      "x": 51,
+      "y": 616,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-swarm/finisher/1.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-swarm/finisher/2",
+      "x": 99,
+      "y": 616,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-swarm/finisher/2.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-swarm/finisher/3",
+      "x": 147,
+      "y": 616,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-swarm/finisher/3.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-null/beam/0",
+      "x": 195,
+      "y": 618,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-null/beam/0.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-null/beam/1",
+      "x": 243,
+      "y": 618,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-null/beam/1.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-null/beam/2",
+      "x": 291,
+      "y": 618,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-null/beam/2.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-null/beam/3",
+      "x": 339,
+      "y": 618,
+      "width": 33,
+      "height": 12,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-null/beam/3.rgb",
+      "bytes": 792
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-null/machinegun/0",
+      "x": 387,
+      "y": 619,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-null/machinegun/0.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-null/machinegun/1",
+      "x": 435,
+      "y": 619,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-null/machinegun/1.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-null/machinegun/2",
+      "x": 483,
+      "y": 619,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-null/machinegun/2.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-null/machinegun/3",
+      "x": 531,
+      "y": 619,
+      "width": 29,
+      "height": 12,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-null/machinegun/3.rgb",
+      "bytes": 696
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-null/sword/0",
+      "x": 579,
+      "y": 619,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-null/sword/0.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-null/sword/1",
+      "x": 627,
+      "y": 619,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-null/sword/1.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-null/sword/2",
+      "x": 675,
+      "y": 619,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-null/sword/2.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-null/sword/3",
+      "x": 723,
+      "y": 619,
+      "width": 31,
+      "height": 10,
+      "pivot": [
+        5,
+        5
+      ],
+      "rgb": "rgb/weapons/enemy-null/sword/3.rgb",
+      "bytes": 620
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-null/ram/0",
+      "x": 3,
+      "y": 650,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-null/ram/0.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-null/ram/1",
+      "x": 51,
+      "y": 650,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-null/ram/1.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-null/ram/2",
+      "x": 99,
+      "y": 650,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-null/ram/2.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-null/ram/3",
+      "x": 147,
+      "y": 650,
+      "width": 28,
+      "height": 13,
+      "pivot": [
+        5,
+        6
+      ],
+      "rgb": "rgb/weapons/enemy-null/ram/3.rgb",
+      "bytes": 728
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-null/special/0",
+      "x": 195,
+      "y": 648,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-null/special/0.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-null/special/1",
+      "x": 243,
+      "y": 648,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-null/special/1.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-null/special/2",
+      "x": 291,
+      "y": 648,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-null/special/2.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-null/special/3",
+      "x": 339,
+      "y": 648,
+      "width": 22,
+      "height": 16,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-null/special/3.rgb",
+      "bytes": 704
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-null/strongest/0",
+      "x": 387,
+      "y": 648,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-null/strongest/0.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-null/strongest/1",
+      "x": 435,
+      "y": 648,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-null/strongest/1.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-null/strongest/2",
+      "x": 483,
+      "y": 648,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-null/strongest/2.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-null/strongest/3",
+      "x": 531,
+      "y": 648,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-null/strongest/3.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-null/finisher/0",
+      "x": 579,
+      "y": 648,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-null/finisher/0.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-null/finisher/1",
+      "x": 627,
+      "y": 648,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-null/finisher/1.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-null/finisher/2",
+      "x": 675,
+      "y": 648,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-null/finisher/2.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "weapons",
+      "key": "enemy-null/finisher/3",
+      "x": 723,
+      "y": 648,
+      "width": 33,
+      "height": 17,
+      "pivot": [
+        5,
+        8
+      ],
+      "rgb": "rgb/weapons/enemy-null/finisher/3.rgb",
+      "bytes": 1122
+    },
+    {
+      "family": "bases",
+      "key": "bastion/ally/hull",
+      "x": 34,
+      "y": 25,
+      "width": 108,
+      "height": 66,
+      "pivot": [
+        -18,
+        -9
+      ],
+      "rgb": "rgb/bases/bastion/ally/hull.rgb",
+      "bytes": 14256
+    },
+    {
+      "family": "bases",
+      "key": "bastion/ally/armor",
+      "x": 227,
+      "y": 64,
+      "width": 101,
+      "height": 8,
+      "pivot": [
+        -19,
+        -48
+      ],
+      "rgb": "rgb/bases/bastion/ally/armor.rgb",
+      "bytes": 1616
+    },
+    {
+      "family": "bases",
+      "key": "bastion/ally/turret",
+      "x": 483,
+      "y": 51,
+      "width": 40,
+      "height": 11,
+      "pivot": [
+        -83,
+        -35
+      ],
+      "rgb": "rgb/bases/bastion/ally/turret.rgb",
+      "bytes": 880
+    },
+    {
+      "family": "bases",
+      "key": "bastion/ally/missile",
+      "x": 612,
+      "y": 39,
+      "width": 49,
+      "height": 19,
+      "pivot": [
+        -20,
+        -23
+      ],
+      "rgb": "rgb/bases/bastion/ally/missile.rgb",
+      "bytes": 1862
+    },
+    {
+      "family": "bases",
+      "key": "bastion/ally/main",
+      "x": 860,
+      "y": 47,
+      "width": 59,
+      "height": 18,
+      "pivot": [
+        -76,
+        -31
+      ],
+      "rgb": "rgb/bases/bastion/ally/main.rgb",
+      "bytes": 2124
+    },
+    {
+      "family": "bases",
+      "key": "bastion/ally/hangar",
+      "x": 1001,
+      "y": 61,
+      "width": 19,
+      "height": 16,
+      "pivot": [
+        -25,
+        -45
+      ],
+      "rgb": "rgb/bases/bastion/ally/hangar.rgb",
+      "bytes": 608
+    },
+    {
+      "family": "bases",
+      "key": "bastion/ally/shield",
+      "x": 1190,
+      "y": 42,
+      "width": 7,
+      "height": 11,
+      "pivot": [
+        -22,
+        -26
+      ],
+      "rgb": "rgb/bases/bastion/ally/shield.rgb",
+      "bytes": 154
+    },
+    {
+      "family": "bases",
+      "key": "bastion/ally/reactor",
+      "x": 1372,
+      "y": 54,
+      "width": 12,
+      "height": 13,
+      "pivot": [
+        -12,
+        -38
+      ],
+      "rgb": "rgb/bases/bastion/ally/reactor.rgb",
+      "bytes": 312
+    },
+    {
+      "family": "bases",
+      "key": "bastion/ally/capacitor",
+      "x": 26,
+      "y": 160,
+      "width": 12,
+      "height": 10,
+      "pivot": [
+        -10,
+        -32
+      ],
+      "rgb": "rgb/bases/bastion/ally/capacitor.rgb",
+      "bytes": 240
+    },
+    {
+      "family": "bases",
+      "key": "bastion/ally/singularity",
+      "x": 323,
+      "y": 154,
+      "width": 17,
+      "height": 18,
+      "pivot": [
+        -115,
+        -26
+      ],
+      "rgb": "rgb/bases/bastion/ally/singularity.rgb",
+      "bytes": 612
+    },
+    {
+      "family": "bases",
+      "key": "bastion/enemy/hull",
+      "x": 418,
+      "y": 137,
+      "width": 108,
+      "height": 66,
+      "pivot": [
+        -18,
+        -9
+      ],
+      "rgb": "rgb/bases/bastion/enemy/hull.rgb",
+      "bytes": 14256
+    },
+    {
+      "family": "bases",
+      "key": "bastion/enemy/armor",
+      "x": 611,
+      "y": 176,
+      "width": 101,
+      "height": 8,
+      "pivot": [
+        -19,
+        -48
+      ],
+      "rgb": "rgb/bases/bastion/enemy/armor.rgb",
+      "bytes": 1616
+    },
+    {
+      "family": "bases",
+      "key": "bastion/enemy/turret",
+      "x": 867,
+      "y": 163,
+      "width": 40,
+      "height": 11,
+      "pivot": [
+        -83,
+        -35
+      ],
+      "rgb": "rgb/bases/bastion/enemy/turret.rgb",
+      "bytes": 880
+    },
+    {
+      "family": "bases",
+      "key": "bastion/enemy/missile",
+      "x": 996,
+      "y": 151,
+      "width": 49,
+      "height": 19,
+      "pivot": [
+        -20,
+        -23
+      ],
+      "rgb": "rgb/bases/bastion/enemy/missile.rgb",
+      "bytes": 1862
+    },
+    {
+      "family": "bases",
+      "key": "bastion/enemy/main",
+      "x": 1244,
+      "y": 159,
+      "width": 59,
+      "height": 18,
+      "pivot": [
+        -76,
+        -31
+      ],
+      "rgb": "rgb/bases/bastion/enemy/main.rgb",
+      "bytes": 2124
+    },
+    {
+      "family": "bases",
+      "key": "bastion/enemy/hangar",
+      "x": 1385,
+      "y": 173,
+      "width": 19,
+      "height": 16,
+      "pivot": [
+        -25,
+        -45
+      ],
+      "rgb": "rgb/bases/bastion/enemy/hangar.rgb",
+      "bytes": 608
+    },
+    {
+      "family": "bases",
+      "key": "bastion/enemy/shield",
+      "x": 38,
+      "y": 266,
+      "width": 7,
+      "height": 11,
+      "pivot": [
+        -22,
+        -26
+      ],
+      "rgb": "rgb/bases/bastion/enemy/shield.rgb",
+      "bytes": 154
+    },
+    {
+      "family": "bases",
+      "key": "bastion/enemy/reactor",
+      "x": 220,
+      "y": 278,
+      "width": 12,
+      "height": 13,
+      "pivot": [
+        -12,
+        -38
+      ],
+      "rgb": "rgb/bases/bastion/enemy/reactor.rgb",
+      "bytes": 312
+    },
+    {
+      "family": "bases",
+      "key": "bastion/enemy/capacitor",
+      "x": 410,
+      "y": 272,
+      "width": 12,
+      "height": 10,
+      "pivot": [
+        -10,
+        -32
+      ],
+      "rgb": "rgb/bases/bastion/enemy/capacitor.rgb",
+      "bytes": 240
+    },
+    {
+      "family": "bases",
+      "key": "bastion/enemy/singularity",
+      "x": 707,
+      "y": 266,
+      "width": 17,
+      "height": 18,
+      "pivot": [
+        -115,
+        -26
+      ],
+      "rgb": "rgb/bases/bastion/enemy/singularity.rgb",
+      "bytes": 612
+    },
+    {
+      "family": "bases",
+      "key": "dune/ally/hull",
+      "x": 798,
+      "y": 249,
+      "width": 116,
+      "height": 66,
+      "pivot": [
+        -14,
+        -9
+      ],
+      "rgb": "rgb/bases/dune/ally/hull.rgb",
+      "bytes": 15312
+    },
+    {
+      "family": "bases",
+      "key": "dune/ally/armor",
+      "x": 995,
+      "y": 286,
+      "width": 97,
+      "height": 10,
+      "pivot": [
+        -19,
+        -46
+      ],
+      "rgb": "rgb/bases/dune/ally/armor.rgb",
+      "bytes": 1940
+    },
+    {
+      "family": "bases",
+      "key": "dune/ally/turret",
+      "x": 1251,
+      "y": 266,
+      "width": 40,
+      "height": 11,
+      "pivot": [
+        -83,
+        -26
+      ],
+      "rgb": "rgb/bases/dune/ally/turret.rgb",
+      "bytes": 880
+    },
+    {
+      "family": "bases",
+      "key": "dune/ally/missile",
+      "x": 1380,
+      "y": 263,
+      "width": 49,
+      "height": 19,
+      "pivot": [
+        -20,
+        -23
+      ],
+      "rgb": "rgb/bases/dune/ally/missile.rgb",
+      "bytes": 1862
+    },
+    {
+      "family": "bases",
+      "key": "dune/ally/main",
+      "x": 86,
+      "y": 370,
+      "width": 59,
+      "height": 18,
+      "pivot": [
+        -70,
+        -18
+      ],
+      "rgb": "rgb/bases/dune/ally/main.rgb",
+      "bytes": 2124
+    },
+    {
+      "family": "bases",
+      "key": "dune/ally/hangar",
+      "x": 233,
+      "y": 397,
+      "width": 19,
+      "height": 16,
+      "pivot": [
+        -25,
+        -45
+      ],
+      "rgb": "rgb/bases/dune/ally/hangar.rgb",
+      "bytes": 608
+    },
+    {
+      "family": "bases",
+      "key": "dune/ally/shield",
+      "x": 417,
+      "y": 368,
+      "width": 7,
+      "height": 11,
+      "pivot": [
+        -17,
+        -16
+      ],
+      "rgb": "rgb/bases/dune/ally/shield.rgb",
+      "bytes": 154
+    },
+    {
+      "family": "bases",
+      "key": "dune/ally/reactor",
+      "x": 601,
+      "y": 387,
+      "width": 12,
+      "height": 13,
+      "pivot": [
+        -9,
+        -35
+      ],
+      "rgb": "rgb/bases/dune/ally/reactor.rgb",
+      "bytes": 312
+    },
+    {
+      "family": "bases",
+      "key": "dune/ally/capacitor",
+      "x": 791,
+      "y": 381,
+      "width": 12,
+      "height": 10,
+      "pivot": [
+        -7,
+        -29
+      ],
+      "rgb": "rgb/bases/dune/ally/capacitor.rgb",
+      "bytes": 240
+    },
+    {
+      "family": "bases",
+      "key": "dune/ally/singularity",
+      "x": 1085,
+      "y": 365,
+      "width": 17,
+      "height": 18,
+      "pivot": [
+        -109,
+        -13
+      ],
+      "rgb": "rgb/bases/dune/ally/singularity.rgb",
+      "bytes": 612
+    },
+    {
+      "family": "bases",
+      "key": "dune/enemy/hull",
+      "x": 1182,
+      "y": 361,
+      "width": 116,
+      "height": 66,
+      "pivot": [
+        -14,
+        -9
+      ],
+      "rgb": "rgb/bases/dune/enemy/hull.rgb",
+      "bytes": 15312
+    },
+    {
+      "family": "bases",
+      "key": "dune/enemy/armor",
+      "x": 1379,
+      "y": 398,
+      "width": 97,
+      "height": 10,
+      "pivot": [
+        -19,
+        -46
+      ],
+      "rgb": "rgb/bases/dune/enemy/armor.rgb",
+      "bytes": 1940
+    },
+    {
+      "family": "bases",
+      "key": "dune/enemy/turret",
+      "x": 99,
+      "y": 490,
+      "width": 40,
+      "height": 11,
+      "pivot": [
+        -83,
+        -26
+      ],
+      "rgb": "rgb/bases/dune/enemy/turret.rgb",
+      "bytes": 880
+    },
+    {
+      "family": "bases",
+      "key": "dune/enemy/missile",
+      "x": 228,
+      "y": 487,
+      "width": 49,
+      "height": 19,
+      "pivot": [
+        -20,
+        -23
+      ],
+      "rgb": "rgb/bases/dune/enemy/missile.rgb",
+      "bytes": 1862
+    },
+    {
+      "family": "bases",
+      "key": "dune/enemy/main",
+      "x": 470,
+      "y": 482,
+      "width": 59,
+      "height": 18,
+      "pivot": [
+        -70,
+        -18
+      ],
+      "rgb": "rgb/bases/dune/enemy/main.rgb",
+      "bytes": 2124
+    },
+    {
+      "family": "bases",
+      "key": "dune/enemy/hangar",
+      "x": 617,
+      "y": 509,
+      "width": 19,
+      "height": 16,
+      "pivot": [
+        -25,
+        -45
+      ],
+      "rgb": "rgb/bases/dune/enemy/hangar.rgb",
+      "bytes": 608
+    },
+    {
+      "family": "bases",
+      "key": "dune/enemy/shield",
+      "x": 801,
+      "y": 480,
+      "width": 7,
+      "height": 11,
+      "pivot": [
+        -17,
+        -16
+      ],
+      "rgb": "rgb/bases/dune/enemy/shield.rgb",
+      "bytes": 154
+    },
+    {
+      "family": "bases",
+      "key": "dune/enemy/reactor",
+      "x": 985,
+      "y": 499,
+      "width": 12,
+      "height": 13,
+      "pivot": [
+        -9,
+        -35
+      ],
+      "rgb": "rgb/bases/dune/enemy/reactor.rgb",
+      "bytes": 312
+    },
+    {
+      "family": "bases",
+      "key": "dune/enemy/capacitor",
+      "x": 1175,
+      "y": 493,
+      "width": 12,
+      "height": 10,
+      "pivot": [
+        -7,
+        -29
+      ],
+      "rgb": "rgb/bases/dune/enemy/capacitor.rgb",
+      "bytes": 240
+    },
+    {
+      "family": "bases",
+      "key": "dune/enemy/singularity",
+      "x": 1469,
+      "y": 477,
+      "width": 17,
+      "height": 18,
+      "pivot": [
+        -109,
+        -13
+      ],
+      "rgb": "rgb/bases/dune/enemy/singularity.rgb",
+      "bytes": 612
+    },
+    {
+      "family": "bases",
+      "key": "boreal/ally/hull",
+      "x": 23,
+      "y": 585,
+      "width": 130,
+      "height": 66,
+      "pivot": [
+        -7,
+        -9
+      ],
+      "rgb": "rgb/bases/boreal/ally/hull.rgb",
+      "bytes": 17160
+    },
+    {
+      "family": "bases",
+      "key": "boreal/ally/armor",
+      "x": 227,
+      "y": 624,
+      "width": 101,
+      "height": 8,
+      "pivot": [
+        -19,
+        -48
+      ],
+      "rgb": "rgb/bases/boreal/ally/armor.rgb",
+      "bytes": 1616
+    },
+    {
+      "family": "bases",
+      "key": "boreal/ally/turret",
+      "x": 483,
+      "y": 608,
+      "width": 40,
+      "height": 11,
+      "pivot": [
+        -83,
+        -32
+      ],
+      "rgb": "rgb/bases/boreal/ally/turret.rgb",
+      "bytes": 880
+    },
+    {
+      "family": "bases",
+      "key": "boreal/ally/missile",
+      "x": 612,
+      "y": 599,
+      "width": 49,
+      "height": 19,
+      "pivot": [
+        -20,
+        -23
+      ],
+      "rgb": "rgb/bases/boreal/ally/missile.rgb",
+      "bytes": 1862
+    },
+    {
+      "family": "bases",
+      "key": "boreal/ally/main",
+      "x": 857,
+      "y": 602,
+      "width": 59,
+      "height": 18,
+      "pivot": [
+        -73,
+        -26
+      ],
+      "rgb": "rgb/bases/boreal/ally/main.rgb",
+      "bytes": 2124
+    },
+    {
+      "family": "bases",
+      "key": "boreal/ally/hangar",
+      "x": 1001,
+      "y": 621,
+      "width": 19,
+      "height": 16,
+      "pivot": [
+        -25,
+        -45
+      ],
+      "rgb": "rgb/bases/boreal/ally/hangar.rgb",
+      "bytes": 608
+    },
+    {
+      "family": "bases",
+      "key": "boreal/ally/shield",
+      "x": 1185,
+      "y": 589,
+      "width": 7,
+      "height": 11,
+      "pivot": [
+        -17,
+        -13
+      ],
+      "rgb": "rgb/bases/boreal/ally/shield.rgb",
+      "bytes": 154
+    },
+    {
+      "family": "bases",
+      "key": "boreal/ally/reactor",
+      "x": 1366,
+      "y": 611,
+      "width": 12,
+      "height": 13,
+      "pivot": [
+        -6,
+        -35
+      ],
+      "rgb": "rgb/bases/boreal/ally/reactor.rgb",
+      "bytes": 312
+    },
+    {
+      "family": "bases",
+      "key": "boreal/ally/capacitor",
+      "x": 20,
+      "y": 717,
+      "width": 12,
+      "height": 10,
+      "pivot": [
+        -4,
+        -29
+      ],
+      "rgb": "rgb/bases/boreal/ally/capacitor.rgb",
+      "bytes": 240
+    },
+    {
+      "family": "bases",
+      "key": "boreal/ally/singularity",
+      "x": 320,
+      "y": 709,
+      "width": 17,
+      "height": 18,
+      "pivot": [
+        -112,
+        -21
+      ],
+      "rgb": "rgb/bases/boreal/ally/singularity.rgb",
+      "bytes": 612
+    },
+    {
+      "family": "bases",
+      "key": "boreal/enemy/hull",
+      "x": 407,
+      "y": 697,
+      "width": 130,
+      "height": 66,
+      "pivot": [
+        -7,
+        -9
+      ],
+      "rgb": "rgb/bases/boreal/enemy/hull.rgb",
+      "bytes": 17160
+    },
+    {
+      "family": "bases",
+      "key": "boreal/enemy/armor",
+      "x": 611,
+      "y": 736,
+      "width": 101,
+      "height": 8,
+      "pivot": [
+        -19,
+        -48
+      ],
+      "rgb": "rgb/bases/boreal/enemy/armor.rgb",
+      "bytes": 1616
+    },
+    {
+      "family": "bases",
+      "key": "boreal/enemy/turret",
+      "x": 867,
+      "y": 720,
+      "width": 40,
+      "height": 11,
+      "pivot": [
+        -83,
+        -32
+      ],
+      "rgb": "rgb/bases/boreal/enemy/turret.rgb",
+      "bytes": 880
+    },
+    {
+      "family": "bases",
+      "key": "boreal/enemy/missile",
+      "x": 996,
+      "y": 711,
+      "width": 49,
+      "height": 19,
+      "pivot": [
+        -20,
+        -23
+      ],
+      "rgb": "rgb/bases/boreal/enemy/missile.rgb",
+      "bytes": 1862
+    },
+    {
+      "family": "bases",
+      "key": "boreal/enemy/main",
+      "x": 1241,
+      "y": 714,
+      "width": 59,
+      "height": 18,
+      "pivot": [
+        -73,
+        -26
+      ],
+      "rgb": "rgb/bases/boreal/enemy/main.rgb",
+      "bytes": 2124
+    },
+    {
+      "family": "bases",
+      "key": "boreal/enemy/hangar",
+      "x": 1385,
+      "y": 733,
+      "width": 19,
+      "height": 16,
+      "pivot": [
+        -25,
+        -45
+      ],
+      "rgb": "rgb/bases/boreal/enemy/hangar.rgb",
+      "bytes": 608
+    },
+    {
+      "family": "bases",
+      "key": "boreal/enemy/shield",
+      "x": 33,
+      "y": 813,
+      "width": 7,
+      "height": 11,
+      "pivot": [
+        -17,
+        -13
+      ],
+      "rgb": "rgb/bases/boreal/enemy/shield.rgb",
+      "bytes": 154
+    },
+    {
+      "family": "bases",
+      "key": "boreal/enemy/reactor",
+      "x": 214,
+      "y": 835,
+      "width": 12,
+      "height": 13,
+      "pivot": [
+        -6,
+        -35
+      ],
+      "rgb": "rgb/bases/boreal/enemy/reactor.rgb",
+      "bytes": 312
+    },
+    {
+      "family": "bases",
+      "key": "boreal/enemy/capacitor",
+      "x": 404,
+      "y": 829,
+      "width": 12,
+      "height": 10,
+      "pivot": [
+        -4,
+        -29
+      ],
+      "rgb": "rgb/bases/boreal/enemy/capacitor.rgb",
+      "bytes": 240
+    },
+    {
+      "family": "bases",
+      "key": "boreal/enemy/singularity",
+      "x": 704,
+      "y": 821,
+      "width": 17,
+      "height": 18,
+      "pivot": [
+        -112,
+        -21
+      ],
+      "rgb": "rgb/bases/boreal/enemy/singularity.rgb",
+      "bytes": 612
+    },
+    {
+      "family": "bases",
+      "key": "caldera/ally/hull",
+      "x": 791,
+      "y": 809,
+      "width": 130,
+      "height": 66,
+      "pivot": [
+        -7,
+        -9
+      ],
+      "rgb": "rgb/bases/caldera/ally/hull.rgb",
+      "bytes": 17160
+    },
+    {
+      "family": "bases",
+      "key": "caldera/ally/armor",
+      "x": 995,
+      "y": 848,
+      "width": 101,
+      "height": 8,
+      "pivot": [
+        -19,
+        -48
+      ],
+      "rgb": "rgb/bases/caldera/ally/armor.rgb",
+      "bytes": 1616
+    },
+    {
+      "family": "bases",
+      "key": "caldera/ally/turret",
+      "x": 1251,
+      "y": 826,
+      "width": 40,
+      "height": 11,
+      "pivot": [
+        -83,
+        -26
+      ],
+      "rgb": "rgb/bases/caldera/ally/turret.rgb",
+      "bytes": 880
+    },
+    {
+      "family": "bases",
+      "key": "caldera/ally/missile",
+      "x": 1380,
+      "y": 823,
+      "width": 49,
+      "height": 19,
+      "pivot": [
+        -20,
+        -23
+      ],
+      "rgb": "rgb/bases/caldera/ally/missile.rgb",
+      "bytes": 1862
+    },
+    {
+      "family": "bases",
+      "key": "caldera/ally/main",
+      "x": 86,
+      "y": 932,
+      "width": 59,
+      "height": 18,
+      "pivot": [
+        -70,
+        -20
+      ],
+      "rgb": "rgb/bases/caldera/ally/main.rgb",
+      "bytes": 2124
+    },
+    {
+      "family": "bases",
+      "key": "caldera/ally/hangar",
+      "x": 233,
+      "y": 957,
+      "width": 19,
+      "height": 16,
+      "pivot": [
+        -25,
+        -45
+      ],
+      "rgb": "rgb/bases/caldera/ally/hangar.rgb",
+      "bytes": 608
+    },
+    {
+      "family": "bases",
+      "key": "caldera/ally/shield",
+      "x": 415,
+      "y": 925,
+      "width": 7,
+      "height": 11,
+      "pivot": [
+        -15,
+        -13
+      ],
+      "rgb": "rgb/bases/caldera/ally/shield.rgb",
+      "bytes": 154
+    },
+    {
+      "family": "bases",
+      "key": "caldera/ally/reactor",
+      "x": 598,
+      "y": 947,
+      "width": 12,
+      "height": 13,
+      "pivot": [
+        -6,
+        -35
+      ],
+      "rgb": "rgb/bases/caldera/ally/reactor.rgb",
+      "bytes": 312
+    },
+    {
+      "family": "bases",
+      "key": "caldera/ally/capacitor",
+      "x": 788,
+      "y": 941,
+      "width": 12,
+      "height": 10,
+      "pivot": [
+        -4,
+        -29
+      ],
+      "rgb": "rgb/bases/caldera/ally/capacitor.rgb",
+      "bytes": 240
+    },
+    {
+      "family": "bases",
+      "key": "caldera/ally/singularity",
+      "x": 1085,
+      "y": 927,
+      "width": 17,
+      "height": 18,
+      "pivot": [
+        -109,
+        -15
+      ],
+      "rgb": "rgb/bases/caldera/ally/singularity.rgb",
+      "bytes": 612
+    },
+    {
+      "family": "bases",
+      "key": "caldera/enemy/hull",
+      "x": 1175,
+      "y": 921,
+      "width": 130,
+      "height": 66,
+      "pivot": [
+        -7,
+        -9
+      ],
+      "rgb": "rgb/bases/caldera/enemy/hull.rgb",
+      "bytes": 17160
+    },
+    {
+      "family": "bases",
+      "key": "caldera/enemy/armor",
+      "x": 1379,
+      "y": 960,
+      "width": 101,
+      "height": 8,
+      "pivot": [
+        -19,
+        -48
+      ],
+      "rgb": "rgb/bases/caldera/enemy/armor.rgb",
+      "bytes": 1616
+    },
+    {
+      "family": "bases",
+      "key": "caldera/enemy/turret",
+      "x": 99,
+      "y": 1050,
+      "width": 40,
+      "height": 11,
+      "pivot": [
+        -83,
+        -26
+      ],
+      "rgb": "rgb/bases/caldera/enemy/turret.rgb",
+      "bytes": 880
+    },
+    {
+      "family": "bases",
+      "key": "caldera/enemy/missile",
+      "x": 228,
+      "y": 1047,
+      "width": 49,
+      "height": 19,
+      "pivot": [
+        -20,
+        -23
+      ],
+      "rgb": "rgb/bases/caldera/enemy/missile.rgb",
+      "bytes": 1862
+    },
+    {
+      "family": "bases",
+      "key": "caldera/enemy/main",
+      "x": 470,
+      "y": 1044,
+      "width": 59,
+      "height": 18,
+      "pivot": [
+        -70,
+        -20
+      ],
+      "rgb": "rgb/bases/caldera/enemy/main.rgb",
+      "bytes": 2124
+    },
+    {
+      "family": "bases",
+      "key": "caldera/enemy/hangar",
+      "x": 617,
+      "y": 1069,
+      "width": 19,
+      "height": 16,
+      "pivot": [
+        -25,
+        -45
+      ],
+      "rgb": "rgb/bases/caldera/enemy/hangar.rgb",
+      "bytes": 608
+    },
+    {
+      "family": "bases",
+      "key": "caldera/enemy/shield",
+      "x": 799,
+      "y": 1037,
+      "width": 7,
+      "height": 11,
+      "pivot": [
+        -15,
+        -13
+      ],
+      "rgb": "rgb/bases/caldera/enemy/shield.rgb",
+      "bytes": 154
+    },
+    {
+      "family": "bases",
+      "key": "caldera/enemy/reactor",
+      "x": 982,
+      "y": 1059,
+      "width": 12,
+      "height": 13,
+      "pivot": [
+        -6,
+        -35
+      ],
+      "rgb": "rgb/bases/caldera/enemy/reactor.rgb",
+      "bytes": 312
+    },
+    {
+      "family": "bases",
+      "key": "caldera/enemy/capacitor",
+      "x": 1172,
+      "y": 1053,
+      "width": 12,
+      "height": 10,
+      "pivot": [
+        -4,
+        -29
+      ],
+      "rgb": "rgb/bases/caldera/enemy/capacitor.rgb",
+      "bytes": 240
+    },
+    {
+      "family": "bases",
+      "key": "caldera/enemy/singularity",
+      "x": 1469,
+      "y": 1039,
+      "width": 17,
+      "height": 18,
+      "pivot": [
+        -109,
+        -15
+      ],
+      "rgb": "rgb/bases/caldera/enemy/singularity.rgb",
+      "bytes": 612
+    },
+    {
+      "family": "bases",
+      "key": "prism-ark/ally/hull",
+      "x": 27,
+      "y": 1145,
+      "width": 121,
+      "height": 66,
+      "pivot": [
+        -11,
+        -9
+      ],
+      "rgb": "rgb/bases/prism-ark/ally/hull.rgb",
+      "bytes": 15972
+    },
+    {
+      "family": "bases",
+      "key": "prism-ark/ally/armor",
+      "x": 227,
+      "y": 1184,
+      "width": 101,
+      "height": 8,
+      "pivot": [
+        -19,
+        -48
+      ],
+      "rgb": "rgb/bases/prism-ark/ally/armor.rgb",
+      "bytes": 1616
+    },
+    {
+      "family": "bases",
+      "key": "prism-ark/ally/turret",
+      "x": 482,
+      "y": 1165,
+      "width": 40,
+      "height": 11,
+      "pivot": [
+        -82,
+        -29
+      ],
+      "rgb": "rgb/bases/prism-ark/ally/turret.rgb",
+      "bytes": 880
+    },
+    {
+      "family": "bases",
+      "key": "prism-ark/ally/missile",
+      "x": 612,
+      "y": 1159,
+      "width": 49,
+      "height": 19,
+      "pivot": [
+        -20,
+        -23
+      ],
+      "rgb": "rgb/bases/prism-ark/ally/missile.rgb",
+      "bytes": 1862
+    },
+    {
+      "family": "bases",
+      "key": "prism-ark/ally/main",
+      "x": 857,
+      "y": 1158,
+      "width": 59,
+      "height": 18,
+      "pivot": [
+        -73,
+        -22
+      ],
+      "rgb": "rgb/bases/prism-ark/ally/main.rgb",
+      "bytes": 2124
+    },
+    {
+      "family": "bases",
+      "key": "prism-ark/ally/hangar",
+      "x": 1003,
+      "y": 1178,
+      "width": 19,
+      "height": 16,
+      "pivot": [
+        -27,
+        -42
+      ],
+      "rgb": "rgb/bases/prism-ark/ally/hangar.rgb",
+      "bytes": 608
+    },
+    {
+      "family": "bases",
+      "key": "prism-ark/ally/shield",
+      "x": 1190,
+      "y": 1156,
+      "width": 7,
+      "height": 11,
+      "pivot": [
+        -22,
+        -20
+      ],
+      "rgb": "rgb/bases/prism-ark/ally/shield.rgb",
+      "bytes": 154
+    },
+    {
+      "family": "bases",
+      "key": "prism-ark/ally/reactor",
+      "x": 1366,
+      "y": 1171,
+      "width": 12,
+      "height": 13,
+      "pivot": [
+        -6,
+        -35
+      ],
+      "rgb": "rgb/bases/prism-ark/ally/reactor.rgb",
+      "bytes": 312
+    },
+    {
+      "family": "bases",
+      "key": "prism-ark/ally/capacitor",
+      "x": 20,
+      "y": 1277,
+      "width": 12,
+      "height": 10,
+      "pivot": [
+        -4,
+        -29
+      ],
+      "rgb": "rgb/bases/prism-ark/ally/capacitor.rgb",
+      "bytes": 240
+    },
+    {
+      "family": "bases",
+      "key": "prism-ark/ally/singularity",
+      "x": 320,
+      "y": 1265,
+      "width": 17,
+      "height": 18,
+      "pivot": [
+        -112,
+        -17
+      ],
+      "rgb": "rgb/bases/prism-ark/ally/singularity.rgb",
+      "bytes": 612
+    },
+    {
+      "family": "bases",
+      "key": "prism-ark/enemy/hull",
+      "x": 411,
+      "y": 1257,
+      "width": 121,
+      "height": 66,
+      "pivot": [
+        -11,
+        -9
+      ],
+      "rgb": "rgb/bases/prism-ark/enemy/hull.rgb",
+      "bytes": 15972
+    },
+    {
+      "family": "bases",
+      "key": "prism-ark/enemy/armor",
+      "x": 611,
+      "y": 1296,
+      "width": 101,
+      "height": 8,
+      "pivot": [
+        -19,
+        -48
+      ],
+      "rgb": "rgb/bases/prism-ark/enemy/armor.rgb",
+      "bytes": 1616
+    },
+    {
+      "family": "bases",
+      "key": "prism-ark/enemy/turret",
+      "x": 866,
+      "y": 1277,
+      "width": 40,
+      "height": 11,
+      "pivot": [
+        -82,
+        -29
+      ],
+      "rgb": "rgb/bases/prism-ark/enemy/turret.rgb",
+      "bytes": 880
+    },
+    {
+      "family": "bases",
+      "key": "prism-ark/enemy/missile",
+      "x": 996,
+      "y": 1271,
+      "width": 49,
+      "height": 19,
+      "pivot": [
+        -20,
+        -23
+      ],
+      "rgb": "rgb/bases/prism-ark/enemy/missile.rgb",
+      "bytes": 1862
+    },
+    {
+      "family": "bases",
+      "key": "prism-ark/enemy/main",
+      "x": 1241,
+      "y": 1270,
+      "width": 59,
+      "height": 18,
+      "pivot": [
+        -73,
+        -22
+      ],
+      "rgb": "rgb/bases/prism-ark/enemy/main.rgb",
+      "bytes": 2124
+    },
+    {
+      "family": "bases",
+      "key": "prism-ark/enemy/hangar",
+      "x": 1387,
+      "y": 1290,
+      "width": 19,
+      "height": 16,
+      "pivot": [
+        -27,
+        -42
+      ],
+      "rgb": "rgb/bases/prism-ark/enemy/hangar.rgb",
+      "bytes": 608
+    },
+    {
+      "family": "bases",
+      "key": "prism-ark/enemy/shield",
+      "x": 38,
+      "y": 1380,
+      "width": 7,
+      "height": 11,
+      "pivot": [
+        -22,
+        -20
+      ],
+      "rgb": "rgb/bases/prism-ark/enemy/shield.rgb",
+      "bytes": 154
+    },
+    {
+      "family": "bases",
+      "key": "prism-ark/enemy/reactor",
+      "x": 214,
+      "y": 1395,
+      "width": 12,
+      "height": 13,
+      "pivot": [
+        -6,
+        -35
+      ],
+      "rgb": "rgb/bases/prism-ark/enemy/reactor.rgb",
+      "bytes": 312
+    },
+    {
+      "family": "bases",
+      "key": "prism-ark/enemy/capacitor",
+      "x": 404,
+      "y": 1389,
+      "width": 12,
+      "height": 10,
+      "pivot": [
+        -4,
+        -29
+      ],
+      "rgb": "rgb/bases/prism-ark/enemy/capacitor.rgb",
+      "bytes": 240
+    },
+    {
+      "family": "bases",
+      "key": "prism-ark/enemy/singularity",
+      "x": 704,
+      "y": 1377,
+      "width": 17,
+      "height": 18,
+      "pivot": [
+        -112,
+        -17
+      ],
+      "rgb": "rgb/bases/prism-ark/enemy/singularity.rgb",
+      "bytes": 612
+    },
+    {
+      "family": "bases",
+      "key": "orbit-ring/ally/hull",
+      "x": 809,
+      "y": 1369,
+      "width": 94,
+      "height": 66,
+      "pivot": [
+        -25,
+        -9
+      ],
+      "rgb": "rgb/bases/orbit-ring/ally/hull.rgb",
+      "bytes": 12408
+    },
+    {
+      "family": "bases",
+      "key": "orbit-ring/ally/armor",
+      "x": 998,
+      "y": 1402,
+      "width": 94,
+      "height": 16,
+      "pivot": [
+        -22,
+        -42
+      ],
+      "rgb": "rgb/bases/orbit-ring/ally/armor.rgb",
+      "bytes": 3008
+    },
+    {
+      "family": "bases",
+      "key": "orbit-ring/ally/turret",
+      "x": 1251,
+      "y": 1386,
+      "width": 40,
+      "height": 11,
+      "pivot": [
+        -83,
+        -26
+      ],
+      "rgb": "rgb/bases/orbit-ring/ally/turret.rgb",
+      "bytes": 880
+    },
+    {
+      "family": "bases",
+      "key": "orbit-ring/ally/missile",
+      "x": 1380,
+      "y": 1383,
+      "width": 49,
+      "height": 19,
+      "pivot": [
+        -20,
+        -23
+      ],
+      "rgb": "rgb/bases/orbit-ring/ally/missile.rgb",
+      "bytes": 1862
+    },
+    {
+      "family": "bases",
+      "key": "orbit-ring/ally/main",
+      "x": 84,
+      "y": 1491,
+      "width": 59,
+      "height": 18,
+      "pivot": [
+        -68,
+        -19
+      ],
+      "rgb": "rgb/bases/orbit-ring/ally/main.rgb",
+      "bytes": 2124
+    },
+    {
+      "family": "bases",
+      "key": "orbit-ring/ally/hangar",
+      "x": 233,
+      "y": 1517,
+      "width": 19,
+      "height": 16,
+      "pivot": [
+        -25,
+        -45
+      ],
+      "rgb": "rgb/bases/orbit-ring/ally/hangar.rgb",
+      "bytes": 608
+    },
+    {
+      "family": "bases",
+      "key": "orbit-ring/ally/shield",
+      "x": 423,
+      "y": 1500,
+      "width": 7,
+      "height": 11,
+      "pivot": [
+        -23,
+        -28
+      ],
+      "rgb": "rgb/bases/orbit-ring/ally/shield.rgb",
+      "bytes": 154
+    },
+    {
+      "family": "bases",
+      "key": "orbit-ring/ally/reactor",
+      "x": 611,
+      "y": 1505,
+      "width": 12,
+      "height": 13,
+      "pivot": [
+        -19,
+        -33
+      ],
+      "rgb": "rgb/bases/orbit-ring/ally/reactor.rgb",
+      "bytes": 312
+    },
+    {
+      "family": "bases",
+      "key": "orbit-ring/ally/capacitor",
+      "x": 801,
+      "y": 1499,
+      "width": 12,
+      "height": 10,
+      "pivot": [
+        -17,
+        -27
+      ],
+      "rgb": "rgb/bases/orbit-ring/ally/capacitor.rgb",
+      "bytes": 240
+    },
+    {
+      "family": "bases",
+      "key": "orbit-ring/ally/singularity",
+      "x": 1083,
+      "y": 1486,
+      "width": 17,
+      "height": 18,
+      "pivot": [
+        -107,
+        -14
+      ],
+      "rgb": "rgb/bases/orbit-ring/ally/singularity.rgb",
+      "bytes": 612
+    },
+    {
+      "family": "bases",
+      "key": "orbit-ring/enemy/hull",
+      "x": 1193,
+      "y": 1481,
+      "width": 94,
+      "height": 66,
+      "pivot": [
+        -25,
+        -9
+      ],
+      "rgb": "rgb/bases/orbit-ring/enemy/hull.rgb",
+      "bytes": 12408
+    },
+    {
+      "family": "bases",
+      "key": "orbit-ring/enemy/armor",
+      "x": 1382,
+      "y": 1514,
+      "width": 94,
+      "height": 16,
+      "pivot": [
+        -22,
+        -42
+      ],
+      "rgb": "rgb/bases/orbit-ring/enemy/armor.rgb",
+      "bytes": 3008
+    },
+    {
+      "family": "bases",
+      "key": "orbit-ring/enemy/turret",
+      "x": 99,
+      "y": 1610,
+      "width": 40,
+      "height": 11,
+      "pivot": [
+        -83,
+        -26
+      ],
+      "rgb": "rgb/bases/orbit-ring/enemy/turret.rgb",
+      "bytes": 880
+    },
+    {
+      "family": "bases",
+      "key": "orbit-ring/enemy/missile",
+      "x": 228,
+      "y": 1607,
+      "width": 49,
+      "height": 19,
+      "pivot": [
+        -20,
+        -23
+      ],
+      "rgb": "rgb/bases/orbit-ring/enemy/missile.rgb",
+      "bytes": 1862
+    },
+    {
+      "family": "bases",
+      "key": "orbit-ring/enemy/main",
+      "x": 468,
+      "y": 1603,
+      "width": 59,
+      "height": 18,
+      "pivot": [
+        -68,
+        -19
+      ],
+      "rgb": "rgb/bases/orbit-ring/enemy/main.rgb",
+      "bytes": 2124
+    },
+    {
+      "family": "bases",
+      "key": "orbit-ring/enemy/hangar",
+      "x": 617,
+      "y": 1629,
+      "width": 19,
+      "height": 16,
+      "pivot": [
+        -25,
+        -45
+      ],
+      "rgb": "rgb/bases/orbit-ring/enemy/hangar.rgb",
+      "bytes": 608
+    },
+    {
+      "family": "bases",
+      "key": "orbit-ring/enemy/shield",
+      "x": 807,
+      "y": 1612,
+      "width": 7,
+      "height": 11,
+      "pivot": [
+        -23,
+        -28
+      ],
+      "rgb": "rgb/bases/orbit-ring/enemy/shield.rgb",
+      "bytes": 154
+    },
+    {
+      "family": "bases",
+      "key": "orbit-ring/enemy/reactor",
+      "x": 995,
+      "y": 1617,
+      "width": 12,
+      "height": 13,
+      "pivot": [
+        -19,
+        -33
+      ],
+      "rgb": "rgb/bases/orbit-ring/enemy/reactor.rgb",
+      "bytes": 312
+    },
+    {
+      "family": "bases",
+      "key": "orbit-ring/enemy/capacitor",
+      "x": 1185,
+      "y": 1611,
+      "width": 12,
+      "height": 10,
+      "pivot": [
+        -17,
+        -27
+      ],
+      "rgb": "rgb/bases/orbit-ring/enemy/capacitor.rgb",
+      "bytes": 240
+    },
+    {
+      "family": "bases",
+      "key": "orbit-ring/enemy/singularity",
+      "x": 1467,
+      "y": 1598,
+      "width": 17,
+      "height": 18,
+      "pivot": [
+        -107,
+        -14
+      ],
+      "rgb": "rgb/bases/orbit-ring/enemy/singularity.rgb",
+      "bytes": 612
+    },
+    {
+      "family": "bases",
+      "key": "verdant-root/ally/hull",
+      "x": 39,
+      "y": 1705,
+      "width": 98,
+      "height": 66,
+      "pivot": [
+        -23,
+        -9
+      ],
+      "rgb": "rgb/bases/verdant-root/ally/hull.rgb",
+      "bytes": 12936
+    },
+    {
+      "family": "bases",
+      "key": "verdant-root/ally/armor",
+      "x": 230,
+      "y": 1744,
+      "width": 99,
+      "height": 11,
+      "pivot": [
+        -22,
+        -48
+      ],
+      "rgb": "rgb/bases/verdant-root/ally/armor.rgb",
+      "bytes": 2178
+    },
+    {
+      "family": "bases",
+      "key": "verdant-root/ally/turret",
+      "x": 483,
+      "y": 1722,
+      "width": 40,
+      "height": 11,
+      "pivot": [
+        -83,
+        -26
+      ],
+      "rgb": "rgb/bases/verdant-root/ally/turret.rgb",
+      "bytes": 880
+    },
+    {
+      "family": "bases",
+      "key": "verdant-root/ally/missile",
+      "x": 612,
+      "y": 1719,
+      "width": 49,
+      "height": 19,
+      "pivot": [
+        -20,
+        -23
+      ],
+      "rgb": "rgb/bases/verdant-root/ally/missile.rgb",
+      "bytes": 1862
+    },
+    {
+      "family": "bases",
+      "key": "verdant-root/ally/main",
+      "x": 852,
+      "y": 1720,
+      "width": 59,
+      "height": 18,
+      "pivot": [
+        -68,
+        -24
+      ],
+      "rgb": "rgb/bases/verdant-root/ally/main.rgb",
+      "bytes": 2124
+    },
+    {
+      "family": "bases",
+      "key": "verdant-root/ally/hangar",
+      "x": 1001,
+      "y": 1741,
+      "width": 19,
+      "height": 16,
+      "pivot": [
+        -25,
+        -45
+      ],
+      "rgb": "rgb/bases/verdant-root/ally/hangar.rgb",
+      "bytes": 608
+    },
+    {
+      "family": "bases",
+      "key": "verdant-root/ally/shield",
+      "x": 1190,
+      "y": 1708,
+      "width": 7,
+      "height": 11,
+      "pivot": [
+        -22,
+        -12
+      ],
+      "rgb": "rgb/bases/verdant-root/ally/shield.rgb",
+      "bytes": 154
+    },
+    {
+      "family": "bases",
+      "key": "verdant-root/ally/reactor",
+      "x": 1378,
+      "y": 1725,
+      "width": 12,
+      "height": 13,
+      "pivot": [
+        -18,
+        -29
+      ],
+      "rgb": "rgb/bases/verdant-root/ally/reactor.rgb",
+      "bytes": 312
+    },
+    {
+      "family": "bases",
+      "key": "verdant-root/ally/capacitor",
+      "x": 32,
+      "y": 1831,
+      "width": 12,
+      "height": 10,
+      "pivot": [
+        -16,
+        -23
+      ],
+      "rgb": "rgb/bases/verdant-root/ally/capacitor.rgb",
+      "bytes": 240
+    },
+    {
+      "family": "bases",
+      "key": "verdant-root/ally/singularity",
+      "x": 315,
+      "y": 1827,
+      "width": 17,
+      "height": 18,
+      "pivot": [
+        -107,
+        -19
+      ],
+      "rgb": "rgb/bases/verdant-root/ally/singularity.rgb",
+      "bytes": 612
+    },
+    {
+      "family": "bases",
+      "key": "verdant-root/enemy/hull",
+      "x": 423,
+      "y": 1817,
+      "width": 98,
+      "height": 66,
+      "pivot": [
+        -23,
+        -9
+      ],
+      "rgb": "rgb/bases/verdant-root/enemy/hull.rgb",
+      "bytes": 12936
+    },
+    {
+      "family": "bases",
+      "key": "verdant-root/enemy/armor",
+      "x": 614,
+      "y": 1856,
+      "width": 99,
+      "height": 11,
+      "pivot": [
+        -22,
+        -48
+      ],
+      "rgb": "rgb/bases/verdant-root/enemy/armor.rgb",
+      "bytes": 2178
+    },
+    {
+      "family": "bases",
+      "key": "verdant-root/enemy/turret",
+      "x": 867,
+      "y": 1834,
+      "width": 40,
+      "height": 11,
+      "pivot": [
+        -83,
+        -26
+      ],
+      "rgb": "rgb/bases/verdant-root/enemy/turret.rgb",
+      "bytes": 880
+    },
+    {
+      "family": "bases",
+      "key": "verdant-root/enemy/missile",
+      "x": 996,
+      "y": 1831,
+      "width": 49,
+      "height": 19,
+      "pivot": [
+        -20,
+        -23
+      ],
+      "rgb": "rgb/bases/verdant-root/enemy/missile.rgb",
+      "bytes": 1862
+    },
+    {
+      "family": "bases",
+      "key": "verdant-root/enemy/main",
+      "x": 1236,
+      "y": 1832,
+      "width": 59,
+      "height": 18,
+      "pivot": [
+        -68,
+        -24
+      ],
+      "rgb": "rgb/bases/verdant-root/enemy/main.rgb",
+      "bytes": 2124
+    },
+    {
+      "family": "bases",
+      "key": "verdant-root/enemy/hangar",
+      "x": 1385,
+      "y": 1853,
+      "width": 19,
+      "height": 16,
+      "pivot": [
+        -25,
+        -45
+      ],
+      "rgb": "rgb/bases/verdant-root/enemy/hangar.rgb",
+      "bytes": 608
+    },
+    {
+      "family": "bases",
+      "key": "verdant-root/enemy/shield",
+      "x": 38,
+      "y": 1932,
+      "width": 7,
+      "height": 11,
+      "pivot": [
+        -22,
+        -12
+      ],
+      "rgb": "rgb/bases/verdant-root/enemy/shield.rgb",
+      "bytes": 154
+    },
+    {
+      "family": "bases",
+      "key": "verdant-root/enemy/reactor",
+      "x": 226,
+      "y": 1949,
+      "width": 12,
+      "height": 13,
+      "pivot": [
+        -18,
+        -29
+      ],
+      "rgb": "rgb/bases/verdant-root/enemy/reactor.rgb",
+      "bytes": 312
+    },
+    {
+      "family": "bases",
+      "key": "verdant-root/enemy/capacitor",
+      "x": 416,
+      "y": 1943,
+      "width": 12,
+      "height": 10,
+      "pivot": [
+        -16,
+        -23
+      ],
+      "rgb": "rgb/bases/verdant-root/enemy/capacitor.rgb",
+      "bytes": 240
+    },
+    {
+      "family": "bases",
+      "key": "verdant-root/enemy/singularity",
+      "x": 699,
+      "y": 1939,
+      "width": 17,
+      "height": 18,
+      "pivot": [
+        -107,
+        -19
+      ],
+      "rgb": "rgb/bases/verdant-root/enemy/singularity.rgb",
+      "bytes": 612
+    },
+    {
+      "family": "bases",
+      "key": "tidal/ally/hull",
+      "x": 799,
+      "y": 1931,
+      "width": 114,
+      "height": 64,
+      "pivot": [
+        -15,
+        -11
+      ],
+      "rgb": "rgb/bases/tidal/ally/hull.rgb",
+      "bytes": 14592
+    },
+    {
+      "family": "bases",
+      "key": "tidal/ally/armor",
+      "x": 995,
+      "y": 1968,
+      "width": 101,
+      "height": 8,
+      "pivot": [
+        -19,
+        -48
+      ],
+      "rgb": "rgb/bases/tidal/ally/armor.rgb",
+      "bytes": 1616
+    },
+    {
+      "family": "bases",
+      "key": "tidal/ally/turret",
+      "x": 1251,
+      "y": 1950,
+      "width": 40,
+      "height": 11,
+      "pivot": [
+        -83,
+        -30
+      ],
+      "rgb": "rgb/bases/tidal/ally/turret.rgb",
+      "bytes": 880
+    },
+    {
+      "family": "bases",
+      "key": "tidal/ally/missile",
+      "x": 1380,
+      "y": 1943,
+      "width": 49,
+      "height": 19,
+      "pivot": [
+        -20,
+        -23
+      ],
+      "rgb": "rgb/bases/tidal/ally/missile.rgb",
+      "bytes": 1862
+    },
+    {
+      "family": "bases",
+      "key": "tidal/ally/main",
+      "x": 89,
+      "y": 2056,
+      "width": 59,
+      "height": 18,
+      "pivot": [
+        -73,
+        -24
+      ],
+      "rgb": "rgb/bases/tidal/ally/main.rgb",
+      "bytes": 2124
+    },
+    {
+      "family": "bases",
+      "key": "tidal/ally/hangar",
+      "x": 233,
+      "y": 2077,
+      "width": 19,
+      "height": 16,
+      "pivot": [
+        -25,
+        -45
+      ],
+      "rgb": "rgb/bases/tidal/ally/hangar.rgb",
+      "bytes": 608
+    },
+    {
+      "family": "bases",
+      "key": "tidal/ally/shield",
+      "x": 416,
+      "y": 2057,
+      "width": 7,
+      "height": 11,
+      "pivot": [
+        -16,
+        -25
+      ],
+      "rgb": "rgb/bases/tidal/ally/shield.rgb",
+      "bytes": 154
+    },
+    {
+      "family": "bases",
+      "key": "tidal/ally/reactor",
+      "x": 601,
+      "y": 2067,
+      "width": 12,
+      "height": 13,
+      "pivot": [
+        -9,
+        -35
+      ],
+      "rgb": "rgb/bases/tidal/ally/reactor.rgb",
+      "bytes": 312
+    },
+    {
+      "family": "bases",
+      "key": "tidal/ally/capacitor",
+      "x": 791,
+      "y": 2061,
+      "width": 12,
+      "height": 10,
+      "pivot": [
+        -7,
+        -29
+      ],
+      "rgb": "rgb/bases/tidal/ally/capacitor.rgb",
+      "bytes": 240
+    },
+    {
+      "family": "bases",
+      "key": "tidal/ally/singularity",
+      "x": 1088,
+      "y": 2051,
+      "width": 17,
+      "height": 18,
+      "pivot": [
+        -112,
+        -19
+      ],
+      "rgb": "rgb/bases/tidal/ally/singularity.rgb",
+      "bytes": 612
+    },
+    {
+      "family": "bases",
+      "key": "tidal/enemy/hull",
+      "x": 1183,
+      "y": 2043,
+      "width": 114,
+      "height": 64,
+      "pivot": [
+        -15,
+        -11
+      ],
+      "rgb": "rgb/bases/tidal/enemy/hull.rgb",
+      "bytes": 14592
+    },
+    {
+      "family": "bases",
+      "key": "tidal/enemy/armor",
+      "x": 1379,
+      "y": 2080,
+      "width": 101,
+      "height": 8,
+      "pivot": [
+        -19,
+        -48
+      ],
+      "rgb": "rgb/bases/tidal/enemy/armor.rgb",
+      "bytes": 1616
+    },
+    {
+      "family": "bases",
+      "key": "tidal/enemy/turret",
+      "x": 99,
+      "y": 2174,
+      "width": 40,
+      "height": 11,
+      "pivot": [
+        -83,
+        -30
+      ],
+      "rgb": "rgb/bases/tidal/enemy/turret.rgb",
+      "bytes": 880
+    },
+    {
+      "family": "bases",
+      "key": "tidal/enemy/missile",
+      "x": 228,
+      "y": 2167,
+      "width": 49,
+      "height": 19,
+      "pivot": [
+        -20,
+        -23
+      ],
+      "rgb": "rgb/bases/tidal/enemy/missile.rgb",
+      "bytes": 1862
+    },
+    {
+      "family": "bases",
+      "key": "tidal/enemy/main",
+      "x": 473,
+      "y": 2168,
+      "width": 59,
+      "height": 18,
+      "pivot": [
+        -73,
+        -24
+      ],
+      "rgb": "rgb/bases/tidal/enemy/main.rgb",
+      "bytes": 2124
+    },
+    {
+      "family": "bases",
+      "key": "tidal/enemy/hangar",
+      "x": 617,
+      "y": 2189,
+      "width": 19,
+      "height": 16,
+      "pivot": [
+        -25,
+        -45
+      ],
+      "rgb": "rgb/bases/tidal/enemy/hangar.rgb",
+      "bytes": 608
+    },
+    {
+      "family": "bases",
+      "key": "tidal/enemy/shield",
+      "x": 800,
+      "y": 2169,
+      "width": 7,
+      "height": 11,
+      "pivot": [
+        -16,
+        -25
+      ],
+      "rgb": "rgb/bases/tidal/enemy/shield.rgb",
+      "bytes": 154
+    },
+    {
+      "family": "bases",
+      "key": "tidal/enemy/reactor",
+      "x": 985,
+      "y": 2179,
+      "width": 12,
+      "height": 13,
+      "pivot": [
+        -9,
+        -35
+      ],
+      "rgb": "rgb/bases/tidal/enemy/reactor.rgb",
+      "bytes": 312
+    },
+    {
+      "family": "bases",
+      "key": "tidal/enemy/capacitor",
+      "x": 1175,
+      "y": 2173,
+      "width": 12,
+      "height": 10,
+      "pivot": [
+        -7,
+        -29
+      ],
+      "rgb": "rgb/bases/tidal/enemy/capacitor.rgb",
+      "bytes": 240
+    },
+    {
+      "family": "bases",
+      "key": "tidal/enemy/singularity",
+      "x": 1472,
+      "y": 2163,
+      "width": 17,
+      "height": 18,
+      "pivot": [
+        -112,
+        -19
+      ],
+      "rgb": "rgb/bases/tidal/enemy/singularity.rgb",
+      "bytes": 612
+    },
+    {
+      "family": "bases",
+      "key": "iron-rail/ally/hull",
+      "x": 21,
+      "y": 2265,
+      "width": 134,
+      "height": 66,
+      "pivot": [
+        -5,
+        -9
+      ],
+      "rgb": "rgb/bases/iron-rail/ally/hull.rgb",
+      "bytes": 17688
+    },
+    {
+      "family": "bases",
+      "key": "iron-rail/ally/armor",
+      "x": 227,
+      "y": 2304,
+      "width": 101,
+      "height": 8,
+      "pivot": [
+        -19,
+        -48
+      ],
+      "rgb": "rgb/bases/iron-rail/ally/armor.rgb",
+      "bytes": 1616
+    },
+    {
+      "family": "bases",
+      "key": "iron-rail/ally/turret",
+      "x": 483,
+      "y": 2282,
+      "width": 40,
+      "height": 11,
+      "pivot": [
+        -83,
+        -26
+      ],
+      "rgb": "rgb/bases/iron-rail/ally/turret.rgb",
+      "bytes": 880
+    },
+    {
+      "family": "bases",
+      "key": "iron-rail/ally/missile",
+      "x": 612,
+      "y": 2282,
+      "width": 49,
+      "height": 19,
+      "pivot": [
+        -20,
+        -26
+      ],
+      "rgb": "rgb/bases/iron-rail/ally/missile.rgb",
+      "bytes": 1862
+    },
+    {
+      "family": "bases",
+      "key": "iron-rail/ally/main",
+      "x": 854,
+      "y": 2279,
+      "width": 59,
+      "height": 18,
+      "pivot": [
+        -70,
+        -23
+      ],
+      "rgb": "rgb/bases/iron-rail/ally/main.rgb",
+      "bytes": 2124
+    },
+    {
+      "family": "bases",
+      "key": "iron-rail/ally/hangar",
+      "x": 1001,
+      "y": 2301,
+      "width": 19,
+      "height": 16,
+      "pivot": [
+        -25,
+        -45
+      ],
+      "rgb": "rgb/bases/iron-rail/ally/hangar.rgb",
+      "bytes": 608
+    },
+    {
+      "family": "bases",
+      "key": "iron-rail/ally/shield",
+      "x": 1183,
+      "y": 2289,
+      "width": 7,
+      "height": 11,
+      "pivot": [
+        -15,
+        -33
+      ],
+      "rgb": "rgb/bases/iron-rail/ally/shield.rgb",
+      "bytes": 154
+    },
+    {
+      "family": "bases",
+      "key": "iron-rail/ally/reactor",
+      "x": 1366,
+      "y": 2291,
+      "width": 12,
+      "height": 13,
+      "pivot": [
+        -6,
+        -35
+      ],
+      "rgb": "rgb/bases/iron-rail/ally/reactor.rgb",
+      "bytes": 312
+    },
+    {
+      "family": "bases",
+      "key": "iron-rail/ally/capacitor",
+      "x": 20,
+      "y": 2397,
+      "width": 12,
+      "height": 10,
+      "pivot": [
+        -4,
+        -29
+      ],
+      "rgb": "rgb/bases/iron-rail/ally/capacitor.rgb",
+      "bytes": 240
+    },
+    {
+      "family": "bases",
+      "key": "iron-rail/ally/singularity",
+      "x": 317,
+      "y": 2386,
+      "width": 17,
+      "height": 18,
+      "pivot": [
+        -109,
+        -18
+      ],
+      "rgb": "rgb/bases/iron-rail/ally/singularity.rgb",
+      "bytes": 612
+    },
+    {
+      "family": "bases",
+      "key": "iron-rail/enemy/hull",
+      "x": 405,
+      "y": 2377,
+      "width": 134,
+      "height": 66,
+      "pivot": [
+        -5,
+        -9
+      ],
+      "rgb": "rgb/bases/iron-rail/enemy/hull.rgb",
+      "bytes": 17688
+    },
+    {
+      "family": "bases",
+      "key": "iron-rail/enemy/armor",
+      "x": 611,
+      "y": 2416,
+      "width": 101,
+      "height": 8,
+      "pivot": [
+        -19,
+        -48
+      ],
+      "rgb": "rgb/bases/iron-rail/enemy/armor.rgb",
+      "bytes": 1616
+    },
+    {
+      "family": "bases",
+      "key": "iron-rail/enemy/turret",
+      "x": 867,
+      "y": 2394,
+      "width": 40,
+      "height": 11,
+      "pivot": [
+        -83,
+        -26
+      ],
+      "rgb": "rgb/bases/iron-rail/enemy/turret.rgb",
+      "bytes": 880
+    },
+    {
+      "family": "bases",
+      "key": "iron-rail/enemy/missile",
+      "x": 996,
+      "y": 2394,
+      "width": 49,
+      "height": 19,
+      "pivot": [
+        -20,
+        -26
+      ],
+      "rgb": "rgb/bases/iron-rail/enemy/missile.rgb",
+      "bytes": 1862
+    },
+    {
+      "family": "bases",
+      "key": "iron-rail/enemy/main",
+      "x": 1238,
+      "y": 2391,
+      "width": 59,
+      "height": 18,
+      "pivot": [
+        -70,
+        -23
+      ],
+      "rgb": "rgb/bases/iron-rail/enemy/main.rgb",
+      "bytes": 2124
+    },
+    {
+      "family": "bases",
+      "key": "iron-rail/enemy/hangar",
+      "x": 1385,
+      "y": 2413,
+      "width": 19,
+      "height": 16,
+      "pivot": [
+        -25,
+        -45
+      ],
+      "rgb": "rgb/bases/iron-rail/enemy/hangar.rgb",
+      "bytes": 608
+    },
+    {
+      "family": "bases",
+      "key": "iron-rail/enemy/shield",
+      "x": 31,
+      "y": 2513,
+      "width": 7,
+      "height": 11,
+      "pivot": [
+        -15,
+        -33
+      ],
+      "rgb": "rgb/bases/iron-rail/enemy/shield.rgb",
+      "bytes": 154
+    },
+    {
+      "family": "bases",
+      "key": "iron-rail/enemy/reactor",
+      "x": 214,
+      "y": 2515,
+      "width": 12,
+      "height": 13,
+      "pivot": [
+        -6,
+        -35
+      ],
+      "rgb": "rgb/bases/iron-rail/enemy/reactor.rgb",
+      "bytes": 312
+    },
+    {
+      "family": "bases",
+      "key": "iron-rail/enemy/capacitor",
+      "x": 404,
+      "y": 2509,
+      "width": 12,
+      "height": 10,
+      "pivot": [
+        -4,
+        -29
+      ],
+      "rgb": "rgb/bases/iron-rail/enemy/capacitor.rgb",
+      "bytes": 240
+    },
+    {
+      "family": "bases",
+      "key": "iron-rail/enemy/singularity",
+      "x": 701,
+      "y": 2498,
+      "width": 17,
+      "height": 18,
+      "pivot": [
+        -109,
+        -18
+      ],
+      "rgb": "rgb/bases/iron-rail/enemy/singularity.rgb",
+      "bytes": 612
+    },
+    {
+      "family": "bases",
+      "key": "null-crescent/ally/hull",
+      "x": 807,
+      "y": 2489,
+      "width": 98,
+      "height": 66,
+      "pivot": [
+        -23,
+        -9
+      ],
+      "rgb": "rgb/bases/null-crescent/ally/hull.rgb",
+      "bytes": 12936
+    },
+    {
+      "family": "bases",
+      "key": "null-crescent/ally/armor",
+      "x": 996,
+      "y": 2525,
+      "width": 99,
+      "height": 11,
+      "pivot": [
+        -20,
+        -45
+      ],
+      "rgb": "rgb/bases/null-crescent/ally/armor.rgb",
+      "bytes": 2178
+    },
+    {
+      "family": "bases",
+      "key": "null-crescent/ally/turret",
+      "x": 1252,
+      "y": 2507,
+      "width": 40,
+      "height": 11,
+      "pivot": [
+        -84,
+        -27
+      ],
+      "rgb": "rgb/bases/null-crescent/ally/turret.rgb",
+      "bytes": 880
+    },
+    {
+      "family": "bases",
+      "key": "null-crescent/ally/missile",
+      "x": 1381,
+      "y": 2503,
+      "width": 49,
+      "height": 19,
+      "pivot": [
+        -21,
+        -23
+      ],
+      "rgb": "rgb/bases/null-crescent/ally/missile.rgb",
+      "bytes": 1862
+    },
+    {
+      "family": "bases",
+      "key": "null-crescent/ally/main",
+      "x": 86,
+      "y": 2614,
+      "width": 59,
+      "height": 18,
+      "pivot": [
+        -70,
+        -22
+      ],
+      "rgb": "rgb/bases/null-crescent/ally/main.rgb",
+      "bytes": 2124
+    },
+    {
+      "family": "bases",
+      "key": "null-crescent/ally/hangar",
+      "x": 233,
+      "y": 2637,
+      "width": 19,
+      "height": 16,
+      "pivot": [
+        -25,
+        -45
+      ],
+      "rgb": "rgb/bases/null-crescent/ally/hangar.rgb",
+      "bytes": 608
+    },
+    {
+      "family": "bases",
+      "key": "null-crescent/ally/shield",
+      "x": 424,
+      "y": 2610,
+      "width": 7,
+      "height": 11,
+      "pivot": [
+        -24,
+        -18
+      ],
+      "rgb": "rgb/bases/null-crescent/ally/shield.rgb",
+      "bytes": 154
+    },
+    {
+      "family": "bases",
+      "key": "null-crescent/ally/reactor",
+      "x": 609,
+      "y": 2625,
+      "width": 12,
+      "height": 13,
+      "pivot": [
+        -17,
+        -33
+      ],
+      "rgb": "rgb/bases/null-crescent/ally/reactor.rgb",
+      "bytes": 312
+    },
+    {
+      "family": "bases",
+      "key": "null-crescent/ally/capacitor",
+      "x": 799,
+      "y": 2619,
+      "width": 12,
+      "height": 10,
+      "pivot": [
+        -15,
+        -27
+      ],
+      "rgb": "rgb/bases/null-crescent/ally/capacitor.rgb",
+      "bytes": 240
+    },
+    {
+      "family": "bases",
+      "key": "null-crescent/ally/singularity",
+      "x": 1085,
+      "y": 2609,
+      "width": 17,
+      "height": 18,
+      "pivot": [
+        -109,
+        -17
+      ],
+      "rgb": "rgb/bases/null-crescent/ally/singularity.rgb",
+      "bytes": 612
+    },
+    {
+      "family": "bases",
+      "key": "null-crescent/enemy/hull",
+      "x": 1191,
+      "y": 2601,
+      "width": 98,
+      "height": 66,
+      "pivot": [
+        -23,
+        -9
+      ],
+      "rgb": "rgb/bases/null-crescent/enemy/hull.rgb",
+      "bytes": 12936
+    },
+    {
+      "family": "bases",
+      "key": "null-crescent/enemy/armor",
+      "x": 1380,
+      "y": 2637,
+      "width": 99,
+      "height": 11,
+      "pivot": [
+        -20,
+        -45
+      ],
+      "rgb": "rgb/bases/null-crescent/enemy/armor.rgb",
+      "bytes": 2178
+    },
+    {
+      "family": "bases",
+      "key": "null-crescent/enemy/turret",
+      "x": 100,
+      "y": 2731,
+      "width": 40,
+      "height": 11,
+      "pivot": [
+        -84,
+        -27
+      ],
+      "rgb": "rgb/bases/null-crescent/enemy/turret.rgb",
+      "bytes": 880
+    },
+    {
+      "family": "bases",
+      "key": "null-crescent/enemy/missile",
+      "x": 229,
+      "y": 2727,
+      "width": 49,
+      "height": 19,
+      "pivot": [
+        -21,
+        -23
+      ],
+      "rgb": "rgb/bases/null-crescent/enemy/missile.rgb",
+      "bytes": 1862
+    },
+    {
+      "family": "bases",
+      "key": "null-crescent/enemy/main",
+      "x": 470,
+      "y": 2726,
+      "width": 59,
+      "height": 18,
+      "pivot": [
+        -70,
+        -22
+      ],
+      "rgb": "rgb/bases/null-crescent/enemy/main.rgb",
+      "bytes": 2124
+    },
+    {
+      "family": "bases",
+      "key": "null-crescent/enemy/hangar",
+      "x": 617,
+      "y": 2749,
+      "width": 19,
+      "height": 16,
+      "pivot": [
+        -25,
+        -45
+      ],
+      "rgb": "rgb/bases/null-crescent/enemy/hangar.rgb",
+      "bytes": 608
+    },
+    {
+      "family": "bases",
+      "key": "null-crescent/enemy/shield",
+      "x": 808,
+      "y": 2722,
+      "width": 7,
+      "height": 11,
+      "pivot": [
+        -24,
+        -18
+      ],
+      "rgb": "rgb/bases/null-crescent/enemy/shield.rgb",
+      "bytes": 154
+    },
+    {
+      "family": "bases",
+      "key": "null-crescent/enemy/reactor",
+      "x": 993,
+      "y": 2737,
+      "width": 12,
+      "height": 13,
+      "pivot": [
+        -17,
+        -33
+      ],
+      "rgb": "rgb/bases/null-crescent/enemy/reactor.rgb",
+      "bytes": 312
+    },
+    {
+      "family": "bases",
+      "key": "null-crescent/enemy/capacitor",
+      "x": 1183,
+      "y": 2731,
+      "width": 12,
+      "height": 10,
+      "pivot": [
+        -15,
+        -27
+      ],
+      "rgb": "rgb/bases/null-crescent/enemy/capacitor.rgb",
+      "bytes": 240
+    },
+    {
+      "family": "bases",
+      "key": "null-crescent/enemy/singularity",
+      "x": 1469,
+      "y": 2721,
+      "width": 17,
+      "height": 18,
+      "pivot": [
+        -109,
+        -17
+      ],
+      "rgb": "rgb/bases/null-crescent/enemy/singularity.rgb",
+      "bytes": 612
+    }
+  ],
+  "totalBytes": 743784
+}

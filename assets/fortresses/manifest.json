@@ -1,0 +1,922 @@
+[
+  {
+    "key": "bastion",
+    "name": "バスティオン陸上司令艦",
+    "mobility": "tracks",
+    "accent": "#88e6ff",
+    "tech": "native",
+    "bounds": [
+      18,
+      9,
+      125,
+      74
+    ],
+    "width": 144,
+    "height": 80,
+    "sheet": "bastion/hull.png",
+    "rgb": "bastion/hull.rgb",
+    "sha256": "9456cae6f1c5b298122361d494647a088f4f8d1fdcfb42912992f90b1ceb1f9b",
+    "sockets": {
+      "turret": [
+        94,
+        43
+      ],
+      "main": [
+        103,
+        40
+      ],
+      "missile": [
+        26,
+        41
+      ],
+      "reactor": [
+        18,
+        50
+      ],
+      "shield": [
+        25,
+        37
+      ],
+      "hangar": [
+        35,
+        60
+      ],
+      "armor": [
+        [
+          24,
+          52
+        ],
+        [
+          42,
+          52
+        ],
+        [
+          60,
+          52
+        ],
+        [
+          78,
+          52
+        ],
+        [
+          96,
+          52
+        ],
+        [
+          114,
+          52
+        ]
+      ]
+    },
+    "levels": [
+      {
+        "level": 0,
+        "name": "標準車体"
+      },
+      {
+        "level": 1,
+        "name": "装甲強化"
+      },
+      {
+        "level": 2,
+        "name": "支援武装"
+      },
+      {
+        "level": 3,
+        "name": "戦略改装"
+      },
+      {
+        "level": 4,
+        "name": "最終戦略改造"
+      }
+    ]
+  },
+  {
+    "key": "dune",
+    "name": "デューン砂海走行艦",
+    "mobility": "wheels",
+    "accent": "#e8c588",
+    "tech": "native",
+    "bounds": [
+      14,
+      12,
+      129,
+      74
+    ],
+    "width": 144,
+    "height": 80,
+    "sheet": "dune/hull.png",
+    "rgb": "dune/hull.rgb",
+    "sha256": "93ca8c82e181e6a1848bc6729a865b4666765b4c34e96f0cf3f735094f2c2371",
+    "sockets": {
+      "turret": [
+        94,
+        34
+      ],
+      "main": [
+        97,
+        27
+      ],
+      "missile": [
+        26,
+        41
+      ],
+      "reactor": [
+        15,
+        47
+      ],
+      "shield": [
+        20,
+        27
+      ],
+      "hangar": [
+        35,
+        60
+      ],
+      "armor": [
+        [
+          24,
+          52
+        ],
+        [
+          42,
+          52
+        ],
+        [
+          60,
+          52
+        ],
+        [
+          78,
+          52
+        ],
+        [
+          96,
+          52
+        ],
+        [
+          110,
+          50
+        ]
+      ]
+    },
+    "levels": [
+      {
+        "level": 0,
+        "name": "標準車体"
+      },
+      {
+        "level": 1,
+        "name": "装甲強化"
+      },
+      {
+        "level": 2,
+        "name": "支援武装"
+      },
+      {
+        "level": 3,
+        "name": "戦略改装"
+      },
+      {
+        "level": 4,
+        "name": "最終戦略改造"
+      }
+    ]
+  },
+  {
+    "key": "boreal",
+    "name": "ボレアル極地砕氷艦",
+    "mobility": "tracks",
+    "accent": "#b1e5f8",
+    "tech": "native",
+    "bounds": [
+      7,
+      9,
+      136,
+      74
+    ],
+    "width": 144,
+    "height": 80,
+    "sheet": "boreal/hull.png",
+    "rgb": "boreal/hull.rgb",
+    "sha256": "4c54a37b4a6ec7abfa86e90c1b31046dfe3cf820db6cd70701e9e5139ae4f36d",
+    "sockets": {
+      "turret": [
+        94,
+        40
+      ],
+      "main": [
+        100,
+        35
+      ],
+      "missile": [
+        26,
+        41
+      ],
+      "reactor": [
+        12,
+        47
+      ],
+      "shield": [
+        20,
+        24
+      ],
+      "hangar": [
+        35,
+        60
+      ],
+      "armor": [
+        [
+          24,
+          52
+        ],
+        [
+          42,
+          52
+        ],
+        [
+          60,
+          52
+        ],
+        [
+          78,
+          52
+        ],
+        [
+          96,
+          52
+        ],
+        [
+          114,
+          52
+        ]
+      ]
+    },
+    "levels": [
+      {
+        "level": 0,
+        "name": "標準車体"
+      },
+      {
+        "level": 1,
+        "name": "装甲強化"
+      },
+      {
+        "level": 2,
+        "name": "支援武装"
+      },
+      {
+        "level": 3,
+        "name": "戦略改装"
+      },
+      {
+        "level": 4,
+        "name": "最終戦略改造"
+      }
+    ]
+  },
+  {
+    "key": "caldera",
+    "name": "カルデラ火山掘削艦",
+    "mobility": "drill",
+    "accent": "#fb947d",
+    "tech": "native",
+    "bounds": [
+      7,
+      9,
+      136,
+      74
+    ],
+    "width": 144,
+    "height": 80,
+    "sheet": "caldera/hull.png",
+    "rgb": "caldera/hull.rgb",
+    "sha256": "e25392b9cd5d8a89b1b651394f81b6183563e57c883e9dfa11d3fcdf96b49213",
+    "sockets": {
+      "turret": [
+        94,
+        34
+      ],
+      "main": [
+        97,
+        29
+      ],
+      "missile": [
+        26,
+        41
+      ],
+      "reactor": [
+        12,
+        47
+      ],
+      "shield": [
+        18,
+        24
+      ],
+      "hangar": [
+        35,
+        60
+      ],
+      "armor": [
+        [
+          24,
+          52
+        ],
+        [
+          42,
+          52
+        ],
+        [
+          60,
+          52
+        ],
+        [
+          78,
+          52
+        ],
+        [
+          96,
+          52
+        ],
+        [
+          114,
+          52
+        ]
+      ]
+    },
+    "levels": [
+      {
+        "level": 0,
+        "name": "標準車体"
+      },
+      {
+        "level": 1,
+        "name": "装甲強化"
+      },
+      {
+        "level": 2,
+        "name": "支援武装"
+      },
+      {
+        "level": 3,
+        "name": "戦略改装"
+      },
+      {
+        "level": 4,
+        "name": "最終戦略改造"
+      }
+    ]
+  },
+  {
+    "key": "prism-ark",
+    "name": "光晶アーク浮遊母艦",
+    "mobility": "hover",
+    "accent": "#b1f5ff",
+    "tech": "prism",
+    "bounds": [
+      11,
+      9,
+      131,
+      74
+    ],
+    "width": 144,
+    "height": 80,
+    "sheet": "prism-ark/hull.png",
+    "rgb": "prism-ark/hull.rgb",
+    "sha256": "682171c570dfc4098f660c9afb3acf34e429f6251a97f5feb9c9420520f824f1",
+    "sockets": {
+      "turret": [
+        93,
+        37
+      ],
+      "main": [
+        100,
+        31
+      ],
+      "missile": [
+        26,
+        41
+      ],
+      "reactor": [
+        12,
+        47
+      ],
+      "shield": [
+        25,
+        31
+      ],
+      "hangar": [
+        37,
+        57
+      ],
+      "armor": [
+        [
+          24,
+          52
+        ],
+        [
+          42,
+          52
+        ],
+        [
+          60,
+          52
+        ],
+        [
+          78,
+          52
+        ],
+        [
+          96,
+          52
+        ],
+        [
+          114,
+          52
+        ]
+      ]
+    },
+    "levels": [
+      {
+        "level": 0,
+        "name": "標準車体"
+      },
+      {
+        "level": 1,
+        "name": "装甲強化"
+      },
+      {
+        "level": 2,
+        "name": "支援武装"
+      },
+      {
+        "level": 3,
+        "name": "戦略改装"
+      },
+      {
+        "level": 4,
+        "name": "最終戦略改造"
+      }
+    ]
+  },
+  {
+    "key": "orbit-ring",
+    "name": "環星リング重力艦",
+    "mobility": "rings",
+    "accent": "#ffd18d",
+    "tech": "orbit",
+    "bounds": [
+      25,
+      12,
+      118,
+      74
+    ],
+    "width": 144,
+    "height": 80,
+    "sheet": "orbit-ring/hull.png",
+    "rgb": "orbit-ring/hull.rgb",
+    "sha256": "ed2474edbb5abb059f9b283bd2b724134cbf018b4ead2d30f5918b4ba113b5fc",
+    "sockets": {
+      "turret": [
+        94,
+        34
+      ],
+      "main": [
+        95,
+        28
+      ],
+      "missile": [
+        26,
+        41
+      ],
+      "reactor": [
+        25,
+        45
+      ],
+      "shield": [
+        26,
+        39
+      ],
+      "hangar": [
+        35,
+        60
+      ],
+      "armor": [
+        [
+          27,
+          46
+        ],
+        [
+          42,
+          53
+        ],
+        [
+          60,
+          52
+        ],
+        [
+          78,
+          52
+        ],
+        [
+          96,
+          54
+        ],
+        [
+          110,
+          46
+        ]
+      ]
+    },
+    "levels": [
+      {
+        "level": 0,
+        "name": "標準車体"
+      },
+      {
+        "level": 1,
+        "name": "装甲強化"
+      },
+      {
+        "level": 2,
+        "name": "支援武装"
+      },
+      {
+        "level": 3,
+        "name": "戦略改装"
+      },
+      {
+        "level": 4,
+        "name": "最終戦略改造"
+      }
+    ]
+  },
+  {
+    "key": "verdant-root",
+    "name": "翠脈ルート多脚母艦",
+    "mobility": "legs",
+    "accent": "#a6efb8",
+    "tech": "verdant",
+    "bounds": [
+      23,
+      9,
+      120,
+      74
+    ],
+    "width": 144,
+    "height": 80,
+    "sheet": "verdant-root/hull.png",
+    "rgb": "verdant-root/hull.rgb",
+    "sha256": "f9d1cfffac5201dde1b8b2979cbc8e0fc1f904f94560a6bc84352f6d0fa1ee07",
+    "sockets": {
+      "turret": [
+        94,
+        34
+      ],
+      "main": [
+        95,
+        33
+      ],
+      "missile": [
+        26,
+        41
+      ],
+      "reactor": [
+        24,
+        41
+      ],
+      "shield": [
+        25,
+        23
+      ],
+      "hangar": [
+        35,
+        60
+      ],
+      "armor": [
+        [
+          27,
+          55
+        ],
+        [
+          42,
+          52
+        ],
+        [
+          60,
+          52
+        ],
+        [
+          78,
+          52
+        ],
+        [
+          96,
+          52
+        ],
+        [
+          115,
+          52
+        ]
+      ]
+    },
+    "levels": [
+      {
+        "level": 0,
+        "name": "標準車体"
+      },
+      {
+        "level": 1,
+        "name": "装甲強化"
+      },
+      {
+        "level": 2,
+        "name": "支援武装"
+      },
+      {
+        "level": 3,
+        "name": "戦略改装"
+      },
+      {
+        "level": 4,
+        "name": "最終戦略改造"
+      }
+    ]
+  },
+  {
+    "key": "tidal",
+    "name": "タイダル水陸両用艦",
+    "mobility": "pontoons",
+    "accent": "#a1dfda",
+    "tech": "native",
+    "bounds": [
+      15,
+      12,
+      128,
+      74
+    ],
+    "width": 144,
+    "height": 80,
+    "sheet": "tidal/hull.png",
+    "rgb": "tidal/hull.rgb",
+    "sha256": "d1fcc39d8c1e9d3306779552e609119d40b2459541632ddb1a0dda27c51848d3",
+    "sockets": {
+      "turret": [
+        94,
+        38
+      ],
+      "main": [
+        100,
+        33
+      ],
+      "missile": [
+        26,
+        41
+      ],
+      "reactor": [
+        15,
+        47
+      ],
+      "shield": [
+        19,
+        36
+      ],
+      "hangar": [
+        35,
+        60
+      ],
+      "armor": [
+        [
+          24,
+          52
+        ],
+        [
+          42,
+          52
+        ],
+        [
+          60,
+          52
+        ],
+        [
+          78,
+          52
+        ],
+        [
+          96,
+          52
+        ],
+        [
+          114,
+          52
+        ]
+      ]
+    },
+    "levels": [
+      {
+        "level": 0,
+        "name": "標準車体"
+      },
+      {
+        "level": 1,
+        "name": "装甲強化"
+      },
+      {
+        "level": 2,
+        "name": "支援武装"
+      },
+      {
+        "level": 3,
+        "name": "戦略改装"
+      },
+      {
+        "level": 4,
+        "name": "最終戦略改造"
+      }
+    ]
+  },
+  {
+    "key": "iron-rail",
+    "name": "アイアンレール攻城列車",
+    "mobility": "train",
+    "accent": "#ffc18b",
+    "tech": "native",
+    "bounds": [
+      5,
+      11,
+      138,
+      74
+    ],
+    "width": 144,
+    "height": 80,
+    "sheet": "iron-rail/hull.png",
+    "rgb": "iron-rail/hull.rgb",
+    "sha256": "20a3e30b4d96d2e466a56daf4a5d343571db1ad8b3313bef49e2c7779f75b9fe",
+    "sockets": {
+      "turret": [
+        94,
+        34
+      ],
+      "main": [
+        97,
+        32
+      ],
+      "missile": [
+        26,
+        44
+      ],
+      "reactor": [
+        12,
+        47
+      ],
+      "shield": [
+        18,
+        44
+      ],
+      "hangar": [
+        35,
+        60
+      ],
+      "armor": [
+        [
+          24,
+          52
+        ],
+        [
+          42,
+          52
+        ],
+        [
+          60,
+          52
+        ],
+        [
+          78,
+          52
+        ],
+        [
+          96,
+          52
+        ],
+        [
+          114,
+          52
+        ]
+      ]
+    },
+    "levels": [
+      {
+        "level": 0,
+        "name": "標準車体"
+      },
+      {
+        "level": 1,
+        "name": "装甲強化"
+      },
+      {
+        "level": 2,
+        "name": "支援武装"
+      },
+      {
+        "level": 3,
+        "name": "戦略改装"
+      },
+      {
+        "level": 4,
+        "name": "最終戦略改造"
+      }
+    ]
+  },
+  {
+    "key": "null-crescent",
+    "name": "虚環クレセント反重力艦",
+    "mobility": "hover",
+    "accent": "#f5a6ee",
+    "tech": "orbit",
+    "bounds": [
+      23,
+      9,
+      120,
+      74
+    ],
+    "width": 144,
+    "height": 80,
+    "sheet": "null-crescent/hull.png",
+    "rgb": "null-crescent/hull.rgb",
+    "sha256": "960966aa7de5165c1c36f8fab41a645b8fc2ef06289f9fd85e43a94658f93634",
+    "sockets": {
+      "turret": [
+        95,
+        35
+      ],
+      "main": [
+        97,
+        31
+      ],
+      "missile": [
+        27,
+        41
+      ],
+      "reactor": [
+        23,
+        45
+      ],
+      "shield": [
+        27,
+        29
+      ],
+      "hangar": [
+        35,
+        60
+      ],
+      "armor": [
+        [
+          25,
+          52
+        ],
+        [
+          42,
+          52
+        ],
+        [
+          60,
+          52
+        ],
+        [
+          78,
+          52
+        ],
+        [
+          96,
+          51
+        ],
+        [
+          113,
+          49
+        ]
+      ]
+    },
+    "levels": [
+      {
+        "level": 0,
+        "name": "標準車体"
+      },
+      {
+        "level": 1,
+        "name": "装甲強化"
+      },
+      {
+        "level": 2,
+        "name": "支援武装"
+      },
+      {
+        "level": 3,
+        "name": "戦略改装"
+      },
+      {
+        "level": 4,
+        "name": "最終戦略改造"
+      }
+    ]
+  }
+]

@@ -1,0 +1,99 @@
+#include <M5Unified.h>
+#include <esp_arduino_version.h>
+#include "../runtime/Combat.h"
+#include "../runtime/Progression.h"
+#include "Storage.h"
+#include "SaveStore.h"
+#include "AudioBank.h"
+#include "Renderer.h"
+static_assert(ESP_ARDUINO_VERSION_MAJOR==3&&ESP_ARDUINO_VERSION_MINOR==3&&ESP_ARDUINO_VERSION_PATCH==13,"ChaosHead requires Arduino-ESP32 3.3.13");
+namespace {
+using namespace chaos;
+device::Storage storage;device::SaveStore saveStore;device::AudioBank audio(storage);M5Canvas canvas(&M5.Display);device::Renderer renderer(storage,canvas);Combat battle;SaveData save;
+enum class Screen:uint8_t{Hangar,Deck,Equipment,Battle,Diagnostics};Screen screen=Screen::Hangar;
+uint16_t selectedStage=1,friendly[200]{};size_t friendlyCount=0,rosterPage=0,slot=0,deckPage=0;int factionFilter=-1;BaseAbility selectedAbility=BaseAbility::Artillery;
+bool ready=false,practice=false,diagOverlay=false;float camera=0;uint32_t lastFrame=0,lastFrameAt=0,workUs=0,loadMs=0,manualCameraUntil=0,imageReadsAtBattle=0;float frameMs=33.f;char banner[64]="";
+constexpr size_t kDeckPages=(kDeckSize+3)/4;
+const char*attackName[]={"Beam","MG","Sword","Ram","Missile","Rail","Finisher"};const char*baseNames[]={"ART","SHLD","SALVO","PART","B-H"};
+void message(const char*s){snprintf(banner,sizeof banner,"%s",s);}
+void text(int x,int y,const char*s,uint16_t color=0xffff,int size=1){canvas.setTextColor(color);canvas.setTextSize(size);canvas.setTextDatum(middle_center);canvas.drawString(s,x,y);}
+void button(int x,int y,int w,int h,const char*label,uint16_t color=0x2946){canvas.fillRoundRect(x,y,w,h,4,color);text(x+w/2,y+h/2,label);}
+bool inside(int x,int y,int bx,int by,int w,int h){return x>=bx&&x<bx+w&&y>=by&&y<by+h;}
+void persist(){if(!saveStore.store(save))message("SAVE FAILED / ORIGINAL PRESERVED");}
+uint8_t effectiveAttack(size_t i){int n=unitIndex(save.deck[i]);return n<0?0:save.weapon[i]==255?kUnits[n].attack:save.weapon[i];}
+void prepareHangar(){audio.stop();storage.images.clear();storage.prepareFortress(save.fortress,save.baseLevel,0);screen=Screen::Hangar;}
+void filtered(){friendlyCount=0;for(size_t i=0;i<kCatalogCount;i++)if(!kUnits[i].side&&(factionFilter<0||kUnits[i].faction==factionFilter))friendly[friendlyCount++]=i;if(rosterPage>=(friendlyCount+3)/4)rosterPage=0;}
+void prepareRoster(){storage.images.clear();for(size_t i=0;i<4;i++){size_t j=rosterPage*4+i;if(j<friendlyCount){auto&d=kUnits[friendly[j]];storage.prepareUnit(d.key,d.attack,0);}}}
+void enterDeck(){audio.stop();screen=Screen::Deck;filtered();prepareRoster();}
+void startBattle(bool training){
+ audio.stop();storage.images.clear();canvas.fillScreen(0x0843);text(160,106,"Loading stage assets...");text(160,127,"NO IMAGE SD READS IN BATTLE",0x9cf3);canvas.pushSprite(0,0);uint32_t start=millis();
+ practice=training;uint16_t stageId=training?5:selectedStage;auto c=storage.stage(stageId);SaveData session=save;if(training){session.baseLevel=4;session.fortressLevels[session.fortress]=4;for(size_t i=0;i<kDeckSize;i++)session.armor[i]=session.frame[i]=session.weaponLevel[i]=3;sealSave(session);}
+ storage.prepare(session,c);audio.prepare(c.faction);storage.images.lock(true);if(!battle.start(session,c,millis()|1)){message("INVALID STAGE / DECK");prepareHangar();return;}if(training)battle.energy=9999;
+ loadMs=millis()-start;imageReadsAtBattle=storage.images.readCount;camera=0;deckPage=0;selectedAbility=BaseAbility::Artillery;screen=Screen::Battle;banner[0]=0;lastFrame=lastFrameAt=millis();frameMs=33;
+}
+void effects(){Event e;while(battle.popEvent(e)){
+ int n=unitIndex(e.key);bool organic=n>=0&&kUnits[n].organic;
+ if(e.type==EventType::Attack){const char*machine[]={"beam_fire","machinegun_burst","sword_swing","ram_impact","missile_launch","rail_fire","ultimate_fire"};const char*animal[]={"organic_beam","organic_spore","organic_claw","organic_ram","organic_acid","organic_roar","organic_ultimate_fire"};audio.play(organic?animal[e.attack]:machine[e.attack]);}
+ else if(e.type==EventType::Hit||e.type==EventType::Death){audio.play(e.type==EventType::Death?(organic?"organic_destroy":"unit_destroy"):(organic?"organic_hit":"unit_hit"));if(e.type==EventType::Death&&e.value)audio.play("boss_destroy",true);int count=e.type==EventType::Death?(e.value?16:8):3;for(auto&p:battle.particles)if(!p.life){p={e.x,140,float(random(-24,25)),float(random(-30,2)),uint16_t(organic?0xafea:0xfd20),uint16_t(e.type==EventType::Death?700:250)};if(!--count)break;}}
+ else if(e.type==EventType::Boss){audio.boss();audio.play("boss_enter",true);}
+ else if(e.type==EventType::BossPhase)audio.play("boss_phase",true);
+ else if(e.type==EventType::Victory)audio.play("victory",true);
+ else if(e.type==EventType::Defeat)audio.play("defeat",true);
+ else if(e.type==EventType::Charge)audio.play(battle.ability==BaseAbility::Blackhole?"blackhole_charge":battle.ability==BaseAbility::Particle?"particle_charge":"ultimate_charge",true);
+ else if(e.type==EventType::Fire)audio.play(battle.ability==BaseAbility::Shield?"shield_on":battle.ability==BaseAbility::Artillery?"base_artillery":battle.ability==BaseAbility::Blackhole?"blackhole_fire":battle.ability==BaseAbility::Particle?"particle_fire":"ultimate_fire",true);
+ else if(e.type==EventType::UltimateImpact)audio.play(battle.ability==BaseAbility::Blackhole?"blackhole_impact":battle.ability==BaseAbility::Particle?"particle_impact":"ultimate_impact",true);
+ }}
+void diagnostics(int y=36){char b[80];snprintf(b,sizeof b,"FPS %.1f  interval %.1f ms",1000.f/(frameMs?frameMs:1),double(frameMs));text(160,y,b,0x07ff);snprintf(b,sizeof b,"work %lu us / load %lu ms",(unsigned long)workUs,(unsigned long)loadMs);text(160,y+16,b);snprintf(b,sizeof b,"PSRAM free %lu KiB",(unsigned long)(heap_caps_get_free_size(MALLOC_CAP_SPIRAM)/1024));text(160,y+32,b);snprintf(b,sizeof b,"ART %u/%u KiB / %u items",unsigned(storage.images.used()/1024),unsigned(storage.images.budget()/1024),unsigned(storage.images.count()));text(160,y+48,b);snprintf(b,sizeof b,"SFX %u KiB / %u loaded",unsigned(audio.memory()/1024),unsigned(audio.loadedSounds));text(160,y+64,b);snprintf(b,sizeof b,"image SD %lu / blocked %lu",(unsigned long)(storage.images.readCount-imageReadsAtBattle),(unsigned long)storage.images.rejectedBattleReads);text(160,y+80,b);snprintf(b,sizeof b,"audio gaps %lu / errors %lu",(unsigned long)audio.queueGaps,(unsigned long)audio.readErrors);text(160,y+96,b);text(160,y+112,storage.status,0xffe0);}
+void drawBattle(){
+ renderer.background(battle.stage.background,int(camera));canvas.setClipRect(0,25,320,140);renderer.fortress(battle.settings.fortress,battle.settings.baseLevel,0,-int(camera));renderer.fortress(battle.stage.fortress,battle.stage.fortressLevel,1,1056-int(camera));
+ for(const auto&u:battle.units)renderer.unit(u,int(camera),battle.settings.technology[battle.settings.activeTech]?battle.settings.activeTech+1:0);
+ for(const auto&p:battle.projectiles)if(p.used)canvas.fillCircle(int(p.x-camera),128,2,0xfd20);
+ for(const auto&p:battle.particles)if(p.life)canvas.fillCircle(int(p.x-camera),int(p.y),p.life>400?2:1,p.color);
+ renderer.ability(battle,int(camera));if(battle.shieldMs)canvas.drawEllipse(142-int(camera),125,8,25,0x07ff);canvas.clearClipRect();
+ canvas.fillRect(0,0,320,25,0x0843);char b[80];snprintf(b,sizeof b,"S%03d E%d U%u%s",battle.stage.id,battle.energy,unsigned(battle.activeCount()),practice?" TRAIN":"");text(160,8,b);text(307,8,"D",diagOverlay?0xffe0:0x9cf3);
+ canvas.fillRect(8,18,145,5,0x4208);canvas.fillRect(8,18,int(145*battle.ownHp/battle.ownMaxHp),5,0x07e0);canvas.fillRect(167,18,145,5,0x4208);canvas.fillRect(167,18,int(145*battle.enemyHp/battle.stage.baseHp),5,0xf800);
+ button(2,166,74,25,"ENERGY");button(80,166,74,25,battle.autoMode?"AUTO ON":"AUTO OFF");button(158,166,60,25,baseNames[uint8_t(selectedAbility)],battle.abilityCooldown?0x2104:0x0350);button(220,166,24,25,">");button(248,166,70,25,"HANGAR");
+ button(0,195,24,43,"<");button(296,195,24,43,">");for(size_t i=0;i<4;i++){size_t index=deckPage*4+i;int x=26+i*68;if(index>=kDeckSize){canvas.fillRect(x,195,66,43,0x1082);continue;}int n=unitIndex(save.deck[index]);if(n<0)continue;snprintf(b,sizeof b,"%02u:%02u",kUnits[n].faction,kUnits[n].id);button(x,195,66,43,"",battle.deckCooldown[index]?0x2104:0x0350);text(x+33,204,b);snprintf(b,sizeof b,"%s $%u",attackName[effectiveAttack(index)],kUnits[n].cost);text(x+33,220,b);}
+ if(diagOverlay){canvas.fillRect(12,28,296,132,0x1082);diagnostics(37);}
+ if(banner[0]&&!diagOverlay)text(160,158,banner,0xffe0);
+ if(battle.done){canvas.fillRoundRect(53,65,214,90,6,0x1082);text(160,85,battle.won?"VICTORY":"DEFEAT",battle.won?0x07e0:0xf986,2);snprintf(b,sizeof b,"CR %d%s",save.credits,practice?" (NO REWARD)":"");text(160,109,b);button(92,124,136,25,"CONTINUE");}
+}
+void draw(){canvas.fillScreen(0x0843);char b[96];
+ if(screen==Screen::Battle){drawBattle();return;}
+ if(screen==Screen::Diagnostics){text(160,14,"CORES3 / ARDUINO 3.3.13");diagnostics();button(80,206,160,28,"BACK");return;}
+ if(screen==Screen::Hangar){text(160,12,"CHAOS HEAD",0x07ff,2);snprintf(b,sizeof b,"STAGE %u / %u   CR %d",selectedStage,save.unlocked,save.credits);text(160,31,b);button(8,42,62,26,"PREV");button(80,42,160,26,"BATTLE");button(250,42,62,26,"NEXT");snprintf(b,sizeof b,"FORTRESS %02u  LV %u/4",save.fortress+1,save.baseLevel);text(160,77,b,0xbdf7);renderer.fortress(save.fortress,save.baseLevel,0,88,147);button(8,94,30,40,"<");button(282,94,30,40,">");snprintf(b,sizeof b,"BASE + / %d",upgradePrice(save,0));button(8,152,148,32,b);button(164,152,148,32,"DECK / 10");button(8,192,96,32,"EQUIP");button(112,192,96,32,"DIAG");button(216,192,96,32,"PRACTICE");if(banner[0])text(160,234,banner,0xffe0);return;}
+ snprintf(b,sizeof b,"%s SLOT %02u / 10",screen==Screen::Deck?"DECK":"UPGRADE",unsigned(slot+1));text(160,10,b,0x07ff);button(8,27,56,26,"BACK");button(70,27,30,26,"<");button(106,27,30,26,">");
+ if(screen==Screen::Deck){snprintf(b,sizeof b,"FILTER %s",factionFilter<0?"ALL":kFactions[factionFilter]);button(142,27,170,26,b);for(size_t i=0;i<4;i++){size_t j=rosterPage*4+i;if(j>=friendlyCount)break;const auto&d=kUnits[friendly[j]];int x=8+i*78;canvas.fillRoundRect(x,63,70,91,3,save.deck[slot]==d.key?0x146a:0x2946);snprintf(b,sizeof b,"%02u:%02u",d.faction,d.id);text(x+35,72,b);Fighter preview;preview.used=true;preview.catalogIndex=friendly[j];preview.x=x+35;preview.attack=d.attack;preview.animation.elapsed=millis()%1000;renderer.unit(preview,0,0,138);text(x+35,146,attackName[d.attack]);}snprintf(b,sizeof b,"SET %02u:%02u  |  %u choices",save.deck[slot]>>8,save.deck[slot]&255,unsigned(friendlyCount));text(160,165,b);button(8,180,40,28,"<");snprintf(b,sizeof b,"PAGE %u / %u",unsigned(rosterPage+1),unsigned((friendlyCount+3)/4));text(160,194,b);button(272,180,40,28,">");button(80,214,160,22,"EQUIPMENT");if(banner[0])text(160,238,banner,0xffe0);return;}
+ snprintf(b,sizeof b,"CR %d / WEAPON %s",save.credits,attackName[effectiveAttack(slot)]);button(8,65,304,32,b);const char*names[]={"WPN","ARM","FRAME"};for(int i=0;i<3;i++){uint8_t lv=i==0?save.weaponLevel[slot]:i==1?save.armor[slot]:save.frame[slot];snprintf(b,sizeof b,"%s LV%u",names[i],lv);button(8+i*104,110,96,42,b);snprintf(b,sizeof b,"%d CR",upgradePrice(save,i+1,slot));text(56+i*104,145,b,0x07ff);}const char*tech[]={"PRISM","ORBIT","VERDANT"};for(int i=0;i<3;i++){snprintf(b,sizeof b,"%s %u",tech[i],save.technology[i]);button(8+i*104,165,96,33,b);snprintf(b,sizeof b,"%d",upgradePrice(save,i+4));text(56+i*104,204,b,0x9cf3);}snprintf(b,sizeof b,"ACTIVE TECH: %s",tech[save.activeTech]);button(8,216,304,22,b);if(banner[0])text(160,102,banner,0xffe0);
+}
+void touch(int x,int y){
+ if(screen==Screen::Diagnostics){if(y>=205)prepareHangar();return;}
+ if(screen==Screen::Hangar){if(y>=42&&y<68){if(x<75)selectedStage=selectedStage>1?selectedStage-1:1;else if(x>245)selectedStage=selectedStage<save.unlocked?selectedStage+1:save.unlocked;else startBattle(false);}else if(y>=94&&y<134&&(x<40||x>280)){setFortress(save,(save.fortress+(x<40?9:1))%10);persist();prepareHangar();}else if(y>=152&&y<184){if(x<160){if(upgrade(save,0)){persist();prepareHangar();message("FORTRESS UPGRADED");}else message("NOT ENOUGH CR / MAX LEVEL");}else enterDeck();}else if(y>=192&&y<224){if(x<108)screen=Screen::Equipment;else if(x<212)screen=Screen::Diagnostics;else startBattle(true);}return;}
+ if(screen==Screen::Deck||screen==Screen::Equipment){if(y>=27&&y<53){if(x<65){prepareHangar();return;}if(x<140){slot=(slot+(x<104?9:1))%kDeckSize;if(screen==Screen::Deck)prepareRoster();return;}if(screen==Screen::Deck){static constexpr int filters[]={-1,0,3,4,5,6};int n=0;while(n<6&&filters[n]!=factionFilter)n++;factionFilter=filters[(n+1)%6];rosterPage=0;filtered();prepareRoster();}return;}
+  if(screen==Screen::Deck){if(y>=63&&y<154&&x>=8){size_t choice=(x-8)/78+rosterPage*4;if(choice<friendlyCount){if(setDeckSlot(save,slot,kUnits[friendly[choice]].key)){persist();message("DECK SAVED");}else message("ALREADY IN ANOTHER SLOT");}}else if(y>=180&&y<208&&(x<50||x>270)){size_t pages=(friendlyCount+3)/4;rosterPage=(rosterPage+(x<50?pages-1:1))%pages;prepareRoster();}else if(y>=214)screen=Screen::Equipment;return;}
+  if(y>=65&&y<97){uint8_t a=save.weapon[slot];setWeapon(save,slot,a==255?0:a==6?255:a+1);persist();}
+  else if(y>=110&&y<152){int i=(x-8)/104;if(x>=8&&i>=0&&i<3){if(upgrade(save,i+1,slot)){persist();message("PART UPGRADED");}else message("NOT ENOUGH CR / MAX LEVEL");}}
+  else if(y>=165&&y<198){int i=(x-8)/104;if(x>=8&&i>=0&&i<3){if(upgrade(save,i+4)){persist();message("TECHNOLOGY EXCHANGED");}else message("NOT ENOUGH CR / MAX LEVEL");}}
+  else if(y>=216){save.activeTech=(save.activeTech+1)%3;persist();}return;
+ }
+ if(battle.done){if(inside(x,y,92,124,136,25)){selectedStage=clampi(battle.stage.id+(battle.won?1:0),1,save.unlocked);prepareHangar();}return;}
+ if(y<16&&x>290){diagOverlay=!diagOverlay;return;}
+ if(y>=166&&y<191){if(x<78){if(!battle.boost())message("ENERGY BOOST UNAVAILABLE");}else if(x<156)battle.autoMode=!battle.autoMode;else if(x<220){if(!battle.activate(selectedAbility))message("WEAPON NOT READY / LOW ENERGY");else banner[0]=0;}else if(x<246){int max=battle.settings.baseLevel>=4?5:battle.settings.baseLevel>=2?2:1;selectedAbility=BaseAbility((uint8_t(selectedAbility)+1)%max);}else prepareHangar();return;}
+ if(y>=195){if(x<25)deckPage=(deckPage+kDeckPages-1)%kDeckPages;else if(x>=296)deckPage=(deckPage+1)%kDeckPages;else{size_t i=(x-26)/68+deckPage*4;if(i<kDeckSize&&!battle.deploy(i))message("DEPLOYMENT NOT READY");else banner[0]=0;}return;}
+ if(y>=25&&y<160){if(x<40)camera=clampf(camera-100,0,880);else if(x>280)camera=clampf(camera+100,0,880);manualCameraUntil=millis()+2500;}
+}
+}
+void runtimeSetup(){
+ auto cfg=M5.config();M5.begin(cfg);Serial.begin(115200);M5.Display.setRotation(0);if(M5.Display.width()!=320||M5.Display.height()!=240)M5.Display.setRotation(1);canvas.setColorDepth(16);canvas.setPsram(true);canvas.setSwapBytes(false);
+ if(!canvas.createSprite(320,240)){M5.Display.fillScreen(0);M5.Display.setCursor(5,30);M5.Display.print("Framebuffer allocation failed");return;}
+ save=saveStore.load();selectedStage=save.unlocked;storage.begin();prepareHangar();if(saveStore.migrated)message("LEGACY SAVE PRESERVED");else if(saveStore.recovered)message("SAVE BACKUP RECOVERED");ready=true;lastFrame=lastFrameAt=millis();Serial.printf("ChaosHead Arduino %s / PSRAM %u / %s\n",ESP_ARDUINO_VERSION_STR,unsigned(ESP.getPsramSize()),storage.status);
+}
+void runtimeLoop(){
+ if(!ready){delay(100);return;}M5.update();auto detail=M5.Touch.getDetail();if(detail.wasPressed())touch(detail.x,detail.y);
+ uint32_t now=millis();if(now-lastFrame<33){if(screen==Screen::Battle)audio.update();delay(1);return;}uint32_t dt=now-lastFrame;lastFrame=now;frameMs=(frameMs*7+(now-lastFrameAt))/8.f;lastFrameAt=now;uint32_t start=micros();
+ if(screen==Screen::Battle){if(!battle.done){battle.update(dt);effects();if(!practice&&battle.claimReward(save))persist();}else battle.update(dt);
+  if(M5.Imu.update()){auto data=M5.Imu.getImuData();if(fabsf(data.accel.x)>.18f){camera=clampf(camera+data.accel.x*18,0,880);manualCameraUntil=now+1200;}}
+  if(now>manualCameraUntil&&!battle.done){float front=145;for(const auto&u:battle.units)if(u.used&&!u.side&&u.animation.state!=AnimState::Death)front=maximum(front,u.x);float desired=clampf(front-170,0,880);camera+=(desired-camera)*.12f;}
+ }
+ draw();canvas.pushSprite(0,0);if(screen==Screen::Battle)audio.update();workUs=micros()-start;
+}
