@@ -1,52 +1,60 @@
 {
  "lines": 120,
- "voices": 4,
- "missing_voice": 116,
- "voice_ms": 54757,
+ "voices": 15,
+ "missing_voice": 105,
+ "voice_ms": 133735,
  "bgm": {
-  "v1:enemy-iron/battle": {
-   "v1": true
+  "battle_enemy-iron": {
+   "bytes": 598844,
+   "ms": 73833
   },
-  "v1:enemy-iron/boss": {
-   "v1": true
+  "boss_machine": {
+   "bytes": 638268,
+   "ms": 78688
   },
-  "v1:enemy-swarm/battle": {
-   "v1": true
+  "battle_enemy-swarm": {
+   "bytes": 598588,
+   "ms": 73810
   },
-  "v1:enemy-swarm/boss": {
-   "v1": true
+  "boss_swarm": {
+   "bytes": 659260,
+   "ms": 81301
   },
   "battle_wildlife": {
    "bytes": 626492,
    "ms": 77248
   },
-  "v1:wildlife/boss": {
-   "v1": true
+  "boss_beast": {
+   "bytes": 666684,
+   "ms": 82211
   },
-  "v1:enemy-abyss/battle": {
-   "v1": true
+  "battle_enemy-abyss": {
+   "bytes": 603964,
+   "ms": 74482
   },
-  "v1:enemy-abyss/boss": {
-   "v1": true
+  "boss_deep": {
+   "bytes": 679740,
+   "ms": 83809
   },
   "battle_human-enemy": {
    "bytes": 608572,
    "ms": 75036
   },
-  "v1:human-enemy/boss": {
-   "v1": true
+  "boss_human": {
+   "bytes": 670780,
+   "ms": 82697
   },
-  "v1:enemy-crystal/battle": {
-   "v1": true
+  "battle_enemy-crystal": {
+   "bytes": 613692,
+   "ms": 75665
   },
-  "v1:enemy-crystal/boss": {
-   "v1": true
+  "boss_crystal": {
+   "bytes": 668988,
+   "ms": 82492
   },
-  "v1:enemy-null/battle": {
-   "v1": true
-  },
-  "v1:enemy-null/boss": {
-   "v1": true
+  "battle_enemy-null": {
+   "bytes": 596028,
+   "ms": 73490
   },
   "title_call": {
    "bytes": 377916,
@@ -60,8 +68,9 @@
    "bytes": 444732,
    "ms": 54845
   },
-  "v1:human-ally/awakening": {
-   "v1": true
+  "victory": {
+   "bytes": 365884,
+   "ms": 45126
   },
   "talk_daily": {
    "bytes": 527164,
