@@ -24,6 +24,8 @@ def compose(v1, v2):
         for s in v2.get(kind, []):
             if s['key'] in idx:
                 idx[s['key']].update(ogg=s['ogg'], duration=s['duration'])
+            else:  # v2 で足した音（物語専用など）も key で鳴らせるようにする
+                cat[kind].append({'key': s['key'], 'name': s.get('note') or s['key'], 'ogg': s['ogg'], 'duration': s['duration'], 'loop': False})
     cat['scenes'] = {t['scene']: {'key': t['key'], 'name': t.get('sceneName', t['scene']), 'ogg': t['ogg'], 'duration': t['duration'], 'loop': t.get('loop', True), 'group': t.get('group')} for t in v2.get('bgm', [])}
     cat['voices'] = v2.get('voices')
     return cat

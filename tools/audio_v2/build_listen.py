@@ -44,15 +44,15 @@ const seamBtn=(a,dur)=>el('button',{textContent:'継ぎ目を聞く',onclick:()=
 const lookup=(list,key)=>(list||[]).find(e=>e.key===key);
 function oldBox(items){const d=el('div',{className:'old'},el('div',{className:'lbl',textContent:'旧'}));if(!items.length)d.append(el('div',{className:'none',textContent:'旧: なし（新しい場面）'}));for(const o of items)d.append(el('div',{className:'meta',textContent:o.name||o.key}),player(o));return d}
 function newBox(t,loop){const d=el('div',{className:'new'},el('div',{className:'lbl',textContent:'新'}));const a=player(t);d.append(a);if(loop)d.append(seamBtn(a,t.duration));return d}
-function info(t){const d=el('div',{},el('div',{className:'nm',textContent:t.sceneName||t.name||t.key}),el('div',{className:'meta',textContent:`長さ ${fmt(t.duration)} / LUFS ${t.lufs??'-'} / TP ${t.truePeak??'-'} / ループ ${t.loop?'あり':'なし'}${t.bpm?' / BPM '+t.bpm:''}`}));
+function info(t){const d=el('div',{},el('div',{className:'nm',textContent:t.sceneName||t.name||t.key}),el('div',{className:'meta',textContent:`長さ ${fmt(t.duration)} / ${t.peak100ms!=null?'最大100ms '+t.peak100ms+' dBFS':'LUFS '+(t.lufs??'-')} / TP ${t.truePeak??'-'} / ループ ${t.loop?'あり':'なし'}${t.bpm?' / BPM '+t.bpm:''}`}));
  const g=t.generator||{};d.append(el('details',{},el('summary',{textContent:'生成の情報'}),el('pre',{textContent:`prompt: ${t.prompt||t.method||'-'}\n道具: ${g.engine||'-'}\njob: ${g.job_id||'-'}\nseed: ${g.seed??'-'}`})));return d}
-const GROUPS=[['title','タイトル'],['prologue','プロローグ'],['hangar','格納庫'],['voyage','航行'],['talk','会話'],['battle','通常戦'],['boss','ボス戦'],['assault','強襲'],['result','結果'],['finale','終幕']];
+const GROUPS=[['title','タイトル'],['prologue','プロローグ'],['hangar','格納庫'],['voyage','航行'],['talk','会話'],['battle','通常戦'],['boss','ボス戦'],['assault','強襲'],['result','結果'],['finale','終幕'],['story','物語の場面（主題の変奏・ヘッド）']];
 const bgm=V2.bgm||[],sceneRow=t=>el('div',{className:'row'},info(t),oldBox((t.compare||[]).map(k=>lookup(V1.bgm,k)).filter(Boolean)),newBox(t,t.loop));
 for(const [g,label] of GROUPS){const items=bgm.filter(t=>t.group===g);if(!items.length)continue;$('scenes').append(el('h3',{textContent:label}),...items.map(sceneRow))}
 const other=bgm.filter(t=>!GROUPS.some(g=>g[0]===t.group));if(other.length)$('scenes').append(el('h3',{textContent:'その他'}),...other.map(sceneRow));
-const CATS=[['武器',/^(beam_fire|machinegun|sword|ram_impact|missile_launch|rail|organic_(beam|spore|claw|ram|acid)|base_artillery)/],['被弾・シールド',/^(shield|base_hit|unit_hit|organic_hit)/],['着弾・爆発',/(_impact|_destroy)$/],['大型機・ボス',/^(boss|organic_roar)/],['必殺技',/^(ultimate|particle|blackhole|organic_ultimate)/],['UI',/^(ui_|unit_select|upgrade|exchange|base_engine|base_deploy)/],['勝敗',/^(victory|defeat)$/]];
+const CATS=[['武器',/^(beam_fire|machinegun|sword|ram_impact|missile_launch|rail|organic_(beam|spore|claw|ram|acid)|base_artillery)/],['被弾・シールド',/^(shield|base_hit|unit_hit|organic_hit)/],['着弾・爆発',/(_impact|_destroy)$/],['大型機・ボス',/^(boss|organic_roar)/],['必殺技',/^(ultimate|particle|blackhole|organic_ultimate)/],['UI',/^(ui_|unit_select|upgrade|exchange|base_engine|base_deploy)/],['勝敗',/^(victory|defeat)$/],['物語専用（新しい音）',/^(story_|text_advance)/]];
 // 必殺技・ボスは着弾・爆発より先に判定する
-const ORDER=['必殺技','大型機・ボス','被弾・シールド','着弾・爆発','武器','UI','勝敗'];
+const ORDER=['必殺技','大型機・ボス','被弾・シールド','着弾・爆発','武器','UI','勝敗','物語専用（新しい音）'];
 const catOf=k=>{for(const n of ORDER){const re=CATS.find(c=>c[0]===n)[1];if(re.test(k))return n}return 'その他'};
 const all=[...(V2.sfx||[]).map(s=>({...s,kind:'sfx'})),...(V2.cues||[]).map(s=>({...s,kind:'cues'}))];
 for(const n of [...CATS.map(c=>c[0]),'その他']){const items=all.filter(s=>catOf(s.key)===n);if(!items.length)continue;$('sfx').append(el('h3',{textContent:n}));

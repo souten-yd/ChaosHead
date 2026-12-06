@@ -1,0 +1,239 @@
+{
+ "engine": "SonicForge speech.tts.synthesize (Qwen3-TTS 12Hz 1.7B VoiceDesign → 0.6B Base で複製)",
+ "note": "description・sample_text（既定）・seed の 3 つで声が決まる。3 つを同じにすれば同じ声を作り直せる。ゼロの性別は characters.json に明記が無く仮。",
+ "readings": {
+  "灰梟": {
+   "tts": "はいきょう",
+   "confirmed": false
+  },
+  "《": {
+   "tts": "",
+   "confirmed": true
+  },
+  "》": {
+   "tts": "",
+   "confirmed": true
+  },
+  "第九重力区": {
+   "tts": "だいきゅうじゅうりょくく",
+   "confirmed": false
+  },
+  "下層区": {
+   "tts": "かそうく",
+   "confirmed": false
+  },
+  "二等兵": {
+   "tts": "にとうへい",
+   "confirmed": true
+  },
+  "四十七名": {
+   "tts": "よんじゅうななめい",
+   "confirmed": true
+  }
+ },
+ "cast": [
+  {
+   "id": "f0_0",
+   "name": "レオン・ヴァルク",
+   "seed": 1043,
+   "description": "A 43-year-old Japanese man, mercenary commander. Low, slightly husky baritone, calm and terse. Speaks in short clipped commands, measured pace, quiet authority; gets quieter and slower when moved.",
+   "impression": "低い男声・短い命令形・感情が動くほど小さく遅く",
+   "emotions": [
+    "neutral",
+    "joy",
+    "anger",
+    "sorrow"
+   ],
+   "lines": [
+    {
+     "text": "連れている避難民は四十六人。冬を越す屋根がいる。人類軍が捨てるなら、俺たちが拾う。",
+     "emotion": "neutral"
+    },
+    {
+     "text": "報酬は屋根と暖房。依頼主は、俺たちが連れている全員だ。",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "f0_1",
+   "name": "エレナ・クロウ",
+   "seed": 2038,
+   "description": "A 38-year-old Japanese woman, executive officer. Composed mid-low alto, clear and dry articulation, polite formal speech, steady analytical pace.",
+   "impression": "中低音の女声・落ち着いた敬語・最後の一言だけ柔らかい",
+   "emotions": [
+    "neutral",
+    "joy",
+    "anger",
+    "sorrow"
+   ],
+   "lines": [
+    {
+     "text": "旧第九重力区に、廃棄された移動要塞が一隻。名前は《灰梟》。人類軍の守備隊が撤収の準備中で、出る時に爆破する予定です。",
+     "emotion": "neutral"
+    },
+    {
+     "text": "傭兵団としての契約は。依頼主と報酬を記録します。",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "f0_6",
+   "name": "ミラ・フェイン",
+   "seed": 6027,
+   "description": "A 27-year-old Japanese woman, radio operator and narrator. Soft, gentle mid-high voice with a little breath, polite and warm, unhurried, as if speaking to strangers over the radio.",
+   "impression": "柔らかい中高音の女声・丁寧・名前を読む時はゆっくり",
+   "emotions": [
+    "neutral",
+    "joy",
+    "anger",
+    "sorrow"
+   ],
+   "lines": [
+    {
+     "text": "こちら残存周波数七、灰の傭兵団。通信士のミラ・フェインです。聞こえている人のために、今日もはじめから話します。",
+     "emotion": "neutral"
+    },
+    {
+     "text": "崩落から二百日。最初の冬が来ました。……名前を教えてください。数字は後で直せます。",
+     "emotion": "sorrow"
+    }
+   ]
+  },
+  {
+   "id": "f0_3",
+   "name": "カイ・レイヴン",
+   "seed": 3022,
+   "description": "A 22-year-old Japanese young man, scout. Bright higher tenor, quick casual speech, cheeky and energetic, a bit boyish.",
+   "impression": "高めの若い男声・軽口が速い・本気の時は急に幼く",
+   "emotions": [
+    "neutral",
+    "joy",
+    "anger",
+    "sorrow"
+   ],
+   "lines": [
+    {
+     "text": "要塞ひとつ吹き飛ばすの？　中で寝られる場所、いくつあると思ってんだよ。",
+     "emotion": "anger"
+    },
+    {
+     "text": "あれが灰梟？　山に履帯を付けたって言われた方が納得するな。",
+     "emotion": "joy"
+    }
+   ]
+  },
+  {
+   "id": "f0_5",
+   "name": "ヴィクター・ノックス",
+   "seed": 5048,
+   "description": "A 48-year-old Japanese man, field doctor. Thick, warm, deep middle-aged voice, blunt and practical, slow and grounded.",
+   "impression": "太い中年男声・ぶっきらぼうで実務的",
+   "emotions": [
+    "neutral",
+    "joy",
+    "anger",
+    "sorrow"
+   ],
+   "lines": [
+    {
+     "text": "網に頼らず動ける家、か。今の地上じゃ、それ以上の贅沢はないな。……レオン。第九重力区は、下層区のすぐ隣だぞ。",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "f0_2",
+   "name": "グレッグ・バートン",
+   "seed": 2057,
+   "description": "A 57-year-old Japanese man, gruff old factory mechanic. Raspy, gravelly low voice, rough working-class speech, loud but kind-hearted.",
+   "impression": "しゃがれた低音・べらんめえ口調・怒鳴るが温かい",
+   "emotions": [
+    "neutral",
+    "joy",
+    "anger",
+    "sorrow"
+   ],
+   "lines": [
+    {
+     "text": "遅えぞ。二百日も待たせやがって。",
+     "emotion": "anger"
+    },
+    {
+     "text": "グレッグ・バートン。この船を造った下請けの工員だ。捨てられた後も、勝手に面倒を見てる爺だよ。",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "f1_3",
+   "name": "リヒター",
+   "seed": 13046,
+   "description": "A 46-year-old Japanese man, diplomat. Smooth, refined mid-range voice, gentle and courteous, velvety and reassuring, never raises his voice.",
+   "impression": "なめらかな中音の男声・柔らかな敬語・豹変後も声は荒げない",
+   "emotions": [
+    "neutral",
+    "joy",
+    "anger",
+    "sorrow"
+   ],
+   "lines": [
+    {
+     "text": "はじめまして、レオン・ヴァルクさん。人類軍人道事務局のリヒターです。食料と薬を持ってきました。",
+     "emotion": "joy"
+    },
+    {
+     "text": "数字の向こうにも、暮らしがありますから。四十七名分の冬の食料です。",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "f1_4",
+   "name": "ノア",
+   "seed": 14024,
+   "description": "A 24-year-old Japanese young man, nervous army private. Youthful, slightly shaky tenor, hesitant, stammering under pressure.",
+   "impression": "若い男声・詰まりがち・終盤ははっきり名乗る",
+   "emotions": [
+    "neutral",
+    "joy",
+    "anger",
+    "sorrow"
+   ],
+   "lines": [
+    {
+     "text": "と、止まれ！　ここは人類軍の管理区域だ。",
+     "emotion": "anger"
+    },
+    {
+     "text": "……ノア。ノア二等兵。",
+     "emotion": "sorrow"
+    }
+   ]
+  },
+  {
+   "id": "f0_9",
+   "name": "ゼロ",
+   "seed": 9030,
+   "description": "An android soldier with the voice of a Japanese woman around 30. Flat, even mid-range voice, precise report-like delivery, little intonation, slightly synthetic calm.",
+   "impression": "平坦な中音・報告調・章が進むと抑揚が増える",
+   "emotions": [
+    "neutral",
+    "joy",
+    "anger",
+    "sorrow"
+   ],
+   "lines": [
+    {
+     "text": "……起動。記録領域、閉鎖中。外部からの開放要求を拒否します。",
+     "emotion": "neutral"
+    },
+    {
+     "text": "状況を確認したい。私は、救出されたのか。",
+     "emotion": "neutral"
+    }
+   ]
+  }
+ ]
+}
