@@ -10,6 +10,9 @@ extern "C" void*memmove(void*d,const void*s,size_t n){auto*a=(volatile unsigned 
 using namespace chaos;
 namespace {
 SaveData saved;Combat game;bool practice=false;
+// 出撃ごとに乱数の種を変える（CoreS3 は millis() で毎回違う）。最初の出撃は従来と同じ種なので、試験の 1 回目は再現する。
+// 以前は作戦ごとに固定で、自動出撃で負けた作戦は何度出ても同じ負けを繰り返した（作戦 49 の物語の通し試験）。
+uint32_t sorties=0;
 story::Save narrative=story::initialSave();story::Player dialogue;nav::Save navigation=nav::initial();nav::Journey journey;
 struct ViewUnit{uint32_t used,key,index,side,attack,state,pose,localFrame,elapsed,boss,slot,armor,frame,weaponLevel;float x,hp,maxHp,targetX;uint32_t cooldown,flash;};
 static_assert(sizeof(ViewUnit)==80,"browser unit ABI");ViewUnit view[kUnitCapacity];
@@ -24,7 +27,7 @@ int navBegin(int target){return target>=1&&target<=100&&journey.begin(navigation
 void navTick(int dt){if(dt>=0)journey.update(dt);}void navSkip(){journey.skip();}void navCancel(){journey.cancel();}
 int navChooseBase(int planet,int base){if(planet<0||planet>=8||base<0||base>=10||!nav::baseAllowed(planet,base)||journey.active())return 0;navigation.bases[planet]=base;nav::seal(navigation);return 1;}
 int navBaseAt(int planet){return planet>=0&&planet<8?navigation.bases[planet]:0;}
-int navMetric(int field){int from=nav::planetOf(journey.from()),to=nav::planetOf(journey.target());switch(field){case 0:return journey.active();case 1:return int(journey.phase());case 2:return journey.progress();case 3:return journey.from();case 4:return journey.target();case 5:return navigation.currentStage;case 6:return from;case 7:return to;case 8:return nav::planets[from].star;case 9:return nav::planets[to].star;case 10:return navigation.bases[to];case 11:return journey.age();case 12:return journey.legIndex();case 13:return journey.legCount();case 14:return journey.arrived();default:return 0;}}
+int navMetric(int field){int from=nav::planetOf(journey.from()),to=nav::planetOf(journey.target());switch(field){case 0:return journey.active();case 1:return int(journey.phase());case 2:return journey.progress();case 3:return journey.from();case 4:return journey.target();case 5:return navigation.currentStage;case 6:return from;case 7:return to;case 8:return nav::planets[from].star;case 9:return nav::planets[to].star;case 10:return navigation.bases[to];case 11:return journey.age();case 12:return journey.legIndex();case 13:return journey.legCount();case 14:return journey.arrived();case 15:return journey.pose().overall;case 16:return journey.pose().route;case 17:return journey.pose().craft;case 18:return journey.pose().drive;case 19:return int(journey.pose().stars);case 20:return int(journey.pose().road);case 21:return int(journey.pose().clock);case 22:return journey.pose().ship;case 23:return journey.pose().glow;default:return 0;}}
 uint32_t storySaveAddress(){return (uintptr_t)&narrative;}
 uint32_t storySaveBytes(){return sizeof narrative;}
 int storyRestore(){if(story::valid(narrative))return 1;narrative=story::initialSave();return 0;}
@@ -44,7 +47,7 @@ int restoreSave(){if(validDeck(saved))return 1;saved=defaultSave();return 0;}
 int setting(int field,int index){if(index<0||index>=10)index=0;switch(field){case 0:return saved.unlocked;case 1:return saved.credits;case 2:return saved.fortress;case 3:return saved.baseLevel;case 4:return saved.deck[index];case 5:return saved.weapon[index];case 6:return saved.armor[index];case 7:return saved.frame[index];case 8:return saved.weaponLevel[index];case 9:return saved.technology[index%3];case 10:return saved.activeTech;case 11:return saved.fortressLevels[index];default:return 0;}}
 int chooseFortress(int type){return type>=0&&type<10&&setFortress(saved,type);}int chooseUnit(int slot,int key){return slot>=0&&setDeckSlot(saved,slot,key);}int chooseWeapon(int slot,int attack){return slot>=0&&setWeapon(saved,slot,attack);}int buyUpgrade(int category,int slot){return upgrade(saved,category,slot);}
 void chooseTech(int tech){if(tech>=0&&tech<3){saved.activeTech=tech;sealSave(saved);}}
-int startStage(int id,int training){if(id<1||id>100||!training&&id>saved.unlocked)return 0;SaveData session=saved;practice=training;if(practice){session.baseLevel=4;session.fortressLevels[session.fortress]=4;for(size_t i=0;i<10;i++)session.armor[i]=session.frame[i]=session.weaponLevel[i]=3;sealSave(session);}int ok=game.start(session,kStages[id-1],17+id*971);if(ok&&practice)game.energy=9999;game.autoMode=false;return ok;}
+int startStage(int id,int training){if(id<1||id>100||!training&&id>saved.unlocked)return 0;SaveData session=saved;practice=training;if(practice){session.baseLevel=4;session.fortressLevels[session.fortress]=4;for(size_t i=0;i<10;i++)session.armor[i]=session.frame[i]=session.weaponLevel[i]=3;sealSave(session);}int ok=game.start(session,kStages[id-1],17+id*971+sorties++*7919u);if(ok&&practice)game.energy=9999;game.autoMode=false;return ok;}
 void tick(int dt){if(dt<0)return;game.update(dt);if(!practice)game.claimReward(saved);}
 void storyBattle(int enabled){game.storyMode=!practice&&enabled;}
 int deploy(int slot){return slot>=0&&game.deploy(slot);}int boost(){return game.boost();}int activate(int type){return type>=0&&type<5&&game.activate(BaseAbility(type));}void toggleAuto(){game.autoMode=!game.autoMode;}
