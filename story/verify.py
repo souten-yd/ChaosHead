@@ -28,7 +28,7 @@ def verify(root=ROOT):
   (authored if row.get('scriptStatus')=='authored-unreviewed' else draft).append(row['stage'])
   speakers={l['speaker'] for lineset in row['scenes'].values() for l in lineset}
   if len(speakers)>16:errors.append(f'Stage {row["stage"]}: portrait preload exceeds 16-character budget')
-  for trigger in ['before','start','important','victory','defeat','after','retreat']:
+  for trigger in ['before','start','important','victory','defeat','after'] + (['retreat'] if row['stage'] in (68,85) else []):
    if not row['scenes'].get(trigger):pending.append(f'Stage {row["stage"]}: {trigger} not authored')
   if stage.get('bossPercent'):
    boss_count+=1

@@ -72,4 +72,4 @@ See [runtime/README.md](runtime/README.md) for formats and reproduction commands
 
 ## ASHEN HORIZON — work in progress
 
-[Story Lab](story/index.html) has 65 actual base portraits and profiles. Chapters one through four (stages 1–40) and the opening are individually authored; 60 stages remain templated drafts. The browser and both CoreS3 builds share the C++ dialogue state machine and separate CRC story save. Actual portrait animation layers, event CG, remaining scripts and story hardware validation are incomplete. [Progress and evidence](story/README.md). PR #2 stays draft; development CI is not production acceptance.
+[Story Lab](story/index.html) has 65 actual base portraits and profiles. All 100 stages, the opening, the ending and the epilogue have individually authored scripts. The browser and both CoreS3 builds share the C++ dialogue state machine and separate CRC story save. The campaign includes 48 event CGs. Full portrait animation and story hardware validation remain incomplete. [Progress and evidence](story/README.md). PR #2 stays draft; development CI is not production acceptance.
