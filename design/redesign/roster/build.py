@@ -21,11 +21,12 @@ def build():
     records = []
     hashes = set()
     identities = set()
-    for category, config in sources.items():
+    for atlas_id, config in sources.items():
+        category = config.get("category", atlas_id)
         if category not in categories:
             raise ValueError(f'Unknown category: {category}')
-        designs = json.loads((ROOT / f'{category}.json').read_text())
-        source = ROOT / 'source' / f'{category}.png'
+        designs = json.loads((ROOT / f'{atlas_id}.json').read_text())
+        source = ROOT / 'source' / f'{atlas_id}.png'
         atlas = Image.open(source).convert('RGBA')
         edges = config['edges']
         if list(atlas.size) != config['size'] or len(edges) != len(designs) + 1:

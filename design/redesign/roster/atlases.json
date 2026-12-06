@@ -59,5 +59,18 @@
       1448,
       2172
     ]
+  },
+  "machines-survey": {
+    "category": "machines",
+    "size": [
+      2172,
+      724
+    ],
+    "edges": [
+      0,
+      724,
+      1448,
+      2172
+    ]
   }
 }
