@@ -25,6 +25,7 @@ for scene in transit:
  if scene.get('cg'):lines[0]['cg']=scene['cg']
  scenes.append(dict(id=scene['id'],stage=scene['stage'],trigger='transit',lines=lines,status='authored-unreviewed'))
 cue_file=S/'audio_cues.json'
+cues={}
 if cue_file.is_file():
  cues=json.loads(cue_file.read_text())
  audio=json.loads((ROOT/'assets/audio/manifest.json').read_text())
@@ -37,6 +38,21 @@ if cue_file.is_file():
   if ('bgm' in cue and cue['bgm'] not in music) or ('sfx' in cue and cue['sfx'] not in effects):
    raise ValueError(f'Unknown story audio asset for scene {scene_id}')
   by_id[scene_id]['lines'][0].update(cue)
+factions=json.loads((ROOT/'runtime/factions.json').read_text())
+faction_ids={f['key']:f['id'] for f in factions}
+roles=['frontier','battle','assault','boss','awakening']
+cue_header=['#pragma once','#include <stdint.h>','namespace chaos { namespace story {',
+            'struct AudioCue {uint16_t scene; int16_t track; const char* effect;};',
+            'inline constexpr AudioCue audioCues[]={']
+for scene_id,cue in sorted(cues.items(),key=lambda item:int(item[0])):
+ theme,role=cue['bgm'].split('/') if 'bgm' in cue else (None,None)
+ track=faction_ids[theme]*5+roles.index(role) if theme else -1
+ effect=json.dumps(cue['sfx']) if 'sfx' in cue else 'nullptr'
+ cue_header.append(f'{{{scene_id},{track},{effect}}},')
+cue_header+=['};','inline const AudioCue* audioCue(uint16_t id){',
+             ' for(const auto& cue:audioCues)if(cue.scene==id)return &cue;',
+             ' return nullptr;','}','}}']
+(ROOT/'runtime/StoryAudio.h').write_text('\n'.join(cue_header)+'\n')
 scenes.sort(key=lambda s:s['id'])
 for scene in scenes:
  slots=[None,None];previous=1

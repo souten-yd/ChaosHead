@@ -13,6 +13,7 @@
 #include "Present.h"
 #include "Tilt.h"
 #include "StoryUI.h"
+#include "../runtime/StoryAudio.h"
 #include "ArcIndexUI.h"
 #include "NavigationUI.h"
 #include "StoryPerf.h"
@@ -48,13 +49,51 @@ void prepareHangar(){endingReplay=false;navigation.journey.cancel();navigation.r
 void filtered(){friendlyCount=0;for(size_t i=0;i<kCatalogCount;i++)if(!kUnits[i].side&&(factionFilter<0||kUnits[i].faction==factionFilter))friendly[friendlyCount++]=i;if(rosterPage>=(friendlyCount+3)/4)rosterPage=0;}
 void prepareRoster(){storage.images.clear();renderer.flushRle();for(size_t i=0;i<4;i++){size_t j=rosterPage*4+i;if(j<friendlyCount){auto&d=kUnits[friendly[j]];storage.prepareUnit(d.key,d.attack,0);}}}
 void enterDeck(){audio.stop();screen=Screen::Deck;filtered();prepareRoster();}
+bool bossMusic=false;
+uint16_t appliedSceneAudio=65535;
+
+void prepareStoryAudio(int faction,uint16_t stage,bool opening,bool replay=false){
+ int16_t tracks[4]{};
+ size_t count=0;
+ for(const auto& cue:story::audioCues){
+  const auto* scene=story::find(cue.scene);
+  if(!scene||cue.track<0)continue;
+  const bool use=replay?(cue.scene==796||cue.scene==798):
+   (faction<0?(scene->trigger==story::Trigger::Transit&&scene->stage==stage):
+    ((scene->stage==stage&&scene->trigger!=story::Trigger::Transit)||(opening&&cue.scene==800)));
+  if(!use)continue;
+  bool duplicate=false;
+  for(size_t i=0;i<count;i++)duplicate|=tracks[i]==cue.track;
+  if(!duplicate&&count<4)tracks[count++]=cue.track;
+ }
+ audio.prepare(faction,tracks,count);
+ appliedSceneAudio=65535;
+}
+
+void updateAudio(){
+ if(screen!=Screen::Battle&&!storyPlayer.active())return;
+ device::Timed t(device::PsAudio);
+ const auto id=storyPlayer.activeSceneId();
+ if(id!=appliedSceneAudio){
+  const auto* cue=story::audioCue(id);
+  if(cue){
+   audio.select(cue->track);
+   if(cue->effect)audio.play(cue->effect);
+  }else if(id==65535&&screen==Screen::Battle&&!battle.done){
+   audio.select(battle.stage.faction*5+(bossMusic?3:1));
+  }
+  appliedSceneAudio=id;
+ }
+ audio.update();
+}
+
 void startBattle(bool training,uint16_t stageOverride=0){
  navigation.journey.cancel();
  navigation.release();
  arcIndex.release();
  audio.stop();storage.images.clear();renderer.flushRle();canvas.fillScreen(ui::kBg);kit.plate(40,92,240,50);text(160,108,"LOADING OPERATION",ui::kSand);text(160,126,"NO IMAGE SD READS IN BATTLE",ui::kDim);presenter.settle();canvas.pushSprite(0,0);presenter.invalidate();uint32_t start=millis();
  practice=training;storyPlayer.enabled=!training&&storyEnabled;storyImportant=storyOutcome=false;uint16_t stageId=stageOverride?stageOverride:training?5:selectedStage;auto c=storage.stage(stageId);SaveData session=save;if(training){session.baseLevel=4;session.fortressLevels[session.fortress]=4;for(size_t i=0;i<kDeckSize;i++)session.armor[i]=session.frame[i]=session.weaponLevel[i]=3;sealSave(session);}
- if(storyPlayer.enabled)storyPlayer.prepare(stageId,!storyPlayer.openingSeen());else storyPlayer.clear();storage.prepare(session,c);arcIndex.preload(session,storage.mounted);audio.prepare(c.faction);storage.images.lock(true);if(!battle.start(session,c,fixedSeed?fixedSeed:(millis()|1))){message("INVALID STAGE / DECK");prepareHangar();return;}battle.storyMode=storyPlayer.enabled;if(training)battle.energy=9999;
+ if(storyPlayer.enabled)storyPlayer.prepare(stageId,!storyPlayer.openingSeen());else storyPlayer.clear();storage.prepare(session,c);arcIndex.preload(session,storage.mounted);bossMusic=false;if(storyPlayer.enabled)prepareStoryAudio(c.faction,stageId,!storyPlayer.openingSeen());else audio.prepare(c.faction);storage.images.lock(true);if(!battle.start(session,c,fixedSeed?fixedSeed:(millis()|1))){message("INVALID STAGE / DECK");prepareHangar();return;}battle.storyMode=storyPlayer.enabled;if(training)battle.energy=9999;
  loadMs=millis()-start;imageReadsAtBattle=storage.images.readCount;camera=0;deckPage=0;selectedAbility=BaseAbility::Artillery;screen=Screen::Battle;banner[0]=0;lastFrame=millis();lastFrameUs=micros();if(test.mode!=TestMode::Soak)device::perf().reset();if(storyPlayer.enabled){if(!storyPlayer.openingSeen())storyPlayer.play(8);else if(!storyPlayer.play(0))storyPlayer.play(1);}
 }
 void depart(uint16_t target){
@@ -89,7 +128,7 @@ void updateNavigation(uint32_t dt){
  if(!transitChecked&&journey.phase()==nav::Phase::Cruise){
   transitChecked=true;
   presenter.settle();
-  if(storyPlayer.playTransit(journey.target()))return;
+  if(storyPlayer.playTransit(journey.target())){prepareStoryAudio(-1,journey.target(),false);return;}
  }
  if(!journey.arrived())return;
  const auto target=journey.target();
@@ -108,7 +147,7 @@ void effects(){Event e;while(battle.popEvent(e)){
  else if(e.type==EventType::Hit||e.type==EventType::Death){audio.play(e.type==EventType::Death?(organic?"organic_destroy":"unit_destroy"):(organic?"organic_hit":"unit_hit"));if(e.type==EventType::Death&&e.value)audio.play("boss_destroy",true);bool death=e.type==EventType::Death;renderer.impact(e.x,e.side?ui::kSand:ui::kRust,death);
   // 破片: 撃破は 5 個（大型機 14 個）を上へ散らす。機械は鋼と橙、生物は淡い緑。被弾は火花 2 個。
   int count=death?(e.value?14:5):2;for(auto&p:battle.particles)if(!p.life){p={e.x+float(random(-6,7)),float(death?random(126,140):134),float(random(-42,43)),float(death?random(-58,-14):random(-30,2)),uint16_t(organic?(count&1?ui::kOlive:ui::kDim):(count&1?ui::kAmber:ui::kDim)),uint16_t(death?750:220)};if(!--count)break;}}
- else if(e.type==EventType::Boss){storyPlayer.play(3);audio.boss();audio.play("boss_enter",true);}
+ else if(e.type==EventType::Boss){bossMusic=true;storyPlayer.play(3);audio.boss();audio.play("boss_enter",true);}
  else if(e.type==EventType::Retreat){storyPlayer.play(7);message("CHARON RETREAT / TRACK RECORDED");}
  else if(e.type==EventType::BossPhase)audio.play("boss_phase",true);
  else if(e.type==EventType::Victory)audio.play("victory",true);
@@ -230,6 +269,7 @@ void touch(int x,int y){if(storyPlayer.active()){storyPlayer.input(x,y);return;}
   if(y>=225&&x<108&&storyPlayer.endingSeen()){
    presenter.settle();
    endingReplay=storyPlayer.beginEndingReplay();
+   if(endingReplay)prepareStoryAudio(-1,100,false,true);
    return;
   }
 #ifdef CHAOS_LAUNCHER
@@ -401,7 +441,7 @@ void runtimeLoop(){
 #ifdef CHAOS_LAUNCHER
  static bool confirmed=false;if(!confirmed&&millis()>30000){confirmed=true;launcher::confirm();}  // 30 秒動いた＝正常に起動できたとランチャーへ知らせる
 #endif
- uint32_t now=millis();if(frameCapMs&&now-lastFrame<frameCapMs){if(screen==Screen::Battle){device::Timed t(device::PsAudio);audio.update();}delay(1);return;}
+ uint32_t now=millis();if(frameCapMs&&now-lastFrame<frameCapMs){updateAudio();delay(1);return;}
  uint32_t dt=now-lastFrame;if(!dt)dt=1;lastFrame=now;uint32_t start=micros(),interval=start-lastFrameUs;lastFrameUs=start;lastIntervalUs=interval;frameNo++;
  testDrive(now);
  bool narrativeFrame=storyPlayer.active();if(narrativeFrame)storyPlayer.update(dt);
@@ -412,10 +452,18 @@ void runtimeLoop(){
   if(trigger==4&&storyPlayer.play(6,true))narrativeFrame=true;
   else{
    endingReplay=false;
+   presenter.settle();
+   audio.stop();
    storyPlayer.clear();
   }
  }
- if(screen==Screen::Navigation&&!narrativeFrame){updateNavigation(dt);narrativeFrame=storyPlayer.active();}
+ if(screen==Screen::Navigation&&!narrativeFrame){
+  if(storyPlayer.completedTrigger==uint8_t(story::Trigger::Transit)){
+   storyPlayer.completedTrigger=255;
+   presenter.settle();
+   audio.stop();
+  }
+  updateNavigation(dt);narrativeFrame=storyPlayer.active();}
  uint64_t storyPush=device::perf().secSum[device::PsPush],storyAudio=device::perf().secSum[device::PsAudio];
  if(screen==Screen::Battle&&!narrativeFrame){
   {device::Timed t(device::PsUpdate);if(!battle.done){if(device::opt.substep){uint32_t left=dt;int guard=0;while(left&&guard++<8){uint32_t step=left>33?33:left;battle.update(step);left-=step;}}else battle.update(dt);effects();if(!practice&&battle.claimReward(save))persist();}else battle.update(dt);}
@@ -428,13 +476,13 @@ void runtimeLoop(){
  if(presenter.overlaps()){
   {device::Timed t(device::PsDraw);draw();}
   {device::Timed t(device::PsPush);presenter.settle();}
-  if(screen==Screen::Battle){device::Timed t(device::PsAudio);audio.update();}
+  updateAudio();
   {device::Timed t(device::PsPush);presenter.push();}
  }else{
   {device::Timed t(device::PsPush);presenter.settle();}
   {device::Timed t(device::PsDraw);draw();}
   {device::Timed t(device::PsPush);presenter.push();}
-  if(screen==Screen::Battle){device::Timed t(device::PsAudio);audio.update();}
+  updateAudio();
  }
  if(screen==Screen::Battle&&!narrativeFrame)renderer.tickEffects();
  workUs=micros()-start;device::perf().frame(interval,workUs);if(narrativeFrame){storyPerf.wasActive=true;storyPerf.frame(interval,workUs,uint32_t(device::perf().secSum[device::PsPush]-storyPush),uint32_t(device::perf().secSum[device::PsAudio]-storyAudio));}else if(storyPerf.wasActive){storyPerf.wasActive=false;storyPerf.report(storyPlayer.loadMicros,audio.queueGaps,audio.readErrors,storyPlayer.memory());}

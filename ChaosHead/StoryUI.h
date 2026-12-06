@@ -44,6 +44,7 @@ void drawBoss(M5Canvas&c,const chaos::Fighter&u,int camera){int x=int(u.x)-camer
  bool active()const{return player_.active();}bool openingSeen()const{return chaos::story::seen(save_,800);}size_t memory()const{return used_*chaos::story::kPortraitBytes+cgCount_*chaos::story::kSceneCGBytes+(charon_?chaos::story::kCharonBytes:0);}
  void clear(){player_.cancel();queueCount_=0;completedTrigger=255;for(auto&e:cache){free(e.data);e=Entry{};}used_=0;for(auto&e:cgCache_){free(e.data);e=CGEntry{};}cgCount_=0;free(charon_);charon_=nullptr;}
  void prepare(uint16_t id,bool opening=false){clear();stage=id;loadMicros=loadFailures=0;chaos::story::visitBattleStoryAssets(id,opening,[this](const chaos::story::Line& line){loadPortrait(line.speaker,line.expression);loadCG(line.cg);});if(chaos::charonEncounter(id))loadCharon();}
+ uint16_t activeSceneId()const{return active()?player_.scene()->id:65535;}
  bool endingSeen()const{return chaos::story::seen(save_,798);}
  bool play(uint8_t trigger,bool replay=false){
   if(!enabled)return false;
