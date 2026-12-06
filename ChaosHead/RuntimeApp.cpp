@@ -47,7 +47,9 @@ void startBattle(bool training,uint16_t stageOverride=0){
 void effects(){Event e;while(battle.popEvent(e)){
  int n=unitIndex(e.key);bool organic=n>=0&&kUnits[n].organic;
  if(e.type==EventType::Attack){const char*machine[]={"beam_fire","machinegun_burst","sword_swing","ram_impact","missile_launch","rail_fire","ultimate_fire"};const char*animal[]={"organic_beam","organic_spore","organic_claw","organic_ram","organic_acid","organic_roar","organic_ultimate_fire"};audio.play(organic?animal[e.attack]:machine[e.attack]);}
- else if(e.type==EventType::Hit||e.type==EventType::Death){audio.play(e.type==EventType::Death?(organic?"organic_destroy":"unit_destroy"):(organic?"organic_hit":"unit_hit"));if(e.type==EventType::Death&&e.value)audio.play("boss_destroy",true);int count=e.type==EventType::Death?(e.value?16:8):3;for(auto&p:battle.particles)if(!p.life){p={e.x,140,float(random(-24,25)),float(random(-30,2)),uint16_t(organic?0xafea:0xfd20),uint16_t(e.type==EventType::Death?700:250)};if(!--count)break;}}
+ else if(e.type==EventType::Hit||e.type==EventType::Death){audio.play(e.type==EventType::Death?(organic?"organic_destroy":"unit_destroy"):(organic?"organic_hit":"unit_hit"));if(e.type==EventType::Death&&e.value)audio.play("boss_destroy",true);bool death=e.type==EventType::Death;renderer.impact(e.x,e.side?0x07ff:0xf986,death);
+  // 破片: 撃破は 5 個（大型機 14 個）を上へ散らす。機械は鋼と橙、生物は淡い緑。被弾は火花 2 個。
+  int count=death?(e.value?14:5):2;for(auto&p:battle.particles)if(!p.life){p={e.x+float(random(-6,7)),float(death?random(126,140):134),float(random(-42,43)),float(death?random(-58,-14):random(-30,2)),uint16_t(organic?(count&1?0xafea:0x7c66):(count&1?0xfd20:0x9cf3)),uint16_t(death?750:220)};if(!--count)break;}}
  else if(e.type==EventType::Boss){audio.boss();audio.play("boss_enter",true);}
  else if(e.type==EventType::BossPhase)audio.play("boss_phase",true);
  else if(e.type==EventType::Victory)audio.play("victory",true);
@@ -72,7 +74,8 @@ void drawBattle(){
  renderer.background(battle.stage.background,int(camera));canvas.setClipRect(0,25,320,140);renderer.fortress(battle.settings.fortress,battle.settings.baseLevel,0,-int(camera));renderer.fortress(battle.stage.fortress,battle.stage.fortressLevel,1,1056-int(camera));
  for(const auto&u:battle.units)renderer.unit(u,int(camera),battle.settings.technology[battle.settings.activeTech]?battle.settings.activeTech+1:0);
  for(const auto&p:battle.projectiles)if(p.used)canvas.fillCircle(int(p.x-camera),128,2,0xfd20);
- for(const auto&p:battle.particles)if(p.life)canvas.fillCircle(int(p.x-camera),int(p.y),p.life>400?2:1,p.color);
+ for(const auto&p:battle.particles)if(p.life){int px=int(p.x-camera),py=int(p.y);if(p.life>300)canvas.fillRect(px,py<152?py:152,2,2,p.color);else canvas.drawPixel(px,py<153?py:153,p.color);}
+ renderer.impacts(int(camera));
  renderer.ability(battle,int(camera));if(battle.shieldMs)canvas.drawEllipse(142-int(camera),125,8,25,0x07ff);canvas.clearClipRect();
  canvas.fillRect(0,0,320,25,0x0843);char b[80];snprintf(b,sizeof b,"S%03d E%d U%u%s",battle.stage.id,battle.energy,unsigned(battle.activeCount()),practice?" TRAIN":"");text(160,8,b);text(307,8,"D",diagOverlay?0xffe0:0x9cf3);
  canvas.fillRect(8,18,145,5,0x4208);canvas.fillRect(8,18,int(145*battle.ownHp/battle.ownMaxHp),5,0x07e0);canvas.fillRect(167,18,145,5,0x4208);canvas.fillRect(167,18,int(145*battle.enemyHp/battle.stage.baseHp),5,0xf800);
