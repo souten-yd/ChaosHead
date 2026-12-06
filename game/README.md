@@ -7,3 +7,9 @@ Deploy with the ten cards or keys 1–9/0. AUTO handles deployment. Q/W/E/R/T us
 Save data is stored locally as the shared CRC-protected save structure. Invalid/unknown data is backed up before reset; device NVS is separate. The game intentionally has no account or network backend.
 
 `core.cpp` exports the portable kernel; `app.js` implements input, presentation and audio. `tools/build_browser_game.py` embeds current data and renderer code into the portable HTML. Source images are retained in the repository. Automatic joint rigs need per-character artistic review; this is a playable prototype, not full balance or hardware acceptance.
+
+## 遊びの手触り（runtime/Play.h・ブラウザと CoreS3 共通）
+
+- 初登場の勢力（kStages から決まる）・連勝（保存しない）・勝った戦いの評価 S/A/B・初回突破・改造できるか・戦闘中の合図（BossSoon / Danger / Finish、閾値は Play.h の定数）を C++ で判定する。ブラウザは `core.play*` の口から読み、CoreS3 は同じヘッダを直接使う。
+- 格納庫では戦場パネルを隠し、出撃で出す。スマホ（CSS 幅 < 600px）は戦場の基準を約 400 ワールド px にして機体を大きく見せる。
+- OS の「視差効果を減らす」（prefers-reduced-motion）では揺れ・閃光・警報の点滅を弱める。
