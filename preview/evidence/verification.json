@@ -3,7 +3,7 @@
     "units": 500,
     "renders": 66000,
     "empty": 0,
-    "cpuMs": 905.3000000119209
+    "cpuMs": 959.3000000119209
   },
   "fortresses": {
     "types": 10,
@@ -15,8 +15,8 @@
   "browserErrors": [],
   "perf": {
     "allUnits": 500,
-    "medianMs": 86.30000001192093,
-    "p95Ms": 167.69999998807907,
+    "medianMs": 77.80000001192093,
+    "p95Ms": 148.39999997615814,
     "samples": 30
   },
   "parts": {
