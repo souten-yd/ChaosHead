@@ -1,0 +1,10 @@
+{
+  "path": "arc-index.rgb",
+  "format": "rgb565le-frames",
+  "width": 80,
+  "height": 60,
+  "frames": 35,
+  "bytes": 336000,
+  "crc32": 429930273,
+  "sha256": "6f69ff175e00df51f2d005ef68f09adc2f1bd2ab98407f74cccd62048ad66965"
+}

@@ -14,6 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import release  # noqa: E402
+import cg_catalog  # noqa: E402
 
 ROOT = release.ROOT
 TRIGGERS = ['before', 'start', 'important', 'boss', 'victory', 'defeat', 'after', 'retreat']
@@ -28,6 +29,15 @@ OPTION_VALUES = {
     'eye': ['normal', 'half', 'closed'],
 }
 FREE_OPTIONS = {'reading', 'duration', 'skippable', 'cg', 'sfx', 'bgm', 'voice', 'background'}
+# Stages where CHARON enters as the boss (read from runtime/StoryBoss.h, the C++ that spawns it),
+# so a CHARON stage without a regular boss still has its "boss" moment.
+def charon_stages(root):
+    import re
+    text = (root / 'runtime/StoryBoss.h').read_text()
+    m = re.search(r'charonEncounter\(uint16_t stage\)\{return ([^;]*);', text)
+    return {int(n) for n in re.findall(r'stage==(\d+)', m.group(1))} if m else set()
+
+
 LONG_LINE = 120  # characters; about three lines in the game's text box at PC width
 
 
@@ -47,10 +57,11 @@ def check_sources(root=ROOT):
     base = {r['id'] for r in portraits if r['format'] == 'rgba-png' and r['state']['expression'] == 'neutral'
             and (root / 'story' / r['path']).is_file()}
     variants = {(r['id'], r['state']['expression']) for r in portraits if r['format'] == 'rgba-png'}
-    cg_manifest = load(root, 'story/cg_manifest.json') if (root / 'story/cg_manifest.json').exists() else {'records': []}
-    cg_paths = {r['path'] for r in cg_manifest['records'] if r['format'] == 'rgb-png' and (root / 'story' / r['path']).is_file()}
+    cg_paths = {r['path'] for r in cg_catalog.records(root / 'story')
+                if r['format'] == 'rgb-png' and (root / 'story' / r['path']).is_file()}
     cg_refs = load(root, 'story/cg_refs.json') if (root / 'story/cg_refs.json').exists() else {}
 
+    charon = charon_stages(root)
     for number, rows in release.chapter_sources(root).items():
         expected = set(release.chapter_stages(number))
         ships = number in shipped
@@ -110,7 +121,7 @@ def check_sources(root=ROOT):
                 for trigger in SHIPPED_TRIGGERS:
                     if not scenes.get(trigger):
                         errors.append(f'{label}: released stage has no "{trigger}" scene')
-                boss = bool(stages[stage - 1].get('bossPercent'))
+                boss = bool(stages[stage - 1].get('bossPercent')) or stage in charon
                 if boss and not scenes.get('boss'):
                     errors.append(f'{label}: boss stage has no "boss" scene')
                 if not boss and scenes.get('boss'):

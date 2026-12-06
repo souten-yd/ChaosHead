@@ -40,6 +40,26 @@ class StoryDistConsistency(unittest.TestCase):
                 else:
                     raw=web.read('story/'+record['path'])
                 self.assertEqual(sha(raw),record['sha256'])
+    def test_arc_index_sd_sprite_matches_variant_manifest(self):
+        rig = ROOT / 'design/redesign/roster/rigs/prism-arcindex'
+        manifest = json.loads((rig / 'cores3.json').read_text())
+        with zipfile.ZipFile(DIST / 'chaoshead-cores3-sd.zip') as sd:
+            payload = sd.read('ChaosHead/story/variants/arc-index.rgb')
+        self.assertEqual(sha(payload), manifest['sha256'])
+        self.assertEqual(len(payload), manifest['frames'] * manifest['width'] * manifest['height'] * 2)
+        self.assertEqual(payload, (rig / manifest['path']).read_bytes())
+
+    def test_expansion_pack_matches_only_registered_exports(self):
+        prefix = 'story/expansion/'
+        manifest = json.loads((ROOT / prefix / 'manifest.json').read_text())
+        with zipfile.ZipFile(DIST / 'chaoshead-story-expansion.zip') as pack:
+            registered = {prefix + record['path'] for record in manifest['records']}
+            packaged = {name for name in pack.namelist() if name.startswith(prefix + 'portraits/')}
+            self.assertEqual(packaged, registered)
+            self.assertEqual(json.loads(pack.read(prefix + 'manifest.json')), manifest)
+            for record in manifest['records']:
+                self.assertEqual(sha(pack.read(prefix + record['path'])), record['sha256'])
+
     def test_distribution_checksums_and_incomplete_flag(self):
         manifest=json.loads((DIST/'story-distribution.json').read_text())
         self.assertFalse(manifest['productionComplete'])

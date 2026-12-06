@@ -2,10 +2,12 @@
 import argparse,hashlib,json,shutil,tempfile,zlib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
+import sys;sys.path.insert(0,str(ROOT))
+from cg_catalog import records as cg_records,added_enabled
 
 def install(output):
  manifest=json.loads((ROOT/'portrait_manifest.json').read_text());records=[]
- if (ROOT/'cg_manifest.json').exists():manifest['records']+=json.loads((ROOT/'cg_manifest.json').read_text())['records']
+ manifest['records']+=cg_records(ROOT)
  for record in manifest['records']:
   if record['format']!='rgb565le':continue
   source=(ROOT/record['path']).resolve()
@@ -26,12 +28,19 @@ def install(output):
   boss=json.loads((ROOT/'charon_manifest.json').read_text());record=next(r for r in boss['records'] if r['format']=='rgb565le-frames');raw=(ROOT/record['path']).read_bytes()
   if len(raw)!=147456 or hashlib.sha256(raw).hexdigest()!=record['sha256']:raise ValueError('CHARON integrity failure')
   records.append((record,raw))
+ # Prisma の Arc Index（関節つきの戦闘の姿勢。runtime/ArcIndexArt.h の /ChaosHead/story/variants/arc-index.rgb）
+ arc=ROOT.parent/'design/redesign/roster/rigs/prism-arcindex'
+ if (arc/'cores3.json').is_file():
+  record=json.loads((arc/'cores3.json').read_text())
+  raw=(arc/'arc-index.rgb').read_bytes()
+  if len(raw)!=record['bytes'] or len(raw)!=record['width']*record['height']*record['frames']*2 or hashlib.sha256(raw).hexdigest()!=record['sha256'] or zlib.crc32(raw)!=record['crc32']:raise ValueError('Arc Index integrity failure')
+  records.append((dict(record,path='variants/arc-index.rgb'),raw))
  for record,raw in records:
   dest=output/'ChaosHead/story'/record['path'];dest.parent.mkdir(parents=True,exist_ok=True)
   with tempfile.NamedTemporaryFile(dir=dest.parent,delete=False) as tmp:tmp.write(raw);path=Path(tmp.name)
   path.replace(dest)
  dst=output/'ChaosHead/story';dst.mkdir(parents=True,exist_ok=True)
- for name in ['portrait_manifest.json','cg_manifest.json','scenes.json','characters.json']:shutil.copyfile(ROOT/name,dst/name)
+ for name in ['portrait_manifest.json','cg_manifest.json','scenes.json','characters.json']+(['cg_added.json'] if added_enabled(ROOT) and (ROOT/'cg_added.json').exists() else []):shutil.copyfile(ROOT/name,dst/name)
  print(f'{len(records)} actual story RGB565 records installed; no animation layers claimed')
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('output',type=Path);install(p.parse_args().output)

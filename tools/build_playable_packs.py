@@ -11,7 +11,9 @@ web += list((ROOT/'story/portraits').rglob('*.png'))
 web += list((ROOT/'story/cg').glob('*.png'))
 web += [ROOT/'story/boss/charon.png',ROOT/'story/charon_manifest.json']
 web += [ROOT/'story/cg_manifest.json',ROOT/'story/cg_refs.json']
-web += [ROOT/'story/navigation'/name for name in ('index.html','ui.js','galaxy.json','manifest.json')]
+# Claude-added event CG (author claude-added) live apart from the authored ones; see story/cg_catalog.py.
+web += list((ROOT/'story/cg/added').glob('*.png')) + [p for p in (ROOT/'story/cg_added.json',ROOT/'story/cg_assign.json') if p.exists()]
+web += [ROOT/'story/navigation'/name for name in ('index.html','ui.js','galaxy.json','manifest.json','transit.json')]
 web += list((ROOT/'story/navigation/sprites').glob('*.png'))
 with zipfile.ZipFile(dist/'chaoshead-browser-game.zip','w',zipfile.ZIP_DEFLATED) as z:
  for p in sorted(web):z.write(p,p.relative_to(ROOT))
@@ -34,20 +36,37 @@ for name in ('chaoshead-browser-game.zip','chaoshead-cores3-sd.zip'):
  print(name,format(p.stat().st_size,','),'bytes; CRC verified')
 
 # A review/development art pack retains actual source art and only produced states.
+# Files git ignores (e.g. the full screenshot set tools/verify_story_campaign.cjs leaves in story/evidence/campaign) stay out of the pack.
+import subprocess
+def ignored(paths):
+ r=subprocess.run(['git','check-ignore','--stdin'],cwd=ROOT,input='\n'.join(str(p.relative_to(ROOT)) for p in paths),capture_output=True,text=True)
+ return {ROOT/line for line in r.stdout.splitlines()}
 with zipfile.ZipFile(dist/'chaoshead-story-portraits.zip','w',zipfile.ZIP_DEFLATED) as z:
  for folder in ('art','portraits','boss','navigation','docs','evidence'):
-  for p in sorted((ROOT/'story'/folder).rglob('*')):
-   if p.is_file() and not p.is_relative_to(ROOT/'story/art/cg'):z.write(p,p.relative_to(ROOT))
+  files=sorted((ROOT/'story'/folder).rglob('*'));skip=ignored([p for p in files if p.is_file()])
+  for p in files:
+   if p in skip:continue
+   # story/evidence/motion は動きの検査の記録（GIF・コマ・数値）。配布の包みには入れない
+   if p.is_file() and not p.is_relative_to(ROOT/'story/art/cg') and not p.is_relative_to(ROOT/'story/evidence/motion'):z.write(p,p.relative_to(ROOT))
  for name in ('README.md','PROGRESS.md','characters.json','campaign.json','scenes.json','portrait_manifest.json','portrait_availability.json','charon_manifest.json','build_charon.py','build_portraits.py','build_story.py','install_sd.py','index.html','bundle.js','dialogue_ui.js','portrait_runtime.js'):
   p=ROOT/'story'/name;z.write(p,p.relative_to(ROOT))
+expansion=ROOT/'story/expansion'
+expansion_manifest=json.loads((expansion/'manifest.json').read_text())
+with zipfile.ZipFile(dist/'chaoshead-story-expansion.zip','w',zipfile.ZIP_DEFLATED) as z:
+ files=[expansion/name for name in ('build.py','verify.py','characters.json','manifest.json','contact.png')]
+ files.extend(sorted((expansion/'source').glob('*.png')))
+ files.extend(expansion/record['path'] for record in expansion_manifest['records'])
+ files.extend((ROOT/'story/characters.json',ROOT/'runtime/factions.json'))
+ for p in files:z.write(p,p.relative_to(ROOT))
 with zipfile.ZipFile(dist/'chaoshead-story-cg.zip','w',zipfile.ZIP_DEFLATED) as z:
  for folder in ('art/cg','cg'):
   for p in sorted((ROOT/'story'/folder).rglob('*')):
    if p.is_file():z.write(p,p.relative_to(ROOT))
- for name in ('cg_manifest.json','cg_refs.json','build_cg.py','attach_cg.py'):
-  p=ROOT/'story'/name;z.write(p,p.relative_to(ROOT))
+ for name in ('cg_manifest.json','cg_refs.json','build_cg.py','attach_cg.py','cg_catalog.py','build_cg_added.py','cg_added.json','cg_assign.json','cg_requests.json','cg_requests.py'):
+  p=ROOT/'story'/name
+  if p.exists():z.write(p,p.relative_to(ROOT))
 checks={}
-for name in ('chaoshead-browser-game.zip','chaoshead-cores3-sd.zip','chaoshead-story-portraits.zip','chaoshead-story-cg.zip'):
+for name in ('chaoshead-browser-game.zip','chaoshead-cores3-sd.zip','chaoshead-story-portraits.zip','chaoshead-story-expansion.zip','chaoshead-story-cg.zip'):
  p=dist/name
  with zipfile.ZipFile(p) as z:assert z.testzip() is None
  assert p.stat().st_size<95_000_000

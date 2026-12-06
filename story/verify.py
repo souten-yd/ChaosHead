@@ -2,6 +2,8 @@
 import argparse,collections,hashlib,json,struct,sys,zlib
 from pathlib import Path
 from PIL import Image
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import cg_catalog
 ROOT=Path(__file__).resolve().parents[1];S=ROOT/'story'
 DIRECTIONS=['front','left','right'];EXPRESSIONS=['neutral','anger','sad','smile','shock','hurt'];POSES=['normal','salute','command','crossed','comms','hurt'];MOUTHS=['closed','half','open','a','i','u','e','o'];EYES=['normal','half','closed']
 TRIGGERS=['before','start','important','boss','victory','defeat','after','retreat']
@@ -28,7 +30,7 @@ def verify(root=ROOT):
   (authored if row.get('scriptStatus')=='authored-unreviewed' else draft).append(row['stage'])
   speakers={l['speaker'] for lineset in row['scenes'].values() for l in lineset}
   if len(speakers)>16:errors.append(f'Stage {row["stage"]}: portrait preload exceeds 16-character budget')
-  for trigger in ['before','start','important','victory','defeat','after','retreat']:
+  for trigger in ['before','start','important','victory','defeat','after'] + (['retreat'] if row['stage'] in (68,85) else []):
    if not row['scenes'].get(trigger):pending.append(f'Stage {row["stage"]}: {trigger} not authored')
   if stage.get('bossPercent'):
    boss_count+=1
@@ -46,6 +48,18 @@ def verify(root=ROOT):
     if not isinstance(line.get('duration',500),int) or not 0<=line.get('duration',500)<=60000:errors.append('Invalid duration')
     for field in ['voice','background','cg']:
      if line.get(field) and not (s/line[field]).is_file():errors.append('Missing '+field+' '+line[field])
+ transit_path=s/'navigation/transit.json'
+ if transit_path.is_file():
+  transit=read('story/navigation/transit.json')
+  if sorted(scene['stage'] for scene in transit)!=list(range(21,92,10)):errors.append('Invalid chapter transit destinations')
+  if sorted(scene['id'] for scene in transit)!=list(range(803,811)):errors.append('Invalid chapter transit IDs')
+  for scene in transit:
+   if not scene['lines']:errors.append('Empty transit scene')
+   if scene.get('cg') and not (s/scene['cg']).is_file():errors.append('Missing transit CG')
+   for line in scene['lines']:
+    if line.get('speaker') not in ids:errors.append('Unknown transit speaker')
+    if not isinstance(line.get('text'),str) or not line['text'].strip():errors.append('Empty transit dialogue')
+    else:lines.append(line)
  manifest=read('story/portrait_manifest.json');hashes={};png_count=0;expression_count=0;rgb_count=0;registered=set()
  for rec in manifest['records']:
   p=(s/rec['path']).resolve()
@@ -79,7 +93,9 @@ def verify(root=ROOT):
  cg_count=0
  if not (s/'cg_manifest.json').exists():pending.append('40-60 event CG not produced')
  else:
-  cg_manifest=read('story/cg_manifest.json');cg_hashes={}
+  cg_manifest={'records':cg_catalog.records(s)};cg_hashes={}
+  for r in cg_catalog.added_records(s):
+   if r.get('author')!='claude-added' or not r['path'].startswith('cg/added/') or not cg_catalog.ADDED_FIRST_ID<=r['id']<=cg_catalog.ADDED_LAST_ID:errors.append('Added CG must be marked claude-added under cg/added/ '+r['path'])
   for r in cg_manifest['records']:
    path=(s/r['path']).resolve()
    if not path.is_relative_to(s.resolve()) or not path.is_file():errors.append('Missing/unsafe CG '+r['path']);continue

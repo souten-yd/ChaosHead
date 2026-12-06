@@ -1,0 +1,72 @@
+{
+  "unit": "prism-arcindex",
+  "scope": "browser-rig-preview",
+  "source": "source.png",
+  "sourceSha256": "12f71911afd3ae534833bc1297d0760936f969dbe59645fd9b3789929f22cd19",
+  "parts": {
+    "core": {
+      "path": "core.png",
+      "width": 64,
+      "height": 64,
+      "pivot": [
+        32,
+        32
+      ],
+      "sourceRect": [
+        0,
+        0,
+        543,
+        724
+      ],
+      "sha256": "afd57c18654de0f4aa178f87195ec8a6101c979812bb842681cf66c15281794a"
+    },
+    "crescent": {
+      "path": "crescent.png",
+      "width": 94,
+      "height": 128,
+      "pivot": [
+        57,
+        64
+      ],
+      "sourceRect": [
+        543,
+        0,
+        1086,
+        724
+      ],
+      "sha256": "4625e0da3e49224af344a35ced0bdcde3f27f74c302511e80b15530e380e200e"
+    },
+    "upper": {
+      "path": "upper.png",
+      "width": 64,
+      "height": 52,
+      "pivot": [
+        22,
+        33
+      ],
+      "sourceRect": [
+        1086,
+        0,
+        1629,
+        724
+      ],
+      "sha256": "54f8db3aa40590a8831e5e68e85a5fe255f0b429bdae1eb35f05792b07e3ba55"
+    },
+    "lower": {
+      "path": "lower.png",
+      "width": 58,
+      "height": 64,
+      "pivot": [
+        18,
+        25
+      ],
+      "sourceRect": [
+        1629,
+        0,
+        2172,
+        724
+      ],
+      "sha256": "32c9be6ebe9cbb78f84a3678361634d4c0097b358e5625a965f0ba7b7b466087"
+    }
+  }
+}

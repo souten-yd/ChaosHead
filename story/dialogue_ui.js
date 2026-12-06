@@ -3,7 +3,7 @@
    → text box (name plate, text, continue mark) → controls. Production notes only appear with
    {debug:true} (Story Lab default), never in the game. */
 (function(){'use strict';
-const TRIGGER_LABELS={before:'出撃前',start:'作戦開始',important:'戦況',boss:'大型機接近',victory:'作戦成功',defeat:'作戦失敗',after:'帰投',retreat:'敵機離脱',opening:'オープニング'};
+const TRIGGER_LABELS={before:'出撃前',start:'作戦開始',important:'戦況',boss:'大型機接近',victory:'作戦成功',defeat:'作戦失敗',after:'帰投',retreat:'敵機離脱',opening:'オープニング',transit:'航行中・船内'};
 const CHAPTER_DIGITS='〇一二三四五六七八九十';
 function chapterLabel(n){return '第'+(n<=10?CHAPTER_DIGITS[n]:n)+'章'}
 window.ChaosDialogueUI=class {
@@ -85,8 +85,10 @@ const style=document.createElement('style');style.textContent=`
 #storyDialog.has-cg .story-backdrop{filter:brightness(.62)}#storyDialog.cg-focus .story-backdrop{filter:none}
 .story-actors{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:flex-end;padding:0 4%;transition:opacity .3s}
 #storyDialog.cg-focus .story-actors{opacity:0}
-.story-actors figure{position:relative;margin:0;width:min(34%,260px);transition:opacity .2s,transform .2s,filter .2s;opacity:.55;filter:brightness(.7);transform:scale(.94);transform-origin:bottom center}
-.story-actors figure.speaking{opacity:1;filter:none;transform:none}.story-actors figure.empty{visibility:hidden}
+/* The speaker is shown by light only. Scaling the speaker up and the listener down made the two portraits
+   pump forward and back on every line (the opening alternates sides each line). */
+.story-actors figure{position:relative;margin:0;width:min(34%,260px);transition:opacity .25s ease-out,filter .25s ease-out;opacity:.6;filter:brightness(.7)}
+.story-actors figure.speaking{opacity:1;filter:none}.story-actors figure.empty{visibility:hidden}
 .story-actors img{display:block;width:100%;aspect-ratio:1;object-fit:contain;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
 .story-actors figure.missing img{visibility:hidden}.story-actors figure.missing::before{content:'立ち絵なし';position:absolute;inset:40% 0 auto;text-align:center;color:#99a5b1;font-size:13px}
 .story-actors figcaption{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:12px;color:#dfe5ea;text-shadow:0 1px 3px #000}

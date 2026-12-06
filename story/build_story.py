@@ -2,14 +2,16 @@
 Source scripts remain explicitly draft until individually authored and reviewed.
 """
 from pathlib import Path
-import base64,json
+import base64,json,sys
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from cg_catalog import records as cg_records
 ROOT=Path(__file__).resolve().parents[1]; S=ROOT/'story'
 TRIGGERS=['before','start','important','boss','victory','defeat','after','retreat']
 DIRECTIONS=['front','left','right'];EXPRESSIONS=['neutral','anger','sad','smile','shock','hurt'];POSES=['normal','salute','command','crossed','comms','hurt']
 chars=json.loads((S/'characters.json').read_text());campaign=json.loads((S/'campaign.json').read_text());ids={c['id']:i for i,c in enumerate(chars)}
 opening=json.loads((S/'opening.json').read_text()) if (S/'opening.json').exists() else []
 cgrefs=json.loads((S/'cg_refs.json').read_text()) if (S/'cg_refs.json').exists() else {}
-cg_manifest=json.loads((S/'cg_manifest.json').read_text()) if (S/'cg_manifest.json').exists() else {'records':[]}
+cg_manifest={'records':cg_records(S)}  # authored + claude-added (when switched on)
 cgids={r['path']:r['id'] for r in cg_manifest['records'] if r['format']=='rgb-png'}
 scenes=[]
 for stage in campaign:
@@ -19,6 +21,11 @@ for stage in campaign:
   if lines:scenes.append(dict(id=(stage['stage']-1)*8+index,stage=stage['stage'],trigger=trigger,lines=lines,status=stage.get('scriptStatus','draft')))
 if opening and cgrefs.get('0:opening'):opening[0]['cg']=cgrefs['0:opening']
 if opening:scenes.append(dict(id=800,stage=0,trigger='opening',lines=opening,status='authored-unreviewed'))
+transit=json.loads((S/'navigation/transit.json').read_text())
+for scene in transit:
+ lines=[dict(line) for line in scene['lines']]
+ if scene.get('cg'):lines[0]['cg']=scene['cg']
+ scenes.append(dict(id=scene['id'],stage=scene['stage'],trigger='transit',lines=lines,status='authored-unreviewed'))
 scenes.sort(key=lambda s:s['id'])
 for scene in scenes:
  slots=[None,None];previous=1
@@ -33,7 +40,7 @@ for scene in scenes:
  out.append('};')
 out.append('inline const Scene scenes[]={')
 for s in scenes:
- trigger=TRIGGERS.index(s['trigger']) if s['trigger'] in TRIGGERS else 8
+ trigger=TRIGGERS.index(s['trigger']) if s['trigger'] in TRIGGERS else 10 if s['trigger']=='transit' else 8
  out.append('{%d,%d,Trigger(%d),lines%d,%d},'%(s['id'],s['stage'],trigger,s['id'],len(s['lines'])))
 out+=['};','inline const Scene*find(uint16_t id){for(const auto&s:scenes)if(s.id==id)return &s;return nullptr;}','inline const char*names[]={'+','.join(json.dumps(c['name'],ensure_ascii=False) for c in chars)+'};','inline const char*characterIds[]={'+','.join(json.dumps(c['id']) for c in chars)+'};','}}']
 (ROOT/'runtime/StoryData.h').write_text('\n'.join(out)+'\n')
@@ -52,7 +59,16 @@ navigation=json.loads((S/'navigation/galaxy.json').read_text());nav_images={}
 for key in ['interstellar','shuttle']:
  path=S/'navigation/sprites'/f'{key}.png'
  if path.exists():nav_images[key]='data:image/png;base64,'+base64.b64encode(path.read_bytes()).decode()
-data=dict(navigation=navigation,navImages=nav_images,charon='data:image/png;base64,'+charon if charon else None,portraitStates=portrait_states,cgs=cgs,wasm=base64.b64encode((ROOT/'game/core.wasm').read_bytes()).decode(),version=1,title='CHAOS HEAD — ASHEN HORIZON',characters=chars,campaign=campaign,scenes=scenes,portraits=art,artworkStatus='Base portraits only; animation layers pending',scriptStatus='Mixed authored and templated draft; see each stage status')
+data=dict(navigation=navigation,navImages=nav_images,charon='data:image/png;base64,'+charon if charon else None,portraitStates=portrait_states,cgs=cgs,wasm=base64.b64encode((ROOT/'game/core.wasm').read_bytes()).decode(),version=1,title='CHAOS HEAD — ASHEN HORIZON',characters=chars,campaign=campaign,scenes=scenes,portraits=art,artworkStatus='Base portraits only; animation layers pending',scriptStatus='All 100 stages authored; editorial review pending' if all(stage.get('scriptStatus')=='authored-unreviewed' for stage in campaign) else 'Mixed authored and templated draft; see each stage status')
+expansion=S/'expansion'
+expansion_manifest=expansion/'manifest.json'
+if expansion_manifest.is_file():
+ records=json.loads(expansion_manifest.read_text())['records']
+ expansion_art={record['id']:'data:image/png;base64,'+base64.b64encode((expansion/record['path']).read_bytes()).decode()
+                for record in records if record['format']=='rgba-png'}
+ data['expansionCharacters']=[dict(character,portraitImage=expansion_art[character['id']])
+                              for character in json.loads((expansion/'characters.json').read_text())
+                              if character['id'] in expansion_art]
 (S/'bundle.js').write_text('window.ChaosStoryData='+json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+';\n')
 print(f'{len(scenes)} scenes compiled; {len(art)} actual base portraits; draft status retained')
 
@@ -67,7 +83,7 @@ portrait+=['};','}}']
 
 image_records={r['id']:r for r in cg_manifest['records'] if r['format']=='rgb565le'}
 header=['// Generated actual event CG references.','#pragma once','#include <stdint.h>','namespace chaos { namespace story {','struct CGAsset {const char*path;uint32_t bytes,crc;};','inline const CGAsset cgAssets[]={']
-for index in range(48):
+for index in range(max([47]+list(image_records))+1):
  r=image_records.get(index)
  header.append('{%s,%d,%du},'%(json.dumps('/ChaosHead/story/'+r['path']) if r else 'nullptr',r['bytes'] if r else 0,r['crc32'] if r else 0))
 header+=['};','}}'];(ROOT/'runtime/StoryCG.h').write_text('\n'.join(header)+'\n')

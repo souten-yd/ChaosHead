@@ -1,0 +1,5 @@
+[
+ {"id":"hybrid-spinecourier","name":"スパイン・クーリエ","faction":"hybrid","role":"不整地の医療荷役・補給","silhouette":"四足の長い有機脊柱と脚の外に沿う補助ピストン","motionPlan":"通常時は有機脚で歩く、荷重が増すと外付け支柱が追従、停車時に胴を下げ荷を降ろす"},
+ {"id":"abyss-tidemantle","name":"タイド・マントル","faction":"enemy-abyss","role":"圧力勾配の監視・水中迎撃","silhouette":"膨らむ浮袋を囲む関節式耐圧環、ひだを尾に引く漂泳体","motionPlan":"浮袋の収縮で深度を変え、機械環を反らして旋回、後端の軟膜を波打たせる"},
+ {"id":"swarm-gyromantis","name":"ジャイロ・マンティス","faction":"enemy-swarm","role":"分断された群れの伝令・近距離防衛","silhouette":"細い昆虫脚、胸の姿勢制御環、折りたたんだ二枚の翼","motionPlan":"逆関節で跳躍後に翅を展開、胸の環で姿勢を揃え、着地と同時に前肢を開く"}
+]

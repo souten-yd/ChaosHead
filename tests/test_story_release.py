@@ -19,12 +19,21 @@ check = importlib.util.module_from_spec(spec); spec.loader.exec_module(check)
 release = check.release
 
 
-def sandbox():
+def sandbox(keep_chapters=None):
+    """A copy of the story sources. keep_chapters=N removes chapterNN.json beyond N, so the tests
+    can add chapters even when the repository already ships all of them."""
     directory = tempfile.TemporaryDirectory()
     root = Path(directory.name)
     shutil.copytree(ROOT / 'story', root / 'story', ignore=shutil.ignore_patterns('art', 'evidence', 'bundle.js', 'boss', 'source', 'sprites'))
     (root / 'runtime').mkdir()
     shutil.copyfile(ROOT / 'runtime/stages.json', root / 'runtime/stages.json')
+    shutil.copyfile(ROOT / 'runtime/StoryBoss.h', root / 'runtime/StoryBoss.h')
+    # The repository may hold chapters back (story/release.json); the sandbox starts without a cap.
+    (root / 'story/release.json').unlink(missing_ok=True)
+    if keep_chapters is not None:
+        for path in (root / 'story').glob('chapter[0-9][0-9].json'):
+            if int(path.stem[7:]) > keep_chapters:
+                path.unlink()
     return directory, root
 
 
@@ -68,7 +77,7 @@ class ReleaseTests(unittest.TestCase):
             self.assertEqual(errors, [])
 
     def test_new_chapter_ships_by_adding_its_file(self):
-        directory, root = sandbox()
+        directory, root = sandbox(keep_chapters=5)
         with directory:
             before = release.compute(root)['releasedChapters']
             for number in range(before + 1, 8):
@@ -100,6 +109,15 @@ class ReleaseTests(unittest.TestCase):
                     errors, _, _ = check.check_sources(root)
                     self.assertTrue(errors, name)
 
+    def test_charon_stage_counts_as_boss_stage(self):
+        """CHARON enters as a boss on 68 (no regular boss there): its "boss" moment is required, not an error."""
+        self.assertEqual(check.charon_stages(ROOT), {68, 85, 100})
+        directory, root = sandbox()
+        with directory:
+            edit(root, 7, lambda rows: rows[7]['scenes'].pop('boss'))
+            errors, _, _ = check.check_sources(root)
+            self.assertTrue(any('作戦68: boss stage has no "boss" scene' in e for e in errors), errors)
+
     def test_missing_portrait_blocks_only_released_chapters(self):
         directory, root = sandbox()
         with directory:
@@ -117,11 +135,11 @@ class ReleaseTests(unittest.TestCase):
             self.assertTrue(any('stale' in e for e in errors))
 
     def test_release_header_follows_new_chapter(self):
-        directory, root = sandbox()
+        directory, root = sandbox(keep_chapters=5)
         with directory:
-            for name in ('StoryData.h', 'StoryRelease.h'):
-                shutil.copyfile(ROOT / 'runtime' / name, root / 'runtime' / name)
-            self.assertEqual(check.check_generated(root), [])
+            shutil.copyfile(ROOT / 'runtime/StoryData.h', root / 'runtime/StoryData.h')
+            (root / 'runtime/StoryRelease.h').write_text(release.header(root=root))
+            self.assertIn('kReleasedThrough=50;', release.header(root=root))
             complete_chapter(root, 6)
             self.assertIn('kReleasedThrough=60;', release.header(root=root))
             errors = check.check_generated(root)
