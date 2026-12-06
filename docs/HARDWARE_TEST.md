@@ -47,3 +47,6 @@
 ## 付録: コマンド一覧
 `ping` `help` `tap x y` `hold x y ms`（押下のみ）`swipe x1 y1 x2 y2`（戦闘中はカメラ）`screen hangar|deck|equip|battle|diag` `stage N` `battle N [real]` `auto on|off` `stats` `perfreset` `shot` `bench [秒]` `soak 分|stop` `imu` `present full|diff|dma` `rle on [KiB]|off` `cap ms`（0=無制限）`tilt cal|sens 1-5|on|off|reset|status` `sdinfo` `sdls [dir] [-r]` `sdput path size crc32hex` `sdget path` `sdsha path` `sdrm path` `sdinit`。
 返事は `OK ...` / `ERR ...` / JSON 1 行。`shot` は `SHOT 320 240 rgb565le N` + 生バイト + `SHOTEND crc32`。
+
+## 付録: 2 回目以降の更新（ランチャーの SD 導入）
+版は `ChaosHead/Version.h` の `CHAOS_VERSION` が唯一の定義（この文書の版はそれに合わせる）。`pio run -e cores3-launcher` のあと `python tools/device/publish_app.py P` で SD の `/apps/chaoshead/app.bin`・`app.json` を書き、sha256 を読み戻して照合する。その後 LAUNCHER でランチャーへ戻り、一覧から導入する。

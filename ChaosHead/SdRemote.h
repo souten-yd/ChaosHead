@@ -6,7 +6,7 @@
 #include "Storage.h"
 namespace device { namespace sdremote {
 constexpr size_t kBlock = 4096;
-inline bool okPath(const char* p) { size_t n = strlen(p); return n > 11 && n < 90 && !strncmp(p, "/ChaosHead/", 11) && !strstr(p, "..") && !strchr(p, '\\') && p[n - 1] != '/'; }
+inline bool okPath(const char* p) { size_t n = strlen(p); return n > 11 && n < 90 && (!strncmp(p, "/ChaosHead/", 11) || !strncmp(p, "/apps/chaoshead/", 16)) && !strstr(p, "..") && !strchr(p, '\\') && p[n - 1] != '/'; }
 // 全部書く。3 秒進まなければ（ホストが読んでいない・抜けた）諦める
 inline bool writeAll(const uint8_t* b, size_t n) { size_t o = 0; uint32_t last = millis(); while (o < n) { size_t w = Serial.write(b + o, n - o); if (w) { o += w; last = millis(); } else if (millis() - last > 3000) return false; else delay(1); } return true; }
 inline uint32_t crcUpdate(uint32_t c, const uint8_t* d, size_t n) { for (size_t i = 0; i < n; i++) { c ^= d[i]; for (int j = 0; j < 8; j++) c = (c >> 1) ^ (0xedb88320u & uint32_t(-int32_t(c & 1))); } return c; }

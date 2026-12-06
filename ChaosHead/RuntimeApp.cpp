@@ -16,7 +16,8 @@
 static_assert(ESP_ARDUINO_VERSION_MAJOR==3&&ESP_ARDUINO_VERSION_MINOR==3&&ESP_ARDUINO_VERSION_PATCH==13,"ChaosHead requires Arduino-ESP32 3.3.13");
 namespace {
 using namespace chaos;
-constexpr const char*kFirmwareVersion="0.2.0";
+#include "Version.h"
+constexpr const char*kFirmwareVersion=CHAOS_VERSION;
 device::Storage storage;device::SaveStore saveStore;device::AudioBank audio(storage);M5Canvas canvas(&M5.Display);device::Renderer renderer(storage,canvas);Combat battle;SaveData save;device::Presenter presenter(canvas);device::Tilt tilt;
 enum class Screen:uint8_t{Hangar,Deck,Equipment,Battle,Diagnostics};Screen screen=Screen::Hangar;
 // bench / soak の状態（シリアルの bench・soak コマンドが使う。実プレイでは None）
