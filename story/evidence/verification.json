@@ -43,48 +43,16 @@
     "Stage 38: retreat not authored",
     "Stage 39: retreat not authored",
     "Stage 40: retreat not authored",
-    "Stage 41: start not authored",
-    "Stage 41: important not authored",
-    "Stage 41: after not authored",
     "Stage 41: retreat not authored",
-    "Stage 42: start not authored",
-    "Stage 42: important not authored",
-    "Stage 42: after not authored",
     "Stage 42: retreat not authored",
-    "Stage 43: start not authored",
-    "Stage 43: important not authored",
-    "Stage 43: after not authored",
     "Stage 43: retreat not authored",
-    "Stage 44: start not authored",
-    "Stage 44: important not authored",
-    "Stage 44: after not authored",
     "Stage 44: retreat not authored",
-    "Stage 45: start not authored",
-    "Stage 45: important not authored",
-    "Stage 45: after not authored",
     "Stage 45: retreat not authored",
-    "Stage 45: boss scene missing",
-    "Stage 46: start not authored",
-    "Stage 46: important not authored",
-    "Stage 46: after not authored",
     "Stage 46: retreat not authored",
-    "Stage 47: start not authored",
-    "Stage 47: important not authored",
-    "Stage 47: after not authored",
     "Stage 47: retreat not authored",
-    "Stage 48: start not authored",
-    "Stage 48: important not authored",
-    "Stage 48: after not authored",
     "Stage 48: retreat not authored",
-    "Stage 49: start not authored",
-    "Stage 49: important not authored",
-    "Stage 49: after not authored",
     "Stage 49: retreat not authored",
-    "Stage 50: start not authored",
-    "Stage 50: important not authored",
-    "Stage 50: after not authored",
     "Stage 50: retreat not authored",
-    "Stage 50: boss scene missing",
     "Stage 51: start not authored",
     "Stage 51: important not authored",
     "Stage 51: after not authored",
@@ -296,15 +264,15 @@
     "Stage 100: retreat not authored",
     "Stage 100: boss scene missing",
     "Direction/expression/mouth/eye/pose layers are not produced",
-    "60 stages remain templated drafts",
-    "No appearance: f4_0,f4_1,f4_2,f4_3,f4_4,f6_0,f6_1,f6_2,f6_3,f6_4",
+    "50 stages remain templated drafts",
+    "No appearance: f6_0,f6_1,f6_2,f6_3,f6_4",
     "Repeated templated dialogue remains"
   ],
   "characters": 65,
   "stages": 100,
-  "lines": 1154,
-  "uniqueTexts": 814,
-  "speakersUsed": 55,
+  "lines": 1265,
+  "uniqueTexts": 984,
+  "speakersUsed": 60,
   "actualBasePortraits": 65,
   "actualRgb565": 70,
   "actualExpressionVariants": 5,
@@ -350,9 +318,7 @@
     37,
     38,
     39,
-    40
-  ],
-  "templatedDraftStages": [
+    40,
     41,
     42,
     43,
@@ -362,7 +328,9 @@
     47,
     48,
     49,
-    50,
+    50
+  ],
+  "templatedDraftStages": [
     51,
     52,
     53,
@@ -417,55 +385,55 @@
   "repeatedTexts": [
     {
       "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-      "count": 60
+      "count": 50
     },
     {
       "text": "全員、配置につけ。生きて帰るぞ。",
-      "count": 60
+      "count": 50
     },
     {
       "text": "撤退命令。要塞を失えば全てが終わる。",
-      "count": 60
+      "count": 50
     },
     {
       "text": "作戦区域を確保。次の座標を送ります。",
-      "count": 54
+      "count": 45
     },
     {
       "text": "負傷者を収容しろ。先へ進む。",
-      "count": 54
-    },
-    {
-      "text": "我らは死者の声を忘れない。",
-      "count": 9
-    },
-    {
-      "text": "旧命令を実行中。例外申請を拒否する。",
-      "count": 9
-    },
-    {
-      "text": "命令書には避難民の名前など載っていない。",
-      "count": 9
+      "count": 45
     },
     {
       "text": "地の底が泣いている。鉄の足音を止めろ。",
-      "count": 9
+      "count": 8
     },
     {
       "text": "炉を止めれば街が凍る。お前たちに責任が取れるか。",
-      "count": 8
+      "count": 7
     },
     {
       "text": "結晶に刻まれた記憶を、お前たちは兵器と呼ぶ。",
-      "count": 8
+      "count": 7
     },
     {
       "text": "重力の傷はまだ閉じていない。",
-      "count": 8
+      "count": 7
+    },
+    {
+      "text": "我らは死者の声を忘れない。",
+      "count": 7
+    },
+    {
+      "text": "旧命令を実行中。例外申請を拒否する。",
+      "count": 7
+    },
+    {
+      "text": "命令書には避難民の名前など載っていない。",
+      "count": 7
     },
     {
       "text": "この戦争の意味が変わったな。",
-      "count": 5
+      "count": 4
     }
   ],
   "artVisualReview": "Source contact sheet reviewed; per-state continuity and background cleanup remain pending",
