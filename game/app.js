@@ -20,7 +20,7 @@ const byKey=new Map(DATA.units.map(u=>[u.runtimeKey,u])),factions=[...new Map(DA
 const data=()=>new DataView(core.memory.buffer),STAT_MAX={};for(const k of ['cost','hp','damage'])STAT_MAX[k]=Math.max(...DATA.units.filter(u=>u.side==='ally').map(u=>u.stats[k]));
 
 function say(text,ms=3000){$('status').textContent=text;noticeUntil=performance.now()+ms}
-sound.onStatus=s=>{if(/開けません|必要です|効果音:/.test(s))say(s)};
+sound.onStatus=s=>{if(/開けません|必要です|効果音:/.test(s)&&!/play\(\)|pause\(\)/.test(s))say(s)};
 function saveLocal(){try{const bytes=new Uint8Array(core.memory.buffer,core.saveAddress(),core.saveBytes());let s='';for(const b of bytes)s+=String.fromCharCode(b);localStorage.setItem(KEY,btoa(s));$('saveState').textContent='セーブ済み / このブラウザ';return true}catch(e){$('saveState').textContent='保存できません：この回の進行は一時保存';return false}}
 function loadLocal(){try{const s=localStorage.getItem(KEY);if(!s)return;const bytes=Uint8Array.from(atob(s),c=>c.charCodeAt(0));if(bytes.length!==core.saveBytes()){localStorage.setItem(KEY+'.original',s);say('以前のセーブを別名で保持しました。新しい編成で開始します。',7000);return}new Uint8Array(core.memory.buffer,core.saveAddress(),bytes.length).set(bytes);if(!core.restoreSave()){localStorage.setItem(KEY+'.original',s);say('破損したセーブを保管し、初期編成で開始します。',7000)}}catch(e){say('保存データを読み込めませんでした。元データは変更していません。',7000)}}
 const setting=(field,index=0)=>core.setting(field,index);
@@ -147,7 +147,7 @@ function drawAbility(g,t){const kind=metrics[8],elapsed=metrics[9],[mx0,my]=muzz
 function draw(time,blend){const c=$('arena'),g=c.getContext('2d'),W=view.w,live=running&&!paused,simMs=metrics[4]+(live&&!metrics[5]?blend*TICK:0),fx=fxClock+(live?blend*TICK:0),t=running?simMs/1000:time/1000,env=running?ENVIRONMENTS[metrics[21]]:ENVIRONMENTS[stageRow(+$('stage').value||1)[4]];
  g.setTransform(view.z,0,0,view.z,0,0);g.imageSmoothingEnabled=false;
  if(!running){R.environment(g,W,VIEW_H,time/1000,env);weather(g,env,time/1000,W);return}
- readUnits();if(following){let front=145;for(const u of fighters)if(u.used&&!u.side&&u.state!==4)front=Math.max(front,u.x);const target=Math.max(0,Math.min(WORLD-W,front-W*.42));camera+=(target-camera)*.08}
+ readUnits();if(following){let front=145;for(const u of fighters)if(u.used&&!u.side&&u.state!==4)front=Math.max(front,u.x);/* strategic weapons: the camera leaves the front to show the shot arriving */const focus=metrics[7]&&metrics[8]>=2&&metrics[9]>2700?metrics[23]-W*.62:front-W*.42,target=Math.max(0,Math.min(WORLD-W,focus));camera+=(target-camera)*.08}
  const sx=shake>0?Math.round((Math.random()-.5)*shake):0,sy=shake>0?Math.round((Math.random()-.5)*shake*.6):0;
  R.environment(g,W,VIEW_H,camera/26,env);g.save();g.translate(sx,sy);weather(g,env,fx/1000,W);
  const over=metrics[5],ruin=ended>=0?fx-ended:0,mode=metrics[7]?['artillery','shield','strongest','charged','blackhole'][metrics[8]]:fx-hurtAt[0]<260?'hit':metrics[11]?'shield':fx-baseFlash<900?'artillery':'move',p=metrics[7]?metrics[9]/7500:fx-hurtAt[0]<260?(fx-hurtAt[0])/260:fx-baseFlash<900?.3+(fx-baseFlash)/2400:0;
@@ -178,11 +178,11 @@ function drawHangar(time){const t=time/1000,bay=$('bay'),g=bay.getContext('2d');
 function advance(dt){if(!running||paused)return;core.tick(dt);fxClock+=dt;getMetrics();events();
  for(let side=0;side<2;side++){const hp=metrics[side];if(hp<lastHp[side]-.5){hurtAt[side]=fxClock;const x=side?WORLD-95:95;burst(x+(Math.random()-.5)*30,GROUND-20-Math.random()*34,4,side?'#ffb38a':'#b5e7ff',60);$(side?'enemyGauge':'ownGauge').classList.remove('hurt');void $(side?'enemyGauge':'ownGauge').offsetWidth;$(side?'enemyGauge':'ownGauge').classList.add('hurt');if(!side)quake(2)}lastHp[side]=hp}
  const k=dt/1000;for(const p of particles)if(p.life>0){p.life-=k;p.x+=p.vx*k;p.y+=p.vy*k;p.vy+=p.gravity*k;if(p.y>GROUND+4&&p.gravity>0){p.y=GROUND+4;p.vy*=-.3;p.vx*=.5}}
- shake=Math.max(0,shake-dt*.02);flash=Math.max(0,flash-dt*.004);if(metrics[5]){if(ended<0)ended=fxClock;if(fxClock-ended>=1600)result()}}
-function loop(now){const delta=Math.min(100,now-last||16);last=now;if(running&&!paused){accumulator+=delta;let count=0;while(accumulator>=TICK&&count++<4){advance(TICK);accumulator-=TICK}if(accumulator>TICK)accumulator=TICK}
+ shake=Math.max(0,shake-dt*.02);flash=Math.max(0,flash-dt*.004);if(metrics[5]){if(ended<0)ended=fxClock;/* live play shows the collapse first; an externally fast-forwarded battle reports at once */if(!inFrame||fxClock-ended>=1600)result()}}
+function loop(now){const delta=Math.min(100,now-last||16);last=now;if(running&&!paused){accumulator+=delta;let count=0;inFrame=true;while(accumulator>=TICK&&count++<4){advance(TICK);accumulator-=TICK}inFrame=false;if(accumulator>TICK)accumulator=TICK}
  if(loaded){const begin=performance.now();draw(now,Math.min(1,accumulator/TICK));if(!running&&!$('hangar').classList.contains('hide'))drawHangar(now);frameStats.push(performance.now()-begin);if(frameStats.length>240)frameStats.shift();if(now-uiClock>=66){uiClock=now;refreshUI();if(performance.now()>noticeUntil&&$('status').textContent)$('status').textContent=''}}
  requestAnimationFrame(loop)}
-const frameStats=[];let stress=0;
+const frameStats=[];let stress=0,inFrame=false;
 (async()=>{const bytes=Uint8Array.from(atob(CORE_WASM),c=>c.charCodeAt(0)),instance=await WebAssembly.instantiate(bytes);core=instance.instance.exports;core.__wasm_call_ctors?.();core.initialize();await R.init();loadLocal();loaded=true;getMetrics();setupUI();$('loading').textContent='500 機体・関節リグ・10 要塞 準備完了';requestAnimationFrame(loop);
  window.ChaosGame={core,metrics,fighters,sound,start,advance,returnHangar,saveLocal,setting,view,frameStats,get running(){return running},get paused(){return paused},get training(){return training},set stress(n){stress=n},get camera(){return camera}}})().catch(e=>{$('loading').textContent='読み込みに失敗しました: '+e.message;console.error(e)});
 window.addEventListener('pagehide',()=>sound.dispose());
