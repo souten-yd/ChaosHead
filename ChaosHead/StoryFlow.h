@@ -31,7 +31,8 @@ public:
   if(ending){char title[32];snprintf(title,sizeof title,"%s　完",name);jpText(c,160,104,title,ui::kSand,middle_center,2);snprintf(b,sizeof b,"「%s」",chapter->name);jpText(c,160,134,b,ui::kInk);}
   else{jpText(c,160,104,name,ui::kSand,middle_center,2);jpText(c,160,134,chapter->name,ui::kInk);}
   if(ending){const auto*next=chaos::story::chapterOf(chapter->last+1);char nextName[24];chapterName(nextName,sizeof nextName,chapter->number+1);
-   if(next&&chaos::story::nextChapterReleased(chapter->last)){snprintf(b,sizeof b,"次は%s「%s」",nextName,next->name);jpText(c,160,158,b,ui::kDim);}
+   if(!next)jpText(c,160,158,"全作戦の物語が完結しました。",ui::kDim);
+   else if(chaos::story::nextChapterReleased(chapter->last)){snprintf(b,sizeof b,"次は%s「%s」",nextName,next->name);jpText(c,160,158,b,ui::kDim);}
    else{snprintf(b,sizeof b,"%sは制作中です。",nextName);jpText(c,160,152,b,ui::kAmber);snprintf(b,sizeof b,"作戦 %02u 以降は戦闘のみで遊べます。",unsigned(chapter->last+1));jpText(c,160,167,b,ui::kDim);}}
   else{snprintf(b,sizeof b,"%s　作戦 %02u〜%02u",chapter->planet?chapter->planet:"",unsigned(chapter->first),unsigned(chapter->last));jpText(c,160,158,b,ui::kDim);}
   jpText(c,160,214,"タップで続ける",ui::kLine);}

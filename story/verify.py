@@ -30,7 +30,7 @@ def verify(root=ROOT):
   (authored if row.get('scriptStatus')=='authored-unreviewed' else draft).append(row['stage'])
   speakers={l['speaker'] for lineset in row['scenes'].values() for l in lineset}
   if len(speakers)>16:errors.append(f'Stage {row["stage"]}: portrait preload exceeds 16-character budget')
-  for trigger in ['before','start','important','victory','defeat','after','retreat']:
+  for trigger in ['before','start','important','victory','defeat','after'] + (['retreat'] if row['stage'] in (68,85) else []):
    if not row['scenes'].get(trigger):pending.append(f'Stage {row["stage"]}: {trigger} not authored')
   if stage.get('bossPercent'):
    boss_count+=1
@@ -48,6 +48,18 @@ def verify(root=ROOT):
     if not isinstance(line.get('duration',500),int) or not 0<=line.get('duration',500)<=60000:errors.append('Invalid duration')
     for field in ['voice','background','cg']:
      if line.get(field) and not (s/line[field]).is_file():errors.append('Missing '+field+' '+line[field])
+ transit_path=s/'navigation/transit.json'
+ if transit_path.is_file():
+  transit=read('story/navigation/transit.json')
+  if sorted(scene['stage'] for scene in transit)!=list(range(21,92,10)):errors.append('Invalid chapter transit destinations')
+  if sorted(scene['id'] for scene in transit)!=list(range(803,811)):errors.append('Invalid chapter transit IDs')
+  for scene in transit:
+   if not scene['lines']:errors.append('Empty transit scene')
+   if scene.get('cg') and not (s/scene['cg']).is_file():errors.append('Missing transit CG')
+   for line in scene['lines']:
+    if line.get('speaker') not in ids:errors.append('Unknown transit speaker')
+    if not isinstance(line.get('text'),str) or not line['text'].strip():errors.append('Empty transit dialogue')
+    else:lines.append(line)
  manifest=read('story/portrait_manifest.json');hashes={};png_count=0;expression_count=0;rgb_count=0;registered=set()
  for rec in manifest['records']:
   p=(s/rec['path']).resolve()

@@ -1,16 +1,11 @@
 {
- "releasedThrough": 50,
- "stagesPlayed": 50,
+ "releasedThrough": 100,
+ "stagesPlayed": 100,
  "defeatChecked": true,
  "saveResumeChecked": true,
- "plainBattleBeyondRelease": {
-  "stage": 51,
-  "brief": "第六章　生体融合\n\n第六章は制作中です。この作戦はストーリーなしの戦闘として出撃します（第五章・作戦 50 までが物語つき）。",
-  "won": true,
-  "story": 0
- },
+ "plainBattleBeyondRelease": null,
  "browserErrors": [],
- "seconds": 26,
+ "seconds": 53,
  "harness": "credits granted through a sealed save and spent with the game purchase path; battles accelerated with AUTO",
  "steps": [
   {
@@ -831,6 +826,830 @@
    "forcedUnlock": false,
    "chapterCard": false,
    "travel": "第五章　軌道からの使者\n作戦 50「灯を返す港」へ　オルビス軌道拠点（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "boss",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 51,
+   "title": "眠れない船の灯",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": true,
+   "travel": "第六章　生体融合\n作戦 51「眠れない船の灯」へ　オルビス軌道拠点 → キメラ",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 52,
+   "title": "修理する権利",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第六章　生体融合\n作戦 52「修理する権利」へ　キメラ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 53,
+   "title": "七つの名札",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第六章　生体融合\n作戦 53「七つの名札」へ　キメラ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 54,
+   "title": "退院欄の海",
+   "won": false,
+   "retries": 2,
+   "forcedUnlock": true,
+   "chapterCard": false,
+   "travel": "第六章　生体融合\n作戦 54「退院欄の海」へ　キメラ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "defeat",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 55,
+   "title": "兄弟の呼出音",
+   "won": false,
+   "retries": 2,
+   "forcedUnlock": true,
+   "chapterCard": false,
+   "travel": "第六章　生体融合\n作戦 55「兄弟の呼出音」へ　キメラ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "defeat",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 56,
+   "title": "弟である証明",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第六章　生体融合\n作戦 56「弟である証明」へ　キメラ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 57,
+   "title": "見張りの交代",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第六章　生体融合\n作戦 57「見張りの交代」へ　キメラ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 58,
+   "title": "借りた拍子",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第六章　生体融合\n作戦 58「借りた拍子」へ　キメラ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 59,
+   "title": "請求先は生きている",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第六章　生体融合\n作戦 59「請求先は生きている」へ　キメラ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 60,
+   "title": "選び直せる記録",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第六章　生体融合\n作戦 60「選び直せる記録」へ　キメラ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "boss",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 61,
+   "title": "海が天井になる",
+   "won": false,
+   "retries": 2,
+   "forcedUnlock": true,
+   "chapterCard": true,
+   "travel": "第七章　深淵戦線\n作戦 61「海が天井になる」へ　アビス（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "defeat",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 62,
+   "title": "別の息を数える",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第七章　深淵戦線\n作戦 62「別の息を数える」へ　アビス（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 63,
+   "title": "ゼロ人の水圧",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第七章　深淵戦線\n作戦 63「ゼロ人の水圧」へ　アビス（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 64,
+   "title": "値札の裏の名",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第七章　深淵戦線\n作戦 64「値札の裏の名」へ　アビス（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 65,
+   "title": "沈んだ窓口",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第七章　深淵戦線\n作戦 65「沈んだ窓口」へ　アビス（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "boss",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 66,
+   "title": "作ったものの行方",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第七章　深淵戦線\n作戦 66「作ったものの行方」へ　アビス（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 67,
+   "title": "届いた拒否",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第七章　深淵戦線\n作戦 67「届いた拒否」へ　アビス（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 68,
+   "title": "渡し守の素顔",
+   "won": false,
+   "retries": 2,
+   "forcedUnlock": true,
+   "chapterCard": false,
+   "travel": "第七章　深淵戦線\n作戦 68「渡し守の素顔」へ　アビス（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "boss",
+    "defeat",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 69,
+   "title": "一つずつの熱",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第七章　深淵戦線\n作戦 69「一つずつの熱」へ　アビス（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 70,
+   "title": "中央のない一呼吸",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第七章　深淵戦線\n作戦 70「中央のない一呼吸」へ　アビス（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "boss",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 71,
+   "title": "灯の返事は三つ",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": true,
+   "travel": "第八章　群体の意志\n作戦 71「灯の返事は三つ」へ　アビス → ハイヴ",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 72,
+   "title": "冷たいところを歩く",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第八章　群体の意志\n作戦 72「冷たいところを歩く」へ　ハイヴ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 73,
+   "title": "貸借表の余白",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第八章　群体の意志\n作戦 73「貸借表の余白」へ　ハイヴ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 74,
+   "title": "誰の時刻にも揃えない",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第八章　群体の意志\n作戦 74「誰の時刻にも揃えない」へ　ハイヴ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 75,
+   "title": "向こう側からも聞く",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第八章　群体の意志\n作戦 75「向こう側からも聞く」へ　ハイヴ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "boss",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 76,
+   "title": "賛成の外側",
+   "won": false,
+   "retries": 2,
+   "forcedUnlock": true,
+   "chapterCard": false,
+   "travel": "第八章　群体の意志\n作戦 76「賛成の外側」へ　ハイヴ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "defeat",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 77,
+   "title": "返さない返事",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第八章　群体の意志\n作戦 77「返さない返事」へ　ハイヴ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 78,
+   "title": "国旗のない便",
+   "won": false,
+   "retries": 2,
+   "forcedUnlock": true,
+   "chapterCard": false,
+   "travel": "第八章　群体の意志\n作戦 78「国旗のない便」へ　ハイヴ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "defeat",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 79,
+   "title": "先に来た足跡",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第八章　群体の意志\n作戦 79「先に来た足跡」へ　ハイヴ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 80,
+   "title": "余った席の行き先",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第八章　群体の意志\n作戦 80「余った席の行き先」へ　ハイヴ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "boss",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 81,
+   "title": "着陸許可のない惑星",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": true,
+   "travel": "第九章　無の王国\n作戦 81「着陸許可のない惑星」へ　ハイヴ → ヌル",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 82,
+   "title": "弁番は時刻を覚えている",
+   "won": false,
+   "retries": 2,
+   "forcedUnlock": true,
+   "chapterCard": false,
+   "travel": "第九章　無の王国\n作戦 82「弁番は時刻を覚えている」へ　ヌル（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "defeat",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 83,
+   "title": "群れの外の証人",
+   "won": false,
+   "retries": 2,
+   "forcedUnlock": true,
+   "chapterCard": false,
+   "travel": "第九章　無の王国\n作戦 83「群れの外の証人」へ　ヌル（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "defeat",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 84,
+   "title": "開示の鍵は誰に",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第九章　無の王国\n作戦 84「開示の鍵は誰に」へ　ヌル（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 85,
+   "title": "帰り先に刺さる針",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第九章　無の王国\n作戦 85「帰り先に刺さる針」へ　ヌル（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "boss",
+    "retreat",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 86,
+   "title": "返事をしない庭",
+   "won": false,
+   "retries": 2,
+   "forcedUnlock": true,
+   "chapterCard": false,
+   "travel": "第九章　無の王国\n作戦 86「返事をしない庭」へ　ヌル（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "defeat",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 87,
+   "title": "一番重い試験",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第九章　無の王国\n作戦 87「一番重い試験」へ　ヌル（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 88,
+   "title": "違う図面で動く炉",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第九章　無の王国\n作戦 88「違う図面で動く炉」へ　ヌル（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 89,
+   "title": "待つための電力",
+   "won": false,
+   "retries": 2,
+   "forcedUnlock": true,
+   "chapterCard": false,
+   "travel": "第九章　無の王国\n作戦 89「待つための電力」へ　ヌル（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "defeat",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 90,
+   "title": "帰還承認は一人ずつ",
+   "won": false,
+   "retries": 2,
+   "forcedUnlock": true,
+   "chapterCard": false,
+   "travel": "第九章　無の王国\n作戦 90「帰還承認は一人ずつ」へ　ヌル（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "defeat",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 91,
+   "title": "ただいまを言う場所",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": true,
+   "travel": "第十章　最後の地平線\n作戦 91「ただいまを言う場所」へ　ヌル → 地球",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 92,
+   "title": "古い旗の下から",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第十章　最後の地平線\n作戦 92「古い旗の下から」へ　地球（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 93,
+   "title": "地図を返す日",
+   "won": false,
+   "retries": 2,
+   "forcedUnlock": true,
+   "chapterCard": false,
+   "travel": "第十章　最後の地平線\n作戦 93「地図を返す日」へ　地球（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "defeat",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 94,
+   "title": "灰梟への見積書",
+   "won": false,
+   "retries": 2,
+   "forcedUnlock": true,
+   "chapterCard": false,
+   "travel": "第十章　最後の地平線\n作戦 94「灰梟への見積書」へ　地球（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "defeat",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 95,
+   "title": "渡れない岸の作り方",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第十章　最後の地平線\n作戦 95「渡れない岸の作り方」へ　地球（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "boss",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 96,
+   "title": "遅い区画に合わせる",
+   "won": false,
+   "retries": 2,
+   "forcedUnlock": true,
+   "chapterCard": false,
+   "travel": "第十章　最後の地平線\n作戦 96「遅い区画に合わせる」へ　地球（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "defeat",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 97,
+   "title": "空席を票にしない",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第十章　最後の地平線\n作戦 97「空席を票にしない」へ　地球（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 98,
+   "title": "鍵を受け取らない者",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第十章　最後の地平線\n作戦 98「鍵を受け取らない者」へ　地球（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 99,
+   "title": "灰梟、最後の航行",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第十章　最後の地平線\n作戦 99「灰梟、最後の航行」へ　地球（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 100,
+   "title": "灰燼の地平線",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第十章　最後の地平線\n作戦 100「灰燼の地平線」へ　地球（地上移動）",
    "scenes": [
     "before",
     "start",

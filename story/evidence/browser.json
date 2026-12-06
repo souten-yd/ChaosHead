@@ -1,5 +1,5 @@
 {
-  "allSceneCursorPlayback": 477,
+  "allSceneCursorPlayback": 632,
   "actualPortraitsDecoded": 65,
   "replayDoesNotMutateSave": true,
   "battlePaused": true,
@@ -8,7 +8,9 @@
   "corruptSidecarPreserved": true,
   "combatSaveUnchanged": true,
   "browserErrors": [],
-  "fullCampaignAuthorshipComplete": false,
+  "transitPauseAndArrival": true,
+  "finalVictoryToEpilogue": true,
+  "fullCampaignAuthorshipComplete": true,
   "portraitAnimationAssetsComplete": false,
   "hardwareTested": false
 }
