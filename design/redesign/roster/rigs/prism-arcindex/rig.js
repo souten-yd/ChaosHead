@@ -3,7 +3,7 @@ const canvas = document.querySelector('canvas');
 const ctx = canvas.getContext('2d');
 const status = document.querySelector('#status');
 const buttons = [...document.querySelectorAll('[data-mode]')];
-const parts = {};
+const renderer = new ArcIndexRenderer(window.ArcIndexParts || {});
 const durations = {idle: Infinity, dash: 900, pulse: 1250, scatter: 1050};
 let mode = 'idle';
 let started = performance.now();
@@ -12,15 +12,6 @@ function select(next, now = performance.now()) {
     mode = next;
     started = now;
     for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
-}
-
-function drawPart(name, x, y, angle) {
-    const {image, pivot} = parts[name];
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(angle);
-    ctx.drawImage(image, -pivot[0], -pivot[1]);
-    ctx.restore();
 }
 
 function frame(now) {
@@ -55,10 +46,7 @@ function frame(now) {
         }
     }
     const pull = charge * (1 - pulse);
-    drawPart('crescent', x - 35 - 21 * scatter + 9 * pull, y, -0.45 * dash - 0.32 * scatter);
-    drawPart('core', x, y, Math.sin(now / 800) * 0.13);
-    drawPart('upper', x + 15 + 29 * scatter, y - 27 - 24 * scatter + 15 * pull, 0.45 * dash + 0.7 * scatter + 0.36 * pull);
-    drawPart('lower', x + 11 + 34 * scatter, y + 27 + 25 * scatter - 15 * pull, -0.48 * dash - 0.62 * scatter - 0.4 * pull);
+    renderer.draw(ctx, {x, y, time: now, dash, charge: pull, scatter});
     if (mode === 'pulse' && t >= 0.62 && pulse < 1) {
         ctx.strokeStyle = '#d9c6ff';
         ctx.globalAlpha = 1 - pulse;
@@ -74,13 +62,8 @@ function frame(now) {
 
 (async () => {
     if (!window.ArcIndexParts) throw Error('パーツデータがありません。');
-    await Promise.all(Object.entries(window.ArcIndexParts).map(async ([name, part]) => {
-        const image = new Image();
-        image.src = part.src;
-        await image.decode();
-        if (image.naturalWidth !== part.width || image.naturalHeight !== part.height) throw Error(name);
-        parts[name] = {...part, image};
-    }));
+    await renderer.loaded;
+    if (!renderer.ready) throw Error('パーツ画像を読み込めません。');
     for (const button of buttons) button.addEventListener('click', () => select(button.dataset.mode));
     status.textContent = '独立した4パーツの可動試作。戦闘処理への接続は作業中です。';
     requestAnimationFrame(frame);

@@ -235,7 +235,7 @@ function draw(time,blend){const c=$('arena'),g=c.getContext('2d'),W=view.w,live=
  if(metrics[11]){const q=(fx/900)%1,cx=118-camera,cy=GROUND-34;g.strokeStyle='#80e1ee';g.lineWidth=2;g.globalAlpha=.85;g.beginPath();g.ellipse(cx,cy,34,52,0,-Math.PI/2,Math.PI/2);g.stroke();g.lineWidth=1;g.globalAlpha=.35;for(let i=1;i<4;i++){g.beginPath();g.ellipse(cx,cy,34-i*8,52,0,-Math.PI/2,Math.PI/2);g.stroke()}g.globalAlpha=1-q;g.beginPath();g.ellipse(cx,cy,34+q*8,52+q*8,0,-Math.PI/2,Math.PI/2);g.stroke();g.globalAlpha=1}
  const tech=metrics[25]?['prism','orbit','verdant'][metrics[24]]:'native';
  for(let pass=0;pass<2;pass++)for(const u of fighters){if(!u.used||(u.state===4)!==(pass===0))continue;const x=u.px+(u.x-u.px)*(live?blend:1)-camera;if(x<-90||x>W+90)continue;if(u.index===500){drawCharon(g,u,x);continue;}const unit=DATA.units[u.index],clip=unit.rig.clips[u.state]||DEFEAT_CLIP,ms=u.animMs+(live?blend*TICK:0),phase=Math.min(.9999,(clip.loop?(ms*clip.fps/1000)%clip.count:Math.min(clip.count-.001,ms*clip.fps/1000))/clip.count),type=ATTACKS[u.attack]||unit.primary,scale=u.boss?1.25:1;
-  R.setTechnology(u.side?'native':tech);R.setEquipment(u.weaponLevel,Math.max(u.armor,!u.side&&metrics[25]?1:0),u.frame);R.drawCore(g,unit,x+(u.side?24:-24)*scale,GROUND-44*scale,scale,phase*DATA.attacks[type].duration,STATE[u.state]||'idle',type,u.weaponLevel,Math.abs(u.target-(x+camera))/scale,phase);
+  R.setTechnology(u.side?'native':tech);R.setEquipment(u.weaponLevel,Math.max(u.armor,!u.side&&metrics[25]?1:0),u.frame);if(!drawArcIndex(g,unit,u,x,phase,scale,fx))R.drawCore(g,unit,x+(u.side?24:-24)*scale,GROUND-44*scale,scale,phase*DATA.attacks[type].duration,STATE[u.state]||'idle',type,u.weaponLevel,Math.abs(u.target-(x+camera))/scale,phase);
   if(u.state!==4){const top=GROUND-50*scale-R.jointAltitude(unit);if(u.boss){R.rect(g,x-24,top-8,48,4,'#1a0f12');R.rect(g,x-23,top-7,46*u.hp/u.maxHp,2,'#ffe3a0');g.fillStyle='#ef6f5e';g.font='7px monospace';g.fillText('BOSS',x-9,top-10)}else if(u.hp<u.maxHp){R.rect(g,x-8,top,16,2,'#10161c');R.rect(g,x-8,top,16*u.hp/u.maxHp,2,u.side?'#ef6f5e':'#6fe3ee')}
    if(u.flash>40){g.globalAlpha=.8;R.star(g,x+(u.side?4:-4),GROUND-20,4,'#fff');g.globalAlpha=1}}}
  const v=data(),address=core.projectileAddress();for(let i=0;i<24;i++){const q=address+i*24,s=shots[i];if(!v.getUint32(q,true)){s.total=0;continue}const remaining=v.getUint32(q+12,true),targetX=v.getFloat32(q+8,true);if(!s.total||remaining>s.total){s.total=remaining;s.x0=v.getFloat32(q+4,true)}
@@ -266,4 +266,21 @@ const frameStats=[];let stress=0,inFrame=false;
  window.ChaosGame={get story(){return storyUI},core,metrics,fighters,sound,start,advance,returnHangar,saveLocal,setting,view,frameStats,get running(){return running},get paused(){return paused},get training(){return training},set stress(n){stress=n},get camera(){return camera}}})().catch(e=>{$('loading').textContent='読み込みに失敗しました: '+e.message;console.error(e)});
 window.addEventListener('pagehide',()=>sound.dispose());
 
-let charonSprite=null;function drawCharon(g,u,x){if(!charonSprite&&window.ChaosStoryData.charon){charonSprite=new Image();charonSprite.src=window.ChaosStoryData.charon;}if(!charonSprite?.complete)return;const frame=u.state===7?7:u.state===4?6:u.state===3?5:u.state===2?(u.animMs<200?3:4):u.hp<u.maxHp*.5?6:u.state===1?1+Math.floor(u.animMs/150)%2:0;g.drawImage(charonSprite,frame*96,0,96,96,x-48,GROUND-91,96,96);if(u.state===2&&u.animMs>200&&u.animMs<430)R.glowLine(g,x-30,GROUND-52,u.target-camera,GROUND-20,'#a4e8ff',5);R.rect(g,x-35,GROUND-95,70,4,'#512e28');R.rect(g,x-35,GROUND-95,70*u.hp/u.maxHp,3,'#eac17a');g.fillStyle='#f0d8b0';g.font='9px monospace';g.fillText('CH-00 CHARON',x-35,GROUND-99);}
+let charonSprite=null;const arcIndexRig = new ArcIndexRenderer(window.ArcIndexParts);
+function drawArcIndex(g, unit, fighter, x, phase, scale, time) {
+ const redesignKey = 'ally-prism-00';
+ if(unit.key!==redesignKey||fighter.attack!==0)return false;
+ const dash = fighter.state===1 ? 0.55 + 0.35*Math.sin(time/135) : 0;
+ const charge = fighter.state===2 ? Math.sin(Math.PI*phase) : 0;
+ const scatter = fighter.state===3 ? Math.sin(Math.PI*phase) : fighter.state===4 ? phase : 0;
+ const y = GROUND - 27*scale + Math.sin(time/420)*2;
+ const drawn = arcIndexRig.draw(g,{x,y,scale:0.35*scale,facing:fighter.side?-1:1,time,dash,charge,scatter,
+                                   fade:fighter.state===4?1-phase:1});
+ if(drawn&&fighter.state===2&&phase>=0.38&&phase<0.66){
+  const target=fighter.target-camera;
+  R.glowLine(g,x+9*scale,y,target,GROUND-20,'#cbb5ff',2+fighter.weaponLevel);
+ }
+ return drawn;
+}
+
+function drawCharon(g,u,x){if(!charonSprite&&window.ChaosStoryData.charon){charonSprite=new Image();charonSprite.src=window.ChaosStoryData.charon;}if(!charonSprite?.complete)return;const frame=u.state===7?7:u.state===4?6:u.state===3?5:u.state===2?(u.animMs<200?3:4):u.hp<u.maxHp*.5?6:u.state===1?1+Math.floor(u.animMs/150)%2:0;g.drawImage(charonSprite,frame*96,0,96,96,x-48,GROUND-91,96,96);if(u.state===2&&u.animMs>200&&u.animMs<430)R.glowLine(g,x-30,GROUND-52,u.target-camera,GROUND-20,'#a4e8ff',5);R.rect(g,x-35,GROUND-95,70,4,'#512e28');R.rect(g,x-35,GROUND-95,70*u.hp/u.maxHp,3,'#eac17a');g.fillStyle='#f0d8b0';g.font='9px monospace';g.fillText('CH-00 CHARON',x-35,GROUND-99);}
