@@ -10,6 +10,7 @@
 音の班の作業場（audio）は読むだけ。出力は .runtime/demo-audio/（git の外）。外部へは出ない（SonicForge は 127.0.0.1）。
 """
 import json
+import threading
 import os
 import re
 import subprocess
@@ -145,6 +146,29 @@ def do_sfx():
 
 
 # ---------------------------------------------------------------- 声
+def guard_tts(text, run_sec, stop):
+    """/agent/generate は終わるまで返らない。走り出して run_sec を過ぎた自分の声の仕事（要約が text で始まる）を取り消して列を空ける"""
+    seen = {}
+    while not stop.wait(10):
+        try:
+            with urllib.request.urlopen(f"{BASE}/addon/v1/jobs", timeout=30) as r:
+                jobs = json.load(r).get("jobs", [])
+        except Exception:  # noqa: BLE001
+            continue
+        for j in jobs:
+            if j.get("task") != "speech.tts.synthesize" or j.get("state") != "running" or (j.get("result") or {}).get("wait"):
+                continue
+            if not (j.get("summary") or "").startswith(text[:15]):
+                continue
+            t0 = seen.setdefault(j["id"], time.time())
+            if time.time() - t0 > run_sec:
+                try:
+                    urllib.request.urlopen(urllib.request.Request(f"{BASE}/addon/v1/jobs/{urllib.parse.quote(j['id'], safe='')}", method="DELETE"), timeout=30).read()
+                    print(time.strftime("%H:%M:%S"), "取り消し（時間切れ）", j["id"], flush=True)
+                except Exception:  # noqa: BLE001
+                    pass
+
+
 def post(path, body, timeout=2400):
     req = urllib.request.Request(BASE + path, json.dumps(body).encode(), {"content-type": "application/json"})
     try:
@@ -199,11 +223,13 @@ def kanji_numbers(text):
 def script_lines():
     s = json.loads((DEMO / "story/demo/script.json").read_text())
     voice_of = {c["id"]: c["voice"] for c in s["cast"]}
-    L = list(s["prologue"]["lines"])
+    # tier: 0 序章 / 1 各作戦の要所（出撃前の頭 2 行・大型機・勝利の頭 1 行）/ 2 終幕の頭 3 行 / 3 残り
+    KEY = {"before": 2, "boss": 1, "victory": 1}
+    L = [dict(l, tier=0) for l in s["prologue"]["lines"]]
     for st in s["steps"]:
         for k, a in st["scenes"].items():
-            L += a
-    L += s["finale"]["lines"]
+            L += [dict(l, tier=1 if i < KEY.get(k, 0) else 3) for i, l in enumerate(a)]
+    L += [dict(l, tier=2 if i < 3 else 3) for i, l in enumerate(s["finale"]["lines"])]
     for l in L:
         l["voice"] = voice_of[l["speaker"]]
     return L
@@ -218,7 +244,9 @@ def order(lines):
     count = {}
     for l in lines:
         count[l["voice"]] = count.get(l["voice"], 0) + 1
-    return sorted(range(len(lines)), key=lambda i: (rank.get(lines[i]["voice"], 100 - count[lines[i]["voice"]] + first[lines[i]["voice"]] / 1000), i))
+    # 司令塔の指示（02:10）: 序章と各作戦の要所の行を先に。その中は並び順、残りは主要人物→台詞の多い人の順
+    return sorted(range(len(lines)), key=lambda i: (lines[i]["tier"], i if lines[i]["tier"] < 3 else 0,
+                                                    rank.get(lines[i]["voice"], 100 - count[lines[i]["voice"]] + first[lines[i]["voice"]] / 1000), i))
 
 
 def trim_pad(y, pad=0.15, thr=0.02):
@@ -279,7 +307,7 @@ def do_voice():
         key, vk = l["key"], l["voice"]
         outp = OUT / "voice" / f"{key}.wav"
         raw = OUT / "raw" / f"{key}.wav"
-        if outp.exists():
+        if outp.exists() or key in failed:  # 失敗（時間切れなど）は繰り返さない。やり直すときは failed.json を消す
             continue
         if (OUT / "STOP").exists():
             print("STOP", flush=True); return
@@ -294,8 +322,13 @@ def do_voice():
             res = None
             for attempt in range(3):
                 t0 = time.time()
+                stop = threading.Event()
+                threading.Thread(target=guard_tts, args=(text, max(150, 4 * len(text)), stop), daemon=True).start()
                 res = wait(post("/addon/v1/agent/generate", {"task": "speech.tts.synthesize", "content_language": "ja", "quality": "quality",
-                                                             "input": {"text": text, "voice_id": vid, "emotion": "neutral"}}), run_sec=max(150, 4 * len(text)))
+                                                             "input": {"text": text, "voice_id": vid, "emotion": "neutral"}}))
+                stop.set()
+                if not res.get("asset_id") and "cancel" in json.dumps(res, ensure_ascii=False).lower():
+                    res["state"] = "timeout"
                 el = round(time.time() - t0, 1)
                 print(time.strftime("%H:%M:%S"), key, vk, res.get("state"), el, (res.get("error") or {}).get("message", "")[:150] if not res.get("asset_id") else "", flush=True)
                 if res.get("asset_id") or res.get("state") == "timeout":
