@@ -1,0 +1,7 @@
+{
+  "f0_9": {"x":56,"y":91,"radius":3,"color":"#6bcddc","description":"義体の顎に沿った通信灯"},
+  "f11_0": {"x":71,"y":75,"radius":4,"color":"#b5dce7","description":"球殻の通信窓"},
+  "f11_1": {"x":79,"y":68,"radius":4,"color":"#ffb56a","description":"面頬の細い発話灯"},
+  "f11_2": {"x":77,"y":73,"radius":4,"color":"#9ee2d5","description":"前面の光学端子"},
+  "f11_4": {"x":104,"y":71,"radius":5,"color":"#f4ba68","description":"単眼の発話インジケーター"}
+}

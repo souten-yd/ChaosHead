@@ -86,6 +86,15 @@ for key in ['interstellar','shuttle']:
  path=S/'navigation/sprites'/f'{key}.png'
  if path.exists():nav_images[key]='data:image/png;base64,'+base64.b64encode(path.read_bytes()).decode()
 data=dict(navigation=navigation,navImages=nav_images,charon='data:image/png;base64,'+charon if charon else None,portraitStates=portrait_states,cgs=cgs,wasm=base64.b64encode((ROOT/'game/core.wasm').read_bytes()).decode(),version=1,title='CHAOS HEAD — ASHEN HORIZON',characters=chars,campaign=campaign,scenes=scenes,portraits=art,artworkStatus='Base portraits only; animation layers pending',scriptStatus='All 100 stages authored; editorial review pending' if all(stage.get('scriptStatus')=='authored-unreviewed' for stage in campaign) else 'Mixed authored and templated draft; see each stage status')
+emissions=json.loads((S/'emission_anchors.json').read_text())
+for identity,anchor in emissions.items():
+ radius=anchor['radius']
+ if identity not in ids or not 1<=radius<=8 or any(not radius<=anchor[k]<160-radius for k in ('x','y')):
+  raise ValueError(f'Invalid portrait emission anchor: {identity}')
+ if len(anchor['color'])!=7 or not anchor['color'].startswith('#'):
+  raise ValueError(f'Invalid emission color: {identity}')
+ int(anchor['color'][1:],16)
+data['emissionAnchors']=emissions
 expansion=S/'expansion'
 expansion_manifest=expansion/'manifest.json'
 if expansion_manifest.is_file():
