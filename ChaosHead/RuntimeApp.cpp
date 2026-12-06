@@ -71,12 +71,15 @@ void diagnostics(int y=30,int dy=12){
  snprintf(b,sizeof b,"present %s  RLE %s %lu/%lu  cap %lu",device::Presenter::name(presenter.mode()),renderer.rleEnabled()?"on":"off",(unsigned long)renderer.rleHits,(unsigned long)renderer.rleMisses,(unsigned long)frameCapMs);text(160,y+dy*8,b);
  snprintf(b,sizeof b,"work %lu us / load %lu ms",(unsigned long)workUs,(unsigned long)loadMs);text(160,y+dy*9,b);text(160,y+dy*10,storage.status,0xffe0);}
 void drawBattle(){
- renderer.background(battle.stage.background,int(camera));canvas.setClipRect(0,25,320,140);renderer.fortress(battle.settings.fortress,battle.settings.baseLevel,0,-int(camera));renderer.fortress(battle.stage.fortress,battle.stage.fortressLevel,1,1056-int(camera));
- for(const auto&u:battle.units)renderer.unit(u,int(camera),battle.settings.technology[battle.settings.activeTech]?battle.settings.activeTech+1:0);
+ {device::Timed t(device::PsBg);renderer.background(battle.stage.background,int(camera));canvas.setClipRect(0,25,320,140);}
+ {device::Timed t(device::PsFort);renderer.fortress(battle.settings.fortress,battle.settings.baseLevel,0,-int(camera));renderer.fortress(battle.stage.fortress,battle.stage.fortressLevel,1,1056-int(camera));}
+ {device::Timed t(device::PsUnits);for(const auto&u:battle.units)renderer.unit(u,int(camera),battle.settings.technology[battle.settings.activeTech]?battle.settings.activeTech+1:0);}
+ {device::Timed t(device::PsFx);
  for(const auto&p:battle.projectiles)if(p.used)canvas.fillCircle(int(p.x-camera),128,2,0xfd20);
  for(const auto&p:battle.particles)if(p.life){int px=int(p.x-camera),py=int(p.y);if(p.life>300)canvas.fillRect(px,py<152?py:152,2,2,p.color);else canvas.drawPixel(px,py<153?py:153,p.color);}
  renderer.impacts(int(camera));
- renderer.ability(battle,int(camera));if(battle.shieldMs)canvas.drawEllipse(142-int(camera),125,8,25,0x07ff);canvas.clearClipRect();
+ renderer.ability(battle,int(camera));if(battle.shieldMs)canvas.drawEllipse(142-int(camera),125,8,25,0x07ff);canvas.clearClipRect();}
+ device::Timed hudTime(device::PsHud);
  canvas.fillRect(0,0,320,25,0x0843);char b[80];snprintf(b,sizeof b,"S%03d E%d U%u%s",battle.stage.id,battle.energy,unsigned(battle.activeCount()),practice?" TRAIN":"");text(160,8,b);text(307,8,"D",diagOverlay?0xffe0:0x9cf3);
  canvas.fillRect(8,18,145,5,0x4208);canvas.fillRect(8,18,int(145*battle.ownHp/battle.ownMaxHp),5,0x07e0);canvas.fillRect(167,18,145,5,0x4208);canvas.fillRect(167,18,int(145*battle.enemyHp/battle.stage.baseHp),5,0xf800);
  button(2,166,74,25,"ENERGY");button(80,166,74,25,battle.autoMode?"AUTO ON":"AUTO OFF");button(158,166,60,25,baseNames[uint8_t(selectedAbility)],battle.abilityCooldown?0x2104:0x0350);button(220,166,24,25,">");button(248,166,70,25,"HANGAR");
@@ -174,10 +177,20 @@ void testDrive(uint32_t now){
 }
 // 現在のフレームバッファ（canvas）を 320x240 RGB565 リトルエンディアンの生バイナリで送る。
 // 形式: "SHOT 320 240 rgb565le <バイト数>\n" + 生バイト + "\nSHOTEND <crc32>\n"（crc32 は生バイトの CRC-32）
-void sendShot(){
- presenter.settle();Serial.printf("SHOT 320 240 rgb565le %u\n",320*240*2);Serial.flush();uint8_t row[320*3],out[320*2];uint32_t crc=~0u;
- for(int y=0;y<240;y++){canvas.readRectRGB(0,y,320,1,row);for(int x=0;x<320;x++){uint16_t v=uint16_t((row[x*3]&0xf8)<<8|(row[x*3+1]&0xfc)<<3|row[x*3+2]>>3);/* readRectRGB は R,G,B の順（実機で確認） */out[x*2]=v&255;out[x*2+1]=v>>8;}crc=device::sdremote::crcUpdate(crc,out,sizeof out);if(!device::sdremote::writeAll(out,sizeof out)){return;}}
+void sendShot(bool lcd=false){
+ presenter.settle();if(lcd){M5.Display.waitDMA();M5.Display.endWrite();}Serial.printf("SHOT 320 240 rgb565le %u\n",320*240*2);Serial.flush();uint8_t row[320*3],out[320*2];uint32_t crc=~0u;
+ for(int y=0;y<240;y++){if(lcd)M5.Display.readRectRGB(0,y,320,1,row);else canvas.readRectRGB(0,y,320,1,row);for(int x=0;x<320;x++){uint16_t v=uint16_t((row[x*3]&0xf8)<<8|(row[x*3+1]&0xfc)<<3|row[x*3+2]>>3);/* readRectRGB は R,G,B の順（実機で確認） */out[x*2]=v&255;out[x*2+1]=v>>8;}crc=device::sdremote::crcUpdate(crc,out,sizeof out);if(!device::sdremote::writeAll(out,sizeof out)){return;}}
  Serial.printf("\nSHOTEND %08x\n",unsigned(~crc));
+}
+// canvas と LCD の GRAM（readRectRGB で読み戻し）を比べる。RGB565 に丸めて一致しない画素を数える。画面は動かさない（前のフレームの転送を待ってから読む）
+void lcdCompare(){
+ presenter.settle();M5.Display.waitDMA();M5.Display.endWrite();uint8_t a[320*3],b[320*3];size_t exact=0,big=0,zero=0,total=320*240;int x0=999,y0=999,x1=-1,y1=-1;int shown=0;
+ for(int y=0;y<240;y++){canvas.readRectRGB(0,y,320,1,a);M5.Display.readRectRGB(0,y,320,1,b);
+  for(int x=0;x<320;x++){const uint8_t*p=a+x*3,*q=b+x*3;if(!q[0]&&!q[1]&&!q[2])zero++;
+   bool d565=(p[0]>>3)!=(q[0]>>3)||(p[1]>>2)!=(q[1]>>2)||(p[2]>>3)!=(q[2]>>3);int m=0;for(int k=0;k<3;k++){int e=abs(int(p[k])-int(q[k]));if(e>m)m=e;}
+   if(d565){exact++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;if(shown<4){shown++;Serial.printf("  diff (%d,%d) canvas(bgr)=%02x%02x%02x lcd=%02x%02x%02x\n",x,y,p[0],p[1],p[2],q[0],q[1],q[2]);}}
+   if(m>16)big++;}}
+ Serial.printf("OK lcdcmp total=%u differing_565=%u differing_over16=%u lcd_black=%u bbox=%d,%d..%d,%d\n",unsigned(total),unsigned(exact),unsigned(big),unsigned(zero),x0,y0,x1,y1);
 }
 bool sdBusy(){if(screen==Screen::Battle||test.mode!=TestMode::None){Serial.println("ERR battle or test running");return true;}return false;}
 void helpText(){Serial.println("OK commands: ping help tap x y | hold x y ms | swipe x1 y1 x2 y2 [ms] | screen hangar|deck|equip|battle|diag|redesign | stage N | battle N [real] | auto on|off | stats | perfreset | shot | bench [sec] | soak minutes|stop | imu | present full|diff|dma | rle on [KiB]|off | cap ms | tilt cal|sens N|on|off|status | sdinfo | sdls [dir] [-r] | sdput path size crc32hex | sdget path | sdsha path | sdrm path | sdinit");}
@@ -195,13 +208,19 @@ void handleCommand(char*line){
  else if(is("auto")&&n>=2){if(screen!=Screen::Battle){Serial.println("ERR not in battle");return;}battle.autoMode=!strcmp(arg[1],"on");Serial.printf("OK auto %s\n",battle.autoMode?"on":"off");}
  else if(is("stats")){Serial.println(statsJson());}
  else if(is("perfreset")){device::perf().reset();presenter.frames=presenter.dirtyTiles=presenter.pushedBytes=presenter.fullFallbacks=0;Serial.println("OK");}
- else if(is("shot")){sendShot();}
+ else if(is("shot")){sendShot(n>=2&&!strcmp(arg[1],"lcd"));}
+ else if(is("lcdcmp")){lcdCompare();}
  else if(is("bench")){float sec=n>=2?float(atof(arg[1])):30.f;sec=sec<5?5:sec>600?600:sec;test=TestState{};test.mode=TestMode::Bench;test.startMs=millis();startBattle(true,100);test.startMs=millis();test.endMs=test.startMs+uint32_t(sec*1000);if(screen!=Screen::Battle){test.mode=TestMode::None;Serial.println("ERR battle did not start");return;}device::perf().reset();Serial.printf("OK bench %.0f s (stage 100, practice loadout, no reward/save)\n",double(sec));}
  else if(is("soak")){if(n>=2&&!strcmp(arg[1],"stop")){if(test.mode==TestMode::Soak){Serial.print("SOAK_STOP ");Serial.println(statsJson());test.mode=TestMode::None;prepareHangar();}else Serial.println("OK not running");return;}
   float minutes=n>=2?float(atof(arg[1])):30.f;minutes=minutes<.1f?.1f:minutes>720?720:minutes;test=TestState{};test.mode=TestMode::Soak;test.stage=0;test.startMs=test.lastReportMs=millis();test.endMs=test.startMs+uint32_t(minutes*60000);startSoakBattle(test.startMs);if(screen!=Screen::Battle){test.mode=TestMode::None;Serial.println("ERR battle did not start");return;}device::perf().reset();Serial.printf("OK soak %.1f min (practice loadout, stages 1..100 in turn, no reward/save, report every 30 s)\n",double(minutes));}
  else if(is("imu")){bool ok=M5.Imu.update();auto d=M5.Imu.getImuData();Serial.printf("{\"ok\":%d,\"accel\":[%.3f,%.3f,%.3f],\"gyro\":[%.2f,%.2f,%.2f],\"tilt\":{\"on\":%d,\"sens\":%u,\"offset\":%.3f,\"camera_delta\":%.2f}}\n",ok?1:0,double(d.accel.x),double(d.accel.y),double(d.accel.z),double(d.gyro.x),double(d.gyro.y),double(d.gyro.z),tilt.on?1:0,unsigned(tilt.sens),double(tilt.offset),double(tilt.delta(d.accel.x)));}
- else if(is("present")&&n>=2){device::PresentMode m=!strcmp(arg[1],"diff")?device::PresentMode::Diff:!strcmp(arg[1],"dma")?device::PresentMode::Dma:device::PresentMode::Full;if(!strcmp(arg[1],"full")||!strcmp(arg[1],"diff")||!strcmp(arg[1],"dma")){if(presenter.setMode(m))Serial.printf("OK present %s\n",device::Presenter::name(m));else Serial.println("ERR memory");}else Serial.println("ERR present full|diff|dma");}
+ else if(is("present")&&n>=2){device::PresentMode m=!strcmp(arg[1],"diff")?device::PresentMode::Diff:!strcmp(arg[1],"dma")?device::PresentMode::Dma:!strcmp(arg[1],"dbuf")?device::PresentMode::Dbuf:!strcmp(arg[1],"dbufdiff")?device::PresentMode::DbufDiff:device::PresentMode::Full;if(!strcmp(arg[1],"full")||!strcmp(arg[1],"diff")||!strcmp(arg[1],"dma")||!strcmp(arg[1],"dbuf")||!strcmp(arg[1],"dbufdiff")){if(presenter.setMode(m))Serial.printf("OK present %s\n",device::Presenter::name(m));else Serial.println("ERR memory");}else Serial.println("ERR present full|diff|dma");}
  else if(is("rle")&&n>=2){if(!strcmp(arg[1],"on")){size_t kib=size_t(num(2,512));kib=kib<64?64:kib>2048?2048:kib;Serial.println(renderer.setRleCache(true,kib*1024)?"OK rle on":"ERR memory");}else{renderer.setRleCache(false);Serial.println("OK rle off");}}
+ else if(is("fastblit")&&n>=2){renderer.setFast(!strcmp(arg[1],"on"));Serial.printf("OK fastblit %s\n",renderer.fastBlit()?"on":"off");}
+ else if(is("drawcmp")){ // 同じ状態を従来経路と直接描画で描き、画素の違いを数える（戦闘中・停止中でも可。状態は進めない）
+  bool was=renderer.fastBlit();presenter.settle();size_t bytes=320*240*2;uint8_t*ref=(uint8_t*)heap_caps_malloc(bytes,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);if(!ref){Serial.println("ERR memory");return;}
+  bool self=n>=2&&!strcmp(arg[1],"self");renderer.setFast(self);draw();memcpy(ref,canvas.getBuffer(),bytes);renderer.setFast(true);draw();const uint16_t*a=(const uint16_t*)ref,*b=(const uint16_t*)canvas.getBuffer();size_t diff=0,first=SIZE_MAX;for(size_t i=0;i<320*240;i++)if(a[i]!=b[i]){diff++;if(first==SIZE_MAX)first=i;}
+  free(ref);renderer.setFast(was);Serial.printf("OK drawcmp differing_pixels=%u first=%d,%d\n",unsigned(diff),first==SIZE_MAX?-1:int(first%320),first==SIZE_MAX?-1:int(first/320));}
  else if(is("cap")&&n>=2){frameCapMs=uint32_t(clampi(int(num(1)),0,200));Serial.printf("OK cap %lu ms%s\n",(unsigned long)frameCapMs,frameCapMs?"":" (unlimited)");}
  else if(is("tilt")&&n>=2){
   if(!strcmp(arg[1],"cal")){Serial.println(calibrateTilt()?"OK zeroed":"ERR imu");}
@@ -244,9 +263,18 @@ void runtimeLoop(){
   if(test.mode==TestMode::None&&tilt.on&&M5.Imu.update()){auto data=M5.Imu.getImuData();float d=tilt.delta(data.accel.x);if(d!=0.f){camera=clampf(camera+d,0,880);manualCameraUntil=now+1200;}}
   if(now>manualCameraUntil&&!battle.done){float front=145;for(const auto&u:battle.units)if(u.used&&!u.side&&u.animation.state!=AnimState::Death)front=maximum(front,u.x);float desired=clampf(front-170,0,880);camera+=(desired-camera)*.12f;}
  }
- {device::Timed t(device::PsPush);presenter.settle();}  // Dma 方式は前のフレームの転送が終わるまで canvas に書けない（待ちは push の時間に入れる）
- {device::Timed t(device::PsDraw);draw();}
- {device::Timed t(device::PsPush);presenter.push();}
- if(screen==Screen::Battle){device::Timed t(device::PsAudio);audio.update();}
+ // 順序: Dbuf は「描画（前の転送と重なる）→ 転送の完了待ち → 音声の SD 読み込み（LCD が止まっている間だけ）→ 転送を発行」。
+ // それ以外は従来どおり「転送の完了待ち → 描画 → 転送 → 音声」（Dma は前のフレームの転送が終わるまで canvas に書けない）。
+ if(presenter.overlaps()){
+  {device::Timed t(device::PsDraw);draw();}
+  {device::Timed t(device::PsPush);presenter.settle();}
+  if(screen==Screen::Battle){device::Timed t(device::PsAudio);audio.update();}
+  {device::Timed t(device::PsPush);presenter.push();}
+ }else{
+  {device::Timed t(device::PsPush);presenter.settle();}
+  {device::Timed t(device::PsDraw);draw();}
+  {device::Timed t(device::PsPush);presenter.push();}
+  if(screen==Screen::Battle){device::Timed t(device::PsAudio);audio.update();}
+ }
  workUs=micros()-start;device::perf().frame(interval,workUs);
 }

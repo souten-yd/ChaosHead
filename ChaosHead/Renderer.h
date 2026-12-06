@@ -10,6 +10,36 @@ class Renderer {
   else{canvas.fillRect(x+17,y+17,15,17,0x9cf3);canvas.fillRect(x+20,y+10,12,9,0x4208);canvas.fillRect(x+22,y+12,8,3,color);canvas.drawLine(x+20,y+32,x+18+(frame%2?3:0),y+43,0xffff);canvas.drawLine(x+29,y+32,x+31-(frame%2?3:0),y+43,0xffff);}
  }
 
+ // 直接描画（既定で有効）。M5GFX の pushImage（透過色つき）は 1 画素ずつ変換するため遅い。
+ // フレームバッファ（setSwapBytes 済みで 1 画素 = バイト入れ替えた RGB565）へ、RLE の連なりを直接書く。透過（0xf81f）の連なりは読み飛ばす。
+ // `fastblit off` と `drawcmp` で従来の経路と画素単位で一致することを機器上で確かめられる。
+ bool fast=true;
+ static inline uint16_t sw(uint16_t v){return uint16_t(v<<8|v>>8);}
+ struct Clip{int x0,y0,x1,y1;uint16_t*fb;};
+ Clip clip(){int32_t x,y,w,h;canvas.getClipRect(&x,&y,&w,&h);int x1=x+w,y1=y+h;if(x<0)x=0;if(y<0)y=0;if(x1>320)x1=320;if(y1>240)y1=240;return {x,y,x1,y1,(uint16_t*)canvas.getBuffer()};}
+ void blitRle(const Clip&c,const uint8_t*block,size_t begin,size_t end,int x0,int y0,int w,int h){
+  if(x0>=c.x1||x0+w<=c.x0||y0>=c.y1||y0+h<=c.y0)return;int row=0,col=0;
+  for(size_t i=begin;i<end;i+=4){uint16_t n=uint16_t(block[i]|block[i+1]<<8),v=uint16_t(block[i+2]|block[i+3]<<8);int y=y0+row;
+   while(n){int seg=w-col;if(seg>n)seg=n;
+    if(v!=0xf81f&&y>=c.y0&&y<c.y1){int xs=x0+col,xe=xs+seg;if(xs<c.x0)xs=c.x0;if(xe>c.x1)xe=c.x1;if(xs<xe){uint16_t s=sw(v);uint16_t*d=c.fb+y*320+xs;for(int k=xe-xs;k>0;k--)*d++=s;}}
+    col+=seg;n=uint16_t(n-seg);if(col==w){col=0;row++;y++;if(y>=c.y1)return;}}}
+ }
+ void blitKeyed(const Clip&c,const uint16_t*src,int x0,int y0,int w,int h){
+  for(int r=0;r<h;r++){int y=y0+r;if(y<c.y0)continue;if(y>=c.y1)break;int xs=0,xe=w;if(x0<c.x0)xs=c.x0-x0;if(x0+w>c.x1)xe=c.x1-x0;if(xs>=xe)continue;const uint16_t*s=src+size_t(r)*w;uint16_t*d=c.fb+y*320+x0;for(int k=xs;k<xe;k++){uint16_t v=s[k];if(v!=0xf81f)d[k]=sw(v);}}
+ }
+ void blitOpaque(const Clip&c,const uint16_t*src,int x0,int y0,int w,int h){
+  for(int r=0;r<h;r++){int y=y0+r;if(y<c.y0)continue;if(y>=c.y1)break;int xs=0,xe=w;if(x0<c.x0)xs=c.x0-x0;if(x0+w>c.x1)xe=c.x1-x0;if(xs>=xe)continue;const uint16_t*s=src+size_t(r)*w;uint16_t*d=c.fb+y*320+x0;int k=xs;
+   if(((x0+k)&1)==0&&((uintptr_t)s&3)==0){for(;k+1<xe;k+=2){uint32_t v=*(const uint32_t*)(s+k);*(uint32_t*)(d+k)=((v&0x00ff00ffu)<<8)|((v>>8)&0x00ff00ffu);}}
+   for(;k<xe;k++)d[k]=sw(s[k]);}
+ }
+ void keyed(int x,int y,int w,int h,const uint16_t*src){if(fast){auto c=clip();blitKeyed(c,src,x,y,w,h);}else canvas.pushImage(x,y,w,h,src,(uint16_t)0xf81f);}
+ void drawPart(const void*data,const chaos::RigHeader*rh,size_t i,uint8_t pose,int x,int y){
+  const auto&p=((const chaos::RigPart*)(rh+1))[i];
+  if(fast&&rh->flags==1&&!rleOn&&pose<chaos::kPoseCount){auto c=clip();const uint8_t*block=(const uint8_t*)data+p.offset;uint8_t f=p.map[pose];auto d32=[](const uint8_t*q){return uint32_t(q[0])|(uint32_t(q[1])<<8)|(uint32_t(q[2])<<16)|(uint32_t(q[3])<<24);};
+   blitRle(c,block,d32(block+f*4),d32(block+(f+1)*4),x+p.x,y+p.y,p.w,p.h);return;}
+  const uint16_t*px=partPixels(data,rh,i,pose);if(px)keyed(x+p.x,y+p.y,p.w,p.h,px);
+ }
+
  // RLE 展開のキャッシュ（既定は無効）。(rig データの先頭, 部品, フレーム) をキーに、展開した RGB565 を PSRAM の固定の予算へ積む。
  // 満杯になったら全部捨てて積み直す（rleResets）。素材の入れ替え（images.clear）のたびに flushRle() が要る。全素材の一括展開はしない。
  struct RleEntry{const void*data;uint16_t part,frame;uint32_t offset,bytes;};
@@ -35,6 +65,7 @@ class Renderer {
  }
 public:
  uint32_t rleHits=0,rleMisses=0,rleResets=0;
+ void setFast(bool v){fast=v;}bool fastBlit()const{return fast;}
  bool rleEnabled()const{return rleOn;}size_t rleBytes()const{return rleUsed;}size_t rleBudgetBytes()const{return rleBudget;}size_t rleEntryCount()const{return rleCount;}
  void flushRle(){rleUsed=rleCount=0;memset(rleTable,0,sizeof rleTable);clearEffects();}
  // budgetBytes=0 または enable=false で無効化し、PSRAM を返す
@@ -47,10 +78,10 @@ public:
  void impact(float worldX,uint16_t color,bool big=false){auto&f=flashes[flashNext++&7];f.x=int16_t(worldX);f.color=color;f.ttl=big?4:2;}
  void clearEffects(){for(auto&f:flashes)f.ttl=0;memset(groundRow,0,sizeof groundRow);}
  void impacts(int camera,int baseline=154){for(auto&f:flashes){if(!f.ttl)continue;int x=f.x-camera,y=baseline-20;if(x>-8&&x<328){if(f.ttl>=2&&(f.ttl&1)==0){canvas.drawFastHLine(x-4,y,9,0xffff);canvas.drawFastVLine(x,y-4,9,0xffff);}else canvas.drawCircle(x,y,f.ttl>2?6:4,f.color);}f.ttl--;}}
- void background(uint8_t id,int camera){const chaos::CachedAsset*a;const auto*m=image(chaos::AssetKind::Background,id,a);if(m)canvas.pushImage(-(camera/2)%320,25,m->w,m->h,(uint16_t*)a->data);else {canvas.fillRect(0,25,320,132,0x10a4);for(int i=0;i<10;i++){int x=i*54-(camera/3)%54;canvas.fillRect(x,65+i%3*14,38,92-i%3*14,0x2167);}}canvas.fillRect(0,155,320,10,0x2104);canvas.drawFastHLine(0,155,320,0x4b8e);}
+ void background(uint8_t id,int camera){const chaos::CachedAsset*a;const auto*m=image(chaos::AssetKind::Background,id,a);if(m){if(fast){auto c=clip();blitOpaque(c,(const uint16_t*)a->data,-(camera/2)%320,25,m->w,m->h);}else canvas.pushImage(-(camera/2)%320,25,m->w,m->h,(uint16_t*)a->data);}else {canvas.fillRect(0,25,320,132,0x10a4);for(int i=0;i<10;i++){int x=i*54-(camera/3)%54;canvas.fillRect(x,65+i%3*14,38,92-i%3*14,0x2167);}}canvas.fillRect(0,155,320,10,0x2104);canvas.drawFastHLine(0,155,320,0x4b8e);}
  void fortress(uint8_t type,uint8_t level,uint8_t side,int x,int baseline=154){
   if(x>360||x<-185)return;static constexpr uint8_t minLevel[]={0,1,0,2,3,3,2,2,4,4};bool any=false;
-  for(uint8_t part=0;part<10;part++)if(level>=minLevel[part]){uint16_t id=type*20+side*10+part;const chaos::CachedAsset*a;auto*m=image(chaos::AssetKind::Fortress,id,a);if(m){canvas.pushImage(x+(side?143:0)-m->pivotX,baseline-74-m->pivotY,m->w,m->h,(uint16_t*)a->data,(uint16_t)0xf81f);any=true;}}
+  for(uint8_t part=0;part<10;part++)if(level>=minLevel[part]){uint16_t id=type*20+side*10+part;const chaos::CachedAsset*a;auto*m=image(chaos::AssetKind::Fortress,id,a);if(m){keyed(x+(side?143:0)-m->pivotX,baseline-74-m->pivotY,m->w,m->h,(const uint16_t*)a->data);any=true;}}
   if(!any){uint16_t c=side?0x7800:0x034f;canvas.fillRoundRect(x+12,baseline-45,116,43,5,c);canvas.fillRect(x+38,baseline-65,48,24,0x9cf3);canvas.fillRect(x+14,baseline-8,112,8,0x4208);}
  }
  void unit(const chaos::Fighter&u,int camera,uint8_t technology=0,int baseline=154){
@@ -61,15 +92,15 @@ public:
   // 接地: 地上機は足元の行を基準線へ下ろす（元画像の下端は 34〜44 行でばらつく）。飛行・浮上は浮かせたまま。影は 2 本の横線だけ。
   if(rh&&!airborne)y+=44-ground(u.catalogIndex,asset->data,rh);
   if(!dying||u.animation.localFrame()<5){int half=airborne?6:10;canvas.drawFastHLine(x+24-half,baseline+1,half*2,0x0841);canvas.drawFastHLine(x+27-half,baseline+2,half*2-6,0x0841);}
-  if(rh){const auto*parts=(const chaos::RigPart*)(rh+1);for(size_t i=0;i<rh->partCount;i++){const uint16_t*p=partPixels(asset->data,rh,i,pose);if(p)canvas.pushImage(x+parts[i].x,y+parts[i].y,parts[i].w,parts[i].h,p,(uint16_t)0xf81f);}mount=((const chaos::RigPort*)(parts+rh->partCount))[pose];}
-  else {const auto*body=storage.images.get(chaos::AssetKind::Body,def.key);if(body&&body->bytes==36864)canvas.pushImage(x,y,48,48,(uint16_t*)body->data+(u.animation.localFrame()%8)*48*48,(uint16_t)0xf81f);else basic(x,y,def,u.animation.localFrame());}
+  if(rh){const auto*parts=(const chaos::RigPart*)(rh+1);for(size_t i=0;i<rh->partCount;i++){drawPart(asset->data,rh,i,pose,x,y);}mount=((const chaos::RigPort*)(parts+rh->partCount))[pose];}
+  else {const auto*body=storage.images.get(chaos::AssetKind::Body,def.key);if(body&&body->bytes==36864)keyed(x,y,48,48,(const uint16_t*)body->data+(u.animation.localFrame()%8)*48*48);else basic(x,y,def,u.animation.localFrame());}
   if(u.animation.state!=chaos::AnimState::Death){uint16_t light=def.organic?0xafea:def.side?0xf986:0x07ff;
    if(u.armor){if(def.organic){for(int i=0;i<u.armor;i++)canvas.fillTriangle(x+12+i*5,y+22,x+10+i*5,y+15-i,x+15+i*5,y+23,0xbdd1);}else{canvas.fillRect(x+18,y+21,7+u.armor,5,0x6b8e);canvas.drawFastHLine(x+18,y+21,7+u.armor,0xbdf7);canvas.drawPixel(x+19,y+23,light);}}
    if(u.frame&&!def.organic){int bx=x+(def.side?34:10);canvas.fillRect(bx,y+24,5,12,0x4208);if(u.animation.state==chaos::AnimState::Move)canvas.fillTriangle(bx,y+33,bx+5,y+33,bx+(def.side?9:-4),y+36+(u.animation.localFrame()%2),light);}
    if(!def.side&&technology){canvas.drawCircle(x+22,y+24,3,technology==1?0x07ff:technology==2?0xfdc0:0x97f0);}
   }
   uint16_t weapon=(def.faction*7+u.attack)*4+u.weaponLevel;const chaos::CachedAsset*wa;auto*wm=image(chaos::AssetKind::Weapon,weapon,wa);
-  if(wm&&!(dying&&u.animation.localFrame()>=2)){uint8_t f=u.animation.state==chaos::AnimState::Death?8+u.animation.localFrame():u.animation.state==chaos::AnimState::Attack?u.animation.localFrame():0;f=f<wm->frames?f:0;canvas.pushImage(x+mount.x-wm->pivotX,y+mount.y-wm->pivotY,wm->w,wm->h,(uint16_t*)wa->data+size_t(f)*wm->w*wm->h,(uint16_t)0xf81f);}
+  if(wm&&!(dying&&u.animation.localFrame()>=2)){uint8_t f=u.animation.state==chaos::AnimState::Death?8+u.animation.localFrame():u.animation.state==chaos::AnimState::Attack?u.animation.localFrame():0;f=f<wm->frames?f:0;keyed(x+mount.x-wm->pivotX,y+mount.y-wm->pivotY,wm->w,wm->h,(const uint16_t*)wa->data+size_t(f)*wm->w*wm->h);}
   if(u.animation.state==chaos::AnimState::Attack){float p=u.animation.localFrame()/7.f;int sx=x+mount.x,sy=y+mount.y,tx=int(u.targetX)-camera;uint16_t color=def.organic?0xafea:def.side?0xf986:0x07ff;
    uint8_t lf=u.animation.localFrame();bool ranged=u.attack!=uint8_t(chaos::Attack::Sword)&&u.attack!=uint8_t(chaos::Attack::Ram);
    // 砲口の閃光は発射の 1 コマだけ（3x3 の白 + 陣営色の十字）

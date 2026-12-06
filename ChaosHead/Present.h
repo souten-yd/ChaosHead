@@ -2,38 +2,80 @@
 // 画面の転送方式。既定は全画面（Full）。Diff と Dma は実機で測って比べるための実験モード。
 //   Full: canvas.pushSprite を 1 回（従来どおり）。
 //   Diff: 前フレームの写しと 32x16 のタイルごとに比べ、変わった範囲だけをクリップ矩形で転送する（写し 150KB を PSRAM に持つ）。
+//   Dbuf: 描画の終わった canvas（内部 RAM）を PSRAM の転送用の写しへ memcpy し、写しを DMA で送る。転送中に次フレームの描画を進められる
+//         （内部 RAM に 2 枚目のフレームバッファを置く余裕が無いため、写しは PSRAM）。SD に触る（audio.update）のは転送の合間（settle の後）に寄せる。
 //   Dma : startWrite() のまま pushSprite を発行して戻り、次フレームの描画の直前に waitDMA() する。
 //         転送の間に戦闘計算を進められる（描画は転送が終わるまで canvas に触れない）。
 #include <M5Unified.h>
 #include <string.h>
 #include "Perf.h"
 namespace device {
-enum class PresentMode : uint8_t { Full, Diff, Dma };
+enum class PresentMode : uint8_t { Full, Diff, Dma, Dbuf, DbufDiff };
 class Presenter {
- M5Canvas& canvas; PresentMode mode_ = PresentMode::Full; uint8_t* prev = nullptr; bool prevValid = false, dmaOpen = false;
+ M5Canvas& canvas; PresentMode mode_ = PresentMode::Full; uint8_t* prev = nullptr; uint8_t* shadow = nullptr; M5Canvas shadowCanvas; bool prevValid = false, dmaOpen = false, shadowValid = false;
  static constexpr int W = 320, H = 240, TW = 32, TH = 16, TX = W / TW, TY = H / TH, kStride = W * 2;
 public:
  uint32_t frames = 0, dirtyTiles = 0, pushedBytes = 0, fullFallbacks = 0;
- explicit Presenter(M5Canvas& c) : canvas(c) {}
+ explicit Presenter(M5Canvas& c) : canvas(c), shadowCanvas(&M5.Display) {}
+ // 描画の前に転送を待たなくてよい方式（転送元が canvas ではない）
+ bool overlaps() const { return mode_ == PresentMode::Dbuf || mode_ == PresentMode::DbufDiff; }
  PresentMode mode() const { return mode_; }
- static const char* name(PresentMode m) { return m == PresentMode::Diff ? "diff" : m == PresentMode::Dma ? "dma" : "full"; }
+ static const char* name(PresentMode m) { return m == PresentMode::Diff ? "diff" : m == PresentMode::Dma ? "dma" : m == PresentMode::Dbuf ? "dbuf" : m == PresentMode::DbufDiff ? "dbufdiff" : "full"; }
  // 転送中の DMA を終わらせる（canvas へ書く前・SD に触る前に必ず呼ぶ）。CardLease も同じ waitDMA+endWrite をする
  void settle() { if (dmaOpen) { M5.Display.waitDMA(); M5.Display.endWrite(); dmaOpen = false; } }
  bool setMode(PresentMode m) {
   settle();
   if (m == PresentMode::Diff && !prev) { prev = (uint8_t*)heap_caps_malloc(W * H * 2, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT); if (!prev) return false; }
   if (m != PresentMode::Diff && prev) { free(prev); prev = nullptr; }
-  mode_ = m; prevValid = false; frames = dirtyTiles = pushedBytes = fullFallbacks = 0; return true;
+  if ((m == PresentMode::Dbuf || m == PresentMode::DbufDiff) && !shadow) {
+   shadow = (uint8_t*)heap_caps_malloc(W * H * 2, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT); if (!shadow) return false;
+   shadowCanvas.setColorDepth(16); shadowCanvas.setBuffer(shadow, W, H, 16);
+  }
+  if (m != PresentMode::Dbuf && m != PresentMode::DbufDiff && shadow) { shadowCanvas.deleteSprite(); free(shadow); shadow = nullptr; }
+  mode_ = m; prevValid = false; shadowValid = false; frames = dirtyTiles = pushedBytes = fullFallbacks = 0; return true;
  }
  void invalidate() { prevValid = false; }
  void push() {
   frames++;
+  if (mode_ == PresentMode::DbufDiff && shadow) {
+   settle();
+   if (shadowValid && pushDiffDbuf()) return;
+   if (shadowValid) fullFallbacks++;
+   memcpy(shadow, canvas.getBuffer(), W * H * 2); M5.Display.startWrite(); shadowCanvas.pushSprite(0, 0); dmaOpen = true; pushedBytes += W * H * 2; shadowValid = true; return;
+  }
+  if (mode_ == PresentMode::Dbuf && shadow) { settle(); memcpy(shadow, canvas.getBuffer(), W * H * 2); M5.Display.startWrite(); shadowCanvas.pushSprite(0, 0); dmaOpen = true; pushedBytes += W * H * 2; return; }
   if (mode_ == PresentMode::Dma) { settle(); M5.Display.startWrite(); canvas.pushSprite(0, 0); dmaOpen = true; pushedBytes += W * H * 2; return; }
   if (mode_ == PresentMode::Diff && prev && prevValid) { if (pushDiff()) return; fullFallbacks++; }
   canvas.pushSprite(0, 0); pushedBytes += W * H * 2;
   if (prev) { memcpy(prev, canvas.getBuffer(), W * H * 2); prevValid = true; }
  }
 private:
+ // DbufDiff: 描画済みの canvas を転送用の写し（= 画面に出ている内容）と比べ、変わったタイルだけ写しへコピーして DMA で送る
+ bool pushDiffDbuf() {
+  const uint8_t* cur = (const uint8_t*)canvas.getBuffer(); if (!cur) return false;
+  int8_t first[TY], last[TY]; int dirty = 0;
+  for (int ty = 0; ty < TY; ty++) {
+   first[ty] = -1; last[ty] = -1;
+   for (int tx = 0; tx < TX; tx++) {
+    bool diff = false;
+    for (int r = 0; r < TH && !diff; r++) { size_t o = size_t(ty * TH + r) * kStride + tx * TW * 2; diff = memcmp(cur + o, shadow + o, TW * 2) != 0; }
+    if (diff) { if (first[ty] < 0) first[ty] = tx; last[ty] = tx; dirty++; }
+   }
+  }
+  dirtyTiles += dirty;
+  if (dirty == 0) return true;
+  if (dirty > TX * TY * 8 / 10) return false;
+  int rects[TY][4], nr = 0, ty = 0;
+  while (ty < TY) {
+   if (first[ty] < 0) { ty++; continue; }
+   int y1 = ty; while (y1 + 1 < TY && first[y1 + 1] == first[ty] && last[y1 + 1] == last[ty]) y1++;
+   rects[nr][0] = first[ty] * TW; rects[nr][1] = ty * TH; rects[nr][2] = (last[ty] - first[ty] + 1) * TW; rects[nr][3] = (y1 - ty + 1) * TH; nr++; ty = y1 + 1;
+  }
+  for (int i = 0; i < nr; i++) for (int r = rects[i][1]; r < rects[i][1] + rects[i][3]; r++) memcpy(shadow + size_t(r) * kStride + rects[i][0] * 2, cur + size_t(r) * kStride + rects[i][0] * 2, rects[i][2] * 2);
+  M5.Display.startWrite();
+  for (int i = 0; i < nr; i++) { M5.Display.setClipRect(rects[i][0], rects[i][1], rects[i][2], rects[i][3]); shadowCanvas.pushSprite(0, 0); pushedBytes += rects[i][2] * rects[i][3] * 2; }
+  M5.Display.clearClipRect(); dmaOpen = true; return true;
+ }
  bool pushDiff() {
   const uint8_t* cur = (const uint8_t*)canvas.getBuffer(); if (!cur) return false;
   int8_t first[TY], last[TY]; int dirty = 0;

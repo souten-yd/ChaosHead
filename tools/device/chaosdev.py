@@ -118,10 +118,10 @@ def rgb565le_to_rgb888(data):
     return bytes(out)
 
 
-def take_shot(dev, timeout=20.0):
+def take_shot(dev, timeout=20.0, lcd=False):
     """shot を取り、(幅, 高さ, RGB565LE のバイト列) を返す。crc を確かめる"""
     dev.ser.reset_input_buffer()
-    dev.send("shot")
+    dev.send("shot lcd" if lcd else "shot")
     end = time.time() + timeout
     while time.time() < end:
         ln = dev.readline(timeout=1.0)
