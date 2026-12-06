@@ -1,5 +1,14 @@
 {
-  "version": 1,
+  "version": 2,
+  "targetPerCategory": 50,
+  "actualByCategory": {
+    "machines": 3,
+    "wildlife": 3,
+    "fortress": 3,
+    "hybrid": 3,
+    "midboss": 2,
+    "boss": 1
+  },
   "records": [
     {
       "id": "iron-talusrigger",
@@ -8,10 +17,12 @@
       "role": "回収・障害物処理",
       "silhouette": "低い六脚、車輪付きの足、長い折り畳み式回収腕",
       "motionPlan": "車輪巡航、脚を開く段差越え、支持脚を固定して回収腕を展開",
+      "category": "machines",
       "path": "sprites/iron-talusrigger.png",
       "width": 256,
       "height": 160,
       "sha256": "5b748d4a4cc95b5d6761ef280f43561478664cc8bfa9ce0503ee93432f07e725",
+      "source": "source/machines.png",
       "sourceRect": [
         0,
         0,
@@ -27,10 +38,12 @@
       "role": "空中測量・前方偵察",
       "silhouette": "扁平な翼胴、折り翼、傾く推進環と収納脚",
       "motionPlan": "脚を畳んで離陸、翼を開いて高速巡航、翼を立てて制動後に着地",
+      "category": "machines",
       "path": "sprites/orbit-mantascout.png",
       "width": 256,
       "height": 160,
       "sha256": "2dc2f9848c2407d89f8b94d597d553c19804b8e3e55e8479f9c27ce546c4172f",
+      "source": "source/machines.png",
       "sourceRect": [
         760,
         0,
@@ -46,12 +59,266 @@
       "role": "観測・信号中継",
       "silhouette": "浮遊する非対称の弧と、中心核の周りの結晶片",
       "motionPlan": "結晶片の位相をずらす浮遊移動、測定前の収束、妨害を受けた際の分散と復帰",
+      "category": "machines",
       "path": "sprites/prism-arcindex.png",
       "width": 256,
       "height": 160,
       "sha256": "b234fd3b2d4254d4dd98ff4756a18218f2ae27ee8d9fb214478f7eb64e5a6686",
+      "source": "source/machines.png",
       "sourceRect": [
         1475,
+        0,
+        2172,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "wildlife-stoneshovel",
+      "name": "イワスキ",
+      "faction": "wildlife",
+      "role": "乾燥地の群れを先導する掘削生物",
+      "silhouette": "前傾した砂岩の甲殻、幅広い鼻先、地面を押す短い六脚",
+      "motionPlan": "前脚を踏ん張って頭部を下げる砂掘り、甲殻を傾けて仲間を守る姿勢",
+      "category": "wildlife",
+      "path": "sprites/wildlife-stoneshovel.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "aa1464ba8b411e044c9b8155e9b17b7ec61d800578b0c4937865e7c2b7f3da28",
+      "source": "source/wildlife.png",
+      "sourceRect": [
+        4,
+        4,
+        712,
+        728
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "wildlife-reedstrider",
+      "name": "アシバネ",
+      "faction": "wildlife",
+      "role": "湿地の高速遊撃生物",
+      "silhouette": "細長い逆関節の二脚、カマキリ状の頭、背後に伸びる釣り合い尾",
+      "motionPlan": "踵を沈めてから跳ぶ、尾で姿勢を戻す、着地の一拍だけ背を下げる",
+      "category": "wildlife",
+      "path": "sprites/wildlife-reedstrider.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "2eab6a2ace0899ecda6e10985fe82d1ed6db0b42d8ae82dab773a2d8bea70eb6",
+      "source": "source/wildlife.png",
+      "sourceRect": [
+        720,
+        4,
+        1428,
+        728
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "wildlife-ribbonray",
+      "name": "アカヒラ",
+      "faction": "wildlife",
+      "role": "渓谷の気流を渡る飛行生物",
+      "silhouette": "脚を持たず、横に広い薄い皮膜と鋭い尾が風を受ける",
+      "motionPlan": "翼膜の波を前から後へ伝える滑空、片翼をすぼめて横滑り、谷へ急降下",
+      "category": "wildlife",
+      "path": "sprites/wildlife-ribbonray.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "b6aab76811c48a728489a2d1e20858f8f4cc7612e3548823ead274cc542cf2ec",
+      "source": "source/wildlife.png",
+      "sourceRect": [
+        1436,
+        4,
+        2145,
+        728
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "iron-foundryark",
+      "name": "ファウンドリー・アーク",
+      "faction": "enemy-iron",
+      "role": "地上工廠を兼ねる移動要塞",
+      "silhouette": "製鋼設備を載せた長い低床甲板と、機体を挟む二本の履帯",
+      "motionPlan": "履帯の左右差で旋回、砲撃姿勢で車体を沈め、停車後に甲板の作業台をせり出す",
+      "category": "fortress",
+      "path": "sprites/iron-foundryark.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "e48adf78ccdaf11a0d55d89ec988efe9bb02ff015cc4df74a68601012edf8a2f",
+      "source": "source/fortress.png",
+      "sourceRect": [
+        0,
+        0,
+        763,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "crystal-veilcathedral",
+      "name": "ヴェイル・カテドラル",
+      "faction": "enemy-crystal",
+      "role": "結晶群の避難輸送・拠点防衛",
+      "silhouette": "背が高い多面体の晶塔を、岩質の節を持つ脚で支える",
+      "motionPlan": "短い歩幅で晶塔の揺れを抑える、停車時に脚を広げ結晶壁を展開",
+      "category": "fortress",
+      "path": "sprites/crystal-veilcathedral.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "6cca2bff0940e24119d1a191b220e84c03f89ff37789fe64c58cfc9feb9d3995",
+      "source": "source/fortress.png",
+      "sourceRect": [
+        763,
+        0,
+        1462,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "abyss-gyrobastion",
+      "name": "ジャイロ・バスティオン",
+      "faction": "enemy-abyss",
+      "role": "深層圏の移動圧力拠点",
+      "silhouette": "傾いた外側の環の内側に、低い耐圧胴を吊るした非対称車体",
+      "motionPlan": "両端の鼓輪で進む、斜面で耐圧胴を水平に保ち、着底時に外環で機体を支える",
+      "category": "fortress",
+      "path": "sprites/abyss-gyrobastion.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "b32aee25a9cbb16e093c669a4947283fbe970089de3580fe4936eb88364ab51d",
+      "source": "source/fortress.png",
+      "sourceRect": [
+        1462,
+        0,
+        2172,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "hybrid-spinecourier",
+      "name": "スパイン・クーリエ",
+      "faction": "hybrid",
+      "role": "不整地の医療荷役・補給",
+      "silhouette": "四足の長い有機脊柱と脚の外に沿う補助ピストン",
+      "motionPlan": "通常時は有機脚で歩く、荷重が増すと外付け支柱が追従、停車時に胴を下げ荷を降ろす",
+      "category": "hybrid",
+      "path": "sprites/hybrid-spinecourier.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "a4b5d1b213b9a5c8b0463091bedd3a43ff4b605638ac72bdd21d077c6cf330ce",
+      "source": "source/hybrid.png",
+      "sourceRect": [
+        0,
+        0,
+        724,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "abyss-tidemantle",
+      "name": "タイド・マントル",
+      "faction": "enemy-abyss",
+      "role": "圧力勾配の監視・水中迎撃",
+      "silhouette": "膨らむ浮袋を囲む関節式耐圧環、ひだを尾に引く漂泳体",
+      "motionPlan": "浮袋の収縮で深度を変え、機械環を反らして旋回、後端の軟膜を波打たせる",
+      "category": "hybrid",
+      "path": "sprites/abyss-tidemantle.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "c0e915d572468d9f328ab2d9f35dca36b6a5a903c60a9801609f6013fed5fcde",
+      "source": "source/hybrid.png",
+      "sourceRect": [
+        724,
+        0,
+        1455,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "swarm-gyromantis",
+      "name": "ジャイロ・マンティス",
+      "faction": "enemy-swarm",
+      "role": "分断された群れの伝令・近距離防衛",
+      "silhouette": "細い昆虫脚、胸の姿勢制御環、折りたたんだ二枚の翼",
+      "motionPlan": "逆関節で跳躍後に翅を展開、胸の環で姿勢を揃え、着地と同時に前肢を開く",
+      "category": "hybrid",
+      "path": "sprites/swarm-gyromantis.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "094c9d7cfdbd9918e17f48e04ca12d17ed068f8f48dfd61cd05b51384886f6fa",
+      "source": "source/hybrid.png",
+      "sourceRect": [
+        1455,
+        0,
+        2172,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "iron-anvilwarden",
+      "name": "アンヴィル・ウォーデン",
+      "faction": "enemy-iron",
+      "category": "midboss",
+      "role": "工廠外郭の封鎖機",
+      "silhouette": "後方の履帯と、車体より前へ伸びる一対の打撃脚",
+      "motionPlan": "防盾を伏せて接近、脚を上げて予告、片脚ずつ打ち下ろした後に振動で姿勢を崩す",
+      "path": "sprites/iron-anvilwarden.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "993f20d5116a1d5c3d816f39e4196dd010591478ede27956d27978aff83afdff",
+      "source": "source/boss.png",
+      "sourceRect": [
+        0,
+        0,
+        724,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "swarm-scarletarbiter",
+      "name": "スカーレット・アービター",
+      "faction": "enemy-swarm",
+      "category": "midboss",
+      "role": "群れの通信中継と迎撃",
+      "silhouette": "腹部が前へ折り返した昆虫の胴と、大きな朱色の感覚器",
+      "motionPlan": "低く歩く、感覚器を広げる間だけ群れに指令を送り、畳んでから突進",
+      "path": "sprites/swarm-scarletarbiter.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "3eab2da8bbf43ce24f0aa883ac514aef5f731fb83d81177e09e620eb6dbfa58b",
+      "source": "source/boss.png",
+      "sourceRect": [
+        724,
+        0,
+        1448,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "null-deadletter",
+      "name": "デッドレター",
+      "faction": "enemy-null",
+      "category": "boss",
+      "role": "旧中央の記録保管庫を守る重型機",
+      "silhouette": "中空の六角形カセットが軸を囲む縦型の保管塔と、塔を支える広い脚部",
+      "motionPlan": "支持脚を展開して転送を予告、装甲環をずらして回避、転送失敗後は支柱が開いて露出",
+      "path": "sprites/null-deadletter.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "766d73cbfebcd27890756b29fa9d5457ad56b71b40c2a94ef62e0607889a2ae6",
+      "source": "source/boss.png",
+      "sourceRect": [
+        1448,
         0,
         2172,
         724

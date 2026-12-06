@@ -1,0 +1,5 @@
+[
+ {"id":"iron-foundryark","name":"ファウンドリー・アーク","faction":"enemy-iron","role":"地上工廠を兼ねる移動要塞","silhouette":"製鋼設備を載せた長い低床甲板と、機体を挟む二本の履帯","motionPlan":"履帯の左右差で旋回、砲撃姿勢で車体を沈め、停車後に甲板の作業台をせり出す"},
+ {"id":"crystal-veilcathedral","name":"ヴェイル・カテドラル","faction":"enemy-crystal","role":"結晶群の避難輸送・拠点防衛","silhouette":"背が高い多面体の晶塔を、岩質の節を持つ脚で支える","motionPlan":"短い歩幅で晶塔の揺れを抑える、停車時に脚を広げ結晶壁を展開"},
+ {"id":"abyss-gyrobastion","name":"ジャイロ・バスティオン","faction":"enemy-abyss","role":"深層圏の移動圧力拠点","silhouette":"傾いた外側の環の内側に、低い耐圧胴を吊るした非対称車体","motionPlan":"両端の鼓輪で進む、斜面で耐圧胴を水平に保ち、着底時に外環で機体を支える"}
+]

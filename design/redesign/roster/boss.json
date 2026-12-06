@@ -1,0 +1,5 @@
+[
+ {"id":"iron-anvilwarden","name":"アンヴィル・ウォーデン","faction":"enemy-iron","category":"midboss","role":"工廠外郭の封鎖機","silhouette":"後方の履帯と、車体より前へ伸びる一対の打撃脚","motionPlan":"防盾を伏せて接近、脚を上げて予告、片脚ずつ打ち下ろした後に振動で姿勢を崩す"},
+ {"id":"swarm-scarletarbiter","name":"スカーレット・アービター","faction":"enemy-swarm","category":"midboss","role":"群れの通信中継と迎撃","silhouette":"腹部が前へ折り返した昆虫の胴と、大きな朱色の感覚器","motionPlan":"低く歩く、感覚器を広げる間だけ群れに指令を送り、畳んでから突進"},
+ {"id":"null-deadletter","name":"デッドレター","faction":"enemy-null","category":"boss","role":"旧中央の記録保管庫を守る重型機","silhouette":"中空の六角形カセットが軸を囲む縦型の保管塔と、塔を支える広い脚部","motionPlan":"支持脚を展開して転送を予告、装甲環をずらして回避、転送失敗後は支柱が開いて露出"}
+]
