@@ -9,8 +9,10 @@ ROOT=Path(__file__).resolve().parents[1]; S=ROOT/'story'
 TRIGGERS=['before','start','important','boss','victory','defeat','after','retreat']
 DIRECTIONS=['front','left','right'];EXPRESSIONS=['neutral','anger','sad','smile','shock','hurt'];POSES=['normal','salute','command','crossed','comms','hurt']
 chars=json.loads((S/'characters.json').read_text());campaign=json.loads((S/'campaign.json').read_text());ids={c['id']:i for i,c in enumerate(chars)}
-opening=json.loads((S/'opening.json').read_text()) if (S/'opening.json').exists() else []
-cgrefs=json.loads((S/'cg_refs.json').read_text()) if (S/'cg_refs.json').exists() else {}
+import sys;sys.path.insert(0,str(S));import release
+# The selected script (CHAOS_STORY_SCRIPT, default codex) gives the prologue, its title call and the CG table.
+opening,title_call=release.opening_source(ROOT);opening=[dict(l) for l in opening]
+cgrefs=json.loads(release.cg_refs_path(ROOT).read_text()) if release.cg_refs_path(ROOT).exists() else {}
 cg_manifest={'records':cg_records(S)}  # authored + claude-added (when switched on)
 cgids={r['path']:r['id'] for r in cg_manifest['records'] if r['format']=='rgb-png'}
 scenes=[]
@@ -21,7 +23,7 @@ for stage in campaign:
   if lines:scenes.append(dict(id=(stage['stage']-1)*8+index,stage=stage['stage'],trigger=trigger,lines=lines,status=stage.get('scriptStatus','draft')))
 if opening and cgrefs.get('0:opening'):opening[0]['cg']=cgrefs['0:opening']
 if opening:scenes.append(dict(id=800,stage=0,trigger='opening',lines=opening,status='authored-unreviewed'))
-transit=json.loads((S/'navigation/transit.json').read_text())
+transit=release.transit_source(ROOT)  # codex: story/navigation/transit.json, rewrite: story/rewrite/transit.json
 for scene in transit:
  lines=[dict(line) for line in scene['lines']]
  if scene.get('cg'):lines[0]['cg']=scene['cg']
@@ -59,7 +61,7 @@ navigation=json.loads((S/'navigation/galaxy.json').read_text());nav_images={}
 for key in ['interstellar','shuttle']:
  path=S/'navigation/sprites'/f'{key}.png'
  if path.exists():nav_images[key]='data:image/png;base64,'+base64.b64encode(path.read_bytes()).decode()
-data=dict(navigation=navigation,navImages=nav_images,charon='data:image/png;base64,'+charon if charon else None,portraitStates=portrait_states,cgs=cgs,wasm=base64.b64encode((ROOT/'game/core.wasm').read_bytes()).decode(),version=1,title='CHAOS HEAD — ASHEN HORIZON',characters=chars,campaign=campaign,scenes=scenes,portraits=art,artworkStatus='Base portraits only; animation layers pending',scriptStatus='All 100 stages authored; editorial review pending' if all(stage.get('scriptStatus')=='authored-unreviewed' for stage in campaign) else 'Mixed authored and templated draft; see each stage status')
+data=dict(**({'titleCall':title_call} if title_call else {}),navigation=navigation,navImages=nav_images,charon='data:image/png;base64,'+charon if charon else None,portraitStates=portrait_states,cgs=cgs,wasm=base64.b64encode((ROOT/'game/core.wasm').read_bytes()).decode(),version=1,title='CHAOS HEAD — ASHEN HORIZON',characters=chars,campaign=campaign,scenes=scenes,portraits=art,artworkStatus='Base portraits only; animation layers pending',scriptStatus='All 100 stages authored; editorial review pending' if all(stage.get('scriptStatus')=='authored-unreviewed' for stage in campaign) else 'Mixed authored and templated draft; see each stage status')
 expansion=S/'expansion'
 expansion_manifest=expansion/'manifest.json'
 if expansion_manifest.is_file():
