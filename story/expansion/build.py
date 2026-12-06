@@ -5,7 +5,7 @@ import struct
 import zlib
 from pathlib import Path
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageDraw, ImageOps
 
 ROOT = Path(__file__).resolve().parent
 SIDE = 160
@@ -77,6 +77,16 @@ def build():
     manifest = dict(version=1, targetNewCharacters=len(canonical), actualBasePortraits=len(portrait_hashes),
                     actualByFaction=counts, records=records)
     (ROOT / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
+    preview = [record for record in records if record['format'] == 'rgba-png']
+    if preview:
+        contact = Image.new('RGB', (SIDE * 5, 179 * ((len(preview) + 4) // 5)), '#18212b')
+        labels = ImageDraw.Draw(contact)
+        for index, record in enumerate(preview):
+            with Image.open(ROOT / record['path']) as tile:
+                x, y = index % 5 * SIDE, index // 5 * 179
+                contact.paste(tile, (x, y), tile)
+            labels.text((x + 4, y + SIDE + 2), record['id'], fill='white')
+        contact.save(ROOT / 'contact.png')
     print(f'{len(portrait_hashes)} expansion portraits converted to PNG and RGB565')
 
 

@@ -35,11 +35,19 @@ for name in ('chaoshead-browser-game.zip','chaoshead-cores3-sd.zip'):
 
 # A review/development art pack retains actual source art and only produced states.
 with zipfile.ZipFile(dist/'chaoshead-story-portraits.zip','w',zipfile.ZIP_DEFLATED) as z:
- for folder in ('art','portraits','boss','navigation','docs','evidence','expansion'):
+ for folder in ('art','portraits','boss','navigation','docs','evidence'):
   for p in sorted((ROOT/'story'/folder).rglob('*')):
    if p.is_file() and not p.is_relative_to(ROOT/'story/art/cg'):z.write(p,p.relative_to(ROOT))
  for name in ('README.md','PROGRESS.md','characters.json','campaign.json','scenes.json','portrait_manifest.json','portrait_availability.json','charon_manifest.json','build_charon.py','build_portraits.py','build_story.py','install_sd.py','index.html','bundle.js','dialogue_ui.js','portrait_runtime.js'):
   p=ROOT/'story'/name;z.write(p,p.relative_to(ROOT))
+expansion=ROOT/'story/expansion'
+expansion_manifest=json.loads((expansion/'manifest.json').read_text())
+with zipfile.ZipFile(dist/'chaoshead-story-expansion.zip','w',zipfile.ZIP_DEFLATED) as z:
+ files=[expansion/name for name in ('build.py','verify.py','characters.json','manifest.json','contact.png')]
+ files.extend(sorted((expansion/'source').glob('*.png')))
+ files.extend(expansion/record['path'] for record in expansion_manifest['records'])
+ files.extend((ROOT/'story/characters.json',ROOT/'runtime/factions.json'))
+ for p in files:z.write(p,p.relative_to(ROOT))
 with zipfile.ZipFile(dist/'chaoshead-story-cg.zip','w',zipfile.ZIP_DEFLATED) as z:
  for folder in ('art/cg','cg'):
   for p in sorted((ROOT/'story'/folder).rglob('*')):
@@ -47,7 +55,7 @@ with zipfile.ZipFile(dist/'chaoshead-story-cg.zip','w',zipfile.ZIP_DEFLATED) as 
  for name in ('cg_manifest.json','cg_refs.json','build_cg.py','attach_cg.py'):
   p=ROOT/'story'/name;z.write(p,p.relative_to(ROOT))
 checks={}
-for name in ('chaoshead-browser-game.zip','chaoshead-cores3-sd.zip','chaoshead-story-portraits.zip','chaoshead-story-cg.zip'):
+for name in ('chaoshead-browser-game.zip','chaoshead-cores3-sd.zip','chaoshead-story-portraits.zip','chaoshead-story-expansion.zip','chaoshead-story-cg.zip'):
  p=dist/name
  with zipfile.ZipFile(p) as z:assert z.testzip() is None
  assert p.stat().st_size<95_000_000
