@@ -1,8 +1,8 @@
 {
  "lines": 120,
- "voices": 2,
- "missing_voice": 118,
- "voice_ms": 25940,
+ "voices": 4,
+ "missing_voice": 116,
+ "voice_ms": 54757,
  "bgm": {
   "v1:enemy-iron/battle": {
    "v1": true

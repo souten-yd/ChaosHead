@@ -7,6 +7,8 @@ struct Step {uint16_t stage;uint8_t fortress;const char*bgm;const char*boss;uint
 inline const Voice voices[]={{65535,255,nullptr,0,0},
 {800,0,"/ChaosHead/demo/voice/800_0.wav",95036,11730},
 {800,1,"/ChaosHead/demo/voice/800_1.wav",115260,14210},
+{800,3,"/ChaosHead/demo/voice/800_3.wav",122172,15071},
+{800,4,"/ChaosHead/demo/voice/800_4.wav",111420,13746},
 };
 inline const Step steps[]={
 {10,0,"/ChaosHead/audio/bgm/enemy-iron/battle.wav","/ChaosHead/audio/bgm/enemy-iron/boss.wav",30000,65000,85000,"灰梟、起動"},

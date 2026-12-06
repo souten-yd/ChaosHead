@@ -27,6 +27,8 @@ jobs:
           pio run -e cores3 | tee evidence/ci-cores3-build.log
           pio run -e cores3-launcher | tee evidence/ci-cores3-launcher-build.log
           pio run -e cores3-demo | tee evidence/ci-cores3-demo-build.log
+          python story/demo/build_font.py .pio/libdeps/cores3-demo/M5GFX/src/lgfx/Fonts  # デモの文字が全部 CoreS3 の字にあるか（無ければ失敗）
+          git diff --exit-code runtime/demo/DemoFont.h
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cores3-arduino-3.3.13-firmware
