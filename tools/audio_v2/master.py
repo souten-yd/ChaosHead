@@ -209,6 +209,44 @@ def wrap_reverb(st, decay, length, mix):
     return body
 
 
+def voice_post(st, kind, seed=3):
+    """種族ごとの声の後加工（docs/VOICE_CAST.md の方針）。聞き取りを落とさない弱さに留める。"""
+    rng = np.random.default_rng(seed)
+    n = st.shape[1]
+    t = np.arange(n) / SR
+    if kind in (None, "none"):
+        return st
+    if kind == "radio_band":
+        y = np.stack([S.band(c, 300, 3400, 4) for c in st]) * 1.6
+        return y + 0.01 * rng.standard_normal(y.shape)
+    if kind == "glass":
+        hi = np.stack([S.band(np.tanh(3 * c), 4000, 8000, 2) for c in st]) * 0.25
+        return reverb(st + hi, 0.3, 0.6, 0.25)[:, :n]
+    if kind == "breath_chorus":
+        soft = np.stack([S.lowpass(c, 6000) for c in st])
+        d = int(0.016 * SR)
+        return soft * 0.8 + 0.35 * np.pad(soft, ((0, 0), (d, 0)))[:, :n] + 0.05 * np.stack([S.band(rng.standard_normal(n), 2000, 7000) for _ in range(2)]) * np.abs(soft).max(0)
+    if kind == "ring_mod":
+        return st * 0.85 + 0.15 * st * np.sin(2 * np.pi * 100 * t)
+    if kind == "cave_reverb":
+        return reverb(np.stack([S.lowpass(c, 5000) for c in st]), 1.0, 1.6, 0.35)[:, :n]
+    if kind == "deep_lowpass":
+        y = tape(st, 0.94)  # 約 1 半音低く（少し遅く）
+        return np.stack([S.lowpass(c, 2200) for c in y]) * 1.2
+    if kind == "triple_layer":
+        out = st.copy()
+        for d_ms, r in ((23, 1.03), (41, 0.97)):
+            y = tape(st, r)[:, :n]
+            y = np.pad(y, ((0, 0), (int(d_ms * SR / 1000), 0)))[:, :n]
+            out[:, :y.shape[1]] += 0.45 * y
+        return out
+    if kind == "vocoder_crush":
+        q = np.round(st * 24) / 24  # 粗い量子化
+        hold = np.repeat(q[:, ::3], 3, axis=1)[:, :n]
+        return 0.6 * st + 0.4 * hold
+    return st
+
+
 def head_presence(dur=64.0, seed=90):
     """《ヘッド》: 旋律なし。低い持続音が無音から立ち上がり、長い無音へ戻る。ループの頭と尻は同じ無音でつながる。"""
     rng = np.random.default_rng(seed)
@@ -337,13 +375,15 @@ def main():
     vplan = json.loads((HERE / "voices.json").read_text())
     vlog = json.loads((raw / "voice" / "voice_log.json").read_text()) if (raw / "voice" / "voice_log.json").exists() else []
     for c in vplan["cast"]:
-        man["voices"]["cast"].append({k: c[k] for k in ("id", "name", "seed", "description", "impression")})
+        man["voices"]["cast"].append({k: c.get(k) for k in ("id", "name", "seed", "description", "impression", "species", "post")})
     for rec in vlog:
         wav = raw / "voice" / f"{rec.get('key')}.wav"
         if not wav.exists():
             continue
         st = read(wav)
         st = trim_silence(st, 0.03)
+        cast = next((c for c in vplan["cast"] if c["id"] == rec["character"]), {})
+        st = voice_post(st, cast.get("post"))
         st, r = norm_lufs(st, VOICE_LUFS)
         write(dst / "voice" / f"{rec['key']}.ogg", st, ogg_q=3, mono=True)
         man["voices"]["lines"].append({"key": rec["key"], "character": rec["character"], "speaker": next(c["name"] for c in vplan["cast"] if c["id"] == rec["character"]),

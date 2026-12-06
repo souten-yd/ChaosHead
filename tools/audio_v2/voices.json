@@ -53,7 +53,9 @@
      "text": "報酬は屋根と暖房。依頼主は、俺たちが連れている全員だ。",
      "emotion": "neutral"
     }
-   ]
+   ],
+   "post": "none",
+   "species": "人類"
   },
   {
    "id": "f0_1",
@@ -76,7 +78,9 @@
      "text": "傭兵団としての契約は。依頼主と報酬を記録します。",
      "emotion": "neutral"
     }
-   ]
+   ],
+   "post": "none",
+   "species": "人類"
   },
   {
    "id": "f0_6",
@@ -99,7 +103,9 @@
      "text": "崩落から二百日。最初の冬が来ました。……名前を教えてください。数字は後で直せます。",
      "emotion": "sorrow"
     }
-   ]
+   ],
+   "post": "none",
+   "species": "人類"
   },
   {
    "id": "f0_3",
@@ -122,7 +128,9 @@
      "text": "あれが灰梟？　山に履帯を付けたって言われた方が納得するな。",
      "emotion": "joy"
     }
-   ]
+   ],
+   "post": "none",
+   "species": "人類"
   },
   {
    "id": "f0_5",
@@ -141,7 +149,9 @@
      "text": "網に頼らず動ける家、か。今の地上じゃ、それ以上の贅沢はないな。……レオン。第九重力区は、下層区のすぐ隣だぞ。",
      "emotion": "neutral"
     }
-   ]
+   ],
+   "post": "none",
+   "species": "人類"
   },
   {
    "id": "f0_2",
@@ -164,7 +174,9 @@
      "text": "グレッグ・バートン。この船を造った下請けの工員だ。捨てられた後も、勝手に面倒を見てる爺だよ。",
      "emotion": "neutral"
     }
-   ]
+   ],
+   "post": "none",
+   "species": "人類"
   },
   {
    "id": "f1_3",
@@ -187,7 +199,9 @@
      "text": "数字の向こうにも、暮らしがありますから。四十七名分の冬の食料です。",
      "emotion": "neutral"
     }
-   ]
+   ],
+   "post": "none",
+   "species": "人類"
   },
   {
    "id": "f1_4",
@@ -210,7 +224,9 @@
      "text": "……ノア。ノア二等兵。",
      "emotion": "sorrow"
     }
-   ]
+   ],
+   "post": "none",
+   "species": "人類"
   },
   {
    "id": "f0_9",
@@ -231,6 +247,198 @@
     },
     {
      "text": "状況を確認したい。私は、救出されたのか。",
+     "emotion": "neutral"
+    }
+   ],
+   "post": "none",
+   "species": "人類"
+  },
+  {
+   "id": "f2_0",
+   "name": "根の母",
+   "seed": 277168622,
+   "description": "The matriarch of the roots, a wild creature. Ultra-low, rumbling, translated into short separate phrases. A non-human creature speaking translated Japanese, with a breathy, soft, slightly hollow quality.",
+   "impression": "地鳴りのような超低音（翻訳文は短く区切る）。",
+   "species": "野生",
+   "post": "breath_chorus",
+   "emotions": [
+    "neutral",
+    "anger"
+   ],
+   "lines": [
+    {
+     "text": "水を運ぶ根は、一つではない。切られる道を、もう一本持て",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "f3_0",
+   "name": "セラ",
+   "seed": 358503001,
+   "description": "Crystal leader, a female crystal being. Clear high chord-like voice, poetic short sentences. A crystalline being speaking Japanese, with a clear, faintly chime-like timbre.",
+   "impression": "澄んだ高音の和音・詩的。",
+   "species": "光晶",
+   "post": "glass",
+   "emotions": [
+    "neutral",
+    "anger"
+   ],
+   "lines": [
+    {
+     "text": "私はセラ。欠落を公表すれば、記録庫そのものへの信頼が揺らぐ。我々の暮らしは、その信頼で続いている。",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "f4_0",
+   "name": "アーク",
+   "seed": 1693968761,
+   "description": "Elderly flight controller and leader, a male orbital person. Elderly man, polite controller-style read-backs. A spacefarer speaking Japanese, with a dry, controlled, radio-trained delivery.",
+   "impression": "年配の男声・管制官の丁寧な復唱。",
+   "species": "軌道の民",
+   "post": "radio_band",
+   "emotions": [
+    "neutral",
+    "anger"
+   ],
+   "lines": [
+    {
+     "text": "私はアーク。うちの船が救助に向かえなかった理由を、同胞の前で示す職にいる。",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "f5_0",
+   "name": "リーフ",
+   "seed": 1785697315,
+   "description": "Elder of the green symbionts, a plant symbiont. Deep, slow voice that paraphrases what others say. A plant-symbiont speaking Japanese, with a soft, breathy, gentle quality.",
+   "impression": "深くゆっくりした声・相手の言葉を言い換えて返す。",
+   "species": "緑の共生人",
+   "post": "breath_chorus",
+   "emotions": [
+    "neutral",
+    "anger"
+   ],
+   "lines": [
+    {
+     "text": "私がリーフ。群落を代表して問う。その総意は、誰から届いた。私たちは彼女の追放を決めていない。",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "f6_0",
+   "name": "アッシュ",
+   "seed": 984073603,
+   "description": "Port leader of fused-biology people, a male fused-biology person. Calm mid-low voice, everyday plain speech. A person of fused biology speaking Japanese, with a natural, slightly layered vocal texture.",
+   "impression": "落ち着いた中低音・日常語。",
+   "species": "生体融合",
+   "post": "none",
+   "emotions": [
+    "neutral",
+    "anger"
+   ],
+   "lines": [
+    {
+     "text": "港を預かるアッシュだ。ヨウなら今朝、食堂で皿を割った。死者の調査なら帰るか？",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "f7_0",
+   "name": "フェルム",
+   "seed": 1612634382,
+   "description": "Foundry leader machine, a male foundry machine. Thick synthetic voice, clear like a factory work announcement. A machine speaking Japanese, with a slightly metallic synthetic timbre.",
+   "impression": "太い合成音・工場の作業宣言のように明瞭。",
+   "species": "鋳造機械",
+   "post": "ring_mod",
+   "emotions": [
+    "neutral",
+    "anger"
+   ],
+   "lines": [
+    {
+     "text": "その炉を止めれば、夜明けまでに六百の生体が凍結する。要求を撤回せよ。",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "f8_0",
+   "name": "クォーツ",
+   "seed": 1111197596,
+   "description": "Crystal-cave elder, a male cave-crystal being. Deep resonant voice, speaks in fragments. A cave-crystal being speaking Japanese, with a hard, resonant, slightly stony timbre.",
+   "impression": "深い共鳴音・断片的。",
+   "species": "晶洞",
+   "post": "cave_reverb",
+   "emotions": [
+    "neutral",
+    "anger"
+   ],
+   "lines": [
+    {
+     "text": "境界の説明は我々がする。光晶の使節が、深層の証言を代弁するな。",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "f9_0",
+   "name": "ネメス",
+   "seed": 1739758375,
+   "description": "Deep-layer leader, a deep-layer dweller. Several low tones layered into one careful voice. A deep-sea dweller speaking Japanese, with a muffled, bubbly, low quality.",
+   "impression": "複数の低音を重ねた慎重な声。",
+   "species": "深層",
+   "post": "deep_lowpass",
+   "emotions": [
+    "neutral",
+    "anger"
+   ],
+   "lines": [
+    {
+     "text": "圧力核に触れたか。ならば私は、民の最後の壁となる。",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "f10_0",
+   "name": "クイーン",
+   "seed": 1080487024,
+   "description": "Swarm queen, a female swarm member. Multiple overlapping voices; overlap thins when she says \"I\". A swarm-mind insect speaking Japanese, with a thin, clicking, precise delivery.",
+   "impression": "複数の声が重なる女王の声。「私たち」と「私」で重なりが変わる。",
+   "species": "群体",
+   "post": "triple_layer",
+   "emotions": [
+    "neutral",
+    "anger"
+   ],
+   "lines": [
+    {
+     "text": "私たちは生き残りたい。全体のためなら、一つの拒否を閉じる選択もある。",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "f11_0",
+   "name": "NULL-0",
+   "seed": 999152645,
+   "description": "AI leader, an artificial intelligence. Clear synthetic voice, facts first, one word of emotion at the end. An artificial intelligence speaking Japanese, with a flat, even, synthetic voice.",
+   "impression": "澄んだ合成音・事実を先に、最後に一語だけ感情。",
+   "species": "ヌル",
+   "post": "vocoder_crush",
+   "emotions": [
+    "neutral",
+    "anger"
+   ],
+   "lines": [
+    {
+     "text": "ここは保管所であり、裁判所ではない。記録を見ても、私の無罪は確定しない。",
      "emotion": "neutral"
     }
    ]
