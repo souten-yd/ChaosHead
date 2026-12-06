@@ -98,7 +98,10 @@ function rect(c,x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.round(x),Math.r
 function line(c,x,y,x2,y2,color,width=1){c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(x,y);c.lineTo(x2,y2);c.stroke()}
 function poly(c,points,color){c.fillStyle=color;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill()}
 function plate(c,x,y,w,h,p){rect(c,x-1,y-1,w+2,h+2,p.dark);rect(c,x,y,w,h,p.mid);rect(c,x+1,y,w-2,1,p.steel);rect(c,x+1,y+2,1,Math.max(1,h-3),p.light);rect(c,x+w-2,y+1,1,Math.max(1,h-2),p.dark);rect(c,x+2,y+h-2,Math.max(1,w-4),1,p.dark);rect(c,x+w-3,y+1,1,1,p.steel)}
-function weapon(side,type,lv){const key=[side,type,lv].join('/');if(weapons.has(key))return weapons.get(key);const c=surface(48,32),g=c.getContext('2d'),p=palettes[side];g.translate(8,16);
+function weapon(side,type,lv){const key=[side,type,lv].join('/');if(weapons.has(key))return weapons.get(key);const c=surface(48,32),g=c.getContext('2d'),p=palettes[side];
+const art=DATA.weaponArt&&DATA.weaponArt[key];
+if(art){const [w,h,px,py,b64]=art,bin=atob(b64),im=g.createImageData(w,h);for(let i=0;i<bin.length;i++)im.data[i]=bin.charCodeAt(i);g.putImageData(im,8-px,16-py);weapons.set(key,c);return c}
+g.translate(8,16);
 if(side==='wildlife'){
     if(type==='sword'||type==='ram'){poly(g,[[-4,-4],[3,-3],[21,-1],[25,2],[8,3],[1,7]],p.dark);poly(g,[[-3,-3],[4,-2],[21,0],[8,1],[1,5]],p.steel);line(g,2,-1,18,0,p.mid)}
     else {g.fillStyle=p.mid;g.beginPath();g.ellipse(3,0,8,5,0,0,Math.PI*2);g.fill();poly(g,[[6,-3],[14,-2],[18,0],[14,3],[6,4]],p.dark);g.fillStyle=p.light;g.beginPath();g.ellipse(4,-1,4,3,0,0,Math.PI*2);g.fill();for(let i=0;i<3;i++)line(g,-2+i*3,-4,-3+i*3,-6,p.steel)}
@@ -158,11 +161,11 @@ if(!bio&&(act==='move'||(attacking&&type==='ram'&&p>.18&&p<.7))){
  if(R&&R.kind==='tracks')for(let i=0;i<3;i++){const q=((t*3+i/3)%1);c.globalAlpha=alpha*(1-q)*.5;rect(c,box[0]-2-q*9,44-lift-2-q*5-i%2,2+i%2,2,'#8d8f86')}c.globalAlpha=alpha}
 let port=s.weapon,aim=0;
 if(R){const phase=jointForcedPhase===null?(act==='move'?(t*12%8)/8:act==='idle'?(t*4%4)/4:act==='victory'?(t*8%4)/4:p):jointForcedPhase;port=drawArticulated(c,u,lv,act,phase,jointSmooth);aim=port[2]}else c.drawImage(rig(u,lv),-8,-8);
-const moduleScale=.70+lv*.05;
+const moduleScale=DATA.weaponArt?.6:.70+lv*.05,imageScale=DATA.weaponArt?1:moduleScale;
 let angle=aim+(type==='sword'?(attacking?-1.5+smooth((p-.22)/.32)*2.5:-.45):0);
 let recoil=attacking&&fire?Math.round(Math.abs(Math.sin(p*75))*2)+(fq<.2?2:0):0;
 let expand=!bio&&attacking&&['strongest','finisher'].includes(type)?smooth((p-.08)/.22)*3:0;
-c.save();c.translate(port[0],port[1]);c.rotate(angle);c.scale(moduleScale,moduleScale);c.drawImage(weapon(u.palette,type,lv),-8-recoil,-16);
+c.save();c.translate(port[0],port[1]);c.rotate(angle);c.scale(imageScale,imageScale);c.drawImage(weapon(u.palette,type,lv),-8-recoil,-16);
 if(expand){rect(c,6,-9-expand,18,2,pal.steel);rect(c,6,8+expand,18,2,pal.steel);line(c,5,-4,8,-8-expand,pal.mid);line(c,5,4,8,8+expand,pal.mid)}
 if(type==='finisher'){c.drawImage(weapon(u.palette,'beam',lv),-12,-28-expand)}
 if(attacking&&type==='sword'&&charge>0&&!bio){const g=4+charge*20;rect(c,g,-1,3,2,'#fff')}
