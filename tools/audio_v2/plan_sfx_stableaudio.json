@@ -528,6 +528,174 @@
      "duration_sec": 2
     }
    }
+  },
+  {
+   "id": "sa_story_lever",
+   "kind": "sfx",
+   "key": "story_lever",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "heavy metal lever pulled in two stages, rusty industrial mechanism clunk, deep",
+     "duration_sec": 3
+    }
+   }
+  },
+  {
+   "id": "sa_story_tracks",
+   "kind": "sfx",
+   "key": "story_tracks",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "giant tank treads of a colossal moving fortress grinding over rubble, deep rumbling metal links",
+     "duration_sec": 5
+    }
+   }
+  },
+  {
+   "id": "sa_story_reactor",
+   "kind": "sfx",
+   "key": "story_reactor",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "huge reactor ignition: charging whine, deep low boom, then steady humming drone",
+     "duration_sec": 6
+    }
+   }
+  },
+  {
+   "id": "sa_story_mess",
+   "kind": "sfx",
+   "key": "story_mess",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "metal canteen pots and trays clinking in a mess hall, light, warm",
+     "duration_sec": 3
+    }
+   }
+  },
+  {
+   "id": "sa_story_radio",
+   "kind": "sfx",
+   "key": "story_radio",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "old radio static, tuning sweep, signal locks in and becomes clear",
+     "duration_sec": 3
+    }
+   }
+  },
+  {
+   "id": "sa_story_ghost_command",
+   "kind": "sfx",
+   "key": "story_ghost_command",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "short distinctive electronic signal, two ringing copper tones, eerie, clean",
+     "duration_sec": 1.5
+    }
+   }
+  },
+  {
+   "id": "sa_story_time_dilation",
+   "kind": "sfx",
+   "key": "story_time_dilation",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "time slowing down near a black hole, deep pitch dropping and stretching drone",
+     "duration_sec": 6
+    }
+   }
+  },
+  {
+   "id": "sa_story_charon_wheel",
+   "kind": "sfx",
+   "key": "story_charon_wheel",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "massive rotating gravity wheel, deep metallic whirring hum, ominous",
+     "duration_sec": 5
+    }
+   }
+  },
+  {
+   "id": "sa_story_charon_anchor",
+   "kind": "sfx",
+   "key": "story_charon_anchor",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "giant harpoon anchor fired and biting into metal hull, heavy impact",
+     "duration_sec": 3
+    }
+   }
+  },
+  {
+   "id": "sa_story_hatch_open",
+   "kind": "sfx",
+   "key": "story_hatch_open",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "heavy airlock hatch opening, air hiss release, massive door lands with a thud",
+     "duration_sec": 4
+    }
+   }
+  },
+  {
+   "id": "sa_story_hatch_fail",
+   "kind": "sfx",
+   "key": "story_hatch_fail",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "heavy airlock hatch fails to open, three dull clunks and a low denial buzz",
+     "duration_sec": 3
+    }
+   }
+  },
+  {
+   "id": "sa_story_answer_yes",
+   "kind": "sfx",
+   "key": "story_answer_yes",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "glass chime chord rising and opening, hopeful, crystalline",
+     "duration_sec": 5
+    }
+   }
+  },
+  {
+   "id": "sa_story_answer_no",
+   "kind": "sfx",
+   "key": "story_answer_no",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "glass chime chord falling to a hollow open fifth, cold, crystalline",
+     "duration_sec": 5
+    }
+   }
+  },
+  {
+   "id": "sa_text_advance",
+   "kind": "sfx",
+   "key": "text_advance",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "tiny soft clean UI tick, very short",
+     "duration_sec": 0.5
+    }
+   }
   }
  ]
 }

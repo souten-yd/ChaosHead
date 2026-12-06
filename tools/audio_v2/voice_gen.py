@@ -59,12 +59,13 @@ def main():
     for c in plan["cast"]:
         if only and c["id"] not in only:
             continue
-        vname = f"ChaosHead {c['id']} {c['name']}"
+        vname = f"ChaosHead {c['id']} {c['name']}" + (f" r{c['rev']}" if c.get("rev") else "")
         v = existing.get(vname)
         if not v:
             t0 = time.time()
             v = wait(post("/addon/v1/agent/voice/create", {"name": vname, "method": "design", "languages": ["ja"],
-                                                         "description": c["description"], "seed": c["seed"], "emotions": c["emotions"]}))
+                                                         "description": c["description"], "seed": c["seed"], "emotions": c["emotions"],
+                                                         **({"sample_text": c["sample_text"]} if c.get("sample_text") else {})}))
             print(c["id"], "voice", v.get("state"), v.get("voice_id") or (v.get("result") or {}).get("voice_id"), round(time.time() - t0, 1), (v.get("error") or {}).get("message", "")[:300], flush=True)
             v = v.get("result") if isinstance(v.get("result"), dict) and v["result"].get("voice_id") else v
         vid = v.get("voice_id")

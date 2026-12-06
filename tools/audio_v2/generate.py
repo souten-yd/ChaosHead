@@ -3,7 +3,8 @@
 使い方: python3 generate.py <plan.json> <raw_dir> [id ...]
 SonicForge は 127.0.0.1:9140（手元の常駐）。生成物は外へ出さない。"""
 import json, sys, time, urllib.request, urllib.parse, pathlib
-BASE = "http://127.0.0.1:9140"
+import os
+BASE = os.environ.get("SONICFORGE_BASE", "http://127.0.0.1:9140")  # 0.8.0 の開発用は 9147
 def post(path, body, timeout=1800):
     req = urllib.request.Request(BASE + path, json.dumps(body).encode(), {"content-type": "application/json"})
     try:

@@ -58,7 +58,7 @@
   {
    "id": "f0_1",
    "name": "エレナ・クロウ",
-   "seed": 2038,
+   "seed": 102038,
    "description": "A 38-year-old Japanese woman, executive officer. Composed mid-low alto, clear and dry articulation, polite formal speech, steady analytical pace.",
    "impression": "中低音の女声・落ち着いた敬語・最後の一言だけ柔らかい",
    "emotions": [
@@ -76,12 +76,16 @@
     }
    ],
    "post": "none",
-   "species": "人類"
+   "species": "人類",
+   "seed_v1": 2038,
+   "sample_text": "はい。わかりました。",
+   "rev": 2,
+   "rev_note": "v1 の声は既定の見本の文（「よかった。本当によかった。…ゆっくり休んでください」）が台詞の頭に混ざった／繰り返しが暴走したので、短い見本の文と別の seed で作り直した（2026-12-07）"
   },
   {
    "id": "f0_6",
    "name": "ミラ・フェイン",
-   "seed": 6027,
+   "seed": 106027,
    "description": "A 27-year-old Japanese woman, radio operator and narrator. Soft, gentle mid-high voice with a little breath, polite and warm, unhurried, as if speaking to strangers over the radio.",
    "impression": "柔らかい中高音の女声・丁寧・名前を読む時はゆっくり",
    "emotions": [
@@ -99,7 +103,11 @@
     }
    ],
    "post": "none",
-   "species": "人類"
+   "species": "人類",
+   "seed_v1": 6027,
+   "sample_text": "はい。わかりました。",
+   "rev": 2,
+   "rev_note": "v1 の声は既定の見本の文（「よかった。本当によかった。…ゆっくり休んでください」）が台詞の頭に混ざった／繰り返しが暴走したので、短い見本の文と別の seed で作り直した（2026-12-07）"
   },
   {
    "id": "f0_3",
@@ -335,7 +343,7 @@
   {
    "id": "f7_0",
    "name": "フェルム",
-   "seed": 1612634382,
+   "seed": 1612734382,
    "description": "Foundry leader machine, a male foundry machine. Thick synthetic voice, clear like a factory work announcement. A machine speaking Japanese, with a slightly metallic synthetic timbre.",
    "impression": "太い合成音・工場の作業宣言のように明瞭。",
    "species": "鋳造機械",
@@ -349,7 +357,11 @@
      "text": "その炉を止めれば、夜明けまでに六百の生体が凍結する。要求を撤回せよ。",
      "emotion": "neutral"
     }
-   ]
+   ],
+   "seed_v1": 1612634382,
+   "sample_text": "はい。わかりました。",
+   "rev": 2,
+   "rev_note": "v1 の声は既定の見本の文（「よかった。本当によかった。…ゆっくり休んでください」）が台詞の頭に混ざった／繰り返しが暴走したので、短い見本の文と別の seed で作り直した（2026-12-07）"
   },
   {
    "id": "f8_0",

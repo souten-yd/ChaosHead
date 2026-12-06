@@ -11,6 +11,7 @@
   3. 継ぎ目をまたいだ 1 秒の最小 50 ms の RMS が全体の 0.25 倍以上であることを確かめる（穴が無いこと）。
 """
 import json
+import os
 import subprocess
 import sys
 import wave
@@ -310,7 +311,8 @@ def main():
     def emit(item_id, scene, st, loop, bpm, extra):
         target = TALK_LUFS if group_of(item_id) == "talk" else BGM_LUFS
         st, r = norm_lufs(st, target)
-        write(dst / "bgm" / f"{item_id}.ogg", st)
+        # 曲は v1 と同じ q4（約 128 kbps）。q5 だと配布の ZIP が上限（95 MB）を超える
+        write(dst / "bgm" / f"{item_id}.ogg", st, ogg_q=4)
         e = {"key": f"v2/{item_id}", "scene": item_id, "sceneName": scene, "group": group_of(item_id), "ogg": f"v2/bgm/{item_id}.ogg",
              "duration": round(st.shape[1] / SR, 2), "loop": loop, "lufs": r["lufs"], "truePeak": r["truePeak"], "bpm": bpm, **extra}
         if loop:
@@ -377,12 +379,15 @@ def main():
                            "lufs": r["lufs"] if (r["lufs"] or -70) > -69 else None, "truePeak": r["truePeak"], "low": r["low"], "method": "procedural (tools/audio_v2/sfx_synth.py)",
                            "note": info["note"], "compare": k if k in v1keys else None})
     # 比べる用: SonicForge の効果音生成（Stable Audio 3 Small-SFX）で同じ key を作ったもの（raw/sa_<key>.wav）
+    # 0.8.0（満値の切り詰めを直した版）で作った raw/sa080/ があればそちらを使う。無ければ 0.7.0 の raw/ 直下
     man["sfxAlt"] = []
+    sa_dir = raw / "sa080" if any((raw / "sa080").glob("sa_*.wav")) and os.environ.get("SA_VERSION") != "0.7.0" else raw
+    sa_ver = "0.8.0" if sa_dir.name == "sa080" else "0.7.0"
     for k in sorted(notes):
-        wav = raw / f"sa_{k}.wav"
+        wav = sa_dir / f"sa_{k}.wav"
         if not wav.exists():
             continue
-        rec = json.loads((raw / f"sa_{k}.json").read_text()) if (raw / f"sa_{k}.json").exists() else {}
+        rec = json.loads((sa_dir / f"sa_{k}.json").read_text()) if (sa_dir / f"sa_{k}.json").exists() else {}
         raw_st = read(wav)
         # 音割れの検出: 生の音で、満値近く（最大の 99.5% 以上）が同じ値のまま 3 サンプル以上続く所＝平らに切られた所を数える
         clip_runs = 0
@@ -399,7 +404,8 @@ def main():
         write(dst / "sfx_sa" / f"{k}.ogg", st)
         r = measure.measure(dst / "sfx_sa" / f"{k}.ogg")
         man["sfxAlt"].append({"key": k, "ogg": f"v2/sfx_sa/{k}.ogg", "duration": r["duration"], "peak100ms": r.get("peak100ms"), "truePeak": r["truePeak"],
-                              "method": "SonicForge audio.sfx.generate (Stable Audio 3 Small-SFX)", "rawClipRuns": clip_runs, "rawFullScale": raw_full,
+                              "lufs": r["lufs"] if (r["lufs"] or -70) > -69 else None,
+                              "method": f"SonicForge {sa_ver} audio.sfx.generate (Stable Audio 3 Small-SFX)", "sonicforge": sa_ver, "rawClipRuns": clip_runs, "rawFullScale": raw_full,
                               "clipped": bool(clip_runs >= 3 or raw_full >= 8), "prompt": ((rec.get("_request") or {}).get("input") or {}).get("prompt"), "job_id": rec.get("job_id")})
     for c in v1["cues"]:
         st, _ = norm_peak100(build_cue(c["key"]), SFX_PEAK100["cue"])
