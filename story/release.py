@@ -8,10 +8,107 @@ Optional story/release.json ({"maxChapter": N}) holds back a finished chapter th
 under review. Stages beyond the released range keep working as plain battles in the game.
 """
 from pathlib import Path
-import json
+import json, os
 
 ROOT = Path(__file__).resolve().parents[1]
 STAGES_PER_CHAPTER = 10
+
+# Which script the build uses. 'codex' (default) is story/chapterNN.json + story/opening.json.
+# 'rewrite' is the restructured script in story/rewrite/ (chapterNN.json, prologue.json,
+# outline.json for stages without dialogue yet, cg_refs.json). Choose it with
+# CHAOS_STORY_SCRIPT=rewrite or `story/build_all.py --script rewrite`. See docs/STORY_REWRITE.md.
+SCRIPTS = {'codex': 'story', 'rewrite': 'story/rewrite'}
+REWRITE_AUTHOR = 'claude-rewrite'
+
+
+def script_name():
+    name = os.environ.get('CHAOS_STORY_SCRIPT', 'codex') or 'codex'
+    if name not in SCRIPTS:
+        raise SystemExit(f'unknown story script {name!r}; choose one of {sorted(SCRIPTS)}')
+    return name
+
+
+def script_dir(root=ROOT):
+    return root / SCRIPTS[script_name()]
+
+
+def read_chapter(path):
+    """A chapter file is a list of stage rows, or {"author", "stages": [...]} (the rewrite)."""
+    data = json.loads(path.read_text())
+    return data['stages'] if isinstance(data, dict) else data
+
+
+def opening_source(root=ROOT):
+    """(lines, title call or None) of the prologue for the selected script."""
+    if script_name() == 'rewrite':
+        path = script_dir(root) / 'prologue.json'
+        if not path.exists():
+            return [], None
+        data = json.loads(path.read_text())
+        lines = [dict(speaker=l[0], text=l[1], **(l[2] if len(l) > 2 else {})) if isinstance(l, list) else l
+                 for l in data.get('lines', [])]
+        return lines, data.get('titleCall')
+    path = root / 'story/opening.json'
+    return (json.loads(path.read_text()) if path.exists() else []), None
+
+
+def outline_source(root=ROOT):
+    """{stage: summary row} for stages planned but not yet scripted (rewrite only)."""
+    path = script_dir(root) / 'outline.json'
+    if script_name() != 'rewrite' or not path.exists():
+        return {}
+    return {row['stage']: row for row in json.loads(path.read_text())['stages']}
+
+
+def cast_additions(root=ROOT):
+    """New characters of the selected script, shown by name until their portrait arrives."""
+    path = script_dir(root) / 'cast_additions.json'
+    if script_name() == 'codex' or not path.exists():
+        return []
+    rows = []
+    for c in json.loads(path.read_text())['characters']:
+        row = dict(portrait=f"portraits/{c['id']}", directions=['front'], mouth=['closed'], expressions=['neutral'],
+                   poses=['normal'], eye=['normal'], relations=[], profileStatus='authored-unreviewed',
+                   portraitStatus='pending')
+        row.update(c)
+        row.setdefault('personality', c.get('purpose', ''))
+        row.setdefault('clothing', c.get('appearance', ''))
+        rows.append(row)
+    return rows + expansion_cast(root, {r['id'] for r in rows})
+
+
+def expansion_cast(root=ROOT, taken=()):
+    """Characters of story/expansion (each species' extra cast with portraits) that the rewrite
+    script may speak with.  Their portrait is story/expansion/portraits/<id>/front.png; a missing
+    picture falls back to the name only, like a pending new character."""
+    path = root / 'story/expansion/characters.json'
+    if script_name() == 'codex' or not path.exists():
+        return []
+    base = {c['id'] for c in json.loads((root / 'story/characters.json').read_text())}
+    rows = []
+    for c in json.loads(path.read_text()):
+        if c['id'] in base:
+            continue
+        if c['id'] in taken:
+            raise ValueError(f"{c['id']}: rewrite cast_additions reuses an expansion id")
+        picture = root / 'story/expansion/portraits' / c['id'] / 'front.png'
+        row = dict(portrait=f"expansion/portraits/{c['id']}", directions=['front'], mouth=['closed'],
+                   expressions=['neutral'], poses=['normal'], eye=['normal'], relations=[],
+                   profileStatus='expansion', portraitStatus='expansion' if picture.exists() else 'pending',
+                   appearance='', clothing='', personality=c.get('purpose', ''), voice={'mode': 'radio-text', 'recording': None})
+        row.update({k: v for k, v in c.items() if k != 'portraitCell'})
+        rows.append(row)
+    return rows
+
+
+def transit_source(root=ROOT):
+    """Shipboard talk on the way to a new planet: [{id, stage, cg?, lines:[{speaker,text,...}]}]."""
+    path = script_dir(root) / 'transit.json' if script_name() != 'codex' else root / 'story/navigation/transit.json'
+    return json.loads(path.read_text()) if path.exists() else []
+
+
+def cg_refs_path(root=ROOT):
+    return script_dir(root) / 'cg_refs.json'
 
 
 def chapter_of(stage):
@@ -26,8 +123,8 @@ def chapter_stages(number):
 def chapter_sources(root=ROOT):
     """Return {chapter number: list of authored stage rows} for every chapterNN.json."""
     found = {}
-    for path in sorted((root / 'story').glob('chapter[0-9][0-9].json')):
-        found[int(path.stem[7:])] = json.loads(path.read_text())
+    for path in sorted(script_dir(root).glob('chapter[0-9][0-9].json')):
+        found[int(path.stem[7:])] = read_chapter(path)
     return found
 
 
@@ -35,7 +132,7 @@ def compute(root=ROOT):
     campaign = json.loads((root / 'story/campaign.json').read_text())
     galaxy = json.loads((root / 'story/navigation/galaxy.json').read_text())
     sources = chapter_sources(root)
-    cap_path = root / 'story/release.json'
+    cap_path = script_dir(root) / 'release.json'
     cap = json.loads(cap_path.read_text()).get('maxChapter') if cap_path.exists() else None
     chapter_count = len(campaign) // STAGES_PER_CHAPTER
     chapters, released, contiguous = [], 0, True
@@ -54,8 +151,11 @@ def compute(root=ROOT):
         status = 'released' if ships else 'held' if complete else 'writing' if authored else 'planned'
         chapters.append(dict(number=number, name=campaign[stages[0] - 1].get('chapter', ''), first=stages[0],
                              last=stages[-1], planet=planet, status=status, authoredStages=authored))
-    return dict(version=1, releasedChapters=released, releasedThrough=released * STAGES_PER_CHAPTER,
+    info = dict(version=1, releasedChapters=released, releasedThrough=released * STAGES_PER_CHAPTER,
                 maxChapter=cap, chapters=chapters)
+    if script_name() != 'codex':
+        info['script'] = script_name()
+    return info
 
 
 def header(info=None, root=ROOT):
