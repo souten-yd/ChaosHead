@@ -19,6 +19,8 @@ class AudioBank {
   CardLease lease;stream=meta->file;if(!stream||stream.size()!=r->bytes||!stream.seek(meta->info.offset)){stream=File();return false;}streamInfo=meta->info;remaining=streamInfo.bytes;current=id;running=true;hasQueued=starved=false;return true;
  }
 public:
+ bool muted=false; // 出力の音量だけ 0 にする。再生処理・SD 読み込み・バッファ供給は通常どおり（計測の条件を変えない）
+ void setMuted(bool m){muted=m;M5.Speaker.setVolume(m?0:128);}
  uint32_t queueGaps=0,readErrors=0;size_t loadedSounds=0;
  AudioBank(Storage&s):storage(s),sounds(s,2*1024*1024,psramAllocate,free){}
  size_t memory()const{return sounds.used();}
@@ -34,7 +36,7 @@ public:
    }
    verifyTrack(tracks[0],faction*5+1);verifyTrack(tracks[1],faction*5+3);
   }
-  M5.Speaker.setBufferReleaseCallback(this,release);M5.Speaker.begin();M5.Speaker.setVolume(128);M5.Speaker.setChannelVolume(0,80);for(int i=1;i<4;i++)M5.Speaker.setChannelVolume(i,150);
+  M5.Speaker.setBufferReleaseCallback(this,release);M5.Speaker.begin();M5.Speaker.setVolume(muted?0:128);M5.Speaker.setChannelVolume(0,80);for(int i=1;i<4;i++)M5.Speaker.setChannelVolume(i,150);
   sounds.lock(true);if(tracks[0].valid)openTrack(tracks[0].id);
  }
  void boss(){if(tracks[1].valid)pending=tracks[1].id;}

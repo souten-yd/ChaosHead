@@ -197,7 +197,7 @@ String statsJson(){
  appendf(o,"\"units\":%u,\"peak_units\":%lu,\"deployed\":%lu,\"blocked_deploys\":%lu,\"audio_gaps\":%lu,\"audio_errors\":%lu,\"sd\":\"%s\",",screen==Screen::Battle?unsigned(battle.activeCount()):0u,(unsigned long)battle.stats.peakUnits,(unsigned long)battle.stats.deployed,(unsigned long)battle.stats.blockedDeploys,(unsigned long)audio.queueGaps,(unsigned long)audio.readErrors,storage.status);
  double tiles=presenter.frames?double(presenter.frames)*150.0:1.0;appendf(o,"\"present_stats\":{\"frames\":%lu,\"dirty_tile_ratio\":%.3f,\"kib_per_frame\":%.1f,\"full_fallbacks\":%lu},",(unsigned long)presenter.frames,presenter.dirtyTiles/tiles,presenter.frames?presenter.pushedBytes/1024.0/presenter.frames:0.0,(unsigned long)presenter.fullFallbacks);
  appendf(o,"\"rle\":{\"on\":%d,\"hits\":%lu,\"misses\":%lu,\"resets\":%lu,\"used_kib\":%u,\"budget_kib\":%u,\"entries\":%u},",renderer.rleEnabled()?1:0,(unsigned long)renderer.rleHits,(unsigned long)renderer.rleMisses,(unsigned long)renderer.rleResets,unsigned(renderer.rleBytes()/1024),unsigned(renderer.rleBudgetBytes()/1024),unsigned(renderer.rleEntryCount()));
- appendf(o,"\"tilt\":{\"on\":%d,\"sens\":%u,\"offset\":%.3f},\"test\":{\"mode\":\"%s\",\"elapsed_s\":%lu,\"battles\":%lu,\"stage\":%u}}",tilt.on?1:0,unsigned(tilt.sens),double(tilt.offset),test.mode==TestMode::Bench?"bench":test.mode==TestMode::Soak?"soak":"none",(unsigned long)(test.mode==TestMode::None?0:(millis()-test.startMs)/1000),(unsigned long)test.battles,unsigned(test.stage));
+ appendf(o,"\"mute\":%d,\"tilt\":{\"on\":%d,\"sens\":%u,\"offset\":%.3f},\"test\":{\"mode\":\"%s\",\"elapsed_s\":%lu,\"battles\":%lu,\"stage\":%u}}",audio.muted?1:0,tilt.on?1:0,unsigned(tilt.sens),double(tilt.offset),test.mode==TestMode::Bench?"bench":test.mode==TestMode::Soak?"soak":"none",(unsigned long)(test.mode==TestMode::None?0:(millis()-test.startMs)/1000),(unsigned long)test.battles,unsigned(test.stage));
  return o;
 }
 // 固定シナリオ: 練習の装備で最終ステージ。戦闘計算の実コストを測るため本物のユニットを 64 体まで補充し続け、
@@ -243,7 +243,7 @@ void lcdCompare(){
  Serial.printf("OK lcdcmp total=%u differing_565=%u differing_over16=%u lcd_black=%u bbox=%d,%d..%d,%d\n",unsigned(total),unsigned(exact),unsigned(big),unsigned(zero),x0,y0,x1,y1);
 }
 bool sdBusy(){if(screen==Screen::Battle||test.mode!=TestMode::None){Serial.println("ERR battle or test running");return true;}return false;}
-void helpText(){Serial.println("OK commands: ping help tap x y | hold x y ms | swipe x1 y1 x2 y2 [ms] | screen hangar|deck|equip|battle|diag|redesign | stage N | battle N [real] | auto on|off | stats | perfreset | shot | bench [sec] | soak minutes|stop | imu | present full|diff|dma | rle on [KiB]|off | cap ms | tilt cal|sens N|on|off|status | sdinfo | sdls [dir] [-r] | sdput path size crc32hex | sdget path | sdsha path | sdrm path | sdinit");}
+void helpText(){Serial.println("OK commands: ping help tap x y | hold x y ms | swipe x1 y1 x2 y2 [ms] | screen hangar|deck|equip|battle|diag|redesign | stage N | battle N [real] | auto on|off | stats | perfreset | shot | bench [sec] | soak minutes|stop | imu | present full|diff|dma | rle on [KiB]|off | mute on|off | cap ms | tilt cal|sens N|on|off|status | sdinfo | sdls [dir] [-r] | sdput path size crc32hex | sdget path | sdsha path | sdrm path | sdinit");}
 void handleCommand(char*line){
  char*arg[8];int n=0;char*save_=nullptr;for(char*t=strtok_r(line," \t",&save_);t&&n<8;t=strtok_r(nullptr," \t",&save_))arg[n++]=t;if(!n)return;
  auto is=[&](const char*s){return !strcmp(arg[0],s);};auto num=[&](int i,long d=0){return i<n?strtol(arg[i],nullptr,0):d;};
@@ -271,6 +271,7 @@ void handleCommand(char*line){
   bool was=renderer.fastBlit();presenter.settle();size_t bytes=320*240*2;uint8_t*ref=(uint8_t*)heap_caps_malloc(bytes,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);if(!ref){Serial.println("ERR memory");return;}
   bool self=n>=2&&!strcmp(arg[1],"self");renderer.setFast(self);draw();memcpy(ref,canvas.getBuffer(),bytes);renderer.setFast(true);draw();const uint16_t*a=(const uint16_t*)ref,*b=(const uint16_t*)canvas.getBuffer();size_t diff=0,first=SIZE_MAX;for(size_t i=0;i<320*240;i++)if(a[i]!=b[i]){diff++;if(first==SIZE_MAX)first=i;}
   free(ref);renderer.setFast(was);Serial.printf("OK drawcmp differing_pixels=%u first=%d,%d\n",unsigned(diff),first==SIZE_MAX?-1:int(first%320),first==SIZE_MAX?-1:int(first/320));}
+ else if(is("mute")&&n>=2){bool m=!strcmp(arg[1],"on");audio.setMuted(m);device::saveMute(m);Serial.printf("OK mute %s (saved)\n",m?"on":"off");}
  else if(is("cap")&&n>=2){frameCapMs=uint32_t(clampi(int(num(1)),0,200));Serial.printf("OK cap %lu ms%s\n",(unsigned long)frameCapMs,frameCapMs?"":" (unlimited)");}
  else if(is("tilt")&&n>=2){
   if(!strcmp(arg[1],"cal")){Serial.println(calibrateTilt()?"OK zeroed":"ERR imu");}
@@ -296,7 +297,7 @@ void runtimeSetup(){
  auto cfg=M5.config();M5.begin(cfg);Serial.setRxBufferSize(8192);Serial.begin(115200);M5.Display.setRotation(0);if(M5.Display.width()!=320||M5.Display.height()!=240)M5.Display.setRotation(1);canvas.setColorDepth(16);canvas.setPsram(false);/* 実測（12/06）: PSRAM のフレームバッファは描画が 144ms（60 体）。内部 RAM に置き、足りなければ PSRAM へ戻す */canvas.setSwapBytes(true)/* SD の RGB565 はリトルエンディアン＝そのままの値。false だと表示器の順として扱われ色が崩れた（実機で確認） */;
  if(!canvas.createSprite(320,240)){canvas.setPsram(true);}
  if(!canvas.getBuffer()&&!canvas.createSprite(320,240)){M5.Display.fillScreen(0);M5.Display.setCursor(5,30);M5.Display.print("Framebuffer allocation failed");return;}
- tilt.load();save=saveStore.load();selectedStage=save.unlocked;storage.begin();prepareHangar();if(saveStore.migrated)message("LEGACY SAVE PRESERVED");else if(saveStore.recovered)message("SAVE BACKUP RECOVERED");ready=true;lastFrame=millis();lastFrameUs=micros();Serial.printf("framebuffer %s\n",esp_ptr_external_ram(canvas.getBuffer())?"PSRAM":"internal");Serial.printf("ChaosHead %s Arduino %s / PSRAM %u / %s\n",kFirmwareVersion,ESP_ARDUINO_VERSION_STR,unsigned(ESP.getPsramSize()),storage.status);
+ tilt.load();audio.muted=device::loadMute();save=saveStore.load();selectedStage=save.unlocked;storage.begin();prepareHangar();if(saveStore.migrated)message("LEGACY SAVE PRESERVED");else if(saveStore.recovered)message("SAVE BACKUP RECOVERED");ready=true;lastFrame=millis();lastFrameUs=micros();Serial.printf("framebuffer %s\n",esp_ptr_external_ram(canvas.getBuffer())?"PSRAM":"internal");Serial.printf("ChaosHead %s Arduino %s / PSRAM %u / %s\n",kFirmwareVersion,ESP_ARDUINO_VERSION_STR,unsigned(ESP.getPsramSize()),storage.status);
 }
 void runtimeLoop(){
  if(!ready){delay(100);return;}
