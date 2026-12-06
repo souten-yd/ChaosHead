@@ -1,0 +1,1690 @@
+[
+  {
+    "faction": "enemy",
+    "name": "旧来の敵・深紅の四脚要塞",
+    "mobility": "legs",
+    "movement": "四脚の重歩行(対角線の歩様)",
+    "weapon": "赤い光弾",
+    "accent": "#d6414c",
+    "facing": "left",
+    "width": 144,
+    "height": 80,
+    "ground_y": 74,
+    "bounds": [
+      0,
+      12,
+      138,
+      77
+    ],
+    "hull": "enemy/hull.png",
+    "rgb": "enemy/hull.rgb",
+    "sha256": "e4fe0178a7a7e118a8e68d6fdaa5a63ff12b6ba8ddbf2140c2fa3bda162b82b1",
+    "muzzle": [
+      1,
+      51
+    ],
+    "projectile": {
+      "file": "enemy/projectile.png",
+      "rgb": "enemy/projectile.rgb",
+      "frames": 4,
+      "frame_size": [
+        24,
+        12
+      ],
+      "kind": "bolt",
+      "sha256": "fa8bc390bc6c33aed7a706735aee4c13218af59698df5621e8f7f96bea2fe0a9"
+    },
+    "sockets": {
+      "turret": [
+        44,
+        26
+      ],
+      "main": [
+        2,
+        20
+      ],
+      "missile": [
+        112,
+        20
+      ],
+      "reactor": [
+        120,
+        46
+      ],
+      "shield": [
+        22,
+        28
+      ],
+      "hangar": [
+        60,
+        62
+      ],
+      "armor": [
+        [
+          34,
+          50
+        ],
+        [
+          58,
+          50
+        ],
+        [
+          82,
+          50
+        ],
+        [
+          104,
+          50
+        ],
+        [
+          12,
+          44
+        ]
+      ]
+    },
+    "bands": {
+      "idle": {
+        "file": "enemy/idle.png",
+        "rgb": "enemy/idle.rgb",
+        "frames": 4,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          -1,
+          -1,
+          0
+        ],
+        "sha256": "eb1a6b7f90b4ba9328a4145a3764384e8114d48bdf09af6cd921c73e723689ae",
+        "rgb_bytes": 92160
+      },
+      "move": {
+        "file": "enemy/move.png",
+        "rgb": "enemy/move.rgb",
+        "frames": 4,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          -1,
+          0,
+          -1
+        ],
+        "sha256": "d4ec31d3e82aea817b94467603172184d6fafff749c891b4162ef10601ecc1b9",
+        "rgb_bytes": 92160
+      },
+      "fire": {
+        "file": "enemy/fire.png",
+        "rgb": "enemy/fire.rgb",
+        "frames": 4,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "sha256": "b4a6223137c4e5add07d5f57c7ac2754f2c373eb06585bee0bda51d0055e3438",
+        "rgb_bytes": 92160
+      },
+      "hit": {
+        "file": "enemy/hit.png",
+        "rgb": "enemy/hit.rgb",
+        "frames": 2,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          0
+        ],
+        "sha256": "0f20ce23edc6506993c175e6aa8992b319c06cc6ec19dea6e2a3c07d8d5ef636",
+        "rgb_bytes": 46080
+      },
+      "destroyed": {
+        "file": "enemy/destroyed.png",
+        "rgb": "enemy/destroyed.rgb",
+        "frames": 6,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "sha256": "38b414f67e56f788107da779e59d05e9692a69a47f6c381c1992acf396d1dc5c",
+        "rgb_bytes": 138240
+      }
+    },
+    "levels": [
+      {
+        "level": 0,
+        "name": "標準車体",
+        "part": null
+      },
+      {
+        "level": 1,
+        "name": "装甲強化",
+        "part": "enemy/parts/lv1-armor.png",
+        "rgb": "enemy/parts/lv1-armor.rgb",
+        "sha256": "3a6e9e3179e77febc161fe77c835ae7167d67331384c19d495dd1d032da797f1"
+      },
+      {
+        "level": 2,
+        "name": "支援武装",
+        "part": "enemy/parts/lv2-support.png",
+        "rgb": "enemy/parts/lv2-support.rgb",
+        "sha256": "d9519ae62fb75e8d0e807272c29c8f1f7d68b4b421f890353bc808810c2e2b22",
+        "muzzles": [
+          [
+            32,
+            26
+          ],
+          [
+            84,
+            26
+          ]
+        ]
+      },
+      {
+        "level": 3,
+        "name": "戦略改装",
+        "part": "enemy/parts/lv3-strategic.png",
+        "rgb": "enemy/parts/lv3-strategic.rgb",
+        "sha256": "fe7edb1d29034b37e13bfcb41ec63a9950683d63062725557fb5a63a7cf499d5",
+        "muzzles": [
+          [
+            120,
+            11
+          ]
+        ],
+        "core": [
+          120,
+          46
+        ],
+        "shield": [
+          22,
+          28
+        ]
+      },
+      {
+        "level": 4,
+        "name": "最終戦略改造",
+        "part": "enemy/parts/lv4-final.png",
+        "rgb": "enemy/parts/lv4-final.rgb",
+        "sha256": "313bbefee22f6a1c6655201e9edb30e494ec771dab0d8fca8d11ebd3352bd338",
+        "muzzles": [
+          [
+            2,
+            20
+          ]
+        ]
+      }
+    ],
+    "source_sprites": {
+      "pasted_1x": [
+        "assets/chaoshead-sprites/sprites/enemy/40.png",
+        "assets/chaoshead-sprites/sprites/enemy/00.png"
+      ],
+      "texture_and_palette": "assets/chaoshead-sprites/sprites/enemy/48.png",
+      "palette_pool": "all sprites of the faction (percentile ramp)"
+    },
+    "author": "claude-added",
+    "status": "prototype, not wired into the game, unverified on CoreS3"
+  },
+  {
+    "faction": "enemy-iron",
+    "name": "鉄骸・掘削履帯要塞",
+    "mobility": "tracks",
+    "movement": "履帯と転輪の送り・掘削ドリルの回転",
+    "weapon": "榴弾",
+    "accent": "#f08020",
+    "facing": "left",
+    "width": 144,
+    "height": 80,
+    "ground_y": 74,
+    "bounds": [
+      0,
+      6,
+      136,
+      74
+    ],
+    "hull": "enemy-iron/hull.png",
+    "rgb": "enemy-iron/hull.rgb",
+    "sha256": "8b430b88e230860b0676215fbd74cb741a6189f65e77a9063391a72aabbaf191",
+    "muzzle": [
+      0,
+      35
+    ],
+    "projectile": {
+      "file": "enemy-iron/projectile.png",
+      "rgb": "enemy-iron/projectile.rgb",
+      "frames": 4,
+      "frame_size": [
+        24,
+        12
+      ],
+      "kind": "shell",
+      "sha256": "ce536032267c7dcd52a073a660fd65efcf202429e555ddf8de9d35d6c70be4e9"
+    },
+    "sockets": {
+      "turret": [
+        94,
+        28
+      ],
+      "main": [
+        0,
+        25
+      ],
+      "missile": [
+        112,
+        40
+      ],
+      "reactor": [
+        60,
+        56
+      ],
+      "shield": [
+        104,
+        24
+      ],
+      "hangar": [
+        60,
+        62
+      ],
+      "armor": [
+        [
+          30,
+          40
+        ],
+        [
+          100,
+          36
+        ],
+        [
+          36,
+          57
+        ],
+        [
+          70,
+          57
+        ],
+        [
+          14,
+          50
+        ]
+      ]
+    },
+    "bands": {
+      "idle": {
+        "file": "enemy-iron/idle.png",
+        "rgb": "enemy-iron/idle.rgb",
+        "frames": 4,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          -1,
+          -1,
+          0
+        ],
+        "sha256": "69c22c4ac1cda27f37f251a5a3c798cc476de3a5594b8baecac2c3e789d3ce4b",
+        "rgb_bytes": 92160
+      },
+      "move": {
+        "file": "enemy-iron/move.png",
+        "rgb": "enemy-iron/move.rgb",
+        "frames": 4,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          -1,
+          0,
+          -1
+        ],
+        "sha256": "f9e8b997913b3bc75c09fc8932c9c6b7a55dbff00cf75296e3b054675e3c9608",
+        "rgb_bytes": 92160
+      },
+      "fire": {
+        "file": "enemy-iron/fire.png",
+        "rgb": "enemy-iron/fire.rgb",
+        "frames": 4,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "sha256": "d00dbee19977faa7c960f4cfe59d2fe8bdf1182c2787140f63c28ffeab85ff69",
+        "rgb_bytes": 92160
+      },
+      "hit": {
+        "file": "enemy-iron/hit.png",
+        "rgb": "enemy-iron/hit.rgb",
+        "frames": 2,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          0
+        ],
+        "sha256": "96f18c56b4bdc098cf38f743dae51d646c01bbb1d1885641be714251a3d03909",
+        "rgb_bytes": 46080
+      },
+      "destroyed": {
+        "file": "enemy-iron/destroyed.png",
+        "rgb": "enemy-iron/destroyed.rgb",
+        "frames": 6,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "sha256": "b329941d77cdc87c8938a4903af31d4543bb5965e081d815efaa94714dfb4d56",
+        "rgb_bytes": 138240
+      }
+    },
+    "levels": [
+      {
+        "level": 0,
+        "name": "標準車体",
+        "part": null
+      },
+      {
+        "level": 1,
+        "name": "装甲強化",
+        "part": "enemy-iron/parts/lv1-armor.png",
+        "rgb": "enemy-iron/parts/lv1-armor.rgb",
+        "sha256": "4ed081fba91db4166ddb5557034cfa7604a33982941b4189aa509b643b410130"
+      },
+      {
+        "level": 2,
+        "name": "支援武装",
+        "part": "enemy-iron/parts/lv2-support.png",
+        "rgb": "enemy-iron/parts/lv2-support.rgb",
+        "sha256": "f7b41b878e1f41fa91c6806266b72b2af711475874b9864e5bfafba4ac2884fb",
+        "muzzles": [
+          [
+            82,
+            28
+          ],
+          [
+            10,
+            28
+          ]
+        ]
+      },
+      {
+        "level": 3,
+        "name": "戦略改装",
+        "part": "enemy-iron/parts/lv3-strategic.png",
+        "rgb": "enemy-iron/parts/lv3-strategic.rgb",
+        "sha256": "00b959fca5856daaec33fa060b1be3490aed032c0321575fd3ee7c113000c9ac",
+        "muzzles": [
+          [
+            120,
+            31
+          ]
+        ],
+        "core": [
+          60,
+          56
+        ],
+        "shield": [
+          104,
+          24
+        ]
+      },
+      {
+        "level": 4,
+        "name": "最終戦略改造",
+        "part": "enemy-iron/parts/lv4-final.png",
+        "rgb": "enemy-iron/parts/lv4-final.rgb",
+        "sha256": "2c488dadd48aecd8db171e919a4405163710597e27f8c705ba16bef9eb319262",
+        "muzzles": [
+          [
+            0,
+            25
+          ]
+        ]
+      }
+    ],
+    "source_sprites": {
+      "pasted_1x": [
+        "assets/expansion/enemy-iron/sprites/16.png"
+      ],
+      "texture_and_palette": "assets/expansion/enemy-iron/sprites/16.png",
+      "palette_pool": "all sprites of the faction (percentile ramp)"
+    },
+    "author": "claude-added",
+    "status": "prototype, not wired into the game, unverified on CoreS3"
+  },
+  {
+    "faction": "enemy-crystal",
+    "name": "紫晶・結晶一枚岩の歩行要塞",
+    "mobility": "legs",
+    "movement": "銀の尖った四脚で運ばれる一枚岩",
+    "weapon": "結晶の光線",
+    "accent": "#a864f0",
+    "facing": "left",
+    "width": 144,
+    "height": 80,
+    "ground_y": 74,
+    "bounds": [
+      0,
+      10,
+      139,
+      76
+    ],
+    "hull": "enemy-crystal/hull.png",
+    "rgb": "enemy-crystal/hull.rgb",
+    "sha256": "c63a0a9c5dda9cd890ff0963acafe3e6dcb958c24e7fd0deceff6e90ba2e293a",
+    "muzzle": [
+      1,
+      44
+    ],
+    "projectile": {
+      "file": "enemy-crystal/projectile.png",
+      "rgb": "enemy-crystal/projectile.rgb",
+      "frames": 4,
+      "frame_size": [
+        24,
+        12
+      ],
+      "kind": "beam",
+      "sha256": "fae1311573426da24b5234c89c5e7871141b46be09891afe1b31ebe1bbaf25ce"
+    },
+    "sockets": {
+      "turret": [
+        52,
+        28
+      ],
+      "main": [
+        0,
+        40
+      ],
+      "missile": [
+        78,
+        24
+      ],
+      "reactor": [
+        76,
+        46
+      ],
+      "shield": [
+        36,
+        32
+      ],
+      "hangar": [
+        60,
+        62
+      ],
+      "armor": [
+        [
+          34,
+          44
+        ],
+        [
+          96,
+          36
+        ],
+        [
+          60,
+          50
+        ],
+        [
+          124,
+          44
+        ]
+      ]
+    },
+    "bands": {
+      "idle": {
+        "file": "enemy-crystal/idle.png",
+        "rgb": "enemy-crystal/idle.rgb",
+        "frames": 4,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          -1,
+          -1,
+          0
+        ],
+        "sha256": "050b74ceead7abec7dbe89a2bb59461d0c67c655f2a603c159576e372c22ac02",
+        "rgb_bytes": 92160
+      },
+      "move": {
+        "file": "enemy-crystal/move.png",
+        "rgb": "enemy-crystal/move.rgb",
+        "frames": 4,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          -1,
+          0,
+          -1
+        ],
+        "sha256": "4c224f7edb8d851716103536a9ddf9686034e49fa1a33e7ff133b7803c75a19b",
+        "rgb_bytes": 92160
+      },
+      "fire": {
+        "file": "enemy-crystal/fire.png",
+        "rgb": "enemy-crystal/fire.rgb",
+        "frames": 4,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "sha256": "0272d353d855285caa6a26b154a71f2f4a6cc185dee5cd68f80c066cb4692bf0",
+        "rgb_bytes": 92160
+      },
+      "hit": {
+        "file": "enemy-crystal/hit.png",
+        "rgb": "enemy-crystal/hit.rgb",
+        "frames": 2,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          0
+        ],
+        "sha256": "91789545da1b0346f9d9611c366efdc5b765009d0140dd11c36e8e2e57c34d0e",
+        "rgb_bytes": 46080
+      },
+      "destroyed": {
+        "file": "enemy-crystal/destroyed.png",
+        "rgb": "enemy-crystal/destroyed.rgb",
+        "frames": 6,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "sha256": "42d0d6e04e24605a1e96c061313c49aec43480347fd61892cb23214da07911fe",
+        "rgb_bytes": 138240
+      }
+    },
+    "levels": [
+      {
+        "level": 0,
+        "name": "標準車体",
+        "part": null
+      },
+      {
+        "level": 1,
+        "name": "装甲強化",
+        "part": "enemy-crystal/parts/lv1-armor.png",
+        "rgb": "enemy-crystal/parts/lv1-armor.rgb",
+        "sha256": "16845ab8ce88caf681cb58e6379c7df137b2cfc449edee4aece10e8778d1b726"
+      },
+      {
+        "level": 2,
+        "name": "支援武装",
+        "part": "enemy-crystal/parts/lv2-support.png",
+        "rgb": "enemy-crystal/parts/lv2-support.rgb",
+        "sha256": "e7312a5d53203b578ce510ac7936c3409fa184e072b4013eab69394392144ce2",
+        "muzzles": [
+          [
+            38,
+            28
+          ],
+          [
+            94,
+            30
+          ]
+        ]
+      },
+      {
+        "level": 3,
+        "name": "戦略改装",
+        "part": "enemy-crystal/parts/lv3-strategic.png",
+        "rgb": "enemy-crystal/parts/lv3-strategic.rgb",
+        "sha256": "1ac6cc99e84075cb92223f3e3ba66d51d852842f64a071a14037ee61af8f858b",
+        "muzzles": [
+          [
+            86,
+            15
+          ]
+        ],
+        "core": [
+          76,
+          46
+        ],
+        "shield": [
+          36,
+          32
+        ]
+      },
+      {
+        "level": 4,
+        "name": "最終戦略改造",
+        "part": "enemy-crystal/parts/lv4-final.png",
+        "rgb": "enemy-crystal/parts/lv4-final.rgb",
+        "sha256": "d6fa4b6853c03c79b691cc78beeebbf2f9bebdb168aee224167fa3ee4f80b143",
+        "muzzles": [
+          [
+            0,
+            40
+          ]
+        ]
+      }
+    ],
+    "source_sprites": {
+      "pasted_1x": [
+        "assets/expansion/enemy-crystal/sprites/15.png"
+      ],
+      "texture_and_palette": "assets/expansion/enemy-crystal/sprites/11.png",
+      "palette_pool": "all sprites of the faction (percentile ramp)"
+    },
+    "author": "claude-added",
+    "status": "prototype, not wired into the game, unverified on CoreS3"
+  },
+  {
+    "faction": "enemy-abyss",
+    "name": "深淵・耐圧ドーム触手要塞",
+    "mobility": "tentacles",
+    "movement": "触手脚の波打ち前進",
+    "weapon": "魚雷",
+    "accent": "#3cb4dc",
+    "facing": "left",
+    "width": 144,
+    "height": 80,
+    "ground_y": 74,
+    "bounds": [
+      0,
+      0,
+      137,
+      76
+    ],
+    "hull": "enemy-abyss/hull.png",
+    "rgb": "enemy-abyss/hull.rgb",
+    "sha256": "00b5477bc93b8dd640f0eacccce40aa00e7f477a7a4a8e4662c020946ff179cf",
+    "muzzle": [
+      0,
+      47
+    ],
+    "projectile": {
+      "file": "enemy-abyss/projectile.png",
+      "rgb": "enemy-abyss/projectile.rgb",
+      "frames": 4,
+      "frame_size": [
+        24,
+        12
+      ],
+      "kind": "torpedo",
+      "sha256": "6f6e95d4a81640b54f50e55b69801be13027a9728b26712beee55acd0f64ee76"
+    },
+    "sockets": {
+      "turret": [
+        60,
+        8
+      ],
+      "main": [
+        0,
+        40
+      ],
+      "missile": [
+        100,
+        18
+      ],
+      "reactor": [
+        72,
+        32
+      ],
+      "shield": [
+        30,
+        16
+      ],
+      "hangar": [
+        60,
+        62
+      ],
+      "armor": [
+        [
+          28,
+          30
+        ],
+        [
+          96,
+          30
+        ],
+        [
+          50,
+          10
+        ],
+        [
+          18,
+          50
+        ]
+      ]
+    },
+    "bands": {
+      "idle": {
+        "file": "enemy-abyss/idle.png",
+        "rgb": "enemy-abyss/idle.rgb",
+        "frames": 4,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          -1,
+          -1,
+          0
+        ],
+        "sha256": "e59f2300f2a231507768f3d559106ee8cddd532ea7b11b139c4961fd096bd08d",
+        "rgb_bytes": 92160
+      },
+      "move": {
+        "file": "enemy-abyss/move.png",
+        "rgb": "enemy-abyss/move.rgb",
+        "frames": 4,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          -1,
+          0,
+          -1
+        ],
+        "sha256": "f1dd8fcd496c68762396a34ca62d667e8e76bb468bc34f38dba39ee01ed24ffd",
+        "rgb_bytes": 92160
+      },
+      "fire": {
+        "file": "enemy-abyss/fire.png",
+        "rgb": "enemy-abyss/fire.rgb",
+        "frames": 4,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "sha256": "d7287a81dc5eca75b528a00be003f74d9a4497e100f72d9f4d22d1443fcb42d2",
+        "rgb_bytes": 92160
+      },
+      "hit": {
+        "file": "enemy-abyss/hit.png",
+        "rgb": "enemy-abyss/hit.rgb",
+        "frames": 2,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          0
+        ],
+        "sha256": "a35e565f9d7b020d1b448f40316bcb8d05da571393fcf83d224f080447869c31",
+        "rgb_bytes": 46080
+      },
+      "destroyed": {
+        "file": "enemy-abyss/destroyed.png",
+        "rgb": "enemy-abyss/destroyed.rgb",
+        "frames": 6,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "sha256": "07ed7bae6f9295722b4ec6833d170bd91c3c849cc3d9e6dcca276d43b574de57",
+        "rgb_bytes": 138240
+      }
+    },
+    "levels": [
+      {
+        "level": 0,
+        "name": "標準車体",
+        "part": null
+      },
+      {
+        "level": 1,
+        "name": "装甲強化",
+        "part": "enemy-abyss/parts/lv1-armor.png",
+        "rgb": "enemy-abyss/parts/lv1-armor.rgb",
+        "sha256": "fe779407fcbb9dff3c0761cbf52f52294d45bafc162395d073cf2db1b8f9f071"
+      },
+      {
+        "level": 2,
+        "name": "支援武装",
+        "part": "enemy-abyss/parts/lv2-support.png",
+        "rgb": "enemy-abyss/parts/lv2-support.rgb",
+        "sha256": "7574bb030e3fe6ea6ccd225b0984a780dff2a6c661c0f16c3b024ca65e40c844",
+        "muzzles": [
+          [
+            45,
+            8
+          ],
+          [
+            69,
+            8
+          ]
+        ]
+      },
+      {
+        "level": 3,
+        "name": "戦略改装",
+        "part": "enemy-abyss/parts/lv3-strategic.png",
+        "rgb": "enemy-abyss/parts/lv3-strategic.rgb",
+        "sha256": "a9bf9d8562c2ba6ce38dc88bec37712a17e37994cd810c474887554403b85f0f",
+        "muzzles": [
+          [
+            108,
+            9
+          ]
+        ],
+        "core": [
+          72,
+          32
+        ],
+        "shield": [
+          30,
+          16
+        ]
+      },
+      {
+        "level": 4,
+        "name": "最終戦略改造",
+        "part": "enemy-abyss/parts/lv4-final.png",
+        "rgb": "enemy-abyss/parts/lv4-final.rgb",
+        "sha256": "95f782ce0fcbf0119e4d1d4cf4a0a02b844d8bdc59592ea572a3c76a9b2c874d",
+        "muzzles": [
+          [
+            0,
+            40
+          ]
+        ]
+      }
+    ],
+    "source_sprites": {
+      "pasted_1x": [
+        "assets/expansion/enemy-abyss/sprites/03.png"
+      ],
+      "texture_and_palette": "assets/expansion/enemy-abyss/sprites/11.png",
+      "palette_pool": "all sprites of the faction (percentile ramp)"
+    },
+    "author": "claude-added",
+    "status": "prototype, not wired into the game, unverified on CoreS3"
+  },
+  {
+    "faction": "enemy-swarm",
+    "name": "群針・砲弾型節足要塞",
+    "mobility": "insect-legs",
+    "movement": "六本の節足と翼板の羽ばたき",
+    "weapon": "針の群れ",
+    "accent": "#e8c850",
+    "facing": "left",
+    "width": 144,
+    "height": 80,
+    "ground_y": 74,
+    "bounds": [
+      0,
+      0,
+      132,
+      75
+    ],
+    "hull": "enemy-swarm/hull.png",
+    "rgb": "enemy-swarm/hull.rgb",
+    "sha256": "0f83c7d81c95a47e99ecca3fe895e0b23feedbd6e8dccb23e1eb9b4a34f61405",
+    "muzzle": [
+      0,
+      42
+    ],
+    "projectile": {
+      "file": "enemy-swarm/projectile.png",
+      "rgb": "enemy-swarm/projectile.rgb",
+      "frames": 4,
+      "frame_size": [
+        24,
+        12
+      ],
+      "kind": "needles",
+      "sha256": "4e8ff978ea5b2dd68c173a9e5facc541710cfa43e88f70dfc7c47b7a52b6b5fc"
+    },
+    "sockets": {
+      "turret": [
+        52,
+        20
+      ],
+      "main": [
+        0,
+        34
+      ],
+      "missile": [
+        70,
+        16
+      ],
+      "reactor": [
+        76,
+        40
+      ],
+      "shield": [
+        40,
+        24
+      ],
+      "hangar": [
+        60,
+        62
+      ],
+      "armor": [
+        [
+          34,
+          34
+        ],
+        [
+          110,
+          34
+        ],
+        [
+          58,
+          52
+        ],
+        [
+          56,
+          22
+        ]
+      ]
+    },
+    "bands": {
+      "idle": {
+        "file": "enemy-swarm/idle.png",
+        "rgb": "enemy-swarm/idle.rgb",
+        "frames": 4,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          -1,
+          -1,
+          0
+        ],
+        "sha256": "8ab34a1af39d6a6ef48b42e207043eafe237eeac6fe9b6cacaa3ec779c7d844f",
+        "rgb_bytes": 92160
+      },
+      "move": {
+        "file": "enemy-swarm/move.png",
+        "rgb": "enemy-swarm/move.rgb",
+        "frames": 4,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          -1,
+          0,
+          -1
+        ],
+        "sha256": "606a5032712f37e7b78240f618e448cccef37f9ed5e367c8e4a67b595ac69b71",
+        "rgb_bytes": 92160
+      },
+      "fire": {
+        "file": "enemy-swarm/fire.png",
+        "rgb": "enemy-swarm/fire.rgb",
+        "frames": 4,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "sha256": "f134f9f31883d55a82b970230da1776b76606f39ad256fa268dc3b7022bb014c",
+        "rgb_bytes": 92160
+      },
+      "hit": {
+        "file": "enemy-swarm/hit.png",
+        "rgb": "enemy-swarm/hit.rgb",
+        "frames": 2,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          0
+        ],
+        "sha256": "2eaac594e8cb1a43a23843686837d79b06fd80f184092814432d49660f631f2e",
+        "rgb_bytes": 46080
+      },
+      "destroyed": {
+        "file": "enemy-swarm/destroyed.png",
+        "rgb": "enemy-swarm/destroyed.rgb",
+        "frames": 6,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "sha256": "6fcc384c79c921a8e73269f2a6482093f33cf51300caaaa197fc632ce700d904",
+        "rgb_bytes": 138240
+      }
+    },
+    "levels": [
+      {
+        "level": 0,
+        "name": "標準車体",
+        "part": null
+      },
+      {
+        "level": 1,
+        "name": "装甲強化",
+        "part": "enemy-swarm/parts/lv1-armor.png",
+        "rgb": "enemy-swarm/parts/lv1-armor.rgb",
+        "sha256": "8a5dbd21e18f8bb55936783f1698b94c564d22fbef4a883d88bc47a47bd6a97f"
+      },
+      {
+        "level": 2,
+        "name": "支援武装",
+        "part": "enemy-swarm/parts/lv2-support.png",
+        "rgb": "enemy-swarm/parts/lv2-support.rgb",
+        "sha256": "14afaf6ac86b2ea53b96fa2feaae195909ad5bea806aaff501836c598819eb50",
+        "muzzles": [
+          [
+            38,
+            20
+          ],
+          [
+            86,
+            22
+          ]
+        ]
+      },
+      {
+        "level": 3,
+        "name": "戦略改装",
+        "part": "enemy-swarm/parts/lv3-strategic.png",
+        "rgb": "enemy-swarm/parts/lv3-strategic.rgb",
+        "sha256": "86cbbf980f6c9de2e33ce9eed069b31e9458d4884a7dd8d5abcbfc53c5d49e4e",
+        "muzzles": [
+          [
+            78,
+            7
+          ]
+        ],
+        "core": [
+          76,
+          40
+        ],
+        "shield": [
+          40,
+          24
+        ]
+      },
+      {
+        "level": 4,
+        "name": "最終戦略改造",
+        "part": "enemy-swarm/parts/lv4-final.png",
+        "rgb": "enemy-swarm/parts/lv4-final.rgb",
+        "sha256": "02a90a325e7e025ea07f0b2ae83219cae1eb3c7ea14adca6bc4d3d6783bd531b",
+        "muzzles": [
+          [
+            0,
+            34
+          ]
+        ]
+      }
+    ],
+    "source_sprites": {
+      "pasted_1x": [
+        "assets/expansion/enemy-swarm/sprites/02.png"
+      ],
+      "texture_and_palette": "assets/expansion/enemy-swarm/sprites/29.png",
+      "palette_pool": "all sprites of the faction (percentile ramp)"
+    },
+    "author": "claude-added",
+    "status": "prototype, not wired into the game, unverified on CoreS3"
+  },
+  {
+    "faction": "enemy-null",
+    "name": "虚環・浮遊虚空核要塞",
+    "mobility": "hover",
+    "movement": "三日月装甲と軌道環が回る浮遊",
+    "weapon": "桃色の粒子の槍",
+    "accent": "#e04cc0",
+    "facing": "left",
+    "width": 144,
+    "height": 80,
+    "ground_y": 74,
+    "bounds": [
+      2,
+      0,
+      140,
+      79
+    ],
+    "hull": "enemy-null/hull.png",
+    "rgb": "enemy-null/hull.rgb",
+    "sha256": "c9a8e740cc4b5da6bfe7cce7f37a8a0ae1f4143d5fdfb592fa2513466d134d0b",
+    "muzzle": [
+      6,
+      37
+    ],
+    "projectile": {
+      "file": "enemy-null/projectile.png",
+      "rgb": "enemy-null/projectile.rgb",
+      "frames": 4,
+      "frame_size": [
+        24,
+        12
+      ],
+      "kind": "spear",
+      "sha256": "d7b258b6b9d0fb686954bbce6eb5207768ec1bda5e866aee3e23cf01522d1d72"
+    },
+    "sockets": {
+      "turret": [
+        40,
+        10
+      ],
+      "main": [
+        0,
+        37
+      ],
+      "missile": [
+        72,
+        66
+      ],
+      "reactor": [
+        72,
+        36
+      ],
+      "shield": [
+        36,
+        56
+      ],
+      "hangar": [
+        60,
+        62
+      ],
+      "armor": [
+        [
+          54,
+          50
+        ],
+        [
+          38,
+          4
+        ],
+        [
+          92,
+          2
+        ]
+      ]
+    },
+    "bands": {
+      "idle": {
+        "file": "enemy-null/idle.png",
+        "rgb": "enemy-null/idle.rgb",
+        "frames": 4,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          -1,
+          -2,
+          -1
+        ],
+        "sha256": "3abd5b1cbc91f60f58c18919176494fc54fe6cc7e954bef32cf194c8b7dff51e",
+        "rgb_bytes": 92160
+      },
+      "move": {
+        "file": "enemy-null/move.png",
+        "rgb": "enemy-null/move.rgb",
+        "frames": 4,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          -2,
+          -3,
+          -2
+        ],
+        "sha256": "af001a1f1ba065a5ade373d1c8a90af033afd20e7c863d2322719e03dcd84bfc",
+        "rgb_bytes": 92160
+      },
+      "fire": {
+        "file": "enemy-null/fire.png",
+        "rgb": "enemy-null/fire.rgb",
+        "frames": 4,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "sha256": "4bf2ac8cf586be5f01945a92d361d6a11871fe1ff2f60cbeed8d421ab853e8b3",
+        "rgb_bytes": 92160
+      },
+      "hit": {
+        "file": "enemy-null/hit.png",
+        "rgb": "enemy-null/hit.rgb",
+        "frames": 2,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          0
+        ],
+        "sha256": "90c26d9f35174743f2a0c995e36f751b0e96c93e6b170b2364e4f4a8bb77072c",
+        "rgb_bytes": 46080
+      },
+      "destroyed": {
+        "file": "enemy-null/destroyed.png",
+        "rgb": "enemy-null/destroyed.rgb",
+        "frames": 6,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "sha256": "6da478b01f94a947f46fbddeb7b1809ba5f919383a3f192a19c583d1ecc1d013",
+        "rgb_bytes": 138240
+      }
+    },
+    "levels": [
+      {
+        "level": 0,
+        "name": "標準車体",
+        "part": null
+      },
+      {
+        "level": 1,
+        "name": "装甲強化",
+        "part": "enemy-null/parts/lv1-armor.png",
+        "rgb": "enemy-null/parts/lv1-armor.rgb",
+        "sha256": "3a9cf854a8730c95b783cf98c103eb3017985338c7805ea6dae1b32263f0b811"
+      },
+      {
+        "level": 2,
+        "name": "支援武装",
+        "part": "enemy-null/parts/lv2-support.png",
+        "rgb": "enemy-null/parts/lv2-support.rgb",
+        "sha256": "d6fd10c7521f58c41bcf0698410c69ae836166d7171d7963cc8966dbc97e2187",
+        "muzzles": [
+          [
+            34,
+            10
+          ],
+          [
+            98,
+            10
+          ]
+        ]
+      },
+      {
+        "level": 3,
+        "name": "戦略改装",
+        "part": "enemy-null/parts/lv3-strategic.png",
+        "rgb": "enemy-null/parts/lv3-strategic.rgb",
+        "sha256": "19ac528ed9db2411d1a51b0c40a0a755dc260f073be3d16aa60af446f8b6c70c",
+        "muzzles": [
+          [
+            80,
+            57
+          ]
+        ],
+        "core": [
+          72,
+          36
+        ],
+        "shield": [
+          36,
+          56
+        ]
+      },
+      {
+        "level": 4,
+        "name": "最終戦略改造",
+        "part": "enemy-null/parts/lv4-final.png",
+        "rgb": "enemy-null/parts/lv4-final.rgb",
+        "sha256": "9ace968e6da7008205ae8c3fdbf5076ba3e2bb2c1063514473e0589281d8dda0",
+        "muzzles": [
+          [
+            0,
+            37
+          ]
+        ]
+      }
+    ],
+    "source_sprites": {
+      "pasted_1x": [
+        "assets/expansion/enemy-null/sprites/00.png"
+      ],
+      "texture_and_palette": "assets/expansion/enemy-null/sprites/22.png",
+      "palette_pool": "all sprites of the faction (percentile ramp)"
+    },
+    "author": "claude-added",
+    "status": "prototype, not wired into the game, unverified on CoreS3"
+  },
+  {
+    "faction": "wildlife",
+    "name": "原生生物・巣を背負う甲殻獣",
+    "mobility": "legs",
+    "movement": "甲殻獣の六脚歩行(尾が揺れる)",
+    "weapon": "酸と胞子",
+    "accent": "#9cc830",
+    "facing": "left",
+    "width": 144,
+    "height": 80,
+    "ground_y": 74,
+    "bounds": [
+      0,
+      3,
+      143,
+      77
+    ],
+    "hull": "wildlife/hull.png",
+    "rgb": "wildlife/hull.rgb",
+    "sha256": "ce2414fc3f766d706dab4eb8631d4ac9217c7fe8604dcbd967a1e46a3b2121cd",
+    "muzzle": [
+      6,
+      62
+    ],
+    "projectile": {
+      "file": "wildlife/projectile.png",
+      "rgb": "wildlife/projectile.rgb",
+      "frames": 4,
+      "frame_size": [
+        24,
+        12
+      ],
+      "kind": "acid",
+      "sha256": "f3f5e205b33cc59bba511389925291303a07eade1162a8fa4b22670331fbe3a8"
+    },
+    "sockets": {
+      "turret": [
+        46,
+        30
+      ],
+      "main": [
+        0,
+        60
+      ],
+      "missile": [
+        110,
+        34
+      ],
+      "reactor": [
+        84,
+        50
+      ],
+      "shield": [
+        20,
+        36
+      ],
+      "hangar": [
+        60,
+        62
+      ],
+      "armor": [
+        [
+          36,
+          42
+        ],
+        [
+          66,
+          50
+        ],
+        [
+          112,
+          48
+        ]
+      ]
+    },
+    "bands": {
+      "idle": {
+        "file": "wildlife/idle.png",
+        "rgb": "wildlife/idle.rgb",
+        "frames": 4,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          -1,
+          -1,
+          0
+        ],
+        "sha256": "9cc3c13c6edc0aaa5b95d3252c13ccc4249b0c3d298c6b1bd871e7ca9d6f1e19",
+        "rgb_bytes": 92160
+      },
+      "move": {
+        "file": "wildlife/move.png",
+        "rgb": "wildlife/move.rgb",
+        "frames": 4,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          -1,
+          0,
+          -1
+        ],
+        "sha256": "591b0961bdf407c22248ab3a9e0d1913cc1659a0069bddcaf90a20758f324bfb",
+        "rgb_bytes": 92160
+      },
+      "fire": {
+        "file": "wildlife/fire.png",
+        "rgb": "wildlife/fire.rgb",
+        "frames": 4,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "sha256": "18ce25a4603c6bed420bdeaf16fb7dca308498e0d0ad7defa7746ef1580f0dca",
+        "rgb_bytes": 92160
+      },
+      "hit": {
+        "file": "wildlife/hit.png",
+        "rgb": "wildlife/hit.rgb",
+        "frames": 2,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          0
+        ],
+        "sha256": "d1c91a24182d7bfce7edaeb036093a5bafadccd9ed5e480765dfa026eab52b6c",
+        "rgb_bytes": 46080
+      },
+      "destroyed": {
+        "file": "wildlife/destroyed.png",
+        "rgb": "wildlife/destroyed.rgb",
+        "frames": 6,
+        "frame_size": [
+          144,
+          80
+        ],
+        "dy": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "sha256": "dc69eddf5b90db459f62d14e1835ec09e24022783154799121439dd0f4c33c5f",
+        "rgb_bytes": 138240
+      }
+    },
+    "levels": [
+      {
+        "level": 0,
+        "name": "標準車体",
+        "part": null
+      },
+      {
+        "level": 1,
+        "name": "装甲強化",
+        "part": "wildlife/parts/lv1-armor.png",
+        "rgb": "wildlife/parts/lv1-armor.rgb",
+        "sha256": "6a02df71d73c8074fd90a038bab1a971dcea9d6a61b531bac2b88bba5552528a"
+      },
+      {
+        "level": 2,
+        "name": "支援武装",
+        "part": "wildlife/parts/lv2-support.png",
+        "rgb": "wildlife/parts/lv2-support.rgb",
+        "sha256": "834ab6881ce23517ce3e41d2aad7ff24f93fe956b74593e10b7ace0414f094a3",
+        "muzzles": [
+          [
+            32,
+            30
+          ],
+          [
+            112,
+            32
+          ]
+        ]
+      },
+      {
+        "level": 3,
+        "name": "戦略改装",
+        "part": "wildlife/parts/lv3-strategic.png",
+        "rgb": "wildlife/parts/lv3-strategic.rgb",
+        "sha256": "8e2953ce10e69788409232367ded6f01e83bb85872fcd44dea5136823c6bd002",
+        "muzzles": [
+          [
+            118,
+            25
+          ]
+        ],
+        "core": [
+          84,
+          50
+        ],
+        "shield": [
+          20,
+          36
+        ]
+      },
+      {
+        "level": 4,
+        "name": "最終戦略改造",
+        "part": "wildlife/parts/lv4-final.png",
+        "rgb": "wildlife/parts/lv4-final.rgb",
+        "sha256": "e8e800bfe4c4249944fdb73d50845021648baab197bed82a0cb6273b82d9a4fc",
+        "muzzles": [
+          [
+            0,
+            60
+          ]
+        ]
+      }
+    ],
+    "source_sprites": {
+      "pasted_1x": [
+        "assets/expansion/wildlife/sprites/40.png"
+      ],
+      "texture_and_palette": "assets/expansion/wildlife/sprites/11.png",
+      "palette_pool": "all sprites of the faction (percentile ramp)"
+    },
+    "author": "claude-added",
+    "status": "prototype, not wired into the game, unverified on CoreS3"
+  }
+]
