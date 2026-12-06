@@ -11,7 +11,7 @@ web += list((ROOT/'story/portraits').rglob('*.png'))
 web += list((ROOT/'story/cg').glob('*.png'))
 web += [ROOT/'story/boss/charon.png',ROOT/'story/charon_manifest.json']
 web += [ROOT/'story/cg_manifest.json',ROOT/'story/cg_refs.json']
-web += [ROOT/'story/navigation'/name for name in ('index.html','ui.js','galaxy.json','manifest.json')]
+web += [ROOT/'story/navigation'/name for name in ('index.html','ui.js','galaxy.json','manifest.json','transit.json')]
 web += list((ROOT/'story/navigation/sprites').glob('*.png'))
 with zipfile.ZipFile(dist/'chaoshead-browser-game.zip','w',zipfile.ZIP_DEFLATED) as z:
  for p in sorted(web):z.write(p,p.relative_to(ROOT))

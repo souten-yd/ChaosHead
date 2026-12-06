@@ -117,9 +117,17 @@ function setupTravel(){
  travelDialog.addEventListener('cancel',()=>core.navCancel());
 }
 function tickTravel(delta){
- if(!travelDialog?.open)return;
+ if(!travelDialog?.open||storyUI?.busy)return;
  core.navTick(Math.round(delta));
  travelUI.draw();
+ if(core.navMetric(1)===5){
+  const stage=core.navMetric(4);
+  const scene=window.ChaosStoryData.scenes.find(scene=>scene.stage===stage&&scene.trigger==='transit');
+  if(scene&&!core.storySeen(scene.id)){
+   storyUI.play(scene.id);
+   return;
+  }
+ }
  if(core.navMetric(14)){
   const target=core.navMetric(4);
   core.chooseFortress(core.navMetric(10));
