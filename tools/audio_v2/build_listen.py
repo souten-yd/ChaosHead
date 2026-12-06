@@ -57,10 +57,13 @@ const catOf=k=>{for(const n of ORDER){const re=CATS.find(c=>c[0]===n)[1];if(re.t
 const all=[...(V2.sfx||[]).map(s=>({...s,kind:'sfx'})),...(V2.cues||[]).map(s=>({...s,kind:'cues'}))];
 for(const n of [...CATS.map(c=>c[0]),'その他']){const items=all.filter(s=>catOf(s.key)===n);if(!items.length)continue;$('sfx').append(el('h3',{textContent:n}));
  for(const s of items){const o=lookup(V1[s.kind],s.compare||s.key)||lookup(V1.sfx,s.compare||s.key)||lookup(V1.cues,s.compare||s.key);
-  $('sfx').append(el('div',{className:'row'},info({...s,name:(o&&o.name)||s.key}),oldBox(o?[o]:[]),newBox(s,false)))}}
+  const alt=(V2.sfxAlt||[]).find(x=>x.key===s.key);const nb=newBox(s,false);nb.querySelector('.lbl').textContent=alt?'新（手元の合成）':'新';
+  if(alt){const ab=newBox(alt,false);ab.querySelector('.lbl').textContent='新（Stable Audio 生成）'+(alt.clipped?' 【割れあり】（平らに切れた所 '+alt.rawClipRuns+' か所）・既定に採らない':' 割れなし');nb.append(ab)}
+  $('sfx').append(el('div',{className:'row'},info({...s,name:(o&&o.name)||s.key}),oldBox(o?[o]:[]),nb))}}
 const vo=V2.voices||{cast:[],lines:[]};
 if((vo.cast||[]).length){const tb=el('table',{},el('tr',{},...['人物','声の説明','seed'].map(t=>el('th',{textContent:t}))));for(const c of vo.cast)tb.append(el('tr',{},el('td',{textContent:c.name}),el('td',{textContent:c.description}),el('td',{textContent:String(c.seed??'-')})));$('voices').append(tb)}
-for(const l of vo.lines||[])$('voices').append(el('div',{className:'row'},el('div',{},el('div',{className:'nm',textContent:l.speaker}),el('div',{className:'meta',textContent:`${l.key} / ${l.emotion||''} / ${fmt(l.duration)} / LUFS ${l.lufs??'-'}`})),el('div',{textContent:l.text}),newBox(l,false)));
+for(const l of vo.lines||[])$('voices').append(el('div',{className:'row'},el('div',{},el('div',{className:'nm',textContent:l.speaker}),el('div',{className:'meta',textContent:`${l.key} / ${l.emotion||''} / ${fmt(l.duration)} / LUFS ${l.lufs??'-'}`})),el('div',{},el('div',{textContent:l.text}),el('div',{className:'meta',textContent:`書き起こし: ${l.asr||'-'}（近さ ${l.asrSimilarity??'-'}・長さの比 ${l.asrLengthRatio??'-'}）${l.needsReview?' 【読みを耳で確かめる】':''}`})),newBox(l,false)));
+if((vo.rejected||[]).length){$('voices').append(el('h3',{textContent:`採らなかった台詞 ${vo.rejected.length} 件（書き起こしが元の文より長い・見本の文の混入や暴走）`}));for(const r of vo.rejected)$('voices').append(el('div',{className:'meta',textContent:`${r.key}: ${r.reason} 長さの比 ${r.asrLengthRatio} / 書き起こし: ${String(r.asr||'').slice(0,80)}`}))}
 </script></html>
 '''
 

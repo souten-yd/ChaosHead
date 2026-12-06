@@ -34,6 +34,14 @@ def wait(res):
     return res
 
 
+def score(text, asr):
+    """書き起こしと元の文の近さ。読み違いは似の値が下がり、余計な言葉（見本文の混入・繰り返しの暴走）は長さの比が上がる。"""
+    import difflib, re
+    norm = lambda x: re.sub(r"[\s、。！？!?…・《》〈〉「」『』,.ー―]", "", x or "")
+    a, b = norm(text), norm(asr if isinstance(asr, str) else "")
+    return round(difflib.SequenceMatcher(None, a, b).ratio(), 2), round(len(b) / max(1, len(a)), 2)
+
+
 def tts_text(text, readings):
     for k, v in readings.items():
         text = text.replace(k, v["tts"])
@@ -45,6 +53,8 @@ def main():
     raw = pathlib.Path(sys.argv[2]); raw.mkdir(parents=True, exist_ok=True)
     only = set(sys.argv[3:])
     existing = {v.get("name"): v for v in post("/addon/v1/agent/voice/list", {}).get("voices", [])}
+    logp = raw / "voice_log.json"
+    old = {r.get("key"): r for r in (json.loads(logp.read_text()) if logp.exists() else []) if r.get("key")}
     log = []
     for c in plan["cast"]:
         if only and c["id"] not in only:
@@ -68,20 +78,36 @@ def main():
             if (raw / "STOP").exists() or (raw.parent / "STOP").exists():
                 print("STOP file found", flush=True); return
             text = tts_text(line["text"], plan["readings"])
-            t0 = time.time()
-            res = wait(post("/addon/v1/agent/generate", {"task": "speech.tts.synthesize", "content_language": "ja", "quality": "quality",
-                                                         "input": {"text": text, "voice_id": vid, "emotion": line["emotion"]}}))
-            el = round(time.time() - t0, 1)
-            rec = {"key": key, "character": c["id"], "voice_id": vid, "text": line["text"], "tts_text": text, "emotion": line["emotion"],
-                   "state": res.get("state"), "elapsed": el, "error": res.get("error")}
-            if res.get("asset_id"):
+            base = text
+            for attempt in range(3):
+                # 同じ文・同じ声だと結果も同じになるので、作り直しでは句読点だけ変えて別の読みを引く（台詞の言葉は変えない）
+                text = [base, "……" + base, base.replace("、", "。")][attempt]
+                t0 = time.time()
+                res = wait(post("/addon/v1/agent/generate", {"task": "speech.tts.synthesize", "content_language": "ja", "quality": "quality",
+                                                             "input": {"text": text, "voice_id": vid, "emotion": line["emotion"]}}))
+                el = round(time.time() - t0, 1)
+                rec = {"key": key, "character": c["id"], "voice_id": vid, "text": line["text"], "tts_text": text, "emotion": line["emotion"],
+                       "state": res.get("state"), "elapsed": el, "error": res.get("error"), "attempt": attempt + 1}
+                if not res.get("asset_id"):
+                    break
                 with urllib.request.urlopen(f"{BASE}/addon/v1/assets/{urllib.parse.quote(res['asset_id'], safe='')}/download", timeout=120) as r:
-                    out.write_bytes(r.read())
+                    data = r.read()
                 asr = wait(post("/addon/v1/agent/transcribe", {"task": "speech.asr.transcribe", "content_language": "ja", "input": {"asset_id": res["asset_id"]}}))
                 rec["asr"] = (asr.get("result") or {}).get("text") or asr.get("text") or asr.get("result")
+                rec["asrSimilarity"], rec["asrLengthRatio"] = score(text, rec["asr"])
+                # 余計な言葉が付いた（見本文の混入・繰り返しの暴走）なら作り直す。読みの違いだけなら残して人が確かめる
+                rec["needsReview"] = rec["asrSimilarity"] < 0.8
+                if rec["asrLengthRatio"] <= 1.12 and rec["asrSimilarity"] >= 0.6:
+                    break
+                print(key, "redo: asr", rec["asrSimilarity"], rec["asrLengthRatio"], str(rec["asr"])[:60], flush=True)
+            if res.get("asset_id"):
+                out.write_bytes(data)
             log.append(rec)
             print(key, rec["state"], el, str(rec.get("asr"))[:80], flush=True)
-    (raw / "voice_log.json").write_text(json.dumps(log, ensure_ascii=False, indent=1))
+    for r in log:
+        if r.get("key"):
+            old[r["key"]] = r
+    logp.write_text(json.dumps(list(old.values()), ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

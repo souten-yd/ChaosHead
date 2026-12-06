@@ -39,10 +39,8 @@
    "description": "A 43-year-old Japanese man, mercenary commander. Low, slightly husky baritone, calm and terse. Speaks in short clipped commands, measured pace, quiet authority; gets quieter and slower when moved.",
    "impression": "低い男声・短い命令形・感情が動くほど小さく遅く",
    "emotions": [
-    "neutral",
-    "joy",
     "anger",
-    "sorrow"
+    "neutral"
    ],
    "lines": [
     {
@@ -64,10 +62,8 @@
    "description": "A 38-year-old Japanese woman, executive officer. Composed mid-low alto, clear and dry articulation, polite formal speech, steady analytical pace.",
    "impression": "中低音の女声・落ち着いた敬語・最後の一言だけ柔らかい",
    "emotions": [
-    "neutral",
-    "joy",
     "anger",
-    "sorrow"
+    "neutral"
    ],
    "lines": [
     {
@@ -90,8 +86,6 @@
    "impression": "柔らかい中高音の女声・丁寧・名前を読む時はゆっくり",
    "emotions": [
     "neutral",
-    "joy",
-    "anger",
     "sorrow"
    ],
    "lines": [
@@ -114,10 +108,9 @@
    "description": "A 22-year-old Japanese young man, scout. Bright higher tenor, quick casual speech, cheeky and energetic, a bit boyish.",
    "impression": "高めの若い男声・軽口が速い・本気の時は急に幼く",
    "emotions": [
-    "neutral",
-    "joy",
     "anger",
-    "sorrow"
+    "joy",
+    "neutral"
    ],
    "lines": [
     {
@@ -139,10 +132,8 @@
    "description": "A 48-year-old Japanese man, field doctor. Thick, warm, deep middle-aged voice, blunt and practical, slow and grounded.",
    "impression": "太い中年男声・ぶっきらぼうで実務的",
    "emotions": [
-    "neutral",
-    "joy",
     "anger",
-    "sorrow"
+    "neutral"
    ],
    "lines": [
     {
@@ -160,10 +151,8 @@
    "description": "A 57-year-old Japanese man, gruff old factory mechanic. Raspy, gravelly low voice, rough working-class speech, loud but kind-hearted.",
    "impression": "しゃがれた低音・べらんめえ口調・怒鳴るが温かい",
    "emotions": [
-    "neutral",
-    "joy",
     "anger",
-    "sorrow"
+    "neutral"
    ],
    "lines": [
     {
@@ -185,10 +174,8 @@
    "description": "A 46-year-old Japanese man, diplomat. Smooth, refined mid-range voice, gentle and courteous, velvety and reassuring, never raises his voice.",
    "impression": "なめらかな中音の男声・柔らかな敬語・豹変後も声は荒げない",
    "emotions": [
-    "neutral",
     "joy",
-    "anger",
-    "sorrow"
+    "neutral"
    ],
    "lines": [
     {
@@ -210,9 +197,8 @@
    "description": "A 24-year-old Japanese young man, nervous army private. Youthful, slightly shaky tenor, hesitant, stammering under pressure.",
    "impression": "若い男声・詰まりがち・終盤ははっきり名乗る",
    "emotions": [
-    "neutral",
-    "joy",
     "anger",
+    "neutral",
     "sorrow"
    ],
    "lines": [
@@ -235,10 +221,8 @@
    "description": "An android soldier with the voice of a Japanese woman around 30. Flat, even mid-range voice, precise report-like delivery, little intonation, slightly synthetic calm.",
    "impression": "平坦な中音・報告調・章が進むと抑揚が増える",
    "emotions": [
-    "neutral",
-    "joy",
     "anger",
-    "sorrow"
+    "neutral"
    ],
    "lines": [
     {
@@ -262,8 +246,8 @@
    "species": "野生",
    "post": "breath_chorus",
    "emotions": [
-    "neutral",
-    "anger"
+    "anger",
+    "neutral"
    ],
    "lines": [
     {
@@ -281,8 +265,8 @@
    "species": "光晶",
    "post": "glass",
    "emotions": [
-    "neutral",
-    "anger"
+    "anger",
+    "neutral"
    ],
    "lines": [
     {
@@ -300,8 +284,8 @@
    "species": "軌道の民",
    "post": "radio_band",
    "emotions": [
-    "neutral",
-    "anger"
+    "anger",
+    "neutral"
    ],
    "lines": [
     {
@@ -319,8 +303,8 @@
    "species": "緑の共生人",
    "post": "breath_chorus",
    "emotions": [
-    "neutral",
-    "anger"
+    "anger",
+    "neutral"
    ],
    "lines": [
     {
@@ -338,8 +322,8 @@
    "species": "生体融合",
    "post": "none",
    "emotions": [
-    "neutral",
-    "anger"
+    "anger",
+    "neutral"
    ],
    "lines": [
     {
@@ -357,8 +341,8 @@
    "species": "鋳造機械",
    "post": "ring_mod",
    "emotions": [
-    "neutral",
-    "anger"
+    "anger",
+    "neutral"
    ],
    "lines": [
     {
@@ -376,8 +360,8 @@
    "species": "晶洞",
    "post": "cave_reverb",
    "emotions": [
-    "neutral",
-    "anger"
+    "anger",
+    "neutral"
    ],
    "lines": [
     {
@@ -395,8 +379,8 @@
    "species": "深層",
    "post": "deep_lowpass",
    "emotions": [
-    "neutral",
-    "anger"
+    "anger",
+    "neutral"
    ],
    "lines": [
     {
@@ -414,8 +398,8 @@
    "species": "群体",
    "post": "triple_layer",
    "emotions": [
-    "neutral",
-    "anger"
+    "anger",
+    "neutral"
    ],
    "lines": [
     {
@@ -433,8 +417,8 @@
    "species": "ヌル",
    "post": "vocoder_crush",
    "emotions": [
-    "neutral",
-    "anger"
+    "anger",
+    "neutral"
    ],
    "lines": [
     {

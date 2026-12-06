@@ -376,6 +376,31 @@ def main():
         man["sfx"].append({"key": k, "ogg": f"v2/sfx/{k}.ogg", "duration": r["duration"], "loop": False, "category": c, "peak100ms": r.get("peak100ms"),
                            "lufs": r["lufs"] if (r["lufs"] or -70) > -69 else None, "truePeak": r["truePeak"], "low": r["low"], "method": "procedural (tools/audio_v2/sfx_synth.py)",
                            "note": info["note"], "compare": k if k in v1keys else None})
+    # 比べる用: SonicForge の効果音生成（Stable Audio 3 Small-SFX）で同じ key を作ったもの（raw/sa_<key>.wav）
+    man["sfxAlt"] = []
+    for k in sorted(notes):
+        wav = raw / f"sa_{k}.wav"
+        if not wav.exists():
+            continue
+        rec = json.loads((raw / f"sa_{k}.json").read_text()) if (raw / f"sa_{k}.json").exists() else {}
+        raw_st = read(wav)
+        # 音割れの検出: 生の音で、満値近く（最大の 99.5% 以上）が同じ値のまま 3 サンプル以上続く所＝平らに切られた所を数える
+        clip_runs = 0
+        for ch in raw_st:
+            pk = np.abs(ch).max() or 1
+            hot = np.abs(ch) >= pk * 0.995
+            flat = hot[1:] & hot[:-1] & (np.abs(np.diff(ch)) < 1e-6)
+            starts = np.flatnonzero(np.diff(np.concatenate([[0], flat.astype(np.int8)])) == 1)
+            ends = np.flatnonzero(np.diff(np.concatenate([flat.astype(np.int8), [0]])) == -1)
+            clip_runs += int(np.sum((ends - starts + 1) >= 2))
+        raw_full = int(np.sum(np.abs(raw_st) >= 0.999))
+        st = trim_silence(raw_st, 0.01)
+        st, _ = norm_peak100(st, -26.0 if k == "text_advance" else SFX_PEAK100[cat(k)])
+        write(dst / "sfx_sa" / f"{k}.ogg", st)
+        r = measure.measure(dst / "sfx_sa" / f"{k}.ogg")
+        man["sfxAlt"].append({"key": k, "ogg": f"v2/sfx_sa/{k}.ogg", "duration": r["duration"], "peak100ms": r.get("peak100ms"), "truePeak": r["truePeak"],
+                              "method": "SonicForge audio.sfx.generate (Stable Audio 3 Small-SFX)", "rawClipRuns": clip_runs, "rawFullScale": raw_full,
+                              "clipped": bool(clip_runs >= 3 or raw_full >= 8), "prompt": ((rec.get("_request") or {}).get("input") or {}).get("prompt"), "job_id": rec.get("job_id")})
     for c in v1["cues"]:
         st, _ = norm_peak100(build_cue(c["key"]), SFX_PEAK100["cue"])
         write(dst / "cues" / f"{c['key']}.ogg", st)
@@ -387,9 +412,21 @@ def main():
     vlog = json.loads((raw / "voice" / "voice_log.json").read_text()) if (raw / "voice" / "voice_log.json").exists() else []
     for c in vplan["cast"]:
         man["voices"]["cast"].append({k: c.get(k) for k in ("id", "name", "seed", "description", "impression", "species", "post")})
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("voice_gen", HERE / "voice_gen.py")
+    vg = importlib.util.module_from_spec(spec); spec.loader.exec_module(vg)
+    man["voices"]["rejected"] = []
     for rec in vlog:
         wav = raw / "voice" / f"{rec.get('key')}.wav"
         if not wav.exists():
+            continue
+        sim, ratio = vg.score(rec["tts_text"], rec.get("asr"))
+        if ratio > 1.12 or sim < 0.6:
+            # 書き起こしが元の文より長い＝声の見本の文の混入か繰り返しの暴走。採らない（ogg も残さない）
+            (dst / "voice" / f"{rec['key']}.ogg").unlink(missing_ok=True)
+            man["voices"]["rejected"].append({"key": rec["key"], "character": rec["character"], "text": rec["text"], "asr": rec.get("asr"),
+                                              "asrSimilarity": sim, "asrLengthRatio": ratio,
+                                              "reason": "混入（見本の文が頭に付く）" if sim >= 0.3 else "暴走（意味の無い言葉の繰り返し）"})
             continue
         st = read(wav)
         st = trim_silence(st, 0.03)
@@ -399,9 +436,10 @@ def main():
         write(dst / "voice" / f"{rec['key']}.ogg", st, ogg_q=3, mono=True)
         man["voices"]["lines"].append({"key": rec["key"], "character": rec["character"], "speaker": next(c["name"] for c in vplan["cast"] if c["id"] == rec["character"]),
                                        "text": rec["text"], "ttsText": rec["tts_text"], "emotion": rec["emotion"], "asr": rec.get("asr"), "ogg": f"v2/voice/{rec['key']}.ogg",
-                                       "duration": round(st.shape[1] / SR, 2), "lufs": r["lufs"], "voice_id": rec.get("voice_id")})
+                                       "duration": round(st.shape[1] / SR, 2), "lufs": r["lufs"], "voice_id": rec.get("voice_id"),
+                                       "asrSimilarity": sim, "asrLengthRatio": ratio, "needsReview": sim < 0.8})
     (dst / "manifest.json").write_text(json.dumps(man, ensure_ascii=False, indent=1) + "\n")
-    print("manifest", len(man["bgm"]), "bgm", len(man["sfx"]), "sfx", len(man["cues"]), "cues", len(man["voices"]["lines"]), "voice lines")
+    print("manifest", len(man["bgm"]), "bgm", len(man["sfx"]), "sfx", len(man["cues"]), "cues", len(man["voices"]["lines"]), "voice lines", len(man["voices"]["rejected"]), "rejected")
 
 
 if __name__ == "__main__":
