@@ -6,6 +6,8 @@ import hashlib,json,zipfile
 ROOT=Path(__file__).resolve().parents[1];dist=ROOT/'dist';dist.mkdir(exist_ok=True)
 web=[ROOT/'game/index.html',ROOT/'game/core.wasm',ROOT/'game/README.md',ROOT/'preview/index.html',ROOT/'preview/audio.html',ROOT/'preview/audio/audio-engine.js',ROOT/'assets/audio/manifest.json',ROOT/'assets/audio/README.md']
 web+=list((ROOT/'assets/audio').rglob('*.ogg'))
+web += [ROOT/'story'/name for name in ('index.html','bundle.js','dialogue_ui.js','portrait_runtime.js','README.md','portrait_manifest.json','scenes.json','characters.json','campaign.json','PROGRESS.md')]
+web += list((ROOT/'story/portraits').rglob('*.png'))
 with zipfile.ZipFile(dist/'chaoshead-browser-game.zip','w',zipfile.ZIP_DEFLATED) as z:
  for p in sorted(web):z.write(p,p.relative_to(ROOT))
  z.writestr('PLAY.txt','Extract this archive and open game/index.html. Keep the folders together. The game runs offline. The browser bundle includes OGG audio; CoreS3 WAV/RGB assets are in the separate SD pack.\n')
@@ -25,3 +27,19 @@ for name in ('chaoshead-browser-game.zip','chaoshead-cores3-sd.zip'):
  with zipfile.ZipFile(p) as z:assert z.testzip() is None
  assert p.stat().st_size<95_000_000
  print(name,format(p.stat().st_size,','),'bytes; CRC verified')
+
+# A review/development art pack retains actual source art and only produced states.
+with zipfile.ZipFile(dist/'chaoshead-story-portraits.zip','w',zipfile.ZIP_DEFLATED) as z:
+ for folder in ('art','portraits','docs','evidence'):
+  for p in sorted((ROOT/'story'/folder).rglob('*')):
+   if p.is_file():z.write(p,p.relative_to(ROOT))
+ for name in ('README.md','PROGRESS.md','characters.json','campaign.json','scenes.json','portrait_manifest.json','build_portraits.py','build_story.py','install_sd.py','index.html','bundle.js','dialogue_ui.js','portrait_runtime.js'):
+  p=ROOT/'story'/name;z.write(p,p.relative_to(ROOT))
+checks={}
+for name in ('chaoshead-browser-game.zip','chaoshead-cores3-sd.zip','chaoshead-story-portraits.zip'):
+ p=dist/name
+ with zipfile.ZipFile(p) as z:assert z.testzip() is None
+ assert p.stat().st_size<95_000_000
+ checks[name]={'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
+(dist/'story-distribution.json').write_text(json.dumps({'firmwareVersion':version,'storyVersion':'0.1.0-dev.1','productionComplete':False,'hardwareStoryTested':False,'portraitsAnimated':False,'files':checks},indent=2)+'\n')
+print('Review distributions packaged with explicit incomplete-production flags')

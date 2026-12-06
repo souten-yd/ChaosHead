@@ -3,38 +3,6 @@
   "productionComplete": false,
   "errors": [],
   "pending": [
-    "Stage 11: start not authored",
-    "Stage 11: important not authored",
-    "Stage 11: after not authored",
-    "Stage 12: start not authored",
-    "Stage 12: important not authored",
-    "Stage 12: after not authored",
-    "Stage 13: start not authored",
-    "Stage 13: important not authored",
-    "Stage 13: after not authored",
-    "Stage 14: start not authored",
-    "Stage 14: important not authored",
-    "Stage 14: after not authored",
-    "Stage 15: start not authored",
-    "Stage 15: important not authored",
-    "Stage 15: after not authored",
-    "Stage 15: boss scene missing",
-    "Stage 16: start not authored",
-    "Stage 16: important not authored",
-    "Stage 16: after not authored",
-    "Stage 17: start not authored",
-    "Stage 17: important not authored",
-    "Stage 17: after not authored",
-    "Stage 18: start not authored",
-    "Stage 18: important not authored",
-    "Stage 18: after not authored",
-    "Stage 19: start not authored",
-    "Stage 19: important not authored",
-    "Stage 19: after not authored",
-    "Stage 20: start not authored",
-    "Stage 20: important not authored",
-    "Stage 20: after not authored",
-    "Stage 20: boss scene missing",
     "Stage 21: start not authored",
     "Stage 21: important not authored",
     "Stage 21: after not authored",
@@ -292,15 +260,15 @@
     "Stage 100: after not authored",
     "Stage 100: boss scene missing",
     "Direction/expression/mouth/eye/pose layers are not produced",
-    "90 stages remain templated drafts",
+    "80 stages remain templated drafts",
     "No appearance: f3_0,f3_1,f3_2,f3_3,f3_4,f4_0,f4_1,f4_2,f4_3,f4_4,f5_0,f5_1,f5_2,f5_3,f5_4,f6_0,f6_1,f6_2,f6_3,f6_4",
     "40-60 event CG not produced",
     "Repeated templated dialogue remains"
   ],
   "characters": 65,
   "stages": 100,
-  "lines": 817,
-  "uniqueTexts": 300,
+  "lines": 927,
+  "uniqueTexts": 469,
   "speakersUsed": 45,
   "actualBasePortraits": 65,
   "actualRgb565": 65,
@@ -315,9 +283,7 @@
     7,
     8,
     9,
-    10
-  ],
-  "templatedDraftStages": [
+    10,
     11,
     12,
     13,
@@ -327,7 +293,9 @@
     17,
     18,
     19,
-    20,
+    20
+  ],
+  "templatedDraftStages": [
     21,
     22,
     23,
@@ -412,55 +380,55 @@
   "repeatedTexts": [
     {
       "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-      "count": 90
+      "count": 80
     },
     {
       "text": "全員、配置につけ。生きて帰るぞ。",
-      "count": 90
+      "count": 80
     },
     {
       "text": "撤退命令。要塞を失えば全てが終わる。",
-      "count": 90
+      "count": 80
     },
     {
       "text": "作戦区域を確保。次の座標を送ります。",
-      "count": 81
+      "count": 72
     },
     {
       "text": "負傷者を収容しろ。先へ進む。",
-      "count": 81
-    },
-    {
-      "text": "結晶に刻まれた記憶を、お前たちは兵器と呼ぶ。",
-      "count": 13
-    },
-    {
-      "text": "重力の傷はまだ閉じていない。",
-      "count": 13
-    },
-    {
-      "text": "我らは死者の声を忘れない。",
-      "count": 13
+      "count": 72
     },
     {
       "text": "旧命令を実行中。例外申請を拒否する。",
-      "count": 13
-    },
-    {
-      "text": "命令書には避難民の名前など載っていない。",
-      "count": 13
-    },
-    {
-      "text": "地の底が泣いている。鉄の足音を止めろ。",
-      "count": 13
-    },
-    {
-      "text": "炉を止めれば街が凍る。お前たちに責任が取れるか。",
       "count": 12
     },
     {
+      "text": "命令書には避難民の名前など載っていない。",
+      "count": 12
+    },
+    {
+      "text": "地の底が泣いている。鉄の足音を止めろ。",
+      "count": 12
+    },
+    {
+      "text": "炉を止めれば街が凍る。お前たちに責任が取れるか。",
+      "count": 11
+    },
+    {
+      "text": "結晶に刻まれた記憶を、お前たちは兵器と呼ぶ。",
+      "count": 11
+    },
+    {
+      "text": "重力の傷はまだ閉じていない。",
+      "count": 11
+    },
+    {
+      "text": "我らは死者の声を忘れない。",
+      "count": 11
+    },
+    {
       "text": "この戦争の意味が変わったな。",
-      "count": 8
+      "count": 7
     }
   ],
   "artVisualReview": "Source contact sheet reviewed; per-state continuity and background cleanup remain pending",

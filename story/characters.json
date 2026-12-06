@@ -173,7 +173,7 @@
     "speech": "工場の比喩と悪態。大事な説明ほど日用品に例える。",
     "appearance": "灰色の髭、額の溶接眼鏡、煤けた整備ハーネス",
     "factionKey": "human-ally",
-    "firstAppearance": 3,
+    "firstAppearance": 2,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "radio-text",
@@ -238,7 +238,7 @@
     "speech": "軽口と率直な疑問。虚勢が剥がれると年相応の言葉になる。",
     "appearance": "赤褐色の乱れ髪、偵察ヘッドセット、補修した斥候服",
     "factionKey": "human-ally",
-    "firstAppearance": 4,
+    "firstAppearance": 1,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "radio-text",
@@ -303,7 +303,7 @@
     "speech": "端的で乾いた冗談。人の名前を必ず確認してから照準を合わせる。",
     "appearance": "白金の短髪、左の義眼、使い込んだ狙撃外套",
     "factionKey": "human-ally",
-    "firstAppearance": 5,
+    "firstAppearance": 11,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "radio-text",
@@ -368,7 +368,7 @@
     "speech": "率直で実務的。励ます時も不可能な約束はしない。",
     "appearance": "濃い肌、剃った頭、擦れた医療鞄と青灰色の救護標識",
     "factionKey": "human-ally",
-    "firstAppearance": 6,
+    "firstAppearance": 1,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "radio-text",
@@ -498,7 +498,7 @@
     "speech": "寡黙で具体的。勇敢さより、帰って食べる約束を重んじる。",
     "appearance": "折れた鼻、灰色の短髪、継ぎ接ぎの重装甲",
     "factionKey": "human-ally",
-    "firstAppearance": 8,
+    "firstAppearance": 6,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "radio-text",
@@ -563,7 +563,7 @@
     "speech": "正確な語を選び直す癖。断言を避けるが、責任からは退かない。",
     "appearance": "低く結った暗い金髪、汚れた研究外套、手書きの警告札",
     "factionKey": "human-ally",
-    "firstAppearance": 1,
+    "firstAppearance": 14,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "radio-text",
@@ -628,7 +628,7 @@
     "speech": "初期は短い報告。仲間との関わりで感覚や願いを語るようになる。",
     "appearance": "黒い合成短髪、右顎の露出金属、弱い青緑の義眼",
     "factionKey": "human-ally",
-    "firstAppearance": 10,
+    "firstAppearance": 6,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "radio-text",
@@ -693,7 +693,7 @@
     "speech": "軍人の断定口調だが兵士の家族を名前で呼ぶ。",
     "appearance": "灰色の髭、古い元帥外套、左肩の戦傷",
     "factionKey": "human-enemy",
-    "firstAppearance": 1,
+    "firstAppearance": 15,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "radio-text",
@@ -758,7 +758,7 @@
     "speech": "質問を短く切り、答えの責任を要求する。",
     "appearance": "赤髪、頬の火傷、戦車兵の重い襟",
     "factionKey": "human-enemy",
-    "firstAppearance": 22,
+    "firstAppearance": 15,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "radio-text",
@@ -823,7 +823,7 @@
     "speech": "数値を添えた小声。怯えても訂正を諦めない。",
     "appearance": "細い眼鏡、首の防塵器、油染みの作業服",
     "factionKey": "human-enemy",
-    "firstAppearance": 8,
+    "firstAppearance": 15,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "radio-text",
@@ -888,7 +888,7 @@
     "speech": "初期は柔らかな敬語。失策時は人を残余と呼び、末期には救済への服従を迫る。",
     "appearance": "銀髪、淡い襟、銅の指輪、隠した旧軍認証器",
     "factionKey": "human-enemy",
-    "firstAppearance": 29,
+    "firstAppearance": 8,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "radio-text",
@@ -953,7 +953,7 @@
     "speech": "詰まりがちな言葉から、最後は自分で名乗る口調へ。",
     "appearance": "刈り上げ、裂いた階級章、借り物の防寒服",
     "factionKey": "human-enemy",
-    "firstAppearance": 15,
+    "firstAppearance": 1,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "radio-text",
@@ -1083,7 +1083,7 @@
     "speech": "喉鳴りと間隔の異なる牙音。",
     "appearance": "灰色の鱗毛、折れた片角、長い牙",
     "factionKey": "wildlife",
-    "firstAppearance": 2,
+    "firstAppearance": 9,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "translated-organ",
@@ -1148,7 +1148,7 @@
     "speech": "発光周期と胞子の明滅を数値音へ変換。",
     "appearance": "半透明の菌冠、輪状光器、胞子触手",
     "factionKey": "wildlife",
-    "firstAppearance": 23,
+    "firstAppearance": 9,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "translated-organ",
@@ -1213,7 +1213,7 @@
     "speech": "緩い低周波、長い沈黙も発話として扱う。",
     "appearance": "樹皮甲殻、片側の苔、共生光菌",
     "factionKey": "wildlife",
-    "firstAppearance": 9,
+    "firstAppearance": 44,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "translated-organ",
@@ -1278,7 +1278,7 @@
     "speech": "喉袋の多重音。感情は音程より反復間隔に出る。",
     "appearance": "黒い羽膜、白い片眼、音響喉袋",
     "factionKey": "wildlife",
-    "firstAppearance": 30,
+    "firstAppearance": 2,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "translated-organ",
@@ -2643,7 +2643,7 @@
     "speech": "工場の作業宣言のような明瞭な発声。",
     "appearance": "炉扉の頭、橙の光学溝、鋼滓の肌",
     "factionKey": "enemy-iron",
-    "firstAppearance": 31,
+    "firstAppearance": 3,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "translated-organ",
@@ -2708,7 +2708,7 @@
     "speech": "短い完了報告と具体的な約束。",
     "appearance": "重機装甲、段違いの二眼",
     "factionKey": "enemy-iron",
-    "firstAppearance": 17,
+    "firstAppearance": 10,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "translated-organ",
@@ -2838,7 +2838,7 @@
     "speech": "低い合成音で契約条項を読む。",
     "appearance": "長い黒鋼の頭、小さな青緑のレンズ",
     "factionKey": "enemy-iron",
-    "firstAppearance": 24,
+    "firstAppearance": 17,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "translated-organ",
@@ -2903,7 +2903,7 @@
     "speech": "不揃いの声だが名乗りは鮮明。",
     "appearance": "露出した銅冷却管、破損盾の肩",
     "factionKey": "enemy-iron",
-    "firstAppearance": 10,
+    "firstAppearance": 17,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "translated-organ",
@@ -2968,7 +2968,7 @@
     "speech": "長い記憶を短い断片として語る。",
     "appearance": "白水晶の段冠、深紅の屈折孔",
     "factionKey": "enemy-crystal",
-    "firstAppearance": 11,
+    "firstAppearance": 46,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "translated-organ",
@@ -3033,7 +3033,7 @@
     "speech": "短く強い語と光膜の明滅。",
     "appearance": "甲虫状の蛋白石装甲、虹色の傷",
     "factionKey": "enemy-crystal",
-    "firstAppearance": 32,
+    "firstAppearance": 4,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "translated-organ",
@@ -3098,7 +3098,7 @@
     "speech": "証拠を三点に分けて提示する。",
     "appearance": "紅玉の格子体、三つの浮遊レンズ",
     "factionKey": "enemy-crystal",
-    "firstAppearance": 18,
+    "firstAppearance": 4,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "translated-organ",
@@ -3163,7 +3163,7 @@
     "speech": "低い共鳴、時間単位を相手に合わせる。",
     "appearance": "玄武岩の殻、内側の紫晶洞",
     "factionKey": "enemy-crystal",
-    "firstAppearance": 4,
+    "firstAppearance": 18,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "translated-organ",
@@ -3228,7 +3228,7 @@
     "speech": "断片的だが相手の言葉を遮らない。",
     "appearance": "黒赤の尖晶石、琥珀の亀裂",
     "factionKey": "enemy-crystal",
-    "firstAppearance": 25,
+    "firstAppearance": 11,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "translated-organ",
@@ -3293,7 +3293,7 @@
     "speech": "複数の低音を一つの慎重な文に翻訳。",
     "appearance": "紫の脳膜、環状の眼、圧力痕",
     "factionKey": "enemy-abyss",
-    "firstAppearance": 26,
+    "firstAppearance": 5,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "translated-organ",
@@ -3358,7 +3358,7 @@
     "speech": "鰓の振動を短い否定と肯定で送る。",
     "appearance": "鰓の扇冠、青い光器、長い顎",
     "factionKey": "enemy-abyss",
-    "firstAppearance": 12,
+    "firstAppearance": 5,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "translated-organ",
@@ -3423,7 +3423,7 @@
     "speech": "記録と自分の意見を別の音で区別する。",
     "appearance": "透明神経膜、黒い耐圧殻、細い触手",
     "factionKey": "enemy-abyss",
-    "firstAppearance": 33,
+    "firstAppearance": 19,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "translated-organ",
@@ -3488,7 +3488,7 @@
     "speech": "触覚翻訳器を介した正確な文。",
     "appearance": "盲目の顔、振動髭、銅灰色の皮板",
     "factionKey": "enemy-abyss",
-    "firstAppearance": 19,
+    "firstAppearance": 5,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "translated-organ",
@@ -3553,7 +3553,7 @@
     "speech": "重い甲殻音。願いを工具の名に託す。",
     "appearance": "フジツボ傷、折れた触角、淡い琥珀光",
     "factionKey": "enemy-abyss",
-    "firstAppearance": 5,
+    "firstAppearance": 12,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "translated-organ",
@@ -3618,7 +3618,7 @@
     "speech": "複数形の私たちと、一人の私を意識して使い分ける。",
     "appearance": "象牙と黒の蟻后甲殻、感覚冠",
     "factionKey": "enemy-swarm",
-    "firstAppearance": 6,
+    "firstAppearance": 20,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "translated-organ",
@@ -3683,7 +3683,7 @@
     "speech": "単語から始め、徐々に自分の理由を話す。",
     "appearance": "茶色の兵甲、折れた片顎",
     "factionKey": "enemy-swarm",
-    "firstAppearance": 27,
+    "firstAppearance": 6,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "translated-organ",
@@ -3813,7 +3813,7 @@
     "speech": "声が交替しても同じ敬語を保つ。",
     "appearance": "編み巣の外殻、複数の小さな頭",
     "factionKey": "enemy-swarm",
-    "firstAppearance": 34,
+    "firstAppearance": 13,
     "storyRole": "既存草稿登場",
     "voice": {
       "mode": "translated-organ",
