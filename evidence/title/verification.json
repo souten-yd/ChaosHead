@@ -1,0 +1,11 @@
+{
+ "checked": "title menu, new game confirmation, previous save kept and restorable, continue stage",
+ "report": {
+  "pc": {
+   "ok": true
+  },
+  "sp": {
+   "ok": true
+  }
+ }
+}

@@ -4,12 +4,13 @@
 #include "../runtime/StoryData.h"
 #include "../runtime/Travel.h"
 #include "../runtime/Campaign.h"
+#include "../runtime/Title.h"
 extern "C" void*memset(void*p,int v,size_t n){auto*q=(volatile unsigned char*)p;for(size_t i=0;i<n;i++)q[i]=v;return p;}
 extern "C" void*memcpy(void*d,const void*s,size_t n){auto*a=(volatile unsigned char*)d;auto*b=(const volatile unsigned char*)s;for(size_t i=0;i<n;i++)a[i]=b[i];return d;}
 extern "C" void*memmove(void*d,const void*s,size_t n){auto*a=(volatile unsigned char*)d;auto*b=(const volatile unsigned char*)s;if(a<b)for(size_t i=0;i<n;i++)a[i]=b[i];else for(size_t i=n;i;i--)a[i-1]=b[i-1];return d;}
 using namespace chaos;
 namespace {
-SaveData saved;Combat game;bool practice=false;
+SaveData saved;Combat game;bool practice=false;title::Menu titleMenu;
 story::Save narrative=story::initialSave();story::Player dialogue;nav::Save navigation=nav::initial();nav::Journey journey;
 struct ViewUnit{uint32_t used,key,index,side,attack,state,pose,localFrame,elapsed,boss,slot,armor,frame,weaponLevel;float x,hp,maxHp,targetX;uint32_t cooldown,flash;};
 static_assert(sizeof(ViewUnit)==80,"browser unit ABI");ViewUnit view[kUnitCapacity];
@@ -39,6 +40,12 @@ int storyReleased(int stage){return story::released(stage);}int storyReleasedThr
 void storyAuto(int enabled){narrative.autoMode=enabled?1:0;story::seal(narrative);}
 int storyMetric(int field){switch(field){case 0:return dialogue.active();case 1:return dialogue.index();case 2:return dialogue.visibleBytes();case 3:return dialogue.mouth();case 4:return dialogue.eye();case 5:return dialogue.completeText();case 6:return narrative.autoMode;case 7:return dialogue.cg();default:return 0;}}
 void initialize(){saved=defaultSave();game.start(saved,kStages[0],17);}
+// タイトル画面（runtime/Title.h。CoreS3 と同じ判定）。titleSelect などの戻り値は title::Action の番号。
+void titleOpen(){titleMenu.open(saved);}int titleCursor(){return titleMenu.cursor;}int titleConfirming(){return titleMenu.confirming;}
+int titleEnabled(int item){return item>=0&&item<title::kItems&&titleMenu.enabled(title::Item(item),saved);}int titleHasProgress(){return title::hasProgress(saved);}int titleContinueStage(){return title::continueStage(saved);}
+void titleMove(int dir){titleMenu.move(dir,saved);}int titleSelect(int item){return item<0||item>=title::kItems?0:int(titleMenu.select(title::Item(item),saved));}int titleChoose(){return int(titleMenu.choose(saved));}int titleAnswer(int yes){return int(titleMenu.answer(yes!=0));}
+// はじめから: 新しい進行。前の進行を写して残すのは呼ぶ側（ブラウザは localStorage の別の鍵）。
+void newGame(){saved=defaultSave();navInitialize();game.start(saved,kStages[0],17);}
 uint32_t saveAddress(){return (uintptr_t)&saved;}uint32_t saveBytes(){return sizeof saved;}
 int restoreSave(){if(validDeck(saved))return 1;saved=defaultSave();return 0;}
 int setting(int field,int index){if(index<0||index>=10)index=0;switch(field){case 0:return saved.unlocked;case 1:return saved.credits;case 2:return saved.fortress;case 3:return saved.baseLevel;case 4:return saved.deck[index];case 5:return saved.weapon[index];case 6:return saved.armor[index];case 7:return saved.frame[index];case 8:return saved.weaponLevel[index];case 9:return saved.technology[index%3];case 10:return saved.activeTech;case 11:return saved.fortressLevels[index];default:return 0;}}
