@@ -115,7 +115,7 @@ let dx=0,dy=0,tilt=0,alpha=1;
 if(act==='idle')dy=Math.round(Math.sin(t*3)*.6);
 if(act==='move'){dx=Math.sin(t*2)*4;dy=Math.round(Math.sin(t*(u.family===5?3:10))*(u.family===5?2:1));tilt=u.family===4?0:Math.sin(t*10)*.025}
 const attacking=act==='attack',charge=pulse(p,.04,.34),fire=p>=.34&&p<.67,impact=pulse(p,.56,.78);
-if(attacking){dx=-charge*2-(fire&&['beam','machinegun','strongest','finisher'].includes(type)?Math.abs(Math.sin(p*70))*2:0);if(type==='ram'||type==='sword')dx+=smooth((p-.22)/.22)*(1-smooth((p-.65)/.30))*(targetDistance-(type==='ram'?40:62));tilt=type==='ram'?-pulse(p,.18,.82)*.12:0}
+if(attacking){dx=-charge*2-(fire&&['beam','machinegun','strongest','finisher'].includes(type)?Math.abs(Math.sin(p*70))*2:0);if(type==='ram'||type==='sword')dx+=smooth((p-.22)/.22)*(1-smooth((p-.65)/.30))*Math.max(0,targetDistance-(type==='ram'?40:62));tilt=type==='ram'?-pulse(p,.18,.82)*.12:0}
 if(act==='hit'){dx=-pulse(p,.1,.7)*5;tilt=-pulse(p,.1,.7)*.15;alpha=p>.12&&p<.65&&Math.floor(p*20)%2===0?.35:1}
 if(act==='death'){dy=smooth(p)*10;tilt=smooth(p)*.65;alpha=1-smooth((p-.5)/.5)}
 if(act==='victory'){dy=-Math.abs(Math.sin(p*Math.PI*2))*3;tilt=Math.sin(p*Math.PI*2)*.04}
@@ -124,7 +124,7 @@ c.save();c.translate(x,y);c.scale(scale*facing,scale);c.translate(Math.round(dx)
 const s=u.sockets;
 const fx=lv>0?({prism:'#b2f6ff',orbit:'#ffd38a',verdant:'#a1efad'}[technology(u)]||pal.light):pal.light;
 if((act==='move'||(attacking&&type==='ram'))&&lv>=2&&u.kind!=='organic'){poly(c,[[s.rear[0]-6,s.rear[1]+6],[s.rear[0]-6,s.rear[1]+10],[s.rear[0]-12-(Math.floor(t*12)%3),s.rear[1]+8]],pal.light)}
-let port=s.weapon;if(u.rig)port=drawArticulated(c,u,lv,act,p);else c.drawImage(rig(u,lv),-8,-8);
+let port=s.weapon;if(u.rig)port=drawArticulated(c,u,lv,act,act==='move'?(t*12%8)/8:act==='idle'?(t*4%4)/4:act==='victory'?(t*8%4)/4:p);else c.drawImage(rig(u,lv),-8,-8);
 const moduleScale=.70+lv*.05;
 let angle=type==='sword'?(attacking?-1.5+smooth((p-.22)/.32)*2.5: -.45):0;
 let recoil=attacking&&fire?Math.round(Math.abs(Math.sin(p*75))*2):0;

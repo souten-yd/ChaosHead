@@ -1,7 +1,7 @@
 name: CoreS3 runtime and browser verification
 on:
   push:
-    branches: [cores3-port, main]
+    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -30,7 +30,6 @@ jobs:
           name: cores3-arduino-3.3.13-firmware
           path: |
             .pio/build/cores3/firmware.bin
-            .pio/build/cores3/firmware.factory.bin
             .pio/build/cores3/firmware.elf
             .pio/build/cores3/partitions.bin
             evidence/ci-cores3-build.log

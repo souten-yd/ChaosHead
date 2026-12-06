@@ -12,7 +12,7 @@ using namespace chaos;
 device::Storage storage;device::SaveStore saveStore;device::AudioBank audio(storage);M5Canvas canvas(&M5.Display);device::Renderer renderer(storage,canvas);Combat battle;SaveData save;
 enum class Screen:uint8_t{Hangar,Deck,Equipment,Battle,Diagnostics};Screen screen=Screen::Hangar;
 uint16_t selectedStage=1,friendly[200]{};size_t friendlyCount=0,rosterPage=0,slot=0,deckPage=0;int factionFilter=-1;BaseAbility selectedAbility=BaseAbility::Artillery;
-bool ready=false,practice=false,diagOverlay=false;float camera=0;uint32_t lastFrame=0,lastFrameAt=0,workUs=0,frameMs=33,loadMs=0,manualCameraUntil=0,imageReadsAtBattle=0;char banner[64]="";
+bool ready=false,practice=false,diagOverlay=false;float camera=0;uint32_t lastFrame=0,lastFrameAt=0,workUs=0,loadMs=0,manualCameraUntil=0,imageReadsAtBattle=0;float frameMs=33.f;char banner[64]="";
 constexpr size_t kDeckPages=(kDeckSize+3)/4;
 const char*attackName[]={"Beam","MG","Sword","Ram","Missile","Rail","Finisher"};const char*baseNames[]={"ART","SHLD","SALVO","PART","B-H"};
 void message(const char*s){snprintf(banner,sizeof banner,"%s",s);}
@@ -43,7 +43,7 @@ void effects(){Event e;while(battle.popEvent(e)){
  else if(e.type==EventType::Fire)audio.play(battle.ability==BaseAbility::Shield?"shield_on":battle.ability==BaseAbility::Artillery?"base_artillery":battle.ability==BaseAbility::Blackhole?"blackhole_fire":battle.ability==BaseAbility::Particle?"particle_fire":"ultimate_fire",true);
  else if(e.type==EventType::UltimateImpact)audio.play(battle.ability==BaseAbility::Blackhole?"blackhole_impact":battle.ability==BaseAbility::Particle?"particle_impact":"ultimate_impact",true);
  }}
-void diagnostics(int y=36){char b[80];snprintf(b,sizeof b,"FPS %.1f  interval %lu ms",1000.f/(frameMs?frameMs:1),(unsigned long)frameMs);text(160,y,b,0x07ff);snprintf(b,sizeof b,"work %lu us / load %lu ms",(unsigned long)workUs,(unsigned long)loadMs);text(160,y+16,b);snprintf(b,sizeof b,"PSRAM free %lu KiB",(unsigned long)(heap_caps_get_free_size(MALLOC_CAP_SPIRAM)/1024));text(160,y+32,b);snprintf(b,sizeof b,"ART %u/%u KiB / %u items",unsigned(storage.images.used()/1024),unsigned(storage.images.budget()/1024),unsigned(storage.images.count()));text(160,y+48,b);snprintf(b,sizeof b,"SFX %u KiB / %u loaded",unsigned(audio.memory()/1024),unsigned(audio.loadedSounds));text(160,y+64,b);snprintf(b,sizeof b,"image SD %lu / blocked %lu",(unsigned long)(storage.images.readCount-imageReadsAtBattle),(unsigned long)storage.images.rejectedBattleReads);text(160,y+80,b);snprintf(b,sizeof b,"audio gaps %lu / errors %lu",(unsigned long)audio.queueGaps,(unsigned long)audio.readErrors);text(160,y+96,b);text(160,y+112,storage.status,0xffe0);}
+void diagnostics(int y=36){char b[80];snprintf(b,sizeof b,"FPS %.1f  interval %.1f ms",1000.f/(frameMs?frameMs:1),double(frameMs));text(160,y,b,0x07ff);snprintf(b,sizeof b,"work %lu us / load %lu ms",(unsigned long)workUs,(unsigned long)loadMs);text(160,y+16,b);snprintf(b,sizeof b,"PSRAM free %lu KiB",(unsigned long)(heap_caps_get_free_size(MALLOC_CAP_SPIRAM)/1024));text(160,y+32,b);snprintf(b,sizeof b,"ART %u/%u KiB / %u items",unsigned(storage.images.used()/1024),unsigned(storage.images.budget()/1024),unsigned(storage.images.count()));text(160,y+48,b);snprintf(b,sizeof b,"SFX %u KiB / %u loaded",unsigned(audio.memory()/1024),unsigned(audio.loadedSounds));text(160,y+64,b);snprintf(b,sizeof b,"image SD %lu / blocked %lu",(unsigned long)(storage.images.readCount-imageReadsAtBattle),(unsigned long)storage.images.rejectedBattleReads);text(160,y+80,b);snprintf(b,sizeof b,"audio gaps %lu / errors %lu",(unsigned long)audio.queueGaps,(unsigned long)audio.readErrors);text(160,y+96,b);text(160,y+112,storage.status,0xffe0);}
 void drawBattle(){
  renderer.background(battle.stage.background,int(camera));canvas.setClipRect(0,25,320,140);renderer.fortress(battle.settings.fortress,battle.settings.baseLevel,0,-int(camera));renderer.fortress(battle.stage.fortress,battle.stage.fortressLevel,1,1056-int(camera));
  for(const auto&u:battle.units)renderer.unit(u,int(camera),battle.settings.technology[battle.settings.activeTech]?battle.settings.activeTech+1:0);
@@ -90,7 +90,7 @@ void runtimeSetup(){
 }
 void runtimeLoop(){
  if(!ready){delay(100);return;}M5.update();auto detail=M5.Touch.getDetail();if(detail.wasPressed())touch(detail.x,detail.y);
- uint32_t now=millis();if(now-lastFrame<33){if(screen==Screen::Battle)audio.update();delay(1);return;}uint32_t dt=now-lastFrame;lastFrame=now;frameMs=(frameMs*7+(now-lastFrameAt))/8;lastFrameAt=now;uint32_t start=micros();
+ uint32_t now=millis();if(now-lastFrame<33){if(screen==Screen::Battle)audio.update();delay(1);return;}uint32_t dt=now-lastFrame;lastFrame=now;frameMs=(frameMs*7+(now-lastFrameAt))/8.f;lastFrameAt=now;uint32_t start=micros();
  if(screen==Screen::Battle){if(!battle.done){battle.update(dt);effects();if(!practice&&battle.claimReward(save))persist();}else battle.update(dt);
   if(M5.Imu.update()){auto data=M5.Imu.getImuData();if(fabsf(data.accel.x)>.18f){camera=clampf(camera+data.accel.x*18,0,880);manualCameraUntil=now+1200;}}
   if(now>manualCameraUntil&&!battle.done){float front=145;for(const auto&u:battle.units)if(u.used&&!u.side&&u.animation.state!=AnimState::Death)front=maximum(front,u.x);float desired=clampf(front-170,0,880);camera+=(desired-camera)*.12f;}

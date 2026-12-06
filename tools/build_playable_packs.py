@@ -1,0 +1,23 @@
+"""Package offline browser play and the matching indexed CoreS3 SD layout.
+No device is flashed. Factory images are excluded to avoid overwriting NVS.
+"""
+from pathlib import Path
+import hashlib,json,zipfile
+ROOT=Path(__file__).resolve().parents[1];dist=ROOT/'dist';dist.mkdir(exist_ok=True)
+web=[ROOT/'game/index.html',ROOT/'game/core.wasm',ROOT/'game/README.md',ROOT/'preview/index.html',ROOT/'preview/audio.html',ROOT/'preview/audio/audio-engine.js',ROOT/'assets/audio/manifest.json',ROOT/'assets/audio/README.md']
+web+=list((ROOT/'assets/audio').rglob('*.ogg'))
+with zipfile.ZipFile(dist/'chaoshead-browser-game.zip','w',zipfile.ZIP_DEFLATED) as z:
+ for p in sorted(web):z.write(p,p.relative_to(ROOT))
+ z.writestr('PLAY.txt','Extract this archive and open game/index.html. Keep the folders together. The game runs offline. The browser bundle includes OGG audio; CoreS3 WAV/RGB assets are in the separate SD pack.\n')
+sd=ROOT/'.runtime/sd'
+with zipfile.ZipFile(dist/'chaoshead-cores3-sd.zip','w',zipfile.ZIP_DEFLATED) as z:
+ for p in sorted(sd.rglob('*')):
+  if p.is_file():z.write(p,p.relative_to(sd))
+ app=ROOT/'.pio/build/cores3/firmware.bin';z.write(app,'firmware/firmware.bin')
+ z.writestr('INSTALL.txt','Copy ChaosHead/ to the microSD root. Firmware requires a CoreS3 and Arduino-ESP32 3.3.13. The included firmware.bin is an application image, not a combined factory image. No flashing script is provided. Preserve/backup the current NVS and use a matching partition layout when updating an existing device. Do not erase the chip or flash a combined factory image over a save you need to retain. Device upload, real FPS, sustained audio/SD, touch/IMU and power-loss behavior are NOT TESTED.\n')
+ (ROOT/'evidence/firmware.json').write_text(json.dumps(dict(arduinoEsp32='3.3.13',platform='55.03.313',m5Unified='0.3.1',m5gfx='0.3.1',appBytes=app.stat().st_size,sha256=hashlib.sha256(app.read_bytes()).hexdigest(),catalogCrc=json.loads((ROOT/'runtime/catalog.json').read_text())['catalogCrc'],hardwareTested=False),indent=2)+'\n')
+for name in ('chaoshead-browser-game.zip','chaoshead-cores3-sd.zip'):
+ p=dist/name
+ with zipfile.ZipFile(p) as z:assert z.testzip() is None
+ assert p.stat().st_size<95_000_000
+ print(name,format(p.stat().st_size,','),'bytes; CRC verified')

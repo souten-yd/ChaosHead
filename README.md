@@ -4,7 +4,7 @@ A playable siege prototype for the browser and M5Stack CoreS3. Both versions use
 
 ## Play in a browser
 
-Open [game/index.html](game/index.html) locally. It embeds the 500 character images, articulated rig definitions, 10 fortress hulls and WebAssembly combat kernel. Keep `assets/audio/` and `preview/audio/audio-engine.js` in their repository locations for audio. No server is required.
+Download and extract the [browser game ZIP](dist/chaoshead-browser-game.zip), then open `game/index.html`. You can also open [game/index.html](game/index.html) from a complete repository checkout. It embeds the 500 character images, articulated rig definitions, 10 fortress hulls and WebAssembly combat kernel. Keep `assets/audio/` and `preview/audio/audio-engine.js` in their repository locations for audio. No server is required.
 
 Choose a fortress, assemble a ten-unit deck and start an operation. Deploy with the cards or keys `1`–`9` / `0`; AUTO deploys automatically. `Q W E R T` activate fortress equipment, `P` pauses, arrows or dragging move the camera. Destroy the opposing base to earn credits, unlock operations and upgrade equipment. Practice uses final equipment in operation 5 without changing progression. Progress is saved in this browser; it is separate from device NVS.
 
@@ -18,7 +18,7 @@ python3 -m venv .runtime/build-env
 PLATFORMIO_CORE_DIR="$PWD/.runtime/pio-core" .runtime/build-env/bin/pio run -e cores3
 ```
 
-The firmware has a compile-time assertion rejecting any Arduino-ESP32 version other than **3.3.13**. `platformio.ini` selects CoreS3, 16MB flash, OPI PSRAM and a 320×240 RGB565 framebuffer. Build output is under `.pio/build/cores3/`. No connected device is flashed by the build command. Do not use a chip-wide erase when preserving an existing save.
+The firmware has a compile-time assertion rejecting any Arduino-ESP32 version other than **3.3.13**. `platformio.ini` selects CoreS3, 16MB flash, OPI PSRAM and a 320×240 RGB565 framebuffer. Build output is under `.pio/build/cores3/`. No connected device is flashed by the build command. Preserve NVS when updating an existing device: do not erase the chip or flash the combined factory image over an existing save. The distributed SD pack contains an application image only.
 
 ## Prepare microSD
 
@@ -28,7 +28,9 @@ python3 -m venv .runtime/assets-env
 .runtime/assets-env/bin/python tools/make_assets.py /path/to/sd-root
 ```
 
-This installs a canonical `ChaosHead/` directory without deleting unrelated card files. It retains all **500 original eight-frame RGB565 bodies**, adds articulated component data, 336 weapon identities, 200 fortress-part identities, ten hulls, four backgrounds, 100 external stage files and PCM audio. It writes a CRC-checked binary manifest and a readable SHA256 manifest. Insert the card before boot; hot insertion recovery is not implemented.
+Alternatively, extract the matching [CoreS3 SD pack](dist/chaoshead-cores3-sd.zip) and copy its `ChaosHead/` directory to the card root.
+
+The installer creates a canonical `ChaosHead/` directory without deleting unrelated card files. It retains all **500 original eight-frame RGB565 bodies**, adds articulated component data, 336 weapon identities, 200 fortress-part identities, ten hulls, four backgrounds, 100 external stage files and PCM audio. It writes a CRC-checked binary manifest and a readable SHA256 manifest. Insert the card before boot; hot insertion recovery is not implemented.
 
 The original PNGs, manifests and RGB565 files remain in `assets/chaoshead-sprites/` and `assets/expansion/`. Stable IDs are `(faction_id << 8) | unit_id`; [runtime/factions.json](runtime/factions.json) fixes faction numbers. `0xffff` is reserved. [runtime/stages.json](runtime/stages.json) defines stage-specific enemy lineups. Regenerate the matching SD pack after changing asset formats or compiled metadata.
 
@@ -52,7 +54,7 @@ Legacy `stage`, `credits` and `up` NVS keys remain untouched. Migration preserve
 
 - Arduino-ESP32 **3.3.13 compilation: passed locally**; [build log](evidence/cores3-build.log).
 - Native runtime under ASan/UBSan: ID/deck/stage/save validation, cache budget/allocator failures, corrupt assets, directional movement, all seven damaging attacks, death lifetime, organic boss phases, pool capacity, win/loss, rewards and all 500 rig files.
-- All original 500 PNG/RGB pairs, checksums, references and exact rig rest poses: [asset report](evidence/runtime-assets.json). The largest tested stage image plan is about 1.5MB; this is a computed asset size, **not a device memory or FPS measurement**.
+- All original 500 PNG/RGB pairs, checksums, references and exact rig rest poses: [asset report](evidence/runtime-assets.json). The largest tested stage image plan is recorded in the report; this is a computed asset size, **not a device memory or FPS measurement**.
 - Browser manual deployment, actual audio playback, pause, damaging black-hole attacks, boss appearance, ordinary victory/defeat, independent upgrades, reward/unlock, save reload and corrupt-save recovery: [game report](evidence/browser-game.json).
 - Existing Combat Lab and Sound Lab checks remain available. All 218 distributed audio files are decoded and checked for format, clipping and near-silence.
 - GitHub Actions compiles the firmware and repeats native, asset and browser verification.

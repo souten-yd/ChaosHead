@@ -31,8 +31,8 @@ Linking .pio/build/cores3/firmware.elf
 ┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
 ┃ Memory Type/Section ┃ Used [bytes] ┃ Used [%] ┃ Remain [bytes] ┃ Total [bytes] ┃
 ┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
-│ Flash Code          │       446976 │          │                │               │
-│    .text            │       446976 │          │                │               │
+│ Flash Code          │       447028 │          │                │               │
+│    .text            │       447028 │          │                │               │
 │ Flash Data          │       182488 │          │                │               │
 │    .rodata          │       153156 │          │                │               │
 │    .eh_frame        │        29076 │          │                │               │
@@ -49,13 +49,13 @@ Linking .pio/build/cores3/firmware.elf
 │ RTC SLOW            │           32 │     0.42 │           7648 │          7680 │
 │    .force_slow      │           32 │     0.42 │                │               │
 └─────────────────────┴──────────────┴──────────┴────────────────┴───────────────┘
-Total image size: 721811 bytes (.bin may be padded larger)
+Total image size: 721863 bytes (.bin may be padded larger)
 Note: The reported total sizes may be smaller than those in the technical reference manual due to reserved memory and application configuration. The total flash size available for the application is not included by default, as it cannot be reliably determined due to the presence of other data like the bootloader, partition table, and application partition size. The total external RAM size is not included either, because the amount of RAM connected to the chip is detected at boot and is not known during the build.
 Retrieving maximum program size .pio/build/cores3/firmware.elf
 Checking size .pio/build/cores3/firmware.elf
 Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
 RAM:   [==        ]  19.7% (used 64640 bytes from 327680 bytes)
-Flash: [=         ]  10.6% (used 692447 bytes from 6553600 bytes)
+Flash: [=         ]  10.6% (used 692499 bytes from 6553600 bytes)
 Building .pio/build/cores3/firmware.bin
 esptool v5.6.0
 Creating ESP32-S3 image...

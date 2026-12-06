@@ -22,6 +22,22 @@ def from_rgb(raw,w,h):
 
 def weapon_frames(e,enemy):
     source=(ROOT/'assets/modular/rgb/weapons'/(e['key']+'.rgb')).read_bytes();image=from_rgb(source,e['width'],e['height']);px,py=e['pivot'];frames=[]
+    # Higher levels add visible structure while retaining the original 336 parts.
+    # These are derived modular layers, never overwrites of the source material.
+    level=e['level']
+    if level>=2:
+        old=image;extra=4 if level==2 else 7;image=Image.new('RGBA',(old.width+extra,old.height+4));image.alpha_composite(old,(0,2));py+=2;d=ImageDraw.Draw(image)
+        if e['faction']==2:
+            d.polygon([(1,4),(4,0),(7,4)],fill=(185,180,130,255))
+            d.ellipse((old.width-4,3,old.width+extra-1,old.height),fill=(136,155,89,255),outline=(44,51,32,255))
+            if level==3:d.ellipse((old.width-1,old.height//2,old.width+extra-2,old.height//2+3),fill=(198,229,143,255))
+        else:
+            steel=(178,193,209,255);light=(110,226,239,255) if not enemy else (246,136,100,255)
+            d.rectangle((max(2,old.width-13),0,old.width+extra-2,1),fill=steel);d.rectangle((max(2,old.width-13),old.height+2,old.width+extra-2,old.height+3),fill=steel)
+            d.rectangle((old.width-2,3,old.width+extra-1,old.height),fill=(48,65,86,255));d.line((old.width+extra-1,5,old.width+extra-1,max(5,old.height-2)),fill=light,width=1)
+            if level==3:
+                for x in range(max(2,old.width-15),old.width-3,4):d.rectangle((x,2,x+1,4),fill=light)
+
     for f in range(16):
         if f<8:angle=[-45,-60,-70,-20,35,55,15,0][f] if e['attack']==2 else 0;recoil=2 if f in (3,4) else 0
         else:angle=(f-8)*62/7;recoil=0
