@@ -1,0 +1,1329 @@
+{
+ "label": "before",
+ "url": "game/index.html",
+ "journeys": {
+  "opening-ground": {
+   "steady": {
+    "frames": 153,
+    "phases": [
+     1,
+     11
+    ],
+    "summary": {
+     "progress-bar-back": 1,
+     "base-clock-back": 2,
+     "base-back": 1,
+     "road-back": 1
+    },
+    "issues": [
+     {
+      "kind": "progress-bar-back",
+      "frame": 123,
+      "phase": 11,
+      "detail": "298.5 → 4.8"
+     },
+     {
+      "kind": "base-clock-back",
+      "frame": 123,
+      "phase": 11,
+      "detail": "2.191 → 0.008"
+     },
+     {
+      "kind": "base-back",
+      "frame": 123,
+      "phase": 11,
+      "detail": "154.7 → 86.1"
+     },
+     {
+      "kind": "road-back",
+      "frame": 123,
+      "phase": 11,
+      "detail": "+88.1 px"
+     },
+     {
+      "kind": "base-clock-back",
+      "frame": 152,
+      "phase": 11,
+      "detail": "0.484 → 0.001"
+     }
+    ]
+   },
+   "slow": {
+    "frames": 82,
+    "phases": [
+     1,
+     11
+    ],
+    "summary": {
+     "progress-bar-back": 1,
+     "base-clock-back": 2,
+     "base-back": 1,
+     "road-back": 1
+    },
+    "issues": [
+     {
+      "kind": "progress-bar-back",
+      "frame": 66,
+      "phase": 11,
+      "detail": "297.0 → 6.6"
+     },
+     {
+      "kind": "base-clock-back",
+      "frame": 66,
+      "phase": 11,
+      "detail": "2.178 → 0.011"
+     },
+     {
+      "kind": "base-back",
+      "frame": 66,
+      "phase": 11,
+      "detail": "154.3 → 86.5"
+     },
+     {
+      "kind": "road-back",
+      "frame": 66,
+      "phase": 11,
+      "detail": "+87.1 px"
+     },
+     {
+      "kind": "base-clock-back",
+      "frame": 81,
+      "phase": 11,
+      "detail": "0.473 → 0.006"
+     }
+    ]
+   },
+   "jitter": {
+    "frames": 43,
+    "phases": [
+     1,
+     11
+    ],
+    "summary": {
+     "progress-bar-back": 1,
+     "base-clock-back": 2,
+     "base-back": 1,
+     "road-back": 1
+    },
+    "issues": [
+     {
+      "kind": "progress-bar-back",
+      "frame": 34,
+      "phase": 11,
+      "detail": "299.1 → 56.4"
+     },
+     {
+      "kind": "base-clock-back",
+      "frame": 34,
+      "phase": 11,
+      "detail": "2.194 → 0.094"
+     },
+     {
+      "kind": "base-back",
+      "frame": 34,
+      "phase": 11,
+      "detail": "154.8 → 98.2"
+     },
+     {
+      "kind": "road-back",
+      "frame": 34,
+      "phase": 11,
+      "detail": "+72.8 px"
+     },
+     {
+      "kind": "base-clock-back",
+      "frame": 42,
+      "phase": 11,
+      "detail": "0.443 → 0.04"
+     }
+    ]
+   },
+   "gap": {
+    "frames": 154,
+    "phases": [
+     1,
+     11
+    ],
+    "summary": {
+     "progress-bar-back": 1,
+     "base-clock-back": 2,
+     "base-back": 1,
+     "road-back": 1
+    },
+    "issues": [
+     {
+      "kind": "progress-bar-back",
+      "frame": 124,
+      "phase": 11,
+      "detail": "298.5 → 4.8"
+     },
+     {
+      "kind": "base-clock-back",
+      "frame": 124,
+      "phase": 11,
+      "detail": "2.191 → 0.008"
+     },
+     {
+      "kind": "base-back",
+      "frame": 124,
+      "phase": 11,
+      "detail": "154.7 → 86.1"
+     },
+     {
+      "kind": "road-back",
+      "frame": 124,
+      "phase": 11,
+      "detail": "+88.1 px"
+     },
+     {
+      "kind": "base-clock-back",
+      "frame": 153,
+      "phase": 11,
+      "detail": "0.484 → 0.001"
+     }
+    ]
+   }
+  },
+  "planet-cruise": {
+   "steady": {
+    "frames": 653,
+    "phases": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "summary": {
+     "progress-bar-back": 10,
+     "stars-back": 1,
+     "base-clock-back": 3,
+     "base-back": 2,
+     "road-back": 2
+    },
+    "issues": [
+     {
+      "kind": "progress-bar-back",
+      "frame": 52,
+      "phase": 2,
+      "detail": "294.6 → 0.3"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 111,
+      "phase": 3,
+      "detail": "296.1 → 1.2"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 164,
+      "phase": 4,
+      "detail": "295.8 → 2.1"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 205,
+      "phase": 5,
+      "detail": "293.4 → 0.3"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 311,
+      "phase": 7,
+      "detail": "297.6 → 1.2"
+     },
+     {
+      "kind": "stars-back",
+      "frame": 311,
+      "phase": 7,
+      "detail": "+24.8 px"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 364,
+      "phase": 8,
+      "detail": "295.8 → 1.5"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 417,
+      "phase": 9,
+      "detail": "296.1 → 1.5"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 482,
+      "phase": 10,
+      "detail": "298.2 → 3.3"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 541,
+      "phase": 1,
+      "detail": "299.1 → 3.0"
+     },
+     {
+      "kind": "base-clock-back",
+      "frame": 541,
+      "phase": 1,
+      "detail": "0.997 → 0.014"
+     },
+     {
+      "kind": "base-back",
+      "frame": 541,
+      "phase": 1,
+      "detail": "154.8 → 85.7"
+     },
+     {
+      "kind": "road-back",
+      "frame": 541,
+      "phase": 1,
+      "detail": "+88.8 px"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 623,
+      "phase": 11,
+      "detail": "297.9 → 4.8"
+     },
+     {
+      "kind": "base-clock-back",
+      "frame": 623,
+      "phase": 11,
+      "detail": "1.391 → 0.008"
+     },
+     {
+      "kind": "base-back",
+      "frame": 623,
+      "phase": 11,
+      "detail": "154.5 → 86.1"
+     },
+     {
+      "kind": "road-back",
+      "frame": 623,
+      "phase": 11,
+      "detail": "+87.9 px"
+     },
+     {
+      "kind": "base-clock-back",
+      "frame": 652,
+      "phase": 11,
+      "detail": "0.484 → 0.001"
+     }
+    ]
+   },
+   "slow": {
+    "frames": 337,
+    "phases": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "summary": {
+     "progress-bar-back": 10,
+     "stars-back": 1,
+     "base-clock-back": 3,
+     "base-back": 2,
+     "road-back": 2
+    },
+    "issues": [
+     {
+      "kind": "progress-bar-back",
+      "frame": 27,
+      "phase": 2,
+      "detail": "297.0 → 7.2"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 57,
+      "phase": 3,
+      "detail": "294.3 → 4.5"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 84,
+      "phase": 4,
+      "detail": "290.4 → 2.1"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 106,
+      "phase": 5,
+      "detail": "299.1 → 5.1"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 160,
+      "phase": 7,
+      "detail": "296.4 → 4.2"
+     },
+     {
+      "kind": "stars-back",
+      "frame": 160,
+      "phase": 7,
+      "detail": "+24.7 px"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 187,
+      "phase": 8,
+      "detail": "290.1 → 1.2"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 215,
+      "phase": 9,
+      "detail": "298.2 → 7.5"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 248,
+      "phase": 10,
+      "detail": "295.5 → 5.1"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 278,
+      "phase": 1,
+      "detail": "292.2 → 1.5"
+     },
+     {
+      "kind": "base-clock-back",
+      "frame": 278,
+      "phase": 1,
+      "detail": "0.974 → 0.007"
+     },
+     {
+      "kind": "base-back",
+      "frame": 278,
+      "phase": 1,
+      "detail": "153.2 → 85.3"
+     },
+     {
+      "kind": "road-back",
+      "frame": 278,
+      "phase": 1,
+      "detail": "+87.2 px"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 321,
+      "phase": 11,
+      "detail": "298.5 → 15.6"
+     },
+     {
+      "kind": "base-clock-back",
+      "frame": 321,
+      "phase": 11,
+      "detail": "1.393 → 0.026"
+     },
+     {
+      "kind": "base-back",
+      "frame": 321,
+      "phase": 11,
+      "detail": "154.7 → 88.6"
+     },
+     {
+      "kind": "road-back",
+      "frame": 321,
+      "phase": 11,
+      "detail": "+84.9 px"
+     },
+     {
+      "kind": "base-clock-back",
+      "frame": 336,
+      "phase": 11,
+      "detail": "0.488 → 0.021"
+     }
+    ]
+   },
+   "jitter": {
+    "frames": 176,
+    "phases": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "summary": {
+     "progress-bar-back": 10,
+     "stars-back": 1,
+     "base-clock-back": 3,
+     "base-back": 2,
+     "road-back": 2
+    },
+    "issues": [
+     {
+      "kind": "progress-bar-back",
+      "frame": 12,
+      "phase": 2,
+      "detail": "270.9 → 3.9"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 30,
+      "phase": 3,
+      "detail": "274.5 → 0.9"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 44,
+      "phase": 4,
+      "detail": "294.3 → 35.4"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 54,
+      "phase": 5,
+      "detail": "271.5 → 3.6"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 85,
+      "phase": 7,
+      "detail": "297.0 → 12.6"
+     },
+     {
+      "kind": "stars-back",
+      "frame": 85,
+      "phase": 7,
+      "detail": "+24.8 px"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 100,
+      "phase": 8,
+      "detail": "289.8 → 0.9"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 114,
+      "phase": 9,
+      "detail": "288.0 → 0.0"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 130,
+      "phase": 10,
+      "detail": "297.3 → 27.3"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 146,
+      "phase": 1,
+      "detail": "284.1 → 9.9"
+     },
+     {
+      "kind": "base-clock-back",
+      "frame": 146,
+      "phase": 1,
+      "detail": "0.947 → 0.047"
+     },
+     {
+      "kind": "base-back",
+      "frame": 146,
+      "phase": 1,
+      "detail": "151.3 → 87.3"
+     },
+     {
+      "kind": "road-back",
+      "frame": 146,
+      "phase": 1,
+      "detail": "+82.3 px"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 168,
+      "phase": 11,
+      "detail": "285.0 → 3.6"
+     },
+     {
+      "kind": "base-clock-back",
+      "frame": 168,
+      "phase": 11,
+      "detail": "1.33 → 0.006"
+     },
+     {
+      "kind": "base-back",
+      "frame": 168,
+      "phase": 11,
+      "detail": "151.5 → 85.8"
+     },
+     {
+      "kind": "road-back",
+      "frame": 168,
+      "phase": 11,
+      "detail": "+84.4 px"
+     },
+     {
+      "kind": "base-clock-back",
+      "frame": 175,
+      "phase": 11,
+      "detail": "0.406 → 0.006"
+     }
+    ]
+   },
+   "gap": {
+    "frames": 649,
+    "phases": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "summary": {
+     "progress-bar-back": 10,
+     "stars-back": 1,
+     "base-clock-back": 3,
+     "base-back": 2,
+     "road-back": 2
+    },
+    "issues": [
+     {
+      "kind": "progress-bar-back",
+      "frame": 48,
+      "phase": 2,
+      "detail": "299.4 → 4.8"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 106,
+      "phase": 3,
+      "detail": "295.5 → 0.6"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 159,
+      "phase": 4,
+      "detail": "295.2 → 1.2"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 200,
+      "phase": 5,
+      "detail": "292.5 → 0.0"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 306,
+      "phase": 7,
+      "detail": "297.3 → 0.6"
+     },
+     {
+      "kind": "stars-back",
+      "frame": 306,
+      "phase": 7,
+      "detail": "+24.8 px"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 359,
+      "phase": 8,
+      "detail": "295.2 → 0.9"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 412,
+      "phase": 9,
+      "detail": "295.5 → 0.9"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 477,
+      "phase": 10,
+      "detail": "297.6 → 2.7"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 536,
+      "phase": 1,
+      "detail": "298.5 → 2.4"
+     },
+     {
+      "kind": "base-clock-back",
+      "frame": 536,
+      "phase": 1,
+      "detail": "0.995 → 0.012"
+     },
+     {
+      "kind": "base-back",
+      "frame": 536,
+      "phase": 1,
+      "detail": "154.7 → 85.6"
+     },
+     {
+      "kind": "road-back",
+      "frame": 536,
+      "phase": 1,
+      "detail": "+88.8 px"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 618,
+      "phase": 11,
+      "detail": "297.6 → 3.6"
+     },
+     {
+      "kind": "base-clock-back",
+      "frame": 618,
+      "phase": 11,
+      "detail": "1.389 → 0.006"
+     },
+     {
+      "kind": "base-back",
+      "frame": 618,
+      "phase": 11,
+      "detail": "154.4 → 85.8"
+     },
+     {
+      "kind": "road-back",
+      "frame": 618,
+      "phase": 11,
+      "detail": "+88.2 px"
+     },
+     {
+      "kind": "base-clock-back",
+      "frame": 648,
+      "phase": 11,
+      "detail": "0.499 → 0.016"
+     }
+    ]
+   }
+  },
+  "star-jump": {
+   "steady": {
+    "frames": 748,
+    "phases": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "summary": {
+     "progress-bar-back": 11,
+     "carrier-back": 1,
+     "stars-back": 2,
+     "base-clock-back": 3,
+     "base-back": 2,
+     "road-back": 2
+    },
+    "issues": [
+     {
+      "kind": "progress-bar-back",
+      "frame": 52,
+      "phase": 2,
+      "detail": "294.6 → 0.3"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 111,
+      "phase": 3,
+      "detail": "296.1 → 1.2"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 164,
+      "phase": 4,
+      "detail": "295.8 → 2.1"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 205,
+      "phase": 5,
+      "detail": "293.4 → 0.3"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 311,
+      "phase": 6,
+      "detail": "297.6 → 0.6"
+     },
+     {
+      "kind": "carrier-back",
+      "frame": 311,
+      "phase": 6,
+      "detail": "moved -103.0 px against the route"
+     },
+     {
+      "kind": "stars-back",
+      "frame": 311,
+      "phase": 6,
+      "detail": "+24.6 px"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 405,
+      "phase": 7,
+      "detail": "297.0 → 0.6"
+     },
+     {
+      "kind": "stars-back",
+      "frame": 405,
+      "phase": 7,
+      "detail": "+99.0 px"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 458,
+      "phase": 8,
+      "detail": "295.2 → 0.9"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 511,
+      "phase": 9,
+      "detail": "295.5 → 0.9"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 576,
+      "phase": 10,
+      "detail": "297.6 → 2.7"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 635,
+      "phase": 1,
+      "detail": "298.5 → 2.4"
+     },
+     {
+      "kind": "base-clock-back",
+      "frame": 635,
+      "phase": 1,
+      "detail": "0.995 → 0.012"
+     },
+     {
+      "kind": "base-back",
+      "frame": 635,
+      "phase": 1,
+      "detail": "154.7 → 85.6"
+     },
+     {
+      "kind": "road-back",
+      "frame": 635,
+      "phase": 1,
+      "detail": "+88.8 px"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 717,
+      "phase": 11,
+      "detail": "297.6 → 3.6"
+     },
+     {
+      "kind": "base-clock-back",
+      "frame": 717,
+      "phase": 11,
+      "detail": "1.389 → 0.006"
+     },
+     {
+      "kind": "base-back",
+      "frame": 717,
+      "phase": 11,
+      "detail": "154.4 → 85.8"
+     },
+     {
+      "kind": "road-back",
+      "frame": 717,
+      "phase": 11,
+      "detail": "+88.2 px"
+     },
+     {
+      "kind": "base-clock-back",
+      "frame": 747,
+      "phase": 11,
+      "detail": "0.499 → 0.016"
+     }
+    ]
+   },
+   "slow": {
+    "frames": 385,
+    "phases": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "summary": {
+     "progress-bar-back": 11,
+     "carrier-back": 1,
+     "stars-back": 2,
+     "base-clock-back": 3,
+     "base-back": 2,
+     "road-back": 2
+    },
+    "issues": [
+     {
+      "kind": "progress-bar-back",
+      "frame": 27,
+      "phase": 2,
+      "detail": "297.0 → 7.2"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 57,
+      "phase": 3,
+      "detail": "294.3 → 4.5"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 84,
+      "phase": 4,
+      "detail": "290.4 → 2.1"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 106,
+      "phase": 5,
+      "detail": "299.1 → 5.1"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 160,
+      "phase": 6,
+      "detail": "296.4 → 2.4"
+     },
+     {
+      "kind": "carrier-back",
+      "frame": 160,
+      "phase": 6,
+      "detail": "moved -101.9 px against the route"
+     },
+     {
+      "kind": "stars-back",
+      "frame": 160,
+      "phase": 6,
+      "detail": "+23.9 px"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 209,
+      "phase": 7,
+      "detail": "299.4 → 9.9"
+     },
+     {
+      "kind": "stars-back",
+      "frame": 209,
+      "phase": 7,
+      "detail": "+99.8 px"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 236,
+      "phase": 8,
+      "detail": "295.8 → 6.9"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 263,
+      "phase": 9,
+      "detail": "292.8 → 3.0"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 296,
+      "phase": 10,
+      "detail": "291.0 → 0.3"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 327,
+      "phase": 1,
+      "detail": "297.3 → 5.1"
+     },
+     {
+      "kind": "base-clock-back",
+      "frame": 327,
+      "phase": 1,
+      "detail": "0.991 → 0.024"
+     },
+     {
+      "kind": "base-back",
+      "frame": 327,
+      "phase": 1,
+      "detail": "154.4 → 86.2"
+     },
+     {
+      "kind": "road-back",
+      "frame": 327,
+      "phase": 1,
+      "detail": "+87.7 px"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 369,
+      "phase": 11,
+      "detail": "294.9 → 6.0"
+     },
+     {
+      "kind": "base-clock-back",
+      "frame": 369,
+      "phase": 11,
+      "detail": "1.377 → 0.01"
+     },
+     {
+      "kind": "base-back",
+      "frame": 369,
+      "phase": 11,
+      "detail": "153.8 → 86.4"
+     },
+     {
+      "kind": "road-back",
+      "frame": 369,
+      "phase": 11,
+      "detail": "+86.7 px"
+     },
+     {
+      "kind": "base-clock-back",
+      "frame": 384,
+      "phase": 11,
+      "detail": "0.472 → 0.005"
+     }
+    ]
+   },
+   "jitter": {
+    "frames": 206,
+    "phases": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "summary": {
+     "progress-bar-back": 11,
+     "carrier-back": 1,
+     "stars-back": 2,
+     "base-clock-back": 3,
+     "base-back": 2,
+     "road-back": 2
+    },
+    "issues": [
+     {
+      "kind": "progress-bar-back",
+      "frame": 12,
+      "phase": 2,
+      "detail": "270.9 → 3.9"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 30,
+      "phase": 3,
+      "detail": "274.5 → 0.9"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 44,
+      "phase": 4,
+      "detail": "294.3 → 35.4"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 54,
+      "phase": 5,
+      "detail": "271.5 → 3.6"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 85,
+      "phase": 6,
+      "detail": "297.0 → 6.9"
+     },
+     {
+      "kind": "carrier-back",
+      "frame": 85,
+      "phase": 6,
+      "detail": "moved -100.6 px against the route"
+     },
+     {
+      "kind": "stars-back",
+      "frame": 85,
+      "phase": 6,
+      "detail": "+22.4 px"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 112,
+      "phase": 7,
+      "detail": "295.2 → 21.3"
+     },
+     {
+      "kind": "stars-back",
+      "frame": 112,
+      "phase": 7,
+      "detail": "+98.4 px"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 124,
+      "phase": 8,
+      "detail": "289.5 → 6.9"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 138,
+      "phase": 9,
+      "detail": "273.3 → 5.1"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 156,
+      "phase": 10,
+      "detail": "294.6 → 8.7"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 172,
+      "phase": 1,
+      "detail": "296.4 → 18.6"
+     },
+     {
+      "kind": "base-clock-back",
+      "frame": 172,
+      "phase": 1,
+      "detail": "0.988 → 0.088"
+     },
+     {
+      "kind": "base-back",
+      "frame": 172,
+      "phase": 1,
+      "detail": "154.2 → 89.3"
+     },
+     {
+      "kind": "road-back",
+      "frame": 172,
+      "phase": 1,
+      "detail": "+83.3 px"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 196,
+      "phase": 11,
+      "detail": "298.8 → 46.2"
+     },
+     {
+      "kind": "base-clock-back",
+      "frame": 196,
+      "phase": 11,
+      "detail": "1.395 → 0.077"
+     },
+     {
+      "kind": "base-back",
+      "frame": 196,
+      "phase": 11,
+      "detail": "154.7 → 95.8"
+     },
+     {
+      "kind": "road-back",
+      "frame": 196,
+      "phase": 11,
+      "detail": "+75.8 px"
+     },
+     {
+      "kind": "base-clock-back",
+      "frame": 205,
+      "phase": 11,
+      "detail": "0.483 → 0.04"
+     }
+    ]
+   },
+   "gap": {
+    "frames": 743,
+    "phases": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "summary": {
+     "progress-bar-back": 11,
+     "carrier-back": 1,
+     "stars-back": 2,
+     "base-clock-back": 3,
+     "base-back": 2,
+     "road-back": 2
+    },
+    "issues": [
+     {
+      "kind": "progress-bar-back",
+      "frame": 48,
+      "phase": 2,
+      "detail": "299.4 → 4.8"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 106,
+      "phase": 3,
+      "detail": "295.5 → 0.6"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 159,
+      "phase": 4,
+      "detail": "295.2 → 1.2"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 200,
+      "phase": 5,
+      "detail": "292.5 → 0.0"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 306,
+      "phase": 6,
+      "detail": "297.3 → 0.3"
+     },
+     {
+      "kind": "carrier-back",
+      "frame": 306,
+      "phase": 6,
+      "detail": "moved -103.0 px against the route"
+     },
+     {
+      "kind": "stars-back",
+      "frame": 306,
+      "phase": 6,
+      "detail": "+24.7 px"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 400,
+      "phase": 7,
+      "detail": "296.7 → 0.0"
+     },
+     {
+      "kind": "stars-back",
+      "frame": 400,
+      "phase": 7,
+      "detail": "+98.9 px"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 453,
+      "phase": 8,
+      "detail": "294.6 → 0.3"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 506,
+      "phase": 9,
+      "detail": "294.9 → 0.3"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 571,
+      "phase": 10,
+      "detail": "297.0 → 2.1"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 630,
+      "phase": 1,
+      "detail": "297.9 → 2.1"
+     },
+     {
+      "kind": "base-clock-back",
+      "frame": 630,
+      "phase": 1,
+      "detail": "0.993 → 0.01"
+     },
+     {
+      "kind": "base-back",
+      "frame": 630,
+      "phase": 1,
+      "detail": "154.5 → 85.5"
+     },
+     {
+      "kind": "road-back",
+      "frame": 630,
+      "phase": 1,
+      "detail": "+88.7 px"
+     },
+     {
+      "kind": "progress-bar-back",
+      "frame": 712,
+      "phase": 11,
+      "detail": "297.0 → 2.4"
+     },
+     {
+      "kind": "base-clock-back",
+      "frame": 712,
+      "phase": 11,
+      "detail": "1.387 → 0.004"
+     },
+     {
+      "kind": "base-back",
+      "frame": 712,
+      "phase": 11,
+      "detail": "154.3 → 85.6"
+     },
+     {
+      "kind": "road-back",
+      "frame": 712,
+      "phase": 11,
+      "detail": "+88.4 px"
+     },
+     {
+      "kind": "base-clock-back",
+      "frame": 742,
+      "phase": 11,
+      "detail": "0.497 → 0.014"
+     }
+    ]
+   }
+  }
+ },
+ "errors": []
+}
