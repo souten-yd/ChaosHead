@@ -269,5 +269,31 @@
       1600,
       2172
     ]
+  },
+  "fortress-expedition": {
+    "category": "fortress",
+    "size": [
+      2172,
+      724
+    ],
+    "edges": [
+      0,
+      724,
+      1460,
+      2172
+    ]
+  },
+  "boss-industrial": {
+    "category": "boss",
+    "size": [
+      2172,
+      724
+    ],
+    "edges": [
+      0,
+      717,
+      1426,
+      2172
+    ]
   }
 }

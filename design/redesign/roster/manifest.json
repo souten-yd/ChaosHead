@@ -4,10 +4,10 @@
   "actualByCategory": {
     "machines": 9,
     "wildlife": 6,
-    "fortress": 6,
+    "fortress": 9,
     "hybrid": 6,
     "midboss": 8,
-    "boss": 4
+    "boss": 7
   },
   "records": [
     {
@@ -823,6 +823,132 @@
       "source": "source/midboss-guard.png",
       "sourceRect": [
         1600,
+        0,
+        2172,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "orbit-lifeline",
+      "name": "ライフライン",
+      "faction": "ally-orbit",
+      "role": "降下拠点からの大規模退避輸送",
+      "silhouette": "独立した浮上台を持つ連結式の白い三両、中央に高い格納庫",
+      "motionPlan": "連結角を変えて低空で地形に沿い、停泊時に後部を下げて格納庫への通路を開く",
+      "category": "fortress",
+      "path": "sprites/orbit-lifeline.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "ef9744d7ddfceb06b3c8ae8730e05c6795b683365690a229825676eb4305185f",
+      "source": "source/fortress-expedition.png",
+      "sourceRect": [
+        0,
+        0,
+        724,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "verdant-seedvault",
+      "name": "シードヴォルト",
+      "faction": "ally-verdant",
+      "role": "複数の生息圏を巡る苗床と診療拠点",
+      "silhouette": "苗床の半透明ドームを支える、根のような四本の歩行脚",
+      "motionPlan": "対角の二脚で地面を押し、苗床の振動を抑える。停泊後は床の支柱を地面へ下ろす",
+      "category": "fortress",
+      "path": "sprites/verdant-seedvault.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "1f264cac3ed50419065579fdc4a9d6e176ea60b3ad38866c0ba1300d27d0eb6a",
+      "source": "source/fortress-expedition.png",
+      "sourceRect": [
+        724,
+        0,
+        1460,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "prism-glassharbor",
+      "name": "グラス・ハーバー",
+      "faction": "ally-prism",
+      "role": "観測記録の保管と現地班の受け入れ",
+      "silhouette": "二つの結晶浮体の間に広い空隙を持つ青い記録庫",
+      "motionPlan": "左右の浮体を別々に傾けて旋回。受け入れ時は浮体を広げ、中央に受け渡し床を展開する",
+      "category": "fortress",
+      "path": "sprites/prism-glassharbor.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "58e11849e94f6a0652e6bbb68aec16aebf8abe852c5345664cb06b782650b671",
+      "source": "source/fortress-expedition.png",
+      "sourceRect": [
+        1460,
+        0,
+        2172,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "iron-kilncolossus",
+      "name": "キルン・コロッサス",
+      "faction": "enemy-iron",
+      "role": "大ボス・旧製鋼区画を封鎖する大型工廠機",
+      "silhouette": "横に広い炉体、前方に張り出す回転胴、低い分節支持脚",
+      "motionPlan": "炉体が沈んでから回転胴を傾ける。作動中は側脚で踏ん張り、停止時に排熱板が開く",
+      "category": "boss",
+      "path": "sprites/iron-kilncolossus.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "220edd916fc1b83d74f140d47696d4ff054673c2bf4061e51fc0428207cf9a2a",
+      "source": "source/boss-industrial.png",
+      "sourceRect": [
+        0,
+        0,
+        717,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "human-meridianring",
+      "name": "メリディアン・リング",
+      "faction": "human-enemy",
+      "role": "大ボス・地上重力試験の移動実験機",
+      "silhouette": "履帯台の上に直立した大きな中空環と偏った操縦室",
+      "motionPlan": "制動してから内環が回り始める。環を傾けて構え、試験動作後は補助駆動へ切り替えて後退",
+      "category": "boss",
+      "path": "sprites/human-meridianring.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "498e52b809823d37677d236c514bec36df122734fb49f1a519d6134b4895aaff",
+      "source": "source/boss-industrial.png",
+      "sourceRect": [
+        717,
+        0,
+        1426,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "hybrid-bonecage",
+      "name": "ボーン・ケージ",
+      "faction": "hybrid",
+      "role": "大ボス・旧培養区の外殻守備体",
+      "silhouette": "逆関節の長い脚が、半透明の器官を抱えた開放フレームを支える",
+      "motionPlan": "脚ごとに高さを変えて地面をまたぐ。胴を下げ、器官の周りに外側の支持材を閉じて守る",
+      "category": "boss",
+      "path": "sprites/hybrid-bonecage.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "9d2eca3c0c9cc68217180a09f1ed47b7a513288205c1c4f11e60e952149cd1cb",
+      "source": "source/boss-industrial.png",
+      "sourceRect": [
+        1426,
         0,
         2172,
         724
