@@ -1,0 +1,2002 @@
+[
+  {
+    "side": "ally",
+    "id": 0,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/00.rgb",
+    "sha256": "37622660c070a762d313af262ba0c9a770d597389bf96a4957b88421de364e40"
+  },
+  {
+    "side": "ally",
+    "id": 1,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/01.rgb",
+    "sha256": "6e0d5ef0be0b52bbc007b013dab5611d523e865446db62d08d4622ee3ba8e040"
+  },
+  {
+    "side": "ally",
+    "id": 2,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/02.rgb",
+    "sha256": "c7f72ac56d91dabf0803d53ef562e3fd117cb77b49a0260e95ec5ae05cbc5265"
+  },
+  {
+    "side": "ally",
+    "id": 3,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/03.rgb",
+    "sha256": "88da862ada6a9b0528406ccb4aaff2ef2646473c9b2a4a61331ffb92e41ecd45"
+  },
+  {
+    "side": "ally",
+    "id": 4,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/04.rgb",
+    "sha256": "29ff8dc4951895780a183d919475dd5f762ed9e1d2b97239b3d5c5990492f4fc"
+  },
+  {
+    "side": "ally",
+    "id": 5,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/05.rgb",
+    "sha256": "f8c85a8f4140e09733f0fe960deb26a82b723a5c64c581e5fb9617a6e091b334"
+  },
+  {
+    "side": "ally",
+    "id": 6,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/06.rgb",
+    "sha256": "cf27a7f3f8e418f191fc102a567db90ea4e17a9af57ffd661cf1d8cbfebff802"
+  },
+  {
+    "side": "ally",
+    "id": 7,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/07.rgb",
+    "sha256": "951e39cb489ed8957504a0006ff72e4017fffe80a0809959adfc2ee4cf7c1893"
+  },
+  {
+    "side": "ally",
+    "id": 8,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/08.rgb",
+    "sha256": "6c367eb2886fedf12e915809ea99fed2e097467565c1c9ca2d9f7d05e141361d"
+  },
+  {
+    "side": "ally",
+    "id": 9,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/09.rgb",
+    "sha256": "bb86496400758be366a0e1b16ffc26703da84f6adbf9b6c046aa54d979175e53"
+  },
+  {
+    "side": "ally",
+    "id": 10,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/10.rgb",
+    "sha256": "7b73174f5bf8adc4e37e657a1b5d7696bae9abaf4a180f0680414b53e08e4a81"
+  },
+  {
+    "side": "ally",
+    "id": 11,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/11.rgb",
+    "sha256": "bde3a18231320432a49ea40eb2716e380bf206856aaea5043c84337475d03ea5"
+  },
+  {
+    "side": "ally",
+    "id": 12,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/12.rgb",
+    "sha256": "f9b624847c876e0ad266f6b5fc85a6c8844a36c34efeda18ad44b79ff5cdd8ab"
+  },
+  {
+    "side": "ally",
+    "id": 13,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/13.rgb",
+    "sha256": "21833efdb9e51b2c443311f3a62509aeb48ab45581c4e6e5a47c072539cdd151"
+  },
+  {
+    "side": "ally",
+    "id": 14,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/14.rgb",
+    "sha256": "d9a02722ce3e94c4213d2bdc5edaed23f4b708da90abba2af3fef7e36b4213f5"
+  },
+  {
+    "side": "ally",
+    "id": 15,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/15.rgb",
+    "sha256": "cd0bc60a3f6cc421ad3b934b7deac9bfd5b506208ccbbeca2b6d0ee1540a2e92"
+  },
+  {
+    "side": "ally",
+    "id": 16,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/16.rgb",
+    "sha256": "3604c8fb99dcdd9d62a4d228fde13fe8fc09a8c0d58eb8f60b1c6a7da6a67578"
+  },
+  {
+    "side": "ally",
+    "id": 17,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/17.rgb",
+    "sha256": "5772bd77198e15ceaf84fe6d7833ffc9afd48b7c8179ba7bebd5111b1d2312bc"
+  },
+  {
+    "side": "ally",
+    "id": 18,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/18.rgb",
+    "sha256": "211cfb01283e1c7896e0cb66109da96268886a3936a11dca59ad489713ad368d"
+  },
+  {
+    "side": "ally",
+    "id": 19,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/19.rgb",
+    "sha256": "7557563df638dc4345986b7fedc8e2182a52cdc13faec5c605adf96239f307e1"
+  },
+  {
+    "side": "ally",
+    "id": 20,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/20.rgb",
+    "sha256": "c942a14a0f1c5b75431a8511cfd3feab5622449db549732787a47dc53db82254"
+  },
+  {
+    "side": "ally",
+    "id": 21,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/21.rgb",
+    "sha256": "dfb6613af8b1ce83822d87c2d1271205c8c9a3f392316cd80f363a6796fd37f3"
+  },
+  {
+    "side": "ally",
+    "id": 22,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/22.rgb",
+    "sha256": "27cb036267183a52deb8d3af40b8c231ea37ed26f67dee06b19d4093d9b81e5e"
+  },
+  {
+    "side": "ally",
+    "id": 23,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/23.rgb",
+    "sha256": "91351292ea9ff0101780c73717537ff0946b978c4887a718b8d944512170131d"
+  },
+  {
+    "side": "ally",
+    "id": 24,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/24.rgb",
+    "sha256": "17a25ef6dcbacb20a238178da9244b35e92b5a7e3ebd618a4346d80ed7558e1a"
+  },
+  {
+    "side": "ally",
+    "id": 25,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/25.rgb",
+    "sha256": "86b6534ac777ec780efc4f3a55795a2ce906793ae68c9a40e079eba009f7e2bf"
+  },
+  {
+    "side": "ally",
+    "id": 26,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/26.rgb",
+    "sha256": "3faa0ed50cbc4ccab1cdb865e51548767c4d8276d705eeefb1db42d33e8d07b4"
+  },
+  {
+    "side": "ally",
+    "id": 27,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/27.rgb",
+    "sha256": "211e60d15fe542506f6e9a5be01dbade55ffb06e0a040c19e9243dd0130470d3"
+  },
+  {
+    "side": "ally",
+    "id": 28,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/28.rgb",
+    "sha256": "8cdf3c8e3f347dab94ef0dce3960879b405ab7a3a936ff8ff36d47dbaceb2ece"
+  },
+  {
+    "side": "ally",
+    "id": 29,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/29.rgb",
+    "sha256": "05ccba40c2c95f53b6975aa76785b2fd7cfffc9d907b359fa34f4500b6567f14"
+  },
+  {
+    "side": "ally",
+    "id": 30,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/30.rgb",
+    "sha256": "28ed6c71213c3b727fb23d017f49a6be3909f0105bede086fed9b5fd27230195"
+  },
+  {
+    "side": "ally",
+    "id": 31,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/31.rgb",
+    "sha256": "9de7ced934f915e3bf3adc04336dd47c855ce5a634245f250cd7805392f42857"
+  },
+  {
+    "side": "ally",
+    "id": 32,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/32.rgb",
+    "sha256": "637c7e51b045ff93ae7148b385ba9a163999be3d661d7ebc692c4dc329f38fa3"
+  },
+  {
+    "side": "ally",
+    "id": 33,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/33.rgb",
+    "sha256": "b141e349dc41b057e299f0079f99ebe633bc5c70d2c75c457eab18d88adae32c"
+  },
+  {
+    "side": "ally",
+    "id": 34,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/34.rgb",
+    "sha256": "ef47dd345d0c1598a199d244e75582f91de9b95ca632e6b4d7a3e270fce3d611"
+  },
+  {
+    "side": "ally",
+    "id": 35,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/35.rgb",
+    "sha256": "49ea5e6a345f3cd81a6761300adafc394ab8438571cc2530c34044ebeebdeb37"
+  },
+  {
+    "side": "ally",
+    "id": 36,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/36.rgb",
+    "sha256": "6d131d1967b95cac751c5e728adaa1ff3bdf45570fcd520ef4062b46e64354d5"
+  },
+  {
+    "side": "ally",
+    "id": 37,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/37.rgb",
+    "sha256": "5c96c283a35b343a794aa7a13f6ac345b01d20f5a7f5763668819d96aace68ad"
+  },
+  {
+    "side": "ally",
+    "id": 38,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/38.rgb",
+    "sha256": "94010ebd8d260ed441ee2ef0fe5bf568a57d883ad5927c2c2492fd1e85b21ad6"
+  },
+  {
+    "side": "ally",
+    "id": 39,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/39.rgb",
+    "sha256": "29179d8b98d9fcdb1be3af71d916e11b89893db746b4429ebad716db2a72a25b"
+  },
+  {
+    "side": "ally",
+    "id": 40,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/40.rgb",
+    "sha256": "9c7ae74bd10737550760cf6f9d3bd7556a8885cf31374d157850c232e4feccb3"
+  },
+  {
+    "side": "ally",
+    "id": 41,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/41.rgb",
+    "sha256": "470182d2e25de88e19eef24a10814381a04a7389e4695396ff237a503769c9aa"
+  },
+  {
+    "side": "ally",
+    "id": 42,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/42.rgb",
+    "sha256": "e18b6c2c52da6687079a277cf488ff6ae16c0d2bf4a40f56194004a7b4bff6ee"
+  },
+  {
+    "side": "ally",
+    "id": 43,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/43.rgb",
+    "sha256": "d0716a084d820353dd3fd4d90dd90b836bfef15b4da09a60a0974da5b42353bc"
+  },
+  {
+    "side": "ally",
+    "id": 44,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/44.rgb",
+    "sha256": "6404f61938dd2e6c09fc87845ab84adbf81c6279a8f9e7d2553fb9a7cd6a26b0"
+  },
+  {
+    "side": "ally",
+    "id": 45,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/45.rgb",
+    "sha256": "a6fa4bd3a4a700c5f733def84be889f0b3b69b0be24971e93e7d0d63d186fce3"
+  },
+  {
+    "side": "ally",
+    "id": 46,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/46.rgb",
+    "sha256": "bedc67a08c1945e01838d8410f68e72a7eeac86d7312450d1bbb950da82452d9"
+  },
+  {
+    "side": "ally",
+    "id": 47,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/47.rgb",
+    "sha256": "367538f7a36c320a0c14c943f568d0a69167ff40e5f24a68b3ca910b19c154ba"
+  },
+  {
+    "side": "ally",
+    "id": 48,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/48.rgb",
+    "sha256": "0bc91c2fcafe583ad5417b0744c7d3f7dbcfe0bf188bbbe0ade9dbb924e15d9d"
+  },
+  {
+    "side": "ally",
+    "id": 49,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/49.rgb",
+    "sha256": "f18f1fc8303560108a93e6e2cb766b0e095f500d17181abd50de9265c9efa681"
+  },
+  {
+    "side": "ally",
+    "id": 50,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/50.rgb",
+    "sha256": "fccfdd4d48e770363b3bf8f85b7716485a560f67aaf22a0051d82a34ca80c1c5"
+  },
+  {
+    "side": "ally",
+    "id": 51,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/51.rgb",
+    "sha256": "b1d48a8175219cc99968368a2c33f569bf7372456ab8e52f40da1013e9258403"
+  },
+  {
+    "side": "ally",
+    "id": 52,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/52.rgb",
+    "sha256": "b3318b262b9afcefd0447e536692af68a3a99177652e86bd61518f91230de677"
+  },
+  {
+    "side": "ally",
+    "id": 53,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/53.rgb",
+    "sha256": "981e4d5ebcd66ffe0b8f636cb9367914c48fa34b8e0908ca0ed9e13281208404"
+  },
+  {
+    "side": "ally",
+    "id": 54,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/54.rgb",
+    "sha256": "925eac9efe2b341aae2177734bf455c51530f204687b352ff5374ccf459dad88"
+  },
+  {
+    "side": "ally",
+    "id": 55,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/55.rgb",
+    "sha256": "dad9535cca0616d2a40a344016d9f9821a44a120ad1ea876db431683720b65f4"
+  },
+  {
+    "side": "ally",
+    "id": 56,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/56.rgb",
+    "sha256": "f202c539fe113a423f3435b5b7b99227cd85f30badf6da08b801544f3555db83"
+  },
+  {
+    "side": "ally",
+    "id": 57,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/57.rgb",
+    "sha256": "afa4b69c7c56947cddcd422dc3c9dc9e5878a14d3101bdc2d9c906c982bb369d"
+  },
+  {
+    "side": "ally",
+    "id": 58,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/58.rgb",
+    "sha256": "7f9130bd12b3b9d8aab0216adc4cccab075ecb041489edf79ef387ed56384acf"
+  },
+  {
+    "side": "ally",
+    "id": 59,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/59.rgb",
+    "sha256": "4424e65d40cd3c974b488fe7dfc146622f9a0818653641d51630d3a7311665e9"
+  },
+  {
+    "side": "ally",
+    "id": 60,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/60.rgb",
+    "sha256": "bd2d2f423110342133f95d2f384eb7d471f5157260bf7802cc6db9397b8e6aed"
+  },
+  {
+    "side": "ally",
+    "id": 61,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/61.rgb",
+    "sha256": "aff127e80df6ed5fcd2295ae3958f5c5cff101831616a2ca426112caa4be1370"
+  },
+  {
+    "side": "ally",
+    "id": 62,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/62.rgb",
+    "sha256": "7440ea1b0bcee621d17be3eb3f6d742376708f4c06cfc2260a95d4e5aa988711"
+  },
+  {
+    "side": "ally",
+    "id": 63,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/63.rgb",
+    "sha256": "8d253247389fe9750509a4d2c6ee22538d6ffc5203d22b767e8314eade4eb0fe"
+  },
+  {
+    "side": "ally",
+    "id": 64,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/64.rgb",
+    "sha256": "26e7604fe8e027a31f36bfefa13a0ab3dc92ea1c911503a0519075550fccd7b6"
+  },
+  {
+    "side": "ally",
+    "id": 65,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/65.rgb",
+    "sha256": "4395b3225b65350ca92a3b0e662dbc932fc2771e2ccee540731b620171d58335"
+  },
+  {
+    "side": "ally",
+    "id": 66,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/66.rgb",
+    "sha256": "f57386a61a9cc7b235c7a84fed3ae231782f0c15a23786c7b8b8de07f291d8b7"
+  },
+  {
+    "side": "ally",
+    "id": 67,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/67.rgb",
+    "sha256": "e5f5a89cc9d7caf3895e945dcdcef48041c2b042e698d779560371649c0bcbbe"
+  },
+  {
+    "side": "ally",
+    "id": 68,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/68.rgb",
+    "sha256": "1b164b3ec2666fd88618066b680e54b15e7163905037d494e0eb498b1ccd43a9"
+  },
+  {
+    "side": "ally",
+    "id": 69,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/69.rgb",
+    "sha256": "e0bf7891567d02714a00aa929a10ccae971bdec209647a318dce98d89461d51b"
+  },
+  {
+    "side": "ally",
+    "id": 70,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/70.rgb",
+    "sha256": "c9799bc7fde56899cf4e5edabda2ccbb107d853894d1bb4d6e86b7eec689034b"
+  },
+  {
+    "side": "ally",
+    "id": 71,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/71.rgb",
+    "sha256": "c9db2e084378934d9dfd6adf39ab5689ae32380eaf8ffb94444397cb8e50e98e"
+  },
+  {
+    "side": "ally",
+    "id": 72,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/72.rgb",
+    "sha256": "cebeae706a4df1df36d693547a7a4123b6df1470dc454dacd2bb1433569db95f"
+  },
+  {
+    "side": "ally",
+    "id": 73,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/73.rgb",
+    "sha256": "9c822452a2f57c7d9120c690911458ea5162628e379a5490f852200601df742a"
+  },
+  {
+    "side": "ally",
+    "id": 74,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/74.rgb",
+    "sha256": "6e24d6c3d5c406f01086defe822356f862d87c40808236445e43b0133427d174"
+  },
+  {
+    "side": "ally",
+    "id": 75,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/75.rgb",
+    "sha256": "5c294b57734ae3b4204e15474685abe151dbacfd4a1b106616bb9de4dd667500"
+  },
+  {
+    "side": "ally",
+    "id": 76,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/76.rgb",
+    "sha256": "8ba8b009127cf67caa7a607e6187ad3eed4b90ace1aeb3f313305298b83f1a7e"
+  },
+  {
+    "side": "ally",
+    "id": 77,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/77.rgb",
+    "sha256": "7a0df840512116fc5a55ce5054d28c7222c70442d179c5862ae5dfb33d6d9b52"
+  },
+  {
+    "side": "ally",
+    "id": 78,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/78.rgb",
+    "sha256": "d56b15ca00431ac0d29a4119cc8db2dd55bd70173569870ec3c6c6b877377805"
+  },
+  {
+    "side": "ally",
+    "id": 79,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/79.rgb",
+    "sha256": "1e5e3876483744ed645bb371e6da39bc851557361a756d89e8cdf946b75d2bec"
+  },
+  {
+    "side": "ally",
+    "id": 80,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/80.rgb",
+    "sha256": "7056753159c4d48ef368c651668430827e716573d219198a663698241a61a1a5"
+  },
+  {
+    "side": "ally",
+    "id": 81,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/81.rgb",
+    "sha256": "823b20c92fabc6b0e9ce91da877b557c927f30989d8f8c188537ecb696afb88f"
+  },
+  {
+    "side": "ally",
+    "id": 82,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/82.rgb",
+    "sha256": "9fd2f22bae4dca24f40d345d27af6a1aaf787d09cc5c662637c0e69b32bf6633"
+  },
+  {
+    "side": "ally",
+    "id": 83,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/83.rgb",
+    "sha256": "ebbac7369d120d1e2301024b3365a50a0cb4b0fb974281983f02479d8e6d4f3f"
+  },
+  {
+    "side": "ally",
+    "id": 84,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/84.rgb",
+    "sha256": "2a3a96f67ec306d287f1d3d10d39c925945dd645f607c5c4f4cedd3deb9021cc"
+  },
+  {
+    "side": "ally",
+    "id": 85,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/85.rgb",
+    "sha256": "68bb892e075416abbec89b08517f888a327946069b313de0e491b00a1a9fd43b"
+  },
+  {
+    "side": "ally",
+    "id": 86,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/86.rgb",
+    "sha256": "f2430bc8e37b2ad7e1e825690a36a8ad817a503c4336dbba0a7d689354d4266f"
+  },
+  {
+    "side": "ally",
+    "id": 87,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/87.rgb",
+    "sha256": "3b7d635a7b3fc48e25878eb4c5e0134ed90e7165dce0bc95a67b90b223c22370"
+  },
+  {
+    "side": "ally",
+    "id": 88,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/88.rgb",
+    "sha256": "a9ff0a801161422f8ef4402e7fd018451e19b793242bcb4eb5d2c9d66498553d"
+  },
+  {
+    "side": "ally",
+    "id": 89,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/89.rgb",
+    "sha256": "efb924dc452f2765f77e36b3089273f5d8475154e4d6d43f02c817be50aa3b42"
+  },
+  {
+    "side": "ally",
+    "id": 90,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/90.rgb",
+    "sha256": "5126babc29824b72cde6a70708e7d819e65fa38a1db9120f7ed668e443445dfc"
+  },
+  {
+    "side": "ally",
+    "id": 91,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/91.rgb",
+    "sha256": "b1769031cf3ee0cbdfa96ce76beb0f1cfe50eac9ae119a1e918b812708b9444c"
+  },
+  {
+    "side": "ally",
+    "id": 92,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/92.rgb",
+    "sha256": "131407ecb74fd73367c0bd48d7d97170de85c832a1bdc449786df5380f2e051f"
+  },
+  {
+    "side": "ally",
+    "id": 93,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/93.rgb",
+    "sha256": "8b0e12527c826d9cab14c14ce25af0c9772779eed9062568593402bd1ff54a94"
+  },
+  {
+    "side": "ally",
+    "id": 94,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/94.rgb",
+    "sha256": "d9853a0e6b409b8d80f6a6d0452c8d9015535b3c0ff902c17e5707e19e70ba1d"
+  },
+  {
+    "side": "ally",
+    "id": 95,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/95.rgb",
+    "sha256": "4d0166c69f91d8344ac26f715f3ae10a73c141a4374df06152c1dd3806a0183f"
+  },
+  {
+    "side": "ally",
+    "id": 96,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/96.rgb",
+    "sha256": "59e8c855502b14fb0aab2c70331ad0ecbd42c08afcb16e65b188e8ded72ddacc"
+  },
+  {
+    "side": "ally",
+    "id": 97,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/97.rgb",
+    "sha256": "d6f22d51fd3efa7d662f50585ce3911a82905852b74fb830a00385e4257969f4"
+  },
+  {
+    "side": "ally",
+    "id": 98,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/98.rgb",
+    "sha256": "0f0dedc5566f5ccb562f2cfd0be49ac4e8b007c6164b78bc058fa98711fe982d"
+  },
+  {
+    "side": "ally",
+    "id": 99,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/ally/99.rgb",
+    "sha256": "ea3621654cd396a623eb0621e76584135fd713730ba7843a6ebcd8d5ca0c9403"
+  },
+  {
+    "side": "enemy",
+    "id": 0,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/00.rgb",
+    "sha256": "5e60812572ea9c8469f477f5055496706a72f6251b05a5f28838766396a0b6a4"
+  },
+  {
+    "side": "enemy",
+    "id": 1,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/01.rgb",
+    "sha256": "187eac157388c57b8c39ebf05fd6866ac5b8ccfa9bcd607bade14f1d28ea5a45"
+  },
+  {
+    "side": "enemy",
+    "id": 2,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/02.rgb",
+    "sha256": "46343e133cbf1a75ffc3744b33a27be9fa65906ed13d05bb496f4fb102226ec6"
+  },
+  {
+    "side": "enemy",
+    "id": 3,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/03.rgb",
+    "sha256": "c1b07db7648ecc8988242cdffea98325f0b43176f91b6cc833753a8aa642f139"
+  },
+  {
+    "side": "enemy",
+    "id": 4,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/04.rgb",
+    "sha256": "b0441bbe4aafc51c8443f0c4f8639bee6991ac2c97841aaabdb8be4366b34bcf"
+  },
+  {
+    "side": "enemy",
+    "id": 5,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/05.rgb",
+    "sha256": "46f47904d4258db4593462b3b2711fc716667b8a08481087f8b2d05d50494815"
+  },
+  {
+    "side": "enemy",
+    "id": 6,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/06.rgb",
+    "sha256": "57c86ecd16d6cea7d353891d29a67bcb57f6113a2d06220c664a8d7a465c0f7d"
+  },
+  {
+    "side": "enemy",
+    "id": 7,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/07.rgb",
+    "sha256": "97b84b0ece714dd8b0c7e274acbea26a5bccecabc190ba422f4cbe31b5867383"
+  },
+  {
+    "side": "enemy",
+    "id": 8,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/08.rgb",
+    "sha256": "b43ed56c3ab6613d49bba8ce30a0ef897ce35189162ca991f93ded45cdbca4c1"
+  },
+  {
+    "side": "enemy",
+    "id": 9,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/09.rgb",
+    "sha256": "d04a57e7a3f3bbedf4624a63e47920526157a2673a1fc0cc44cfb33fdbd4d818"
+  },
+  {
+    "side": "enemy",
+    "id": 10,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/10.rgb",
+    "sha256": "efa9dc5181a1e74781dbcb73ac13155dc9eb39ad3a61f2a14abc000d135b6299"
+  },
+  {
+    "side": "enemy",
+    "id": 11,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/11.rgb",
+    "sha256": "c31a0fd6ebfc92382d175c7204b853a17dbda21c925917e575f8ddaed3e596f4"
+  },
+  {
+    "side": "enemy",
+    "id": 12,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/12.rgb",
+    "sha256": "2372de25502ef1d66c6c9bed19b720f5e8c421bdd0c702275400533b2be06f18"
+  },
+  {
+    "side": "enemy",
+    "id": 13,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/13.rgb",
+    "sha256": "79725a381e07b72f7af2ade89004fa4b97f66db958c2de8f33a576ee665f8844"
+  },
+  {
+    "side": "enemy",
+    "id": 14,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/14.rgb",
+    "sha256": "60383d9822783ca0227edc04441c174dfd1383e65d6e1fdaba459fa272699f2a"
+  },
+  {
+    "side": "enemy",
+    "id": 15,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/15.rgb",
+    "sha256": "0ba15e95c91ad9ce14cc2b2e85d911996fcbc443cafe030f0364525d8b2c7a20"
+  },
+  {
+    "side": "enemy",
+    "id": 16,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/16.rgb",
+    "sha256": "a2eb6b325d0d2fa18cfb7745aa49044c89f4d70ea002414b756aec6dd09b6aaa"
+  },
+  {
+    "side": "enemy",
+    "id": 17,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/17.rgb",
+    "sha256": "62d67c7cf63b7a454eeafb38577901843c5e60334c6d56cc693e3fde68685b6e"
+  },
+  {
+    "side": "enemy",
+    "id": 18,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/18.rgb",
+    "sha256": "74406f3c5d77fff55e0f6652a552d0283de584ec4c4ffc590025b30184dbcc9c"
+  },
+  {
+    "side": "enemy",
+    "id": 19,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/19.rgb",
+    "sha256": "f06960ec11134ab933b8c019eeb194270043a1510a6515b749202b267731ad92"
+  },
+  {
+    "side": "enemy",
+    "id": 20,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/20.rgb",
+    "sha256": "d1819efbea7161c100cab1cf0ce1bc4c4e507bb1d9173e51b13c619d23b4d7f8"
+  },
+  {
+    "side": "enemy",
+    "id": 21,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/21.rgb",
+    "sha256": "ceb75f698b758a208912099e577d0cc0536ed0cc4a99a83cd207de15db51dbe9"
+  },
+  {
+    "side": "enemy",
+    "id": 22,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/22.rgb",
+    "sha256": "dcc6a2f0a64aa5d8f4a332892eb49b0c0a58b4abe470f88d128b7f280f35d7db"
+  },
+  {
+    "side": "enemy",
+    "id": 23,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/23.rgb",
+    "sha256": "db145ba964965753cf62237c19c5124c98d83a6b330e72f79fd088fb2d0d83e7"
+  },
+  {
+    "side": "enemy",
+    "id": 24,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/24.rgb",
+    "sha256": "5d08cf1552a7e943f2462d08828ab42a931375bb850d81d55d4d8531af0f2cf9"
+  },
+  {
+    "side": "enemy",
+    "id": 25,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/25.rgb",
+    "sha256": "a4363bdce91f74ec01f601bc99eba612736348a50d9b4d7d64f50a45babe0821"
+  },
+  {
+    "side": "enemy",
+    "id": 26,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/26.rgb",
+    "sha256": "0ef4581d7486f54222483350dc166e877320188f4a48a25f66098f98b691bfd9"
+  },
+  {
+    "side": "enemy",
+    "id": 27,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/27.rgb",
+    "sha256": "dbc9dd95822cad723208bae77f48aad8d9837e2cf359595cd6094377c834d9a4"
+  },
+  {
+    "side": "enemy",
+    "id": 28,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/28.rgb",
+    "sha256": "720b0ec9e7cd2fec09b0c0c5600bcc091cc7dfd6e046c6dceecea14f6310952a"
+  },
+  {
+    "side": "enemy",
+    "id": 29,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/29.rgb",
+    "sha256": "a79b35debb38adb827f8d88bdab2301baeac8e6c4f0cc7b9cd20ec4fe880d7d6"
+  },
+  {
+    "side": "enemy",
+    "id": 30,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/30.rgb",
+    "sha256": "bcc928154cadbeaf9e7e07c3bb4b3f914fd02f27cbf5b66bbdd0a85b12abf0e5"
+  },
+  {
+    "side": "enemy",
+    "id": 31,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/31.rgb",
+    "sha256": "c950412249e7f8cd70cec9f545bd26437042c5d7fb58ed1d1e96965115a0a9c1"
+  },
+  {
+    "side": "enemy",
+    "id": 32,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/32.rgb",
+    "sha256": "cff0b440885a549799726d85a66c61637942a5eba86a165f34e0a510264b57e9"
+  },
+  {
+    "side": "enemy",
+    "id": 33,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/33.rgb",
+    "sha256": "515b8cf2ebae688e94f92e7a5d4f95b37882e40726202cfbd1f70b70347a7a55"
+  },
+  {
+    "side": "enemy",
+    "id": 34,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/34.rgb",
+    "sha256": "8f36d6c8d74a83d9ae991897a27e5f36d5c326c956c694aa7ef09c50622097c8"
+  },
+  {
+    "side": "enemy",
+    "id": 35,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/35.rgb",
+    "sha256": "e50d0aec7eb4ebb4c7c432d674292b0dec3c621a852f4b0b648c0ffe150b591b"
+  },
+  {
+    "side": "enemy",
+    "id": 36,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/36.rgb",
+    "sha256": "566448e5813645f9e77a32b3965c77bb5dab1c937e582683cfc7e24e54fe6159"
+  },
+  {
+    "side": "enemy",
+    "id": 37,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/37.rgb",
+    "sha256": "0a0d7b5613f2bc07152a28ecc8a71d2f3d23cf63938d1bb150f379943018df16"
+  },
+  {
+    "side": "enemy",
+    "id": 38,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/38.rgb",
+    "sha256": "450a9a02d166d8561430e49325128e15811cf4a154bafc67033a28de2feecf68"
+  },
+  {
+    "side": "enemy",
+    "id": 39,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/39.rgb",
+    "sha256": "3e72e5da840476d4981a95f1840ad7a951447009a7935140beb5f957e3e25f1f"
+  },
+  {
+    "side": "enemy",
+    "id": 40,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/40.rgb",
+    "sha256": "831f36956a3487312ee89bd6021799274f0ad0a939bf6775e5c72c9b26275f46"
+  },
+  {
+    "side": "enemy",
+    "id": 41,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/41.rgb",
+    "sha256": "fb26c8b48b17d739dc47adc7c62131ce1c77c6276a542de89871edb30636600f"
+  },
+  {
+    "side": "enemy",
+    "id": 42,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/42.rgb",
+    "sha256": "3006f8e69d71bf62dc3ecd4fd99dbb15fa11adef7cb9939c3abfb9992de18367"
+  },
+  {
+    "side": "enemy",
+    "id": 43,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/43.rgb",
+    "sha256": "b7de9187549d774ae38cf5205306bc0be0e49e8fc96e1c7ed32a8973b73134ca"
+  },
+  {
+    "side": "enemy",
+    "id": 44,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/44.rgb",
+    "sha256": "991c24525315c0d3b22125cf4ddc8635e8005d17b7052a05ae422dab28593e5f"
+  },
+  {
+    "side": "enemy",
+    "id": 45,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/45.rgb",
+    "sha256": "11dd4a7890256be228d63bd2671b44d2bd547b3b56dd71b1898def3817a14c57"
+  },
+  {
+    "side": "enemy",
+    "id": 46,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/46.rgb",
+    "sha256": "6e427b26c5ec9a7a0854f5479f1ee42ea643d42d0c4ca32a207223e76c4f0d45"
+  },
+  {
+    "side": "enemy",
+    "id": 47,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/47.rgb",
+    "sha256": "60863a8334cde1cec5e5af4ab8dc8b3eba0c2cabcfedf043991e9f818d9d2473"
+  },
+  {
+    "side": "enemy",
+    "id": 48,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/48.rgb",
+    "sha256": "bc0083f32456c500d19138659f36b3a29e7d863b5f54e87cbbb14377704d8b07"
+  },
+  {
+    "side": "enemy",
+    "id": 49,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/49.rgb",
+    "sha256": "0618dc873207bc3d4108c017038528da8d5cf1b006d69b3590cadd8e5f7ef76b"
+  },
+  {
+    "side": "enemy",
+    "id": 50,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/50.rgb",
+    "sha256": "7d3db74e2c7e8008fbb0f31a0e6d157055db09a21d1cf25ef162f320204d8311"
+  },
+  {
+    "side": "enemy",
+    "id": 51,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/51.rgb",
+    "sha256": "1257b7c2bbe5e6a3f1ec0271d06b9cd49797c8ba682b7fcbf53bee054db678dc"
+  },
+  {
+    "side": "enemy",
+    "id": 52,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/52.rgb",
+    "sha256": "9929d12c4c619fecb73f47054604c62a4beabadd7de27311c828701552ecd09f"
+  },
+  {
+    "side": "enemy",
+    "id": 53,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/53.rgb",
+    "sha256": "15f3a6b5cffef13f2fa91c2f99202cdaabfc316dda65102b659cf230ef75588b"
+  },
+  {
+    "side": "enemy",
+    "id": 54,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/54.rgb",
+    "sha256": "1e1d29fbd3d5c5dcdae3c2d16676941c049089f4e20f1a21c8571a966e71c6cc"
+  },
+  {
+    "side": "enemy",
+    "id": 55,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/55.rgb",
+    "sha256": "46b495a122c2572e0762843ba96e34a12cf46c658b9000a4ac9ce2f175d9c215"
+  },
+  {
+    "side": "enemy",
+    "id": 56,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/56.rgb",
+    "sha256": "f3ef072e61fcfe046b663c1c61ddbae1f31e2c24b167d48bfb52fa88692ea4df"
+  },
+  {
+    "side": "enemy",
+    "id": 57,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/57.rgb",
+    "sha256": "1f2cad35ca9d01e1a516bd42286911eacb480d19424aaf13dc94bb1068efef76"
+  },
+  {
+    "side": "enemy",
+    "id": 58,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/58.rgb",
+    "sha256": "523f0d2745295afc738306e29c0fe88706cc1926b9b31bb197d6765f47ca91a0"
+  },
+  {
+    "side": "enemy",
+    "id": 59,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/59.rgb",
+    "sha256": "1545f69c3fbd23a43746696870d6c972cf6d0f85fbccc86a7c9c844eb6f1162a"
+  },
+  {
+    "side": "enemy",
+    "id": 60,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/60.rgb",
+    "sha256": "a3941608777d7677a14b7993fb28fa030471adce0d132bfd94229b5ea5120895"
+  },
+  {
+    "side": "enemy",
+    "id": 61,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/61.rgb",
+    "sha256": "02bb01929a36a8a39a1b4dabe16568bdc03b9d3df4a315859a3c82f00b9414f9"
+  },
+  {
+    "side": "enemy",
+    "id": 62,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/62.rgb",
+    "sha256": "333c5d1785e27245d3e67e5543a9e4ef5690ff8db7eb0c9fdc597359f4fe3958"
+  },
+  {
+    "side": "enemy",
+    "id": 63,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/63.rgb",
+    "sha256": "b901d94f4dbf2a45cc1f20751798b7c7a79d6916ff16f5bd0350358116614920"
+  },
+  {
+    "side": "enemy",
+    "id": 64,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/64.rgb",
+    "sha256": "9c0ec6313c3a4ab2fbcaceb24f4a4e90cdd50f997ec3e22c14fcf673c32aa372"
+  },
+  {
+    "side": "enemy",
+    "id": 65,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/65.rgb",
+    "sha256": "b075cf7f44af2223664834c5440bc3cdfb01c9a4541f964244365dccb1ab8dde"
+  },
+  {
+    "side": "enemy",
+    "id": 66,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/66.rgb",
+    "sha256": "ad2c29672c51da8386acbaf8deb090ad4edbdb4f2d80e661001d92e739e5165a"
+  },
+  {
+    "side": "enemy",
+    "id": 67,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/67.rgb",
+    "sha256": "90f0bec5ad2cdbebb61426ec7aeaf9d024091b0313cf5b8626e2b2f7dd93a466"
+  },
+  {
+    "side": "enemy",
+    "id": 68,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/68.rgb",
+    "sha256": "4e2cc6398993d667569baaeb0c45b4058b479b2119684aa6ee0bf7418dce23bd"
+  },
+  {
+    "side": "enemy",
+    "id": 69,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/69.rgb",
+    "sha256": "d5ee008262b09a8ffbbbc1840365c410daabc75145f0f31bc4698a47f88f096a"
+  },
+  {
+    "side": "enemy",
+    "id": 70,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/70.rgb",
+    "sha256": "948d47629fa44b61457b415fdfdb04bfc042c217bc5e6fbbb7aa6c8d65dc7235"
+  },
+  {
+    "side": "enemy",
+    "id": 71,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/71.rgb",
+    "sha256": "5032a403ee5040e00e9cc2b1e14059943a21af7fe1a4e8c2d0c5761cdec0700f"
+  },
+  {
+    "side": "enemy",
+    "id": 72,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/72.rgb",
+    "sha256": "13df9b960df8df85d72a6062165c489254fb353340382ab9e65fad9759532460"
+  },
+  {
+    "side": "enemy",
+    "id": 73,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/73.rgb",
+    "sha256": "632852aefbaa04c1679ac2c6abf9275b271cd1db4e5925c9f4ae81ef1639524e"
+  },
+  {
+    "side": "enemy",
+    "id": 74,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/74.rgb",
+    "sha256": "dc18ce9588137c96de78d29ba4aec1fd0f39c0b62e614a7584694dbd1ddc598e"
+  },
+  {
+    "side": "enemy",
+    "id": 75,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/75.rgb",
+    "sha256": "f87f87e05a26b885b118fbb850986d4d4e5fca0365d0321fccc44525ac77916b"
+  },
+  {
+    "side": "enemy",
+    "id": 76,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/76.rgb",
+    "sha256": "e77048ccf83cebbcee1bd735a880a77c6881f5df96dbf1b43d0811436b1f6b15"
+  },
+  {
+    "side": "enemy",
+    "id": 77,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/77.rgb",
+    "sha256": "98638634424cffb310ee94ae5149a6f77e3cd8be28c10fe27e61c693913001c7"
+  },
+  {
+    "side": "enemy",
+    "id": 78,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/78.rgb",
+    "sha256": "b8b3bac9e48b909a7a2957560632f2232b6b5ccbc2f074ecab303ddee98c472d"
+  },
+  {
+    "side": "enemy",
+    "id": 79,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/79.rgb",
+    "sha256": "175529e2ed84edc13d721c01ed99072fd837ddce88faafc95267db7560689805"
+  },
+  {
+    "side": "enemy",
+    "id": 80,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/80.rgb",
+    "sha256": "8f5fdc7f28419a0dba1b75533b72a35f6b252287332ffa24ddaeb5665e94794d"
+  },
+  {
+    "side": "enemy",
+    "id": 81,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/81.rgb",
+    "sha256": "344f307ffaa4a1691bf571ebf92113d6d294532d3e9da954ef2425cc25bf1e82"
+  },
+  {
+    "side": "enemy",
+    "id": 82,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/82.rgb",
+    "sha256": "2242814b00b0b5d83b7366b3956e95c1014b590bbbbf91c433295cd8eba23fa1"
+  },
+  {
+    "side": "enemy",
+    "id": 83,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/83.rgb",
+    "sha256": "3decc9a718c7b27896cb75a84b505983f1fb5d27999e7553da681acd4cdfcb15"
+  },
+  {
+    "side": "enemy",
+    "id": 84,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/84.rgb",
+    "sha256": "316f78189bb89a02afde0a0ddef97f7a79128c28655071a94bc1cdd7f89c3f3d"
+  },
+  {
+    "side": "enemy",
+    "id": 85,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/85.rgb",
+    "sha256": "864d8487ba7a8890747ad297325c1cd4de6c5580b550f0e2954954c32a3b8ae4"
+  },
+  {
+    "side": "enemy",
+    "id": 86,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/86.rgb",
+    "sha256": "259d53a8c5cffe0ecc0f5d26d43fee12d340451a7231fa06a603cecd0b0f6dc6"
+  },
+  {
+    "side": "enemy",
+    "id": 87,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/87.rgb",
+    "sha256": "6d741505b0691aaa44b80de1f1834a984e31ba5b908d03d2ca765466be5a4d4b"
+  },
+  {
+    "side": "enemy",
+    "id": 88,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/88.rgb",
+    "sha256": "cf48a1d6513db5ab25d2b4fab20e6dfcf9bfc1177e20af06d4a9a4369cdbe7f1"
+  },
+  {
+    "side": "enemy",
+    "id": 89,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/89.rgb",
+    "sha256": "42480221fb967da8ef58ba4700b1ed7fcb1d92c55dab46e013105cec76a1d95b"
+  },
+  {
+    "side": "enemy",
+    "id": 90,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/90.rgb",
+    "sha256": "8c57c72b68b5a9d50c53abb9cb3a9a0c155099923de6fe8f152b723f9d3ac079"
+  },
+  {
+    "side": "enemy",
+    "id": 91,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/91.rgb",
+    "sha256": "d472d1cfa70ed6e8d0cc264c53c2be1aa0717aeb57e8e3f7da3dd0628dec905e"
+  },
+  {
+    "side": "enemy",
+    "id": 92,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/92.rgb",
+    "sha256": "6fff1154d1b4cd9e060d1f2feef72675645082183f9ba47854fc27480b95c724"
+  },
+  {
+    "side": "enemy",
+    "id": 93,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/93.rgb",
+    "sha256": "bca36fab429c9f32d4b2ca7d0b309ee9faf80be308cc65828de31f277535f7e7"
+  },
+  {
+    "side": "enemy",
+    "id": 94,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/94.rgb",
+    "sha256": "c94b12725137f7602d905f9736f2aa19ed3fe7c3699c4aacf0742c4a0dd9e7fd"
+  },
+  {
+    "side": "enemy",
+    "id": 95,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/95.rgb",
+    "sha256": "905166614257fc6103950884feca39c9fd00db7287a1e9e2e27dbd230fac43f9"
+  },
+  {
+    "side": "enemy",
+    "id": 96,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/96.rgb",
+    "sha256": "330439e9682ffe9d70ce6fae44c868e284795c28bdf516a1723688a16d2b2c06"
+  },
+  {
+    "side": "enemy",
+    "id": 97,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/97.rgb",
+    "sha256": "2c659a8d3c5d384a86691e1483db0f52900f29bf476a97f2457c6357d8f82043"
+  },
+  {
+    "side": "enemy",
+    "id": 98,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/98.rgb",
+    "sha256": "46d5d6bfd5d15e571247e7d6c9053fb449a390136b2ad2a56aac0f06e01f1d64"
+  },
+  {
+    "side": "enemy",
+    "id": 99,
+    "width": 48,
+    "height": 48,
+    "frames": 8,
+    "animation": "whole-sprite translation and bob; no articulated walk",
+    "rgb": "sd/ChaosHead/units/enemy/99.rgb",
+    "sha256": "05c9ae1389877f228aeea8fd0929ac7e9022cd3e53a5b1d83613385534450baa"
+  }
+]

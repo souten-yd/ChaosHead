@@ -1,4 +1,12 @@
 # CHAOS HEAD
+## 200-unit sprite artwork
+The [sprite pack](assets/chaoshead-sprites/README.txt) contains 100 allied and 100 enemy designs, transparent PNG sheets, RGB565 SD files, source atlases, generation prompts, and a reproducible pack builder. [Download ZIP](assets/chaoshead-sprites/chaoshead-200-sprites.zip).
+
+![200-unit motion catalog](assets/chaoshead-sprites/motion-200.gif)
+
+Each unit has eight frames of simple whole-sprite translation and bobbing, not articulated walking. The current firmware uses IDs 0-39 per side; IDs 40-99 require firmware changes. This catalog is not a device capture. Hardware verification remains pending. To install, first generate stage backgrounds as below, then copy the pack's `sd/ChaosHead/units` over the SD unit directory (back up existing assets first).
+
+## Game
 SF siege game for M5Stack CoreS3 (320x240 landscape).
 Open ChaosHead/ChaosHead.ino in Arduino IDE, install M5Stack board package and M5Unified with M5GFX dependencies, select M5Stack CoreS3 and upload via USB.
 Tilt to scroll; tap cards to deploy; arrows change pages. ENERGY improves income; AUTO toggles automatic deployment; HANGAR abandons battle. Victory unlocks stages and awards credits. Four permanent upgrades are stored in Preferences.
