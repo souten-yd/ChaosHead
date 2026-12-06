@@ -75,7 +75,7 @@ def build(out):
         for ai, attack in enumerate(ATTACKS):
             for lv in range(4):
                 image, pivot = part(palette, attack, lv); key = f'{palette}/{attack}/{lv}'; x, y = (ai * 4 + lv) * 28 + 1, pi * 16 + 1
-                assert image.width <= 26 and image.height <= 14, (key, image.size)
+                assert image.width <= 27 and image.height <= 14, (key, image.size)
                 atlas.alpha_composite(image, (x, y)); path = root / 'rgb/weapons' / (key + '.rgb'); path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(to_rgb565(image)); entries.append(dict(key=key, x=x, y=y, width=image.width, height=image.height, pivot=pivot))
     atlas.save(root / 'weapons-parts.png')

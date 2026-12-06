@@ -23,11 +23,11 @@ def from_rgb(raw,w,h):
     out.putdata([((v>>11)*255//31,((v>>5)&63)*255//63,(v&31)*255//31,0 if v==0xf81f else 255) for v in values]);return out
 
 def weapon_frames(e,enemy):
-    source=(ROOT/'assets/modular/rgb/weapons'/(e['key']+'.rgb')).read_bytes();image=from_rgb(source,e['width'],e['height']);px,py=e['pivot'];frames=[]
+    source=art_set.weapon_rgb(e['key']).read_bytes();image=from_rgb(source,e['width'],e['height']);px,py=e['pivot'];frames=[]
     # Higher levels add visible structure while retaining the original 336 parts.
     # These are derived modular layers, never overwrites of the source material.
     level=e['level']
-    if level>=2:
+    if level>=2 and not art_set.weapons_redesigned():      # the redesigned parts already grow with the level
         old=image;extra=4 if level==2 else 7;image=Image.new('RGBA',(old.width+extra,old.height+4));image.alpha_composite(old,(0,2));py+=2;d=ImageDraw.Draw(image)
         if e['faction']==2:
             d.polygon([(1,4),(4,0),(7,4)],fill=(185,180,130,255))
@@ -93,12 +93,12 @@ def main():
         images.append([KINDS['Weapon'],e['id'],*meta])
     for e in json.loads((ROOT/'assets/modular/bases-parts.json').read_text())['entries']:
         typ,side,name=e['key'].split('/');types=json.loads((ROOT/'assets/fortresses/catalog.json').read_text());typeindex=next(i for i,t in enumerate(types) if t['key']==typ);part=PART_NAMES.index(name);enemy=side=='enemy';id=typeindex*20+int(enemy)*10+part
-        w,h=e['width'],e['height'];image=from_rgb((ROOT/'assets/modular/rgb/bases'/(e['key']+'.rgb')).read_bytes(),w,h);pivot=e['pivot'][:]
+        w,h=e['width'],e['height'];image=from_rgb(art_set.base_rgb(e['key']).read_bytes(),w,h);pivot=e['pivot'][:]
         if enemy:image=image.transpose(Image.Transpose.FLIP_LEFT_RIGHT);pivot[0]=w-1-pivot[0]
         raw=rgb(image);install('Fortress',id,f'/ChaosHead/parts/fortresses/{id:03}.rgb',raw);images.append([KINDS['Fortress'],id,w,h,1,*pivot])
     for i,b in enumerate(json.loads((ROOT/'assets/fortresses/manifest.json').read_text())):
-        install('Hull',i,f'/ChaosHead/hulls/{i:02}.rgb',(ROOT/'assets/fortresses'/b['rgb']).read_bytes());images.append([KINDS['Hull'],i,144,80,1,0,0])
-    for i in range(4):install('Background',i,f'/ChaosHead/backgrounds/{i}.rgb',background(i));images.append([KINDS['Background'],i,640,132,1,0,0])
+        install('Hull',i,f'/ChaosHead/hulls/{i:02}.rgb',art_set.hull_rgb(b['key']).read_bytes());images.append([KINDS['Hull'],i,144,80,1,0,0])
+    for i in range(4):install('Background',i,f'/ChaosHead/backgrounds/{i}.rgb',art_set.background_rgb(i).read_bytes() if art_set.background_rgb(i) else background(i));images.append([KINDS['Background'],i,640,132,1,0,0])
     for r in data['stages']:
         raw=struct.pack('<H6B8HHHIii',*r[:7],*r[7],*r[8:]);assert len(raw)==40
         install('Stage',r[0],f'/ChaosHead/stages/{r[0]:03}.bin',raw)

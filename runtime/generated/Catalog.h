@@ -1,7 +1,7 @@
 #pragma once
 #include "../Types.h"
 namespace chaos {
-constexpr uint32_t kCatalogCrc=1476443170u;
+constexpr uint32_t kCatalogCrc=878898497u;
 constexpr UnitDef kUnits[]={
  {0,0,0,0,1,0,0,0,31,30,40,71,9,82,57},
  {1,0,1,0,1,0,0,0,31,30,42,74,10,82,57},

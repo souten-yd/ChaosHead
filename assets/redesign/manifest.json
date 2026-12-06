@@ -6502,5 +6502,79 @@
    "sheet": "sprites/enemy-null/29.png",
    "rgb": "sd/ChaosHead/units/enemy-null/29.rgb"
   }
- ]
+ ],
+ "scenery": {
+  "hulls": [
+   {
+    "key": "bastion",
+    "sheet": "fortresses/bastion/hull.png",
+    "rgb": "fortresses/bastion/hull.rgb",
+    "sha256": "4723faac3698e7ad8e8e45346ac9cefe98e7ae23c839eba8da29d1f499afa26b"
+   },
+   {
+    "key": "dune",
+    "sheet": "fortresses/dune/hull.png",
+    "rgb": "fortresses/dune/hull.rgb",
+    "sha256": "3a93b118a65210414ac5007337fe26a563c0d538cf30376c89d3df016beef3c4"
+   },
+   {
+    "key": "boreal",
+    "sheet": "fortresses/boreal/hull.png",
+    "rgb": "fortresses/boreal/hull.rgb",
+    "sha256": "f82be091b18bc3a029d98280b2845c2f452c57842b827e718da11eaabab8b170"
+   },
+   {
+    "key": "caldera",
+    "sheet": "fortresses/caldera/hull.png",
+    "rgb": "fortresses/caldera/hull.rgb",
+    "sha256": "7cea32d6522d71f01cbbb08efe7172cf7336a7755c1d96c2bd72d62938b086c6"
+   },
+   {
+    "key": "prism-ark",
+    "sheet": "fortresses/prism-ark/hull.png",
+    "rgb": "fortresses/prism-ark/hull.rgb",
+    "sha256": "27d7c1d7de60bbdbe7d17431a6ece4c79ac79480f62f2612534a129edc00634c"
+   },
+   {
+    "key": "orbit-ring",
+    "sheet": "fortresses/orbit-ring/hull.png",
+    "rgb": "fortresses/orbit-ring/hull.rgb",
+    "sha256": "c756db83398db2bd9c29ea52ac4294242c44f93e4df1fb86d33730d1dc968d35"
+   },
+   {
+    "key": "verdant-root",
+    "sheet": "fortresses/verdant-root/hull.png",
+    "rgb": "fortresses/verdant-root/hull.rgb",
+    "sha256": "3277ea8494f096aafa5eb2cb5dc1a1004af5575a1596c99f5e95f292b6cc3d44"
+   },
+   {
+    "key": "tidal",
+    "sheet": "fortresses/tidal/hull.png",
+    "rgb": "fortresses/tidal/hull.rgb",
+    "sha256": "5158f920ade290711eef6edfa6007989054db44509b1a9d5361b3a082894c002"
+   },
+   {
+    "key": "iron-rail",
+    "sheet": "fortresses/iron-rail/hull.png",
+    "rgb": "fortresses/iron-rail/hull.rgb",
+    "sha256": "51d32d11fd4dee8503bb64ad7cb80992b864af6a44a05814e41d96aed93f38f1"
+   },
+   {
+    "key": "null-crescent",
+    "sheet": "fortresses/null-crescent/hull.png",
+    "rgb": "fortresses/null-crescent/hull.rgb",
+    "sha256": "3d62ed7f169f3d20a282e6b1971f91c3e797a6f65842ddbff83da79678b5208c"
+   }
+  ],
+  "baseParts": 200,
+  "backgrounds": [
+   "backgrounds/0.rgb",
+   "backgrounds/1.rgb",
+   "backgrounds/2.rgb",
+   "backgrounds/3.rgb"
+  ]
+ },
+ "weapons": {
+  "parts": 336
+ }
 }

@@ -84,9 +84,15 @@ def build_kit(faction,only=None):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('factions',nargs='*');a=p.parse_args()
-    path=OUT/'manifest.json';old=json.loads(path.read_text())['units'] if path.exists() else []
-    todo=a.factions or list(kits())+(['refinish'] if (ROOT/'tools/redesign/refinish.py').exists() else [])
+    path=OUT/'manifest.json';whole=json.loads(path.read_text()) if path.exists() else {};old=whole.get('units',[]);extra={k:whole[k] for k in ('scenery','weapons') if k in whole}
+    todo=a.factions or list(kits())+['refinish','scenery','weapons']
     for faction in todo:
+        if faction=='scenery':      # fortress hulls and parts, backgrounds
+            from redesign import fortress
+            extra['scenery']=fortress.build(OUT);print('scenery: 10 hulls,',extra['scenery']['baseParts'],'fortress parts, 4 backgrounds');continue
+        if faction=='weapons':
+            from redesign import weapons
+            extra['weapons']=dict(parts=weapons.build(OUT));print('weapons:',extra['weapons']['parts'],'overlay parts');continue
         if faction=='refinish':
             from redesign import refinish
             new=refinish.build(OUT)
@@ -95,6 +101,6 @@ def main():
         print(f'{faction}: {len(new)} units')
     order={f['key']:f['id'] for f in BY_KEY.values()}
     old.sort(key=lambda e:(order[e['faction']],e['id']))
-    path.write_text(json.dumps(dict(version=1,format='48x48, 8 frames, RGB565 LE, transparent 0xf81f; enemies face left like the originals',units=old),ensure_ascii=False,indent=1)+'\n')
+    path.write_text(json.dumps(dict(version=1,format='48x48, 8 frames, RGB565 LE, transparent 0xf81f; enemies face left like the originals',units=old,**extra),ensure_ascii=False,indent=1)+'\n')
     print(f'assets/redesign: {len(old)} units listed')
 if __name__=='__main__':main()

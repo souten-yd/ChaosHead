@@ -3,6 +3,7 @@ Reads original PNGs without changing the artwork. No dependencies beyond Pillow.
 """
 import base64
 import json
+import struct
 from pathlib import Path
 import sys
 from PIL import Image
@@ -111,17 +112,25 @@ data['bases']=[dict(side=side,levels=[
 fortress_root=ROOT/'assets/fortresses'
 data['fortresses']=json.loads((fortress_root/'manifest.json').read_text())
 for b in data['fortresses']:
-    b['sheet']='data:image/png;base64,'+base64.b64encode((fortress_root/b['sheet']).read_bytes()).decode()
+    b['sheet']='data:image/png;base64,'+base64.b64encode(art_set.hull_sheet(b['key']).read_bytes()).decode()
 for base in data['bases']:
     base['levels'].append(dict(level=4,name='最終戦略改造',parts=['hull','turret','armor','missile','shield','reactor','main','hangar','capacitor','singularity'],actions=['move','artillery','missile','main','shield','deploy','hit','strongest','charged','blackhole']))
 data['environments']=[dict(key=k,parallaxSpeeds=[5,12,26],effects=e) for k,e in [('city','industrial skyline'),('desert','dunes'),('snow','snowflakes'),('volcano','lava seams')]]
 OUT.mkdir(exist_ok=True)
+if art_set.weapons_redesigned():
+    # Redesigned weapon overlay parts: RGBA pixels per key, drawn by weapon() instead of its own shapes.
+    art={}
+    for e in json.loads(art_set.weapons_json().read_text())['entries']:
+        raw=art_set.weapon_rgb(e['key']).read_bytes();rgba=bytearray()
+        for v in struct.unpack('<'+'H'*(len(raw)//2),raw):rgba+=bytes(((v>>11)*255//31,((v>>5)&63)*255//63,(v&31)*255//31,0 if v==0xf81f else 255))
+        art[e['key']]=[e['width'],e['height'],*e['pivot'],base64.b64encode(bytes(rgba)).decode()]
+    data['weaponArt']=art
 # JSON retains portable relative source paths instead of duplicated base64 data.
 profiles = json.loads(json.dumps(data))
 for u in profiles['units']:
     u['sheet'] = art_set.relative_sheet(u['key'],u['faction'],u['side'],u['id'])
 for b in profiles['fortresses']:
-    b['sheet']=f'../assets/fortresses/{b["key"]}/hull.png'
+    b['sheet']='../'+art_set.hull_sheet(b['key']).relative_to(ROOT).as_posix()
 (OUT/'combat-profiles.json').write_text(json.dumps(profiles,ensure_ascii=False,indent=2)+'\n')
 html = (OUT/'template.html').read_text().replace('/*__DATA__*/', 'const DATA = '+json.dumps(data,ensure_ascii=False)+';')
 html = html.replace('/*__RENDERER__*/',(OUT/'joints.js').read_text()+'\n'+(OUT/'combat.js').read_text()+'\n'+(OUT/'fortress.js').read_text())

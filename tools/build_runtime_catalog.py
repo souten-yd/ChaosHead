@@ -2,7 +2,7 @@
 from pathlib import Path
 import hashlib,json,struct,sys,zlib
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-import unit_stats
+import unit_stats,art_set
 ROOT=Path(__file__).resolve().parents[1]
 p=json.loads((ROOT/'preview/combat-profiles.json').read_text());rigs=json.loads((ROOT/'runtime/joints.json').read_text())['units'];units=p['units'];registry=json.loads((ROOT/'runtime/factions.json').read_text());assert [f['id'] for f in registry]==list(range(12));factions=[f['key'] for f in registry];assert len(set(factions))==12 and all(u['faction'] in factions for u in units)
 attacks=['beam','machinegun','sword','ram','special','strongest','finisher'];locomotion=['biped','quadruped','fly','hover','tracks','serpent']
@@ -15,7 +15,7 @@ for u in units:
     records.append(values)
 audio=json.loads((ROOT/'assets/audio/manifest.json').read_text())
 identity=dict(keys=sorted(r[0] for r in records),factions=registry,
-    weapons=json.loads((ROOT/'assets/modular/weapons-parts.json').read_text()),
+    weapons=json.loads(art_set.weapons_json().read_text()),
     fortresses=json.loads((ROOT/'assets/modular/bases-parts.json').read_text()),
     audio=[(group,t['key'],t['wavSha256']) for group in ('bgm','sfx','cues') for t in audio[group]],
     encoders={name:hashlib.sha256((ROOT/'tools'/name).read_bytes()).hexdigest() for name in ('build_joint_rigs.py','build_runtime_pack.py')})
@@ -44,7 +44,7 @@ for r in stage_rows:lines+=[' {'+','.join(map(str,r[:7]))+', {'+','.join(map(str
 lines+=['};','inline bool validStage(const StageConfig&s){if(!s.id||s.id>kStageCount||!s.enemyCount||s.enemyCount>8||s.fortress>=10||s.fortressLevel>4||s.background>3||s.faction>=12||s.spawnEveryMs<300||s.spawnEveryMs>60000||s.baseHp<1||s.baseHp>1000000||s.reward<0||s.reward>1000000||s.income>1000||s.bossPercent>100)return false;for(size_t i=0;i<s.enemyCount;i++){int n=unitIndex(s.enemyKeys[i]);if(n<0||!kUnits[n].side)return false;}int boss=unitIndex(s.bossKey);return boss>=0&&kUnits[boss].side;}','}']
 (ROOT/'runtime/generated/Stages.h').write_text('\n'.join(lines)+'\n')
 meta=[]
-for e in json.loads((ROOT/'assets/modular/weapons-parts.json').read_text())['entries']:
+for e in json.loads(art_set.weapons_json().read_text())['entries']:
     pal,attack,lv=e['key'].split('/');faction=0 if pal=='ally' else 1 if pal=='enemy' else factions.index(pal);meta.append(dict(**e,id=(faction*7+attacks.index(attack))*4+int(lv),faction=faction,attack=attacks.index(attack),level=int(lv)))
 (ROOT/'runtime/catalog.json').write_text(json.dumps(dict(version=1,catalogCrc=crc,factions=factions,units=units,stages=stage_rows,weapons=meta),ensure_ascii=False,separators=(',',':'))+'\n')
 print('Catalog: 500 stable IDs, 200 allies, 300 enemies, 100 external stage definitions')
