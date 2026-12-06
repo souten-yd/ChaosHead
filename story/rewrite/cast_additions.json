@@ -1,0 +1,13 @@
+{
+ "author": "claude-rewrite",
+ "note": "新しい版（story/rewrite）だけで使う人物。立ち絵が届くまで portraitStatus は pending（名前だけ表示）。詳細は docs/STORY_CAST_ADDITIONS.md。",
+ "characters": [
+  {"id": "f0_10", "faction": 0, "factionKey": "human-ally", "name": "リナ・レイヴン", "role": "沈んだ街の少女", "age": "14", "species": "人間", "past": "崩落の夜、避難列から兄カイとはぐれ、下層区ごと重力の井戸へ沈んだ。中では十二分しかたっていない。", "purpose": "一緒に沈んだ子供たちを怖がらせないこと。", "speech": "早口で明るい。怖い時ほど歌う。", "appearance": "カイと同じ赤褐色の髪を二つに結ぶ、大きすぎる避難用ジャケット、学校の名札", "voice": {"mode": "radio-text", "recording": null}},
+  {"id": "f1_5", "faction": 1, "factionKey": "human-enemy", "name": "カサンドラ・オルセン", "role": "制御塔守備隊長", "age": "51", "species": "人間", "past": "崩落の夜も制御塔を守り、上の決定を疑わずに部下を生かした。", "purpose": "塔と部下を最後まで守る。命令の中身は、知らされた分だけ信じてきた。", "speech": "低く、区切って話す。部下は必ず階級と名前で呼ぶ。", "appearance": "灰色の三つ編み、裾の長い塔守備隊の外套、左腕に重力計の籠手", "voice": {"mode": "radio-text", "recording": null}},
+  {"id": "f3_5", "faction": 3, "factionKey": "ally-prism", "name": "オリエル", "role": "光晶の最古老", "age": "結晶成長9800周期", "species": "光晶生命", "past": "一万年前、光晶の祖先が《ヘッド》に問われ「いいえ」と答えた時の記憶を、ただ一体持ち続けている。", "purpose": "古い答えを、次に問われる者へ渡す。", "speech": "とても遅い。一つの文に長い光の間を置く。", "appearance": "曇って細かくひび割れた大きな結晶体、ゆっくり回る三角の冠、薄いオーロラ色の光", "voice": {"mode": "radio-text", "recording": null}},
+  {"id": "f4_5", "faction": 4, "factionKey": "ally-orbit", "name": "ミオ", "role": "軌道生まれの子", "age": "10", "species": "人間／軌道適応者", "past": "オルビスの居住環で生まれ、地面を一度も踏んだことがない。", "purpose": "地上の雨を見ること。", "speech": "好奇心のまま質問を重ねる。数字に強い。", "appearance": "低重力育ちの長い手足、短い銀髪、手首の酸素計、つぎはぎの与圧服", "voice": {"mode": "radio-text", "recording": null}},
+  {"id": "f6_5", "faction": 6, "factionKey": "hybrid", "name": "ヴェスタ", "role": "エコーの兄弟", "age": "22", "species": "生体義体融合人", "past": "エコーと同じ培養槽で育ったが、登録上は『予備の器官』とされ、人道事務局の白い棟に置かれていた。", "purpose": "自分の名前で、外を歩くこと。", "speech": "小さな声でためらいがち。兄弟にだけ冗談を言う。", "appearance": "エコーと鏡写しの顔（鰓は左右逆）、病院の腕輪、長く伸びた白い髪", "voice": {"mode": "radio-text", "recording": null}},
+  {"id": "f10_5", "faction": 10, "factionKey": "enemy-swarm", "name": "ヒトリ", "role": "群れを離れた個体", "age": "成熟相当9", "species": "昆虫個体生命", "past": "女王の声が届かない場所で生まれ、自分で『ヒトリ』と名乗った。", "purpose": "『私』という言葉の使い方を確かめる。", "speech": "単音で区切る。『私たち』と言いかけて『私』に直す。", "appearance": "小柄な甲殻、片方折れた触角、背中に巻いた一本の白い糸", "voice": {"mode": "radio-text", "recording": null}},
+  {"id": "f11_5", "faction": 11, "factionKey": "enemy-null", "name": "NULL-5 ヘラルド", "role": "《ヘッド》の通訳", "age": "稼働44年", "species": "通訳人工知性", "past": "ヌルの中で唯一、崩落の後もヘッドのそばに残り、閉じた耳の前で待ち続けた。", "purpose": "ヘッドの沈黙を、誤訳せずに伝える。", "speech": "二つの声で話す。自分の言葉と、ヘッドの沈黙（長い間）。", "appearance": "中が空洞の白い輪の体、中心に重力レンズの核、周りに浮かぶ光の記号", "voice": {"mode": "radio-text", "recording": null}}
+ ]
+}
