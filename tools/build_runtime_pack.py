@@ -4,6 +4,8 @@ Never deletes the destination directory. Every installed file is checksummed.
 from pathlib import Path
 from PIL import Image,ImageDraw
 import argparse,hashlib,json,math,shutil,struct,subprocess,sys,zlib
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import art_set
 ROOT=Path(__file__).resolve().parents[1]
 KINDS=dict(Body=1,Rig=2,Weapon=3,Fortress=4,Hull=5,Background=6,Stage=7,Bgm=8,Sfx=9,Cue=10)
 PART_NAMES=['hull','armor','turret','missile','main','hangar','shield','reactor','capacitor','singularity']
@@ -21,11 +23,11 @@ def from_rgb(raw,w,h):
     out.putdata([((v>>11)*255//31,((v>>5)&63)*255//63,(v&31)*255//31,0 if v==0xf81f else 255) for v in values]);return out
 
 def weapon_frames(e,enemy):
-    source=(ROOT/'assets/modular/rgb/weapons'/(e['key']+'.rgb')).read_bytes();image=from_rgb(source,e['width'],e['height']);px,py=e['pivot'];frames=[]
+    source=art_set.weapon_rgb(e['key']).read_bytes();image=from_rgb(source,e['width'],e['height']);px,py=e['pivot'];frames=[]
     # Higher levels add visible structure while retaining the original 336 parts.
     # These are derived modular layers, never overwrites of the source material.
     level=e['level']
-    if level>=2:
+    if level>=2 and not art_set.weapons_redesigned():      # the redesigned parts already grow with the level
         old=image;extra=4 if level==2 else 7;image=Image.new('RGBA',(old.width+extra,old.height+4));image.alpha_composite(old,(0,2));py+=2;d=ImageDraw.Draw(image)
         if e['faction']==2:
             d.polygon([(1,4),(4,0),(7,4)],fill=(185,180,130,255))
@@ -78,10 +80,10 @@ def main():
         assert path.startswith('/ChaosHead/') and '..' not in path and len(path.encode())<96
         target=out/path.lstrip('/');target.parent.mkdir(exist_ok=True,parents=True);temporary=target.with_suffix(target.suffix+'.part');temporary.write_bytes(raw);temporary.replace(target)
         records.append(dict(kind=KINDS[kind],id=id,path=path,bytes=len(raw),crc=zlib.crc32(raw),sha256=hashlib.sha256(raw).hexdigest()))
-    # The old 8-frame RGB565 material is retained alongside every articulated rig.
+    # An 8-frame RGB565 body (fallback without a rig) is installed alongside every articulated rig.
     for u in data['units']:
         faction=u['faction'];uid=u['id'];key=u['runtimeKey']
-        source=(ROOT/'assets/chaoshead-sprites/sd/ChaosHead/units'/u['side']/f'{uid:02}.rgb') if faction.startswith('human-') else ROOT/'assets/expansion/sd/ChaosHead/units'/faction/f'{uid:02}.rgb'
+        source=art_set.rgb(u['key'],faction,u['side'],uid)      # the redesigned body when the unit has one; originals stay in the repository
         raw=source.read_bytes();assert len(raw)==36864
         install('Body',key,f'/ChaosHead/units/{faction}/{uid:02}.rgb',raw)
         install('Rig',key,f'/ChaosHead/rigs/{faction}/{uid:02}.chr',(ROOT/'.runtime/rigs'/faction/f'{uid:02}.chr').read_bytes())
@@ -91,12 +93,12 @@ def main():
         images.append([KINDS['Weapon'],e['id'],*meta])
     for e in json.loads((ROOT/'assets/modular/bases-parts.json').read_text())['entries']:
         typ,side,name=e['key'].split('/');types=json.loads((ROOT/'assets/fortresses/catalog.json').read_text());typeindex=next(i for i,t in enumerate(types) if t['key']==typ);part=PART_NAMES.index(name);enemy=side=='enemy';id=typeindex*20+int(enemy)*10+part
-        w,h=e['width'],e['height'];image=from_rgb((ROOT/'assets/modular/rgb/bases'/(e['key']+'.rgb')).read_bytes(),w,h);pivot=e['pivot'][:]
+        w,h=e['width'],e['height'];image=from_rgb(art_set.base_rgb(e['key']).read_bytes(),w,h);pivot=e['pivot'][:]
         if enemy:image=image.transpose(Image.Transpose.FLIP_LEFT_RIGHT);pivot[0]=w-1-pivot[0]
         raw=rgb(image);install('Fortress',id,f'/ChaosHead/parts/fortresses/{id:03}.rgb',raw);images.append([KINDS['Fortress'],id,w,h,1,*pivot])
     for i,b in enumerate(json.loads((ROOT/'assets/fortresses/manifest.json').read_text())):
-        install('Hull',i,f'/ChaosHead/hulls/{i:02}.rgb',(ROOT/'assets/fortresses'/b['rgb']).read_bytes());images.append([KINDS['Hull'],i,144,80,1,0,0])
-    for i in range(4):install('Background',i,f'/ChaosHead/backgrounds/{i}.rgb',background(i));images.append([KINDS['Background'],i,640,132,1,0,0])
+        install('Hull',i,f'/ChaosHead/hulls/{i:02}.rgb',art_set.hull_rgb(b['key']).read_bytes());images.append([KINDS['Hull'],i,144,80,1,0,0])
+    for i in range(4):install('Background',i,f'/ChaosHead/backgrounds/{i}.rgb',art_set.background_rgb(i).read_bytes() if art_set.background_rgb(i) else background(i));images.append([KINDS['Background'],i,640,132,1,0,0])
     for r in data['stages']:
         raw=struct.pack('<H6B8HHHIii',*r[:7],*r[7],*r[8:]);assert len(raw)==40
         install('Stage',r[0],f'/ChaosHead/stages/{r[0]:03}.bin',raw)
@@ -116,5 +118,5 @@ def main():
     lines=['#pragma once','#include "../AssetFormat.h"','namespace chaos {','struct ImageDef{uint16_t kind,id,w,h,frames;int16_t pivotX,pivotY;};','constexpr ImageDef kImages[]={']
     lines+=[' {'+','.join(map(str,r))+'},' for r in sorted(images)];lines+=['};','inline const ImageDef*imageDef(AssetKind kind,uint16_t id){for(const auto&d:kImages)if(d.kind==uint16_t(kind)&&d.id==id)return &d;return nullptr;}','constexpr const char*kSoundNames[]={'+','.join(json.dumps(n) for n,i in audio_defs)+'};','inline int soundId(const char*name){for(size_t i=0;i<sizeof(kSoundNames)/sizeof(kSoundNames[0]);i++)if(!strcmp(name,kSoundNames[i]))return i;return -1;}','}']
     (ROOT/'runtime/generated/Images.h').write_text('\n'.join(lines)+'\n')
-    print(f'Installed {len(records)} indexed SD assets, {sum(r["bytes"] for r in records):,} bytes; original 500 bodies preserved')
+    print(f'Installed {len(records)} indexed SD assets, {sum(r["bytes"] for r in records):,} bytes; {sum(1 for u in data["units"] if art_set.redesigned(u["key"]))} redesigned bodies, originals untouched in assets/')
 if __name__=='__main__':main()

@@ -1,0 +1,3702 @@
+{
+ "cellFormat": "tight",
+ "transparent": "0xf81f",
+ "entries": [
+  {
+   "key": "ally/machinegun/0",
+   "x": 1,
+   "y": 1,
+   "width": 17,
+   "height": 8,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "ally/machinegun/1",
+   "x": 29,
+   "y": 1,
+   "width": 18,
+   "height": 8,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "ally/machinegun/2",
+   "x": 57,
+   "y": 1,
+   "width": 19,
+   "height": 10,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally/machinegun/3",
+   "x": 85,
+   "y": 1,
+   "width": 20,
+   "height": 10,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally/beam/0",
+   "x": 113,
+   "y": 1,
+   "width": 19,
+   "height": 6,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "ally/beam/1",
+   "x": 141,
+   "y": 1,
+   "width": 20,
+   "height": 6,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "ally/beam/2",
+   "x": 169,
+   "y": 1,
+   "width": 21,
+   "height": 7,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally/beam/3",
+   "x": 197,
+   "y": 1,
+   "width": 22,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally/sword/0",
+   "x": 225,
+   "y": 1,
+   "width": 21,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally/sword/1",
+   "x": 253,
+   "y": 1,
+   "width": 23,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally/sword/2",
+   "x": 281,
+   "y": 1,
+   "width": 25,
+   "height": 10,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "ally/sword/3",
+   "x": 309,
+   "y": 1,
+   "width": 27,
+   "height": 10,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "ally/ram/0",
+   "x": 337,
+   "y": 1,
+   "width": 19,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally/ram/1",
+   "x": 365,
+   "y": 1,
+   "width": 20,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally/ram/2",
+   "x": 393,
+   "y": 1,
+   "width": 21,
+   "height": 11,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "ally/ram/3",
+   "x": 421,
+   "y": 1,
+   "width": 22,
+   "height": 11,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "ally/special/0",
+   "x": 449,
+   "y": 1,
+   "width": 13,
+   "height": 9,
+   "pivot": [
+    2,
+    4
+   ]
+  },
+  {
+   "key": "ally/special/1",
+   "x": 477,
+   "y": 1,
+   "width": 14,
+   "height": 9,
+   "pivot": [
+    2,
+    4
+   ]
+  },
+  {
+   "key": "ally/special/2",
+   "x": 505,
+   "y": 1,
+   "width": 14,
+   "height": 11,
+   "pivot": [
+    2,
+    5
+   ]
+  },
+  {
+   "key": "ally/special/3",
+   "x": 533,
+   "y": 1,
+   "width": 15,
+   "height": 11,
+   "pivot": [
+    2,
+    5
+   ]
+  },
+  {
+   "key": "ally/strongest/0",
+   "x": 561,
+   "y": 1,
+   "width": 23,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally/strongest/1",
+   "x": 589,
+   "y": 1,
+   "width": 24,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally/strongest/2",
+   "x": 617,
+   "y": 1,
+   "width": 25,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally/strongest/3",
+   "x": 645,
+   "y": 1,
+   "width": 26,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally/finisher/0",
+   "x": 673,
+   "y": 1,
+   "width": 24,
+   "height": 10,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "ally/finisher/1",
+   "x": 701,
+   "y": 1,
+   "width": 25,
+   "height": 10,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "ally/finisher/2",
+   "x": 729,
+   "y": 1,
+   "width": 26,
+   "height": 11,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "ally/finisher/3",
+   "x": 757,
+   "y": 1,
+   "width": 27,
+   "height": 11,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "enemy/machinegun/0",
+   "x": 1,
+   "y": 17,
+   "width": 17,
+   "height": 8,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "enemy/machinegun/1",
+   "x": 29,
+   "y": 17,
+   "width": 18,
+   "height": 8,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "enemy/machinegun/2",
+   "x": 57,
+   "y": 17,
+   "width": 19,
+   "height": 10,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy/machinegun/3",
+   "x": 85,
+   "y": 17,
+   "width": 20,
+   "height": 10,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy/beam/0",
+   "x": 113,
+   "y": 17,
+   "width": 19,
+   "height": 6,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "enemy/beam/1",
+   "x": 141,
+   "y": 17,
+   "width": 20,
+   "height": 6,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "enemy/beam/2",
+   "x": 169,
+   "y": 17,
+   "width": 21,
+   "height": 7,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy/beam/3",
+   "x": 197,
+   "y": 17,
+   "width": 22,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy/sword/0",
+   "x": 225,
+   "y": 17,
+   "width": 21,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy/sword/1",
+   "x": 253,
+   "y": 17,
+   "width": 23,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy/sword/2",
+   "x": 281,
+   "y": 17,
+   "width": 25,
+   "height": 10,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "enemy/sword/3",
+   "x": 309,
+   "y": 17,
+   "width": 27,
+   "height": 10,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "enemy/ram/0",
+   "x": 337,
+   "y": 17,
+   "width": 19,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy/ram/1",
+   "x": 365,
+   "y": 17,
+   "width": 20,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy/ram/2",
+   "x": 393,
+   "y": 17,
+   "width": 21,
+   "height": 11,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "enemy/ram/3",
+   "x": 421,
+   "y": 17,
+   "width": 22,
+   "height": 11,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "enemy/special/0",
+   "x": 449,
+   "y": 17,
+   "width": 13,
+   "height": 9,
+   "pivot": [
+    2,
+    4
+   ]
+  },
+  {
+   "key": "enemy/special/1",
+   "x": 477,
+   "y": 17,
+   "width": 14,
+   "height": 9,
+   "pivot": [
+    2,
+    4
+   ]
+  },
+  {
+   "key": "enemy/special/2",
+   "x": 505,
+   "y": 17,
+   "width": 14,
+   "height": 11,
+   "pivot": [
+    2,
+    5
+   ]
+  },
+  {
+   "key": "enemy/special/3",
+   "x": 533,
+   "y": 17,
+   "width": 15,
+   "height": 11,
+   "pivot": [
+    2,
+    5
+   ]
+  },
+  {
+   "key": "enemy/strongest/0",
+   "x": 561,
+   "y": 17,
+   "width": 23,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy/strongest/1",
+   "x": 589,
+   "y": 17,
+   "width": 24,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy/strongest/2",
+   "x": 617,
+   "y": 17,
+   "width": 25,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy/strongest/3",
+   "x": 645,
+   "y": 17,
+   "width": 26,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy/finisher/0",
+   "x": 673,
+   "y": 17,
+   "width": 24,
+   "height": 10,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "enemy/finisher/1",
+   "x": 701,
+   "y": 17,
+   "width": 25,
+   "height": 10,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "enemy/finisher/2",
+   "x": 729,
+   "y": 17,
+   "width": 26,
+   "height": 11,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "enemy/finisher/3",
+   "x": 757,
+   "y": 17,
+   "width": 27,
+   "height": 11,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "wildlife/machinegun/0",
+   "x": 1,
+   "y": 33,
+   "width": 17,
+   "height": 11,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "wildlife/machinegun/1",
+   "x": 29,
+   "y": 33,
+   "width": 18,
+   "height": 11,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "wildlife/machinegun/2",
+   "x": 57,
+   "y": 33,
+   "width": 20,
+   "height": 11,
+   "pivot": [
+    4,
+    6
+   ]
+  },
+  {
+   "key": "wildlife/machinegun/3",
+   "x": 85,
+   "y": 33,
+   "width": 21,
+   "height": 11,
+   "pivot": [
+    4,
+    6
+   ]
+  },
+  {
+   "key": "wildlife/beam/0",
+   "x": 113,
+   "y": 33,
+   "width": 18,
+   "height": 11,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "wildlife/beam/1",
+   "x": 141,
+   "y": 33,
+   "width": 19,
+   "height": 11,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "wildlife/beam/2",
+   "x": 169,
+   "y": 33,
+   "width": 21,
+   "height": 11,
+   "pivot": [
+    4,
+    6
+   ]
+  },
+  {
+   "key": "wildlife/beam/3",
+   "x": 197,
+   "y": 33,
+   "width": 22,
+   "height": 11,
+   "pivot": [
+    4,
+    6
+   ]
+  },
+  {
+   "key": "wildlife/sword/0",
+   "x": 225,
+   "y": 33,
+   "width": 20,
+   "height": 8,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "wildlife/sword/1",
+   "x": 253,
+   "y": 33,
+   "width": 22,
+   "height": 8,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "wildlife/sword/2",
+   "x": 281,
+   "y": 33,
+   "width": 24,
+   "height": 10,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "wildlife/sword/3",
+   "x": 309,
+   "y": 33,
+   "width": 26,
+   "height": 10,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "wildlife/ram/0",
+   "x": 337,
+   "y": 33,
+   "width": 20,
+   "height": 8,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "wildlife/ram/1",
+   "x": 365,
+   "y": 33,
+   "width": 22,
+   "height": 8,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "wildlife/ram/2",
+   "x": 393,
+   "y": 33,
+   "width": 24,
+   "height": 10,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "wildlife/ram/3",
+   "x": 421,
+   "y": 33,
+   "width": 26,
+   "height": 10,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "wildlife/special/0",
+   "x": 449,
+   "y": 33,
+   "width": 17,
+   "height": 11,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "wildlife/special/1",
+   "x": 477,
+   "y": 33,
+   "width": 18,
+   "height": 11,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "wildlife/special/2",
+   "x": 505,
+   "y": 33,
+   "width": 20,
+   "height": 11,
+   "pivot": [
+    4,
+    6
+   ]
+  },
+  {
+   "key": "wildlife/special/3",
+   "x": 533,
+   "y": 33,
+   "width": 21,
+   "height": 11,
+   "pivot": [
+    4,
+    6
+   ]
+  },
+  {
+   "key": "wildlife/strongest/0",
+   "x": 561,
+   "y": 33,
+   "width": 20,
+   "height": 13,
+   "pivot": [
+    4,
+    7
+   ]
+  },
+  {
+   "key": "wildlife/strongest/1",
+   "x": 589,
+   "y": 33,
+   "width": 21,
+   "height": 13,
+   "pivot": [
+    4,
+    7
+   ]
+  },
+  {
+   "key": "wildlife/strongest/2",
+   "x": 617,
+   "y": 33,
+   "width": 23,
+   "height": 13,
+   "pivot": [
+    5,
+    7
+   ]
+  },
+  {
+   "key": "wildlife/strongest/3",
+   "x": 645,
+   "y": 33,
+   "width": 24,
+   "height": 13,
+   "pivot": [
+    5,
+    7
+   ]
+  },
+  {
+   "key": "wildlife/finisher/0",
+   "x": 673,
+   "y": 33,
+   "width": 21,
+   "height": 13,
+   "pivot": [
+    4,
+    7
+   ]
+  },
+  {
+   "key": "wildlife/finisher/1",
+   "x": 701,
+   "y": 33,
+   "width": 22,
+   "height": 13,
+   "pivot": [
+    4,
+    7
+   ]
+  },
+  {
+   "key": "wildlife/finisher/2",
+   "x": 729,
+   "y": 33,
+   "width": 24,
+   "height": 13,
+   "pivot": [
+    5,
+    7
+   ]
+  },
+  {
+   "key": "wildlife/finisher/3",
+   "x": 757,
+   "y": 33,
+   "width": 25,
+   "height": 13,
+   "pivot": [
+    5,
+    7
+   ]
+  },
+  {
+   "key": "ally-prism/machinegun/0",
+   "x": 1,
+   "y": 49,
+   "width": 17,
+   "height": 8,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "ally-prism/machinegun/1",
+   "x": 29,
+   "y": 49,
+   "width": 18,
+   "height": 8,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "ally-prism/machinegun/2",
+   "x": 57,
+   "y": 49,
+   "width": 19,
+   "height": 10,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-prism/machinegun/3",
+   "x": 85,
+   "y": 49,
+   "width": 20,
+   "height": 10,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-prism/beam/0",
+   "x": 113,
+   "y": 49,
+   "width": 19,
+   "height": 6,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "ally-prism/beam/1",
+   "x": 141,
+   "y": 49,
+   "width": 20,
+   "height": 6,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "ally-prism/beam/2",
+   "x": 169,
+   "y": 49,
+   "width": 21,
+   "height": 7,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-prism/beam/3",
+   "x": 197,
+   "y": 49,
+   "width": 22,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-prism/sword/0",
+   "x": 225,
+   "y": 49,
+   "width": 21,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-prism/sword/1",
+   "x": 253,
+   "y": 49,
+   "width": 23,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-prism/sword/2",
+   "x": 281,
+   "y": 49,
+   "width": 25,
+   "height": 10,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "ally-prism/sword/3",
+   "x": 309,
+   "y": 49,
+   "width": 27,
+   "height": 10,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "ally-prism/ram/0",
+   "x": 337,
+   "y": 49,
+   "width": 19,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-prism/ram/1",
+   "x": 365,
+   "y": 49,
+   "width": 20,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-prism/ram/2",
+   "x": 393,
+   "y": 49,
+   "width": 21,
+   "height": 11,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "ally-prism/ram/3",
+   "x": 421,
+   "y": 49,
+   "width": 22,
+   "height": 11,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "ally-prism/special/0",
+   "x": 449,
+   "y": 49,
+   "width": 13,
+   "height": 9,
+   "pivot": [
+    2,
+    4
+   ]
+  },
+  {
+   "key": "ally-prism/special/1",
+   "x": 477,
+   "y": 49,
+   "width": 14,
+   "height": 9,
+   "pivot": [
+    2,
+    4
+   ]
+  },
+  {
+   "key": "ally-prism/special/2",
+   "x": 505,
+   "y": 49,
+   "width": 14,
+   "height": 11,
+   "pivot": [
+    2,
+    5
+   ]
+  },
+  {
+   "key": "ally-prism/special/3",
+   "x": 533,
+   "y": 49,
+   "width": 15,
+   "height": 11,
+   "pivot": [
+    2,
+    5
+   ]
+  },
+  {
+   "key": "ally-prism/strongest/0",
+   "x": 561,
+   "y": 49,
+   "width": 23,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-prism/strongest/1",
+   "x": 589,
+   "y": 49,
+   "width": 24,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-prism/strongest/2",
+   "x": 617,
+   "y": 49,
+   "width": 25,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-prism/strongest/3",
+   "x": 645,
+   "y": 49,
+   "width": 26,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-prism/finisher/0",
+   "x": 673,
+   "y": 49,
+   "width": 24,
+   "height": 10,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "ally-prism/finisher/1",
+   "x": 701,
+   "y": 49,
+   "width": 25,
+   "height": 10,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "ally-prism/finisher/2",
+   "x": 729,
+   "y": 49,
+   "width": 26,
+   "height": 11,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "ally-prism/finisher/3",
+   "x": 757,
+   "y": 49,
+   "width": 27,
+   "height": 11,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "ally-orbit/machinegun/0",
+   "x": 1,
+   "y": 65,
+   "width": 17,
+   "height": 8,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "ally-orbit/machinegun/1",
+   "x": 29,
+   "y": 65,
+   "width": 18,
+   "height": 8,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "ally-orbit/machinegun/2",
+   "x": 57,
+   "y": 65,
+   "width": 19,
+   "height": 10,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-orbit/machinegun/3",
+   "x": 85,
+   "y": 65,
+   "width": 20,
+   "height": 10,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-orbit/beam/0",
+   "x": 113,
+   "y": 65,
+   "width": 19,
+   "height": 6,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "ally-orbit/beam/1",
+   "x": 141,
+   "y": 65,
+   "width": 20,
+   "height": 6,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "ally-orbit/beam/2",
+   "x": 169,
+   "y": 65,
+   "width": 21,
+   "height": 7,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-orbit/beam/3",
+   "x": 197,
+   "y": 65,
+   "width": 22,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-orbit/sword/0",
+   "x": 225,
+   "y": 65,
+   "width": 21,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-orbit/sword/1",
+   "x": 253,
+   "y": 65,
+   "width": 23,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-orbit/sword/2",
+   "x": 281,
+   "y": 65,
+   "width": 25,
+   "height": 10,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "ally-orbit/sword/3",
+   "x": 309,
+   "y": 65,
+   "width": 27,
+   "height": 10,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "ally-orbit/ram/0",
+   "x": 337,
+   "y": 65,
+   "width": 19,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-orbit/ram/1",
+   "x": 365,
+   "y": 65,
+   "width": 20,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-orbit/ram/2",
+   "x": 393,
+   "y": 65,
+   "width": 21,
+   "height": 11,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "ally-orbit/ram/3",
+   "x": 421,
+   "y": 65,
+   "width": 22,
+   "height": 11,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "ally-orbit/special/0",
+   "x": 449,
+   "y": 65,
+   "width": 13,
+   "height": 9,
+   "pivot": [
+    2,
+    4
+   ]
+  },
+  {
+   "key": "ally-orbit/special/1",
+   "x": 477,
+   "y": 65,
+   "width": 14,
+   "height": 9,
+   "pivot": [
+    2,
+    4
+   ]
+  },
+  {
+   "key": "ally-orbit/special/2",
+   "x": 505,
+   "y": 65,
+   "width": 14,
+   "height": 11,
+   "pivot": [
+    2,
+    5
+   ]
+  },
+  {
+   "key": "ally-orbit/special/3",
+   "x": 533,
+   "y": 65,
+   "width": 15,
+   "height": 11,
+   "pivot": [
+    2,
+    5
+   ]
+  },
+  {
+   "key": "ally-orbit/strongest/0",
+   "x": 561,
+   "y": 65,
+   "width": 23,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-orbit/strongest/1",
+   "x": 589,
+   "y": 65,
+   "width": 24,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-orbit/strongest/2",
+   "x": 617,
+   "y": 65,
+   "width": 25,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-orbit/strongest/3",
+   "x": 645,
+   "y": 65,
+   "width": 26,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-orbit/finisher/0",
+   "x": 673,
+   "y": 65,
+   "width": 24,
+   "height": 10,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "ally-orbit/finisher/1",
+   "x": 701,
+   "y": 65,
+   "width": 25,
+   "height": 10,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "ally-orbit/finisher/2",
+   "x": 729,
+   "y": 65,
+   "width": 26,
+   "height": 11,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "ally-orbit/finisher/3",
+   "x": 757,
+   "y": 65,
+   "width": 27,
+   "height": 11,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "ally-verdant/machinegun/0",
+   "x": 1,
+   "y": 81,
+   "width": 17,
+   "height": 8,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "ally-verdant/machinegun/1",
+   "x": 29,
+   "y": 81,
+   "width": 18,
+   "height": 8,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "ally-verdant/machinegun/2",
+   "x": 57,
+   "y": 81,
+   "width": 19,
+   "height": 10,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-verdant/machinegun/3",
+   "x": 85,
+   "y": 81,
+   "width": 20,
+   "height": 10,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-verdant/beam/0",
+   "x": 113,
+   "y": 81,
+   "width": 19,
+   "height": 6,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "ally-verdant/beam/1",
+   "x": 141,
+   "y": 81,
+   "width": 20,
+   "height": 6,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "ally-verdant/beam/2",
+   "x": 169,
+   "y": 81,
+   "width": 21,
+   "height": 7,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-verdant/beam/3",
+   "x": 197,
+   "y": 81,
+   "width": 22,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-verdant/sword/0",
+   "x": 225,
+   "y": 81,
+   "width": 21,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-verdant/sword/1",
+   "x": 253,
+   "y": 81,
+   "width": 23,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-verdant/sword/2",
+   "x": 281,
+   "y": 81,
+   "width": 25,
+   "height": 10,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "ally-verdant/sword/3",
+   "x": 309,
+   "y": 81,
+   "width": 27,
+   "height": 10,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "ally-verdant/ram/0",
+   "x": 337,
+   "y": 81,
+   "width": 19,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-verdant/ram/1",
+   "x": 365,
+   "y": 81,
+   "width": 20,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-verdant/ram/2",
+   "x": 393,
+   "y": 81,
+   "width": 21,
+   "height": 11,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "ally-verdant/ram/3",
+   "x": 421,
+   "y": 81,
+   "width": 22,
+   "height": 11,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "ally-verdant/special/0",
+   "x": 449,
+   "y": 81,
+   "width": 13,
+   "height": 9,
+   "pivot": [
+    2,
+    4
+   ]
+  },
+  {
+   "key": "ally-verdant/special/1",
+   "x": 477,
+   "y": 81,
+   "width": 14,
+   "height": 9,
+   "pivot": [
+    2,
+    4
+   ]
+  },
+  {
+   "key": "ally-verdant/special/2",
+   "x": 505,
+   "y": 81,
+   "width": 14,
+   "height": 11,
+   "pivot": [
+    2,
+    5
+   ]
+  },
+  {
+   "key": "ally-verdant/special/3",
+   "x": 533,
+   "y": 81,
+   "width": 15,
+   "height": 11,
+   "pivot": [
+    2,
+    5
+   ]
+  },
+  {
+   "key": "ally-verdant/strongest/0",
+   "x": 561,
+   "y": 81,
+   "width": 23,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-verdant/strongest/1",
+   "x": 589,
+   "y": 81,
+   "width": 24,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-verdant/strongest/2",
+   "x": 617,
+   "y": 81,
+   "width": 25,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-verdant/strongest/3",
+   "x": 645,
+   "y": 81,
+   "width": 26,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "ally-verdant/finisher/0",
+   "x": 673,
+   "y": 81,
+   "width": 24,
+   "height": 10,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "ally-verdant/finisher/1",
+   "x": 701,
+   "y": 81,
+   "width": 25,
+   "height": 10,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "ally-verdant/finisher/2",
+   "x": 729,
+   "y": 81,
+   "width": 26,
+   "height": 11,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "ally-verdant/finisher/3",
+   "x": 757,
+   "y": 81,
+   "width": 27,
+   "height": 11,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "hybrid/machinegun/0",
+   "x": 1,
+   "y": 97,
+   "width": 17,
+   "height": 8,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "hybrid/machinegun/1",
+   "x": 29,
+   "y": 97,
+   "width": 18,
+   "height": 8,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "hybrid/machinegun/2",
+   "x": 57,
+   "y": 97,
+   "width": 19,
+   "height": 10,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "hybrid/machinegun/3",
+   "x": 85,
+   "y": 97,
+   "width": 20,
+   "height": 10,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "hybrid/beam/0",
+   "x": 113,
+   "y": 97,
+   "width": 19,
+   "height": 6,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "hybrid/beam/1",
+   "x": 141,
+   "y": 97,
+   "width": 20,
+   "height": 6,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "hybrid/beam/2",
+   "x": 169,
+   "y": 97,
+   "width": 21,
+   "height": 7,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "hybrid/beam/3",
+   "x": 197,
+   "y": 97,
+   "width": 22,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "hybrid/sword/0",
+   "x": 225,
+   "y": 97,
+   "width": 21,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "hybrid/sword/1",
+   "x": 253,
+   "y": 97,
+   "width": 23,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "hybrid/sword/2",
+   "x": 281,
+   "y": 97,
+   "width": 25,
+   "height": 10,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "hybrid/sword/3",
+   "x": 309,
+   "y": 97,
+   "width": 27,
+   "height": 10,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "hybrid/ram/0",
+   "x": 337,
+   "y": 97,
+   "width": 19,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "hybrid/ram/1",
+   "x": 365,
+   "y": 97,
+   "width": 20,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "hybrid/ram/2",
+   "x": 393,
+   "y": 97,
+   "width": 21,
+   "height": 11,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "hybrid/ram/3",
+   "x": 421,
+   "y": 97,
+   "width": 22,
+   "height": 11,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "hybrid/special/0",
+   "x": 449,
+   "y": 97,
+   "width": 13,
+   "height": 9,
+   "pivot": [
+    2,
+    4
+   ]
+  },
+  {
+   "key": "hybrid/special/1",
+   "x": 477,
+   "y": 97,
+   "width": 14,
+   "height": 9,
+   "pivot": [
+    2,
+    4
+   ]
+  },
+  {
+   "key": "hybrid/special/2",
+   "x": 505,
+   "y": 97,
+   "width": 14,
+   "height": 11,
+   "pivot": [
+    2,
+    5
+   ]
+  },
+  {
+   "key": "hybrid/special/3",
+   "x": 533,
+   "y": 97,
+   "width": 15,
+   "height": 11,
+   "pivot": [
+    2,
+    5
+   ]
+  },
+  {
+   "key": "hybrid/strongest/0",
+   "x": 561,
+   "y": 97,
+   "width": 23,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "hybrid/strongest/1",
+   "x": 589,
+   "y": 97,
+   "width": 24,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "hybrid/strongest/2",
+   "x": 617,
+   "y": 97,
+   "width": 25,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "hybrid/strongest/3",
+   "x": 645,
+   "y": 97,
+   "width": 26,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "hybrid/finisher/0",
+   "x": 673,
+   "y": 97,
+   "width": 24,
+   "height": 10,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "hybrid/finisher/1",
+   "x": 701,
+   "y": 97,
+   "width": 25,
+   "height": 10,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "hybrid/finisher/2",
+   "x": 729,
+   "y": 97,
+   "width": 26,
+   "height": 11,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "hybrid/finisher/3",
+   "x": 757,
+   "y": 97,
+   "width": 27,
+   "height": 11,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "enemy-iron/machinegun/0",
+   "x": 1,
+   "y": 113,
+   "width": 17,
+   "height": 8,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "enemy-iron/machinegun/1",
+   "x": 29,
+   "y": 113,
+   "width": 18,
+   "height": 8,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "enemy-iron/machinegun/2",
+   "x": 57,
+   "y": 113,
+   "width": 19,
+   "height": 10,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-iron/machinegun/3",
+   "x": 85,
+   "y": 113,
+   "width": 20,
+   "height": 10,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-iron/beam/0",
+   "x": 113,
+   "y": 113,
+   "width": 19,
+   "height": 6,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "enemy-iron/beam/1",
+   "x": 141,
+   "y": 113,
+   "width": 20,
+   "height": 6,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "enemy-iron/beam/2",
+   "x": 169,
+   "y": 113,
+   "width": 21,
+   "height": 7,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-iron/beam/3",
+   "x": 197,
+   "y": 113,
+   "width": 22,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-iron/sword/0",
+   "x": 225,
+   "y": 113,
+   "width": 21,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-iron/sword/1",
+   "x": 253,
+   "y": 113,
+   "width": 23,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-iron/sword/2",
+   "x": 281,
+   "y": 113,
+   "width": 25,
+   "height": 10,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "enemy-iron/sword/3",
+   "x": 309,
+   "y": 113,
+   "width": 27,
+   "height": 10,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "enemy-iron/ram/0",
+   "x": 337,
+   "y": 113,
+   "width": 19,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-iron/ram/1",
+   "x": 365,
+   "y": 113,
+   "width": 20,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-iron/ram/2",
+   "x": 393,
+   "y": 113,
+   "width": 21,
+   "height": 11,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "enemy-iron/ram/3",
+   "x": 421,
+   "y": 113,
+   "width": 22,
+   "height": 11,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "enemy-iron/special/0",
+   "x": 449,
+   "y": 113,
+   "width": 13,
+   "height": 9,
+   "pivot": [
+    2,
+    4
+   ]
+  },
+  {
+   "key": "enemy-iron/special/1",
+   "x": 477,
+   "y": 113,
+   "width": 14,
+   "height": 9,
+   "pivot": [
+    2,
+    4
+   ]
+  },
+  {
+   "key": "enemy-iron/special/2",
+   "x": 505,
+   "y": 113,
+   "width": 14,
+   "height": 11,
+   "pivot": [
+    2,
+    5
+   ]
+  },
+  {
+   "key": "enemy-iron/special/3",
+   "x": 533,
+   "y": 113,
+   "width": 15,
+   "height": 11,
+   "pivot": [
+    2,
+    5
+   ]
+  },
+  {
+   "key": "enemy-iron/strongest/0",
+   "x": 561,
+   "y": 113,
+   "width": 23,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-iron/strongest/1",
+   "x": 589,
+   "y": 113,
+   "width": 24,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-iron/strongest/2",
+   "x": 617,
+   "y": 113,
+   "width": 25,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-iron/strongest/3",
+   "x": 645,
+   "y": 113,
+   "width": 26,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-iron/finisher/0",
+   "x": 673,
+   "y": 113,
+   "width": 24,
+   "height": 10,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "enemy-iron/finisher/1",
+   "x": 701,
+   "y": 113,
+   "width": 25,
+   "height": 10,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "enemy-iron/finisher/2",
+   "x": 729,
+   "y": 113,
+   "width": 26,
+   "height": 11,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "enemy-iron/finisher/3",
+   "x": 757,
+   "y": 113,
+   "width": 27,
+   "height": 11,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "enemy-crystal/machinegun/0",
+   "x": 1,
+   "y": 129,
+   "width": 17,
+   "height": 8,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "enemy-crystal/machinegun/1",
+   "x": 29,
+   "y": 129,
+   "width": 18,
+   "height": 8,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "enemy-crystal/machinegun/2",
+   "x": 57,
+   "y": 129,
+   "width": 19,
+   "height": 10,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-crystal/machinegun/3",
+   "x": 85,
+   "y": 129,
+   "width": 20,
+   "height": 10,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-crystal/beam/0",
+   "x": 113,
+   "y": 129,
+   "width": 19,
+   "height": 6,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "enemy-crystal/beam/1",
+   "x": 141,
+   "y": 129,
+   "width": 20,
+   "height": 6,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "enemy-crystal/beam/2",
+   "x": 169,
+   "y": 129,
+   "width": 21,
+   "height": 7,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-crystal/beam/3",
+   "x": 197,
+   "y": 129,
+   "width": 22,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-crystal/sword/0",
+   "x": 225,
+   "y": 129,
+   "width": 21,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-crystal/sword/1",
+   "x": 253,
+   "y": 129,
+   "width": 23,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-crystal/sword/2",
+   "x": 281,
+   "y": 129,
+   "width": 25,
+   "height": 10,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "enemy-crystal/sword/3",
+   "x": 309,
+   "y": 129,
+   "width": 27,
+   "height": 10,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "enemy-crystal/ram/0",
+   "x": 337,
+   "y": 129,
+   "width": 19,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-crystal/ram/1",
+   "x": 365,
+   "y": 129,
+   "width": 20,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-crystal/ram/2",
+   "x": 393,
+   "y": 129,
+   "width": 21,
+   "height": 11,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "enemy-crystal/ram/3",
+   "x": 421,
+   "y": 129,
+   "width": 22,
+   "height": 11,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "enemy-crystal/special/0",
+   "x": 449,
+   "y": 129,
+   "width": 13,
+   "height": 9,
+   "pivot": [
+    2,
+    4
+   ]
+  },
+  {
+   "key": "enemy-crystal/special/1",
+   "x": 477,
+   "y": 129,
+   "width": 14,
+   "height": 9,
+   "pivot": [
+    2,
+    4
+   ]
+  },
+  {
+   "key": "enemy-crystal/special/2",
+   "x": 505,
+   "y": 129,
+   "width": 14,
+   "height": 11,
+   "pivot": [
+    2,
+    5
+   ]
+  },
+  {
+   "key": "enemy-crystal/special/3",
+   "x": 533,
+   "y": 129,
+   "width": 15,
+   "height": 11,
+   "pivot": [
+    2,
+    5
+   ]
+  },
+  {
+   "key": "enemy-crystal/strongest/0",
+   "x": 561,
+   "y": 129,
+   "width": 23,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-crystal/strongest/1",
+   "x": 589,
+   "y": 129,
+   "width": 24,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-crystal/strongest/2",
+   "x": 617,
+   "y": 129,
+   "width": 25,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-crystal/strongest/3",
+   "x": 645,
+   "y": 129,
+   "width": 26,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-crystal/finisher/0",
+   "x": 673,
+   "y": 129,
+   "width": 24,
+   "height": 10,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "enemy-crystal/finisher/1",
+   "x": 701,
+   "y": 129,
+   "width": 25,
+   "height": 10,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "enemy-crystal/finisher/2",
+   "x": 729,
+   "y": 129,
+   "width": 26,
+   "height": 11,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "enemy-crystal/finisher/3",
+   "x": 757,
+   "y": 129,
+   "width": 27,
+   "height": 11,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "enemy-abyss/machinegun/0",
+   "x": 1,
+   "y": 145,
+   "width": 17,
+   "height": 8,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "enemy-abyss/machinegun/1",
+   "x": 29,
+   "y": 145,
+   "width": 18,
+   "height": 8,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "enemy-abyss/machinegun/2",
+   "x": 57,
+   "y": 145,
+   "width": 19,
+   "height": 10,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-abyss/machinegun/3",
+   "x": 85,
+   "y": 145,
+   "width": 20,
+   "height": 10,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-abyss/beam/0",
+   "x": 113,
+   "y": 145,
+   "width": 19,
+   "height": 6,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "enemy-abyss/beam/1",
+   "x": 141,
+   "y": 145,
+   "width": 20,
+   "height": 6,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "enemy-abyss/beam/2",
+   "x": 169,
+   "y": 145,
+   "width": 21,
+   "height": 7,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-abyss/beam/3",
+   "x": 197,
+   "y": 145,
+   "width": 22,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-abyss/sword/0",
+   "x": 225,
+   "y": 145,
+   "width": 21,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-abyss/sword/1",
+   "x": 253,
+   "y": 145,
+   "width": 23,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-abyss/sword/2",
+   "x": 281,
+   "y": 145,
+   "width": 25,
+   "height": 10,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "enemy-abyss/sword/3",
+   "x": 309,
+   "y": 145,
+   "width": 27,
+   "height": 10,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "enemy-abyss/ram/0",
+   "x": 337,
+   "y": 145,
+   "width": 19,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-abyss/ram/1",
+   "x": 365,
+   "y": 145,
+   "width": 20,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-abyss/ram/2",
+   "x": 393,
+   "y": 145,
+   "width": 21,
+   "height": 11,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "enemy-abyss/ram/3",
+   "x": 421,
+   "y": 145,
+   "width": 22,
+   "height": 11,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "enemy-abyss/special/0",
+   "x": 449,
+   "y": 145,
+   "width": 13,
+   "height": 9,
+   "pivot": [
+    2,
+    4
+   ]
+  },
+  {
+   "key": "enemy-abyss/special/1",
+   "x": 477,
+   "y": 145,
+   "width": 14,
+   "height": 9,
+   "pivot": [
+    2,
+    4
+   ]
+  },
+  {
+   "key": "enemy-abyss/special/2",
+   "x": 505,
+   "y": 145,
+   "width": 14,
+   "height": 11,
+   "pivot": [
+    2,
+    5
+   ]
+  },
+  {
+   "key": "enemy-abyss/special/3",
+   "x": 533,
+   "y": 145,
+   "width": 15,
+   "height": 11,
+   "pivot": [
+    2,
+    5
+   ]
+  },
+  {
+   "key": "enemy-abyss/strongest/0",
+   "x": 561,
+   "y": 145,
+   "width": 23,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-abyss/strongest/1",
+   "x": 589,
+   "y": 145,
+   "width": 24,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-abyss/strongest/2",
+   "x": 617,
+   "y": 145,
+   "width": 25,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-abyss/strongest/3",
+   "x": 645,
+   "y": 145,
+   "width": 26,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-abyss/finisher/0",
+   "x": 673,
+   "y": 145,
+   "width": 24,
+   "height": 10,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "enemy-abyss/finisher/1",
+   "x": 701,
+   "y": 145,
+   "width": 25,
+   "height": 10,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "enemy-abyss/finisher/2",
+   "x": 729,
+   "y": 145,
+   "width": 26,
+   "height": 11,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "enemy-abyss/finisher/3",
+   "x": 757,
+   "y": 145,
+   "width": 27,
+   "height": 11,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "enemy-swarm/machinegun/0",
+   "x": 1,
+   "y": 161,
+   "width": 17,
+   "height": 8,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "enemy-swarm/machinegun/1",
+   "x": 29,
+   "y": 161,
+   "width": 18,
+   "height": 8,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "enemy-swarm/machinegun/2",
+   "x": 57,
+   "y": 161,
+   "width": 19,
+   "height": 10,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-swarm/machinegun/3",
+   "x": 85,
+   "y": 161,
+   "width": 20,
+   "height": 10,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-swarm/beam/0",
+   "x": 113,
+   "y": 161,
+   "width": 19,
+   "height": 6,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "enemy-swarm/beam/1",
+   "x": 141,
+   "y": 161,
+   "width": 20,
+   "height": 6,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "enemy-swarm/beam/2",
+   "x": 169,
+   "y": 161,
+   "width": 21,
+   "height": 7,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-swarm/beam/3",
+   "x": 197,
+   "y": 161,
+   "width": 22,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-swarm/sword/0",
+   "x": 225,
+   "y": 161,
+   "width": 21,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-swarm/sword/1",
+   "x": 253,
+   "y": 161,
+   "width": 23,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-swarm/sword/2",
+   "x": 281,
+   "y": 161,
+   "width": 25,
+   "height": 10,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "enemy-swarm/sword/3",
+   "x": 309,
+   "y": 161,
+   "width": 27,
+   "height": 10,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "enemy-swarm/ram/0",
+   "x": 337,
+   "y": 161,
+   "width": 19,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-swarm/ram/1",
+   "x": 365,
+   "y": 161,
+   "width": 20,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-swarm/ram/2",
+   "x": 393,
+   "y": 161,
+   "width": 21,
+   "height": 11,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "enemy-swarm/ram/3",
+   "x": 421,
+   "y": 161,
+   "width": 22,
+   "height": 11,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "enemy-swarm/special/0",
+   "x": 449,
+   "y": 161,
+   "width": 13,
+   "height": 9,
+   "pivot": [
+    2,
+    4
+   ]
+  },
+  {
+   "key": "enemy-swarm/special/1",
+   "x": 477,
+   "y": 161,
+   "width": 14,
+   "height": 9,
+   "pivot": [
+    2,
+    4
+   ]
+  },
+  {
+   "key": "enemy-swarm/special/2",
+   "x": 505,
+   "y": 161,
+   "width": 14,
+   "height": 11,
+   "pivot": [
+    2,
+    5
+   ]
+  },
+  {
+   "key": "enemy-swarm/special/3",
+   "x": 533,
+   "y": 161,
+   "width": 15,
+   "height": 11,
+   "pivot": [
+    2,
+    5
+   ]
+  },
+  {
+   "key": "enemy-swarm/strongest/0",
+   "x": 561,
+   "y": 161,
+   "width": 23,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-swarm/strongest/1",
+   "x": 589,
+   "y": 161,
+   "width": 24,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-swarm/strongest/2",
+   "x": 617,
+   "y": 161,
+   "width": 25,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-swarm/strongest/3",
+   "x": 645,
+   "y": 161,
+   "width": 26,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-swarm/finisher/0",
+   "x": 673,
+   "y": 161,
+   "width": 24,
+   "height": 10,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "enemy-swarm/finisher/1",
+   "x": 701,
+   "y": 161,
+   "width": 25,
+   "height": 10,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "enemy-swarm/finisher/2",
+   "x": 729,
+   "y": 161,
+   "width": 26,
+   "height": 11,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "enemy-swarm/finisher/3",
+   "x": 757,
+   "y": 161,
+   "width": 27,
+   "height": 11,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "enemy-null/machinegun/0",
+   "x": 1,
+   "y": 177,
+   "width": 17,
+   "height": 8,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "enemy-null/machinegun/1",
+   "x": 29,
+   "y": 177,
+   "width": 18,
+   "height": 8,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "enemy-null/machinegun/2",
+   "x": 57,
+   "y": 177,
+   "width": 19,
+   "height": 10,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-null/machinegun/3",
+   "x": 85,
+   "y": 177,
+   "width": 20,
+   "height": 10,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-null/beam/0",
+   "x": 113,
+   "y": 177,
+   "width": 19,
+   "height": 6,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "enemy-null/beam/1",
+   "x": 141,
+   "y": 177,
+   "width": 20,
+   "height": 6,
+   "pivot": [
+    3,
+    3
+   ]
+  },
+  {
+   "key": "enemy-null/beam/2",
+   "x": 169,
+   "y": 177,
+   "width": 21,
+   "height": 7,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-null/beam/3",
+   "x": 197,
+   "y": 177,
+   "width": 22,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-null/sword/0",
+   "x": 225,
+   "y": 177,
+   "width": 21,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-null/sword/1",
+   "x": 253,
+   "y": 177,
+   "width": 23,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-null/sword/2",
+   "x": 281,
+   "y": 177,
+   "width": 25,
+   "height": 10,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "enemy-null/sword/3",
+   "x": 309,
+   "y": 177,
+   "width": 27,
+   "height": 10,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "enemy-null/ram/0",
+   "x": 337,
+   "y": 177,
+   "width": 19,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-null/ram/1",
+   "x": 365,
+   "y": 177,
+   "width": 20,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-null/ram/2",
+   "x": 393,
+   "y": 177,
+   "width": 21,
+   "height": 11,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "enemy-null/ram/3",
+   "x": 421,
+   "y": 177,
+   "width": 22,
+   "height": 11,
+   "pivot": [
+    3,
+    5
+   ]
+  },
+  {
+   "key": "enemy-null/special/0",
+   "x": 449,
+   "y": 177,
+   "width": 13,
+   "height": 9,
+   "pivot": [
+    2,
+    4
+   ]
+  },
+  {
+   "key": "enemy-null/special/1",
+   "x": 477,
+   "y": 177,
+   "width": 14,
+   "height": 9,
+   "pivot": [
+    2,
+    4
+   ]
+  },
+  {
+   "key": "enemy-null/special/2",
+   "x": 505,
+   "y": 177,
+   "width": 14,
+   "height": 11,
+   "pivot": [
+    2,
+    5
+   ]
+  },
+  {
+   "key": "enemy-null/special/3",
+   "x": 533,
+   "y": 177,
+   "width": 15,
+   "height": 11,
+   "pivot": [
+    2,
+    5
+   ]
+  },
+  {
+   "key": "enemy-null/strongest/0",
+   "x": 561,
+   "y": 177,
+   "width": 23,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-null/strongest/1",
+   "x": 589,
+   "y": 177,
+   "width": 24,
+   "height": 8,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-null/strongest/2",
+   "x": 617,
+   "y": 177,
+   "width": 25,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-null/strongest/3",
+   "x": 645,
+   "y": 177,
+   "width": 26,
+   "height": 9,
+   "pivot": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "enemy-null/finisher/0",
+   "x": 673,
+   "y": 177,
+   "width": 24,
+   "height": 10,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "enemy-null/finisher/1",
+   "x": 701,
+   "y": 177,
+   "width": 25,
+   "height": 10,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "enemy-null/finisher/2",
+   "x": 729,
+   "y": 177,
+   "width": 26,
+   "height": 11,
+   "pivot": [
+    3,
+    6
+   ]
+  },
+  {
+   "key": "enemy-null/finisher/3",
+   "x": 757,
+   "y": 177,
+   "width": 27,
+   "height": 11,
+   "pivot": [
+    3,
+    6
+   ]
+  }
+ ]
+}

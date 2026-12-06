@@ -11,7 +11,9 @@ crack are damped or merged back into their parent before anything is written.
 """
 from pathlib import Path
 from PIL import Image,ImageChops
-import argparse,hashlib,json,math,struct
+import argparse,hashlib,json,math,struct,sys
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import art_set
 ROOT=Path(__file__).resolve().parents[1]
 CLIPS=[dict(name='Idle',first=0,count=4,fps=4,loop=True),dict(name='Move',first=4,count=8,fps=12,loop=True),dict(name='Attack',first=12,count=8,fps=16,loop=False),dict(name='Hit',first=20,count=3,fps=15,loop=False),dict(name='Death',first=23,count=8,fps=12,loop=False),dict(name='Victory',first=31,count=4,fps=8,loop=True)]
 IDENTITY=(1,0,0,0,1,0)
@@ -335,7 +337,7 @@ def add_legs(b,main,box,kind):
         front=index>=(len(legs)+1)//2 if len(legs)>1 else False;phase=(index&1)|(2 if front else 0)
         pivot=(middle(p[0] for p in leg if p[1]==top),top)
         if height>=7:
-            knee=top+height//2;kx=middle(p[0] for p in leg if p[1]==knee)
+            knee=top+height//2;kx=middle([p[0] for p in leg if p[1]==knee] or [p[0] for p in leg])      # a leg may skip a row (scraps under it)
             upper=b.add(f'leg{index}_upper','leg_upper',{p for p in leg if p[1]<=knee},pivot,phase=phase,under=True,reach=height)
             below=[p[0] for p in leg if p[1]==knee+1] or [kx]
             if upper>=0:b.add(f'leg{index}_lower','leg_lower',{p for p in leg if p[1]>knee},(middle(below),knee),parent=upper,phase=phase,under=True,reach=bottom-knee)
@@ -399,6 +401,17 @@ def make_rig(u,image):
     groups=components(solid);main=groups[0];kind=movement(u);bio=u['kind']=='organic'
     x0=min(p[0] for p in main);x1=max(p[0] for p in main);y0=min(p[1] for p in main);y1=max(p[1] for p in main);box=(x0,y0,x1,y1)
     w=x1-x0+1;h=y1-y0+1;cx=(x0+x1)/2;cy=(y0+y1)/2;b=Builder(main,solid);drop=0;socket=u['sockets']['weapon']
+    spec=art_set.authored(u['key'])
+    if spec:
+        # Drawn from the parts book: the generator knows every part, pivot and parent exactly.
+        for q in spec['parts']:
+            own=from_runs(q['runs'])&solid;px,py=q['pivot']
+            if not own:continue
+            top=min(p[1] for p in own);bottom=max(p[1] for p in own)
+            reach=bottom-top+1 if q['role'] in('leg_upper','leg_lower') else max(math.hypot(x-px,y-py) for x,y in own)
+            if q['role']=='leg_upper':drop=max(drop,G_leg_height(spec,q,solid))
+            b.parts.append(dict(name=q['name'],role=q['role'],phase=q['phase'],parent=q['parent'],pivot=[px,py],under=q['under'],amp=1.0,reach=round(reach,1),own=own))
+        return finish_rig(kind,bio,solid,groups,b.parts,drop,(x0,y0,x1,y1),'parts authored by the redesign parts book; tools/check_joint_rigs.py inspects every pose')
     if kind in('biped','quadruped'):
         hip,drop=add_legs(b,main,box,kind)
         if kind=='biped' and not bio:add_front_arm(b,main,box,hip,socket)
@@ -452,6 +465,18 @@ def make_rig(u,image):
             if b.add(f'float{floats}','float',group,(gx,gy),phase=floats,minimum=8)>=0:floats+=1
     parts=b.parts
     if not parts:parts.append(static_part(u,solid))     # rigid bodies still need one indexed component
+    return finish_rig(kind,bio,solid,groups,parts,drop,(x0,y0,x1,y1),'silhouette-derived pixel-preserving rig; tools/check_joint_rigs.py inspects every pose')
+
+def G_leg_height(spec,upper,solid):
+    """Hip-to-sole height of an authored leg (upper part plus what hangs from it)."""
+    index=spec['parts'].index(upper);pixels=from_runs(upper['runs'])
+    for q in spec['parts']:
+        if q['parent']==index:pixels|=from_runs(q['runs'])
+    pixels&=solid
+    return max(p[1] for p in pixels)-min(p[1] for p in pixels)+1 if pixels else 0
+
+def finish_rig(kind,bio,solid,groups,parts,drop,box,review):
+    x0,y0,x1,y1=box;cx=(x0+x1)/2;cy=(y0+y1)/2
     claimed=set().union(*[p['own'] for p in parts]);body=solid-claimed
     for part in parts:
         # A limb hinges where it actually meets its parent.
@@ -462,7 +487,7 @@ def make_rig(u,image):
         if part['role'] in('leg_upper','leg_lower','arm','tail','head','fin','pod','wing','seg'):part['amp']=round(min(1.0,max(.45,11/max(part['reach'],1))),2)
     airborne=kind in('fly','hover');settled=max(p[1] for p in solid-set().union(*[q['own'] for q in parts if q['role']=='float']));ground=max(settled,GROUND_ROW) if airborne else settled
     return dict(kind=kind,bio=bio,box=[x0,y0,x1,y1],ground=ground,anchors=[[round(cx),y1],[x0,y1],[x1,y1],[round(cx),round(cy)]],drop=drop,parts=parts,solid=solid,clips=CLIPS,
-        review='silhouette-derived pixel-preserving rig; tools/check_joint_rigs.py inspects every pose')
+        review=review)
 
 def layer_pixels(rig):
     """Pixels of the body followed by each part, including joint underlays."""
