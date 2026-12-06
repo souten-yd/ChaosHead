@@ -9324,47 +9324,121 @@
   {
     "stage": 66,
     "chapter": "深淵戦線",
-    "title": "深淵戦線：反撃",
-    "objective": "重力炉を停止する",
+    "title": "作ったものの行方",
+    "objective": "アイアン工廠の固定具台帳を確保する。",
     "scenes": {
       "before": [
         {
-          "speaker": "f0_5",
-          "text": "反撃作戦だ。重力炉を停止する。",
-          "expression": "neutral"
+          "speaker": "f7_2",
+          "text": "固定具の穴は九つ。隔壁に使うのは八つだけだ。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f7_0",
-          "text": "炉を止めれば街が凍る。お前たちに責任が取れるか。",
-          "expression": "anger"
+          "speaker": "f0_2",
+          "text": "余った一つが片側重力輪の逃げ口か。あの図面を描いた奴、避難所の寸法まで入れてやがる。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
+          "speaker": "f9_4",
+          "text": "私がその穴を現場で開けた。どの扉も同じ工具で直せるのだと思っていた。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_4",
+          "text": "知らずに開けた穴を、知った今どうする？",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f9_4",
+          "text": "塞ぐ。だが塞いで使えなくなった隔壁の持ち主には、私から説明する。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "text": "設計の写しも取る。別の港に同じ穴が残っていれば、今日の一本だけじゃ足りない。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f7_2",
+          "text": "工廠の防衛機は製品の分解を妨害する。台帳を動かすのは私に任せろ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_2",
+          "text": "出口まで台車を寄せる。売った機械の話、帰りにもう一度聞かせてくれ。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f9_4",
+          "text": "九番穴から設備に帰還座標を借りられる。借りられた扉は、こちらからは開けられぬ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_4",
+          "text": "迎えを出した場所が先に閉じるのね。救援設備としては、ずいぶん性格が悪い。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
-          "speaker": "f0_6",
-          "text": "作戦区域を確保。次の座標を送ります。",
-          "expression": "neutral"
+          "speaker": "f7_2",
+          "text": "初回納入先は中央原設備。宛名は役職で、個人名は工廠に残されていない。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_0",
-          "text": "負傷者を収容しろ。先へ進む。"
+          "speaker": "f0_6",
+          "text": "受領照合の控えなら、晶洞の外部観測庫にあるはずです。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f9_4",
+          "text": "今度は工具を貸す相手の名前を聞く。困った時だけ使う道具ほど、誰が持つかを忘れぬように。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_2",
+          "text": "じゃあ行くぞアンカー。まず一番古い穴を見つける。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
-          "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "speaker": "f7_2",
+          "text": "台帳を退避炉へ戻した。時間は稼げるが開ける手が足りない。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_2",
+          "text": "今は人を出せ。次は作った連中で開け方を考える。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f0_6",
+          "text": "晶洞の観測庫を予約しました。地上切断の日の受領印を、原本として照合します。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -9379,52 +9453,128 @@
       "enemy-iron-26",
       "enemy-iron-28"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "隔壁の固定具とカロンの錨が同じ発注で作られた。",
+    "foreshadow": "救援設備を通じてカロンが帰還先を選べる。"
   },
   {
     "stage": 67,
     "chapter": "深淵戦線",
-    "title": "深淵戦線：潜入",
-    "objective": "重力炉を停止する",
+    "title": "届いた拒否",
+    "objective": "晶洞の外部観測庫でゼロの拒否と中央受領票を照合する。",
     "scenes": {
       "before": [
         {
-          "speaker": "f0_6",
-          "text": "潜入作戦だ。重力炉を停止する。",
-          "expression": "neutral"
+          "speaker": "f8_2",
+          "text": "その古い声を、再生してもよいか。聞き手には退席する権利を残す。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f8_1",
-          "text": "結晶に刻まれた記憶を、お前たちは兵器と呼ぶ。",
-          "expression": "anger"
-        },
-        {
-          "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
+          "speaker": "f0_9",
+          "text": "私は残る。私が断ったということを、今日は自分で確認したい。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "text": "俺も聞かせてくれ。俺に届かなかったのか、どこかで聞こえていたのか。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_6",
+          "text": "中継器の検収番号が一致。別経路の観測なので、ここでは中央から修正できません。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f8_2",
+          "text": "保管庫の守備派は開示を拒む。発信者が生きていない扱いだからだ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_9",
+          "text": "なら私が入って話す。帳票より今の声が先に届く距離まで、道を作ってくれ。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f0_4",
+          "text": "電子鍵に旧軍の生死表を読ませないわ。本人が触るまで扉を守る。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_9",
+          "text": "私がここに立つ。開ける理由に、私より古い私を持ち出すな。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f0_6",
+          "text": "受領音が入りました。ゼロの拒否は伝送成功。十九秒後、認証局が同じ声紋で同意へ差し替えています。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "聞こえていたんだな。……だったら、返事をしなかった奴の方を探せる。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
-          "speaker": "f0_6",
-          "text": "作戦区域を確保。次の座標を送ります。",
-          "expression": "neutral"
+          "speaker": "f0_9",
+          "text": "あの日、私は答えられた。失敗した記憶だけがずっと残っていた。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_0",
-          "text": "負傷者を収容しろ。先へ進む。"
+          "speaker": "f0_5",
+          "text": "今のお前にだけ頼みたいことがある。これを抱えたままでも、今日の夕飯に来い。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_9",
+          "text": "行く。先に、拒否を聞けなかった他の人にもこの記録を渡してくれ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f8_2",
+          "text": "原設備で印を読めば、誰が書き足したかまで分かる。証人として共に行こう。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
-          "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "speaker": "f0_9",
+          "text": "扉が閉じた。私はここにいたのに、また登録が私を退けた。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_6",
+          "text": "映っています。扉の前で返答したあなたを消さない。次もこの記録を持って戻ります。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f0_6",
+          "text": "受領印を原設備へ照会します。……向こうから、リヒターの声で応答が来ました。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -9439,52 +9589,180 @@
       "enemy-crystal-27",
       "enemy-crystal-26"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "拒否は通信事故で失われたのではなく、受領後に無効化されていた。",
+    "foreshadow": "命令の署名者を照合するには原設備とその場の証人が必要になる。"
   },
   {
     "stage": 68,
     "chapter": "深淵戦線",
-    "title": "深淵戦線：突破",
-    "objective": "重力炉を停止する",
+    "title": "渡し守の素顔",
+    "objective": "アビスの原設備で署名を照合し、隣接する居住区を守る。",
     "scenes": {
       "before": [
         {
-          "speaker": "f0_7",
-          "text": "突破作戦だ。重力炉を停止する。",
-          "expression": "neutral"
+          "speaker": "f1_3",
+          "text": "査察団は降りていい。手順を守る限り、この港で私が君たちの安全を預かる。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f9_2",
-          "text": "重力の傷はまだ閉じていない。",
-          "expression": "anger"
+          "speaker": "f0_6",
+          "text": "受領印とアビス側の原本を照合します。預けるのは記録の写しだけです。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f9_0",
+          "text": "私の住民の弁も、今は私の手元に置く。記録ひとつのために港全体を担保にはせぬ。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
+          "text": "照合欄に下層重力支持の切断指示。事故報告より前の日付です。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "text": "俺の中継器が受け取った承諾で、この命令を通したのか。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f1_3",
+          "text": "君が現場へ運んだおかげで決裁が成立した。君自身は、任務をよく果たしたよ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_9",
+          "text": "私は同意しなかった。その返答を、あなたは受け取った。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f0_1",
+          "text": "写しを独立回線へ。居住面の圧力が落ち始めました。設備前の防衛機を退けます。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f9_0",
+          "text": "圧は持たせる。住民が表に載っているかを問う者は、ここの弁に近づけるな。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f0_6",
+          "text": "拒否と切断命令を同時公開しました。差し替えを承認したのはリヒターです。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f1_3",
+          "text": "回線を戻せ。帰った者は誰のおかげで息をしたと思っている。次に配給表から外れるのは君たちだ。",
+          "expression": "anger",
+          "pose": "normal"
+        }
+      ],
+      "boss": [
+        {
+          "speaker": "f0_4",
+          "text": "黒い逆三角、片側の重力輪。工廠のカロンだ。銅の印まで指輪と同じ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f1_3",
+          "text": "渡れる者を選んだから、向こう岸に人がいる。全員に順を聞いていたら一艇も出なかった。",
+          "expression": "anger",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "俺が運んだのは救命の中継器だと聞いた。お前の決裁で死んだ人を、俺は今度こそ名前で呼ぶ。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "retreat": [
+        {
+          "speaker": "f0_4",
+          "text": "カロンが錨を離した。片輪から出た排熱が、隣の隔壁に吸われる。追うなら今よ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f9_1",
+          "text": "錨を手放した反動で救難路の扉が閉じる。岸側には重傷者が残っている！",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "追撃中止。火器を下ろして救難路を開ける。ここであいつと同じ計算はしない。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_6",
+          "text": "排熱の記録は残しました。まず帰る人を数えてください。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
-          "speaker": "f0_6",
-          "text": "作戦区域を確保。次の座標を送ります。",
-          "expression": "neutral"
+          "speaker": "f9_0",
+          "text": "居住面が持った。倒した数ではなく、弁が開いた分だけ、今日は帰れる。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_9",
+          "text": "私が拒否した時、私が待っていたのはこういう返事だった。『まだそこにいる』を、聞いてくれる返事。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "負傷者を収容しろ。先へ進む。"
+          "text": "遅くなった。俺の中継器の役割も今の配信に足す。リヒターの名前だけを出して終わらせない。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_8",
+          "text": "私の延期も。決めた者だけの記録にすれば、次にまた誰かが『私は部品を作っただけ』と言える。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
           "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "text": "原設備の保持に失敗。写しを持って圧力区画に後退します。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "リヒターの証言を撤回して出してもらうことはしない。自分たちで別の出口を探す。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f0_6",
+          "text": "観測器だけでは帰還先の熱がどこへ消えたか読めません。群体の生きた中継網なら、熱を別々の場所で測っています。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -9499,52 +9777,128 @@
       "enemy-abyss-25",
       "enemy-abyss-28"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "リヒターの決裁とカロンが結びつき、地球の下層切断が意図的だったと判明する。",
+    "foreshadow": "カロンの帰還口を通った時に、現地の独立した観測だけが痕跡を拾える。"
   },
   {
     "stage": 69,
     "chapter": "深淵戦線",
-    "title": "深淵戦線：決戦準備",
-    "objective": "重力炉を停止する",
+    "title": "一つずつの熱",
+    "objective": "群体の観測路を開き、カロン離脱時の熱を照合する。",
     "scenes": {
       "before": [
         {
-          "speaker": "f0_8",
-          "text": "決戦準備作戦だ。重力炉を停止する。",
-          "expression": "neutral"
+          "speaker": "f10_0",
+          "text": "答えを一つに揃えられる。こちらへ来た熱は南からだ。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f10_3",
-          "text": "我らは死者の声を忘れない。",
-          "expression": "anger"
+          "speaker": "f10_2",
+          "text": "私は上からと答えた。答えを揃えれば、私の位置が消える。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
+          "speaker": "f0_6",
+          "text": "同時にどちらも正しいかもしれません。見た場所と時刻もください。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f10_4",
+          "text": "観測殻の守備群が異議を閉じる。少数の警報は誤りと見なされている。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_1",
+          "text": "ここで必要なのは測定者の数です。全員が同じことを言うなら、次の帰還口は特定できません。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "text": "違った答えごと運ぶ。観測した殻には、全部こちらの回線を通してくれ。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f10_4",
+          "text": "異なる波形を送る殻を先に守る。私の答えと一致するかは後でいい。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_4",
+          "text": "照準に頼るなら、なるべく多くの目で見た方がいい。こっちも同じよ。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f0_6",
+          "text": "件の輪が三か所で熱を失っています。終点の手前で一度、熱を逃してる。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_2",
+          "text": "あの装甲じゃ二度続けて離脱できねえ。次に跳ぶなら、外に据えた帰還口を使う。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
+          "speaker": "f10_2",
+          "text": "私の上は、別の殻の南につながった。どちらも消えなかった。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f10_0",
+          "text": "我らで一致したことにしてはならぬな。殻ごとの位置も渡す。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
           "speaker": "f0_6",
-          "text": "作戦区域を確保。次の座標を送ります。",
-          "expression": "neutral"
+          "text": "これで次の観測器を置く場所が分かります。機体を逃したからといって、そのまま手掛かりを失ったわけじゃない。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "負傷者を収容しろ。先へ進む。"
+          "text": "その位置へ行く前に、この海の生命維持を自分たちの手に戻そう。追う船が出るたびに港が沈むのは終わりだ。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
-          "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "speaker": "f10_2",
+          "text": "殻の封鎖で一つの観測が消えた。残りを揃えたら、穴を隠すことになる。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_6",
+          "text": "穴は残します。次は消えた場所へ一緒に行きましょう。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f9_2",
+          "text": "分離弁を試せる。ヌルの保全制御が拒んでいるが、キメラから届いた手順なら中央表を止めずに試運転できる。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -9559,52 +9913,172 @@
       "enemy-swarm-19",
       "enemy-swarm-26"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "観測網の個体が異なる位置から帰還痕を捉えていた。",
+    "foreshadow": "カロンが一度開いた帰還口には再使用の準備が要る。"
   },
   {
     "stage": 70,
     "chapter": "深淵戦線",
-    "title": "深淵戦線：決戦",
-    "objective": "重力炉を停止する",
+    "title": "中央のない一呼吸",
+    "objective": "ヌルの保全機から分離弁を守り、アビスで独立した圧力維持を成立させる。",
     "scenes": {
       "before": [
         {
-          "speaker": "f0_9",
-          "text": "決戦作戦だ。重力炉を停止する。",
-          "expression": "neutral"
+          "speaker": "f9_2",
+          "text": "分離できるのはこの湾だけだ。地上の重力炉まで同じように動くと思うな。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f11_4",
-          "text": "旧命令を実行中。例外申請を拒否する。",
-          "expression": "anger"
+          "speaker": "f6_2",
+          "text": "了解。私たちの医療手順も、圧の違う部屋ごとに試した。今日は最初の一室ですね。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
-          "speaker": "f0_8",
-          "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-          "expression": "neutral"
+          "speaker": "f11_0",
+          "text": "保全機は生存数を予測する。知りもしない住民を勝手に数え、停止を選ぶのは予測ではない。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f9_3",
+          "text": "中央へ委ねる範囲を発電だけに。配分に口を出させない条件で試します。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_1",
+          "text": "失敗したら復帰用の弁は手動です。誰かに許可を取り直す時間は設けません。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "全員、配置につけ。生きて帰るぞ。",
-          "pose": "command"
+          "text": "始めてくれ。最初に聞くのは設備の成功音じゃない。居住区の返事だ。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "start": [
+        {
+          "speaker": "f9_1",
+          "text": "第一隔壁、手動へ。私の後ろの小室から切り替える。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_7",
+          "text": "住人の返事を聞いてから次。撃ち返すのは俺がやる。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "important": [
+        {
+          "speaker": "f9_2",
+          "text": "供給は中央とつながったまま。配分の上書きだけ通らない。狙った通りだ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f11_0",
+          "text": "ここにあるのは私の許可ではない。現地から、運転継続の要求が出ている。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "boss": [
+        {
+          "speaker": "f11_0",
+          "text": "保全局の重機が自動復帰を試みる。扉を開けば今の試験が中央の成功記録に変換される。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f9_1",
+          "text": "私の区画は私が開ける。機械の側に都合のよい時まで、手を貸すつもりはない。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_1",
+          "text": "重機を隔壁から退けます。検証を続行してください。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "victory": [
         {
-          "speaker": "f0_6",
-          "text": "ソフィアが暴走の設計に関与していた",
-          "expression": "neutral"
+          "speaker": "f9_3",
+          "text": "第一居住区、異常なし。第二も同じ。圧力の貸し借りを中央へ申告せずに継続できています。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f9_0",
+          "text": "これでようやく、貸した隔壁の礼を言う声と、次を断る声の両方が出せる。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_8",
+          "text": "地上の炉ではもっと多くの独立した返事が要る。でも仕組みそのものを止めなくても、命令を止められる。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f10_0",
+          "text": "ハイヴには異議を同時に送る回線がある。今日の試験を持ち帰りたい。我らにも検証させてくれ。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_9",
+          "text": "私も行く。違う声が一つずつ残る仕組みを、外から見るだけではなく使いたい。",
+          "expression": "neutral",
+          "pose": "normal"
         },
         {
           "speaker": "f0_0",
-          "text": "この戦争の意味が変わったな。"
+          "text": "アステリアに伝えよう。帰還先を探す仕事と、各地が断れる手段を作る仕事。どちらも終わるまで地球へ帰れない。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ],
       "defeat": [
         {
+          "speaker": "f9_2",
+          "text": "圧力が規定を割った。予備弁を開ける。中央へ戻しても、異議を取り消す必要はない。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
           "speaker": "f0_1",
-          "text": "撤退命令。要塞を失えば全てが終わる。",
-          "expression": "hurt"
+          "text": "記録してから復帰。試験の失敗と、住民に権利がないという判断を、同じ欄に書かせません。",
+          "expression": "neutral",
+          "pose": "normal"
+        }
+      ],
+      "after": [
+        {
+          "speaker": "f0_6",
+          "text": "ノクスの同一星系内で、ハイヴへ巡航します。カイトを上げる前に、アビスに予備弁を二つ置いてきます。",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_3",
+          "text": "一つは数え違い用？",
+          "expression": "neutral",
+          "pose": "normal"
+        },
+        {
+          "speaker": "f0_6",
+          "text": "一つは次の検証用。借りた技術と一緒に、試し直せる余裕も渡したいんです。",
+          "expression": "neutral",
+          "pose": "normal"
         }
       ]
     },
@@ -9619,7 +10093,9 @@
       "enemy-null-25",
       "enemy-null-28"
     ],
-    "scriptStatus": "templated-draft"
+    "scriptStatus": "authored-unreviewed",
+    "incident": "局所の圧力維持を実証し、中央命令がなくても生きられる区画をつくる。",
+    "foreshadow": "ハイヴの自治観測網を使えば帰還口と分散運用の両方を検証できる。"
   },
   {
     "stage": 71,
