@@ -362,7 +362,7 @@ v1 と同じ 44 の key を作り直し、ゲームの呼び出しは変えま�
   - 効果音の既定は手元の合成です。Stable Audio の生成（`sfx_sa/`）は比べる用で、ゲームでは鳴りません。
 - 試聴の頁: `preview/audio-v2.html`。場面ごとに旧／新を並べ、ループの継ぎ目を聞くボタンと声の見本があります。
 - 置き場: `assets/audio/v2/`（manifest.json・bgm・sfx・cues・voice）。v1（assets/audio 直下）は上書きしません。
-- 配布の ZIP（`dist/chaoshead-browser-game.zip`）には v2 の全部と v1 の効果音・cue を入れ、v1 の BGM と比べる用の `sfx_sa` は入れません（ZIP の上限 95 MB のため）。ZIP の中で `?audio=v1` にすると BGM は鳴りません。v2 の BGM は v1 と同じ q4（約 128 kbps）です。
+- 配布の ZIP（`dist/chaoshead-browser-game.zip`）には v2 の全部と v1 の効果音・cue を入れ、v1 の BGM と比べる用の `sfx_sa` は入れません（ZIP の上限 95 MB のため）。ZIP の中では v1 の BGM が無いことを最初の読み込みで確かめ（その端末の頁を閉じるまで覚える）、`?audio=v1` でも v2 を鳴らし、「音: 旧/新」の釦を出しません。v2 の BGM は v1 と同じ q4（約 128 kbps）です。
 - 効果音の聞き比べ: `preview/sfx-compare.html`（key ごとに手元の合成と Stable Audio を並べ、割れ・LUFS を出す。押したときだけ鳴る。選んだ方を JSON で写せる）。
 - 作り直しの手順:
   1. `tools/audio_v2/generate.py`（SonicForge の音楽）

@@ -1,7 +1,7 @@
 // v2 音の切り替えと試聴の頁の試験。音は鳴らさない（Audio.play を差し替えて src だけ確かめる）。
 const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),cp=require('node:child_process');
 const root=path.resolve(__dirname,'..'),fixture=root+'/tests/fixtures/audio_v2/manifest.json';
-const gameFile=root+'/game/index.v2test.html',listenFile=root+'/preview/audio-v2.test.html';
+const gameFile=root+'/game/index.v2test.html',noV1File=root+'/game/index.nov1test.html',listenFile=root+'/preview/audio-v2.test.html';
 const sh=(args)=>cp.execFileSync('python3',args,{cwd:root,stdio:'pipe'});
 (async()=>{
 sh(['tools/build_browser_game.py','--audio-v2',fixture,'--out',gameFile]);sh(['tools/audio_v2/build_listen.py','--audio-v2',fixture,'--out',listenFile]);
@@ -32,6 +32,14 @@ try{
  // (c) ?audio=v2 then ?audio=v1
  await open('?audio=v2');await open('?audio=v1');assert.equal(await page.evaluate(()=>localStorage.getItem('chaoshead.audio')),'v1');assert.match(await bgmSrc('human-ally','battle'),/human-ally\/battle\.ogg$/);
  // no v2 data => always v1 (the committed game/index.html has AUDIO_V2=null unless v2 exists)
+ // (e) 配布の ZIP には v1 の BGM が無い: 最初の読み込みで気づき、?audio=v1 でも v2 を鳴らし、旧/新の釦を出さない
+ {const html=fs.readFileSync(gameFile,'utf8'),i=html.indexOf('const AUDIO='),j=html.indexOf('const AUDIO_V2=');
+  fs.writeFileSync(noV1File,html.slice(0,i)+html.slice(i,j).split('"bgm/').join('"bgm-missing/')+html.slice(j));
+  await page.goto('file://'+noV1File+'?audio=v1');await page.waitForFunction(()=>sessionStorage.getItem('chaoshead.noV1')==='1');
+  await page.waitForFunction(()=>window.ChaosGame&&ChaosGame.sound.catalog===AUDIO_V2,null,{timeout:15000});
+  assert.equal(await page.locator('#audioVer').count(),0);
+  assert.match(await bgmSrc('human-ally','battle'),/frontier\.ogg$/);
+  await page.evaluate(()=>sessionStorage.clear())}
  // (d) listen page
  await page.setViewportSize({width:375,height:800});await page.goto('file://'+listenFile);
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'横にはみ出す');
@@ -44,6 +52,6 @@ try{
  await page.evaluate(()=>{window.__paused=[];HTMLMediaElement.prototype.pause=function(){window.__paused.push(this.src)}});
  await page.evaluate(()=>{const [a,b]=document.querySelectorAll('audio');Object.defineProperty(a,'paused',{value:false});b.dispatchEvent(new Event('play'))});
  assert((await page.evaluate(()=>window.__paused)).length>=1);
- assert.deepEqual(errors,[]);console.log({defaultV2:true,v2Switch:true,persisted:true,backToV1:true,listenFits375:true,audioFilesExist:srcs.length});
-}finally{await browser.close();for(const f of [gameFile,listenFile])fs.rmSync(f,{force:true})}
+ assert.deepEqual(errors,[]);console.log({defaultV2:true,zipWithoutV1PlaysV2:true,v2Switch:true,persisted:true,backToV1:true,listenFits375:true,audioFilesExist:srcs.length});
+}finally{await browser.close();for(const f of [gameFile,noV1File,listenFile])fs.rmSync(f,{force:true})}
 })().catch(e=>{console.error(e);process.exitCode=1});

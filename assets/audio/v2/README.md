@@ -5,6 +5,8 @@ v1（この上の `assets/audio/`）は上書きしていません。ゲーム�
 - URL に `?audio=v1` を付ける（`?audio=v2` で新へ）
 - 見出しの「音: 旧/新」を押す
 
+配布の ZIP には v1 の BGM が入っていないので、ZIP では旧へ戻せません（釦も出ません）。
+
 効果音の既定は手元の合成（`sfx/`）です。Stable Audio の `sfx_sa/` は比べる用で、ゲームでは鳴りません。
 
 設計は [docs/AUDIO_REDESIGN.md](../../../docs/AUDIO_REDESIGN.md)、新旧の聞き比べは [preview/audio-v2.html](../../../preview/audio-v2.html) にあります。
