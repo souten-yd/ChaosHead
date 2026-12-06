@@ -7,7 +7,7 @@
     "fortress": 6,
     "hybrid": 3,
     "midboss": 2,
-    "boss": 1
+    "boss": 4
   },
   "records": [
     {
@@ -445,6 +445,69 @@
       "source": "source/fortress-frontier.png",
       "sourceRect": [
         1448,
+        0,
+        2172,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "swarm-wingchoir",
+      "name": "ウィング・クワイア",
+      "faction": "enemy-swarm",
+      "role": "大ボス・空中で群れを指揮する集合個体",
+      "silhouette": "後方に伸びる翅と振り子状に垂れた分節の腹部",
+      "motionPlan": "羽ばたきを止めた短い滑空の直後に急降下、腹部を跳ね上げて制動し再浮上",
+      "category": "boss",
+      "path": "sprites/swarm-wingchoir.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "23bce1f13d9d8d26fb844d16d069b36533a81c078244c7bf7ce6612a9d5667ab",
+      "source": "source/boss-megafauna.png",
+      "sourceRect": [
+        0,
+        0,
+        731,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "abyss-pressurebell",
+      "name": "プレッシャー・ベル",
+      "faction": "enemy-abyss",
+      "role": "大ボス・深層の圧力境界を渡る巨大生物",
+      "silhouette": "扁平な傘から圧力嚢と長い触腕が垂れる",
+      "motionPlan": "傘が縮む動きで前進、圧力嚢が順に膨らむ予兆から波を放ち、その後に腕を引き戻す",
+      "category": "boss",
+      "path": "sprites/abyss-pressurebell.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "53762a0e2c13a4c6bd0d25a2c4dfbdb9733ed7a7f379d8d86b9403a844125bb4",
+      "source": "source/boss-megafauna.png",
+      "sourceRect": [
+        690,
+        0,
+        1452,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "crystal-tripillar",
+      "name": "トライピラー",
+      "faction": "enemy-crystal",
+      "role": "大ボス・晶洞の地表を守る多脚個体",
+      "silhouette": "低い六脚と、甲殻から伸びる高さの異なる三本の晶柱",
+      "motionPlan": "前側の脚を固定して晶柱を順に傾ける、照射の反動を後ろ脚で受けて向きを変える",
+      "category": "boss",
+      "path": "sprites/crystal-tripillar.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "63e285e7cade0a7dfdb3d4c9052da306ad06ba4732303b25f4f2ec435f6ef4fc",
+      "source": "source/boss-megafauna.png",
+      "sourceRect": [
+        1351,
         0,
         2172,
         724
