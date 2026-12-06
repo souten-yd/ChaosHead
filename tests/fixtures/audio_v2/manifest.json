@@ -1,0 +1,9 @@
+{"version":2,"author":"fixture","method":"試験用の仮 manifest（v1 の ogg を指す）",
+ "bgm":[
+  {"key":"v2/battle_human-ally","scene":"battle_human-ally","sceneName":"通常戦・人類","group":"battle","ogg":"bgm/human-ally/frontier.ogg","duration":18.8,"loop":true,"lufs":-16.1,"truePeak":-1.2,"bpm":112,"prompt":"fixture prompt","generator":{"engine":"fixture","job_id":"x","seed":null},"maps":["human-ally/battle"],"compare":["human-ally/battle"]},
+  {"key":"v2/title","scene":"title","sceneName":"タイトル","group":"title","ogg":"bgm/human-ally/assault.ogg","duration":18,"loop":true,"lufs":-16,"truePeak":-1,"bpm":84,"prompt":"fixture","generator":{"engine":"fixture","job_id":"y","seed":null},"maps":[],"compare":[]}
+ ],
+ "sfx":[{"key":"beam_fire","ogg":"sfx/machinegun_burst.ogg","duration":0.9,"lufs":-14,"truePeak":-1,"method":"fixture","compare":"beam_fire"}],
+ "cues":[],
+ "voices":{"cast":[{"id":"leon","name":"レオン・ヴァルク","description":"低く落ち着いた男声","seed":1,"voice_id":"fx"}],
+  "lines":[{"key":"prologue/0","character":"leon","speaker":"レオン","text":"行くぞ。","emotion":"neutral","ogg":"sfx/ui_click.ogg","duration":0.3,"lufs":-18}]}}
