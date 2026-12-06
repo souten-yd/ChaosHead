@@ -13,6 +13,7 @@
 #include "Present.h"
 #include "Tilt.h"
 #include "StoryUI.h"
+#include "NavigationUI.h"
 #include "StoryPerf.h"
 #include "SdRemote.h"
 #ifdef CHAOS_LAUNCHER
@@ -23,9 +24,10 @@ namespace {
 using namespace chaos;
 #include "Version.h"
 constexpr const char*kFirmwareVersion=CHAOS_VERSION;
-device::StoryUI storyPlayer;device::StoryPerf storyPerf;bool storyEnabled=true,storyImportant=false,storyOutcome=false;
+device::NavigationUI navigation;
+device::StoryUI storyPlayer;device::StoryPerf storyPerf;bool storyEnabled=true,storyImportant=false,storyOutcome=false,transitChecked=false;
 device::Storage storage;device::SaveStore saveStore;device::AudioBank audio(storage);M5Canvas canvas(&M5.Display);device::Renderer renderer(storage,canvas);Combat battle;SaveData save;device::Presenter presenter(canvas);device::Tilt tilt;
-enum class Screen:uint8_t{Hangar,Deck,Equipment,Battle,Diagnostics,Redesign};device::RedesignTrial trial;Screen screen=Screen::Hangar;
+enum class Screen:uint8_t{Hangar,Deck,Equipment,Battle,Diagnostics,Redesign,Navigation};device::RedesignTrial trial;Screen screen=Screen::Hangar;
 // bench / soak の状態（シリアルの bench・soak コマンドが使う。実プレイでは None）
 enum class TestMode:uint8_t{None,Bench,Soak};
 struct TestState{TestMode mode=TestMode::None;uint32_t startMs=0,endMs=0,lastReportMs=0,battleStartMs=0,doneAtMs=0,battles=0;uint16_t stage=1;uint8_t ability=0;uint32_t lcdChecks=0,lcdBad=0;size_t lcdWorst=0;} test;
@@ -40,16 +42,62 @@ void button(int x,int y,int w,int h,const char*label,Tone tone=Tone::Normal){kit
 bool inside(int x,int y,int bx,int by,int w,int h){return x>=bx&&x<bx+w&&y>=by&&y<by+h;}
 void persist(){if(!saveStore.store(save))message("SAVE FAILED / ORIGINAL PRESERVED");}
 uint8_t effectiveAttack(size_t i){int n=unitIndex(save.deck[i]);return n<0?0:save.weapon[i]==255?kUnits[n].attack:save.weapon[i];}
-void prepareHangar(){storyPlayer.clear();trial.release();audio.stop();storage.images.clear();renderer.flushRle();storage.prepareFortress(save.fortress,save.baseLevel,0);screen=Screen::Hangar;}
+void prepareHangar(){navigation.journey.cancel();navigation.release();storyPlayer.clear();trial.release();audio.stop();storage.images.clear();renderer.flushRle();storage.prepareFortress(save.fortress,save.baseLevel,0);screen=Screen::Hangar;}
 void filtered(){friendlyCount=0;for(size_t i=0;i<kCatalogCount;i++)if(!kUnits[i].side&&(factionFilter<0||kUnits[i].faction==factionFilter))friendly[friendlyCount++]=i;if(rosterPage>=(friendlyCount+3)/4)rosterPage=0;}
 void prepareRoster(){storage.images.clear();renderer.flushRle();for(size_t i=0;i<4;i++){size_t j=rosterPage*4+i;if(j<friendlyCount){auto&d=kUnits[friendly[j]];storage.prepareUnit(d.key,d.attack,0);}}}
 void enterDeck(){audio.stop();screen=Screen::Deck;filtered();prepareRoster();}
 void startBattle(bool training,uint16_t stageOverride=0){
+ navigation.journey.cancel();
+ navigation.release();
  audio.stop();storage.images.clear();renderer.flushRle();canvas.fillScreen(ui::kBg);kit.plate(40,92,240,50);text(160,108,"LOADING OPERATION",ui::kSand);text(160,126,"NO IMAGE SD READS IN BATTLE",ui::kDim);presenter.settle();canvas.pushSprite(0,0);presenter.invalidate();uint32_t start=millis();
  practice=training;storyPlayer.enabled=!training&&storyEnabled;storyImportant=storyOutcome=false;uint16_t stageId=stageOverride?stageOverride:training?5:selectedStage;auto c=storage.stage(stageId);SaveData session=save;if(training){session.baseLevel=4;session.fortressLevels[session.fortress]=4;for(size_t i=0;i<kDeckSize;i++)session.armor[i]=session.frame[i]=session.weaponLevel[i]=3;sealSave(session);}
  if(storyPlayer.enabled)storyPlayer.prepare(stageId,!storyPlayer.openingSeen());else storyPlayer.clear();storage.prepare(session,c);audio.prepare(c.faction);storage.images.lock(true);if(!battle.start(session,c,fixedSeed?fixedSeed:(millis()|1))){message("INVALID STAGE / DECK");prepareHangar();return;}battle.storyMode=storyPlayer.enabled;if(training)battle.energy=9999;
  loadMs=millis()-start;imageReadsAtBattle=storage.images.readCount;camera=0;deckPage=0;selectedAbility=BaseAbility::Artillery;screen=Screen::Battle;banner[0]=0;lastFrame=millis();lastFrameUs=micros();if(test.mode!=TestMode::Soak)device::perf().reset();if(storyPlayer.enabled){if(!storyPlayer.openingSeen())storyPlayer.play(8);else if(!storyPlayer.play(0))storyPlayer.play(1);}
 }
+void depart(uint16_t target){
+ if(!storyEnabled){startBattle(false,target);return;}
+ using namespace chaos::nav;
+ const auto origin=planetOf(navigation.save.currentStage);
+ if(baseAllowed(origin,save.fortress)){
+  navigation.save.bases[origin]=save.fortress;
+  seal(navigation.save);
+ }
+ if(!navigation.journey.begin(navigation.save,target,save.unlocked))return;
+ presenter.settle();
+ audio.stop();
+ storyPlayer.clear();
+ storyPlayer.enabled=true;
+ storage.images.clear();
+ renderer.flushRle();
+ for(auto planet:{origin,planetOf(target)}){
+  const auto base=navigation.save.bases[planet];
+  storage.prepareFortress(base,save.fortressLevels[base],0);
+ }
+ navigation.preload();
+ transitChecked=false;
+ screen=Screen::Navigation;
+ lastFrame=millis();
+}
+
+void updateNavigation(uint32_t dt){
+ auto& journey=navigation.journey;
+ journey.update(dt);
+ if(!transitChecked&&journey.phase()==nav::Phase::Cruise){
+  transitChecked=true;
+  presenter.settle();
+  if(storyPlayer.playTransit(journey.target()))return;
+ }
+ if(!journey.arrived())return;
+ const auto target=journey.target();
+ setFortress(save,navigation.save.bases[nav::planetOf(target)]);
+ const bool stored=navigation.persist();
+ persist();
+ navigation.release();
+ journey.cancel();
+ startBattle(false,target);
+ if(!stored)message("TRAVEL SAVE FAILED / ORIGINAL PRESERVED");
+}
+
 void effects(){Event e;while(battle.popEvent(e)){
  int n=unitIndex(e.key);bool organic=n>=0&&kUnits[n].organic;
  if(e.type==EventType::Attack){const char*machine[]={"beam_fire","machinegun_burst","sword_swing","ram_impact","missile_launch","rail_fire","ultimate_fire"};const char*animal[]={"organic_beam","organic_spore","organic_claw","organic_ram","organic_acid","organic_roar","organic_ultimate_fire"};audio.play(organic?animal[e.attack]:machine[e.attack]);}
@@ -137,6 +185,16 @@ void drawHangar(){char b[96];
 }
 void draw(){if(storyPlayer.active()){storyPlayer.draw(canvas);return;}if(!(screen==Screen::Battle&&device::opt.hud2&&(frameNo&1)&&!diagOverlay&&!banner[0]&&!battle.done&&!forceHud))canvas.fillScreen(ui::kBg);char b[96];
  if(screen==Screen::Battle){drawBattle();return;}
+ if(screen==Screen::Navigation){
+  navigation.draw(canvas);
+  const auto& journey=navigation.journey;
+  if(journey.phase()==nav::Phase::Ground||journey.phase()==nav::Phase::Board){
+   auto location=journey.legIndex()==0?journey.from():journey.target();
+   auto base=navigation.save.bases[nav::planetOf(location)];
+   renderer.fortress(base,save.fortressLevels[base],0,88+journey.progress()/24,153);
+  }
+  return;
+ }
  if(screen==Screen::Redesign){text(160,10,"REDESIGN TRIAL",ui::kSand,1);text(160,22,trial.labels[trial.plan],ui::kInk);trial.draw(canvas,millis());text(160,184,trial.status,ui::kDim);snprintf(b,sizeof b,"PAGE %d/%d",trial.page+1,trial.pages());button(8,196,72,38,"PLAN <");button(84,196,72,38,"PLAN >");button(160,196,72,38,b);button(236,196,76,38,"BACK");return;}
  if(screen==Screen::Diagnostics){text(160,12,"CORES3 / ARDUINO 3.3.13  v" CHAOS_VERSION,ui::kDim);diagnostics(30,12);snprintf(b,sizeof b,"SENS %u/%u",tilt.sens+1,device::Tilt::kLevels);button(8,170,96,26,"TILT CAL");button(112,170,96,26,b);button(216,170,96,26,tilt.on?"TILT ON":"TILT OFF",tilt.on?Tone::On:Tone::Off);button(8,206,96,28,"DESIGN");button(112,206,96,28,"BACK",Tone::Primary);button(216,206,96,28,audio.muted?"SOUND OFF":"SOUND ON",audio.muted?Tone::Off:Tone::On);return;}
  if(screen==Screen::Hangar){drawHangar();return;}
@@ -161,13 +219,14 @@ void draw(){if(storyPlayer.active()){storyPlayer.draw(canvas);return;}if(!(scree
 bool calibrateTilt(){float sum=0;int n=0;for(int i=0;i<10;i++){if(M5.Imu.update()){sum+=M5.Imu.getImuData().accel.x;n++;}delay(5);}if(!n)return false;tilt.offset=sum/n;tilt.save();return true;}
 const char*deployReason(){switch(battle.lastDeployError){case DeployError::Cooldown:return "COOLDOWN";case DeployError::Energy:return "NOT ENOUGH ENERGY";case DeployError::Capacity:return "SIDE LIMIT REACHED";case DeployError::Finished:return "BATTLE FINISHED";case DeployError::InvalidSlot:return "INVALID SLOT";default:return "DEPLOYMENT NOT READY";}}
 void touch(int x,int y){if(storyPlayer.active()){storyPlayer.input(x,y);return;}if(screen==Screen::Hangar&&y<25&&x>240){storyEnabled=!storyEnabled;message(storyEnabled?"STORY ON / DRAFT":"STORY OFF");return;}forceHud=3;
+ if(screen==Screen::Navigation){if(y>=220){if(x<160)prepareHangar();else navigation.journey.skip();}return;}
  if(screen==Screen::Redesign){if(y>=196){if(x<160){trial.plan=(trial.plan+(x<80?device::RedesignTrial::kPlans-1:1))%device::RedesignTrial::kPlans;trial.load();}else if(x<236)trial.page=(trial.page+1)%trial.pages();else{trial.release();screen=Screen::Diagnostics;}}return;}
  if(screen==Screen::Diagnostics){if(y>=205){if(x<108){audio.stop();storage.images.clear();screen=Screen::Redesign;trial.load();}else if(x<212)prepareHangar();else{audio.setMuted(!audio.muted);device::saveMute(audio.muted);}}else if(y>=170&&y<196){if(x<108){if(calibrateTilt())message("TILT ZEROED");}else if(x<212){tilt.sens=(tilt.sens+1)%device::Tilt::kLevels;tilt.save();}else{tilt.on=!tilt.on;tilt.save();}}return;}
  if(screen==Screen::Hangar){
 #ifdef CHAOS_LAUNCHER
   if(x<76&&y<24){audio.stop();M5.Speaker.stop();launcher::back();}
 #endif
- if(y>=42&&y<68){if(x<75)selectedStage=selectedStage>1?selectedStage-1:1;else if(x>245)selectedStage=selectedStage<save.unlocked?selectedStage+1:save.unlocked;else startBattle(false);}else if(y>=94&&y<134&&(x<40||x>280)){setFortress(save,(save.fortress+(x<40?9:1))%10);persist();prepareHangar();}else if(y>=152&&y<184){if(x<160){if(upgrade(save,0)){persist();prepareHangar();message("FORTRESS UPGRADED");}else message("NOT ENOUGH CR / MAX LEVEL");}else enterDeck();}else if(y>=192&&y<224){if(x<108)screen=Screen::Equipment;else if(x<212)screen=Screen::Diagnostics;else startBattle(true);}return;}
+ if(y>=42&&y<68){if(x<75)selectedStage=selectedStage>1?selectedStage-1:1;else if(x>245)selectedStage=selectedStage<save.unlocked?selectedStage+1:save.unlocked;else depart(selectedStage);}else if(y>=94&&y<134&&(x<40||x>280)){setFortress(save,(save.fortress+(x<40?9:1))%10);persist();prepareHangar();}else if(y>=152&&y<184){if(x<160){if(upgrade(save,0)){persist();prepareHangar();message("FORTRESS UPGRADED");}else message("NOT ENOUGH CR / MAX LEVEL");}else enterDeck();}else if(y>=192&&y<224){if(x<108)screen=Screen::Equipment;else if(x<212)screen=Screen::Diagnostics;else startBattle(true);}return;}
  if(screen==Screen::Deck||screen==Screen::Equipment){if(y>=27&&y<53){if(x<65){prepareHangar();return;}if(x<140){slot=(slot+(x<104?9:1))%kDeckSize;if(screen==Screen::Deck)prepareRoster();return;}if(screen==Screen::Deck){static constexpr int filters[]={-1,0,3,4,5,6};int n=0;while(n<6&&filters[n]!=factionFilter)n++;factionFilter=filters[(n+1)%6];rosterPage=0;filtered();prepareRoster();}return;}
   if(screen==Screen::Deck){if(y>=63&&y<154&&x>=8){size_t choice=(x-8)/78+rosterPage*4;if(choice<friendlyCount){if(setDeckSlot(save,slot,kUnits[friendly[choice]].key)){persist();message("DECK SAVED");}else message("ALREADY IN ANOTHER SLOT");}}else if(y>=180&&y<208&&(x<50||x>270)){size_t pages=(friendlyCount+3)/4;rosterPage=(rosterPage+(x<50?pages-1:1))%pages;prepareRoster();}else if(y>=214)screen=Screen::Equipment;return;}
   if(y>=65&&y<97){uint8_t a=save.weapon[slot];setWeapon(save,slot,a==255?0:a==6?255:a+1);persist();}
@@ -183,7 +242,7 @@ void touch(int x,int y){if(storyPlayer.active()){storyPlayer.input(x,y);return;}
 }
 }
 namespace {
-const char*screenName(){switch(screen){case Screen::Hangar:return "hangar";case Screen::Deck:return "deck";case Screen::Equipment:return "equip";case Screen::Battle:return "battle";case Screen::Redesign:return "redesign";default:return "diag";}}
+const char*screenName(){switch(screen){case Screen::Hangar:return "hangar";case Screen::Deck:return "deck";case Screen::Equipment:return "equip";case Screen::Battle:return "battle";case Screen::Redesign:return "redesign";case Screen::Navigation:return "navigation";default:return "diag";}}
 void appendf(String&out,const char*fmt,...){char b[480];va_list ap;va_start(ap,fmt);vsnprintf(b,sizeof b,fmt,ap);va_end(ap);out+=b;}
 // 計測を 1 行の JSON にする（stats / bench / soak が使う）。時間はミリ秒。区間の avg は 1 フレームあたり（Audio は中の SD 読み込みも含む）
 String statsJson(){
@@ -251,7 +310,7 @@ size_t lcdCompare(bool print){
  if(print)Serial.printf("OK lcdcmp total=%u differing_565=%u differing_over16=%u lcd_black=%u bbox=%d,%d..%d,%d\n",unsigned(total),unsigned(exact),unsigned(big),unsigned(zero),x0,y0,x1,y1);
  return exact;
 }
-bool sdBusy(){if(screen==Screen::Battle||test.mode!=TestMode::None){Serial.println("ERR battle or test running");return true;}return false;}
+bool sdBusy(){if(screen==Screen::Battle||screen==Screen::Navigation||test.mode!=TestMode::None){Serial.println("ERR battle, travel or test running");return true;}return false;}
 void helpText(){Serial.println("OK commands: ping help tap x y | hold x y ms | swipe x1 y1 x2 y2 [ms] | screen hangar|deck|equip|battle|diag|redesign | stage N | battle N [real] | auto on|off | stats | perfreset | shot | bench [sec] | soak minutes|stop | imu | present full|diff|dma | rle on [KiB]|off | mute on|off | cap ms | tilt cal|sens N|on|off|status | sdinfo | sdls [dir] [-r] | sdput path size crc32hex | sdget path | sdsha path | sdrm path | sdinit");}
 void handleCommand(char*line){
  char*arg[8];int n=0;char*save_=nullptr;for(char*t=strtok_r(line," \t",&save_);t&&n<8;t=strtok_r(nullptr," \t",&save_))arg[n++]=t;if(!n)return;
@@ -324,7 +383,7 @@ void runtimeSetup(){
  if(!canvas.createSprite(320,240)){canvas.setPsram(true);}
  if(!canvas.getBuffer()&&!canvas.createSprite(320,240)){M5.Display.fillScreen(0);M5.Display.setCursor(5,30);M5.Display.print("Framebuffer allocation failed");return;}
  presenter.setMode(device::PresentMode::DbufDiff); // 既定: 差分＋二重バッファ DMA（実測で最速。present full で従来の全画面に戻せる）
- storyPlayer.begin();tilt.load();audio.muted=device::loadMute();save=saveStore.load();selectedStage=save.unlocked;storage.begin();prepareHangar();if(saveStore.migrated)message("LEGACY SAVE PRESERVED");else if(saveStore.recovered)message("SAVE BACKUP RECOVERED");ready=true;lastFrame=millis();lastFrameUs=micros();Serial.printf("framebuffer %s\n",esp_ptr_external_ram(canvas.getBuffer())?"PSRAM":"internal");Serial.printf("ChaosHead %s Arduino %s / PSRAM %u / %s\n",kFirmwareVersion,ESP_ARDUINO_VERSION_STR,unsigned(ESP.getPsramSize()),storage.status);
+ storyPlayer.begin();tilt.load();audio.muted=device::loadMute();save=saveStore.load();navigation.begin(save.unlocked,save.fortress);selectedStage=save.unlocked;storage.begin();prepareHangar();if(saveStore.migrated)message("LEGACY SAVE PRESERVED");else if(saveStore.recovered)message("SAVE BACKUP RECOVERED");ready=true;lastFrame=millis();lastFrameUs=micros();Serial.printf("framebuffer %s\n",esp_ptr_external_ram(canvas.getBuffer())?"PSRAM":"internal");Serial.printf("ChaosHead %s Arduino %s / PSRAM %u / %s\n",kFirmwareVersion,ESP_ARDUINO_VERSION_STR,unsigned(ESP.getPsramSize()),storage.status);
 }
 void runtimeLoop(){
  if(!ready){delay(100);return;}
@@ -338,6 +397,7 @@ void runtimeLoop(){
  testDrive(now);
  bool narrativeFrame=storyPlayer.active();if(narrativeFrame)storyPlayer.update(dt);
  else if(screen==Screen::Battle&&storyPlayer.enabled&&storyPlayer.completedTrigger!=255){uint8_t done=storyPlayer.completedTrigger;storyPlayer.completedTrigger=255;if(done==8)storyPlayer.play(0);else if(done==0)storyPlayer.play(1);else if(done==4)storyPlayer.play(6);if(!storyPlayer.active())storyPlayer.nextQueued();narrativeFrame=storyPlayer.active();}
+ if(screen==Screen::Navigation&&!narrativeFrame){updateNavigation(dt);narrativeFrame=storyPlayer.active();}
  uint64_t storyPush=device::perf().secSum[device::PsPush],storyAudio=device::perf().secSum[device::PsAudio];
  if(screen==Screen::Battle&&!narrativeFrame){
   {device::Timed t(device::PsUpdate);if(!battle.done){if(device::opt.substep){uint32_t left=dt;int guard=0;while(left&&guard++<8){uint32_t step=left>33?33:left;battle.update(step);left-=step;}}else battle.update(dt);effects();if(!practice&&battle.claimReward(save))persist();}else battle.update(dt);}

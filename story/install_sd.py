@@ -17,6 +17,15 @@ def install(output):
   boss=json.loads((ROOT/'charon_manifest.json').read_text());record=next(r for r in boss['records'] if r['format']=='rgb565le-frames');raw=(ROOT/record['path']).read_bytes()
   if len(raw)!=147456 or hashlib.sha256(raw).hexdigest()!=record['sha256']:raise ValueError('CHARON integrity failure')
   records.append((record,raw))
+ nav_manifest=ROOT/'navigation/manifest.json'
+ if nav_manifest.is_file():
+  for record in json.loads(nav_manifest.read_text())['records']:
+   if record['format']!='rgb565le-frames':continue
+   source=(ROOT/record['path']).resolve()
+   if not source.is_relative_to(ROOT/'navigation/sprites'):raise ValueError('Unsafe navigation path')
+   raw=source.read_bytes()
+   if len(raw)!=record['width']*record['height']*record['frames']*2 or hashlib.sha256(raw).hexdigest()!=record['sha256'] or zlib.crc32(raw)!=record['crc32']:raise ValueError('Navigation asset integrity failure')
+   records.append((record,raw))
  for record,raw in records:
   dest=output/'ChaosHead/story'/record['path'];dest.parent.mkdir(parents=True,exist_ok=True)
   with tempfile.NamedTemporaryFile(dir=dest.parent,delete=False) as tmp:tmp.write(raw);path=Path(tmp.name)

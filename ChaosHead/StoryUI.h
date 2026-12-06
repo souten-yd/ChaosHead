@@ -23,6 +23,22 @@ void drawBoss(M5Canvas&c,const chaos::Fighter&u,int camera){int x=int(u.x)-camer
  void clear(){player_.cancel();queueCount_=0;for(auto&e:cache){free(e.data);e=Entry{};}used_=0;for(auto&e:cgCache_){free(e.data);e=CGEntry{};}cgCount_=0;free(charon_);charon_=nullptr;}
  void prepare(uint16_t id,bool opening=false){clear();stage=id;loadMicros=loadFailures=0;for(const auto&s:chaos::story::scenes)if((s.stage==id&&s.trigger!=chaos::story::Trigger::Transit)||(opening&&s.id==800))for(size_t i=0;i<s.count;i++){loadPortrait(s.lines[i].speaker,s.lines[i].expression);loadCG(s.lines[i].cg);}if(chaos::charonEncounter(id))loadCharon();}
  bool play(uint8_t trigger){if(!enabled)return false;if(player_.active()){if(queueCount_>=8)return false;queue_[queueCount_++]=trigger;return true;}uint16_t id=trigger==8?800:(stage-1)*8+trigger;bool ok=player_.start(chaos::story::find(id),save_);if(ok){renderedScene_=65535;logVisible=false;lastIndex_=-1;actors_[0]=actors_[1]=-1;completedTrigger=255;}return ok;}
+ bool playTransit(uint16_t id){
+  const chaos::story::Scene* scene=nullptr;
+  for(const auto& candidate:chaos::story::scenes)
+   if(candidate.stage==id&&candidate.trigger==chaos::story::Trigger::Transit){scene=&candidate;break;}
+  if(!enabled||!scene||chaos::story::seen(save_,scene->id))return false;
+  clear();
+  loadMicros=loadFailures=0;
+  for(size_t i=0;i<scene->count;i++){loadPortrait(scene->lines[i].speaker,scene->lines[i].expression);loadCG(scene->lines[i].cg);}
+  if(!player_.start(scene,save_))return false;
+  renderedScene_=65535;
+  logVisible=false;
+  lastIndex_=-1;
+  actors_[0]=actors_[1]=-1;
+  completedTrigger=255;
+  return true;
+ }
  void cancel(){player_.cancel();queueCount_=0;}
  bool nextQueued(){if(active()||!queueCount_)return false;uint8_t trigger=queue_[0];for(int i=1;i<queueCount_;i++)queue_[i-1]=queue_[i];queueCount_--;return play(trigger);}
  void update(uint32_t dt){if(logVisible)return;bool was=active();player_.update(dt);if(was&&!active())finish();}
