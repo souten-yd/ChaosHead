@@ -4743,7 +4743,7 @@
     },
     "enemyFaction": 1,
     "enemyKeys": [
-      "enemy-01",
+      "enemy-42",
       "enemy-02",
       "enemy-40",
       "enemy-54",
@@ -5945,7 +5945,7 @@
     "enemyKeys": [
       "enemy-03",
       "enemy-04",
-      "enemy-42",
+      "enemy-01",
       "enemy-56",
       "enemy-63",
       "enemy-43",
