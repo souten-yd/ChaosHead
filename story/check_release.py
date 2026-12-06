@@ -8,8 +8,9 @@ the build but can never ship broken either.
 
     python3 story/check_release.py            # exit 1 on any error
     python3 story/check_release.py --sources  # skip generated-file checks (before building)
+    python3 story/check_release.py --sources --script rewrite  # the restructured script (story/rewrite)
 """
-import argparse, json, sys
+import argparse, json, os, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -49,12 +50,54 @@ def check_sources(root=ROOT):
     variants = {(r['id'], r['state']['expression']) for r in portraits if r['format'] == 'rgba-png'}
     cg_manifest = load(root, 'story/cg_manifest.json') if (root / 'story/cg_manifest.json').exists() else {'records': []}
     cg_paths = {r['path'] for r in cg_manifest['records'] if r['format'] == 'rgb-png' and (root / 'story' / r['path']).is_file()}
-    cg_refs = load(root, 'story/cg_refs.json') if (root / 'story/cg_refs.json').exists() else {}
+    refs_path = release.cg_refs_path(root)
+    cg_refs = json.loads(refs_path.read_text()) if refs_path.exists() else {}
+
+    def check_line(at, pair, ships):
+        if not isinstance(pair, list) or len(pair) < 2:
+            errors.append(f'{at}: line must be [speaker, text, options?]')
+            return
+        speaker, text = pair[0], pair[1]
+        if speaker not in characters:
+            errors.append(f'{at}: unknown speaker {speaker}')
+        elif speaker not in base:
+            (errors if ships else warnings).append(f'{at}: {speaker} has no portrait image')
+        if not isinstance(text, str) or not text.strip():
+            errors.append(f'{at}: empty text')
+        elif ships and len(text) > LONG_LINE:
+            warnings.append(f'{at}: long line ({len(text)} chars) may need scrolling on phones')
+        options = pair[2] if len(pair) > 2 else {}
+        if not isinstance(options, dict):
+            errors.append(f'{at}: options must be an object')
+            return
+        for key, value in options.items():
+            if key in OPTION_VALUES:
+                if value not in OPTION_VALUES[key]:
+                    errors.append(f'{at}: {key}="{value}" is not one of {OPTION_VALUES[key]}')
+                elif key == 'expression' and value != 'neutral' and (speaker, value) not in variants:
+                    warnings.append(f'{at}: {speaker} has no "{value}" picture; the neutral portrait is shown')
+            elif key not in FREE_OPTIONS:
+                errors.append(f'{at}: unknown option "{key}"')
+        if options.get('cg') and options['cg'] not in cg_paths:
+            errors.append(f'{at}: CG {options["cg"]} is not a registered image')
+
+    # The prologue plays before stage 1, so it is held to the shipped rules.
+    opening, title_call = release.opening_source(root)
+    for index, line in enumerate(opening):
+        extra = {k: v for k, v in line.items() if k not in ('speaker', 'text')}
+        check_line(f'opening[{index}]', [line.get('speaker'), line.get('text'), extra], True)
+    if title_call is not None and not str(title_call.get('title', '')).strip():
+        errors.append('prologue titleCall: missing title')
+    if release.script_name() == 'rewrite':
+        for path in sorted(release.script_dir(root).glob('chapter[0-9][0-9].json')):
+            data = json.loads(path.read_text())
+            if not isinstance(data, dict) or data.get('author') != release.REWRITE_AUTHOR:
+                errors.append(f'{path.name}: rewrite chapter must carry "author": "{release.REWRITE_AUTHOR}"')
 
     for number, rows in release.chapter_sources(root).items():
         expected = set(release.chapter_stages(number))
         ships = number in shipped
-        where = f'chapter{number:02d}.json'
+        where = f'{release.SCRIPTS[release.script_name()]}/chapter{number:02d}.json'
         seen = set()
         for row in rows:
             stage = row.get('stage')
@@ -79,33 +122,7 @@ def check_sources(root=ROOT):
                 if not pairs:
                     errors.append(f'{label} {trigger}: empty scene')
                 for index, pair in enumerate(pairs):
-                    at = f'{label} {trigger}[{index}]'
-                    if not isinstance(pair, list) or len(pair) < 2:
-                        errors.append(f'{at}: line must be [speaker, text, options?]')
-                        continue
-                    speaker, text = pair[0], pair[1]
-                    if speaker not in characters:
-                        errors.append(f'{at}: unknown speaker {speaker}')
-                    elif speaker not in base:
-                        (errors if ships else warnings).append(f'{at}: {speaker} has no portrait image')
-                    if not isinstance(text, str) or not text.strip():
-                        errors.append(f'{at}: empty text')
-                    elif ships and len(text) > LONG_LINE:
-                        warnings.append(f'{at}: long line ({len(text)} chars) may need scrolling on phones')
-                    options = pair[2] if len(pair) > 2 else {}
-                    if not isinstance(options, dict):
-                        errors.append(f'{at}: options must be an object')
-                        continue
-                    for key, value in options.items():
-                        if key in OPTION_VALUES:
-                            if value not in OPTION_VALUES[key]:
-                                errors.append(f'{at}: {key}="{value}" is not one of {OPTION_VALUES[key]}')
-                            elif key == 'expression' and value != 'neutral' and (speaker, value) not in variants:
-                                warnings.append(f'{at}: {speaker} has no "{value}" picture; the neutral portrait is shown')
-                        elif key not in FREE_OPTIONS:
-                            errors.append(f'{at}: unknown option "{key}"')
-                    if options.get('cg') and options['cg'] not in cg_paths:
-                        errors.append(f'{at}: CG {options["cg"]} is not a registered image')
+                    check_line(f'{label} {trigger}[{index}]', pair, ships)
             if ships:
                 for trigger in SHIPPED_TRIGGERS:
                     if not scenes.get(trigger):
@@ -178,7 +195,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--sources', action='store_true', help='only check sources, not build outputs')
     parser.add_argument('--quiet', action='store_true', help='do not list warnings')
+    parser.add_argument('--script', choices=sorted(release.SCRIPTS), help='which script to check (default: CHAOS_STORY_SCRIPT or codex)')
     args = parser.parse_args()
+    if args.script:
+        os.environ['CHAOS_STORY_SCRIPT'] = args.script
     errors, warnings, info = check_sources()
     if not args.sources:
         errors += check_generated(info=info)
@@ -189,7 +209,7 @@ def main():
             print('warning:', w)
     for e in errors:
         print('ERROR:', e)
-    print(f"released through stage {info['releasedThrough']}; {len(errors)} errors, {len(warnings)} warnings")
+    print(f"[{release.script_name()}] released through stage {info['releasedThrough']}; {len(errors)} errors, {len(warnings)} warnings")
     return 1 if errors else 0
 
 

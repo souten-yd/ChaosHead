@@ -2,6 +2,9 @@
 
     python3 story/build_all.py            # full build + checks (needs clang++ and wasm-ld)
     python3 story/build_all.py --no-wasm  # reuse game/core.wasm (fails the check if dialogue changed)
+    python3 story/build_all.py --script rewrite  # build the restructured script (story/rewrite);
+                                                 # do this in a separate checkout (preview), the
+                                                 # committed outputs stay on the default script
 
 Steps (order matters: the WebAssembly kernel compiles runtime/StoryData.h, and the Story Lab
 bundle embeds that WebAssembly):
@@ -14,7 +17,7 @@ bundle embeds that WebAssembly):
  7. story/verify.py --allow-incomplete, story/check_release.py   art integrity and release checks
 See docs/STORY_PIPELINE.md.
 """
-import argparse, subprocess, sys
+import argparse, os, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,7 +33,10 @@ def main():
     parser.add_argument('--no-wasm', action='store_true', help='skip the WebAssembly rebuild')
     parser.add_argument('--compiler', help='clang++ for tools/build_wasm.py')
     parser.add_argument('--linker', help='wasm-ld for tools/build_wasm.py')
+    parser.add_argument('--script', choices=['codex', 'rewrite'], help='story script to build (default: CHAOS_STORY_SCRIPT or codex)')
     args = parser.parse_args()
+    if args.script:
+        os.environ['CHAOS_STORY_SCRIPT'] = args.script  # inherited by every step below
     run('story/check_release.py', '--sources', '--quiet')
     run('story/apply_chapters.py')
     run('story/build_story.py')

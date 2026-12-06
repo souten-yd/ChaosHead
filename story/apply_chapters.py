@@ -1,10 +1,17 @@
-"""Apply individually authored chapter sources without changing combat stages."""
-import json
+"""Apply individually authored chapter sources without changing combat stages.
+
+The selected script (story/release.py: CHAOS_STORY_SCRIPT, default 'codex') decides where the
+chapter files come from. With the rewrite, stages that only have an outline get its title and
+summary and no dialogue, so lines of the two scripts are never mixed in one build.
+"""
+import json, sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
+sys.path.insert(0,str(ROOT))
+import release
 campaign=json.loads((ROOT/'campaign.json').read_text());known={c['id'] for c in json.loads((ROOT/'characters.json').read_text())};seen=set()
-for source in sorted(ROOT.glob('chapter[0-9][0-9].json')):
- for new in json.loads(source.read_text()):
+for number,rows in sorted(release.chapter_sources(ROOT.parent).items()):
+ for new in rows:
   stage=new['stage']
   if stage in seen or not 1<=stage<=100:raise ValueError('Invalid/duplicate chapter stage')
   seen.add(stage);row=campaign[stage-1]
@@ -19,6 +26,14 @@ for source in sorted(ROOT.glob('chapter[0-9][0-9].json')):
     if len(pair)>2:line.update(pair[2])
     scenes[key].append(line)
   row['scenes']=scenes;row['scriptStatus']='authored-unreviewed'
+if release.script_name()!='codex':
+ outline=release.outline_source(ROOT.parent)
+ for row in campaign:
+  if row['stage'] in seen:continue
+  plan=outline.get(row['stage'],{})
+  for key in ('title','objective','incident','foreshadow'):
+   if plan.get(key):row[key]=plan[key]
+  row['scenes']={};row['scriptStatus']='outline' if plan else 'planned'
 (ROOT/'campaign.json').write_text(json.dumps(campaign,ensure_ascii=False,indent=2)+'\n')
 characters=json.loads((ROOT/'characters.json').read_text())
 for c in characters:
@@ -26,4 +41,4 @@ for c in characters:
  c['firstAppearance']=min(stages) if stages else None
  c['storyRole']='登場済み。個別場面と関係の発展は脚本のレビュー対象。' if stages else '設定済み・個別脚本への登場は未執筆'
 (ROOT/'characters.json').write_text(json.dumps(characters,ensure_ascii=False,indent=2)+'\n')
-print(f'{len(seen)} individually authored stages applied; combat data untouched')
+print(f'{len(seen)} individually authored stages applied ({release.script_name()} script); combat data untouched')
