@@ -50,7 +50,7 @@ public:
   if(M5.Speaker.isPlaying(0)>=2)return;
   if(hasQueued&&!M5.Speaker.isPlaying(0)&&!starved){queueGaps++;starved=true;}
   int slot=-1;for(int j=0;j<3;j++){int i=(nextBuffer+j)%3;if(!busy[i].load(std::memory_order_acquire)){slot=i;break;}}if(slot<0)return;
-  size_t bytes=0;{CardLease lease;while(bytes<sizeof buffers[slot]){
+  size_t bytes=0;{CardLease lease;Timed sdTime(PsSd);while(bytes<sizeof buffers[slot]){
    if(!remaining){if(!stream.seek(streamInfo.offset)){running=false;readErrors++;return;}remaining=streamInfo.bytes;}
    size_t amount=sizeof buffers[slot]-bytes;if(amount>remaining)amount=remaining;size_t got=stream.read((uint8_t*)buffers[slot]+bytes,amount);if(got!=amount||!got){running=false;readErrors++;return;}bytes+=got;remaining-=got;
   }}
