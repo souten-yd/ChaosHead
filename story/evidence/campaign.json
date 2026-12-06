@@ -5,7 +5,7 @@
  "saveResumeChecked": true,
  "plainBattleBeyondRelease": null,
  "browserErrors": [],
- "seconds": 60,
+ "seconds": 49,
  "harness": "credits granted through a sealed save and spent with the game purchase path; battles accelerated with AUTO",
  "steps": [
   {
@@ -17,7 +17,6 @@
    "chapterCard": true,
    "travel": "第一章　灰の傭兵\n作戦 01「帰る場所のない者たち」へ　地球（地上移動）",
    "scenes": [
-    "opening",
     "before",
     "start",
     "important",
@@ -58,12 +57,12 @@
   },
   {
    "stage": 3,
-   "title": "炉を守る敵",
+   "title": "亡霊命令",
    "won": true,
    "retries": 0,
    "forcedUnlock": false,
    "chapterCard": false,
-   "travel": "第一章　灰の傭兵\n作戦 03「炉を守る敵」へ　地球（地上移動）",
+   "travel": "第一章　灰の傭兵\n作戦 03「亡霊命令」へ　地球（地上移動）",
    "scenes": [
     "before",
     "start",
@@ -74,12 +73,12 @@
   },
   {
    "stage": 4,
-   "title": "石に刻まれた名前",
+   "title": "凍った光",
    "won": true,
    "retries": 0,
    "forcedUnlock": false,
    "chapterCard": false,
-   "travel": "第一章　灰の傭兵\n作戦 04「石に刻まれた名前」へ　地球（地上移動）",
+   "travel": "第一章　灰の傭兵\n作戦 04「凍った光」へ　地球（地上移動）",
    "scenes": [
     "before",
     "start",
@@ -90,12 +89,12 @@
   },
   {
    "stage": 5,
-   "title": "底へ届く声",
+   "title": "沈んだ街の上で",
    "won": true,
    "retries": 0,
    "forcedUnlock": false,
    "chapterCard": false,
-   "travel": "第一章　灰の傭兵\n作戦 05「底へ届く声」へ　地球（地上移動）",
+   "travel": "第一章　灰の傭兵\n作戦 05「沈んだ街の上で」へ　地球（地上移動）",
    "scenes": [
     "before",
     "start",
@@ -123,12 +122,12 @@
   },
   {
    "stage": 7,
-   "title": "停止要求",
+   "title": "ヌル型",
    "won": true,
    "retries": 0,
    "forcedUnlock": false,
    "chapterCard": false,
-   "travel": "第一章　灰の傭兵\n作戦 07「停止要求」へ　地球（地上移動）",
+   "travel": "第一章　灰の傭兵\n作戦 07「ヌル型」へ　地球（地上移動）",
    "scenes": [
     "before",
     "start",
@@ -171,12 +170,12 @@
   },
   {
    "stage": 10,
-   "title": "灰梟、離床",
+   "title": "灰梟、起動",
    "won": true,
    "retries": 0,
    "forcedUnlock": false,
    "chapterCard": false,
-   "travel": "第一章　灰の傭兵\n作戦 10「灰梟、離床」へ　地球（地上移動）",
+   "travel": "第一章　灰の傭兵\n作戦 10「灰梟、起動」へ　地球（地上移動）",
    "scenes": [
     "before",
     "start",
@@ -204,12 +203,12 @@
   },
   {
    "stage": 12,
-   "title": "圧力差のある条約",
+   "title": "凍った運河",
    "won": true,
    "retries": 0,
    "forcedUnlock": false,
    "chapterCard": false,
-   "travel": "第二章　鉄血の国境\n作戦 12「圧力差のある条約」へ　地球（地上移動）",
+   "travel": "第二章　鉄血の国境\n作戦 12「凍った運河」へ　地球（地上移動）",
    "scenes": [
     "before",
     "start",
@@ -220,12 +219,12 @@
   },
   {
    "stage": 13,
-   "title": "ほどけない証言",
+   "title": "城門の外",
    "won": true,
    "retries": 0,
    "forcedUnlock": false,
    "chapterCard": false,
-   "travel": "第二章　鉄血の国境\n作戦 13「ほどけない証言」へ　地球（地上移動）",
+   "travel": "第二章　鉄血の国境\n作戦 13「城門の外」へ　地球（地上移動）",
    "scenes": [
     "before",
     "start",
@@ -236,12 +235,12 @@
   },
   {
    "stage": 14,
-   "title": "私が開ける扉",
+   "title": "ヌル型の夜",
    "won": true,
    "retries": 0,
    "forcedUnlock": false,
    "chapterCard": false,
-   "travel": "第二章　鉄血の国境\n作戦 14「私が開ける扉」へ　地球（地上移動）",
+   "travel": "第二章　鉄血の国境\n作戦 14「ヌル型の夜」へ　地球（地上移動）",
    "scenes": [
     "before",
     "start",
@@ -269,12 +268,12 @@
   },
   {
    "stage": 16,
-   "title": "証拠は預けない",
+   "title": "獣道の停戦",
    "won": true,
    "retries": 0,
    "forcedUnlock": false,
    "chapterCard": false,
-   "travel": "第二章　鉄血の国境\n作戦 16「証拠は預けない」へ　地球（地上移動）",
+   "travel": "第二章　鉄血の国境\n作戦 16「獣道の停戦」へ　地球（地上移動）",
    "scenes": [
     "before",
     "start",
@@ -285,12 +284,12 @@
   },
   {
    "stage": 17,
-   "title": "契約の外側で",
+   "title": "鋳造市",
    "won": true,
    "retries": 0,
    "forcedUnlock": false,
    "chapterCard": false,
-   "travel": "第二章　鉄血の国境\n作戦 17「契約の外側で」へ　地球（地上移動）",
+   "travel": "第二章　鉄血の国境\n作戦 17「鋳造市」へ　地球（地上移動）",
    "scenes": [
     "before",
     "start",
@@ -301,12 +300,12 @@
   },
   {
    "stage": 18,
-   "title": "二枚の死者名簿",
+   "title": "二つの炉の約束",
    "won": true,
    "retries": 0,
    "forcedUnlock": false,
    "chapterCard": false,
-   "travel": "第二章　鉄血の国境\n作戦 18「二枚の死者名簿」へ　地球（地上移動）",
+   "travel": "第二章　鉄血の国境\n作戦 18「二つの炉の約束」へ　地球（地上移動）",
    "scenes": [
     "before",
     "start",
@@ -317,12 +316,12 @@
   },
   {
    "stage": 19,
-   "title": "閉じた水槽",
+   "title": "凍結管",
    "won": true,
    "retries": 0,
    "forcedUnlock": false,
    "chapterCard": false,
-   "travel": "第二章　鉄血の国境\n作戦 19「閉じた水槽」へ　地球（地上移動）",
+   "travel": "第二章　鉄血の国境\n作戦 19「凍結管」へ　地球（地上移動）",
    "scenes": [
     "before",
     "start",
@@ -333,12 +332,12 @@
   },
   {
    "stage": 20,
-   "title": "停戦の署名者",
+   "title": "鉄と血の停戦",
    "won": true,
    "retries": 0,
    "forcedUnlock": false,
    "chapterCard": false,
-   "travel": "第二章　鉄血の国境\n作戦 20「停戦の署名者」へ　地球（地上移動）",
+   "travel": "第二章　鉄血の国境\n作戦 20「鉄と血の停戦」へ　地球（地上移動）",
    "scenes": [
     "before",
     "start",
@@ -350,12 +349,12 @@
   },
   {
    "stage": 21,
-   "title": "緑に返された患者",
+   "title": "緑の星",
    "won": true,
    "retries": 0,
    "forcedUnlock": false,
    "chapterCard": true,
-   "travel": "第三章　緑の侵食\n作戦 21「緑に返された患者」へ　地球 → ヴェルダ",
+   "travel": "第三章　緑の侵食\n作戦 21「緑の星」へ　地球 → ヴェルダ",
    "scenes": [
     "before",
     "start",
@@ -366,12 +365,12 @@
   },
   {
    "stage": 22,
-   "title": "返却できない臓器",
+   "title": "燃やせという命令",
    "won": true,
    "retries": 0,
    "forcedUnlock": false,
    "chapterCard": false,
-   "travel": "第三章　緑の侵食\n作戦 22「返却できない臓器」へ　ヴェルダ（地上移動）",
+   "travel": "第三章　緑の侵食\n作戦 22「燃やせという命令」へ　ヴェルダ（地上移動）",
    "scenes": [
     "before",
     "start",
@@ -414,12 +413,12 @@
   },
   {
    "stage": 25,
-   "title": "隣り合う結晶",
+   "title": "根の分かれ道",
    "won": true,
    "retries": 0,
    "forcedUnlock": false,
    "chapterCard": false,
-   "travel": "第三章　緑の侵食\n作戦 25「隣り合う結晶」へ　ヴェルダ（地上移動）",
+   "travel": "第三章　緑の侵食\n作戦 25「根の分かれ道」へ　ヴェルダ（地上移動）",
    "scenes": [
     "before",
     "start",
@@ -512,12 +511,12 @@
   },
   {
    "stage": 31,
-   "title": "光へ運ぶ鋼",
+   "title": "光の国境",
    "won": true,
    "retries": 0,
    "forcedUnlock": false,
    "chapterCard": true,
-   "travel": "第四章　プリズムの残響\n作戦 31「光へ運ぶ鋼」へ　ヴェルダ → プリズマ",
+   "travel": "第四章　プリズムの残響\n作戦 31「光の国境」へ　ヴェルダ → プリズマ",
    "scenes": [
     "before",
     "start",
@@ -528,12 +527,12 @@
   },
   {
    "stage": 32,
-   "title": "割れ目を消さない",
+   "title": "石に刻まれた名前",
    "won": true,
    "retries": 0,
    "forcedUnlock": false,
    "chapterCard": false,
-   "travel": "第四章　プリズムの残響\n作戦 32「割れ目を消さない」へ　プリズマ（地上移動）",
+   "travel": "第四章　プリズムの残響\n作戦 32「石に刻まれた名前」へ　プリズマ（地上移動）",
    "scenes": [
     "before",
     "start",
@@ -544,12 +543,12 @@
   },
   {
    "stage": 33,
-   "title": "他人の記憶の鍵",
+   "title": "一万年前の「いいえ」",
    "won": true,
    "retries": 0,
    "forcedUnlock": false,
    "chapterCard": false,
-   "travel": "第四章　プリズムの残響\n作戦 33「他人の記憶の鍵」へ　プリズマ（地上移動）",
+   "travel": "第四章　プリズムの残響\n作戦 33「一万年前の「いいえ」」へ　プリズマ（地上移動）",
    "scenes": [
     "before",
     "start",
@@ -576,12 +575,12 @@
   },
   {
    "stage": 35,
-   "title": "二十秒目の命令",
+   "title": "十九秒後の「はい」",
    "won": true,
    "retries": 0,
    "forcedUnlock": false,
    "chapterCard": false,
-   "travel": "第四章　プリズムの残響\n作戦 35「二十秒目の命令」へ　プリズマ（地上移動）",
+   "travel": "第四章　プリズムの残響\n作戦 35「十九秒後の「はい」」へ　プリズマ（地上移動）",
    "scenes": [
     "before",
     "start",
@@ -593,12 +592,12 @@
   },
   {
    "stage": 36,
-   "title": "紙の署名",
+   "title": "紙の設計図",
    "won": true,
    "retries": 0,
    "forcedUnlock": false,
    "chapterCard": false,
-   "travel": "第四章　プリズムの残響\n作戦 36「紙の署名」へ　プリズマ（地上移動）",
+   "travel": "第四章　プリズムの残響\n作戦 36「紙の設計図」へ　プリズマ（地上移動）",
    "scenes": [
     "before",
     "start",
@@ -609,12 +608,12 @@
   },
   {
    "stage": 37,
-   "title": "森が覚えた靴音",
+   "title": "光る獣の群れ",
    "won": true,
    "retries": 0,
    "forcedUnlock": false,
    "chapterCard": false,
-   "travel": "第四章　プリズムの残響\n作戦 37「森が覚えた靴音」へ　プリズマ（地上移動）",
+   "travel": "第四章　プリズムの残響\n作戦 37「光る獣の群れ」へ　プリズマ（地上移動）",
    "scenes": [
     "before",
     "start",
@@ -935,12 +934,12 @@
   },
   {
    "stage": 57,
-   "title": "見張りの交代",
+   "title": "白い棟",
    "won": true,
    "retries": 0,
    "forcedUnlock": false,
    "chapterCard": false,
-   "travel": "第六章　生体融合\n作戦 57「見張りの交代」へ　キメラ（地上移動）",
+   "travel": "第六章　生体融合\n作戦 57「白い棟」へ　キメラ（地上移動）",
    "scenes": [
     "before",
     "start",
@@ -1033,12 +1032,12 @@
   },
   {
    "stage": 63,
-   "title": "ゼロ人の水圧",
+   "title": "数えられない住民",
    "won": true,
    "retries": 0,
    "forcedUnlock": false,
    "chapterCard": false,
-   "travel": "第七章　深淵戦線\n作戦 63「ゼロ人の水圧」へ　アビス（地上移動）",
+   "travel": "第七章　深淵戦線\n作戦 63「数えられない住民」へ　アビス（地上移動）",
    "scenes": [
     "before",
     "start",
@@ -1098,12 +1097,12 @@
   },
   {
    "stage": 67,
-   "title": "届いた拒否",
+   "title": "届いた「いいえ」",
    "won": true,
    "retries": 0,
    "forcedUnlock": false,
    "chapterCard": false,
-   "travel": "第七章　深淵戦線\n作戦 67「届いた拒否」へ　アビス（地上移動）",
+   "travel": "第七章　深淵戦線\n作戦 67「届いた「いいえ」」へ　アビス（地上移動）",
    "scenes": [
     "before",
     "start",
@@ -1197,12 +1196,12 @@
   },
   {
    "stage": 73,
-   "title": "貸借表の余白",
+   "title": "糸の名簿",
    "won": true,
    "retries": 0,
    "forcedUnlock": false,
    "chapterCard": false,
-   "travel": "第八章　群体の意志\n作戦 73「貸借表の余白」へ　ハイヴ（地上移動）",
+   "travel": "第八章　群体の意志\n作戦 73「糸の名簿」へ　ハイヴ（地上移動）",
    "scenes": [
     "before",
     "start",
@@ -1213,12 +1212,12 @@
   },
   {
    "stage": 74,
-   "title": "誰の時刻にも揃えない",
+   "title": "ヒトリ",
    "won": true,
    "retries": 0,
    "forcedUnlock": false,
    "chapterCard": false,
-   "travel": "第八章　群体の意志\n作戦 74「誰の時刻にも揃えない」へ　ハイヴ（地上移動）",
+   "travel": "第八章　群体の意志\n作戦 74「ヒトリ」へ　ハイヴ（地上移動）",
    "scenes": [
     "before",
     "start",
@@ -1379,12 +1378,12 @@
   },
   {
    "stage": 84,
-   "title": "開示の鍵は誰に",
+   "title": "二度目の質問",
    "won": true,
    "retries": 0,
    "forcedUnlock": false,
    "chapterCard": false,
-   "travel": "第九章　無の王国\n作戦 84「開示の鍵は誰に」へ　ヌル（地上移動）",
+   "travel": "第九章　無の王国\n作戦 84「二度目の質問」へ　ヌル（地上移動）",
    "scenes": [
     "before",
     "start",
@@ -1446,12 +1445,12 @@
   },
   {
    "stage": 88,
-   "title": "違う図面で動く炉",
+   "title": "代筆の終わり",
    "won": true,
    "retries": 0,
    "forcedUnlock": false,
    "chapterCard": false,
-   "travel": "第九章　無の王国\n作戦 88「違う図面で動く炉」へ　ヌル（地上移動）",
+   "travel": "第九章　無の王国\n作戦 88「代筆の終わり」へ　ヌル（地上移動）",
    "scenes": [
     "before",
     "start",
@@ -1479,12 +1478,12 @@
   },
   {
    "stage": 90,
-   "title": "帰還承認は一人ずつ",
+   "title": "無の王国",
    "won": false,
    "retries": 2,
    "forcedUnlock": true,
    "chapterCard": false,
-   "travel": "第九章　無の王国\n作戦 90「帰還承認は一人ずつ」へ　ヌル（地上移動）",
+   "travel": "第九章　無の王国\n作戦 90「無の王国」へ　ヌル（地上移動）",
    "scenes": [
     "before",
     "start",

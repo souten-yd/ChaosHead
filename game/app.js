@@ -241,7 +241,13 @@ function weather(g,env,t,W){if(env==='snow'){g.fillStyle='#c9dde6';for(let i=0;i
  if(env==='volcano'){for(let i=0;i<16;i++){const q=(t*.25+i/16)%1;g.globalAlpha=1-q;g.fillStyle=i%2?'#ff9c4a':'#ffd27a';g.fillRect(((i*97-camera*.7)%W+W)%W+Math.sin(t*2+i)*5,GROUND-q*(60+i%5*14),1,1)}g.globalAlpha=1}
  if(env==='desert'){g.fillStyle='#b49a7755';for(let i=0;i<10;i++){const x=((i*131+t*70-camera)%(W+60)+W+60)%(W+60)-30;g.fillRect(x,GROUND-4-i%4*9,14+i%3*8,1)}}
  if(env==='city'){g.fillStyle='#9fd6e033';for(let i=0;i<22;i++){const x=((i*61-t*30-camera*.5)%W+W)%W,y=(i*37+t*150)%GROUND;g.fillRect(x,y,1,5)}}}
-function drawBase(g,side,x,type,level,t,mode,p,ruin){const y=GROUND-74;g.save();if(side==='enemy'){g.translate(x,0);g.scale(-1,1);x=0}
+/* 次の版だけ: 敵の移動要塞 v2（その作戦の敵勢力の絵。無い勢力は従来の描き方）。帯は左向き・地面が下から 5px。 */
+const enemyFortImages={};
+function enemyFortV2(g,x,t,mode,p,ruin){if(typeof ENEMY_FORTRESS_V2==='undefined'||!ENEMY_FORTRESS_V2)return false;const key=DATA.factionKeys[stageRow(Math.round(metrics[13])||1)[5]],key2=key==='human-enemy'?'enemy':key,f=ENEMY_FORTRESS_V2[key2];if(!f)return false;
+ const strip=ruin>0?'destroyed':mode==='hit'?'hit':running&&!metrics[5]&&Math.floor(t)%6===5?'fire':'idle',s=f.strips[strip];if(!s)return false;const id=key2+'/'+strip;let im=enemyFortImages[id];if(!im){im=enemyFortImages[id]=new Image();im.src=s.src}if(!im.complete||!im.naturalWidth)return true;
+ const frame=ruin>0?Math.min(s.frames-1,Math.floor(ruin/2200*s.frames)):mode==='hit'?Math.min(s.frames-1,Math.floor(p*s.frames)):Math.floor(t*6)%s.frames;
+ g.drawImage(im,frame*f.w,0,f.w,f.h,Math.round(x-f.w),GROUND-f.ground,f.w,f.h);return true}
+function drawBase(g,side,x,type,level,t,mode,p,ruin){if(side==='enemy'&&enemyFortV2(g,x,t,mode,p,ruin))return;const y=GROUND-74;g.save();if(side==='enemy'){g.translate(x,0);g.scale(-1,1);x=0}
  if(ruin>0){const q=Math.min(1,ruin/2200);g.translate(x+70,GROUND);g.rotate(-.06*q);g.translate(-x-70,-GROUND+q*9);g.globalAlpha=1-q*.35}
  R.drawFortress(g,side,level,x,y,1,t,mode,p,type);g.restore()}
 function drawAbility(g,t){const kind=metrics[8],elapsed=metrics[9],[mx0,my]=muzzle(),mx=mx0-camera,tx=metrics[23]-camera,ty=GROUND-18,black=kind===4,color=black?'#d4a0f4':kind===3?'#8fe9ff':'#ffd27a';

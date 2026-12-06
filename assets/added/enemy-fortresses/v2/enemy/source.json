@@ -1,0 +1,15 @@
+{
+  "author": "claude-added",
+  "tool": "diffusers Flux2KleinPipeline (local, ROCm bf16)",
+  "model": "black-forest-labs/FLUX.2-klein-4B",
+  "license": "Apache-2.0 (model card LICENSE.md)",
+  "seed": 33,
+  "size": [
+    1408,
+    704
+  ],
+  "steps": 4,
+  "references": false,
+  "prompt": "a colossal hostile siege walker fortress of the original enemy war machines: dark gunmetal and deep crimson angular armor, a long armored hull carried on four heavy jointed mechanical legs, crimson sensor slits glowing faintly red, rows of heavy cannons and shield plates along the hull, spiked armor ridges, oppressive military design. orthographic side elevation, perfectly flat side profile seen exactly from the side at the same height, no perspective, no three-quarter view, the whole vehicle faces LEFT, entire vehicle fully visible with margin, centered, isolated on a plain flat medium grey background, no floor, no cast shadow, no people, no ground, no scenery, no text, no logo, no frame. Realistic hard science fiction concept art, highly detailed matte painting, heavy weathered steel armor, visible panel seams and rivets, grime, scratches, worn paint, soot, functional restrained lighting, small vents and hatches, colossal scale as big as a city block. Not cartoon, no thick outlines, no flat primary colors, no toy look, no rounded cute shapes.",
+  "seconds": 5.7
+}

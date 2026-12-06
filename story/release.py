@@ -22,7 +22,9 @@ REWRITE_AUTHOR = 'claude-rewrite'
 
 
 def script_name():
-    name = os.environ.get('CHAOS_STORY_SCRIPT', 'codex') or 'codex'
+    # 次の版（next-build）: story/default_script.txt があれば、環境変数が無いときの既定にする。本線には置かない。
+    default = (ROOT / 'story/default_script.txt').read_text().strip() if (ROOT / 'story/default_script.txt').is_file() else 'codex'
+    name = os.environ.get('CHAOS_STORY_SCRIPT', default) or default
     if name not in SCRIPTS:
         raise SystemExit(f'unknown story script {name!r}; choose one of {sorted(SCRIPTS)}')
     return name

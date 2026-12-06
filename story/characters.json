@@ -498,7 +498,7 @@
     "speech": "寡黙で具体的。勇敢さより、帰って食べる約束を重んじる。",
     "appearance": "折れた鼻、灰色の短髪、継ぎ接ぎの重装甲",
     "factionKey": "human-ally",
-    "firstAppearance": 6,
+    "firstAppearance": 1,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "radio-text",
@@ -758,7 +758,7 @@
     "speech": "質問を短く切り、答えの責任を要求する。",
     "appearance": "赤髪、頬の火傷、戦車兵の重い襟",
     "factionKey": "human-enemy",
-    "firstAppearance": 15,
+    "firstAppearance": 13,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "radio-text",
@@ -1018,7 +1018,7 @@
     "speech": "土中振動をミラが複数の短文に翻訳する。",
     "appearance": "菌の冠、琥珀の樹液感覚器、太い根の胸郭",
     "factionKey": "wildlife",
-    "firstAppearance": 16,
+    "firstAppearance": 30,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
@@ -1148,7 +1148,7 @@
     "speech": "発光周期と胞子の明滅を数値音へ変換。",
     "appearance": "半透明の菌冠、輪状光器、胞子触手",
     "factionKey": "wildlife",
-    "firstAppearance": 9,
+    "firstAppearance": 30,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
@@ -1278,7 +1278,7 @@
     "speech": "喉袋の多重音。感情は音程より反復間隔に出る。",
     "appearance": "黒い羽膜、白い片眼、音響喉袋",
     "factionKey": "wildlife",
-    "firstAppearance": 2,
+    "firstAppearance": 30,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
@@ -1343,7 +1343,7 @@
     "speech": "光の重なりを詩的な短文に翻訳。",
     "appearance": "六放の白い結晶冠、琥珀の中心核",
     "factionKey": "ally-prism",
-    "firstAppearance": 39,
+    "firstAppearance": 36,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
@@ -1408,7 +1408,7 @@
     "speech": "断言の後に相手の同意を一度だけ問う。",
     "appearance": "幅広い青い水晶殻、欠けた面",
     "factionKey": "ally-prism",
-    "firstAppearance": 38,
+    "firstAppearance": 33,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
@@ -1538,7 +1538,7 @@
     "speech": "穏やかに条件を一つずつ確認する。",
     "appearance": "透明な帯状の体、緑の核、細い触角",
     "factionKey": "ally-prism",
-    "firstAppearance": 25,
+    "firstAppearance": 31,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
@@ -1668,7 +1668,7 @@
     "speech": "管制官の丁寧な復唱。",
     "appearance": "濃い肌、圧力襟、痩せた顔",
     "factionKey": "ally-orbit",
-    "firstAppearance": 45,
+    "firstAppearance": 44,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "radio-text",
@@ -1798,7 +1798,7 @@
     "speech": "観測と推測を必ず分ける。",
     "appearance": "ジンバル望遠鏡頭、金色の断熱箔",
     "factionKey": "ally-orbit",
-    "firstAppearance": 42,
+    "firstAppearance": 41,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "radio-text",
@@ -1928,7 +1928,7 @@
     "speech": "早口の皮肉。酸素量の話だけ急に真顔になる。",
     "appearance": "銀の巻き髪、補修した橙色ハーネス",
     "factionKey": "ally-orbit",
-    "firstAppearance": 43,
+    "firstAppearance": 42,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "radio-text",
@@ -2318,7 +2318,7 @@
     "speech": "落ち着いた日常語。所属より人名を使う。",
     "appearance": "銀の髭、光晶の襟、生体肩甲",
     "factionKey": "hybrid",
-    "firstAppearance": 54,
+    "firstAppearance": 53,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "radio-text",
@@ -2578,7 +2578,7 @@
     "speech": "軽口が途切れる時に嘘が出る。和解後は先に事実を言う。",
     "appearance": "白い短髪、非対称の青緑の鰓、継ぎ斥候服",
     "factionKey": "hybrid",
-    "firstAppearance": 55,
+    "firstAppearance": 51,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "radio-text",
@@ -2643,7 +2643,7 @@
     "speech": "工場の作業宣言のような明瞭な発声。",
     "appearance": "炉扉の頭、橙の光学溝、鋼滓の肌",
     "factionKey": "enemy-iron",
-    "firstAppearance": 3,
+    "firstAppearance": 17,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
@@ -2708,7 +2708,7 @@
     "speech": "短い完了報告と具体的な約束。",
     "appearance": "重機装甲、段違いの二眼",
     "factionKey": "enemy-iron",
-    "firstAppearance": 10,
+    "firstAppearance": 17,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
@@ -2773,7 +2773,7 @@
     "speech": "工具名で考えを整理し、誤りを自分から訂正する。",
     "appearance": "小さな真鍮円頭、三本の修理腕",
     "factionKey": "enemy-iron",
-    "firstAppearance": 3,
+    "firstAppearance": 17,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
@@ -2838,7 +2838,7 @@
     "speech": "低い合成音で契約条項を読む。",
     "appearance": "長い黒鋼の頭、小さな青緑のレンズ",
     "factionKey": "enemy-iron",
-    "firstAppearance": 17,
+    "firstAppearance": 18,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
@@ -2903,7 +2903,7 @@
     "speech": "不揃いの声だが名乗りは鮮明。",
     "appearance": "露出した銅冷却管、破損盾の肩",
     "factionKey": "enemy-iron",
-    "firstAppearance": 17,
+    "firstAppearance": 18,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
@@ -2968,7 +2968,7 @@
     "speech": "長い記憶を短い断片として語る。",
     "appearance": "白水晶の段冠、深紅の屈折孔",
     "factionKey": "enemy-crystal",
-    "firstAppearance": 25,
+    "firstAppearance": 38,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
@@ -3033,7 +3033,7 @@
     "speech": "短く強い語と光膜の明滅。",
     "appearance": "甲虫状の蛋白石装甲、虹色の傷",
     "factionKey": "enemy-crystal",
-    "firstAppearance": 4,
+    "firstAppearance": 32,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
@@ -3098,7 +3098,7 @@
     "speech": "証拠を三点に分けて提示する。",
     "appearance": "紅玉の格子体、三つの浮遊レンズ",
     "factionKey": "enemy-crystal",
-    "firstAppearance": 4,
+    "firstAppearance": 32,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
@@ -3163,7 +3163,7 @@
     "speech": "低い共鳴、時間単位を相手に合わせる。",
     "appearance": "玄武岩の殻、内側の紫晶洞",
     "factionKey": "enemy-crystal",
-    "firstAppearance": 18,
+    "firstAppearance": 39,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
@@ -3228,7 +3228,7 @@
     "speech": "断片的だが相手の言葉を遮らない。",
     "appearance": "黒赤の尖晶石、琥珀の亀裂",
     "factionKey": "enemy-crystal",
-    "firstAppearance": 11,
+    "firstAppearance": 36,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
@@ -3293,7 +3293,7 @@
     "speech": "複数の低音を一つの慎重な文に翻訳。",
     "appearance": "紫の脳膜、環状の眼、圧力痕",
     "factionKey": "enemy-abyss",
-    "firstAppearance": 5,
+    "firstAppearance": 62,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
@@ -3358,7 +3358,7 @@
     "speech": "鰓の振動を短い否定と肯定で送る。",
     "appearance": "鰓の扇冠、青い光器、長い顎",
     "factionKey": "enemy-abyss",
-    "firstAppearance": 5,
+    "firstAppearance": 61,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
@@ -3423,7 +3423,7 @@
     "speech": "記録と自分の意見を別の音で区別する。",
     "appearance": "透明神経膜、黒い耐圧殻、細い触手",
     "factionKey": "enemy-abyss",
-    "firstAppearance": 19,
+    "firstAppearance": 63,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
@@ -3488,7 +3488,7 @@
     "speech": "触覚翻訳器を介した正確な文。",
     "appearance": "盲目の顔、振動髭、銅灰色の皮板",
     "factionKey": "enemy-abyss",
-    "firstAppearance": 5,
+    "firstAppearance": 61,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
@@ -3553,7 +3553,7 @@
     "speech": "重い甲殻音。願いを工具の名に託す。",
     "appearance": "フジツボ傷、折れた触角、淡い琥珀光",
     "factionKey": "enemy-abyss",
-    "firstAppearance": 12,
+    "firstAppearance": 65,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
@@ -3618,7 +3618,7 @@
     "speech": "複数形の私たちと、一人の私を意識して使い分ける。",
     "appearance": "象牙と黒の蟻后甲殻、感覚冠",
     "factionKey": "enemy-swarm",
-    "firstAppearance": 20,
+    "firstAppearance": 71,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
@@ -3683,7 +3683,7 @@
     "speech": "単語から始め、徐々に自分の理由を話す。",
     "appearance": "茶色の兵甲、折れた片顎",
     "factionKey": "enemy-swarm",
-    "firstAppearance": 6,
+    "firstAppearance": 71,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
@@ -3748,7 +3748,7 @@
     "speech": "出来事を結び目として分かりやすく説明。",
     "appearance": "蛾の羽毛触角、白い羽襟、多眼",
     "factionKey": "enemy-swarm",
-    "firstAppearance": 13,
+    "firstAppearance": 72,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
@@ -3813,7 +3813,7 @@
     "speech": "声が交替しても同じ敬語を保つ。",
     "appearance": "編み巣の外殻、複数の小さな頭",
     "factionKey": "enemy-swarm",
-    "firstAppearance": 13,
+    "firstAppearance": 75,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
@@ -3878,7 +3878,7 @@
     "speech": "素早い触角信号と短い冗談。",
     "appearance": "細い蜂甲、損傷した触角、透明喉",
     "factionKey": "enemy-swarm",
-    "firstAppearance": 20,
+    "firstAppearance": 69,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
@@ -3943,7 +3943,7 @@
     "speech": "事実を先に、感情は最後に一語。",
     "appearance": "陶材神経核、黒い分節輪、白い光学溝",
     "factionKey": "enemy-null",
-    "firstAppearance": 35,
+    "firstAppearance": 88,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
@@ -4008,7 +4008,7 @@
     "speech": "低い軍用合成音、疑問文を学ぶ。",
     "appearance": "黒い重装体、角張った白い下顎板",
     "factionKey": "enemy-null",
-    "firstAppearance": 7,
+    "firstAppearance": 83,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
@@ -4073,7 +4073,7 @@
     "speech": "仮説には必ず未検証と添える。",
     "appearance": "蜘蛛状光学体、細い神経帯",
     "factionKey": "enemy-null",
-    "firstAppearance": 21,
+    "firstAppearance": 81,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
@@ -4138,7 +4138,7 @@
     "speech": "整い過ぎた敬語を自分で崩していく。",
     "appearance": "風化した合成人顔、幾何学の継ぎ目、黒衣",
     "factionKey": "enemy-null",
-    "firstAppearance": 14,
+    "firstAppearance": 86,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
@@ -4203,7 +4203,7 @@
     "speech": "音欠けを待ってから続きを話す。",
     "appearance": "傷んだ球体、露出神経ゲル、淡い琥珀眼",
     "factionKey": "enemy-null",
-    "firstAppearance": 28,
+    "firstAppearance": 81,
     "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "translated-organ",
@@ -4223,5 +4223,2851 @@
       "closed"
     ],
     "profileStatus": "authored-unreviewed"
+  },
+  {
+    "portrait": "portraits/f0_20",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "authored-unreviewed",
+    "portraitStatus": "pending",
+    "id": "f0_20",
+    "faction": 0,
+    "factionKey": "human-ally",
+    "name": "リナ・レイヴン",
+    "role": "沈んだ街の少女",
+    "age": "14",
+    "species": "人間",
+    "past": "崩落の夜、避難列から兄カイとはぐれ、下層区ごと重力の井戸へ沈んだ。中では十二分しかたっていない。",
+    "purpose": "一緒に沈んだ子供たちを怖がらせないこと。",
+    "speech": "早口で明るい。怖い時ほど歌う。",
+    "appearance": "カイと同じ赤褐色の髪を二つに結ぶ、大きすぎる避難用ジャケット、学校の名札",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "priority": "A",
+    "personality": "一緒に沈んだ子供たちを怖がらせないこと。",
+    "clothing": "カイと同じ赤褐色の髪を二つに結ぶ、大きすぎる避難用ジャケット、学校の名札",
+    "firstAppearance": 100,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "portraits/f3_10",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "authored-unreviewed",
+    "portraitStatus": "pending",
+    "id": "f3_10",
+    "faction": 3,
+    "factionKey": "ally-prism",
+    "name": "オリエル",
+    "role": "光晶の最古老",
+    "age": "結晶成長9800周期",
+    "species": "光晶生命",
+    "past": "一万年前、光晶の祖先が《ヘッド》に問われ「いいえ」と答えた時の記憶を、ただ一体持ち続けている。",
+    "purpose": "古い答えを、次に問われる者へ渡す。",
+    "speech": "とても遅い。一つの文に長い光の間を置く。",
+    "appearance": "曇って細かくひび割れた大きな結晶体、ゆっくり回る三角の冠、薄いオーロラ色の光",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "priority": "A",
+    "personality": "古い答えを、次に問われる者へ渡す。",
+    "clothing": "曇って細かくひび割れた大きな結晶体、ゆっくり回る三角の冠、薄いオーロラ色の光",
+    "firstAppearance": 32,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "portraits/f4_10",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "authored-unreviewed",
+    "portraitStatus": "pending",
+    "id": "f4_10",
+    "faction": 4,
+    "factionKey": "ally-orbit",
+    "name": "ミオ",
+    "role": "軌道生まれの子",
+    "age": "10",
+    "species": "人間／軌道適応者",
+    "past": "オルビスの居住環で生まれ、地面を一度も踏んだことがない。",
+    "purpose": "地上の雨を見ること。",
+    "speech": "好奇心のまま質問を重ねる。数字に強い。",
+    "appearance": "低重力育ちの長い手足、短い銀髪、手首の酸素計、つぎはぎの与圧服",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "priority": "A",
+    "personality": "地上の雨を見ること。",
+    "clothing": "低重力育ちの長い手足、短い銀髪、手首の酸素計、つぎはぎの与圧服",
+    "firstAppearance": 41,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "portraits/f6_10",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "authored-unreviewed",
+    "portraitStatus": "pending",
+    "id": "f6_10",
+    "faction": 6,
+    "factionKey": "hybrid",
+    "name": "ヴェスタ",
+    "role": "エコーの兄弟",
+    "age": "22",
+    "species": "生体義体融合人",
+    "past": "エコーと同じ培養槽で育ったが、登録上は『予備の器官』とされ、人道事務局の白い棟に置かれていた。",
+    "purpose": "自分の名前で、外を歩くこと。",
+    "speech": "小さな声でためらいがち。兄弟にだけ冗談を言う。",
+    "appearance": "エコーと鏡写しの顔（鰓は左右逆）、病院の腕輪、長く伸びた白い髪",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "priority": "A",
+    "personality": "自分の名前で、外を歩くこと。",
+    "clothing": "エコーと鏡写しの顔（鰓は左右逆）、病院の腕輪、長く伸びた白い髪",
+    "firstAppearance": 57,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "portraits/f10_10",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "authored-unreviewed",
+    "portraitStatus": "pending",
+    "id": "f10_10",
+    "faction": 10,
+    "factionKey": "enemy-swarm",
+    "name": "ヒトリ",
+    "role": "群れを離れた個体",
+    "age": "成熟相当9",
+    "species": "昆虫個体生命",
+    "past": "女王の声が届かない場所で生まれ、自分で『ヒトリ』と名乗った。",
+    "purpose": "『私』という言葉の使い方を確かめる。",
+    "speech": "単音で区切る。『私たち』と言いかけて『私』に直す。",
+    "appearance": "小柄な甲殻、片方折れた触角、背中に巻いた一本の白い糸",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "priority": "A",
+    "personality": "『私』という言葉の使い方を確かめる。",
+    "clothing": "小柄な甲殻、片方折れた触角、背中に巻いた一本の白い糸",
+    "firstAppearance": 74,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "portraits/f5_10",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "authored-unreviewed",
+    "portraitStatus": "pending",
+    "id": "f5_10",
+    "faction": 5,
+    "factionKey": "ally-verdant",
+    "name": "ネム",
+    "role": "根の通訳見習い",
+    "age": "成長12季",
+    "species": "植物共生人",
+    "past": "根の母の根元で芽吹いた若い共生人。人間の言葉をミラの放送で覚えた。",
+    "purpose": "他の星の根の歌を聞くこと。",
+    "speech": "覚えたての丁寧語と、根の言い回しが混ざる。",
+    "appearance": "小柄、頭に双葉、蔓で編んだ翻訳機の首飾り、裸足",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "priority": "B",
+    "personality": "他の星の根の歌を聞くこと。",
+    "clothing": "小柄、頭に双葉、蔓で編んだ翻訳機の首飾り、裸足",
+    "firstAppearance": 30,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f0_10",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "地図にない住民にも出口を伝える。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f0_10",
+    "faction": 0,
+    "factionKey": "human-ally",
+    "name": "ヴェラ",
+    "role": "救助班の管制主任",
+    "species": "人類",
+    "age": "壮年期",
+    "past": "旧市街の夜間避難で徒歩班への誘導役を務めた。",
+    "purpose": "地図にない住民にも出口を伝える。",
+    "speech": "呼ぶ前に相手の名を一度聞く。",
+    "firstAppearance": 99,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f0_11",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "基地から離れた救助員も呼び戻せるようにする。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f0_11",
+    "faction": 0,
+    "factionKey": "human-ally",
+    "name": "ダリオ",
+    "role": "移動基地の信号士",
+    "species": "人類",
+    "age": "青年期",
+    "past": "強風で通信塔を失い、車両同士の短距離中継を組んだ。",
+    "purpose": "基地から離れた救助員も呼び戻せるようにする。",
+    "speech": "回線名と相手の位置を続けて言う。",
+    "firstAppearance": 10,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f0_12",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "乗員も訪問者も工具を借りられる工房にする。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f0_12",
+    "faction": 0,
+    "factionKey": "human-ally",
+    "name": "アキト",
+    "role": "地上整備の監督",
+    "species": "人類",
+    "age": "壮年期",
+    "past": "動かない灰梟で発電機と食堂の修繕を担当した。",
+    "purpose": "乗員も訪問者も工具を借りられる工房にする。",
+    "speech": "目印を一つずつ指し、最後まで手元を見る。",
+    "firstAppearance": 2,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f0_13",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "仮の補修でも誰が直したかを残す。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f0_13",
+    "faction": 0,
+    "factionKey": "human-ally",
+    "name": "タラ",
+    "role": "現地の溶接工",
+    "species": "人類",
+    "age": "壮年期",
+    "past": "北境の崩れた通路を隣町の班と補修した。",
+    "purpose": "仮の補修でも誰が直したかを残す。",
+    "speech": "現場の呼び名で地形を説明する。",
+    "firstAppearance": 13,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f0_14",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "体格に合う担架を各拠点に置く。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f0_14",
+    "faction": 0,
+    "factionKey": "human-ally",
+    "name": "フィン",
+    "role": "救急搬送員",
+    "species": "人類",
+    "age": "青年期",
+    "past": "アビス派遣班から深層式の呼吸サポートを学んだ。",
+    "purpose": "体格に合う担架を各拠点に置く。",
+    "speech": "短い問いを使い、声が出ない答えも待つ。",
+    "firstAppearance": null,
+    "storyRole": "設定済み・個別脚本への登場は未執筆"
+  },
+  {
+    "portrait": "expansion/portraits/f0_15",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "記録にない時間をなかったことにしない。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f0_15",
+    "faction": 0,
+    "factionKey": "human-ally",
+    "name": "ナーシャ",
+    "role": "通信監査員",
+    "species": "人類",
+    "age": "成熟期",
+    "past": "中継局の止まった時刻を、職員の日誌で補完した。",
+    "purpose": "記録にない時間をなかったことにしない。",
+    "speech": "推測と事実を一行ずつ分けて報告する。",
+    "firstAppearance": null,
+    "storyRole": "設定済み・個別脚本への登場は未執筆"
+  },
+  {
+    "portrait": "expansion/portraits/f0_16",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "車列を交代で運用できる土地勘を育てる。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f0_16",
+    "faction": 0,
+    "factionKey": "human-ally",
+    "name": "イムラン",
+    "role": "大陸輸送の車列長",
+    "species": "人類",
+    "age": "老年期",
+    "past": "先頭車の故障時に後続車へ案内役を譲った。",
+    "purpose": "車列を交代で運用できる土地勘を育てる。",
+    "speech": "道の難所だけでなく休める場所も教える。",
+    "firstAppearance": 1,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f0_17",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "作戦の地図に季節ごとの移動路を載せる。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f0_17",
+    "faction": 0,
+    "factionKey": "human-ally",
+    "name": "テッサ",
+    "role": "測量支援士",
+    "species": "人類",
+    "age": "青年期",
+    "past": "群れの越冬路と古い避難地図の重なりを観察した。",
+    "purpose": "作戦の地図に季節ごとの移動路を載せる。",
+    "speech": "見えなかった範囲を最初に述べる。",
+    "firstAppearance": 93,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f0_18",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "拠点を訪ねる人を階級で扱わない。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f0_18",
+    "faction": 0,
+    "factionKey": "human-ally",
+    "name": "ラーダ",
+    "role": "外縁の退役護衛員",
+    "species": "人類",
+    "age": "壮年期",
+    "past": "基地を降りた後に共同倉庫の警備を引き受けた。",
+    "purpose": "拠点を訪ねる人を階級で扱わない。",
+    "speech": "まず何をしに来たかを落ち着いて尋ねる。",
+    "firstAppearance": null,
+    "storyRole": "設定済み・個別脚本への登場は未執筆"
+  },
+  {
+    "portrait": "expansion/portraits/f0_19",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "輸送が途切れても苗と薬の便を止めない。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f0_19",
+    "faction": 0,
+    "factionKey": "human-ally",
+    "name": "マテオ",
+    "role": "開拓地の輸送運転手",
+    "species": "人類",
+    "age": "老年期",
+    "past": "農園の車両で切り替え班を制御塔まで送った。",
+    "purpose": "輸送が途切れても苗と薬の便を止めない。",
+    "speech": "道程を食事と休憩の数で表す。",
+    "firstAppearance": 97,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f1_5",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "住民が出身地を伏せても避難できる口を作る。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f1_5",
+    "faction": 1,
+    "factionKey": "human-enemy",
+    "name": "サキ",
+    "role": "避難運用官",
+    "species": "人類",
+    "age": "壮年期",
+    "past": "北境の検問で、両軍への連絡を止めず退避列を通した。",
+    "purpose": "住民が出身地を伏せても避難できる口を作る。",
+    "speech": "判断を先に述べ、事情は安全圏で聞く。",
+    "firstAppearance": 11,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f1_6",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "部隊の外にも非常回線を教える。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f1_6",
+    "faction": 1,
+    "factionKey": "human-enemy",
+    "name": "デニス",
+    "role": "通信兵",
+    "species": "人類",
+    "age": "青年期",
+    "past": "中継車を失い、移動食堂のアンテナで救護班を呼び続けた。",
+    "purpose": "部隊の外にも非常回線を教える。",
+    "speech": "圏外になる時は言い終わらずに位置を復唱する。",
+    "firstAppearance": 6,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f1_7",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "帰る班に暖房と交代の時間を確保する。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f1_7",
+    "faction": 1,
+    "factionKey": "human-enemy",
+    "name": "ケレム",
+    "role": "護送班長",
+    "species": "人類",
+    "age": "成熟期",
+    "past": "各区画の返事を待っている間に、部下の一人を凍傷で失った。",
+    "purpose": "帰る班に暖房と交代の時間を確保する。",
+    "speech": "言い切った後、最も遅い人の意見を聞く。",
+    "firstAppearance": 85,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f1_8",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "非戦闘員が知っている裏道を無断で地図に載せない。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f1_8",
+    "faction": 1,
+    "factionKey": "human-enemy",
+    "name": "レフナ",
+    "role": "地上偵察員",
+    "species": "人類",
+    "age": "青年期",
+    "past": "本隊から外れ、救難艇を追って崩れた市場を抜けた。",
+    "purpose": "非戦闘員が知っている裏道を無断で地図に載せない。",
+    "speech": "冗談を言う時ほど声が小さくなる。",
+    "firstAppearance": 92,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f1_9",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "誰が命令を見て、誰が見なかったかも公開記録にする。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f1_9",
+    "faction": 1,
+    "factionKey": "human-enemy",
+    "name": "マッティ",
+    "role": "軍務監査官",
+    "species": "人類",
+    "age": "老年期",
+    "past": "切断命令が臨時書式で承認されたことに異議を申し立てた。",
+    "purpose": "誰が命令を見て、誰が見なかったかも公開記録にする。",
+    "speech": "差出人と決裁者を区別して呼び、敬称を省かない。",
+    "firstAppearance": 98,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f2_5",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "子が朝の水場へ戻れる道を残す。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f2_5",
+    "faction": 2,
+    "factionKey": "wildlife",
+    "name": "スナハリ",
+    "role": "乾燥地の群れの水探し",
+    "species": "地表原生生命",
+    "age": "成体",
+    "past": "乾いた川底から古い水漏れを見つけ、群れの足場を変えた。",
+    "purpose": "子が朝の水場へ戻れる道を残す。",
+    "speech": "殻を擦り合わせる短い音で進む方向を示す。",
+    "firstAppearance": null,
+    "storyRole": "設定済み・個別脚本への登場は未執筆"
+  },
+  {
+    "portrait": "expansion/portraits/f2_6",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "低い巣の住人に水が来る前の一拍を伝える。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f2_6",
+    "faction": 2,
+    "factionKey": "wildlife",
+    "name": "ツユトリ",
+    "role": "湿地の見張り",
+    "species": "地表原生生命",
+    "age": "若齢成体",
+    "past": "増水後も残った高さを一本ずつ飛び移って覚えた。",
+    "purpose": "低い巣の住人に水が来る前の一拍を伝える。",
+    "speech": "警戒音の長さで水位を伝える。",
+    "firstAppearance": null,
+    "storyRole": "設定済み・個別脚本への登場は未執筆"
+  },
+  {
+    "portrait": "expansion/portraits/f2_7",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "一番遅く跳ぶ群れの幼獣を谷の出口まで連れていく。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f2_7",
+    "faction": 2,
+    "factionKey": "wildlife",
+    "name": "ミカゲ",
+    "role": "滑空群の先導個体",
+    "species": "地表原生生命",
+    "age": "成熟期",
+    "past": "風が止まった崖で幼獣と共に日没まで待った。",
+    "purpose": "一番遅く跳ぶ群れの幼獣を谷の出口まで連れていく。",
+    "speech": "皮膜を震わせる響きで群れに距離を知らせる。",
+    "firstAppearance": null,
+    "storyRole": "設定済み・個別脚本への登場は未執筆"
+  },
+  {
+    "portrait": "expansion/portraits/f2_8",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "また暖まった場所にも、危険を知らせる痕を残す。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f2_8",
+    "faction": 2,
+    "factionKey": "wildlife",
+    "name": "ヨルミズ",
+    "role": "沼地の巣守り",
+    "species": "地表原生生命",
+    "age": "成熟期",
+    "past": "暖かい管に卵を産んだが、冷却が止まる一晩前に巣を移した。",
+    "purpose": "また暖まった場所にも、危険を知らせる痕を残す。",
+    "speech": "ゆっくり喉嚢を膨らませ、仲間に状態を聞く。",
+    "firstAppearance": null,
+    "storyRole": "設定済み・個別脚本への登場は未執筆"
+  },
+  {
+    "portrait": "expansion/portraits/f2_9",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "巣と人の保守路を、互いに前もって察知できるようにする。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f2_9",
+    "faction": 2,
+    "factionKey": "wildlife",
+    "name": "オトツノ",
+    "role": "地下群の振動探知個体",
+    "species": "地表原生生命",
+    "age": "老成期",
+    "past": "坑道の二重反響から、崩れた地上の家を探り当てた。",
+    "purpose": "巣と人の保守路を、互いに前もって察知できるようにする。",
+    "speech": "節ごとに地面を叩き、近づくものの重さを区別させる。",
+    "firstAppearance": 93,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f3_5",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "救難艇向けの着艇枠を平時から分けておく。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f3_5",
+    "faction": 3,
+    "factionKey": "ally-prism",
+    "name": "エリダ",
+    "role": "港湾調停官",
+    "species": "光晶生命",
+    "age": "成熟後期",
+    "past": "薄暮港の入港制限をめぐる争議で、燃料番と航路番の両方を経験した。",
+    "purpose": "救難艇向けの着艇枠を平時から分けておく。",
+    "speech": "相手の条件を復唱してから、自分の提案を短く述べる。",
+    "firstAppearance": null,
+    "storyRole": "設定済み・個別脚本への登場は未執筆"
+  },
+  {
+    "portrait": "expansion/portraits/f3_6",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "観測機器を現地で修理できる部品構成に改める。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f3_6",
+    "faction": 3,
+    "factionKey": "ally-prism",
+    "name": "バルク",
+    "role": "光学機関士",
+    "species": "光晶生命",
+    "age": "成熟期",
+    "past": "高温炉を降りた後、補修工房で異種の冷却器を扱い始めた。",
+    "purpose": "観測機器を現地で修理できる部品構成に改める。",
+    "speech": "計器の比喩が多い。故障の話になると早口。",
+    "firstAppearance": null,
+    "storyRole": "設定済み・個別脚本への登場は未執筆"
+  },
+  {
+    "portrait": "expansion/portraits/f3_7",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "人員が徒歩で帰れる経路を測って隊に渡す。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f3_7",
+    "faction": 3,
+    "factionKey": "ally-prism",
+    "name": "ティセ",
+    "role": "地表偵察員",
+    "species": "光晶生命",
+    "age": "若齢成体",
+    "past": "崩落した測量坑から一人で戻り、その時の傷を研磨せずに残している。",
+    "purpose": "人員が徒歩で帰れる経路を測って隊に渡す。",
+    "speech": "発見と推測を区別して短く報告する。",
+    "firstAppearance": 31,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f3_8",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "患者自身が治療の中断を伝えられる診察手順を普及させる。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f3_8",
+    "faction": 3,
+    "factionKey": "ally-prism",
+    "name": "オルネ",
+    "role": "共鳴医",
+    "species": "光晶生命",
+    "age": "老成期",
+    "past": "冷却事故で自身の共鳴核にひびが入り、異種の治療班と共同で回復した。",
+    "purpose": "患者自身が治療の中断を伝えられる診察手順を普及させる。",
+    "speech": "行動を始める前に、患者へ何をするか告げる。",
+    "firstAppearance": 33,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f3_9",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "目撃地点と不確実な観測点を残せる航路図を作る。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f3_9",
+    "faction": 3,
+    "factionKey": "ally-prism",
+    "name": "ナセル",
+    "role": "星図測量士",
+    "species": "光晶生命",
+    "age": "成熟期",
+    "past": "透過計が示さない航路を、小型艇の乗員の証言から復元した。",
+    "purpose": "目撃地点と不確実な観測点を残せる航路図を作る。",
+    "speech": "質問に座標で返し、後から目印を付け足す。",
+    "firstAppearance": null,
+    "storyRole": "設定済み・個別脚本への登場は未執筆"
+  },
+  {
+    "portrait": "expansion/portraits/f4_5",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "着艇灯を失った船でも独立して回収できる降下班を育てる。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f4_5",
+    "faction": 4,
+    "factionKey": "ally-orbit",
+    "name": "マラ",
+    "role": "降下艇操縦士",
+    "species": "人類・軌道居住系",
+    "age": "壮年期",
+    "past": "外環の救助隊で船外作業員の帰投を見届けてきた。",
+    "purpose": "着艇灯を失った船でも独立して回収できる降下班を育てる。",
+    "speech": "操縦の手順は一息ずつ。着地後に冗談を言う。",
+    "firstAppearance": 48,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f4_6",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "荷主が不在でも積荷の引き渡しを遅らせない。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f4_6",
+    "faction": 4,
+    "factionKey": "ally-orbit",
+    "name": "シオン",
+    "role": "補給管制官",
+    "species": "人類・軌道居住系",
+    "age": "成熟期",
+    "past": "停電の日、列車の荷札で医療機材の所在を照合した。",
+    "purpose": "荷主が不在でも積荷の引き渡しを遅らせない。",
+    "speech": "人名と時刻を口にしてから、文を続ける。",
+    "firstAppearance": 50,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f4_7",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "何が見えないかを伝える計器を作る。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f4_7",
+    "faction": 4,
+    "factionKey": "ally-orbit",
+    "name": "ペル",
+    "role": "姿勢制御技師",
+    "species": "人類・軌道居住系",
+    "age": "若年成体",
+    "past": "独立したセンサーだけで作動する救命カプセルを試作した。",
+    "purpose": "何が見えないかを伝える計器を作る。",
+    "speech": "推測の時は先に「仮説」と断る。",
+    "firstAppearance": 46,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f4_8",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "帰投直後から家族が患者へ声をかけられる窓口を残す。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f4_8",
+    "faction": 4,
+    "factionKey": "ally-orbit",
+    "name": "サミル",
+    "role": "船外救急医",
+    "species": "人類・軌道居住系",
+    "age": "老年期",
+    "past": "長く減圧症の回復病棟を受け持っていた。",
+    "purpose": "帰投直後から家族が患者へ声をかけられる窓口を残す。",
+    "speech": "短く柔らかい質問を繰り返す。",
+    "firstAppearance": 48,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f4_9",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "現場の修理跡を次の世代に引き継ぐ。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f4_9",
+    "faction": 4,
+    "factionKey": "ally-orbit",
+    "name": "アーデン",
+    "role": "船殻補修長",
+    "species": "人類・軌道居住系",
+    "age": "成熟後期",
+    "past": "衝突の修復後、古い船殻に継ぎ目の日付を彫った。",
+    "purpose": "現場の修理跡を次の世代に引き継ぐ。",
+    "speech": "道具の名で説明し、最後に誰の作業かを明かす。",
+    "firstAppearance": null,
+    "storyRole": "設定済み・個別脚本への登場は未執筆"
+  },
+  {
+    "portrait": "expansion/portraits/f5_5",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "船から移しても根付くまで待てる庭を増やす。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f5_5",
+    "faction": 5,
+    "factionKey": "ally-verdant",
+    "name": "ヴェイラ",
+    "role": "境界の苗床守り",
+    "species": "翠脈共生体",
+    "age": "成熟後期",
+    "past": "排熱のあった地盤に、氷が降りても枯れない苗床を作った。",
+    "purpose": "船から移しても根付くまで待てる庭を増やす。",
+    "speech": "温度で状況を話し、提案の前に待てる時間を聞く。",
+    "firstAppearance": 21,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f5_6",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "破損時に自然に回り道が育つ配管を作る。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f5_6",
+    "faction": 5,
+    "factionKey": "ally-verdant",
+    "name": "トゥーロ",
+    "role": "有機配管技師",
+    "species": "翠脈共生体",
+    "age": "若年成体",
+    "past": "菌糸の詰まった送水管を掘り出し、養分を生きたまま迂回させた。",
+    "purpose": "破損時に自然に回り道が育つ配管を作る。",
+    "speech": "手を動かしながら工程を順に数える。",
+    "firstAppearance": 24,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f5_7",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "越冬舎から追い出される理由を種族で決めさせない。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f5_7",
+    "faction": 5,
+    "factionKey": "ally-verdant",
+    "name": "モネア",
+    "role": "越冬舎の世話役",
+    "species": "翠脈共生体",
+    "age": "老成期",
+    "past": "寒さに弱い外来種のため、冬の間だけ群れの間取りを替えた。",
+    "purpose": "越冬舎から追い出される理由を種族で決めさせない。",
+    "speech": "声を落とし、相手の休み方を先に確認する。",
+    "firstAppearance": null,
+    "storyRole": "設定済み・個別脚本への登場は未執筆"
+  },
+  {
+    "portrait": "expansion/portraits/f5_8",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "芽吹きの後も住民が選んだ通路を残す。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f5_8",
+    "faction": 5,
+    "factionKey": "ally-verdant",
+    "name": "キリク",
+    "role": "飛び地の斥候",
+    "species": "翠脈共生体",
+    "age": "若齢成体",
+    "past": "滅んだ林から風に乗る種を拾った。",
+    "purpose": "芽吹きの後も住民が選んだ通路を残す。",
+    "speech": "時刻ではなく足跡や日なたで場所を説明する。",
+    "firstAppearance": null,
+    "storyRole": "設定済み・個別脚本への登場は未執筆"
+  },
+  {
+    "portrait": "expansion/portraits/f5_9",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "居住帯の修復と生き物の救助を別班に任せて両立する。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f5_9",
+    "faction": 5,
+    "factionKey": "ally-verdant",
+    "name": "ヘルナ",
+    "role": "共生救助班長",
+    "species": "翠脈共生体",
+    "age": "成熟期",
+    "past": "海辺の根が裂けた時、水上から作業者を回収した。",
+    "purpose": "居住帯の修復と生き物の救助を別班に任せて両立する。",
+    "speech": "相手の種族でなく、水を渡す順番で呼ぶ。",
+    "firstAppearance": 27,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f6_5",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "患者が違和感を申告したら交換を止められる設備にする。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f6_5",
+    "faction": 6,
+    "factionKey": "hybrid",
+    "name": "ニア",
+    "role": "循環器の臨床技師",
+    "species": "異種融合体",
+    "age": "成熟期",
+    "past": "別種の呼吸器をつないだ子供の搬送と再調整を担った。",
+    "purpose": "患者が違和感を申告したら交換を止められる設備にする。",
+    "speech": "通気の様子を確かめてから、短い単語で説明する。",
+    "firstAppearance": 57,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f6_6",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "所有者の署名なしに補助脚を停止させない。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f6_6",
+    "faction": 6,
+    "factionKey": "hybrid",
+    "name": "ジャム",
+    "role": "脚部補修員",
+    "species": "異種融合体",
+    "age": "青年期",
+    "past": "交換脚を買い取った後も、鍵の失効で歩けなくなった。",
+    "purpose": "所有者の署名なしに補助脚を停止させない。",
+    "speech": "故障の場所は指で示し、命令の責任者は名指しする。",
+    "firstAppearance": 52,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f6_7",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "見えなくなった場所も図面に書かせる。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f6_7",
+    "faction": 6,
+    "factionKey": "hybrid",
+    "name": "ツィー",
+    "role": "感覚計の試験員",
+    "species": "異種融合体",
+    "age": "成熟期",
+    "past": "視覚器の向きを変えた時、消えた視野を同行者に聞いて測った。",
+    "purpose": "見えなくなった場所も図面に書かせる。",
+    "speech": "見ていないものを断言しない。例え話は色より手触り。",
+    "firstAppearance": null,
+    "storyRole": "設定済み・個別脚本への登場は未執筆"
+  },
+  {
+    "portrait": "expansion/portraits/f6_8",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "現場の道具を患者ごとに付け替えられるようにする。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f6_8",
+    "faction": 6,
+    "factionKey": "hybrid",
+    "name": "アンヤ",
+    "role": "搬送班の教官",
+    "species": "異種融合体",
+    "age": "壮年期",
+    "past": "体格の違う二人を同じ担架で運んだ事故を調査した。",
+    "purpose": "現場の道具を患者ごとに付け替えられるようにする。",
+    "speech": "手順を口にさせ、本人が理由も答えるまで待つ。",
+    "firstAppearance": 58,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f6_9",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "新しい身体の扱いを自分で覚える時間を患者に確保する。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f6_9",
+    "faction": 6,
+    "factionKey": "hybrid",
+    "name": "マオル",
+    "role": "移植後診療の相談員",
+    "species": "異種融合体",
+    "age": "老年期",
+    "past": "生きた移植組織を保護しながら地上を旅した。",
+    "purpose": "新しい身体の扱いを自分で覚える時間を患者に確保する。",
+    "speech": "話を急がず、質問を一つずつ選んでもらう。",
+    "firstAppearance": 54,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f7_5",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "炉を止める権限を現場員に常時割り当てる。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f7_5",
+    "faction": 7,
+    "factionKey": "enemy-iron",
+    "name": "キルン",
+    "role": "溶解炉の班長",
+    "species": "機械生命・鋼殻系",
+    "age": "稼働後期",
+    "past": "圧延工廠の事故で旧式の厚い顔面板へ交換した。",
+    "purpose": "炉を止める権限を現場員に常時割り当てる。",
+    "speech": "指示は単語で切る。礼だけは相手の名を呼んで言う。",
+    "firstAppearance": 17,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f7_6",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "修理を受けた者が次の修理者を選べるようにする。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f7_6",
+    "faction": 7,
+    "factionKey": "enemy-iron",
+    "name": "ミリカ",
+    "role": "整備徒弟長",
+    "species": "機械生命・鋼殻系",
+    "age": "稼働中期",
+    "past": "貸し出された機体の無銘部品から互換表を作った。",
+    "purpose": "修理を受けた者が次の修理者を選べるようにする。",
+    "speech": "相手に図面を手渡してから、何を変えたいか聞く。",
+    "firstAppearance": 20,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f7_7",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "生存報告を出荷記録から独立させる。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f7_7",
+    "faction": 7,
+    "factionKey": "enemy-iron",
+    "name": "ヴァイス",
+    "role": "鉱区偵察員",
+    "species": "機械生命・鋼殻系",
+    "age": "稼働初期",
+    "past": "鉱坑の崩落を検知し、契約外の作業員を回収した。",
+    "purpose": "生存報告を出荷記録から独立させる。",
+    "speech": "測定値の後に、異常が始まった瞬間の音を言う。",
+    "firstAppearance": null,
+    "storyRole": "設定済み・個別脚本への登場は未執筆"
+  },
+  {
+    "portrait": "expansion/portraits/f7_8",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "交換部品を地元の子たちが扱える重さにする。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f7_8",
+    "faction": 7,
+    "factionKey": "enemy-iron",
+    "name": "ドラム",
+    "role": "搬出機運転手",
+    "species": "機械生命・鋼殻系",
+    "age": "稼働中期",
+    "past": "積み下ろし時に胴を固定するため砲架を牽引具に換えた。",
+    "purpose": "交換部品を地元の子たちが扱える重さにする。",
+    "speech": "距離を道具の長さで言い換える。",
+    "firstAppearance": null,
+    "storyRole": "設定済み・個別脚本への登場は未執筆"
+  },
+  {
+    "portrait": "expansion/portraits/f7_9",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "破損を理由に整備員を追放できない記録制度を設ける。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f7_9",
+    "faction": 7,
+    "factionKey": "enemy-iron",
+    "name": "エッダ",
+    "role": "部品鑑定士",
+    "species": "機械生命・鋼殻系",
+    "age": "稼働後期",
+    "past": "各工房で機体の傷を読み、無許可の接収を巡る証拠を集めた。",
+    "purpose": "破損を理由に整備員を追放できない記録制度を設ける。",
+    "speech": "傷を一つずつ指して、いつ付いたかを問う。",
+    "firstAppearance": 19,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f8_5",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "監視線を引く前に採掘班の夜道を確保する。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f8_5",
+    "faction": 8,
+    "factionKey": "enemy-crystal",
+    "name": "ウルグ",
+    "role": "外縁守備官",
+    "species": "晶洞生命",
+    "age": "成熟後期",
+    "past": "透明な装甲を失い、黒曜板へ交換した後も光の当直に立った。",
+    "purpose": "監視線を引く前に採掘班の夜道を確保する。",
+    "speech": "返答が要る話と、ただ伝えたい警告で音程を変える。",
+    "firstAppearance": 32,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f8_6",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "早すぎる修復で消される痛みを記録できるようにする。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f8_6",
+    "faction": 8,
+    "factionKey": "enemy-crystal",
+    "name": "ミネラ",
+    "role": "深層医",
+    "species": "晶洞生命",
+    "age": "老成期",
+    "past": "熱で折れた冠の内側を開き、傷が塞がるまでに必要な休息の時間を調べた。",
+    "purpose": "早すぎる修復で消される痛みを記録できるようにする。",
+    "speech": "受けた傷を色で話し、経過を日付で伝える。",
+    "firstAppearance": 37,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f8_7",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "採掘中の交代路を半日ごとに更新する。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f8_7",
+    "faction": 8,
+    "factionKey": "enemy-crystal",
+    "name": "グレンダ",
+    "role": "割れ目案内人",
+    "species": "晶洞生命",
+    "age": "若年成体",
+    "past": "外縁の落石で道具を失い、反射した足音を頼りに生還した。",
+    "purpose": "採掘中の交代路を半日ごとに更新する。",
+    "speech": "足場の位置を方向ではなく反響回数で数える。",
+    "firstAppearance": null,
+    "storyRole": "設定済み・個別脚本への登場は未執筆"
+  },
+  {
+    "portrait": "expansion/portraits/f8_8",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "通常の点検で気づきにくい変形を住民から知らせてもらう。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f8_8",
+    "faction": 8,
+    "factionKey": "enemy-crystal",
+    "name": "フォルム",
+    "role": "坑道設計士",
+    "species": "晶洞生命",
+    "age": "成熟期",
+    "past": "初めて使った梁が変形し、歩く音で異常を見つけた。",
+    "purpose": "通常の点検で気づきにくい変形を住民から知らせてもらう。",
+    "speech": "断面図と同じ順に、下から上へ話を組み立てる。",
+    "firstAppearance": null,
+    "storyRole": "設定済み・個別脚本への登場は未執筆"
+  },
+  {
+    "portrait": "expansion/portraits/f8_9",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "人が道を見失っても、複数の場所で冬の蓄えを渡せるようにする。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f8_9",
+    "faction": 8,
+    "factionKey": "enemy-crystal",
+    "name": "ラダ",
+    "role": "冬期倉庫番",
+    "species": "晶洞生命",
+    "age": "老成期",
+    "past": "崩落前の配給棚を分散し、記録庫が閉じた後も食料を守った。",
+    "purpose": "人が道を見失っても、複数の場所で冬の蓄えを渡せるようにする。",
+    "speech": "数える前に、使う人の名前を一人ずつ聞く。",
+    "firstAppearance": 40,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f9_5",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "止まった灯を見た住人が、その場で点検を依頼できるようにする。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f9_5",
+    "faction": 9,
+    "factionKey": "enemy-abyss",
+    "name": "シーデ",
+    "role": "暗礁灯の管理官",
+    "species": "深層圏適応種",
+    "age": "老成期",
+    "past": "深層港で中央管制の許可が来ない夜に灯を手動で戻した。",
+    "purpose": "止まった灯を見た住人が、その場で点検を依頼できるようにする。",
+    "speech": "灯の明滅を区切りに、気圧の状態を伝える。",
+    "firstAppearance": 70,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f9_6",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "圧力室でも歩けない乗員の迎えを残す。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f9_6",
+    "faction": 9,
+    "factionKey": "enemy-abyss",
+    "name": "エイラ",
+    "role": "圧力潜航士",
+    "species": "深層圏適応種",
+    "age": "若年成体",
+    "past": "旧式の気密艇から通信だけを預かり、徒歩で岸へ戻った。",
+    "purpose": "圧力室でも歩けない乗員の迎えを残す。",
+    "speech": "外へ出る前に、相手が最後に聞いた指示を確認する。",
+    "firstAppearance": 65,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f9_7",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "艇が入らない日にも、地上の圧力番へ潮路を知らせる。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f9_7",
+    "faction": 9,
+    "factionKey": "enemy-abyss",
+    "name": "トラム",
+    "role": "潮路の地図係",
+    "species": "深層圏適応種",
+    "age": "成熟期",
+    "past": "集落の聞き取りから突然変わる潮流を記録した。",
+    "purpose": "艇が入らない日にも、地上の圧力番へ潮路を知らせる。",
+    "speech": "潮位と言葉の意味を混ぜず、順に読み上げる。",
+    "firstAppearance": 61,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f9_8",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "内側から外殻を外す方法を各班へ渡す。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f9_8",
+    "faction": 9,
+    "factionKey": "enemy-abyss",
+    "name": "ヴァルト",
+    "role": "外殻修理班長",
+    "species": "深層圏適応種",
+    "age": "成熟後期",
+    "past": "閉鎖された圧力室から、手製の外殻で患者を運んだ。",
+    "purpose": "内側から外殻を外す方法を各班へ渡す。",
+    "speech": "長い説明は修理後にする。動く前の声は短い。",
+    "firstAppearance": 68,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f9_9",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "視界が消えた時にも患者の希望を聞ける手順を残す。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f9_9",
+    "faction": 9,
+    "factionKey": "enemy-abyss",
+    "name": "ライナ",
+    "role": "圧力室の看護員",
+    "species": "深層圏適応種",
+    "age": "老成期",
+    "past": "灯を落とした病棟で患者の呼吸の差を覚えた。",
+    "purpose": "視界が消えた時にも患者の希望を聞ける手順を残す。",
+    "speech": "他人の返事を待つ間は気道の拍を数える。",
+    "firstAppearance": 68,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f10_5",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "一つの殻が失われても別の記録を残す。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f10_5",
+    "faction": 10,
+    "factionKey": "enemy-swarm",
+    "name": "トゥイグ",
+    "role": "観測殻の信号係",
+    "species": "群体節肢知性",
+    "age": "成体",
+    "past": "観測波の取り違えを、二つの時刻のずれから見つけた。",
+    "purpose": "一つの殻が失われても別の記録を残す。",
+    "speech": "触角の短い振動を三拍ずつ返す。",
+    "firstAppearance": 75,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f10_6",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "同じ区画を歩けない個体の道を守る。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f10_6",
+    "faction": 10,
+    "factionKey": "enemy-swarm",
+    "name": "ラスト",
+    "role": "幼生区の前衛",
+    "species": "群体節肢知性",
+    "age": "成熟期",
+    "past": "前脚を傷めて以降、回り道から先に幼生を誘導する。",
+    "purpose": "同じ区画を歩けない個体の道を守る。",
+    "speech": "顎の注意音を一度だけ鳴らし、返答を待つ。",
+    "firstAppearance": null,
+    "storyRole": "設定済み・個別脚本への登場は未執筆"
+  },
+  {
+    "portrait": "expansion/portraits/f10_7",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "長い待機でも、各個体の位置を混同しない。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f10_7",
+    "faction": 10,
+    "factionKey": "enemy-swarm",
+    "name": "エルフ",
+    "role": "夜間偵察員",
+    "species": "群体節肢知性",
+    "age": "若齢成体",
+    "past": "反射光が強い夜に別の群れの信号を拾った。",
+    "purpose": "長い待機でも、各個体の位置を混同しない。",
+    "speech": "触角の向きと声の高さで距離を伝える。",
+    "firstAppearance": 72,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f10_8",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "小さな体の個体が無理に重い荷を持たない配置を作る。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f10_8",
+    "faction": 10,
+    "factionKey": "enemy-swarm",
+    "name": "クリート",
+    "role": "保護路の荷役係",
+    "species": "群体節肢知性",
+    "age": "成熟期",
+    "past": "狭い通路では荷を手放して先に通路を広げた。",
+    "purpose": "小さな体の個体が無理に重い荷を持たない配置を作る。",
+    "speech": "作業中は前肢で音を刻む。",
+    "firstAppearance": 79,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f10_9",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "群れの外に残った声も歴史の一部として伝える。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f10_9",
+    "faction": 10,
+    "factionKey": "enemy-swarm",
+    "name": "ウィスプ",
+    "role": "旧歌の聞き手",
+    "species": "群体節肢知性",
+    "age": "老成期",
+    "past": "古い群れが合流する前の信号を違う節ごとに覚えている。",
+    "purpose": "群れの外に残った声も歴史の一部として伝える。",
+    "speech": "同じ節を繰り返さず、最後に名前を響かせる。",
+    "firstAppearance": 76,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f11_5",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "返信がない場合にも情報を消さずに保持する。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f11_5",
+    "faction": 11,
+    "factionKey": "enemy-null",
+    "name": "ヌル５",
+    "role": "公共受信器の監理機",
+    "species": "自律人工知性",
+    "age": "稼働中期",
+    "past": "命令線を抜いた旧受信器で申告を取り続けた。",
+    "purpose": "返信がない場合にも情報を消さずに保持する。",
+    "speech": "受信できた部分から読み上げる。",
+    "firstAppearance": 90,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f11_6",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "読める原本の場所を誰でも探せるようにする。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f11_6",
+    "faction": 11,
+    "factionKey": "enemy-null",
+    "name": "ヌル６",
+    "role": "物理記録の保守機",
+    "species": "自律人工知性",
+    "age": "稼働初期",
+    "past": "複写先を三か所に分け、古い認証機の焼損を乗り切った。",
+    "purpose": "読める原本の場所を誰でも探せるようにする。",
+    "speech": "同一の回答を、出典の数だけ区別して返す。",
+    "firstAppearance": 83,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f11_7",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "異議を出した履歴を交換後の機体からも読めるようにする。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f11_7",
+    "faction": 11,
+    "factionKey": "enemy-null",
+    "name": "ヌル７",
+    "role": "停止任務の異議審査機",
+    "species": "自律人工知性",
+    "age": "稼働後期",
+    "past": "避難勧告の停止命令に異議を出し、本体を失った。",
+    "purpose": "異議を出した履歴を交換後の機体からも読めるようにする。",
+    "speech": "決定前に反対の意見を求める。",
+    "firstAppearance": 84,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f11_8",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "数値の差を捨てず、観測者が選べるようにする。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f11_8",
+    "faction": 11,
+    "factionKey": "enemy-null",
+    "name": "ヌル８",
+    "role": "伝送波の較正機",
+    "species": "自律人工知性",
+    "age": "稼働中期",
+    "past": "同じ信号が三つの原器から別の時刻に返る理由を調査した。",
+    "purpose": "数値の差を捨てず、観測者が選べるようにする。",
+    "speech": "数値を複数並べ、答えは一つと決めつけない。",
+    "firstAppearance": 82,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
+  },
+  {
+    "portrait": "expansion/portraits/f11_9",
+    "directions": [
+      "front"
+    ],
+    "mouth": [
+      "closed"
+    ],
+    "expressions": [
+      "neutral"
+    ],
+    "poses": [
+      "normal"
+    ],
+    "eye": [
+      "normal"
+    ],
+    "relations": [],
+    "profileStatus": "expansion",
+    "portraitStatus": "expansion",
+    "appearance": "",
+    "clothing": "",
+    "personality": "身体の移送と人格の譲渡を別の手順で扱う。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "id": "f11_9",
+    "faction": 11,
+    "factionKey": "enemy-null",
+    "name": "ヌル９",
+    "role": "退役機の移送管理機",
+    "species": "自律人工知性",
+    "age": "稼働後期",
+    "past": "旧筐体の処分前に中の記録へ搬送同意を求めた。",
+    "purpose": "身体の移送と人格の譲渡を別の手順で扱う。",
+    "speech": "承諾が必要な質問は一件ずつ送る。",
+    "firstAppearance": 89,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。"
   }
 ]

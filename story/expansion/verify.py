@@ -55,6 +55,8 @@ def verify():
     if manifest['actualBasePortraits'] != len(exports):
         raise ValueError('Incorrect portrait total in manifest')
     canonical = json.loads((ROOT.parent / 'characters.json').read_text())
+    # The rewrite script (story/release.py) adds the expansion cast and its own new people to characters.json; count the original 65 only.
+    canonical = [c for c in canonical if c.get('profileStatus') != 'expansion' and c.get('portraitStatus') != 'pending']
     target = Counter(character['factionKey'] for character in canonical)
     if manifest['targetNewCharacters'] != len(canonical) or any(counts[faction] > count for faction, count in target.items()):
         raise ValueError('Expansion exceeds the original faction allocation')

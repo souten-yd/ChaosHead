@@ -18,6 +18,14 @@ import catalog as audio_catalog
 ap=argparse.ArgumentParser();ap.add_argument('--audio-v2',default=str(root/'assets/audio/v2/manifest.json'),help='v2 audio manifest (absent file = no v2)');ap.add_argument('--out',default=str(out/'index.html'),help='output html (must live in game/)');args=ap.parse_args()
 audio=json.loads((root/'assets/audio/manifest.json').read_text());audio_v2=audio_catalog.compose(audio,audio_catalog.load_v2(args.audio_v2));wasm=base64.b64encode((out/'core.wasm').read_bytes()).decode()
 script='const DATA='+json.dumps(data,ensure_ascii=False)+';\nconst AUDIO='+json.dumps(audio,ensure_ascii=False)+';\nconst AUDIO_V2='+json.dumps(audio_v2,ensure_ascii=False)+';\nconst CORE_WASM='+json.dumps(wasm)+';\n'
+# 次の版だけ: 敵の移動要塞 v2（PR #7・claude-added）。勢力の鍵 → 動きの帯（PNG の data URI）。manifest が無ければ null（従来の描き方）
+fort_v2=root/'assets/added/enemy-fortresses/v2'
+enemy_forts=None
+if (fort_v2/'manifest.json').is_file():
+ enemy_forts={}
+ for f in json.loads((fort_v2/'manifest.json').read_text())['fortresses']:
+  enemy_forts[f['key']]=dict(w=f['width'],h=f['height'],ground=f['ground'],strips={k:dict(frames=v['frames'],src='data:image/png;base64,'+base64.b64encode((fort_v2.parent/v['png']).read_bytes()).decode()) for k,v in f['strips'].items()})
+script+='const ENEMY_FORTRESS_V2='+json.dumps(enemy_forts)+';\n'
 arc_rig=root/'design/redesign/roster/rigs/prism-arcindex'
 arc_script='\n'.join((arc_rig/name).read_text() for name in ('parts.js','render.js'))
 html=(out/'template.html').read_text().replace('/*__GAME_DATA__*/',script).replace('/*__GAME_RENDERER__*/',renderer_bundle.renderer(root)).replace('/*__STORY_DATA__*/',(root/'story/bundle.js').read_text()+story_release).replace('/*__STORY_UI__*/',(root/'story/dialogue_ui.js').read_text()).replace('/*__NAV_UI__*/',(root/'story/navigation/ui.js').read_text()).replace('/*__ARC_RIG__*/',arc_script).replace('/*__GAME_APP__*/',(out/'app.js').read_text()).replace('/*__GAME_TITLE__*/',(out/'title.js').read_text())

@@ -12,10 +12,10 @@ try{
  const g='file://'+gameFile,open=async q=>{await page.goto(g+q);await page.waitForFunction(()=>window.ChaosGame)};
  const bgmSrc=async(f,r)=>page.evaluate(([f,r])=>{window.__played=[];ChaosGame.sound.playBgm(f,r);return ChaosGame.sound.music.src},[f,r]);
  const sfxSrc=async k=>page.evaluate(k=>{const a=ChaosGame.sound.playEffect(k);return a.src},k);
- // (a) default = v1
+ // (a) 次の版（next-build）の既定 = v2（本線は v1）
  await open('');assert.equal(await page.evaluate(()=>localStorage.getItem('chaoshead.audio')),null);
- assert.match(await bgmSrc('human-ally','battle'),/\/assets\/audio\/bgm\/human-ally\/battle\.ogg$/);assert.match(await sfxSrc('beam_fire'),/\/sfx\/beam_fire\.ogg$/);
- assert.equal(await page.locator('#audioVer').innerText(),'音: 旧');
+ assert.match(await bgmSrc('human-ally','battle'),/frontier\.ogg$/);
+ assert.equal(await page.locator('#audioVer').innerText(),'音: 新');
  // (b) ?audio=v2
  await open('?audio=v2');assert.equal(await page.evaluate(()=>localStorage.getItem('chaoshead.audio')),'v2');
  assert.match(await bgmSrc('human-ally','battle'),/\/bgm\/human-ally\/frontier\.ogg$/);assert.match(await sfxSrc('beam_fire'),/\/sfx\/machinegun_burst\.ogg$/);assert.match(await sfxSrc('ui_click'),/\/sfx\/ui_click\.ogg$/);
@@ -41,6 +41,6 @@ try{
  await page.evaluate(()=>{window.__paused=[];HTMLMediaElement.prototype.pause=function(){window.__paused.push(this.src)}});
  await page.evaluate(()=>{const [a,b]=document.querySelectorAll('audio');Object.defineProperty(a,'paused',{value:false});b.dispatchEvent(new Event('play'))});
  assert((await page.evaluate(()=>window.__paused)).length>=1);
- assert.deepEqual(errors,[]);console.log({defaultV1:true,v2Switch:true,persisted:true,backToV1:true,listenFits375:true,audioFilesExist:srcs.length});
+ assert.deepEqual(errors,[]);console.log({defaultV2NextBuild:true,v2Switch:true,persisted:true,backToV1:true,listenFits375:true,audioFilesExist:srcs.length});
 }finally{await browser.close();for(const f of [gameFile,listenFile])fs.rmSync(f,{force:true})}
 })().catch(e=>{console.error(e);process.exitCode=1});
