@@ -36,6 +36,8 @@ RAW_WANT = ["battle_human-enemy", "battle_wildlife", "battle_enemy-iron", "battl
             "boss_human", "boss_beast", "boss_machine", "boss_crystal", "boss_deep", "boss_swarm", "victory", "chapter_end", "finale"]
 sys.path.insert(0, str(A2))
 import measure  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import voice_check  # noqa: E402  書き起こしで台詞と照らす
 import device_pack  # noqa: E402  small_speaker
 import master  # noqa: E402  voice_post（48kHz ステレオで動く）
 
@@ -266,7 +268,24 @@ def process_voice(raw, post_kind):
     return to_lufs(y, VOICE_LUFS)
 
 
+def head_cut(y, verdict):
+    """見本の文の混入を切る: 書き起こしの区切りで「休んでください」を含む区切りの終わりの後、最も静かな 20ms で切る"""
+    segs = verdict.get("segments") or []
+    hit = [sg for sg in segs if "休んで" in sg.get("text", "") or "よかった" in sg.get("text", "")]
+    if not hit:
+        return None
+    t = max(sg["end"] for sg in hit)
+    a, b = int(max(0, t - 0.3) * SR), int(min(len(y) / SR, t + 0.6) * SR)
+    if b - a < 320:
+        return None
+    win = 320
+    rms = [float(np.sqrt(np.mean(y[i:i + win] ** 2))) for i in range(a, b - win, 80)]
+    at = a + int(np.argmin(rms)) * 80 + win // 2
+    return to_lufs(trim_pad(y[at:]), VOICE_LUFS)
+
+
 def do_voice():
+    only = set(filter(None, os.environ.get("DEMO_VOICE_KEYS", "").split(",")))
     plan = json.loads((A2 / "voices.json").read_text())
     readings = plan["readings"]
     cast = {c["id"]: c for c in json.loads((A2 / "voice_cast_all.json").read_text())["cast"]}
@@ -307,44 +326,67 @@ def do_voice():
         key, vk = l["key"], l["voice"]
         outp = OUT / "voice" / f"{key}.wav"
         raw = OUT / "raw" / f"{key}.wav"
-        if outp.exists() or key in failed:  # 失敗（時間切れなど）は繰り返さない。やり直すときは failed.json を消す
+        if only and key not in only:
+            continue
+        if not only and (outp.exists() or key in failed):  # 失敗（時間切れなど）は繰り返さない。やり直すときは failed.json を消すか DEMO_VOICE_KEYS で指定
             continue
         if (OUT / "STOP").exists():
             print("STOP", flush=True); return
-        if not raw.exists():
-            vid = ensure_voice(vk)
-            if not vid:
-                failed[key] = "voice 作成失敗"; fails.write_text(json.dumps(failed, ensure_ascii=False, indent=1)); continue
-            text = l["text"]
-            for k, v in readings.items():
-                text = text.replace(k, v["tts"])
-            text = kanji_numbers(text)  # 「2186年」で合成が終わらなかった（2 回）。数字は漢数字の読みで渡す
-            res = None
-            for attempt in range(3):
-                t0 = time.time()
-                stop = threading.Event()
-                threading.Thread(target=guard_tts, args=(text, max(150, 4 * len(text)), stop), daemon=True).start()
-                res = wait(post("/addon/v1/agent/generate", {"task": "speech.tts.synthesize", "content_language": "ja", "quality": "quality",
-                                                             "input": {"text": text, "voice_id": vid, "emotion": "neutral"}}))
-                stop.set()
-                if not res.get("asset_id") and "cancel" in json.dumps(res, ensure_ascii=False).lower():
-                    res["state"] = "timeout"
-                el = round(time.time() - t0, 1)
-                print(time.strftime("%H:%M:%S"), key, vk, res.get("state"), el, (res.get("error") or {}).get("message", "")[:150] if not res.get("asset_id") else "", flush=True)
-                if res.get("asset_id") or res.get("state") == "timeout":
+        vid = ensure_voice(vk)
+        if not vid:
+            failed[key] = "voice 作成失敗"; fails.write_text(json.dumps(failed, ensure_ascii=False, indent=1)); continue
+        text = l["text"]
+        for k, v in readings.items():
+            text = text.replace(k, v["tts"])
+        text = kanji_numbers(text)  # 「2186年」で合成が終わらなかった（2 回）。数字は漢数字の読みで渡す
+        # 作る → 書き起こして台詞と照らす（voice_check）。合格（似 0.8 以上・長さの比 0.85〜1.15）するまで 3 回まで。
+        # 声の複製は見本の文（「…ゆっくり休んでください」）を頭に読むことがある。3 回とも不合格なら、見本の文の後の無音で頭を切って照らし直す。
+        # それでも不合格なら声を出さない（文字だけ）。合格しない声は voice/ に置かない＝ SD へ出ない。
+        best, verdict, res, best_y, best_v = None, None, None, None, None
+        for attempt in range(3):
+            t0 = time.time()
+            stop = threading.Event()
+            threading.Thread(target=guard_tts, args=(text, max(150, 4 * len(text)), stop), daemon=True).start()
+            res = wait(post("/addon/v1/agent/generate", {"task": "speech.tts.synthesize", "content_language": "ja", "quality": "quality",
+                                                         "input": {"text": text, "voice_id": vid, "emotion": "neutral"}}))
+            stop.set()
+            if not res.get("asset_id") and "cancel" in json.dumps(res, ensure_ascii=False).lower():
+                res["state"] = "timeout"
+            el = round(time.time() - t0, 1)
+            if not res.get("asset_id"):
+                print(time.strftime("%H:%M:%S"), key, vk, res.get("state"), el, (res.get("error") or {}).get("message", "")[:150], flush=True)
+                if res.get("state") == "timeout" or (OUT / "STOP").exists():
                     break
-                if (OUT / "STOP").exists():
-                    return
-                time.sleep(30)
-            if not res or not res.get("asset_id"):
-                failed[key] = (res or {}).get("error") or "生成失敗"; fails.write_text(json.dumps(failed, ensure_ascii=False, indent=1)); continue
+                time.sleep(30); continue
             with urllib.request.urlopen(f"{BASE}/addon/v1/assets/{urllib.parse.quote(res['asset_id'], safe='')}/download", timeout=120) as r:
                 raw.write_bytes(r.read())
             done_n += 1; t_sum += el
-            failed.pop(key, None)
-        y = process_voice(raw, cast[vk].get("post"))
-        write16(outp, y)
-        print("  ->", key, round(len(y) / SR, 2), "s", flush=True)
+            y = process_voice(raw, cast[vk].get("post"))
+            cand = OUT / "check" / f"{key}.{attempt}.wav"
+            write16(cand, y)
+            verdict = voice_check.check(cand, l["text"], key)
+            print(time.strftime("%H:%M:%S"), key, vk, "合格" if verdict["ok"] else "不合格", verdict["sim"], verdict["len"], verdict["asr"][:40], el, flush=True)
+            if verdict["ok"]:
+                best = y; break
+            if best_v is None or abs(verdict["len"] - 1) < abs(best_v["len"] - 1):
+                best_y, best_v = y, verdict
+        if best is None and best_y is not None:
+            cut = head_cut(best_y, best_v)
+            if cut is not None:
+                cand = OUT / "check" / f"{key}.cut.wav"
+                write16(cand, cut)
+                v2 = voice_check.check(cand, l["text"], key)
+                print(time.strftime("%H:%M:%S"), key, "頭を切って", "合格" if v2["ok"] else "不合格", v2["sim"], v2["len"], v2["asr"][:40], flush=True)
+                if v2["ok"]:
+                    best = cut
+        if best is None:
+            failed[key] = {"reason": "書き起こしが台詞と合わない（3 回と頭の切り詰め）", "asr": (verdict or {}).get("asr", ""), "sim": (verdict or {}).get("sim"), "len": (verdict or {}).get("len")} if verdict else ((res or {}).get("error") or "生成失敗")
+            fails.write_text(json.dumps(failed, ensure_ascii=False, indent=1))
+            outp.unlink(missing_ok=True)
+            continue
+        failed.pop(key, None)
+        write16(outp, best)
+        print("  ->", key, round(len(best) / SR, 2), "s", flush=True)
         do_report(quiet=True)
     fails.write_text(json.dumps(failed, ensure_ascii=False, indent=1))
     print("voice done; 平均", round(t_sum / max(done_n, 1), 1), "秒/行; 失敗", list(failed), flush=True)
