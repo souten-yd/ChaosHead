@@ -1,0 +1,12 @@
+[
+{"key":"bastion","name":"バスティオン陸上司令艦","mobility":"tracks","accent":"#88e6ff","tech":"native"},
+{"key":"dune","name":"デューン砂海走行艦","mobility":"wheels","accent":"#e8c588","tech":"native"},
+{"key":"boreal","name":"ボレアル極地砕氷艦","mobility":"tracks","accent":"#b1e5f8","tech":"native"},
+{"key":"caldera","name":"カルデラ火山掘削艦","mobility":"drill","accent":"#fb947d","tech":"native"},
+{"key":"prism-ark","name":"光晶アーク浮遊母艦","mobility":"hover","accent":"#b1f5ff","tech":"prism"},
+{"key":"orbit-ring","name":"環星リング重力艦","mobility":"rings","accent":"#ffd18d","tech":"orbit"},
+{"key":"verdant-root","name":"翠脈ルート多脚母艦","mobility":"legs","accent":"#a6efb8","tech":"verdant"},
+{"key":"tidal","name":"タイダル水陸両用艦","mobility":"pontoons","accent":"#a1dfda","tech":"native"},
+{"key":"iron-rail","name":"アイアンレール攻城列車","mobility":"train","accent":"#ffc18b","tech":"native"},
+{"key":"null-crescent","name":"虚環クレセント反重力艦","mobility":"hover","accent":"#f5a6ee","tech":"orbit"}
+]

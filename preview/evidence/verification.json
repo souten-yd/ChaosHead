@@ -1,0 +1,26 @@
+{
+  "matrix": {
+    "units": 500,
+    "renders": 66000,
+    "empty": 0,
+    "cpuMs": 243
+  },
+  "fortresses": {
+    "types": 10,
+    "levels": 5,
+    "renders": 1680
+  },
+  "attachmentErrors": 0,
+  "offline": true,
+  "browserErrors": [],
+  "perf": {
+    "allUnits": 500,
+    "medianMs": 4.100000023841858,
+    "p95Ms": 21.399999976158142,
+    "samples": 30
+  },
+  "parts": {
+    "weapons": 336,
+    "bases": 200
+  }
+}
