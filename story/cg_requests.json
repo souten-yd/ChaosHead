@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "note": "CG の依頼の受け皿。ストーリーの班が台本と一緒に、絵の欲しい場面をここへ足す。絵の班が既存の絵から選ぶか追加の絵（art/added/recipes.json）を作り、cg_assign.json に割り当てて status を done にする。python3 story/cg_requests.py で一覧と検査。",
+  "fields": {
+    "key": "『作戦:場面』（例 61:before）。場面は before/start/important/boss/victory/defeat/after",
+    "want": "何が写っていてほしいか（場所・人物・時間・雰囲気）",
+    "status": "open（未着手）/ done（割り当て済み）/ dropped（取り下げ）",
+    "cg": "done のとき割り当てた絵（cg_assign.json と同じ）",
+    "by": "依頼した班"
+  },
+  "requests": []
+}
