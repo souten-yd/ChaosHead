@@ -22,6 +22,7 @@ int navRestore(){if(nav::valid(navigation))return 1;navInitialize();return 0;}
 int navBegin(int target){return target>=1&&target<=100&&journey.begin(navigation,target,saved.unlocked);}
 void navTick(int dt){if(dt>=0)journey.update(dt);}void navSkip(){journey.skip();}void navCancel(){journey.cancel();}
 int navChooseBase(int planet,int base){if(planet<0||planet>=8||base<0||base>=10||!nav::baseAllowed(planet,base)||journey.active())return 0;navigation.bases[planet]=base;nav::seal(navigation);return 1;}
+int navBaseAt(int planet){return planet>=0&&planet<8?navigation.bases[planet]:0;}
 int navMetric(int field){int from=nav::planetOf(journey.from()),to=nav::planetOf(journey.target());switch(field){case 0:return journey.active();case 1:return int(journey.phase());case 2:return journey.progress();case 3:return journey.from();case 4:return journey.target();case 5:return navigation.currentStage;case 6:return from;case 7:return to;case 8:return nav::planets[from].star;case 9:return nav::planets[to].star;case 10:return navigation.bases[to];case 11:return journey.age();case 12:return journey.legIndex();case 13:return journey.legCount();case 14:return journey.arrived();default:return 0;}}
 uint32_t storySaveAddress(){return (uintptr_t)&narrative;}
 uint32_t storySaveBytes(){return sizeof narrative;}

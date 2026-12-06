@@ -72,14 +72,78 @@ function setupUI(){DATA.fortresses.forEach((f,i)=>$('fortress').append(element('
  const pan=d=>{following=false;camera=Math.max(0,Math.min(WORLD-view.w,camera+d));$('follow').classList.remove('active')};$('panLeft').onclick=()=>pan(-140);$('panRight').onclick=()=>pan(140);$('follow').onclick=()=>{following=!following;$('follow').classList.toggle('active',following)};
  $('sound').onclick=()=>{sound.muted=!sound.muted;$('sound').textContent=sound.muted?'音 OFF':'音 ON'};$('nextStage').onclick=()=>{const id=+metrics[13];$('result').close();$('stage').value=Math.min(setting(0),id+1);start(false)};$('backHangar').onclick=()=>{$('result').close();returnHangar()};
  $('abilities').replaceChildren(...abilityNames.map((name,i)=>{const b=element('button',{},abilityIcon(i),element('b',{textContent:name}),element('small',{textContent:`${abilityKeys[i]} / E${abilityCosts[i]}`}),element('span',{className:'cd'}));b.dataset.ability=i;b.onclick=()=>ability(i);return b}));
- window.addEventListener('keydown',e=>{if(storyUI?.busy)return;if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;const key=e.key.toLowerCase();if(key==='p'){togglePause();e.preventDefault()}if(running&&!paused&&/^\d$/.test(key)){deploy(key==='0'?9:+key-1);e.preventDefault()}const i=['q','w','e','r','t'].indexOf(key);if(i>=0&&running){ability(i);e.preventDefault()}if(key==='arrowleft')$('panLeft').click();if(key==='arrowright')$('panRight').click()});
+ window.addEventListener('keydown',e=>{if(storyUI?.busy||travelDialog?.open)return;if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;const key=e.key.toLowerCase();if(key==='p'){togglePause();e.preventDefault()}if(running&&!paused&&/^\d$/.test(key)){deploy(key==='0'?9:+key-1);e.preventDefault()}const i=['q','w','e','r','t'].indexOf(key);if(i>=0&&running){ability(i);e.preventDefault()}if(key==='arrowleft')$('panLeft').click();if(key==='arrowright')$('panRight').click()});
  const canvas=$('arena');canvas.onpointerdown=e=>{drag={x:e.clientX,camera};canvas.setPointerCapture(e.pointerId)};canvas.onpointermove=e=>{if(drag){following=false;$('follow').classList.remove('active');camera=Math.max(0,Math.min(WORLD-view.w,drag.camera-(e.clientX-drag.x)*view.w/canvas.clientWidth))}};canvas.onpointerup=()=>drag=null;canvas.onpointercancel=()=>drag=null;
  window.addEventListener('resize',resize);document.addEventListener('visibilitychange',()=>{if(document.hidden&&running&&!paused)togglePause()});resize();updateHangar();updateDeck();renderRoster();$('start').disabled=$('practice').disabled=false}
 /* Integer zoom: one sprite pixel is always a whole number of device pixels. */
 function resize(){const c=$('arena'),dpr=window.devicePixelRatio||1,pixels=Math.max(320,Math.round((c.parentElement.clientWidth||1000)*dpr));view.z=Math.max(1,Math.round(pixels/640));view.w=Math.ceil(pixels/view.z);c.width=view.w*view.z;c.height=VIEW_H*view.z;c.style.height=Math.round(VIEW_H*view.z/dpr)+'px';camera=Math.max(0,Math.min(WORLD-view.w,camera))}
 
+const TRAVEL_KEY='chaoshead.travel.v1';
+let travelDialog,travelUI;
+function loadTravel(){
+ core.navInitialize();
+ try{
+  const raw=localStorage.getItem(TRAVEL_KEY);
+  if(!raw)return;
+  let valid=false;
+  try{
+   const bytes=Uint8Array.from(atob(raw),c=>c.charCodeAt(0));
+   if(bytes.length===core.navSaveBytes()){
+    new Uint8Array(core.memory.buffer,core.navSaveAddress(),bytes.length).set(bytes);
+    valid=!!core.navRestore();
+   }
+  }catch{}
+  if(!valid&&!localStorage.getItem(TRAVEL_KEY+'.original'))localStorage.setItem(TRAVEL_KEY+'.original',raw);
+ }catch{}
+}
+function storeTravel(){
+ try{
+  const bytes=new Uint8Array(core.memory.buffer,core.navSaveAddress(),core.navSaveBytes());
+  localStorage.setItem(TRAVEL_KEY,btoa(String.fromCharCode(...bytes)));
+ }catch{}
+}
+function setupTravel(){
+ const screen=element('canvas',{width:320,height:240});
+ screen.style.cssText='display:block;width:min(640px,80vw);image-rendering:pixelated';
+ const skip=element('button',{textContent:'到着まで省略'});
+ const cancel=element('button',{textContent:'中止'});
+ travelDialog=element('dialog',{id:'travelDialog'},screen,skip,cancel);
+ travelDialog.setAttribute('aria-label','作戦地点への航行');
+ document.body.append(travelDialog);
+ travelUI=new ChaosNavigationUI(core,window.ChaosStoryData,screen);
+ travelUI.drawBase=(g,x,t,type)=>R.drawFortress(g,'ally',setting(11,type),x,77,1,t,'move',0,type);
+ skip.onclick=()=>core.navSkip();
+ cancel.onclick=()=>{core.navCancel();travelDialog.close();};
+ travelDialog.addEventListener('cancel',()=>core.navCancel());
+}
+function tickTravel(delta){
+ if(!travelDialog?.open)return;
+ core.navTick(Math.round(delta));
+ travelUI.draw();
+ if(core.navMetric(14)){
+  const target=core.navMetric(4);
+  core.chooseFortress(core.navMetric(10));
+  storeTravel();
+  saveLocal();
+  travelDialog.close();
+  start(false,target);
+ }
+}
+
 /* ------------------------------------------------------------------ battle flow */
-function start(isTraining){storyUI?.cancel();storyImportant=false;const stage=isTraining?5:+$('stage').value;startCredits=setting(1);if(!core.startStage(stage,isTraining)){say('作戦・デッキを確認してください。');return}core.storyBattle($('storyMode').checked&&!isTraining?1:0);training=isTraining;running=true;paused=false;wonSaved=false;camera=0;following=true;accumulator=0;fxClock=0;shake=flash=0;banner=null;baseFlash=-1e9;ended=-1;hurtAt=[-1e9,-1e9];
+function start(isTraining,arrival=0){
+ const stage=isTraining?5:arrival||+$('stage').value;
+ if(!isTraining&&!arrival&&$('storyMode').checked){
+  if(storyUI.busy||travelDialog.open)return;
+  const map=window.ChaosStoryData.navigation;
+  const origin=map.chapterPlanets[Math.floor((core.navMetric(5)-1)/10)];
+  core.navChooseBase(origin,setting(2));
+  if(!core.navBegin(stage)){say('未解放の作戦です。');return;}
+  travelUI.draw();
+  travelDialog.showModal();
+  return;
+ }
+ storyUI?.cancel();storyImportant=false;startCredits=setting(1);if(!core.startStage(stage,isTraining)){say('作戦・デッキを確認してください。');return}core.storyBattle($('storyMode').checked&&!isTraining?1:0);training=isTraining;running=true;paused=false;wonSaved=false;camera=0;following=true;accumulator=0;fxClock=0;shake=flash=0;banner=null;baseFlash=-1e9;ended=-1;hurtAt=[-1e9,-1e9];
  for(const p of particles)p.life=0;for(const b of blasts)b.until=0;for(const t of texts)t.until=0;for(const s of shots)s.total=0;for(const f of fighters){f.used=0;f.seen=-1}
  sound.stop();getMetrics();lastHp=[metrics[0],metrics[1]];sound.playBgm(AUDIO.themes[metrics[22]].key,'battle');$('hangar').classList.add('hide');$('intro').classList.add('hide');$('follow').classList.add('active');$('pause').textContent='一時停止';resize();$('arena').focus({preventScroll:true});$('battle').scrollIntoView({block:'start'});
  showBanner(isTraining?'演習開始':`作戦 ${String(stage).padStart(2,'0')} 開始`,'#6fe3ee',1600);say(isTraining?'演習開始。要塞の最終兵装を試せます。':'作戦開始。カードで出撃、またはAUTO出撃を使ってください。',5000);refreshUI();if(!isTraining&&$('storyMode').checked){const begin=()=>storyPlay('before',()=>storyPlay('start'));if(!core.storySeen(800))storyUI.play(800,{onDone:begin});else begin();}}
@@ -186,11 +250,11 @@ function advance(dt){if(!running||paused||storyUI?.busy)return;core.tick(dt);fxC
  for(let side=0;side<2;side++){const hp=metrics[side];if(hp<lastHp[side]-.5){hurtAt[side]=fxClock;const x=side?WORLD-95:95;burst(x+(Math.random()-.5)*30,GROUND-20-Math.random()*34,4,side?'#ffb38a':'#b5e7ff',60);$(side?'enemyGauge':'ownGauge').classList.remove('hurt');void $(side?'enemyGauge':'ownGauge').offsetWidth;$(side?'enemyGauge':'ownGauge').classList.add('hurt');if(!side)quake(2)}lastHp[side]=hp}
  const k=dt/1000;for(const p of particles)if(p.life>0){p.life-=k;p.x+=p.vx*k;p.y+=p.vy*k;p.vy+=p.gravity*k;if(p.y>GROUND+4&&p.gravity>0){p.y=GROUND+4;p.vy*=-.3;p.vx*=.5}}
  shake=Math.max(0,shake-dt*.02);flash=Math.max(0,flash-dt*.004);if(metrics[5]){if(ended<0)ended=fxClock;/* live play shows the collapse first; an externally fast-forwarded battle reports at once */if(!inFrame||fxClock-ended>=1600)result()}}
-function loop(now){const delta=Math.min(100,now-last||16);last=now;storyUI?.tick(delta);if(running&&!paused&&!storyUI?.busy){accumulator+=delta;let count=0;inFrame=true;while(accumulator>=TICK&&count++<4){advance(TICK);accumulator-=TICK}inFrame=false;if(accumulator>TICK)accumulator=TICK}
+function loop(now){const delta=Math.min(100,now-last||16);last=now;storyUI?.tick(delta);tickTravel(delta);if(!travelDialog?.open&&running&&!paused&&!storyUI?.busy){accumulator+=delta;let count=0;inFrame=true;while(accumulator>=TICK&&count++<4){advance(TICK);accumulator-=TICK}inFrame=false;if(accumulator>TICK)accumulator=TICK}
  if(loaded){const begin=performance.now();draw(now,Math.min(1,accumulator/TICK));if(!running&&!$('hangar').classList.contains('hide'))drawHangar(now);frameStats.push(performance.now()-begin);if(frameStats.length>240)frameStats.shift();if(now-uiClock>=66){uiClock=now;refreshUI();if(performance.now()>noticeUntil&&$('status').textContent)$('status').textContent=''}}
  requestAnimationFrame(loop)}
 const frameStats=[];let stress=0,inFrame=false;
-(async()=>{const bytes=Uint8Array.from(atob(CORE_WASM),c=>c.charCodeAt(0)),instance=await WebAssembly.instantiate(bytes);core=instance.instance.exports;core.__wasm_call_ctors?.();core.initialize();await R.init();loadLocal();storyLoad();storyUI=new ChaosDialogueUI(core,window.ChaosStoryData,{onSave:storyStore,onAudio:l=>{if(l.sfx)sound.playEffect(l.sfx);if(l.bgm){const [theme,mood]=l.bgm.split('/');sound.playBgm(theme,mood);}}});loaded=true;getMetrics();setupUI();$('loading').textContent='500 機体・関節リグ・10 要塞 準備完了';requestAnimationFrame(loop);
+(async()=>{const bytes=Uint8Array.from(atob(CORE_WASM),c=>c.charCodeAt(0)),instance=await WebAssembly.instantiate(bytes);core=instance.instance.exports;core.__wasm_call_ctors?.();core.initialize();await R.init();loadLocal();loadTravel();setupTravel();storyLoad();storyUI=new ChaosDialogueUI(core,window.ChaosStoryData,{onSave:storyStore,onAudio:l=>{if(l.sfx)sound.playEffect(l.sfx);if(l.bgm){const [theme,mood]=l.bgm.split('/');sound.playBgm(theme,mood);}}});loaded=true;getMetrics();setupUI();$('loading').textContent='500 機体・関節リグ・10 要塞 準備完了';requestAnimationFrame(loop);
  window.ChaosGame={get story(){return storyUI},core,metrics,fighters,sound,start,advance,returnHangar,saveLocal,setting,view,frameStats,get running(){return running},get paused(){return paused},get training(){return training},set stress(n){stress=n},get camera(){return camera}}})().catch(e=>{$('loading').textContent='読み込みに失敗しました: '+e.message;console.error(e)});
 window.addEventListener('pagehide',()=>sound.dispose());
 
