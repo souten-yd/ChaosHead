@@ -17,6 +17,6 @@ audio=json.loads((root/'assets/audio/manifest.json').read_text());wasm=base64.b6
 script='const DATA='+json.dumps(data,ensure_ascii=False)+';\nconst AUDIO='+json.dumps(audio,ensure_ascii=False)+';\nconst CORE_WASM='+json.dumps(wasm)+';\n'
 arc_rig=root/'design/redesign/roster/rigs/prism-arcindex'
 arc_script='\n'.join((arc_rig/name).read_text() for name in ('parts.js','render.js'))
-html=(out/'template.html').read_text().replace('/*__GAME_DATA__*/',script).replace('/*__GAME_RENDERER__*/',renderer_bundle.renderer(root)).replace('/*__STORY_DATA__*/',(root/'story/bundle.js').read_text()+story_release).replace('/*__STORY_UI__*/',(root/'story/dialogue_ui.js').read_text()).replace('/*__NAV_UI__*/',(root/'story/navigation/ui.js').read_text()).replace('/*__ARC_RIG__*/',arc_script).replace('/*__GAME_APP__*/',(out/'app.js').read_text())
+html=(out/'template.html').read_text().replace('/*__GAME_DATA__*/',script).replace('/*__GAME_RENDERER__*/',renderer_bundle.renderer(root)).replace('/*__STORY_DATA__*/',(root/'story/bundle.js').read_text()+story_release).replace('/*__STORY_UI__*/',(root/'story/dialogue_ui.js').read_text()).replace('/*__NAV_UI__*/',(root/'story/navigation/ui.js').read_text()).replace('/*__ARC_RIG__*/',arc_script).replace('/*__GAME_APP__*/',(out/'app.js').read_text()).replace('/*__GAME_TITLE__*/',(out/'title.js').read_text())
 (out/'index.html').write_text(html)
 print('Browser game bundled:',len(data['units']),'units, 10 fortresses, same C++ combat kernel; story through stage',release.compute(root)['releasedThrough'])

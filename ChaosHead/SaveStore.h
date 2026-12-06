@@ -23,6 +23,13 @@ public:
   int32_t old[4]{};if(prefs.getBytesLength("up")==sizeof old)prefs.getBytes("up",old,sizeof old);
   migrated=prefs.isKey("stage")||prefs.isKey("credits")||prefs.isKey("up");return chaos::migrateLegacy(prefs.getInt("stage",1),prefs.getInt("credits",0),old);
  }
+ // 「はじめから」の前に、いまの進行を別の鍵 save2prev へ写す（store は save2bak を上書きするので、写さないと前の進行が 1 回で消える）。
+ // 戻り値: 写せた、または写すべき有効な進行が無い。false なら呼び側は新しいセーブを書かない。
+ bool archivePrevious(){
+  if(protectedSave)return false;chaos::SaveData cur{};
+  if(prefs.getBytesLength("save2")!=sizeof cur||prefs.getBytes("save2",&cur,sizeof cur)!=sizeof cur||!chaos::validDeck(cur))return true;
+  return prefs.putBytes("save2prev",&cur,sizeof cur)==sizeof cur;
+ }
  bool store(chaos::SaveData&s){
   if(protectedSave){writeFailed=true;return false;}chaos::sealSave(s);if(!chaos::validDeck(s)){writeFailed=true;return false;}chaos::SaveData old{};
   if(prefs.getBytesLength("save2")==sizeof old&&prefs.getBytes("save2",&old,sizeof old)==sizeof old&&chaos::validDeck(old))if(prefs.putBytes("save2bak",&old,sizeof old)!=sizeof old){writeFailed=true;return false;}
