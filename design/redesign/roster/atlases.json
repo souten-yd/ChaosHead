@@ -204,5 +204,18 @@
         ]
       ]
     ]
+  },
+  "midboss-frontier": {
+    "category": "midboss",
+    "size": [
+      2172,
+      724
+    ],
+    "edges": [
+      0,
+      750,
+      1650,
+      2172
+    ]
   }
 }
