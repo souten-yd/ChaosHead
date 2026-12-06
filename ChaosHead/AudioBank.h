@@ -6,7 +6,8 @@ class AudioBank {
  Storage&storage;chaos::AssetCache sounds;struct Track{File file;int id=-1;chaos::WavInfo info{};bool valid=false;} tracks[2];
  File stream;chaos::WavInfo streamInfo{};uint32_t remaining=0;int current=-1,pending=-1;uint8_t nextBuffer=0;bool running=false,hasQueued=false,starved=false;uint32_t duckUntil=0;
  static constexpr size_t kBufSamples=4096; // 256 ms/枚。キューは 2 枚までなので最大 512 ms 先まで積め、1 フレームが長くても途切れない（実測 12/06: 1024 サンプルでは戦闘 30 秒に 187 回）
- alignas(16) int16_t buffers[3][kBufSamples]{};std::atomic<bool> busy[3]{};
+ int16_t(*buffers)[kBufSamples]=nullptr; // PSRAM（内部 RAM を背景キャッシュへ回すため）。prepare で確保
+ std::atomic<bool> busy[3]{};
  static void release(void*arg,const void*data,uint8_t channel){if(channel!=0)return;auto*self=(AudioBank*)arg;for(int i=0;i<3;i++)if(data==self->buffers[i])self->busy[i].store(false,std::memory_order_release);}
  bool verifyTrack(Track&t,int id){
   const auto*r=storage.images.record(chaos::AssetKind::Bgm,id);if(!r)return false;CardLease lease;File f=SD.open(r->path,FILE_READ);if(!f||f.size()!=r->bytes)return false;
@@ -29,7 +30,7 @@ public:
   {CardLease lease;stream=File();for(auto&t:tracks){t.file.close();t=Track{};}}sounds.clear();for(auto&b:busy)b.store(false);current=-1;loadedSounds=0;
  }
  void prepare(uint8_t faction){
-  stop();sounds.records(storage.records(),storage.count());queueGaps=readErrors=0;
+  stop();if(!buffers)buffers=(int16_t(*)[kBufSamples])heap_caps_calloc(3,sizeof(int16_t)*kBufSamples,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);sounds.records(storage.records(),storage.count());queueGaps=readErrors=0;
   if(storage.manifestReady){
    for(size_t i=0;i<sizeof(chaos::kSoundNames)/sizeof(chaos::kSoundNames[0]);i++){
     auto*a=sounds.load(chaos::AssetKind::Sfx,i);chaos::WavInfo info;if(a&&chaos::parseWav((const uint8_t*)a->data,a->bytes,a->bytes,info))loadedSounds++;

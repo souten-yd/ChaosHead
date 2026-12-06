@@ -1,5 +1,6 @@
 #pragma once
 #include "Storage.h"
+#include "Opt.h"
 #include "../runtime/Combat.h"
 namespace device {
 class Renderer {
@@ -17,9 +18,9 @@ class Renderer {
  static inline uint16_t sw(uint16_t v){return uint16_t(v<<8|v>>8);}
  struct Clip{int x0,y0,x1,y1;uint16_t*fb;};
  Clip clip(){int32_t x,y,w,h;canvas.getClipRect(&x,&y,&w,&h);int x1=x+w,y1=y+h;if(x<0)x=0;if(y<0)y=0;if(x1>320)x1=320;if(y1>240)y1=240;return {x,y,x1,y1,(uint16_t*)canvas.getBuffer()};}
- void blitRle(const Clip&c,const uint8_t*block,size_t begin,size_t end,int x0,int y0,int w,int h){
+ void blitRle(const Clip&c,const uint8_t*stream,size_t len,int x0,int y0,int w,int h){
   if(x0>=c.x1||x0+w<=c.x0||y0>=c.y1||y0+h<=c.y0)return;int row=0,col=0;
-  for(size_t i=begin;i<end;i+=4){uint16_t n=uint16_t(block[i]|block[i+1]<<8),v=uint16_t(block[i+2]|block[i+3]<<8);int y=y0+row;
+  for(size_t i=0;i<len;i+=4){uint16_t n=uint16_t(stream[i]|stream[i+1]<<8),v=uint16_t(stream[i+2]|stream[i+3]<<8);int y=y0+row;
    while(n){int seg=w-col;if(seg>n)seg=n;
     if(v!=0xf81f&&y>=c.y0&&y<c.y1){int xs=x0+col,xe=xs+seg;if(xs<c.x0)xs=c.x0;if(xe>c.x1)xe=c.x1;if(xs<xe){uint16_t s=sw(v);uint16_t*d=c.fb+y*320+xs;for(int k=xe-xs;k>0;k--)*d++=s;}}
     col+=seg;n=uint16_t(n-seg);if(col==w){col=0;row++;y++;if(y>=c.y1)return;}}}
@@ -36,8 +37,23 @@ class Renderer {
  void drawPart(const void*data,const chaos::RigHeader*rh,size_t i,uint8_t pose,int x,int y){
   const auto&p=((const chaos::RigPart*)(rh+1))[i];
   if(fast&&rh->flags==1&&!rleOn&&pose<chaos::kPoseCount){auto c=clip();const uint8_t*block=(const uint8_t*)data+p.offset;uint8_t f=p.map[pose];auto d32=[](const uint8_t*q){return uint32_t(q[0])|(uint32_t(q[1])<<8)|(uint32_t(q[2])<<16)|(uint32_t(q[3])<<24);};
-   blitRle(c,block,d32(block+f*4),d32(block+(f+1)*4),x+p.x,y+p.y,p.w,p.h);return;}
+   uint32_t b=d32(block+f*4),e=d32(block+(f+1)*4);const uint8_t*src=block+b;size_t len=e-b;
+   if(opt.hot){const uint8_t*h=hotFrame(data,uint16_t(i),f,src,len);if(h)src=h;}
+   blitRle(c,src,len,x+p.x,y+p.y,p.w,p.h);return;}
   const uint16_t*px=partPixels(data,rh,i,pose);if(px)keyed(x+p.x,y+p.y,p.w,p.h,px);
+ }
+
+ // E: 画面に出ている機体の RLE の 1 コマ分（圧縮のまま）を内部 RAM へ複写して使う（PSRAM 読みの削減）。満杯なら全部捨てて積み直す。
+ struct HotEntry{const void*data;uint16_t part,frame;uint32_t off,len;};
+ static constexpr size_t kHotSlots=512,kHotMax=256;
+ uint8_t*hotPool=nullptr;size_t hotBudget=0,hotUsed=0,hotCount=0;HotEntry hotEntries[kHotMax]{};int16_t hotTable[kHotSlots]{};
+ static size_t hotHash(const void*d,uint16_t part,uint16_t frame){uint32_t h=uint32_t((uintptr_t)d>>3)*2654435761u^(uint32_t(part)<<16|frame)*40503u;return (h^(h>>15))&(kHotSlots-1);}
+ const uint8_t*hotFrame(const void*data,uint16_t part,uint16_t frame,const uint8_t*src,size_t len){
+  if(!hotPool)return nullptr;size_t slot=hotHash(data,part,frame);
+  for(size_t probe=0;probe<kHotSlots;probe++){int16_t e=hotTable[(slot+probe)&(kHotSlots-1)];if(!e)break;const auto&r=hotEntries[e-1];if(r.data==data&&r.part==part&&r.frame==frame){hotHits++;return hotPool+r.off;}}
+  hotMisses++;if(len>hotBudget)return nullptr;if(hotUsed+len>hotBudget||hotCount>=kHotMax){flushHot();hotResets++;}
+  uint32_t off=uint32_t(hotUsed);memcpy(hotPool+off,src,len);hotUsed+=(len+3)&~size_t(3);hotEntries[hotCount]={data,part,frame,off,uint32_t(len)};hotCount++;
+  size_t s=hotHash(data,part,frame);while(hotTable[s])s=(s+1)&(kHotSlots-1);hotTable[s]=int16_t(hotCount);return hotPool+off;
  }
 
  // RLE 展開のキャッシュ（既定は無効）。(rig データの先頭, 部品, フレーム) をキーに、展開した RGB565 を PSRAM の固定の予算へ積む。
@@ -51,7 +67,7 @@ class Renderer {
   for(size_t i=0;i<rh->partCount;i++){const auto&p=parts[i];if(p.y+int(p.h)-1<=best)continue;const uint16_t*px=chaos::rigPartPixels(data,i,0,scratch,96*96);if(!px)continue;
    for(int row=int(p.h)-1;row>=0&&p.y+row>best;row--){const uint16_t*q=px+size_t(row)*p.w;bool solid=false;for(int k=0;k<p.w;k++)if(q[k]!=0xf81f){solid=true;break;}if(solid){best=p.y+row;break;}}}
   g=uint8_t(best<24?44:best>46?47:best+1);return g;}
- bool rleOn=false;uint8_t*rlePool=nullptr;size_t rleBudget=0,rleUsed=0,rleCount=0;RleEntry rleEntries[kRleMax]{};int16_t rleTable[kRleSlots]{};
+ bool rleOn=false;uint8_t*rlePool=nullptr;size_t rleBudget=0,rleUsed=0,rleCount=0;RleEntry*rleEntries=nullptr;int16_t*rleTable=nullptr;
  static size_t rleHash(const void*d,uint16_t part,uint16_t frame){uint32_t h=uint32_t((uintptr_t)d>>3)*2654435761u^(uint32_t(part)<<16|frame)*40503u;return (h^(h>>15))&(kRleSlots-1);}
  const uint16_t*partPixels(const void*data,const chaos::RigHeader*rh,size_t part,uint8_t pose){
   if(!rleOn||!rlePool||rh->flags==0||part>=rh->partCount||pose>=chaos::kPoseCount)return chaos::rigPartPixels(data,part,pose,scratch,96*96);
@@ -64,21 +80,32 @@ class Renderer {
   size_t s=rleHash(data,uint16_t(part),frame);while(rleTable[s])s=(s+1)&(kRleSlots-1);rleTable[s]=int16_t(rleCount);return (const uint16_t*)(rlePool+offset);
  }
 public:
- uint32_t rleHits=0,rleMisses=0,rleResets=0;
+ uint32_t rleHits=0,rleMisses=0,rleResets=0,hotHits=0,hotMisses=0,hotResets=0;
+ void flushHot(){hotUsed=hotCount=0;memset(hotTable,0,sizeof hotTable);}
+ // 内部 RAM の確保・解放（opt hot / bgcache）。足りなければ false（既存の動作は変えない）
+ bool setHot(bool on,size_t budget=40*1024){flushHot();hotHits=hotMisses=hotResets=0;if(hotPool){free(hotPool);hotPool=nullptr;}hotBudget=0;if(!on)return true;hotPool=(uint8_t*)heap_caps_malloc(budget,MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);if(!hotPool)return false;hotBudget=budget;return true;}
+ static constexpr int kBgRows=130; // 背景の帯: y 25..154（要塞の地面の帯 155 以降は毎回描く）
+ uint8_t*bgBuf=nullptr;bool bgValid=false;int bgId=-1,bgX=0;uint32_t bgHits=0,bgMisses=0;
+ bool setBgCache(bool on){bgValid=false;if(bgBuf){free(bgBuf);bgBuf=nullptr;}if(!on)return true;bgBuf=(uint8_t*)heap_caps_malloc(size_t(kBgRows)*320*2,MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);return bgBuf!=nullptr;}
+ bool bgEnabled()const{return bgBuf!=nullptr;}
  void setFast(bool v){fast=v;}bool fastBlit()const{return fast;}
  bool rleEnabled()const{return rleOn;}size_t rleBytes()const{return rleUsed;}size_t rleBudgetBytes()const{return rleBudget;}size_t rleEntryCount()const{return rleCount;}
- void flushRle(){rleUsed=rleCount=0;memset(rleTable,0,sizeof rleTable);clearEffects();}
+ void flushRle(){rleUsed=rleCount=0;if(rleTable)memset(rleTable,0,kRleSlots*sizeof(int16_t));flushHot();bgValid=false;clearEffects();}
  // budgetBytes=0 または enable=false で無効化し、PSRAM を返す
  bool setRleCache(bool enable,size_t budgetBytes=512*1024){
-  flushRle();rleHits=rleMisses=rleResets=0;if(rlePool){free(rlePool);rlePool=nullptr;}rleOn=false;rleBudget=0;
-  if(!enable||!budgetBytes)return true;rlePool=(uint8_t*)heap_caps_malloc(budgetBytes,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);if(!rlePool)return false;rleBudget=budgetBytes;rleOn=true;return true;
+  flushRle();rleHits=rleMisses=rleResets=0;if(rlePool){free(rlePool);rlePool=nullptr;}if(rleEntries){free(rleEntries);rleEntries=nullptr;}if(rleTable){free(rleTable);rleTable=nullptr;}rleOn=false;rleBudget=0;
+  if(!enable||!budgetBytes)return true;rlePool=(uint8_t*)heap_caps_malloc(budgetBytes,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);rleEntries=(RleEntry*)heap_caps_calloc(kRleMax,sizeof(RleEntry),MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);rleTable=(int16_t*)heap_caps_calloc(kRleSlots,sizeof(int16_t),MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);if(!rlePool||!rleEntries||!rleTable){setRleCache(false);return false;}rleBudget=budgetBytes;rleOn=true;return true;
  }
  Renderer(Storage&s,M5Canvas&c):storage(s),canvas(c){}
  // 着弾の閃光。固定 8 個・2 フレームだけ（白の十字 → 陣営色の輪）。戦闘の状態は読まない。
  void impact(float worldX,uint16_t color,bool big=false){auto&f=flashes[flashNext++&7];f.x=int16_t(worldX);f.color=color;f.ttl=big?4:2;}
  void clearEffects(){for(auto&f:flashes)f.ttl=0;memset(groundRow,0,sizeof groundRow);}
- void impacts(int camera,int baseline=154){for(auto&f:flashes){if(!f.ttl)continue;int x=f.x-camera,y=baseline-20;if(x>-8&&x<328){if(f.ttl>=2&&(f.ttl&1)==0){canvas.drawFastHLine(x-4,y,9,0xffff);canvas.drawFastVLine(x,y-4,9,0xffff);}else canvas.drawCircle(x,y,f.ttl>2?6:4,f.color);}f.ttl--;}}
- void background(uint8_t id,int camera){const chaos::CachedAsset*a;const auto*m=image(chaos::AssetKind::Background,id,a);if(m){if(fast){auto c=clip();blitOpaque(c,(const uint16_t*)a->data,-(camera/2)%320,25,m->w,m->h);}else canvas.pushImage(-(camera/2)%320,25,m->w,m->h,(uint16_t*)a->data);}else {canvas.fillRect(0,25,320,132,0x10a4);for(int i=0;i<10;i++){int x=i*54-(camera/3)%54;canvas.fillRect(x,65+i%3*14,38,92-i%3*14,0x2167);}}canvas.fillRect(0,155,320,10,0x2104);canvas.drawFastHLine(0,155,320,0x4b8e);}
+ void impacts(int camera,int baseline=154){for(auto&f:flashes){if(!f.ttl)continue;int x=f.x-camera,y=baseline-20;if(x>-8&&x<328){if(f.ttl>=2&&(f.ttl&1)==0){canvas.drawFastHLine(x-4,y,9,0xffff);canvas.drawFastVLine(x,y-4,9,0xffff);}else canvas.drawCircle(x,y,f.ttl>2?6:4,f.color);}}}
+ // 着弾の閃光の寿命を 1 フレーム進める。描画（impacts）は状態を変えない（drawcmp で同じ状態を 2 回描いて一致を確かめられる）。フレームごとに 1 回だけ呼ぶ
+ void tickEffects(){for(auto&f:flashes)if(f.ttl)f.ttl--;}
+ void background(uint8_t id,int camera){const chaos::CachedAsset*a;const auto*m=image(chaos::AssetKind::Background,id,a);if(m){if(fast&&opt.bgcache&&bgBuf){int xo=-(camera/2)%320;auto c=clip();uint8_t*dst=(uint8_t*)c.fb+size_t(25)*320*2;
+   if(bgValid&&bgId==id&&bgX==xo){memcpy(dst,bgBuf,size_t(kBgRows)*320*2);bgHits++;}else{blitOpaque(c,(const uint16_t*)a->data,xo,25,m->w,m->h);memcpy(bgBuf,dst,size_t(kBgRows)*320*2);bgValid=true;bgId=id;bgX=xo;bgMisses++;}}
+  else if(fast){auto c=clip();blitOpaque(c,(const uint16_t*)a->data,-(camera/2)%320,25,m->w,m->h);}else canvas.pushImage(-(camera/2)%320,25,m->w,m->h,(uint16_t*)a->data);}else {canvas.fillRect(0,25,320,132,0x10a4);for(int i=0;i<10;i++){int x=i*54-(camera/3)%54;canvas.fillRect(x,65+i%3*14,38,92-i%3*14,0x2167);}}canvas.fillRect(0,155,320,10,0x2104);canvas.drawFastHLine(0,155,320,0x4b8e);}
  void fortress(uint8_t type,uint8_t level,uint8_t side,int x,int baseline=154){
   if(x>360||x<-185)return;static constexpr uint8_t minLevel[]={0,1,0,2,3,3,2,2,4,4};bool any=false;
   for(uint8_t part=0;part<10;part++)if(level>=minLevel[part]){uint16_t id=type*20+side*10+part;const chaos::CachedAsset*a;auto*m=image(chaos::AssetKind::Fortress,id,a);if(m){keyed(x+(side?143:0)-m->pivotX,baseline-74-m->pivotY,m->w,m->h,(const uint16_t*)a->data);any=true;}}

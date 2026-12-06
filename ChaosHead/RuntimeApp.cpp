@@ -9,6 +9,7 @@
 #include "Renderer.h"
 #include "Redesign.h"
 #include "Perf.h"
+#include "Opt.h"
 #include "Present.h"
 #include "Tilt.h"
 #include "SdRemote.h"
@@ -26,7 +27,7 @@ enum class Screen:uint8_t{Hangar,Deck,Equipment,Battle,Diagnostics,Redesign};dev
 enum class TestMode:uint8_t{None,Bench,Soak};
 struct TestState{TestMode mode=TestMode::None;uint32_t startMs=0,endMs=0,lastReportMs=0,battleStartMs=0,doneAtMs=0,battles=0;uint16_t stage=1;uint8_t ability=0;} test;
 uint16_t selectedStage=1,friendly[200]{};size_t friendlyCount=0,rosterPage=0,slot=0,deckPage=0;int factionFilter=-1;BaseAbility selectedAbility=BaseAbility::Artillery;
-bool ready=false,practice=false,diagOverlay=false;float camera=0;uint32_t lastFrame=0,lastFrameUs=0,workUs=0,loadMs=0,manualCameraUntil=0,imageReadsAtBattle=0,frameCapMs=33;char banner[64]="";
+bool ready=false,practice=false,diagOverlay=false;float camera=0;int forceHud=0;uint32_t lastIntervalUs=0,frameNo=0,fixedSeed=0,lastFrame=0,lastFrameUs=0,workUs=0,loadMs=0,manualCameraUntil=0,imageReadsAtBattle=0,frameCapMs=33;char banner[64]="";
 constexpr size_t kDeckPages=(kDeckSize+3)/4;
 const char*attackName[]={"Beam","MG","Sword","Ram","Missile","Rail","Finisher"};const char*baseNames[]={"ART","SHLD","SALVO","PART","B-H"};
 void message(const char*s){snprintf(banner,sizeof banner,"%s",s);}
@@ -43,7 +44,7 @@ void enterDeck(){audio.stop();screen=Screen::Deck;filtered();prepareRoster();}
 void startBattle(bool training,uint16_t stageOverride=0){
  audio.stop();storage.images.clear();renderer.flushRle();canvas.fillScreen(ui::kBg);kit.plate(40,92,240,50);text(160,108,"LOADING OPERATION",ui::kSand);text(160,126,"NO IMAGE SD READS IN BATTLE",ui::kDim);presenter.settle();canvas.pushSprite(0,0);presenter.invalidate();uint32_t start=millis();
  practice=training;uint16_t stageId=stageOverride?stageOverride:training?5:selectedStage;auto c=storage.stage(stageId);SaveData session=save;if(training){session.baseLevel=4;session.fortressLevels[session.fortress]=4;for(size_t i=0;i<kDeckSize;i++)session.armor[i]=session.frame[i]=session.weaponLevel[i]=3;sealSave(session);}
- storage.prepare(session,c);audio.prepare(c.faction);storage.images.lock(true);if(!battle.start(session,c,millis()|1)){message("INVALID STAGE / DECK");prepareHangar();return;}if(training)battle.energy=9999;
+ storage.prepare(session,c);audio.prepare(c.faction);storage.images.lock(true);if(!battle.start(session,c,fixedSeed?fixedSeed:(millis()|1))){message("INVALID STAGE / DECK");prepareHangar();return;}if(training)battle.energy=9999;
  loadMs=millis()-start;imageReadsAtBattle=storage.images.readCount;camera=0;deckPage=0;selectedAbility=BaseAbility::Artillery;screen=Screen::Battle;banner[0]=0;lastFrame=millis();lastFrameUs=micros();if(test.mode!=TestMode::Soak)device::perf().reset();
 }
 void effects(){Event e;while(battle.popEvent(e)){
@@ -92,10 +93,12 @@ void drawBattle(){
  {device::Timed t(device::PsBg);renderer.background(battle.stage.background,int(camera));canvas.setClipRect(0,25,320,140);}
  {device::Timed t(device::PsFort);renderer.fortress(battle.settings.fortress,battle.settings.baseLevel,0,-int(camera));renderer.fortress(battle.stage.fortress,battle.stage.fortressLevel,1,1056-int(camera));}
  {device::Timed t(device::PsUnits);for(const auto&u:battle.units)renderer.unit(u,int(camera),battle.settings.technology[battle.settings.activeTech]?battle.settings.activeTech+1:0);}
- {device::Timed t(device::PsFx);for(const auto&p:battle.projectiles)if(p.used)canvas.fillCircle(int(p.x-camera),128,2,ui::kAmber);
- for(const auto&p:battle.particles)if(p.life){int px=int(p.x-camera),py=int(p.y);if(p.life>300)canvas.fillRect(px,py<152?py:152,2,2,p.color);else canvas.drawPixel(px,py<153?py:153,p.color);}
+ {device::Timed t(device::PsFx);for(const auto&p:battle.projectiles)if(p.used&&!(device::opt.cull&&(p.x-camera<-4||p.x-camera>324)))canvas.fillCircle(int(p.x-camera),128,2,ui::kAmber);
+ int lodSkip=device::opt.lod&&lastIntervalUs>50000?1:0,pi=0;for(const auto&p:battle.particles)if(p.life){if(lodSkip&&(pi++&1))continue;int px=int(p.x-camera),py=int(p.y);if(device::opt.cull&&(px<-2||px>321))continue;if(p.life>300)canvas.fillRect(px,py<152?py:152,2,2,p.color);else canvas.drawPixel(px,py<153?py:153,p.color);}
  renderer.impacts(int(camera));
  renderer.ability(battle,int(camera));if(battle.shieldMs)canvas.drawEllipse(142-int(camera),125,8,25,ui::kSteel);canvas.clearClipRect();}
+ bool hudSkip=device::opt.hud2&&(frameNo&1)&&!diagOverlay&&!banner[0]&&!battle.done&&!forceHud;if(forceHud>0)forceHud--;
+ if(hudSkip)return;
  device::Timed hudTime(device::PsHud);
  // 上段: 作戦番号・エネルギー・出撃数、その下に両拠点の体力
  char b[80];canvas.fillRect(0,0,320,25,ui::kPanel);canvas.drawFastHLine(0,24,320,ui::kLine);
@@ -128,7 +131,7 @@ void drawHangar(){char b[96];
  int price=upgradePrice(save,0);if(price)snprintf(b,sizeof b,"REFIT BASE / CR %d",price);else snprintf(b,sizeof b,"BASE AT MAX");button(8,152,148,32,b,!price||save.credits<price?Tone::Off:Tone::Normal);button(164,152,148,32,"DECK / 10 UNITS");
  button(8,192,96,32,"EQUIP");button(112,192,96,32,"DIAG");button(216,192,96,32,"DRILL");if(banner[0])text(160,233,banner,ui::kAmber);
 }
-void draw(){canvas.fillScreen(ui::kBg);char b[96];
+void draw(){if(!(screen==Screen::Battle&&device::opt.hud2&&(frameNo&1)&&!diagOverlay&&!banner[0]&&!battle.done&&!forceHud))canvas.fillScreen(ui::kBg);char b[96];
  if(screen==Screen::Battle){drawBattle();return;}
  if(screen==Screen::Redesign){text(160,10,"REDESIGN TRIAL",ui::kSand,1);text(160,22,trial.labels[trial.plan],ui::kInk);trial.draw(canvas,millis());text(160,184,trial.status,ui::kDim);snprintf(b,sizeof b,"PAGE %d/%d",trial.page+1,trial.pages());button(8,196,72,38,"PLAN <");button(84,196,72,38,"PLAN >");button(160,196,72,38,b);button(236,196,76,38,"BACK");return;}
  if(screen==Screen::Diagnostics){text(160,12,"CORES3 / ARDUINO 3.3.13  v" CHAOS_VERSION,ui::kDim);diagnostics(30,12);snprintf(b,sizeof b,"SENS %u/%u",tilt.sens+1,device::Tilt::kLevels);button(8,170,96,26,"TILT CAL");button(112,170,96,26,b);button(216,170,96,26,tilt.on?"TILT ON":"TILT OFF",tilt.on?Tone::On:Tone::Off);button(8,206,96,28,"DESIGN");button(112,206,96,28,"BACK",Tone::Primary);return;}
@@ -153,7 +156,7 @@ void draw(){canvas.fillScreen(ui::kBg);char b[96];
 }
 bool calibrateTilt(){float sum=0;int n=0;for(int i=0;i<10;i++){if(M5.Imu.update()){sum+=M5.Imu.getImuData().accel.x;n++;}delay(5);}if(!n)return false;tilt.offset=sum/n;tilt.save();return true;}
 const char*deployReason(){switch(battle.lastDeployError){case DeployError::Cooldown:return "COOLDOWN";case DeployError::Energy:return "NOT ENOUGH ENERGY";case DeployError::Capacity:return "SIDE LIMIT REACHED";case DeployError::Finished:return "BATTLE FINISHED";case DeployError::InvalidSlot:return "INVALID SLOT";default:return "DEPLOYMENT NOT READY";}}
-void touch(int x,int y){
+void touch(int x,int y){forceHud=3;
  if(screen==Screen::Redesign){if(y>=196){if(x<160){trial.plan=(trial.plan+(x<80?device::RedesignTrial::kPlans-1:1))%device::RedesignTrial::kPlans;trial.load();}else if(x<236)trial.page=(trial.page+1)%trial.pages();else{trial.release();screen=Screen::Diagnostics;}}return;}
  if(screen==Screen::Diagnostics){if(y>=205){if(x<108){audio.stop();storage.images.clear();screen=Screen::Redesign;trial.load();}else if(x<212)prepareHangar();}else if(y>=170&&y<196){if(x<108){if(calibrateTilt())message("TILT ZEROED");}else if(x<212){tilt.sens=(tilt.sens+1)%device::Tilt::kLevels;tilt.save();}else{tilt.on=!tilt.on;tilt.save();}}return;}
  if(screen==Screen::Hangar){
@@ -197,7 +200,7 @@ String statsJson(){
  appendf(o,"\"units\":%u,\"peak_units\":%lu,\"deployed\":%lu,\"blocked_deploys\":%lu,\"audio_gaps\":%lu,\"audio_errors\":%lu,\"sd\":\"%s\",",screen==Screen::Battle?unsigned(battle.activeCount()):0u,(unsigned long)battle.stats.peakUnits,(unsigned long)battle.stats.deployed,(unsigned long)battle.stats.blockedDeploys,(unsigned long)audio.queueGaps,(unsigned long)audio.readErrors,storage.status);
  double tiles=presenter.frames?double(presenter.frames)*150.0:1.0;appendf(o,"\"present_stats\":{\"frames\":%lu,\"dirty_tile_ratio\":%.3f,\"kib_per_frame\":%.1f,\"full_fallbacks\":%lu},",(unsigned long)presenter.frames,presenter.dirtyTiles/tiles,presenter.frames?presenter.pushedBytes/1024.0/presenter.frames:0.0,(unsigned long)presenter.fullFallbacks);
  appendf(o,"\"rle\":{\"on\":%d,\"hits\":%lu,\"misses\":%lu,\"resets\":%lu,\"used_kib\":%u,\"budget_kib\":%u,\"entries\":%u},",renderer.rleEnabled()?1:0,(unsigned long)renderer.rleHits,(unsigned long)renderer.rleMisses,(unsigned long)renderer.rleResets,unsigned(renderer.rleBytes()/1024),unsigned(renderer.rleBudgetBytes()/1024),unsigned(renderer.rleEntryCount()));
- appendf(o,"\"mute\":%d,\"tilt\":{\"on\":%d,\"sens\":%u,\"offset\":%.3f},\"test\":{\"mode\":\"%s\",\"elapsed_s\":%lu,\"battles\":%lu,\"stage\":%u}}",audio.muted?1:0,tilt.on?1:0,unsigned(tilt.sens),double(tilt.offset),test.mode==TestMode::Bench?"bench":test.mode==TestMode::Soak?"soak":"none",(unsigned long)(test.mode==TestMode::None?0:(millis()-test.startMs)/1000),(unsigned long)test.battles,unsigned(test.stage));
+ appendf(o,"\"opt\":{\"cull\":%d,\"bgcache\":%d,\"hud2\":%d,\"hot\":%d,\"lod\":%d,\"substep\":%d,\"hot_hits\":%lu,\"hot_misses\":%lu,\"bg_hits\":%lu,\"bg_misses\":%lu},\"mute\":%d,\"tilt\":{\"on\":%d,\"sens\":%u,\"offset\":%.3f},\"test\":{\"mode\":\"%s\",\"elapsed_s\":%lu,\"battles\":%lu,\"stage\":%u}}",device::opt.cull,device::opt.bgcache,device::opt.hud2,device::opt.hot,device::opt.lod,device::opt.substep,(unsigned long)renderer.hotHits,(unsigned long)renderer.hotMisses,(unsigned long)renderer.bgHits,(unsigned long)renderer.bgMisses,audio.muted?1:0,tilt.on?1:0,unsigned(tilt.sens),double(tilt.offset),test.mode==TestMode::Bench?"bench":test.mode==TestMode::Soak?"soak":"none",(unsigned long)(test.mode==TestMode::None?0:(millis()-test.startMs)/1000),(unsigned long)test.battles,unsigned(test.stage));
  return o;
 }
 // 固定シナリオ: 練習の装備で最終ステージ。戦闘計算の実コストを測るため本物のユニットを 64 体まで補充し続け、
@@ -207,7 +210,7 @@ void benchDrive(uint32_t now){
  static uint32_t turn=0;int enemies=battle.stage.enemyCount?battle.stage.enemyCount:1;
  for(int k=0;k<8&&battle.activeCount()<kUnitCapacity;k++,turn++){uint16_t key=(turn&1)?battle.settings.deck[(turn/2)%kDeckSize]:battle.stage.enemyKeys[(turn/2)%enemies];battle.spawn(key);}
  int a=0,e=0;for(auto&u:battle.units)if(u.used&&u.animation.state!=AnimState::Death)u.x=u.side?float(170+(e++*7)%140):float(10+(a++*7)%140);
- for(auto&p:battle.particles)if(!p.life)p={float(random(10,310)),140,float(random(-24,25)),float(random(-30,2)),uint16_t(random(2)?ui::kAmber:ui::kSteel),700};
+ static uint32_t rs=1;auto rnd=[&](int lo,int hi){rs^=rs<<13;rs^=rs>>17;rs^=rs<<5;return lo+int(rs%uint32_t(hi-lo));};for(auto&p:battle.particles)if(!p.life)p={float(rnd(10,310)),140,float(rnd(-24,25)),float(rnd(-30,2)),uint16_t(rnd(0,2)?ui::kAmber:ui::kSteel),700};
  if(!battle.abilityActive&&!battle.abilityCooldown){selectedAbility=BaseAbility(test.ability++%5);battle.activate(selectedAbility);}
 }
 void startSoakBattle(uint32_t now){test.stage=test.stage%100+1;test.battles++;test.battleStartMs=now;test.doneAtMs=0;startBattle(true,test.stage);}
@@ -269,9 +272,19 @@ void handleCommand(char*line){
  else if(is("fastblit")&&n>=2){renderer.setFast(!strcmp(arg[1],"on"));Serial.printf("OK fastblit %s\n",renderer.fastBlit()?"on":"off");}
  else if(is("drawcmp")){ // 同じ状態を従来経路と直接描画で描き、画素の違いを数える（戦闘中・停止中でも可。状態は進めない）
   bool was=renderer.fastBlit();presenter.settle();size_t bytes=320*240*2;uint8_t*ref=(uint8_t*)heap_caps_malloc(bytes,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);if(!ref){Serial.println("ERR memory");return;}
-  bool self=n>=2&&!strcmp(arg[1],"self");renderer.setFast(self);draw();memcpy(ref,canvas.getBuffer(),bytes);renderer.setFast(true);draw();const uint16_t*a=(const uint16_t*)ref,*b=(const uint16_t*)canvas.getBuffer();size_t diff=0,first=SIZE_MAX;for(size_t i=0;i<320*240;i++)if(a[i]!=b[i]){diff++;if(first==SIZE_MAX)first=i;}
+  bool self=n>=2&&!strcmp(arg[1],"self"),optcmp=n>=2&&!strcmp(arg[1],"opt");device::Opts saved=device::opt;
+  if(optcmp){device::opt=device::Opts{};frameNo=0;draw();memcpy(ref,canvas.getBuffer(),bytes);device::opt=saved;frameNo=0;draw();frameNo=0;draw();}
+  else{renderer.setFast(self);draw();memcpy(ref,canvas.getBuffer(),bytes);renderer.setFast(true);draw();}const uint16_t*a=(const uint16_t*)ref,*b=(const uint16_t*)canvas.getBuffer();size_t diff=0,first=SIZE_MAX;for(size_t i=0;i<320*240;i++)if(a[i]!=b[i]){diff++;if(first==SIZE_MAX)first=i;}
   free(ref);renderer.setFast(was);Serial.printf("OK drawcmp differing_pixels=%u first=%d,%d\n",unsigned(diff),first==SIZE_MAX?-1:int(first%320),first==SIZE_MAX?-1:int(first/320));}
  else if(is("mute")&&n>=2){bool m=!strcmp(arg[1],"on");audio.setMuted(m);device::saveMute(m);Serial.printf("OK mute %s (saved)\n",m?"on":"off");}
+ else if(is("opt")){
+  if(n>=3){bool on=!strcmp(arg[2],"on");auto&o=device::opt;
+   if(!strcmp(arg[1],"cull"))o.cull=on;else if(!strcmp(arg[1],"hud2"))o.hud2=on;else if(!strcmp(arg[1],"lod"))o.lod=on;else if(!strcmp(arg[1],"substep"))o.substep=on;
+   else if(!strcmp(arg[1],"bgcache")){if(!renderer.setBgCache(on)){Serial.println("ERR memory (internal RAM)");return;}o.bgcache=on;}
+   else if(!strcmp(arg[1],"hot")){size_t kib=size_t(num(3,40));if(!renderer.setHot(on,kib*1024)){Serial.println("ERR memory (internal RAM)");return;}o.hot=on;}
+   else{Serial.println("ERR opt cull|bgcache|hud2|hot|lod|substep on|off");return;}}
+  auto&o=device::opt;Serial.printf("OK opt cull=%d bgcache=%d hud2=%d hot=%d lod=%d substep=%d\n",o.cull,o.bgcache,o.hud2,o.hot,o.lod,o.substep);}
+ else if(is("seed")&&n>=2){fixedSeed=uint32_t(strtoul(arg[1],nullptr,0));randomSeed(fixedSeed);Serial.printf("OK seed %lu (0 = clock)\n",(unsigned long)fixedSeed);}
  else if(is("cap")&&n>=2){frameCapMs=uint32_t(clampi(int(num(1)),0,200));Serial.printf("OK cap %lu ms%s\n",(unsigned long)frameCapMs,frameCapMs?"":" (unlimited)");}
  else if(is("tilt")&&n>=2){
   if(!strcmp(arg[1],"cal")){Serial.println(calibrateTilt()?"OK zeroed":"ERR imu");}
@@ -307,10 +320,10 @@ void runtimeLoop(){
  static bool confirmed=false;if(!confirmed&&millis()>30000){confirmed=true;launcher::confirm();}  // 30 秒動いた＝正常に起動できたとランチャーへ知らせる
 #endif
  uint32_t now=millis();if(frameCapMs&&now-lastFrame<frameCapMs){if(screen==Screen::Battle){device::Timed t(device::PsAudio);audio.update();}delay(1);return;}
- uint32_t dt=now-lastFrame;if(!dt)dt=1;lastFrame=now;uint32_t start=micros(),interval=start-lastFrameUs;lastFrameUs=start;
+ uint32_t dt=now-lastFrame;if(!dt)dt=1;lastFrame=now;uint32_t start=micros(),interval=start-lastFrameUs;lastFrameUs=start;lastIntervalUs=interval;frameNo++;
  testDrive(now);
  if(screen==Screen::Battle){
-  {device::Timed t(device::PsUpdate);if(!battle.done){battle.update(dt);effects();if(!practice&&battle.claimReward(save))persist();}else battle.update(dt);}
+  {device::Timed t(device::PsUpdate);if(!battle.done){if(device::opt.substep){uint32_t left=dt;int guard=0;while(left&&guard++<8){uint32_t step=left>33?33:left;battle.update(step);left-=step;}}else battle.update(dt);effects();if(!practice&&battle.claimReward(save))persist();}else battle.update(dt);}
   if(test.mode==TestMode::None&&tilt.on&&M5.Imu.update()){auto data=M5.Imu.getImuData();float d=tilt.delta(data.accel.x);if(d!=0.f){camera=clampf(camera+d,0,880);manualCameraUntil=now+1200;}}
   if(now>manualCameraUntil&&!battle.done){float front=145;for(const auto&u:battle.units)if(u.used&&!u.side&&u.animation.state!=AnimState::Death)front=maximum(front,u.x);float desired=clampf(front-170,0,880);camera+=(desired-camera)*.12f;}
  }
@@ -327,5 +340,6 @@ void runtimeLoop(){
   {device::Timed t(device::PsPush);presenter.push();}
   if(screen==Screen::Battle){device::Timed t(device::PsAudio);audio.update();}
  }
+ if(screen==Screen::Battle)renderer.tickEffects();
  workUs=micros()-start;device::perf().frame(interval,workUs);
 }
