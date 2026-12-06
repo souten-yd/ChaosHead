@@ -5,7 +5,7 @@
  "saveResumeChecked": true,
  "plainBattleBeyondRelease": null,
  "browserErrors": [],
- "seconds": 60,
+ "seconds": 46,
  "harness": "credits granted through a sealed save and spent with the game purchase path; battles accelerated with AUTO",
  "steps": [
   {
@@ -804,16 +804,15 @@
   {
    "stage": 49,
    "title": "読み上げない名前",
-   "won": false,
-   "retries": 2,
-   "forcedUnlock": true,
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
    "chapterCard": false,
    "travel": "第五章　軌道からの使者\n作戦 49「読み上げない名前」へ　オルビス軌道拠点（地上移動）",
    "scenes": [
     "before",
     "start",
     "important",
-    "defeat",
     "victory",
     "after"
    ]
@@ -886,16 +885,15 @@
   {
    "stage": 54,
    "title": "退院欄の海",
-   "won": false,
-   "retries": 2,
-   "forcedUnlock": true,
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
    "chapterCard": false,
    "travel": "第六章　生体融合\n作戦 54「退院欄の海」へ　キメラ（地上移動）",
    "scenes": [
     "before",
     "start",
     "important",
-    "defeat",
     "victory",
     "after"
    ]
@@ -903,16 +901,16 @@
   {
    "stage": 55,
    "title": "兄弟の呼出音",
-   "won": false,
-   "retries": 2,
-   "forcedUnlock": true,
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
    "chapterCard": false,
    "travel": "第六章　生体融合\n作戦 55「兄弟の呼出音」へ　キメラ（地上移動）",
    "scenes": [
     "before",
     "start",
     "important",
-    "defeat",
+    "boss",
     "victory",
     "after"
    ]
@@ -1001,16 +999,15 @@
   {
    "stage": 61,
    "title": "海が天井になる",
-   "won": false,
-   "retries": 2,
-   "forcedUnlock": true,
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
    "chapterCard": true,
-   "travel": "第七章　深淵戦線\n作戦 61「海が天井になる」へ　アビス（地上移動）",
+   "travel": "第七章　深淵戦線\n作戦 61「海が天井になる」へ　キメラ → アビス",
    "scenes": [
     "before",
     "start",
     "important",
-    "defeat",
     "victory",
     "after"
    ]
@@ -1247,16 +1244,15 @@
   {
    "stage": 76,
    "title": "賛成の外側",
-   "won": false,
-   "retries": 2,
-   "forcedUnlock": true,
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
    "chapterCard": false,
    "travel": "第八章　群体の意志\n作戦 76「賛成の外側」へ　ハイヴ（地上移動）",
    "scenes": [
     "before",
     "start",
     "important",
-    "defeat",
     "victory",
     "after"
    ]
@@ -1280,16 +1276,15 @@
   {
    "stage": 78,
    "title": "国旗のない便",
-   "won": false,
-   "retries": 2,
-   "forcedUnlock": true,
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
    "chapterCard": false,
    "travel": "第八章　群体の意志\n作戦 78「国旗のない便」へ　ハイヴ（地上移動）",
    "scenes": [
     "before",
     "start",
     "important",
-    "defeat",
     "victory",
     "after"
    ]
@@ -1298,7 +1293,7 @@
    "stage": 79,
    "title": "先に来た足跡",
    "won": true,
-   "retries": 0,
+   "retries": 1,
    "forcedUnlock": false,
    "chapterCard": false,
    "travel": "第八章　群体の意志\n作戦 79「先に来た足跡」へ　ハイヴ（地上移動）",
@@ -1346,16 +1341,15 @@
   {
    "stage": 82,
    "title": "弁番は時刻を覚えている",
-   "won": false,
-   "retries": 2,
-   "forcedUnlock": true,
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
    "chapterCard": false,
    "travel": "第九章　無の王国\n作戦 82「弁番は時刻を覚えている」へ　ヌル（地上移動）",
    "scenes": [
     "before",
     "start",
     "important",
-    "defeat",
     "victory",
     "after"
    ]
@@ -1363,16 +1357,15 @@
   {
    "stage": 83,
    "title": "群れの外の証人",
-   "won": false,
-   "retries": 2,
-   "forcedUnlock": true,
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
    "chapterCard": false,
    "travel": "第九章　無の王国\n作戦 83「群れの外の証人」へ　ヌル（地上移動）",
    "scenes": [
     "before",
     "start",
     "important",
-    "defeat",
     "victory",
     "after"
    ]
@@ -1380,15 +1373,16 @@
   {
    "stage": 84,
    "title": "開示の鍵は誰に",
-   "won": true,
-   "retries": 0,
-   "forcedUnlock": false,
+   "won": false,
+   "retries": 2,
+   "forcedUnlock": true,
    "chapterCard": false,
    "travel": "第九章　無の王国\n作戦 84「開示の鍵は誰に」へ　ヌル（地上移動）",
    "scenes": [
     "before",
     "start",
     "important",
+    "defeat",
     "victory",
     "after"
    ]
@@ -1414,16 +1408,15 @@
   {
    "stage": 86,
    "title": "返事をしない庭",
-   "won": false,
-   "retries": 2,
-   "forcedUnlock": true,
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
    "chapterCard": false,
    "travel": "第九章　無の王国\n作戦 86「返事をしない庭」へ　ヌル（地上移動）",
    "scenes": [
     "before",
     "start",
     "important",
-    "defeat",
     "victory",
     "after"
    ]
@@ -1463,16 +1456,15 @@
   {
    "stage": 89,
    "title": "待つための電力",
-   "won": false,
-   "retries": 2,
-   "forcedUnlock": true,
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
    "chapterCard": false,
    "travel": "第九章　無の王国\n作戦 89「待つための電力」へ　ヌル（地上移動）",
    "scenes": [
     "before",
     "start",
     "important",
-    "defeat",
     "victory",
     "after"
    ]
@@ -1480,16 +1472,16 @@
   {
    "stage": 90,
    "title": "帰還承認は一人ずつ",
-   "won": false,
-   "retries": 2,
-   "forcedUnlock": true,
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
    "chapterCard": false,
    "travel": "第九章　無の王国\n作戦 90「帰還承認は一人ずつ」へ　ヌル（地上移動）",
    "scenes": [
     "before",
     "start",
     "important",
-    "defeat",
+    "boss",
     "victory",
     "after"
    ]
@@ -1498,10 +1490,10 @@
    "stage": 91,
    "title": "ただいまを言う場所",
    "won": true,
-   "retries": 0,
+   "retries": 1,
    "forcedUnlock": false,
    "chapterCard": true,
-   "travel": "第十章　最後の地平線\n作戦 91「ただいまを言う場所」へ　ヌル → 地球",
+   "travel": "第十章　最後の地平線\n作戦 91「ただいまを言う場所」へ　地球（地上移動）",
    "scenes": [
     "before",
     "start",
@@ -1514,7 +1506,7 @@
    "stage": 92,
    "title": "古い旗の下から",
    "won": true,
-   "retries": 0,
+   "retries": 1,
    "forcedUnlock": false,
    "chapterCard": false,
    "travel": "第十章　最後の地平線\n作戦 92「古い旗の下から」へ　地球（地上移動）",
@@ -1529,16 +1521,15 @@
   {
    "stage": 93,
    "title": "地図を返す日",
-   "won": false,
-   "retries": 2,
-   "forcedUnlock": true,
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
    "chapterCard": false,
    "travel": "第十章　最後の地平線\n作戦 93「地図を返す日」へ　地球（地上移動）",
    "scenes": [
     "before",
     "start",
     "important",
-    "defeat",
     "victory",
     "after"
    ]
@@ -1546,16 +1537,15 @@
   {
    "stage": 94,
    "title": "灰梟への見積書",
-   "won": false,
-   "retries": 2,
-   "forcedUnlock": true,
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
    "chapterCard": false,
    "travel": "第十章　最後の地平線\n作戦 94「灰梟への見積書」へ　地球（地上移動）",
    "scenes": [
     "before",
     "start",
     "important",
-    "defeat",
     "victory",
     "after"
    ]
@@ -1564,7 +1554,7 @@
    "stage": 95,
    "title": "渡れない岸の作り方",
    "won": true,
-   "retries": 0,
+   "retries": 1,
    "forcedUnlock": false,
    "chapterCard": false,
    "travel": "第十章　最後の地平線\n作戦 95「渡れない岸の作り方」へ　地球（地上移動）",
@@ -1580,11 +1570,27 @@
   {
    "stage": 96,
    "title": "遅い区画に合わせる",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第十章　最後の地平線\n作戦 96「遅い区画に合わせる」へ　地球（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 97,
+   "title": "空席を票にしない",
    "won": false,
    "retries": 2,
    "forcedUnlock": true,
    "chapterCard": false,
-   "travel": "第十章　最後の地平線\n作戦 96「遅い区画に合わせる」へ　地球（地上移動）",
+   "travel": "第十章　最後の地平線\n作戦 97「空席を票にしない」へ　地球（地上移動）",
    "scenes": [
     "before",
     "start",
@@ -1595,33 +1601,18 @@
    ]
   },
   {
-   "stage": 97,
-   "title": "空席を票にしない",
-   "won": true,
-   "retries": 0,
-   "forcedUnlock": false,
-   "chapterCard": false,
-   "travel": "第十章　最後の地平線\n作戦 97「空席を票にしない」へ　地球（地上移動）",
-   "scenes": [
-    "before",
-    "start",
-    "important",
-    "victory",
-    "after"
-   ]
-  },
-  {
    "stage": 98,
    "title": "鍵を受け取らない者",
-   "won": true,
-   "retries": 0,
-   "forcedUnlock": false,
+   "won": false,
+   "retries": 2,
+   "forcedUnlock": true,
    "chapterCard": false,
    "travel": "第十章　最後の地平線\n作戦 98「鍵を受け取らない者」へ　地球（地上移動）",
    "scenes": [
     "before",
     "start",
     "important",
+    "defeat",
     "victory",
     "after"
    ]
