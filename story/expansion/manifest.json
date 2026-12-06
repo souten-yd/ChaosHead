@@ -1,8 +1,192 @@
 {
   "version": 1,
   "targetNewCharacters": 65,
-  "actualBasePortraits": 5,
+  "actualBasePortraits": 25,
+  "actualByFaction": {
+    "human-ally": 0,
+    "human-enemy": 5,
+    "wildlife": 0,
+    "ally-prism": 5,
+    "ally-orbit": 5,
+    "ally-verdant": 0,
+    "hybrid": 0,
+    "enemy-iron": 5,
+    "enemy-crystal": 5,
+    "enemy-abyss": 0,
+    "enemy-swarm": 0,
+    "enemy-null": 0
+  },
   "records": [
+    {
+      "id": "f1_5",
+      "path": "portraits/f1_5/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 41227,
+      "sha256": "7c88750f57dd3dc15e41a87406cc891270e7ff9bcb447ae362dd236032e01687",
+      "crc32": 4048931684,
+      "source": "source/human-enemy.png",
+      "sourceRect": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    {
+      "id": "f1_5",
+      "path": "portraits/f1_5/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "f1f00ded5acfc5788332eec34910a012acd71b14ec8865810cb2bb703236a955",
+      "crc32": 1005219000,
+      "source": "source/human-enemy.png",
+      "sourceRect": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    {
+      "id": "f1_6",
+      "path": "portraits/f1_6/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 39269,
+      "sha256": "79fd88b0536a55ce13537af3650662e28a2a7c72c880d664c3611dc4c40086ff",
+      "crc32": 3571694139,
+      "source": "source/human-enemy.png",
+      "sourceRect": [
+        512,
+        0,
+        1024,
+        512
+      ]
+    },
+    {
+      "id": "f1_6",
+      "path": "portraits/f1_6/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "cda1425711e13f4c9761f9174fc71c4273550b3e3af3d4e0322f80bf892f6f14",
+      "crc32": 376639319,
+      "source": "source/human-enemy.png",
+      "sourceRect": [
+        512,
+        0,
+        1024,
+        512
+      ]
+    },
+    {
+      "id": "f1_7",
+      "path": "portraits/f1_7/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 43847,
+      "sha256": "b50f1dd01c96d0609f66e9b30995430f5611f36c81ba705e2c0707018b190062",
+      "crc32": 1498076897,
+      "source": "source/human-enemy.png",
+      "sourceRect": [
+        1024,
+        0,
+        1536,
+        512
+      ]
+    },
+    {
+      "id": "f1_7",
+      "path": "portraits/f1_7/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "2285ade29b1ec545ece18d098fab3f6fcc50278bfd24144afbfa77005f51126b",
+      "crc32": 2097086280,
+      "source": "source/human-enemy.png",
+      "sourceRect": [
+        1024,
+        0,
+        1536,
+        512
+      ]
+    },
+    {
+      "id": "f1_8",
+      "path": "portraits/f1_8/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 41939,
+      "sha256": "c91a3c6985dd9b26020e87bc8ee9b7929f660ffd772377ef884dd3c85fd41eb4",
+      "crc32": 940189272,
+      "source": "source/human-enemy.png",
+      "sourceRect": [
+        0,
+        512,
+        512,
+        1024
+      ]
+    },
+    {
+      "id": "f1_8",
+      "path": "portraits/f1_8/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "e6ee67ff26796749ba42306b7e54857397f31ff73aeffe4355b1ccd3b00499e0",
+      "crc32": 2461857384,
+      "source": "source/human-enemy.png",
+      "sourceRect": [
+        0,
+        512,
+        512,
+        1024
+      ]
+    },
+    {
+      "id": "f1_9",
+      "path": "portraits/f1_9/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 37597,
+      "sha256": "7e0ec88240531123368d4be7cfa5bce61e972f90b29c5a28687b4db4f5ef486b",
+      "crc32": 445528578,
+      "source": "source/human-enemy.png",
+      "sourceRect": [
+        512,
+        512,
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "f1_9",
+      "path": "portraits/f1_9/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "c9538553ea93bdbe1811c0f4cc652bbcaae74dab30c81097524208291b2fdd30",
+      "crc32": 384162391,
+      "source": "source/human-enemy.png",
+      "sourceRect": [
+        512,
+        512,
+        1024,
+        1024
+      ]
+    },
     {
       "id": "f3_5",
       "path": "portraits/f3_5/front.png",
@@ -166,6 +350,516 @@
       "sha256": "4440957eacdc1f15231d5d30d4d3b890075b05e75a9e4de9cd36397445fca71e",
       "crc32": 2995744425,
       "source": "source/ally-prism.png",
+      "sourceRect": [
+        512,
+        512,
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "f4_5",
+      "path": "portraits/f4_5/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 43572,
+      "sha256": "34c54d8aef84fc9b0cca7517b1095b105bff087662c7d028e9787892cd9bb751",
+      "crc32": 3177131656,
+      "source": "source/ally-orbit.png",
+      "sourceRect": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    {
+      "id": "f4_5",
+      "path": "portraits/f4_5/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "736112ce203da94de517677d69a4f294c2e6d0ac3e61634b77885d11bbfef7dd",
+      "crc32": 3941672668,
+      "source": "source/ally-orbit.png",
+      "sourceRect": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    {
+      "id": "f4_6",
+      "path": "portraits/f4_6/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 38505,
+      "sha256": "523462a1d282d3400e6eef2d35187c3c7c7f7c7fa5c988d0dcc326cdbcec0f29",
+      "crc32": 355266061,
+      "source": "source/ally-orbit.png",
+      "sourceRect": [
+        512,
+        0,
+        1024,
+        512
+      ]
+    },
+    {
+      "id": "f4_6",
+      "path": "portraits/f4_6/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "6249c2d9d03dfeea9ae0d59c6cc30e2995924058892e44c18e0388cc779b2b0b",
+      "crc32": 1125454726,
+      "source": "source/ally-orbit.png",
+      "sourceRect": [
+        512,
+        0,
+        1024,
+        512
+      ]
+    },
+    {
+      "id": "f4_7",
+      "path": "portraits/f4_7/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 48930,
+      "sha256": "3821d56070cfbb619f0ff5d0dfb1af3a5230d32763045a9bd860e91c1ed4b3e1",
+      "crc32": 2498238979,
+      "source": "source/ally-orbit.png",
+      "sourceRect": [
+        1024,
+        0,
+        1536,
+        512
+      ]
+    },
+    {
+      "id": "f4_7",
+      "path": "portraits/f4_7/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "b58250d82c207a4db178645379eefb547553ea6612f205bae1bfaea9f45936c1",
+      "crc32": 1290961762,
+      "source": "source/ally-orbit.png",
+      "sourceRect": [
+        1024,
+        0,
+        1536,
+        512
+      ]
+    },
+    {
+      "id": "f4_8",
+      "path": "portraits/f4_8/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 48278,
+      "sha256": "b193aad6fa14b018c3cbdcbbd78b657b266cb8077b016684221ea4a6a72c346b",
+      "crc32": 3844280426,
+      "source": "source/ally-orbit.png",
+      "sourceRect": [
+        0,
+        512,
+        512,
+        1024
+      ]
+    },
+    {
+      "id": "f4_8",
+      "path": "portraits/f4_8/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "84ddc57d44620af7fd9fa992d4dc3d5a623f406fba49ae56ba8192d0c27e7bfb",
+      "crc32": 2369225087,
+      "source": "source/ally-orbit.png",
+      "sourceRect": [
+        0,
+        512,
+        512,
+        1024
+      ]
+    },
+    {
+      "id": "f4_9",
+      "path": "portraits/f4_9/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 46923,
+      "sha256": "3493efa48615162bee8a340c325f1b6dbc85dc792a0de0f325791b2f713f8b7d",
+      "crc32": 4220468568,
+      "source": "source/ally-orbit.png",
+      "sourceRect": [
+        512,
+        512,
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "f4_9",
+      "path": "portraits/f4_9/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "e2991b851301340f06d608c7523c1bc68179d070e644f7e8505bea879bf91ed5",
+      "crc32": 1964448301,
+      "source": "source/ally-orbit.png",
+      "sourceRect": [
+        512,
+        512,
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "f7_5",
+      "path": "portraits/f7_5/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 42873,
+      "sha256": "6a0fba9aca996804abb3bad70ab62a3c034462a55b38b90051d0557327aea8e5",
+      "crc32": 3575218346,
+      "source": "source/enemy-iron.png",
+      "sourceRect": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    {
+      "id": "f7_5",
+      "path": "portraits/f7_5/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "99e038d4ae002d170841ce4e582336a261599feb57ddff4c063d7e636b66f7e6",
+      "crc32": 1117308647,
+      "source": "source/enemy-iron.png",
+      "sourceRect": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    {
+      "id": "f7_6",
+      "path": "portraits/f7_6/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 44257,
+      "sha256": "fc0a83bd28d0cd4b975b8a3a89afb1a030415f71b7aeea09c9145fd3129e778f",
+      "crc32": 4226293364,
+      "source": "source/enemy-iron.png",
+      "sourceRect": [
+        512,
+        0,
+        1024,
+        512
+      ]
+    },
+    {
+      "id": "f7_6",
+      "path": "portraits/f7_6/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "e8e5d82ea1b6732f4ce1fde6dd58d4b711c3230addef3f33f5b4810a34180038",
+      "crc32": 1300396736,
+      "source": "source/enemy-iron.png",
+      "sourceRect": [
+        512,
+        0,
+        1024,
+        512
+      ]
+    },
+    {
+      "id": "f7_7",
+      "path": "portraits/f7_7/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 36829,
+      "sha256": "717acff71a3e4d99b5549882ed6c18cb1c329a86ab559a40ae8516c5fa771bfd",
+      "crc32": 674741060,
+      "source": "source/enemy-iron.png",
+      "sourceRect": [
+        1024,
+        0,
+        1536,
+        512
+      ]
+    },
+    {
+      "id": "f7_7",
+      "path": "portraits/f7_7/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "d597ec3430a51869c5d9d6a3c3c4e453d97aaf35ee5684d9fc751a1b408e26d1",
+      "crc32": 3306965324,
+      "source": "source/enemy-iron.png",
+      "sourceRect": [
+        1024,
+        0,
+        1536,
+        512
+      ]
+    },
+    {
+      "id": "f7_8",
+      "path": "portraits/f7_8/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 56841,
+      "sha256": "d6cfca5651f3be6f1cdd2b7ff536e9fc5f12f3b7a671ff6e69a5dac98efa5a96",
+      "crc32": 2492795763,
+      "source": "source/enemy-iron.png",
+      "sourceRect": [
+        0,
+        512,
+        512,
+        1024
+      ]
+    },
+    {
+      "id": "f7_8",
+      "path": "portraits/f7_8/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "c099f83d9331d30eb5f5b4ffd25dd00a424bf36485759341f543e8629fea8ebb",
+      "crc32": 375925591,
+      "source": "source/enemy-iron.png",
+      "sourceRect": [
+        0,
+        512,
+        512,
+        1024
+      ]
+    },
+    {
+      "id": "f7_9",
+      "path": "portraits/f7_9/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 45267,
+      "sha256": "3d8be7f6832bcb36100ff2f5256127509ef7826354047a395a77559f0b928f6c",
+      "crc32": 2088362279,
+      "source": "source/enemy-iron.png",
+      "sourceRect": [
+        512,
+        512,
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "f7_9",
+      "path": "portraits/f7_9/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "e74f4562e3954c5adaaff0f69c9765e3372768e62f7cb91055566a275949d1d6",
+      "crc32": 3108563907,
+      "source": "source/enemy-iron.png",
+      "sourceRect": [
+        512,
+        512,
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "f8_5",
+      "path": "portraits/f8_5/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 50052,
+      "sha256": "1f7b54333f53697670e235b52e7b909d5f73c41c90fd6d0010db7db2a3f072af",
+      "crc32": 3128158101,
+      "source": "source/enemy-crystal.png",
+      "sourceRect": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    {
+      "id": "f8_5",
+      "path": "portraits/f8_5/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "fe18bbad1e29263268ffcf51d391ff592e1930734a67894517247d8b37512b83",
+      "crc32": 2546020461,
+      "source": "source/enemy-crystal.png",
+      "sourceRect": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    {
+      "id": "f8_6",
+      "path": "portraits/f8_6/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 50585,
+      "sha256": "7413913ca3b8639373983cf8ae8f8b3cb451be49ebfee293009d0ae7b9bcf9f1",
+      "crc32": 988555356,
+      "source": "source/enemy-crystal.png",
+      "sourceRect": [
+        512,
+        0,
+        1024,
+        512
+      ]
+    },
+    {
+      "id": "f8_6",
+      "path": "portraits/f8_6/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "c2224ac47d45d1970ce3ad2d8d86792d1a4ab94e8e9ec96405b8095827863dcb",
+      "crc32": 1354127946,
+      "source": "source/enemy-crystal.png",
+      "sourceRect": [
+        512,
+        0,
+        1024,
+        512
+      ]
+    },
+    {
+      "id": "f8_7",
+      "path": "portraits/f8_7/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 49124,
+      "sha256": "6f2aafce0f295462818b41d305affaa250f7484189a87a42076c701acb60e8b2",
+      "crc32": 1853324206,
+      "source": "source/enemy-crystal.png",
+      "sourceRect": [
+        1024,
+        0,
+        1536,
+        512
+      ]
+    },
+    {
+      "id": "f8_7",
+      "path": "portraits/f8_7/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "3ab08039b3a961ee43c307d891545351a35ac3b305cacc7b881c2120503d5a4d",
+      "crc32": 67098323,
+      "source": "source/enemy-crystal.png",
+      "sourceRect": [
+        1024,
+        0,
+        1536,
+        512
+      ]
+    },
+    {
+      "id": "f8_8",
+      "path": "portraits/f8_8/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 53565,
+      "sha256": "641084590bc1769b5926cf5f6caece2896716cad5082ec0a6ed71f845e016c26",
+      "crc32": 950059896,
+      "source": "source/enemy-crystal.png",
+      "sourceRect": [
+        0,
+        512,
+        512,
+        1024
+      ]
+    },
+    {
+      "id": "f8_8",
+      "path": "portraits/f8_8/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "8446e7b428b21fe6dd3b04ac3629f9150df5cd6b3f1ad774577e0b4028c70ddd",
+      "crc32": 3750700,
+      "source": "source/enemy-crystal.png",
+      "sourceRect": [
+        0,
+        512,
+        512,
+        1024
+      ]
+    },
+    {
+      "id": "f8_9",
+      "path": "portraits/f8_9/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 61851,
+      "sha256": "d58e563c7a360f197c6c774e5b1c816fdf0763088888cad76e1aa00fb168a99b",
+      "crc32": 4233321944,
+      "source": "source/enemy-crystal.png",
+      "sourceRect": [
+        512,
+        512,
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "f8_9",
+      "path": "portraits/f8_9/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "e1530dc8cffdc24f26c8dbd3c05693c3a8bb7b6dd0ff274161e7d69d76abe2fc",
+      "crc32": 1133088910,
+      "source": "source/enemy-crystal.png",
       "sourceRect": [
         512,
         512,

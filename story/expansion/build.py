@@ -14,7 +14,11 @@ SIDE = 160
 def build():
     characters = json.loads((ROOT / 'characters.json').read_text())
     records = []
-    identities = set()
+    canonical = json.loads((ROOT.parent / 'characters.json').read_text())
+    identities = {character['id'] for character in canonical}
+    factions = {entry['id']: entry['key'] for entry in
+                json.loads((ROOT.parents[1] / 'runtime/factions.json').read_text())}
+    cells = set()
     portrait_hashes = set()
     originals = {}
     for character in characters:
@@ -23,14 +27,24 @@ def build():
             raise ValueError(f'Duplicate expansion identity: {identity}')
         identities.add(identity)
         faction = character['factionKey']
+        cell = character['portraitCell']
+        if factions.get(character['faction']) != faction or not 0 <= cell < 10:
+            raise ValueError(f'Invalid faction or cell for {identity}')
+        if (faction, cell) in cells:
+            raise ValueError(f'Duplicate source cell: {faction}/{cell}')
+        cells.add((faction, cell))
         source = Path('source') / f'{faction}.png'
+        if not (ROOT / source).is_file():
+            continue
+        columns, rows = (5, 2) if faction == 'human-ally' else (3, 2)
+        if cell >= columns * rows:
+            raise ValueError(f'Cell {cell} outside {faction} atlas')
         if faction not in originals:
             originals[faction] = Image.open(ROOT / source).convert('RGBA')
         atlas = originals[faction]
-        cell = character['portraitCell']
-        x, y = cell % 3, cell // 3
-        bounds = (round(x * atlas.width / 3), round(y * atlas.height / 2),
-                  round((x + 1) * atlas.width / 3), round((y + 1) * atlas.height / 2))
+        x, y = cell % columns, cell // columns
+        bounds = (round(x * atlas.width / columns), round(y * atlas.height / rows),
+                  round((x + 1) * atlas.width / columns), round((y + 1) * atlas.height / rows))
         crop = atlas.crop(bounds)
         alpha = crop.getchannel('A').point(lambda a: 0 if a < 24 else a)
         crop.putalpha(alpha)
@@ -57,7 +71,11 @@ def build():
             records.append(dict(id=identity, path=target.as_posix(), format=file_format,
                                 width=SIDE, height=SIDE, bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest(),
                                 crc32=zlib.crc32(raw), source=source.as_posix(), sourceRect=bounds))
-    manifest = dict(version=1, targetNewCharacters=65, actualBasePortraits=len(portrait_hashes), records=records)
+    registered = {record['id'] for record in records}
+    counts = {faction: sum(c['id'] in registered and c['factionKey'] == faction for c in characters)
+              for faction in factions.values()}
+    manifest = dict(version=1, targetNewCharacters=len(canonical), actualBasePortraits=len(portrait_hashes),
+                    actualByFaction=counts, records=records)
     (ROOT / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
     print(f'{len(portrait_hashes)} expansion portraits converted to PNG and RGB565')
 
