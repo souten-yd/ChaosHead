@@ -2,6 +2,10 @@
 
 A playable siege prototype for the browser and M5Stack CoreS3. Both versions use the same C++ combat and progression kernel. **CoreS3 builds use Arduino-ESP32 3.3.13**, pinned to pioarduino platform `55.03.313`, M5Unified `0.3.1` and M5GFX `0.3.1`.
 
+## ASHEN HORIZON story campaign (work in progress)
+
+[Story Lab](story/index.html) now includes 65 actual base portraits and profiles. Chapter one (stages 1–10) and the opening are individually authored; the other 90 stages remain templated drafts. Story mode is connected to the browser game and CoreS3 through the same C++ dialogue state machine. Direction/expression/mouth/eye/pose artwork and event CG remain unfinished. See [story progress and verification](story/README.md). PR #2 remains draft; green development checks are not production completion.
+
 ## Play in a browser
 
 Download and extract the [browser game ZIP](dist/chaoshead-browser-game.zip), then open `game/index.html`. You can also open [game/index.html](game/index.html) from a complete repository checkout. It embeds the 500 character images, articulated rig definitions, 10 fortress hulls and WebAssembly combat kernel. Keep `assets/audio/` and `preview/audio/audio-engine.js` in their repository locations for audio. No server is required.
@@ -18,7 +22,7 @@ python3 -m venv .runtime/build-env
 PLATFORMIO_CORE_DIR="$PWD/.runtime/pio-core" .runtime/build-env/bin/pio run -e cores3
 ```
 
-The firmware has a compile-time assertion rejecting any Arduino-ESP32 version other than **3.3.13**. `platformio.ini` selects CoreS3, 16MB flash, OPI PSRAM and a 320×240 RGB565 framebuffer. Build output is under `.pio/build/cores3/`. No connected device is flashed by the build command. Preserve NVS when updating an existing device: do not erase the chip or flash the combined factory image over an existing save. The distributed SD pack contains an application image only.
+The firmware has a compile-time assertion rejecting any Arduino-ESP32 version other than **3.3.13**. `platformio.ini` selects CoreS3, 16MB flash, QSPI PSRAM and a 320×240 RGB565 framebuffer. Build output is under `.pio/build/cores3/`. No connected device is flashed by the build command. Preserve NVS when updating an existing device: do not erase the chip or flash the combined factory image over an existing save. The distributed SD pack contains an application image only.
 
 ## Prepare microSD
 

@@ -1,6 +1,27 @@
 # ASHEN HORIZON / 灰燼の地平線
-2186年、重力制御網 CHAOS HEAD の暴走で文明が崩壊。移動要塞の司令官レオンは技術を集めるが、その行為が災害の再起動を招く。最終章では支配ではなく解放を選ぶ。
 
-65 narrative identities map to the existing 12 faction IDs; they are separate from combat unit IDs. campaign.json contains 100 stage entries with pre-battle, victory and defeat dialogue. This is a first-pass templated script, not final individually authored dialogue. Chapter order is narrative-only and must be reconciled with runtime/stages.json before integration.
+**制作途中。PR #2はdraft。自動マージしない。**
 
-Portrait contract: shoulder-up 160x160 RGBA source; independent direction, mouth, eye and pose layers with per-direction anchors; RGB565 transparent-key conversion for device. Do not mirror asymmetric scars or insignia. Load only active speakers before dialogue. No changes to combat or saves in this PR. Portrait artwork and actual animation layers are pending; character paths are planned identifiers, not existing files.
+2186年。レオン・ヴァルクは廃棄移動要塞《灰梟》を奪還する。技術の回収を手助けする外交官リヒターの善意の裏で、死者の返事を同意に変える計画が動いている。軍事SFの責任と自由意思、読みやすい仲間の掛け合い、伏線回収と共闘の高揚を軸にする。[作者用構成・黒幕・専用機](docs/NARRATIVE.md)にはネタバレがある。
+
+- 65人の人物設定、12勢力の原画、正面PNG65点＋RGB565 65点が実在。
+- 第1章10ステージとオープニングを個別執筆。残り90面は定型草稿。
+- 方向・表情・口・目・ポーズの差分画像、40–60CG、黒幕専用機のゲーム接続は未完成。
+- 共通C++の文字送り・母音口状態・瞬き状態・オート・スキップ・閲覧セーブをブラウザ/WASMとCoreS3が使用。**状態計算だけを画像アニメーション完成とは扱わない。**
+
+`story/index.html` を直接開くとオフラインStory Lab。JSONを手動で選ぶ必要はない。65人の一覧・勢力フィルター・状態の未制作表示・登場面・全100面の会話選択・ログと回想。`game/index.html` ではストーリーONで出撃。制作途中の表示を残している。
+
+再生成:
+
+```sh
+python3 story/build_portraits.py
+python3 story/build_story.py
+python3 tools/build_wasm.py --compiler /path/to/clang++ --linker /path/to/wasm-ld
+python3 story/build_story.py
+python3 tools/build_browser_game.py
+python3 story/verify.py --allow-incomplete
+```
+
+完成判定は `python3 story/verify.py`（未完成なので失敗するのが正しい）。[実装記録](PROGRESS.md)、[イベントと保存形式](docs/EVENTS.md)、[CoreS3導入と実機未検証項目](docs/DEVICE.md)、[実ファイル検証JSON](evidence/verification.json)、[ブラウザ検証JSON](evidence/browser.json)。
+
+原画はAI生成のオリジナル素材で、既存小説・ゲームの絵や音声を取得していない。高解像度PNGと生成後の変換スクリプトを保持する。原画の視覚品質、口・目の連続性、非対称要素の方向差分は制作と目視レビューが残っている。

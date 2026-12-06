@@ -31,14 +31,16 @@ export class PortraitPlayer {
     if(fallback)c.drawImage(fallback,0,0,w,h);
     else {c.fillStyle="#353c45";c.fillRect(0,0,w,h);c.fillStyle="#eee";c.fillText(id+" / missing art",8,h/2);}
     if(body)for(const layer of [face,eyes,lips])if(layer)c.drawImage(layer,0,0,w,h);
-    return {body:!!body,fallback:!!fallback,expression:!!face,mouth:!!lips,eye:!!eyes};
+    return {body:!!body,fallback:!!fallback,expression:!!face,mouth:!!lips,eye:!!eyes,complete:!!body&&!!face&&!!lips&&!!eyes,missing:[!body&&"body",!face&&"expression",!lips&&"mouth",!eyes&&"eye"].filter(Boolean)};
   }
   clear(){this.generation++;this.ctx.clearRect(0,0,this.canvas.width,this.canvas.height);}
 }
-export function mouthAt(text,index){
-  const ch=Array.from(text)[index]||"";
-  if(!ch||/[、。！？\s,.!?]/u.test(ch))return "closed";
-  const groups={a:"あかさたなはまやらわがざだばぱぁゃアカサタナハマヤラワ",i:"いきしちにひみりぎじぢびぴぃイキシチニヒミリ",u:"うくすつぬふむゆるぐずづぶぷぅゅウクスツヌフムユル",e:"えけせてねへめれげぜでべぺぇエケセテネヘメレ",o:"おこそとのほもよろをごぞどぼぽぉょオコソトノホモヨロ"};
-  for(const [v,letters] of Object.entries(groups))if(letters.includes(ch))return v;
+export function mouthAt(text,index,{reading=null,finished=false}={}){
+  if(finished)return "closed";
+  const chars=Array.from(reading||text),raw=chars[index]||"";
+  if(!raw||/[、。！？\s,.!?…「」『』んンっッ]/u.test(raw))return "closed";
+  const code=raw.codePointAt(0),ch=code>=0x30a1&&code<=0x30f6?String.fromCodePoint(code-0x60):raw;
+  const groups={a:"あかさたなはまやらわがざだばぱぁゃゎ",i:"いきしちにひみりぎじぢびぴぃ",u:"うくすつぬふむゆるぐずづぶぷぅゅゔ",e:"えけせてねへめれげぜでべぺぇ",o:"おこそとのほもよろをごぞどぼぽぉょ"};
+  for(const [v,letters]of Object.entries(groups))if(letters.includes(ch))return v;
   return index%2?"half":"open";
 }

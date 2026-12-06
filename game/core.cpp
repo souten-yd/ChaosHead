@@ -1,18 +1,31 @@
 // Shared Combat/Progression code compiled freestanding to WebAssembly.
 #include "../runtime/Combat.h"
 #include "../runtime/Progression.h"
+#include "../runtime/StoryData.h"
 extern "C" void*memset(void*p,int v,size_t n){auto*q=(volatile unsigned char*)p;for(size_t i=0;i<n;i++)q[i]=v;return p;}
 extern "C" void*memcpy(void*d,const void*s,size_t n){auto*a=(volatile unsigned char*)d;auto*b=(const volatile unsigned char*)s;for(size_t i=0;i<n;i++)a[i]=b[i];return d;}
 extern "C" void*memmove(void*d,const void*s,size_t n){auto*a=(volatile unsigned char*)d;auto*b=(const volatile unsigned char*)s;if(a<b)for(size_t i=0;i<n;i++)a[i]=b[i];else for(size_t i=n;i;i--)a[i-1]=b[i-1];return d;}
 using namespace chaos;
 namespace {
 SaveData saved;Combat game;bool practice=false;
+story::Save narrative=story::initialSave();story::Player dialogue;
 struct ViewUnit{uint32_t used,key,index,side,attack,state,pose,localFrame,elapsed,boss,slot,armor,frame,weaponLevel;float x,hp,maxHp,targetX;uint32_t cooldown,flash;};
 static_assert(sizeof(ViewUnit)==80,"browser unit ABI");ViewUnit view[kUnitCapacity];
 struct ViewEvent{uint32_t type,key,attack,side;float x;int32_t value;};ViewEvent events[64];
 struct ViewProjectile{uint32_t used;float x,targetX;uint32_t remaining,side,attack;};ViewProjectile projectiles[kProjectileCapacity];
 }
 extern "C" {
+uint32_t storySaveAddress(){return (uintptr_t)&narrative;}
+uint32_t storySaveBytes(){return sizeof narrative;}
+int storyRestore(){if(story::valid(narrative))return 1;narrative=story::initialSave();return 0;}
+int storySeen(int id){return id>=0&&story::seen(narrative,id);}
+int storyStart(int id,int replay){return id>=0&&id<816&&dialogue.start(story::find(id),narrative,replay);}
+void storyTick(int dt){if(dt>=0)dialogue.update(dt);}
+void storyNext(){dialogue.next();}
+int storySkip(){return dialogue.skip();}
+void storyCancel(){dialogue.cancel();}
+void storyAuto(int enabled){narrative.autoMode=enabled?1:0;story::seal(narrative);}
+int storyMetric(int field){switch(field){case 0:return dialogue.active();case 1:return dialogue.index();case 2:return dialogue.visibleBytes();case 3:return dialogue.mouth();case 4:return dialogue.eye();case 5:return dialogue.completeText();case 6:return narrative.autoMode;default:return 0;}}
 void initialize(){saved=defaultSave();game.start(saved,kStages[0],17);}
 uint32_t saveAddress(){return (uintptr_t)&saved;}uint32_t saveBytes(){return sizeof saved;}
 int restoreSave(){if(validDeck(saved))return 1;saved=defaultSave();return 0;}

@@ -25,6 +25,6 @@ get cached(){return rigs.size+weapons.size+jointCache.size}
 };\n})();'''
 audio=json.loads((root/'assets/audio/manifest.json').read_text());wasm=base64.b64encode((out/'core.wasm').read_bytes()).decode()
 script='const DATA='+json.dumps(data,ensure_ascii=False)+';\nconst AUDIO='+json.dumps(audio,ensure_ascii=False)+';\nconst CORE_WASM='+json.dumps(wasm)+';\n'
-html=(out/'template.html').read_text().replace('/*__GAME_DATA__*/',script).replace('/*__GAME_RENDERER__*/',renderer).replace('/*__GAME_APP__*/',(out/'app.js').read_text())
+html=(out/'template.html').read_text().replace('/*__GAME_DATA__*/',script).replace('/*__GAME_RENDERER__*/',renderer).replace('/*__STORY_DATA__*/',(root/'story/bundle.js').read_text()).replace('/*__STORY_UI__*/',(root/'story/dialogue_ui.js').read_text()).replace('/*__GAME_APP__*/',(out/'app.js').read_text())
 (out/'index.html').write_text(html)
 print('Browser game bundled:',len(data['units']),'units, 10 fortresses, same C++ combat kernel')

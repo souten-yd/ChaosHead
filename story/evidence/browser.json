@@ -1,0 +1,14 @@
+{
+  "allSceneCursorPlayback": 333,
+  "actualPortraitsDecoded": 65,
+  "replayDoesNotMutateSave": true,
+  "battlePaused": true,
+  "inputIsolated": true,
+  "openingPersisted": true,
+  "corruptSidecarPreserved": true,
+  "combatSaveUnchanged": true,
+  "browserErrors": [],
+  "fullCampaignAuthorshipComplete": false,
+  "portraitAnimationAssetsComplete": false,
+  "hardwareTested": false
+}

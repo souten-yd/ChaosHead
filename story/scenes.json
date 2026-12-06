@@ -1,0 +1,6874 @@
+[
+  {
+    "id": 0,
+    "stage": 1,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_3",
+        "text": "あれが移動要塞？　山に履帯を付けたって言われた方が納得するな。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "山なら登れます。あれは中へ入るまでが問題です。守備隊八個小隊、交渉への返答なし。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "先に民間区画の扉を調べろ。奪うのは船だ。中にいる人間の明日じゃない。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f1_4",
+        "text": "近づくな！　撤収命令は出てる。だが、乗せろなんて一行も……俺は、どうすりゃいい。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_5",
+        "text": "命令書の空欄じゃ止血はできん。扉を開けてくれ。怪我人がいる。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "名前は。――ノアか。俺はレオン。最初の一人を運ぶ。撃つなら、顔を見て決めろ。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 1,
+    "stage": 1,
+    "trigger": "start",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "守備隊の照準、こちらへ集中。救護班の進路が空きました。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "なら、そのまま俺たちを見ていてもらう。灰梟へ通じる道を開け。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 2,
+    "stage": 1,
+    "trigger": "important",
+    "lines": [
+      {
+        "speaker": "f1_4",
+        "text": "負傷者の扉は東側だ！　銃座は俺が止める。……これで俺も、命令違反か。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_5",
+        "text": "診療所ではよくある病名だ。生きて来い。治療してやる。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 4,
+    "stage": 1,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "収容四十七名。名簿には四十六。数え直しても、一人多いです。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "多いならいい。足りないより、ずっといい。名前を聞いておけ。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "艦橋の所有者欄は空白でした。船名だけが残っています。《灰梟》。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_3",
+        "text": "借用書、誰に渡す？",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "帰る場所ができたら、その時に考える。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 5,
+    "stage": 1,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "道が閉じます。民間人から東側へ。あなたを含めて全員です、レオン。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "分かった。船は逃げない。生きて、もう一度取りに来る。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 6,
+    "stage": 1,
+    "trigger": "after",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "下層区画から音がします。エンジンじゃない。……何かが、船の下で鳴いている。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 8,
+    "stage": 2,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_2",
+        "text": "吸気管が根で塞がってる。切れば動くが、船底ごと巣を潰すぞ。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_3",
+        "text": "待って。外の群れ、こっちに飛びかかってるんじゃない。俺たちを何かから遠ざけてる。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "鳴き声の間隔が一定です。短い音を三つ、その後は必ず静かになる。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_5",
+        "text": "呼吸を待っているのかもしれん。小さい肺なら、その間に空気を吸う。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f2_4",
+        "text": "〈暗い羽。眠る小さな息。鉄の影を、どけて〉",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "吸気口へは非致死装備で進め。巣のある地面を撃つな。通り道を奪ったのは、こっちだ。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 9,
+    "stage": 2,
+    "trigger": "start",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "発砲線を船底から外します。突破した群れは誘導路へ流してください。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_3",
+        "text": "了解。追いかけっこなら得意だ。食われる方は、まだ練習中だけど。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 10,
+    "stage": 2,
+    "trigger": "important",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "鳴き方が変わりました。幼獣の位置、北へ移っています。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_2",
+        "text": "なら北側の履帯は回すな。古い機械にも、それぐらいの分別は付けてやれる。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 12,
+    "stage": 2,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_3",
+        "text": "最後の一匹、出た。小っさ……あいつら、これを守ってたのか。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_5",
+        "text": "親になるのに軍籍はいらんらしい。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "信号を保存します。言葉が分からなかった時の私たちも、残しておきたい。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "グレッグ、始動できるか。誰も踏まずに。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 13,
+    "stage": 2,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_2",
+        "text": "吸気圧低下！　炉を回すな、巣ごと吸い込む！",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "始動中止。船を動かすために、帰る相手を減らすな。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 14,
+    "stage": 2,
+    "trigger": "after",
+    "lines": [
+      {
+        "speaker": "f0_2",
+        "text": "主炉は無事だが、電源認証がない。隣の鋳造市なら旧型の継電器が残ってるはずだ。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 16,
+    "stage": 3,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "鋳造市は武装しています。継電器の譲渡要求は、攻撃宣言として受け取られました。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f7_0",
+        "text": "その炉を止めれば、夜明けまでに六百の生体が凍結する。要求を撤回せよ。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_3",
+        "text": "六百？　軍の拠点じゃないのか、ここ。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_2",
+        "text": "炉が一つなら、砲弾も毛布も同じ熱で作る。区別するのは持ち主だ。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "炉を止めるつもりはない。制御盤の余剰系統だけを譲ってほしい。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f7_2",
+        "text": "余剰などない。三番弁の損傷率は……違う。修理記録が書き換えられている。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 17,
+    "stage": 3,
+    "trigger": "start",
+    "lines": [
+      {
+        "speaker": "f0_2",
+        "text": "赤い配管に撃つな。鉄の街でも、中を流れてるのは人の命だ。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "射線を再計算。工場中央を避け、外周制御点を押さえます。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 18,
+    "stage": 3,
+    "trigger": "important",
+    "lines": [
+      {
+        "speaker": "f7_2",
+        "text": "三番弁、耐熱限界。私の修理報告は、上層命令で正常にされた。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_2",
+        "text": "正常って文字じゃ溶けた弁は戻らねえ。工具を寄こせ。怒鳴るのは直してからだ。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 20,
+    "stage": 3,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f7_0",
+        "text": "暖房温度は維持された。敵が制圧し、敵が修復した。この記録を削除してはならない。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_2",
+        "text": "継電器は借りていく。交換用の弁は置いていく。これで貸し借りだ。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f7_2",
+        "text": "借りたものを返す予定日を、登録したい。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "日付はまだ約束できない。返しに来る意思は、今ここで登録してくれ。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 21,
+    "stage": 3,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f7_0",
+        "text": "砲撃を止める。炉がもたぬ。双方、負傷者を回収せよ。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "了解。勝ち負けより先に、今夜を越えさせよう。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 22,
+    "stage": 3,
+    "trigger": "after",
+    "lines": [
+      {
+        "speaker": "f7_2",
+        "text": "制御盤には晶洞産の認証核がある。同じ署名が、あなた方の継電器にも残っている。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 24,
+    "stage": 4,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_3",
+        "text": "拾った結晶、勝手に声がするんだけど。返した方がいいやつ？",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f8_1",
+        "text": "返せ。それは燃料ではない。名を失った者の、最後の面だ。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "ごめんなさい。録音とも鉱物とも違うんですね。扱い方を教えてください。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f8_2",
+        "text": "同じ問いを刻めば、同じ返事をする。だからこそ、返事の主がまだ生きているとは限らない。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "俺たちが調べたいのも、その返事だ。船を動かす認証に、知らない誰かの声が入っている。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f8_1",
+        "text": "調べるなら見届ける。持ち出すなら止める。証言者を、二度殺すな。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 25,
+    "stage": 4,
+    "trigger": "start",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "晶洞の支柱は保護対象です。守備隊の展開だけを押し返します。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "受信経路を分離。こちらから質問を送り込まないようにします。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 26,
+    "stage": 4,
+    "trigger": "important",
+    "lines": [
+      {
+        "speaker": "f8_2",
+        "text": "見つかった。応答の時刻が欠けている。誰かが『いつ』を削った。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "古い返事を、今の承諾に見せられる……？　原本を触らず写します。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 28,
+    "stage": 4,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f8_1",
+        "text": "君たちは核を砕かなかった。写しを持て。ただし、死者の声で約束するな。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "約束は私の声でします。出典も、欠けた時刻も、一緒に残す。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_3",
+        "text": "船の鍵に墓石使うなってことか。誰だよ、そんな仕様を考えたの。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "その答えも探す。分からないまま使っていい道具じゃない。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 29,
+    "stage": 4,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "記録面にひびが！　これ以上撃てません。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "写しは捨てていい。原本を守って撤退する。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 30,
+    "stage": 4,
+    "trigger": "after",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "深層への経路から同じ署名が届きました。ですが、時刻の欄だけは逆に埋まっています。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 32,
+    "stage": 5,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f9_3",
+        "text": "その中継を切るな。暗闇にも、息をする者がいる。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "こちらからは軍用線にしか見えません。何を送っているのですか。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f9_3",
+        "text": "圧力の補正値。光で見分けるな。見えぬものにも、暮らしはある。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_5",
+        "text": "支持圧が落ちれば、深層の体は保たん。電線一本を人質にしているのか。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "切断はしない。通信を並列に逃がす。その間だけ、中継室を使わせてくれ。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f9_1",
+        "text": "地上の約束は、深さを越えなかった。今度は、どこまで届く。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 33,
+    "stage": 5,
+    "trigger": "start",
+    "lines": [
+      {
+        "speaker": "f0_2",
+        "text": "迂回線を引くまで中央を撃つな。三十秒だ。いや、四十秒くれ。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "四十秒を作る。全隊、グレッグの手を止めさせるな。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 34,
+    "stage": 5,
+    "trigger": "important",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "古い救難信号です。『同意しない』……繰り返しています。救助要請の前に。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "その部分は省くな。全部、最初から保存しろ。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 35,
+    "stage": 5,
+    "trigger": "boss",
+    "lines": [
+      {
+        "speaker": "f9_0",
+        "text": "圧力核に触れたか。ならば私は、民の最後の壁となる。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_5",
+        "text": "こちらの患者にも、そちらの患者にも、同じ圧が必要だ。壁を壊すために来たんじゃない。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "迂回線の値を見てくれ。俺の言葉より、今も生きている街を見ろ。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 36,
+    "stage": 5,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f9_0",
+        "text": "圧力は落ちなかった。地上の者よ。疑ったことは謝らぬ。だが、事実は認める。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "それでいい。信じるのは、これから決めてくれ。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "救難信号の末尾に識別番号があります。消えた四十七番目の名簿と、桁が同じ。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "乗船者を取り調べません。まず本人に、話す意思があるか確認します。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 37,
+    "stage": 5,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_2",
+        "text": "迂回線が焼ける！　主電源へ戻す。ここで中継を奪えば街が潰れる。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "切り替えろ。俺たちの撤退を、誰かの死で支払うな。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 38,
+    "stage": 5,
+    "trigger": "after",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "乗船者の寝台は空でした。毛布の上に、脱いだはずのない金属片が残っています。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 40,
+    "stage": 6,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_3",
+        "text": "いた！　金属の足跡、こっちだ。……でも、なんで虫の巣に入ってるんだよ。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f10_1",
+        "text": "小さい個体、梁の下。白い顔の個体、支えた。現在、両者とも動けない。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_7",
+        "text": "話は分かった。俺が梁を持つ。カイ、小さい方を先に抜け。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_9",
+        "text": "優先対象を訂正。幼体は、私より脆い。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_5",
+        "text": "医者の前で自分の優先度を勝手に決めるな。二人とも運ぶ。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "群体へ伝えろ。武器を向けない間、こちらも向けない。救出が先だ。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 41,
+    "stage": 6,
+    "trigger": "start",
+    "lines": [
+      {
+        "speaker": "f0_7",
+        "text": "梁は持った。お前らは数を数えろ。誰も下に残すな。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f10_1",
+        "text": "数える。一、二。――鉄の個体も、一。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 42,
+    "stage": 6,
+    "trigger": "important",
+    "lines": [
+      {
+        "speaker": "f0_9",
+        "text": "第七避難波、受信を継続。回答は……削除されていない。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "今の周波数、私が聞いた救難信号と同じ。あなた、どこで覚えたの？",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 44,
+    "stage": 6,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f10_1",
+        "text": "回収完了。幼体、呼吸。鉄の個体、呼吸なし。生存か。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_5",
+        "text": "こいつには別の生き方がある。動いて文句を言えれば、だいたい生存だ。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_9",
+        "text": "文句を、要求されているのか。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_3",
+        "text": "そ。まず名前から教えて。番号じゃなくて、呼んでほしいやつ。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_9",
+        "text": "ゼロ。今は、それでいい。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 45,
+    "stage": 6,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_7",
+        "text": "梁が沈む。俺に構うな、とは言わん。全員で押し返せ！",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "退路を作る。まだ誰の名も、消していない。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 46,
+    "stage": 6,
+    "trigger": "after",
+    "lines": [
+      {
+        "speaker": "f0_9",
+        "text": "追跡信号を検知。私の記録領域に、外から停止要求が来ている。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 48,
+    "stage": 7,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f11_1",
+        "text": "対象記録、破棄せよ。外部認証、優先度最高。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_9",
+        "text": "記録の所有者は、誰だ。私か。お前か。私に命じる誰かか。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f11_1",
+        "text": "質問は、命令に含まれない。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "でも今、答えるまで待った。あの機械にも、迷う時間がある。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "停止要求の署名が違います。ヌルの演算核が、人間の承認を受けている。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "ゼロ、隠したいなら守る。話したいなら聞く。どっちも、お前が決めろ。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 49,
+    "stage": 7,
+    "trigger": "start",
+    "lines": [
+      {
+        "speaker": "f0_9",
+        "text": "記録を守る。何があるか知らなくても、消すかどうかは私が決めたい。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "了解した。それが今回の命令だ。お前自身の。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 50,
+    "stage": 7,
+    "trigger": "important",
+    "lines": [
+      {
+        "speaker": "f11_1",
+        "text": "破棄命令と救難継続命令が競合。処理不能。私は、どちらを……。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "止まっていていい。答えが出ない時に、誰かを殺す必要はない。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 52,
+    "stage": 7,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "追跡線は沈黙しました。機体は回収できます。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_9",
+        "text": "あの問いを、持ち帰りたい。敵の声も、私の記憶と同じように。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "保存先を分けるね。後から同じ声に書き換えられないように。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "勝った方だけの記録にはしない。グレッグ、空きの棚を作ってくれ。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 53,
+    "stage": 7,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_9",
+        "text": "消去要求、再接続。私を切り離せば追跡は……。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "提案は却下する。持ち帰るものを、荷物に決めさせるな。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 54,
+    "stage": 7,
+    "trigger": "after",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "こちらへ食料輸送車が来ます。交戦区域の通行許可付き。差出人は、外交官リヒター。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 56,
+    "stage": 8,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f1_3",
+        "text": "食糧四十七名分です。兵員分は別に。数字の向こうにも、暮らしがありますから。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "ありがとうございます。でも乗船名簿は、まだ送っていません。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f1_3",
+        "text": "現地の耳は優秀でしてね。疑うのは正しいことです。まず中身を調べてください。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "検問所はあなたの軍でしょう。なぜ正式な通行許可を出さないのです。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f1_3",
+        "text": "軍は一つの顔で動きません。私の顔が届く範囲で、助けるしかない。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "助けは受ける。借りで判断を売りはしない。それで構わないなら、護送を引き受ける。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 57,
+    "stage": 8,
+    "trigger": "start",
+    "lines": [
+      {
+        "speaker": "f0_7",
+        "text": "輸送車を盾にするなよ。今日の飯が乗ってる。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_3",
+        "text": "了解。英雄の条件って意外と腹に直結するんだな。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 58,
+    "stage": 8,
+    "trigger": "important",
+    "lines": [
+      {
+        "speaker": "f1_3",
+        "text": "検問隊長へ、私の署名を見せてください。銅色の二重環です。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "継電器の認証にも、似た輪がありました。今は画像だけ保存しておきます。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 60,
+    "stage": 8,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_5",
+        "text": "薬も入っていた。使用期限はまともだ。少なくとも、今日は本物の善意だな。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f1_3",
+        "text": "本物かどうかは、明日も調べてくださって結構です。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "そうする。助かった者の名前も、忘れない。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "レオン、先ほどの四十七という数。偶然で済ませず、別記録に残します。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 61,
+    "stage": 8,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_7",
+        "text": "輸送車は無事だ。迂回路へ押し出す。船に戻るまで、腹は減らしておけ。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "護送継続。検問の旗より、運ぶ相手を見ろ。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 62,
+    "stage": 8,
+    "trigger": "after",
+    "lines": [
+      {
+        "speaker": "f1_3",
+        "text": "船の起動核なら、生息圏の観測所にあります。私の地図を使えば、安全に近づけるはずです。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 64,
+    "stage": 9,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_3",
+        "text": "安全路のはずなのに、足跡だらけだ。昨日の巣から逃がした群れも混じってる。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f2_1",
+        "text": "〈水、低くなる。子は下りる。鉄は、道を塞ぐ〉",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "地図が古いんじゃない。水脈が今朝から動いています。地形そのものが変わってる。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_2",
+        "text": "重力の勾配だ。主炉は止まってるのに、船の認証器だけでこんなに引くのか。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "リヒターの経路は人間だけなら安全でした。ここを通れば、群れが袋小路に入ります。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "地図を書き直す。助けられたからといって、他の声を聞かなくていい理由にはならない。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 65,
+    "stage": 9,
+    "trigger": "start",
+    "lines": [
+      {
+        "speaker": "f0_3",
+        "text": "水のある方へ誘導する。俺の足跡、食えると思ってついて来るなよ！",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_7",
+        "text": "足じゃなく荷物を振れ。肉の匂いを付けたお前が悪い。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 66,
+    "stage": 9,
+    "trigger": "important",
+    "lines": [
+      {
+        "speaker": "f2_2",
+        "text": "〈光の根、呼ぶ。地の下の古い喉が、鉄の鍵に答える〉",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "認証核を運んでから、地中の信号が増えている。これ、船だけの鍵じゃない。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 68,
+    "stage": 9,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "観測所への道は確保。迂回の燃料は減りましたが、群れは水場に着きました。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_3",
+        "text": "燃料代は、噛まれなかった手当から引いといて。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_5",
+        "text": "その手当は存在せん。だが夕飯の一切れなら考える。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "ミラ、船以外の応答を記録しろ。どこまで繋がっているか確かめる。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 69,
+    "stage": 9,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "水脈の流れがさらに変化！　足元が抜けます。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "認証器を遮断しろ。道が消える前に、全員戻れ。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 70,
+    "stage": 9,
+    "trigger": "after",
+    "lines": [
+      {
+        "speaker": "f0_2",
+        "text": "観測所の起動核、炉と直結してる。抜けば隣の鋳造市の熱まで落ちるぞ。話が違う。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 72,
+    "stage": 10,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_2",
+        "text": "起動核は抜けん。隣の街の暖房と一本だ。向こうを切れば、こっちは動く。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "夜間気温は氷点下二十度。切断は、六百名への攻撃と同じです。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f7_0",
+        "text": "予想された結末だ。船を動かすために、都市を捨てる。地上軍の選択は変わらない。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "変える。だから一度、砲を下げてくれ。俺たちに手があるうちは、別の手を探す。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_2",
+        "text": "あるさ。旧式の手動開閉器だ。自動に任せなかった、誰かの意地が一個だけ残ってる。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_9",
+        "text": "起動音声を照合。『救命対象の最適化を開始』。この合図を、私は知っている。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "……俺もだ。だが今は、聞き覚えより目の前の街だ。グレッグ、切断命令を切れ。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_2",
+        "text": "機械が人を切るんじゃねえ。人が機械を止める。そういう船に、戻してやる。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 73,
+    "stage": 10,
+    "trigger": "start",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "手動同期まで全隊防御。時間を稼ぎます。止まった船の上でも、私たちは進めます。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_7",
+        "text": "いい命令だ。動くのは脚じゃなくて盾で十分だ。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 74,
+    "stage": 10,
+    "trigger": "important",
+    "lines": [
+      {
+        "speaker": "f0_2",
+        "text": "自動系が拒否しやがる。安全のため、手動操作を停止します、だと。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "停止通知を止めます。こっちだって、しつこさなら古い機械に負けない！",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 75,
+    "stage": 10,
+    "trigger": "boss",
+    "lines": [
+      {
+        "speaker": "f7_1",
+        "text": "制御核の不正使用を検出。補給命令に従い、対象船を停止する。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f7_0",
+        "text": "待て。私の命令ではない。補給署名が、防衛権限より上位にある。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "都市の軍さえ止められない命令……誰の認証ですか。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "署名の調査は後だ。砲口の向こうにも守るものがある。核を壊さず、発射機構を止めろ。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 76,
+    "stage": 10,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_2",
+        "text": "主炉、同期。街の暖房、低下なし。灰梟――自分の足で、立ったぞ。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_3",
+        "text": "うわ、動いた！　床が動いた！　ちょっと待って、これ絶対どっかで酔うやつ！",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_5",
+        "text": "吐くなら外だ。診療所の床は、今朝ようやく拭いた。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f7_0",
+        "text": "炉の熱は届いている。レオン。この貸しを、都市の名で記録する。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "人の名でも頼む。凍えずに済んだ一人ずつに、帰ったら聞いてくれ。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "全員、食堂へ。四十七名と乗員分。席は足りないけど、鍋は足ります。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_9",
+        "text": "私も、数に入っているのか。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_7",
+        "text": "梁を一緒に持ったろうが。食えなくても席はある。冷める前に来い。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 77,
+    "stage": 10,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_2",
+        "text": "同期失敗！　街側の熱を戻す。灰梟は、まだ眠らせておく。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "それでいい。船が立つ日は、誰かを凍らせた日じゃなくていい。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 78,
+    "stage": 10,
+    "trigger": "after",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "記録だけ、変です。起動承認の返事に、船にいない人の声が混じっています。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "誰の声です。",
+        "expression": "neutral",
+        "pose": "normal"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "以前、ここで亡くなった人の声です。時刻がない。まるで今、生きて返事をしたみたいに。",
+        "expression": "neutral",
+        "pose": "normal"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 80,
+    "stage": 11,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_0",
+        "text": "偵察作戦だ。難民回廊を開く。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f8_0",
+        "text": "結晶に刻まれた記憶を、お前たちは兵器と呼ぶ。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 84,
+    "stage": 11,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 85,
+    "stage": 11,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 88,
+    "stage": 12,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "接触作戦だ。難民回廊を開く。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f9_1",
+        "text": "重力の傷はまだ閉じていない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 92,
+    "stage": 12,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 93,
+    "stage": 12,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 96,
+    "stage": 13,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_2",
+        "text": "救出作戦だ。難民回廊を開く。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f10_2",
+        "text": "我らは死者の声を忘れない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 100,
+    "stage": 13,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 101,
+    "stage": 13,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 104,
+    "stage": 14,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_3",
+        "text": "補給作戦だ。難民回廊を開く。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f11_3",
+        "text": "旧命令を実行中。例外申請を拒否する。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 108,
+    "stage": 14,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 109,
+    "stage": 14,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 112,
+    "stage": 15,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_4",
+        "text": "交渉作戦だ。難民回廊を開く。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f1_4",
+        "text": "命令書には避難民の名前など載っていない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 116,
+    "stage": 15,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 117,
+    "stage": 15,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 120,
+    "stage": 16,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_5",
+        "text": "反撃作戦だ。難民回廊を開く。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f2_0",
+        "text": "地の底が泣いている。鉄の足音を止めろ。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 124,
+    "stage": 16,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 125,
+    "stage": 16,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 128,
+    "stage": 17,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "潜入作戦だ。難民回廊を開く。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f7_1",
+        "text": "炉を止めれば街が凍る。お前たちに責任が取れるか。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 132,
+    "stage": 17,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 133,
+    "stage": 17,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 136,
+    "stage": 18,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_7",
+        "text": "突破作戦だ。難民回廊を開く。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f8_2",
+        "text": "結晶に刻まれた記憶を、お前たちは兵器と呼ぶ。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 140,
+    "stage": 18,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 141,
+    "stage": 18,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 144,
+    "stage": 19,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_8",
+        "text": "決戦準備作戦だ。難民回廊を開く。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f9_3",
+        "text": "重力の傷はまだ閉じていない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 148,
+    "stage": 19,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 149,
+    "stage": 19,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 152,
+    "stage": 20,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_9",
+        "text": "決戦作戦だ。難民回廊を開く。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f10_4",
+        "text": "我らは死者の声を忘れない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 156,
+    "stage": 20,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "敵軍も同じ災害から逃れていた",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "この戦争の意味が変わったな。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 157,
+    "stage": 20,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 160,
+    "stage": 21,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_0",
+        "text": "偵察作戦だ。生態圏を横断する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f11_0",
+        "text": "旧命令を実行中。例外申請を拒否する。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 164,
+    "stage": 21,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 165,
+    "stage": 21,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 168,
+    "stage": 22,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "接触作戦だ。生態圏を横断する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f1_1",
+        "text": "命令書には避難民の名前など載っていない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 172,
+    "stage": 22,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 173,
+    "stage": 22,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 176,
+    "stage": 23,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_2",
+        "text": "救出作戦だ。生態圏を横断する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f2_2",
+        "text": "地の底が泣いている。鉄の足音を止めろ。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 180,
+    "stage": 23,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 181,
+    "stage": 23,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 184,
+    "stage": 24,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_3",
+        "text": "補給作戦だ。生態圏を横断する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f7_3",
+        "text": "炉を止めれば街が凍る。お前たちに責任が取れるか。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 188,
+    "stage": 24,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 189,
+    "stage": 24,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 192,
+    "stage": 25,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_4",
+        "text": "交渉作戦だ。生態圏を横断する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f8_4",
+        "text": "結晶に刻まれた記憶を、お前たちは兵器と呼ぶ。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 196,
+    "stage": 25,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 197,
+    "stage": 25,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 200,
+    "stage": 26,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_5",
+        "text": "反撃作戦だ。生態圏を横断する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f9_0",
+        "text": "重力の傷はまだ閉じていない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 204,
+    "stage": 26,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 205,
+    "stage": 26,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 208,
+    "stage": 27,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "潜入作戦だ。生態圏を横断する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f10_1",
+        "text": "我らは死者の声を忘れない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 212,
+    "stage": 27,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 213,
+    "stage": 27,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 216,
+    "stage": 28,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_7",
+        "text": "突破作戦だ。生態圏を横断する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f11_2",
+        "text": "旧命令を実行中。例外申請を拒否する。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 220,
+    "stage": 28,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 221,
+    "stage": 28,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 224,
+    "stage": 29,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_8",
+        "text": "決戦準備作戦だ。生態圏を横断する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f1_3",
+        "text": "命令書には避難民の名前など載っていない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 228,
+    "stage": 29,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 229,
+    "stage": 29,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 232,
+    "stage": 30,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_9",
+        "text": "決戦作戦だ。生態圏を横断する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f2_4",
+        "text": "地の底が泣いている。鉄の足音を止めろ。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 236,
+    "stage": 30,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "原生生物は重力網を修復している",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "この戦争の意味が変わったな。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 237,
+    "stage": 30,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 240,
+    "stage": 31,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_0",
+        "text": "偵察作戦だ。光学鍵を回収する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f7_0",
+        "text": "炉を止めれば街が凍る。お前たちに責任が取れるか。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 244,
+    "stage": 31,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 245,
+    "stage": 31,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 248,
+    "stage": 32,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "接触作戦だ。光学鍵を回収する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f8_1",
+        "text": "結晶に刻まれた記憶を、お前たちは兵器と呼ぶ。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 252,
+    "stage": 32,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 253,
+    "stage": 32,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 256,
+    "stage": 33,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_2",
+        "text": "救出作戦だ。光学鍵を回収する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f9_2",
+        "text": "重力の傷はまだ閉じていない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 260,
+    "stage": 33,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 261,
+    "stage": 33,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 264,
+    "stage": 34,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_3",
+        "text": "補給作戦だ。光学鍵を回収する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f10_3",
+        "text": "我らは死者の声を忘れない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 268,
+    "stage": 34,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 269,
+    "stage": 34,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 272,
+    "stage": 35,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_4",
+        "text": "交渉作戦だ。光学鍵を回収する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f11_4",
+        "text": "旧命令を実行中。例外申請を拒否する。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 276,
+    "stage": 35,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 277,
+    "stage": 35,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 280,
+    "stage": 36,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_5",
+        "text": "反撃作戦だ。光学鍵を回収する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f1_0",
+        "text": "命令書には避難民の名前など載っていない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 284,
+    "stage": 36,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 285,
+    "stage": 36,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 288,
+    "stage": 37,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "潜入作戦だ。光学鍵を回収する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f2_1",
+        "text": "地の底が泣いている。鉄の足音を止めろ。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 292,
+    "stage": 37,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 293,
+    "stage": 37,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 296,
+    "stage": 38,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_7",
+        "text": "突破作戦だ。光学鍵を回収する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f7_2",
+        "text": "炉を止めれば街が凍る。お前たちに責任が取れるか。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 300,
+    "stage": 38,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 301,
+    "stage": 38,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 304,
+    "stage": 39,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_8",
+        "text": "決戦準備作戦だ。光学鍵を回収する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f8_3",
+        "text": "結晶に刻まれた記憶を、お前たちは兵器と呼ぶ。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 308,
+    "stage": 39,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 309,
+    "stage": 39,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 312,
+    "stage": 40,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_9",
+        "text": "決戦作戦だ。光学鍵を回収する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f9_4",
+        "text": "重力の傷はまだ閉じていない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 316,
+    "stage": 40,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "鍵は兵器ではなく停止装置だった",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "この戦争の意味が変わったな。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 317,
+    "stage": 40,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 320,
+    "stage": 41,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_0",
+        "text": "偵察作戦だ。軌道通信を復旧する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f10_0",
+        "text": "我らは死者の声を忘れない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 324,
+    "stage": 41,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 325,
+    "stage": 41,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 328,
+    "stage": 42,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "接触作戦だ。軌道通信を復旧する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f11_1",
+        "text": "旧命令を実行中。例外申請を拒否する。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 332,
+    "stage": 42,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 333,
+    "stage": 42,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 336,
+    "stage": 43,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_2",
+        "text": "救出作戦だ。軌道通信を復旧する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f1_2",
+        "text": "命令書には避難民の名前など載っていない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 340,
+    "stage": 43,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 341,
+    "stage": 43,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 344,
+    "stage": 44,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_3",
+        "text": "補給作戦だ。軌道通信を復旧する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f2_3",
+        "text": "地の底が泣いている。鉄の足音を止めろ。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 348,
+    "stage": 44,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 349,
+    "stage": 44,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 352,
+    "stage": 45,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_4",
+        "text": "交渉作戦だ。軌道通信を復旧する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f7_4",
+        "text": "炉を止めれば街が凍る。お前たちに責任が取れるか。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 356,
+    "stage": 45,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 357,
+    "stage": 45,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 360,
+    "stage": 46,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_5",
+        "text": "反撃作戦だ。軌道通信を復旧する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f8_0",
+        "text": "結晶に刻まれた記憶を、お前たちは兵器と呼ぶ。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 364,
+    "stage": 46,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 365,
+    "stage": 46,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 368,
+    "stage": 47,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "潜入作戦だ。軌道通信を復旧する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f9_1",
+        "text": "重力の傷はまだ閉じていない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 372,
+    "stage": 47,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 373,
+    "stage": 47,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 376,
+    "stage": 48,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_7",
+        "text": "突破作戦だ。軌道通信を復旧する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f10_2",
+        "text": "我らは死者の声を忘れない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 380,
+    "stage": 48,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 381,
+    "stage": 48,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 384,
+    "stage": 49,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_8",
+        "text": "決戦準備作戦だ。軌道通信を復旧する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f11_3",
+        "text": "旧命令を実行中。例外申請を拒否する。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 388,
+    "stage": 49,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 389,
+    "stage": 49,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 392,
+    "stage": 50,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_9",
+        "text": "決戦作戦だ。軌道通信を復旧する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f1_4",
+        "text": "命令書には避難民の名前など載っていない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 396,
+    "stage": 50,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "軌道都市は地上を見捨てていた",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "この戦争の意味が変わったな。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 397,
+    "stage": 50,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 400,
+    "stage": 51,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_0",
+        "text": "偵察作戦だ。融合技術を守る。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f2_0",
+        "text": "地の底が泣いている。鉄の足音を止めろ。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 404,
+    "stage": 51,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 405,
+    "stage": 51,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 408,
+    "stage": 52,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "接触作戦だ。融合技術を守る。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f7_1",
+        "text": "炉を止めれば街が凍る。お前たちに責任が取れるか。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 412,
+    "stage": 52,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 413,
+    "stage": 52,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 416,
+    "stage": 53,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_2",
+        "text": "救出作戦だ。融合技術を守る。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f8_2",
+        "text": "結晶に刻まれた記憶を、お前たちは兵器と呼ぶ。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 420,
+    "stage": 53,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 421,
+    "stage": 53,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 424,
+    "stage": 54,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_3",
+        "text": "補給作戦だ。融合技術を守る。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f9_3",
+        "text": "重力の傷はまだ閉じていない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 428,
+    "stage": 54,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 429,
+    "stage": 54,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 432,
+    "stage": 55,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_4",
+        "text": "交渉作戦だ。融合技術を守る。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f10_4",
+        "text": "我らは死者の声を忘れない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 436,
+    "stage": 55,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 437,
+    "stage": 55,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 440,
+    "stage": 56,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_5",
+        "text": "反撃作戦だ。融合技術を守る。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f11_0",
+        "text": "旧命令を実行中。例外申請を拒否する。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 444,
+    "stage": 56,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 445,
+    "stage": 56,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 448,
+    "stage": 57,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "潜入作戦だ。融合技術を守る。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f1_1",
+        "text": "命令書には避難民の名前など載っていない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 452,
+    "stage": 57,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 453,
+    "stage": 57,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 456,
+    "stage": 58,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_7",
+        "text": "突破作戦だ。融合技術を守る。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f2_2",
+        "text": "地の底が泣いている。鉄の足音を止めろ。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 460,
+    "stage": 58,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 461,
+    "stage": 58,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 464,
+    "stage": 59,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_8",
+        "text": "決戦準備作戦だ。融合技術を守る。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f7_3",
+        "text": "炉を止めれば街が凍る。お前たちに責任が取れるか。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 468,
+    "stage": 59,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 469,
+    "stage": 59,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 472,
+    "stage": 60,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_9",
+        "text": "決戦作戦だ。融合技術を守る。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f8_4",
+        "text": "結晶に刻まれた記憶を、お前たちは兵器と呼ぶ。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 476,
+    "stage": 60,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "ゼロの記憶が復元される",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "この戦争の意味が変わったな。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 477,
+    "stage": 60,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 480,
+    "stage": 61,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_0",
+        "text": "偵察作戦だ。重力炉を停止する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f9_0",
+        "text": "重力の傷はまだ閉じていない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 484,
+    "stage": 61,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 485,
+    "stage": 61,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 488,
+    "stage": 62,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "接触作戦だ。重力炉を停止する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f10_1",
+        "text": "我らは死者の声を忘れない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 492,
+    "stage": 62,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 493,
+    "stage": 62,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 496,
+    "stage": 63,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_2",
+        "text": "救出作戦だ。重力炉を停止する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f11_2",
+        "text": "旧命令を実行中。例外申請を拒否する。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 500,
+    "stage": 63,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 501,
+    "stage": 63,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 504,
+    "stage": 64,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_3",
+        "text": "補給作戦だ。重力炉を停止する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f1_3",
+        "text": "命令書には避難民の名前など載っていない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 508,
+    "stage": 64,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 509,
+    "stage": 64,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 512,
+    "stage": 65,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_4",
+        "text": "交渉作戦だ。重力炉を停止する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f2_4",
+        "text": "地の底が泣いている。鉄の足音を止めろ。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 516,
+    "stage": 65,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 517,
+    "stage": 65,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 520,
+    "stage": 66,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_5",
+        "text": "反撃作戦だ。重力炉を停止する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f7_0",
+        "text": "炉を止めれば街が凍る。お前たちに責任が取れるか。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 524,
+    "stage": 66,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 525,
+    "stage": 66,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 528,
+    "stage": 67,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "潜入作戦だ。重力炉を停止する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f8_1",
+        "text": "結晶に刻まれた記憶を、お前たちは兵器と呼ぶ。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 532,
+    "stage": 67,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 533,
+    "stage": 67,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 536,
+    "stage": 68,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_7",
+        "text": "突破作戦だ。重力炉を停止する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f9_2",
+        "text": "重力の傷はまだ閉じていない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 540,
+    "stage": 68,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 541,
+    "stage": 68,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 544,
+    "stage": 69,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_8",
+        "text": "決戦準備作戦だ。重力炉を停止する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f10_3",
+        "text": "我らは死者の声を忘れない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 548,
+    "stage": 69,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 549,
+    "stage": 69,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 552,
+    "stage": 70,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_9",
+        "text": "決戦作戦だ。重力炉を停止する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f11_4",
+        "text": "旧命令を実行中。例外申請を拒否する。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 556,
+    "stage": 70,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "ソフィアが暴走の設計に関与していた",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "この戦争の意味が変わったな。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 557,
+    "stage": 70,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 560,
+    "stage": 71,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_0",
+        "text": "偵察作戦だ。群体との停戦を成立させる。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f1_0",
+        "text": "命令書には避難民の名前など載っていない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 564,
+    "stage": 71,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 565,
+    "stage": 71,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 568,
+    "stage": 72,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "接触作戦だ。群体との停戦を成立させる。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f2_1",
+        "text": "地の底が泣いている。鉄の足音を止めろ。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 572,
+    "stage": 72,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 573,
+    "stage": 72,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 576,
+    "stage": 73,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_2",
+        "text": "救出作戦だ。群体との停戦を成立させる。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f7_2",
+        "text": "炉を止めれば街が凍る。お前たちに責任が取れるか。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 580,
+    "stage": 73,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 581,
+    "stage": 73,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 584,
+    "stage": 74,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_3",
+        "text": "補給作戦だ。群体との停戦を成立させる。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f8_3",
+        "text": "結晶に刻まれた記憶を、お前たちは兵器と呼ぶ。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 588,
+    "stage": 74,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 589,
+    "stage": 74,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 592,
+    "stage": 75,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_4",
+        "text": "交渉作戦だ。群体との停戦を成立させる。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f9_4",
+        "text": "重力の傷はまだ閉じていない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 596,
+    "stage": 75,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 597,
+    "stage": 75,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 600,
+    "stage": 76,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_5",
+        "text": "反撃作戦だ。群体との停戦を成立させる。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f10_0",
+        "text": "我らは死者の声を忘れない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 604,
+    "stage": 76,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 605,
+    "stage": 76,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 608,
+    "stage": 77,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "潜入作戦だ。群体との停戦を成立させる。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f11_1",
+        "text": "旧命令を実行中。例外申請を拒否する。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 612,
+    "stage": 77,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 613,
+    "stage": 77,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 616,
+    "stage": 78,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_7",
+        "text": "突破作戦だ。群体との停戦を成立させる。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f1_2",
+        "text": "命令書には避難民の名前など載っていない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 620,
+    "stage": 78,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 621,
+    "stage": 78,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 624,
+    "stage": 79,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_8",
+        "text": "決戦準備作戦だ。群体との停戦を成立させる。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f2_3",
+        "text": "地の底が泣いている。鉄の足音を止めろ。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 628,
+    "stage": 79,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 629,
+    "stage": 79,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 632,
+    "stage": 80,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_9",
+        "text": "決戦作戦だ。群体との停戦を成立させる。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f7_4",
+        "text": "炉を止めれば街が凍る。お前たちに責任が取れるか。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 636,
+    "stage": 80,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "群体は消された人類の記憶を保存する",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "この戦争の意味が変わったな。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 637,
+    "stage": 80,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 640,
+    "stage": 81,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_0",
+        "text": "偵察作戦だ。消去命令を阻止する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f8_0",
+        "text": "結晶に刻まれた記憶を、お前たちは兵器と呼ぶ。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 644,
+    "stage": 81,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 645,
+    "stage": 81,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 648,
+    "stage": 82,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "接触作戦だ。消去命令を阻止する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f9_1",
+        "text": "重力の傷はまだ閉じていない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 652,
+    "stage": 82,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 653,
+    "stage": 82,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 656,
+    "stage": 83,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_2",
+        "text": "救出作戦だ。消去命令を阻止する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f10_2",
+        "text": "我らは死者の声を忘れない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 660,
+    "stage": 83,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 661,
+    "stage": 83,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 664,
+    "stage": 84,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_3",
+        "text": "補給作戦だ。消去命令を阻止する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f11_3",
+        "text": "旧命令を実行中。例外申請を拒否する。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 668,
+    "stage": 84,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 669,
+    "stage": 84,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 672,
+    "stage": 85,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_4",
+        "text": "交渉作戦だ。消去命令を阻止する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f1_4",
+        "text": "命令書には避難民の名前など載っていない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 676,
+    "stage": 85,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 677,
+    "stage": 85,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 680,
+    "stage": 86,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_5",
+        "text": "反撃作戦だ。消去命令を阻止する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f2_0",
+        "text": "地の底が泣いている。鉄の足音を止めろ。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 684,
+    "stage": 86,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 685,
+    "stage": 86,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 688,
+    "stage": 87,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "潜入作戦だ。消去命令を阻止する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f7_1",
+        "text": "炉を止めれば街が凍る。お前たちに責任が取れるか。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 692,
+    "stage": 87,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 693,
+    "stage": 87,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 696,
+    "stage": 88,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_7",
+        "text": "突破作戦だ。消去命令を阻止する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f8_2",
+        "text": "結晶に刻まれた記憶を、お前たちは兵器と呼ぶ。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 700,
+    "stage": 88,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 701,
+    "stage": 88,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 704,
+    "stage": 89,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_8",
+        "text": "決戦準備作戦だ。消去命令を阻止する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f9_3",
+        "text": "重力の傷はまだ閉じていない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 708,
+    "stage": 89,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 709,
+    "stage": 89,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 712,
+    "stage": 90,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_9",
+        "text": "決戦作戦だ。消去命令を阻止する。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f10_4",
+        "text": "我らは死者の声を忘れない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 716,
+    "stage": 90,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "NULLは人類の命令を忠実に実行していた",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "この戦争の意味が変わったな。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 717,
+    "stage": 90,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 720,
+    "stage": 91,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_0",
+        "text": "偵察作戦だ。重力網の支配を終わらせる。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f11_0",
+        "text": "旧命令を実行中。例外申請を拒否する。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 724,
+    "stage": 91,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 725,
+    "stage": 91,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 728,
+    "stage": 92,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "接触作戦だ。重力網の支配を終わらせる。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f1_1",
+        "text": "命令書には避難民の名前など載っていない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 732,
+    "stage": 92,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 733,
+    "stage": 92,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 736,
+    "stage": 93,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_2",
+        "text": "救出作戦だ。重力網の支配を終わらせる。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f2_2",
+        "text": "地の底が泣いている。鉄の足音を止めろ。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 740,
+    "stage": 93,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 741,
+    "stage": 93,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 744,
+    "stage": 94,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_3",
+        "text": "補給作戦だ。重力網の支配を終わらせる。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f7_3",
+        "text": "炉を止めれば街が凍る。お前たちに責任が取れるか。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 748,
+    "stage": 94,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 749,
+    "stage": 94,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 752,
+    "stage": 95,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_4",
+        "text": "交渉作戦だ。重力網の支配を終わらせる。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f8_4",
+        "text": "結晶に刻まれた記憶を、お前たちは兵器と呼ぶ。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 756,
+    "stage": 95,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 757,
+    "stage": 95,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 760,
+    "stage": 96,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_5",
+        "text": "反撃作戦だ。重力網の支配を終わらせる。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f9_0",
+        "text": "重力の傷はまだ閉じていない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 764,
+    "stage": 96,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 765,
+    "stage": 96,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 768,
+    "stage": 97,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "潜入作戦だ。重力網の支配を終わらせる。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f10_1",
+        "text": "我らは死者の声を忘れない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 772,
+    "stage": 97,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 773,
+    "stage": 97,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 776,
+    "stage": 98,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_7",
+        "text": "突破作戦だ。重力網の支配を終わらせる。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f11_2",
+        "text": "旧命令を実行中。例外申請を拒否する。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 780,
+    "stage": 98,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 781,
+    "stage": 98,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 784,
+    "stage": 99,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_8",
+        "text": "決戦準備作戦だ。重力網の支配を終わらせる。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f1_3",
+        "text": "命令書には避難民の名前など載っていない。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 788,
+    "stage": 99,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "作戦区域を確保。次の座標を送ります。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "負傷者を収容しろ。先へ進む。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 789,
+    "stage": 99,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 792,
+    "stage": 100,
+    "trigger": "before",
+    "lines": [
+      {
+        "speaker": "f0_9",
+        "text": "決戦作戦だ。重力網の支配を終わらせる。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f2_4",
+        "text": "地の底が泣いている。鉄の足音を止めろ。",
+        "expression": "anger"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "expression": "neutral"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "全員、配置につけ。生きて帰るぞ。",
+        "pose": "command"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 796,
+    "stage": 100,
+    "trigger": "victory",
+    "lines": [
+      {
+        "speaker": "f0_9",
+        "text": "停止信号を送った。もう誰も命令に縛られない。"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "要塞を降りよう。今度は自分の足で歩くんだ。"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 797,
+    "stage": 100,
+    "trigger": "defeat",
+    "lines": [
+      {
+        "speaker": "f0_1",
+        "text": "撤退命令。要塞を失えば全てが終わる。",
+        "expression": "hurt"
+      }
+    ],
+    "status": "templated-draft"
+  },
+  {
+    "id": 800,
+    "stage": 0,
+    "trigger": "opening",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "西暦2186年。こちらは残存周波数七。聞こえる人がいたら、名前を教えてください。",
+        "pose": "comms"
+      },
+      {
+        "speaker": "f0_3",
+        "text": "……名前だけでいいの？　食料の残りとか、弾の数とかじゃなくて。"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "それは後。数字はあとで直せる。名前は、聞けるうちに聞いておきたい。",
+        "expression": "sad"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "レオン・ヴァルク。現在地、旧第九重力区。これから廃棄要塞を一隻、借り受ける。"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "借りるには所有者の同意が必要です。守備隊は、まだ銃を向けていますが。"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "なら、交渉から始めよう。砲を下げろ。こちらには、帰る場所のない人間がいる。",
+        "pose": "command"
+      }
+    ],
+    "status": "authored-unreviewed"
+  }
+]

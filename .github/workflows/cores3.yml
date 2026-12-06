@@ -58,8 +58,13 @@ jobs:
           python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Build shared browser combat kernel
         run: |
+          python story/build_story.py
           python tools/build_wasm.py --compiler clang++-18 --linker /usr/bin/wasm-ld-18
           python tools/build_combat_preview.py
+          python story/build_story.py
+          python story/verify.py --allow-incomplete
+          g++ -std=c++17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer tests/story_player_test.cpp -o /tmp/story-tests
+          /tmp/story-tests
           python tools/build_browser_game.py
       - name: Verify browser gameplay and existing labs
         run: |
@@ -69,6 +74,7 @@ jobs:
           node tools/verify_combat_preview.cjs
           node tools/verify_sound_lab.cjs
           node tools/verify_browser_game.cjs
+          node tools/verify_story.cjs
       - name: Decode and verify original audio files
         run: python tools/verify_audio.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -78,3 +84,4 @@ jobs:
             evidence/
             preview/evidence/
             preview/audio/*verification.json
+            story/evidence/
