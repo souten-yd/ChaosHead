@@ -5,9 +5,33 @@ from PIL import Image
 root=Path(__file__).resolve().parents[1]/'assets/fortresses'
 source=Image.open(root/'atlas.png').convert('RGBA')
 entries=json.loads((root/'catalog.json').read_text())
+def fortress_boxes(image):
+    """Each fortress is one opaque island in the atlas, but several reach 10-40 px into the
+    neighbouring cell of the even 5x2 grid (cutting on the grid clipped them and left their ends
+    in the neighbour).  Box every island and give it to the grid cell that holds its centre;
+    dots inside a box stay with that fortress."""
+    w,h=image.size;alpha=image.getchannel('A').load();seen=bytearray(w*h);islands=[]
+    for sy in range(h):
+        for sx in range(w):
+            if alpha[sx,sy]<128 or seen[sy*w+sx]:continue
+            seen[sy*w+sx]=1;stack=[(sx,sy)];box=[sx,sy,sx,sy];n=0
+            while stack:
+                x,y=stack.pop();n+=1;box=[min(box[0],x),min(box[1],y),max(box[2],x),max(box[3],y)]
+                for dx in (-1,0,1):
+                    for dy in (-1,0,1):
+                        u,v=x+dx,y+dy
+                        if 0<=u<w and 0<=v<h and not seen[v*w+u] and alpha[u,v]>=128:seen[v*w+u]=1;stack.append((u,v))
+            islands.append((n,box))
+    bodies=sorted(islands,key=lambda t:-t[0])[:10];cells={}
+    for n,(x0,y0,x1,y1) in bodies:
+        col=min(4,int((x0+x1)/2*5/w));row=min(1,int((y0+y1)/2*2/h));cells[row*5+col]=(x0,y0,x1+1,y1+1)
+    assert len(cells)==10,'expected one fortress per grid cell'
+    return cells
+boxes=fortress_boxes(source)
 for i,b in enumerate(entries):
     row,col=divmod(i,5)
-    cell=source.crop((round(col*source.width/5),round(row*source.height/2),round((col+1)*source.width/5),round((row+1)*source.height/2)))
+    cell=source.crop(boxes[i])
+    # The ten boxes do not overlap in this atlas, so a box holds only its own fortress (and its own dots).
     cell=cell.crop(cell.getchannel('A').point(lambda a:255 if a>=200 else 0).getbbox())
     cell.thumbnail((134,66),Image.Resampling.NEAREST)
     image=Image.new('RGBA',(144,80))

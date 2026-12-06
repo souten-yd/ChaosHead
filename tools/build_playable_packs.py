@@ -14,7 +14,11 @@ with zipfile.ZipFile(dist/'chaoshead-cores3-sd.zip','w',zipfile.ZIP_DEFLATED) as
  for p in sorted(sd.rglob('*')):
   if p.is_file():z.write(p,p.relative_to(sd))
  app=ROOT/'.pio/build/cores3/firmware.bin';z.write(app,'firmware/firmware.bin')
- z.writestr('INSTALL.txt','Copy ChaosHead/ to the microSD root. Firmware requires a CoreS3 and Arduino-ESP32 3.3.13. The included firmware.bin is an application image, not a combined factory image. No flashing script is provided. Preserve/backup the current NVS and use a matching partition layout when updating an existing device. Do not erase the chip or flash a combined factory image over a save you need to retain. Device upload, real FPS, sustained audio/SD, touch/IMU and power-loss behavior are NOT TESTED.\n')
+ # The launcher build (souten-yd/M5BootLoader) for SD install: copy apps/ to the card root and install ChaosHead from the launcher list.
+ launcher=ROOT/'.pio/build/cores3-launcher/firmware.bin';import re
+ version=re.search(r'CHAOS_VERSION\s+"([^"]+)"',(ROOT/'ChaosHead/Version.h').read_text()).group(1)
+ z.write(launcher,'apps/chaoshead/app.bin');z.writestr('apps/chaoshead/app.json',json.dumps(dict(name='ChaosHead',version=version,sha256=hashlib.sha256(launcher.read_bytes()).hexdigest()),separators=(',',':')))
+ z.writestr('INSTALL.txt','Copy ChaosHead/ (and apps/ when you use the souten-yd/M5BootLoader launcher: install ChaosHead from its SD list) to the microSD root. Firmware requires a CoreS3 and Arduino-ESP32 3.3.13. The included firmware.bin is an application image, not a combined factory image. No flashing script is provided. Preserve/backup the current NVS and use a matching partition layout when updating an existing device. Do not erase the chip or flash a combined factory image over a save you need to retain. Device upload, real FPS, sustained audio/SD, touch/IMU and power-loss behavior are NOT TESTED.\n')
  (ROOT/'evidence/firmware.json').write_text(json.dumps(dict(arduinoEsp32='3.3.13',platform='55.03.313',m5Unified='0.3.1',m5gfx='0.3.1',appBytes=app.stat().st_size,sha256=hashlib.sha256(app.read_bytes()).hexdigest(),catalogCrc=json.loads((ROOT/'runtime/catalog.json').read_text())['catalogCrc'],hardwareTested=False),indent=2)+'\n')
 for name in ('chaoshead-browser-game.zip','chaoshead-cores3-sd.zip'):
  p=dist/name

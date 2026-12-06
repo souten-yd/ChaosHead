@@ -128,14 +128,14 @@
     },
     "enemyFaction": 1,
     "enemyKeys": [
-      "enemy-00",
-      "enemy-01",
-      "enemy-02",
-      "enemy-03",
-      "enemy-04",
-      "enemy-05",
-      "enemy-06",
-      "enemy-07"
+      "enemy-12",
+      "enemy-07",
+      "enemy-13",
+      "enemy-08",
+      "enemy-14",
+      "enemy-09",
+      "enemy-15",
+      "enemy-20"
     ],
     "scriptStatus": "authored-unreviewed",
     "incident": "守備隊の撤収命令には民間人が記載されていない。",
@@ -265,12 +265,12 @@
     "enemyFaction": 2,
     "enemyKeys": [
       "wildlife-00",
-      "wildlife-01",
       "wildlife-02",
-      "wildlife-03",
-      "wildlife-04",
       "wildlife-05",
+      "wildlife-03",
       "wildlife-06",
+      "wildlife-04",
+      "wildlife-10",
       "wildlife-07"
     ],
     "scriptStatus": "authored-unreviewed",
@@ -402,12 +402,12 @@
     "enemyKeys": [
       "enemy-iron-00",
       "enemy-iron-01",
-      "enemy-iron-02",
       "enemy-iron-03",
-      "enemy-iron-04",
-      "enemy-iron-05",
       "enemy-iron-06",
-      "enemy-iron-07"
+      "enemy-iron-02",
+      "enemy-iron-04",
+      "enemy-iron-07",
+      "enemy-iron-05"
     ],
     "scriptStatus": "authored-unreviewed",
     "incident": "軍需工場に見えた炉が避難住民の暖房を支えていた。",
@@ -538,12 +538,12 @@
     "enemyKeys": [
       "enemy-crystal-00",
       "enemy-crystal-01",
-      "enemy-crystal-02",
       "enemy-crystal-03",
+      "enemy-crystal-06",
+      "enemy-crystal-02",
       "enemy-crystal-04",
       "enemy-crystal-05",
-      "enemy-crystal-06",
-      "enemy-crystal-07"
+      "enemy-crystal-09"
     ],
     "scriptStatus": "authored-unreviewed",
     "incident": "資源と思われた結晶片が亡くなった個体の記録だった。",
@@ -694,12 +694,12 @@
     "enemyKeys": [
       "enemy-abyss-00",
       "enemy-abyss-01",
-      "enemy-abyss-02",
       "enemy-abyss-03",
-      "enemy-abyss-04",
-      "enemy-abyss-05",
       "enemy-abyss-06",
-      "enemy-abyss-07"
+      "enemy-abyss-02",
+      "enemy-abyss-04",
+      "enemy-abyss-07",
+      "enemy-abyss-05"
     ],
     "scriptStatus": "authored-unreviewed",
     "incident": "深層守備者は地上の炉停止を恐れている。",
@@ -836,12 +836,12 @@
     "enemyKeys": [
       "enemy-swarm-00",
       "enemy-swarm-01",
-      "enemy-swarm-02",
       "enemy-swarm-03",
+      "enemy-swarm-02",
       "enemy-swarm-04",
-      "enemy-swarm-05",
       "enemy-swarm-06",
-      "enemy-swarm-07"
+      "enemy-swarm-09",
+      "enemy-swarm-05"
     ],
     "scriptStatus": "authored-unreviewed",
     "incident": "無名の義体兵が群体の幼体を庇って動けなくなった。",
@@ -972,11 +972,11 @@
     "enemyKeys": [
       "enemy-null-00",
       "enemy-null-01",
-      "enemy-null-02",
       "enemy-null-03",
-      "enemy-null-04",
-      "enemy-null-05",
       "enemy-null-06",
+      "enemy-null-04",
+      "enemy-null-02",
+      "enemy-null-05",
       "enemy-null-07"
     ],
     "scriptStatus": "authored-unreviewed",
@@ -1106,14 +1106,14 @@
     },
     "enemyFaction": 1,
     "enemyKeys": [
-      "enemy-08",
-      "enemy-09",
-      "enemy-10",
-      "enemy-11",
-      "enemy-12",
-      "enemy-13",
-      "enemy-14",
-      "enemy-15"
+      "enemy-18",
+      "enemy-23",
+      "enemy-19",
+      "enemy-24",
+      "enemy-30",
+      "enemy-25",
+      "enemy-31",
+      "enemy-26"
     ],
     "scriptStatus": "authored-unreviewed",
     "incident": "リヒターが自軍の検問を迂回して民間人へ物資を送る。",
@@ -1242,14 +1242,14 @@
     },
     "enemyFaction": 2,
     "enemyKeys": [
+      "wildlife-01",
       "wildlife-08",
-      "wildlife-09",
-      "wildlife-10",
       "wildlife-11",
       "wildlife-12",
+      "wildlife-15",
+      "wildlife-09",
       "wildlife-13",
-      "wildlife-14",
-      "wildlife-15"
+      "wildlife-16"
     ],
     "scriptStatus": "authored-unreviewed",
     "incident": "提供された安全地図が原生生物の新しい避難路と重なる。",
@@ -1452,14 +1452,14 @@
     },
     "enemyFaction": 7,
     "enemyKeys": [
-      "enemy-iron-08",
+      "enemy-iron-02",
+      "enemy-iron-04",
+      "enemy-iron-07",
+      "enemy-iron-05",
       "enemy-iron-09",
+      "enemy-iron-08",
       "enemy-iron-10",
-      "enemy-iron-11",
-      "enemy-iron-12",
-      "enemy-iron-13",
-      "enemy-iron-14",
-      "enemy-iron-15"
+      "enemy-iron-12"
     ],
     "scriptStatus": "authored-unreviewed",
     "incident": "自動認証が市街区切断を提案し、グレッグが手動開閉器で拒否する。",
@@ -1514,14 +1514,14 @@
     },
     "enemyFaction": 8,
     "enemyKeys": [
-      "enemy-crystal-08",
+      "enemy-crystal-02",
+      "enemy-crystal-04",
+      "enemy-crystal-05",
       "enemy-crystal-09",
+      "enemy-crystal-07",
+      "enemy-crystal-08",
       "enemy-crystal-10",
-      "enemy-crystal-11",
-      "enemy-crystal-12",
-      "enemy-crystal-13",
-      "enemy-crystal-14",
-      "enemy-crystal-15"
+      "enemy-crystal-12"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -1574,14 +1574,14 @@
     },
     "enemyFaction": 9,
     "enemyKeys": [
-      "enemy-abyss-08",
+      "enemy-abyss-02",
+      "enemy-abyss-04",
+      "enemy-abyss-07",
+      "enemy-abyss-05",
       "enemy-abyss-09",
-      "enemy-abyss-10",
-      "enemy-abyss-11",
+      "enemy-abyss-08",
       "enemy-abyss-12",
-      "enemy-abyss-13",
-      "enemy-abyss-14",
-      "enemy-abyss-15"
+      "enemy-abyss-10"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -1634,14 +1634,14 @@
     },
     "enemyFaction": 10,
     "enemyKeys": [
-      "enemy-swarm-08",
+      "enemy-swarm-04",
+      "enemy-swarm-06",
       "enemy-swarm-09",
+      "enemy-swarm-05",
+      "enemy-swarm-07",
+      "enemy-swarm-08",
       "enemy-swarm-10",
-      "enemy-swarm-11",
-      "enemy-swarm-12",
-      "enemy-swarm-13",
-      "enemy-swarm-14",
-      "enemy-swarm-15"
+      "enemy-swarm-12"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -1694,14 +1694,14 @@
     },
     "enemyFaction": 11,
     "enemyKeys": [
-      "enemy-null-08",
+      "enemy-null-04",
+      "enemy-null-02",
+      "enemy-null-05",
+      "enemy-null-07",
       "enemy-null-09",
-      "enemy-null-10",
-      "enemy-null-11",
+      "enemy-null-08",
       "enemy-null-12",
-      "enemy-null-13",
-      "enemy-null-14",
-      "enemy-null-15"
+      "enemy-null-10"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -1754,14 +1754,14 @@
     },
     "enemyFaction": 1,
     "enemyKeys": [
-      "enemy-16",
-      "enemy-17",
-      "enemy-18",
-      "enemy-19",
-      "enemy-20",
-      "enemy-21",
-      "enemy-22",
-      "enemy-23"
+      "enemy-27",
+      "enemy-33",
+      "enemy-28",
+      "enemy-34",
+      "enemy-29",
+      "enemy-35",
+      "enemy-36",
+      "enemy-37"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -1814,14 +1814,14 @@
     },
     "enemyFaction": 2,
     "enemyKeys": [
+      "wildlife-09",
+      "wildlife-13",
       "wildlife-16",
+      "wildlife-14",
       "wildlife-17",
       "wildlife-18",
       "wildlife-19",
-      "wildlife-20",
-      "wildlife-21",
-      "wildlife-22",
-      "wildlife-23"
+      "wildlife-25"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -1874,14 +1874,14 @@
     },
     "enemyFaction": 7,
     "enemyKeys": [
-      "enemy-iron-16",
-      "enemy-iron-17",
-      "enemy-iron-18",
-      "enemy-iron-19",
-      "enemy-iron-20",
-      "enemy-iron-21",
-      "enemy-iron-22",
-      "enemy-iron-23"
+      "enemy-iron-05",
+      "enemy-iron-09",
+      "enemy-iron-08",
+      "enemy-iron-10",
+      "enemy-iron-12",
+      "enemy-iron-11",
+      "enemy-iron-13",
+      "enemy-iron-14"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -1934,14 +1934,14 @@
     },
     "enemyFaction": 8,
     "enemyKeys": [
-      "enemy-crystal-16",
-      "enemy-crystal-17",
-      "enemy-crystal-18",
-      "enemy-crystal-19",
-      "enemy-crystal-20",
-      "enemy-crystal-21",
-      "enemy-crystal-22",
-      "enemy-crystal-23"
+      "enemy-crystal-09",
+      "enemy-crystal-07",
+      "enemy-crystal-08",
+      "enemy-crystal-10",
+      "enemy-crystal-12",
+      "enemy-crystal-11",
+      "enemy-crystal-13",
+      "enemy-crystal-15"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -1994,14 +1994,14 @@
     },
     "enemyFaction": 9,
     "enemyKeys": [
-      "enemy-abyss-16",
-      "enemy-abyss-17",
-      "enemy-abyss-18",
-      "enemy-abyss-19",
-      "enemy-abyss-20",
-      "enemy-abyss-21",
-      "enemy-abyss-22",
-      "enemy-abyss-23"
+      "enemy-abyss-05",
+      "enemy-abyss-09",
+      "enemy-abyss-08",
+      "enemy-abyss-12",
+      "enemy-abyss-10",
+      "enemy-abyss-11",
+      "enemy-abyss-13",
+      "enemy-abyss-15"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -2054,14 +2054,14 @@
     },
     "enemyFaction": 10,
     "enemyKeys": [
-      "enemy-swarm-16",
-      "enemy-swarm-17",
-      "enemy-swarm-18",
-      "enemy-swarm-19",
-      "enemy-swarm-20",
-      "enemy-swarm-21",
-      "enemy-swarm-22",
-      "enemy-swarm-23"
+      "enemy-swarm-05",
+      "enemy-swarm-07",
+      "enemy-swarm-08",
+      "enemy-swarm-10",
+      "enemy-swarm-12",
+      "enemy-swarm-11",
+      "enemy-swarm-13",
+      "enemy-swarm-14"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -2114,14 +2114,14 @@
     },
     "enemyFaction": 11,
     "enemyKeys": [
-      "enemy-null-16",
-      "enemy-null-17",
-      "enemy-null-18",
-      "enemy-null-19",
-      "enemy-null-20",
-      "enemy-null-21",
-      "enemy-null-22",
-      "enemy-null-23"
+      "enemy-null-07",
+      "enemy-null-09",
+      "enemy-null-08",
+      "enemy-null-12",
+      "enemy-null-10",
+      "enemy-null-11",
+      "enemy-null-13",
+      "enemy-null-15"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -2174,14 +2174,14 @@
     },
     "enemyFaction": 1,
     "enemyKeys": [
-      "enemy-24",
-      "enemy-25",
-      "enemy-26",
-      "enemy-27",
-      "enemy-28",
-      "enemy-29",
-      "enemy-30",
-      "enemy-31"
+      "enemy-00",
+      "enemy-38",
+      "enemy-39",
+      "enemy-50",
+      "enemy-51",
+      "enemy-52",
+      "enemy-53",
+      "enemy-60"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -2234,14 +2234,14 @@
     },
     "enemyFaction": 2,
     "enemyKeys": [
-      "wildlife-24",
+      "wildlife-17",
+      "wildlife-18",
+      "wildlife-19",
       "wildlife-25",
+      "wildlife-20",
       "wildlife-26",
-      "wildlife-27",
-      "wildlife-28",
-      "wildlife-29",
-      "wildlife-30",
-      "wildlife-31"
+      "wildlife-21",
+      "wildlife-27"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -2294,14 +2294,14 @@
     },
     "enemyFaction": 7,
     "enemyKeys": [
-      "enemy-iron-24",
-      "enemy-iron-25",
-      "enemy-iron-26",
-      "enemy-iron-27",
-      "enemy-iron-28",
-      "enemy-iron-29",
-      "enemy-iron-00",
-      "enemy-iron-01"
+      "enemy-iron-08",
+      "enemy-iron-10",
+      "enemy-iron-12",
+      "enemy-iron-11",
+      "enemy-iron-13",
+      "enemy-iron-14",
+      "enemy-iron-15",
+      "enemy-iron-21"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -2354,14 +2354,14 @@
     },
     "enemyFaction": 8,
     "enemyKeys": [
-      "enemy-crystal-24",
-      "enemy-crystal-25",
-      "enemy-crystal-26",
-      "enemy-crystal-27",
-      "enemy-crystal-28",
-      "enemy-crystal-29",
-      "enemy-crystal-00",
-      "enemy-crystal-01"
+      "enemy-crystal-08",
+      "enemy-crystal-10",
+      "enemy-crystal-12",
+      "enemy-crystal-11",
+      "enemy-crystal-13",
+      "enemy-crystal-15",
+      "enemy-crystal-14",
+      "enemy-crystal-18"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -2414,14 +2414,14 @@
     },
     "enemyFaction": 9,
     "enemyKeys": [
-      "enemy-abyss-24",
-      "enemy-abyss-25",
-      "enemy-abyss-26",
-      "enemy-abyss-27",
-      "enemy-abyss-28",
-      "enemy-abyss-29",
-      "enemy-abyss-00",
-      "enemy-abyss-01"
+      "enemy-abyss-08",
+      "enemy-abyss-12",
+      "enemy-abyss-10",
+      "enemy-abyss-11",
+      "enemy-abyss-13",
+      "enemy-abyss-15",
+      "enemy-abyss-14",
+      "enemy-abyss-16"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -2474,14 +2474,14 @@
     },
     "enemyFaction": 10,
     "enemyKeys": [
-      "enemy-swarm-24",
-      "enemy-swarm-25",
-      "enemy-swarm-26",
-      "enemy-swarm-27",
-      "enemy-swarm-28",
-      "enemy-swarm-29",
-      "enemy-swarm-00",
-      "enemy-swarm-01"
+      "enemy-swarm-08",
+      "enemy-swarm-10",
+      "enemy-swarm-12",
+      "enemy-swarm-11",
+      "enemy-swarm-13",
+      "enemy-swarm-14",
+      "enemy-swarm-15",
+      "enemy-swarm-21"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -2534,14 +2534,14 @@
     },
     "enemyFaction": 11,
     "enemyKeys": [
-      "enemy-null-24",
-      "enemy-null-25",
-      "enemy-null-26",
-      "enemy-null-27",
-      "enemy-null-28",
-      "enemy-null-29",
-      "enemy-null-00",
-      "enemy-null-01"
+      "enemy-null-08",
+      "enemy-null-12",
+      "enemy-null-10",
+      "enemy-null-11",
+      "enemy-null-13",
+      "enemy-null-15",
+      "enemy-null-14",
+      "enemy-null-18"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -2594,14 +2594,14 @@
     },
     "enemyFaction": 1,
     "enemyKeys": [
-      "enemy-32",
-      "enemy-33",
-      "enemy-34",
-      "enemy-35",
-      "enemy-36",
-      "enemy-37",
-      "enemy-38",
-      "enemy-39"
+      "enemy-01",
+      "enemy-02",
+      "enemy-40",
+      "enemy-54",
+      "enemy-61",
+      "enemy-41",
+      "enemy-55",
+      "enemy-62"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -2654,14 +2654,14 @@
     },
     "enemyFaction": 2,
     "enemyKeys": [
-      "wildlife-32",
-      "wildlife-33",
-      "wildlife-34",
-      "wildlife-35",
-      "wildlife-36",
-      "wildlife-37",
-      "wildlife-38",
-      "wildlife-39"
+      "wildlife-25",
+      "wildlife-20",
+      "wildlife-26",
+      "wildlife-21",
+      "wildlife-27",
+      "wildlife-30",
+      "wildlife-22",
+      "wildlife-28"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -2714,14 +2714,14 @@
     },
     "enemyFaction": 7,
     "enemyKeys": [
-      "enemy-iron-02",
-      "enemy-iron-03",
-      "enemy-iron-04",
-      "enemy-iron-05",
-      "enemy-iron-06",
-      "enemy-iron-07",
-      "enemy-iron-08",
-      "enemy-iron-09"
+      "enemy-iron-12",
+      "enemy-iron-11",
+      "enemy-iron-13",
+      "enemy-iron-14",
+      "enemy-iron-15",
+      "enemy-iron-21",
+      "enemy-iron-22",
+      "enemy-iron-20"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -2774,14 +2774,14 @@
     },
     "enemyFaction": 8,
     "enemyKeys": [
-      "enemy-crystal-02",
-      "enemy-crystal-03",
-      "enemy-crystal-04",
-      "enemy-crystal-05",
-      "enemy-crystal-06",
-      "enemy-crystal-07",
-      "enemy-crystal-08",
-      "enemy-crystal-09"
+      "enemy-crystal-12",
+      "enemy-crystal-11",
+      "enemy-crystal-13",
+      "enemy-crystal-15",
+      "enemy-crystal-14",
+      "enemy-crystal-18",
+      "enemy-crystal-16",
+      "enemy-crystal-17"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -2834,14 +2834,14 @@
     },
     "enemyFaction": 9,
     "enemyKeys": [
-      "enemy-abyss-02",
-      "enemy-abyss-03",
-      "enemy-abyss-04",
-      "enemy-abyss-05",
-      "enemy-abyss-06",
-      "enemy-abyss-07",
-      "enemy-abyss-08",
-      "enemy-abyss-09"
+      "enemy-abyss-10",
+      "enemy-abyss-11",
+      "enemy-abyss-13",
+      "enemy-abyss-15",
+      "enemy-abyss-14",
+      "enemy-abyss-16",
+      "enemy-abyss-18",
+      "enemy-abyss-21"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -2894,14 +2894,14 @@
     },
     "enemyFaction": 10,
     "enemyKeys": [
-      "enemy-swarm-02",
-      "enemy-swarm-03",
-      "enemy-swarm-04",
-      "enemy-swarm-05",
-      "enemy-swarm-06",
-      "enemy-swarm-07",
-      "enemy-swarm-08",
-      "enemy-swarm-09"
+      "enemy-swarm-12",
+      "enemy-swarm-11",
+      "enemy-swarm-13",
+      "enemy-swarm-14",
+      "enemy-swarm-15",
+      "enemy-swarm-21",
+      "enemy-swarm-24",
+      "enemy-swarm-20"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -2954,14 +2954,14 @@
     },
     "enemyFaction": 11,
     "enemyKeys": [
-      "enemy-null-02",
-      "enemy-null-03",
-      "enemy-null-04",
-      "enemy-null-05",
-      "enemy-null-06",
-      "enemy-null-07",
-      "enemy-null-08",
-      "enemy-null-09"
+      "enemy-null-10",
+      "enemy-null-11",
+      "enemy-null-13",
+      "enemy-null-15",
+      "enemy-null-14",
+      "enemy-null-18",
+      "enemy-null-16",
+      "enemy-null-19"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -3014,14 +3014,14 @@
     },
     "enemyFaction": 1,
     "enemyKeys": [
-      "enemy-40",
-      "enemy-41",
+      "enemy-03",
+      "enemy-04",
       "enemy-42",
+      "enemy-56",
+      "enemy-63",
       "enemy-43",
-      "enemy-44",
-      "enemy-45",
-      "enemy-46",
-      "enemy-47"
+      "enemy-57",
+      "enemy-64"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -3074,14 +3074,14 @@
     },
     "enemyFaction": 2,
     "enemyKeys": [
-      "wildlife-40",
-      "wildlife-41",
-      "wildlife-42",
-      "wildlife-43",
-      "wildlife-44",
-      "wildlife-45",
-      "wildlife-46",
-      "wildlife-47"
+      "wildlife-21",
+      "wildlife-27",
+      "wildlife-30",
+      "wildlife-22",
+      "wildlife-28",
+      "wildlife-31",
+      "wildlife-23",
+      "wildlife-29"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -3134,14 +3134,14 @@
     },
     "enemyFaction": 7,
     "enemyKeys": [
-      "enemy-iron-10",
-      "enemy-iron-11",
-      "enemy-iron-12",
       "enemy-iron-13",
       "enemy-iron-14",
       "enemy-iron-15",
-      "enemy-iron-16",
-      "enemy-iron-17"
+      "enemy-iron-21",
+      "enemy-iron-22",
+      "enemy-iron-20",
+      "enemy-iron-24",
+      "enemy-iron-16"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -3194,14 +3194,14 @@
     },
     "enemyFaction": 8,
     "enemyKeys": [
-      "enemy-crystal-10",
-      "enemy-crystal-11",
-      "enemy-crystal-12",
       "enemy-crystal-13",
-      "enemy-crystal-14",
       "enemy-crystal-15",
+      "enemy-crystal-14",
+      "enemy-crystal-18",
       "enemy-crystal-16",
-      "enemy-crystal-17"
+      "enemy-crystal-17",
+      "enemy-crystal-19",
+      "enemy-crystal-21"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -3254,14 +3254,14 @@
     },
     "enemyFaction": 9,
     "enemyKeys": [
-      "enemy-abyss-10",
-      "enemy-abyss-11",
-      "enemy-abyss-12",
       "enemy-abyss-13",
-      "enemy-abyss-14",
       "enemy-abyss-15",
+      "enemy-abyss-14",
       "enemy-abyss-16",
-      "enemy-abyss-17"
+      "enemy-abyss-18",
+      "enemy-abyss-21",
+      "enemy-abyss-17",
+      "enemy-abyss-19"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -3314,14 +3314,14 @@
     },
     "enemyFaction": 10,
     "enemyKeys": [
-      "enemy-swarm-10",
-      "enemy-swarm-11",
-      "enemy-swarm-12",
       "enemy-swarm-13",
       "enemy-swarm-14",
       "enemy-swarm-15",
-      "enemy-swarm-16",
-      "enemy-swarm-17"
+      "enemy-swarm-21",
+      "enemy-swarm-24",
+      "enemy-swarm-20",
+      "enemy-swarm-22",
+      "enemy-swarm-16"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -3374,13 +3374,13 @@
     },
     "enemyFaction": 11,
     "enemyKeys": [
-      "enemy-null-10",
-      "enemy-null-11",
-      "enemy-null-12",
       "enemy-null-13",
-      "enemy-null-14",
       "enemy-null-15",
+      "enemy-null-14",
+      "enemy-null-18",
       "enemy-null-16",
+      "enemy-null-19",
+      "enemy-null-21",
       "enemy-null-17"
     ],
     "scriptStatus": "templated-draft"
@@ -3434,14 +3434,14 @@
     },
     "enemyFaction": 1,
     "enemyKeys": [
-      "enemy-48",
-      "enemy-49",
-      "enemy-50",
-      "enemy-51",
-      "enemy-52",
-      "enemy-53",
-      "enemy-54",
-      "enemy-55"
+      "enemy-10",
+      "enemy-05",
+      "enemy-11",
+      "enemy-70",
+      "enemy-65",
+      "enemy-71",
+      "enemy-44",
+      "enemy-58"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -3494,14 +3494,14 @@
     },
     "enemyFaction": 2,
     "enemyKeys": [
-      "wildlife-48",
-      "wildlife-49",
-      "wildlife-00",
-      "wildlife-01",
-      "wildlife-02",
-      "wildlife-03",
-      "wildlife-04",
-      "wildlife-05"
+      "wildlife-22",
+      "wildlife-28",
+      "wildlife-31",
+      "wildlife-23",
+      "wildlife-29",
+      "wildlife-35",
+      "wildlife-32",
+      "wildlife-36"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -3554,13 +3554,13 @@
     },
     "enemyFaction": 7,
     "enemyKeys": [
-      "enemy-iron-18",
-      "enemy-iron-19",
-      "enemy-iron-20",
+      "enemy-iron-15",
       "enemy-iron-21",
       "enemy-iron-22",
-      "enemy-iron-23",
+      "enemy-iron-20",
       "enemy-iron-24",
+      "enemy-iron-16",
+      "enemy-iron-18",
       "enemy-iron-25"
     ],
     "scriptStatus": "templated-draft"
@@ -3614,14 +3614,14 @@
     },
     "enemyFaction": 8,
     "enemyKeys": [
+      "enemy-crystal-14",
       "enemy-crystal-18",
+      "enemy-crystal-16",
+      "enemy-crystal-17",
       "enemy-crystal-19",
-      "enemy-crystal-20",
       "enemy-crystal-21",
-      "enemy-crystal-22",
-      "enemy-crystal-23",
-      "enemy-crystal-24",
-      "enemy-crystal-25"
+      "enemy-crystal-20",
+      "enemy-crystal-24"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -3674,14 +3674,14 @@
     },
     "enemyFaction": 9,
     "enemyKeys": [
+      "enemy-abyss-14",
+      "enemy-abyss-16",
       "enemy-abyss-18",
-      "enemy-abyss-19",
-      "enemy-abyss-20",
       "enemy-abyss-21",
+      "enemy-abyss-17",
+      "enemy-abyss-19",
       "enemy-abyss-22",
-      "enemy-abyss-23",
-      "enemy-abyss-24",
-      "enemy-abyss-25"
+      "enemy-abyss-20"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -3734,13 +3734,13 @@
     },
     "enemyFaction": 10,
     "enemyKeys": [
-      "enemy-swarm-18",
-      "enemy-swarm-19",
-      "enemy-swarm-20",
+      "enemy-swarm-15",
       "enemy-swarm-21",
-      "enemy-swarm-22",
-      "enemy-swarm-23",
       "enemy-swarm-24",
+      "enemy-swarm-20",
+      "enemy-swarm-22",
+      "enemy-swarm-16",
+      "enemy-swarm-18",
       "enemy-swarm-25"
     ],
     "scriptStatus": "templated-draft"
@@ -3794,14 +3794,14 @@
     },
     "enemyFaction": 11,
     "enemyKeys": [
+      "enemy-null-14",
       "enemy-null-18",
+      "enemy-null-16",
       "enemy-null-19",
-      "enemy-null-20",
       "enemy-null-21",
-      "enemy-null-22",
-      "enemy-null-23",
-      "enemy-null-24",
-      "enemy-null-25"
+      "enemy-null-17",
+      "enemy-null-20",
+      "enemy-null-22"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -3854,14 +3854,14 @@
     },
     "enemyFaction": 1,
     "enemyKeys": [
-      "enemy-56",
-      "enemy-57",
-      "enemy-58",
+      "enemy-06",
+      "enemy-16",
+      "enemy-21",
+      "enemy-66",
+      "enemy-72",
       "enemy-59",
-      "enemy-60",
-      "enemy-61",
-      "enemy-62",
-      "enemy-63"
+      "enemy-45",
+      "enemy-67"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -3914,14 +3914,14 @@
     },
     "enemyFaction": 2,
     "enemyKeys": [
-      "wildlife-06",
-      "wildlife-07",
-      "wildlife-08",
-      "wildlife-09",
-      "wildlife-10",
-      "wildlife-11",
-      "wildlife-12",
-      "wildlife-13"
+      "wildlife-23",
+      "wildlife-29",
+      "wildlife-35",
+      "wildlife-32",
+      "wildlife-36",
+      "wildlife-24",
+      "wildlife-33",
+      "wildlife-37"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -3974,14 +3974,14 @@
     },
     "enemyFaction": 7,
     "enemyKeys": [
-      "enemy-iron-26",
+      "enemy-iron-22",
+      "enemy-iron-20",
+      "enemy-iron-24",
+      "enemy-iron-16",
+      "enemy-iron-18",
+      "enemy-iron-25",
       "enemy-iron-27",
-      "enemy-iron-28",
-      "enemy-iron-29",
-      "enemy-iron-00",
-      "enemy-iron-01",
-      "enemy-iron-02",
-      "enemy-iron-03"
+      "enemy-iron-23"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -4034,14 +4034,14 @@
     },
     "enemyFaction": 8,
     "enemyKeys": [
-      "enemy-crystal-26",
-      "enemy-crystal-27",
-      "enemy-crystal-28",
-      "enemy-crystal-29",
-      "enemy-crystal-00",
-      "enemy-crystal-01",
-      "enemy-crystal-02",
-      "enemy-crystal-03"
+      "enemy-crystal-16",
+      "enemy-crystal-17",
+      "enemy-crystal-19",
+      "enemy-crystal-21",
+      "enemy-crystal-20",
+      "enemy-crystal-24",
+      "enemy-crystal-22",
+      "enemy-crystal-25"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -4094,14 +4094,14 @@
     },
     "enemyFaction": 9,
     "enemyKeys": [
-      "enemy-abyss-26",
-      "enemy-abyss-27",
-      "enemy-abyss-28",
-      "enemy-abyss-29",
-      "enemy-abyss-00",
-      "enemy-abyss-01",
-      "enemy-abyss-02",
-      "enemy-abyss-03"
+      "enemy-abyss-18",
+      "enemy-abyss-21",
+      "enemy-abyss-17",
+      "enemy-abyss-19",
+      "enemy-abyss-22",
+      "enemy-abyss-20",
+      "enemy-abyss-24",
+      "enemy-abyss-23"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -4154,14 +4154,14 @@
     },
     "enemyFaction": 10,
     "enemyKeys": [
-      "enemy-swarm-26",
-      "enemy-swarm-27",
-      "enemy-swarm-28",
-      "enemy-swarm-29",
-      "enemy-swarm-00",
-      "enemy-swarm-01",
-      "enemy-swarm-02",
-      "enemy-swarm-03"
+      "enemy-swarm-24",
+      "enemy-swarm-20",
+      "enemy-swarm-22",
+      "enemy-swarm-16",
+      "enemy-swarm-18",
+      "enemy-swarm-25",
+      "enemy-swarm-23",
+      "enemy-swarm-27"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -4214,14 +4214,14 @@
     },
     "enemyFaction": 11,
     "enemyKeys": [
-      "enemy-null-26",
-      "enemy-null-27",
-      "enemy-null-28",
-      "enemy-null-29",
-      "enemy-null-00",
-      "enemy-null-01",
-      "enemy-null-02",
-      "enemy-null-03"
+      "enemy-null-16",
+      "enemy-null-19",
+      "enemy-null-21",
+      "enemy-null-17",
+      "enemy-null-20",
+      "enemy-null-22",
+      "enemy-null-24",
+      "enemy-null-27"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -4274,14 +4274,14 @@
     },
     "enemyFaction": 1,
     "enemyKeys": [
-      "enemy-64",
-      "enemy-65",
-      "enemy-66",
-      "enemy-67",
+      "enemy-17",
+      "enemy-22",
+      "enemy-32",
+      "enemy-73",
+      "enemy-46",
       "enemy-68",
-      "enemy-69",
-      "enemy-70",
-      "enemy-71"
+      "enemy-74",
+      "enemy-69"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -4334,14 +4334,14 @@
     },
     "enemyFaction": 2,
     "enemyKeys": [
-      "wildlife-14",
-      "wildlife-15",
-      "wildlife-16",
-      "wildlife-17",
-      "wildlife-18",
-      "wildlife-19",
-      "wildlife-20",
-      "wildlife-21"
+      "wildlife-32",
+      "wildlife-36",
+      "wildlife-24",
+      "wildlife-33",
+      "wildlife-37",
+      "wildlife-34",
+      "wildlife-38",
+      "wildlife-39"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -4394,14 +4394,14 @@
     },
     "enemyFaction": 7,
     "enemyKeys": [
-      "enemy-iron-04",
-      "enemy-iron-05",
-      "enemy-iron-06",
-      "enemy-iron-07",
-      "enemy-iron-08",
-      "enemy-iron-09",
-      "enemy-iron-10",
-      "enemy-iron-11"
+      "enemy-iron-20",
+      "enemy-iron-24",
+      "enemy-iron-16",
+      "enemy-iron-18",
+      "enemy-iron-25",
+      "enemy-iron-27",
+      "enemy-iron-23",
+      "enemy-iron-17"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -4454,14 +4454,14 @@
     },
     "enemyFaction": 8,
     "enemyKeys": [
-      "enemy-crystal-04",
-      "enemy-crystal-05",
-      "enemy-crystal-06",
-      "enemy-crystal-07",
-      "enemy-crystal-08",
-      "enemy-crystal-09",
-      "enemy-crystal-10",
-      "enemy-crystal-11"
+      "enemy-crystal-17",
+      "enemy-crystal-19",
+      "enemy-crystal-21",
+      "enemy-crystal-20",
+      "enemy-crystal-24",
+      "enemy-crystal-22",
+      "enemy-crystal-25",
+      "enemy-crystal-23"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -4514,14 +4514,14 @@
     },
     "enemyFaction": 9,
     "enemyKeys": [
-      "enemy-abyss-04",
-      "enemy-abyss-05",
-      "enemy-abyss-06",
-      "enemy-abyss-07",
-      "enemy-abyss-08",
-      "enemy-abyss-09",
-      "enemy-abyss-10",
-      "enemy-abyss-11"
+      "enemy-abyss-21",
+      "enemy-abyss-17",
+      "enemy-abyss-19",
+      "enemy-abyss-22",
+      "enemy-abyss-20",
+      "enemy-abyss-24",
+      "enemy-abyss-23",
+      "enemy-abyss-27"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -4574,14 +4574,14 @@
     },
     "enemyFaction": 10,
     "enemyKeys": [
-      "enemy-swarm-04",
-      "enemy-swarm-05",
-      "enemy-swarm-06",
-      "enemy-swarm-07",
-      "enemy-swarm-08",
-      "enemy-swarm-09",
-      "enemy-swarm-10",
-      "enemy-swarm-11"
+      "enemy-swarm-20",
+      "enemy-swarm-22",
+      "enemy-swarm-16",
+      "enemy-swarm-18",
+      "enemy-swarm-25",
+      "enemy-swarm-23",
+      "enemy-swarm-27",
+      "enemy-swarm-17"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -4634,14 +4634,14 @@
     },
     "enemyFaction": 11,
     "enemyKeys": [
-      "enemy-null-04",
-      "enemy-null-05",
-      "enemy-null-06",
-      "enemy-null-07",
-      "enemy-null-08",
-      "enemy-null-09",
-      "enemy-null-10",
-      "enemy-null-11"
+      "enemy-null-19",
+      "enemy-null-21",
+      "enemy-null-17",
+      "enemy-null-20",
+      "enemy-null-22",
+      "enemy-null-24",
+      "enemy-null-27",
+      "enemy-null-23"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -4694,14 +4694,14 @@
     },
     "enemyFaction": 1,
     "enemyKeys": [
-      "enemy-72",
-      "enemy-73",
-      "enemy-74",
       "enemy-75",
+      "enemy-47",
+      "enemy-80",
       "enemy-76",
+      "enemy-48",
+      "enemy-81",
       "enemy-77",
-      "enemy-78",
-      "enemy-79"
+      "enemy-82"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -4754,14 +4754,14 @@
     },
     "enemyFaction": 2,
     "enemyKeys": [
-      "wildlife-22",
-      "wildlife-23",
       "wildlife-24",
-      "wildlife-25",
-      "wildlife-26",
-      "wildlife-27",
-      "wildlife-28",
-      "wildlife-29"
+      "wildlife-33",
+      "wildlife-37",
+      "wildlife-34",
+      "wildlife-38",
+      "wildlife-39",
+      "wildlife-45",
+      "wildlife-46"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -4814,14 +4814,14 @@
     },
     "enemyFaction": 7,
     "enemyKeys": [
-      "enemy-iron-12",
-      "enemy-iron-13",
-      "enemy-iron-14",
-      "enemy-iron-15",
       "enemy-iron-16",
-      "enemy-iron-17",
       "enemy-iron-18",
-      "enemy-iron-19"
+      "enemy-iron-25",
+      "enemy-iron-27",
+      "enemy-iron-23",
+      "enemy-iron-17",
+      "enemy-iron-26",
+      "enemy-iron-28"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -4874,14 +4874,14 @@
     },
     "enemyFaction": 8,
     "enemyKeys": [
-      "enemy-crystal-12",
-      "enemy-crystal-13",
-      "enemy-crystal-14",
-      "enemy-crystal-15",
-      "enemy-crystal-16",
-      "enemy-crystal-17",
-      "enemy-crystal-18",
-      "enemy-crystal-19"
+      "enemy-crystal-21",
+      "enemy-crystal-20",
+      "enemy-crystal-24",
+      "enemy-crystal-22",
+      "enemy-crystal-25",
+      "enemy-crystal-23",
+      "enemy-crystal-27",
+      "enemy-crystal-26"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -4934,14 +4934,14 @@
     },
     "enemyFaction": 9,
     "enemyKeys": [
-      "enemy-abyss-12",
-      "enemy-abyss-13",
-      "enemy-abyss-14",
-      "enemy-abyss-15",
-      "enemy-abyss-16",
-      "enemy-abyss-17",
-      "enemy-abyss-18",
-      "enemy-abyss-19"
+      "enemy-abyss-19",
+      "enemy-abyss-22",
+      "enemy-abyss-20",
+      "enemy-abyss-24",
+      "enemy-abyss-23",
+      "enemy-abyss-27",
+      "enemy-abyss-25",
+      "enemy-abyss-28"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -4994,14 +4994,14 @@
     },
     "enemyFaction": 10,
     "enemyKeys": [
-      "enemy-swarm-12",
-      "enemy-swarm-13",
-      "enemy-swarm-14",
-      "enemy-swarm-15",
       "enemy-swarm-16",
-      "enemy-swarm-17",
       "enemy-swarm-18",
-      "enemy-swarm-19"
+      "enemy-swarm-25",
+      "enemy-swarm-23",
+      "enemy-swarm-27",
+      "enemy-swarm-17",
+      "enemy-swarm-19",
+      "enemy-swarm-26"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -5054,14 +5054,14 @@
     },
     "enemyFaction": 11,
     "enemyKeys": [
-      "enemy-null-12",
-      "enemy-null-13",
-      "enemy-null-14",
-      "enemy-null-15",
-      "enemy-null-16",
       "enemy-null-17",
-      "enemy-null-18",
-      "enemy-null-19"
+      "enemy-null-20",
+      "enemy-null-22",
+      "enemy-null-24",
+      "enemy-null-27",
+      "enemy-null-23",
+      "enemy-null-25",
+      "enemy-null-28"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -5114,14 +5114,14 @@
     },
     "enemyFaction": 1,
     "enemyKeys": [
-      "enemy-80",
       "enemy-81",
+      "enemy-77",
       "enemy-82",
+      "enemy-49",
+      "enemy-78",
       "enemy-83",
-      "enemy-84",
-      "enemy-85",
-      "enemy-86",
-      "enemy-87"
+      "enemy-90",
+      "enemy-79"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -5174,14 +5174,14 @@
     },
     "enemyFaction": 2,
     "enemyKeys": [
-      "wildlife-30",
-      "wildlife-31",
-      "wildlife-32",
-      "wildlife-33",
+      "wildlife-37",
       "wildlife-34",
-      "wildlife-35",
-      "wildlife-36",
-      "wildlife-37"
+      "wildlife-38",
+      "wildlife-39",
+      "wildlife-45",
+      "wildlife-46",
+      "wildlife-40",
+      "wildlife-47"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -5234,14 +5234,14 @@
     },
     "enemyFaction": 7,
     "enemyKeys": [
-      "enemy-iron-20",
-      "enemy-iron-21",
-      "enemy-iron-22",
-      "enemy-iron-23",
-      "enemy-iron-24",
+      "enemy-iron-18",
       "enemy-iron-25",
+      "enemy-iron-27",
+      "enemy-iron-23",
+      "enemy-iron-17",
       "enemy-iron-26",
-      "enemy-iron-27"
+      "enemy-iron-28",
+      "enemy-iron-19"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -5295,13 +5295,13 @@
     "enemyFaction": 8,
     "enemyKeys": [
       "enemy-crystal-20",
-      "enemy-crystal-21",
-      "enemy-crystal-22",
-      "enemy-crystal-23",
       "enemy-crystal-24",
+      "enemy-crystal-22",
       "enemy-crystal-25",
+      "enemy-crystal-23",
+      "enemy-crystal-27",
       "enemy-crystal-26",
-      "enemy-crystal-27"
+      "enemy-crystal-28"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -5354,14 +5354,14 @@
     },
     "enemyFaction": 9,
     "enemyKeys": [
-      "enemy-abyss-20",
-      "enemy-abyss-21",
       "enemy-abyss-22",
-      "enemy-abyss-23",
+      "enemy-abyss-20",
       "enemy-abyss-24",
+      "enemy-abyss-23",
+      "enemy-abyss-27",
       "enemy-abyss-25",
-      "enemy-abyss-26",
-      "enemy-abyss-27"
+      "enemy-abyss-28",
+      "enemy-abyss-26"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -5414,14 +5414,14 @@
     },
     "enemyFaction": 10,
     "enemyKeys": [
-      "enemy-swarm-20",
-      "enemy-swarm-21",
-      "enemy-swarm-22",
-      "enemy-swarm-23",
-      "enemy-swarm-24",
+      "enemy-swarm-18",
       "enemy-swarm-25",
+      "enemy-swarm-23",
+      "enemy-swarm-27",
+      "enemy-swarm-17",
+      "enemy-swarm-19",
       "enemy-swarm-26",
-      "enemy-swarm-27"
+      "enemy-swarm-28"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -5475,13 +5475,13 @@
     "enemyFaction": 11,
     "enemyKeys": [
       "enemy-null-20",
-      "enemy-null-21",
       "enemy-null-22",
-      "enemy-null-23",
       "enemy-null-24",
+      "enemy-null-27",
+      "enemy-null-23",
       "enemy-null-25",
-      "enemy-null-26",
-      "enemy-null-27"
+      "enemy-null-28",
+      "enemy-null-26"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -5534,14 +5534,14 @@
     },
     "enemyFaction": 1,
     "enemyKeys": [
-      "enemy-88",
-      "enemy-89",
+      "enemy-78",
+      "enemy-83",
       "enemy-90",
+      "enemy-79",
+      "enemy-84",
       "enemy-91",
-      "enemy-92",
-      "enemy-93",
-      "enemy-94",
-      "enemy-95"
+      "enemy-85",
+      "enemy-92"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -5594,14 +5594,14 @@
     },
     "enemyFaction": 2,
     "enemyKeys": [
-      "wildlife-38",
       "wildlife-39",
+      "wildlife-45",
+      "wildlife-46",
       "wildlife-40",
+      "wildlife-47",
       "wildlife-41",
-      "wildlife-42",
-      "wildlife-43",
-      "wildlife-44",
-      "wildlife-45"
+      "wildlife-48",
+      "wildlife-42"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -5654,14 +5654,14 @@
     },
     "enemyFaction": 7,
     "enemyKeys": [
+      "enemy-iron-25",
+      "enemy-iron-27",
+      "enemy-iron-23",
+      "enemy-iron-17",
+      "enemy-iron-26",
       "enemy-iron-28",
-      "enemy-iron-29",
-      "enemy-iron-00",
-      "enemy-iron-01",
-      "enemy-iron-02",
-      "enemy-iron-03",
-      "enemy-iron-04",
-      "enemy-iron-05"
+      "enemy-iron-19",
+      "enemy-iron-29"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -5714,14 +5714,14 @@
     },
     "enemyFaction": 8,
     "enemyKeys": [
+      "enemy-crystal-24",
+      "enemy-crystal-22",
+      "enemy-crystal-25",
+      "enemy-crystal-23",
+      "enemy-crystal-27",
+      "enemy-crystal-26",
       "enemy-crystal-28",
-      "enemy-crystal-29",
-      "enemy-crystal-00",
-      "enemy-crystal-01",
-      "enemy-crystal-02",
-      "enemy-crystal-03",
-      "enemy-crystal-04",
-      "enemy-crystal-05"
+      "enemy-crystal-29"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -5774,14 +5774,14 @@
     },
     "enemyFaction": 9,
     "enemyKeys": [
+      "enemy-abyss-20",
+      "enemy-abyss-24",
+      "enemy-abyss-23",
+      "enemy-abyss-27",
+      "enemy-abyss-25",
       "enemy-abyss-28",
-      "enemy-abyss-29",
-      "enemy-abyss-00",
-      "enemy-abyss-01",
-      "enemy-abyss-02",
-      "enemy-abyss-03",
-      "enemy-abyss-04",
-      "enemy-abyss-05"
+      "enemy-abyss-26",
+      "enemy-abyss-29"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -5834,14 +5834,14 @@
     },
     "enemyFaction": 10,
     "enemyKeys": [
+      "enemy-swarm-25",
+      "enemy-swarm-23",
+      "enemy-swarm-27",
+      "enemy-swarm-17",
+      "enemy-swarm-19",
+      "enemy-swarm-26",
       "enemy-swarm-28",
-      "enemy-swarm-29",
-      "enemy-swarm-00",
-      "enemy-swarm-01",
-      "enemy-swarm-02",
-      "enemy-swarm-03",
-      "enemy-swarm-04",
-      "enemy-swarm-05"
+      "enemy-swarm-29"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -5894,14 +5894,14 @@
     },
     "enemyFaction": 11,
     "enemyKeys": [
+      "enemy-null-22",
+      "enemy-null-24",
+      "enemy-null-27",
+      "enemy-null-23",
+      "enemy-null-25",
       "enemy-null-28",
-      "enemy-null-29",
-      "enemy-null-00",
-      "enemy-null-01",
-      "enemy-null-02",
-      "enemy-null-03",
-      "enemy-null-04",
-      "enemy-null-05"
+      "enemy-null-26",
+      "enemy-null-29"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -5954,14 +5954,14 @@
     },
     "enemyFaction": 1,
     "enemyKeys": [
-      "enemy-96",
-      "enemy-97",
-      "enemy-98",
-      "enemy-99",
-      "enemy-00",
-      "enemy-01",
-      "enemy-02",
-      "enemy-03"
+      "enemy-91",
+      "enemy-85",
+      "enemy-92",
+      "enemy-86",
+      "enemy-93",
+      "enemy-87",
+      "enemy-94",
+      "enemy-88"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -6015,13 +6015,13 @@
     "enemyFaction": 2,
     "enemyKeys": [
       "wildlife-46",
+      "wildlife-40",
       "wildlife-47",
+      "wildlife-41",
       "wildlife-48",
+      "wildlife-42",
       "wildlife-49",
-      "wildlife-00",
-      "wildlife-01",
-      "wildlife-02",
-      "wildlife-03"
+      "wildlife-43"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -6074,14 +6074,14 @@
     },
     "enemyFaction": 7,
     "enemyKeys": [
-      "enemy-iron-06",
-      "enemy-iron-07",
-      "enemy-iron-08",
-      "enemy-iron-09",
-      "enemy-iron-10",
-      "enemy-iron-11",
-      "enemy-iron-12",
-      "enemy-iron-13"
+      "enemy-iron-25",
+      "enemy-iron-27",
+      "enemy-iron-23",
+      "enemy-iron-17",
+      "enemy-iron-26",
+      "enemy-iron-28",
+      "enemy-iron-19",
+      "enemy-iron-29"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -6134,14 +6134,14 @@
     },
     "enemyFaction": 8,
     "enemyKeys": [
-      "enemy-crystal-06",
-      "enemy-crystal-07",
-      "enemy-crystal-08",
-      "enemy-crystal-09",
-      "enemy-crystal-10",
-      "enemy-crystal-11",
-      "enemy-crystal-12",
-      "enemy-crystal-13"
+      "enemy-crystal-24",
+      "enemy-crystal-22",
+      "enemy-crystal-25",
+      "enemy-crystal-23",
+      "enemy-crystal-27",
+      "enemy-crystal-26",
+      "enemy-crystal-28",
+      "enemy-crystal-29"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -6194,14 +6194,14 @@
     },
     "enemyFaction": 9,
     "enemyKeys": [
-      "enemy-abyss-06",
-      "enemy-abyss-07",
-      "enemy-abyss-08",
-      "enemy-abyss-09",
-      "enemy-abyss-10",
-      "enemy-abyss-11",
-      "enemy-abyss-12",
-      "enemy-abyss-13"
+      "enemy-abyss-20",
+      "enemy-abyss-24",
+      "enemy-abyss-23",
+      "enemy-abyss-27",
+      "enemy-abyss-25",
+      "enemy-abyss-28",
+      "enemy-abyss-26",
+      "enemy-abyss-29"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -6254,14 +6254,14 @@
     },
     "enemyFaction": 10,
     "enemyKeys": [
-      "enemy-swarm-06",
-      "enemy-swarm-07",
-      "enemy-swarm-08",
-      "enemy-swarm-09",
-      "enemy-swarm-10",
-      "enemy-swarm-11",
-      "enemy-swarm-12",
-      "enemy-swarm-13"
+      "enemy-swarm-25",
+      "enemy-swarm-23",
+      "enemy-swarm-27",
+      "enemy-swarm-17",
+      "enemy-swarm-19",
+      "enemy-swarm-26",
+      "enemy-swarm-28",
+      "enemy-swarm-29"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -6314,14 +6314,14 @@
     },
     "enemyFaction": 11,
     "enemyKeys": [
-      "enemy-null-06",
-      "enemy-null-07",
-      "enemy-null-08",
-      "enemy-null-09",
-      "enemy-null-10",
-      "enemy-null-11",
-      "enemy-null-12",
-      "enemy-null-13"
+      "enemy-null-22",
+      "enemy-null-24",
+      "enemy-null-27",
+      "enemy-null-23",
+      "enemy-null-25",
+      "enemy-null-28",
+      "enemy-null-26",
+      "enemy-null-29"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -6374,14 +6374,14 @@
     },
     "enemyFaction": 1,
     "enemyKeys": [
-      "enemy-04",
-      "enemy-05",
-      "enemy-06",
-      "enemy-07",
-      "enemy-08",
-      "enemy-09",
-      "enemy-10",
-      "enemy-11"
+      "enemy-93",
+      "enemy-87",
+      "enemy-94",
+      "enemy-88",
+      "enemy-95",
+      "enemy-89",
+      "enemy-96",
+      "enemy-97"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -6434,14 +6434,14 @@
     },
     "enemyFaction": 2,
     "enemyKeys": [
-      "wildlife-04",
-      "wildlife-05",
-      "wildlife-06",
-      "wildlife-07",
-      "wildlife-08",
-      "wildlife-09",
-      "wildlife-10",
-      "wildlife-11"
+      "wildlife-40",
+      "wildlife-47",
+      "wildlife-41",
+      "wildlife-48",
+      "wildlife-42",
+      "wildlife-49",
+      "wildlife-43",
+      "wildlife-44"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -6494,14 +6494,14 @@
     },
     "enemyFaction": 7,
     "enemyKeys": [
-      "enemy-iron-14",
-      "enemy-iron-15",
-      "enemy-iron-16",
+      "enemy-iron-25",
+      "enemy-iron-27",
+      "enemy-iron-23",
       "enemy-iron-17",
-      "enemy-iron-18",
+      "enemy-iron-26",
+      "enemy-iron-28",
       "enemy-iron-19",
-      "enemy-iron-20",
-      "enemy-iron-21"
+      "enemy-iron-29"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -6554,14 +6554,14 @@
     },
     "enemyFaction": 8,
     "enemyKeys": [
-      "enemy-crystal-14",
-      "enemy-crystal-15",
-      "enemy-crystal-16",
-      "enemy-crystal-17",
-      "enemy-crystal-18",
-      "enemy-crystal-19",
-      "enemy-crystal-20",
-      "enemy-crystal-21"
+      "enemy-crystal-24",
+      "enemy-crystal-22",
+      "enemy-crystal-25",
+      "enemy-crystal-23",
+      "enemy-crystal-27",
+      "enemy-crystal-26",
+      "enemy-crystal-28",
+      "enemy-crystal-29"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -6614,14 +6614,14 @@
     },
     "enemyFaction": 9,
     "enemyKeys": [
-      "enemy-abyss-14",
-      "enemy-abyss-15",
-      "enemy-abyss-16",
-      "enemy-abyss-17",
-      "enemy-abyss-18",
-      "enemy-abyss-19",
       "enemy-abyss-20",
-      "enemy-abyss-21"
+      "enemy-abyss-24",
+      "enemy-abyss-23",
+      "enemy-abyss-27",
+      "enemy-abyss-25",
+      "enemy-abyss-28",
+      "enemy-abyss-26",
+      "enemy-abyss-29"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -6674,14 +6674,14 @@
     },
     "enemyFaction": 10,
     "enemyKeys": [
-      "enemy-swarm-14",
-      "enemy-swarm-15",
-      "enemy-swarm-16",
+      "enemy-swarm-25",
+      "enemy-swarm-23",
+      "enemy-swarm-27",
       "enemy-swarm-17",
-      "enemy-swarm-18",
       "enemy-swarm-19",
-      "enemy-swarm-20",
-      "enemy-swarm-21"
+      "enemy-swarm-26",
+      "enemy-swarm-28",
+      "enemy-swarm-29"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -6734,14 +6734,14 @@
     },
     "enemyFaction": 11,
     "enemyKeys": [
-      "enemy-null-14",
-      "enemy-null-15",
-      "enemy-null-16",
-      "enemy-null-17",
-      "enemy-null-18",
-      "enemy-null-19",
-      "enemy-null-20",
-      "enemy-null-21"
+      "enemy-null-22",
+      "enemy-null-24",
+      "enemy-null-27",
+      "enemy-null-23",
+      "enemy-null-25",
+      "enemy-null-28",
+      "enemy-null-26",
+      "enemy-null-29"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -6794,14 +6794,14 @@
     },
     "enemyFaction": 1,
     "enemyKeys": [
-      "enemy-12",
-      "enemy-13",
-      "enemy-14",
-      "enemy-15",
-      "enemy-16",
-      "enemy-17",
-      "enemy-18",
-      "enemy-19"
+      "enemy-94",
+      "enemy-88",
+      "enemy-95",
+      "enemy-89",
+      "enemy-96",
+      "enemy-97",
+      "enemy-98",
+      "enemy-99"
     ],
     "scriptStatus": "templated-draft"
   },
@@ -6853,14 +6853,14 @@
     },
     "enemyFaction": 2,
     "enemyKeys": [
-      "wildlife-12",
-      "wildlife-13",
-      "wildlife-14",
-      "wildlife-15",
-      "wildlife-16",
-      "wildlife-17",
-      "wildlife-18",
-      "wildlife-19"
+      "wildlife-40",
+      "wildlife-47",
+      "wildlife-41",
+      "wildlife-48",
+      "wildlife-42",
+      "wildlife-49",
+      "wildlife-43",
+      "wildlife-44"
     ],
     "scriptStatus": "templated-draft"
   }

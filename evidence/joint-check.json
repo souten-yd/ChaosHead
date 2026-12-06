@@ -1,0 +1,62 @@
+{
+ "summary": {
+  "units": 500,
+  "unitsWithFindings": 2,
+  "findings": 2,
+  "byKind": {
+   "detached": {
+    "findings": 0,
+    "units": 0
+   },
+   "crack": {
+    "findings": 0,
+    "units": 0
+   },
+   "torn": {
+    "findings": 0,
+    "units": 0
+   },
+   "pivot": {
+    "findings": 0,
+    "units": 0
+   },
+   "mount": {
+    "findings": 0,
+    "units": 0
+   },
+   "sunk": {
+    "findings": 1,
+    "units": 1
+   },
+   "levitate": {
+    "findings": 0,
+    "units": 0
+   },
+   "corpse": {
+    "findings": 1,
+    "units": 1
+   },
+   "clipped": {
+    "findings": 0,
+    "units": 0
+   }
+  },
+  "source": "runtime/joints.json"
+ },
+ "units": {
+  "enemy-abyss-20": [
+   [
+    "sunk",
+    1,
+    -1
+   ]
+  ],
+  "enemy-swarm-03": [
+   [
+    "corpse",
+    30,
+    -1
+   ]
+  ]
+ }
+}

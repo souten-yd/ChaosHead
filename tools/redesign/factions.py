@@ -1,0 +1,43 @@
+"""勢力 12 の配色表と造形の決まり。ID は runtime/factions.json と同じ。"""
+from .px import Pal
+
+# 材質: A=主装甲 B=副装甲（勢力色） F=骨格・関節 M=武器の金属 G=発光 K=部隊章・階級の色 X=勢力固有
+FACTIONS = [
+    dict(id=0, key='human-ally', name='人類・連合機甲軍', side='ally',
+         shape='箱と傾斜装甲。直立。肩が角ばり、頭は小さなバイザー。', mark='黄の山形（シェブロン）', glow='水色',
+         pal=Pal('#0d1622', A='#c4ced3', B='#3f6694', F='#2c3644', M='#66737f', G='#3fdcff', K='#ffc53d')),
+    dict(id=1, key='human-enemy', name='人類・赤黒の叛軍', side='enemy',
+         shape='前傾の猫背。片肩だけ大きい非対称。単眼、排気管と棘。', mark='骨色の斜線', glow='橙赤',
+         pal=Pal('#1a0c10', A='#806a72', B='#cf2d36', F='#2a2027', M='#7a6a70', G='#ff7a2e', K='#eadfca')),
+    dict(id=2, key='wildlife', name='原生生物', side='enemy',
+         shape='曲線だけ。背骨の弧と尾。金属・直線なし。', mark='なし（背の棘の数）', glow='黄緑の発光器',
+         pal=Pal('#1a1420', A='#8f9450', B='#dccba0', F='#5a4058', M='#b8a878', G='#d6f08a', K='#c86a9a')),
+    dict(id=3, key='ally-prism', name='友好文明・光晶', side='ally',
+         shape='三角形だけ。浮いた欠片、脚は針。', mark='三角', glow='水色＋桃の屈折',
+         pal=Pal('#14203a', glow=('G', 'X'), A='#eef6ff', B='#86c8f2', F='#5871a0', M='#b9d6ee', G='#8dfcff', K='#ffffff', X='#f7a8ff')),
+    dict(id=4, key='ally-orbit', name='友好文明・環星', side='ally',
+         shape='黒い球と青銅の環。浮遊。', mark='同心円', glow='琥珀',
+         pal=Pal('#0d0b12', A='#4a4658', B='#c9913f', F='#211f29', M='#8a6a3a', G='#ffc64d', K='#ffe9a8')),
+    dict(id=5, key='ally-verdant', name='友好文明・翠脈', side='ally',
+         shape='象牙の畝のある殻。背に銅の葉の放熱板。', mark='葉', glow='翡翠',
+         pal=Pal('#0c1c18', A='#eadfc2', B='#23877a', F='#14463f', M='#cf7440', G='#74ffa6', K='#cf7440')),
+    dict(id=6, key='hybrid', name='交流技術融合機', side='ally',
+         shape='連合の機体に異星の部品を 1 つだけ載せる。', mark='紫の帯', glow='薄紫',
+         pal=Pal('#120f24', glow=('G', 'X', 'V'), A='#b7bfd2', B='#6b54b8', F='#2b2c44', M='#66737f', G='#cbbaff', K='#ffc53d', X='#8dfcff', O='#c9913f', C='#cf7440', V='#74ffa6')),
+    dict(id=7, key='enemy-iron', name='敵対文明・鉄骸', side='enemy',
+         shape='錆びた箱と鋲。煙突、ドリル、炉の格子。', mark='炉の十字', glow='橙の炉火',
+         pal=Pal('#170c08', A='#96552e', B='#5a443b', F='#2c1e1a', M='#7a6456', G='#ffab26', K='#ffd98a')),
+    dict(id=8, key='enemy-crystal', name='敵対文明・紫晶', side='enemy',
+         shape='上へ尖る結晶の束。細い銀の脚。', mark='菱形', glow='桃紫',
+         pal=Pal('#160a2a', A='#9355dd', B='#d6d0e6', F='#3f2c66', M='#b7aed0', G='#f0b4ff', K='#ffffff')),
+    dict(id=9, key='enemy-abyss', name='敵対文明・深淵', side='enemy',
+         shape='丸い頭と畝。垂れる触手。', mark='光る舷窓の数', glow='青白',
+         pal=Pal('#070b16', A='#51648f', B='#2e3a5c', F='#1a2138', M='#6f83ad', G='#9fe6ff', K='#9fe6ff')),
+    dict(id=10, key='enemy-swarm', name='敵対文明・群針', side='enemy',
+         shape='縞の腹と薄い翅、尻の針。', mark='黄黒の縞の本数', glow='赤い複眼',
+         pal=Pal('#14110a', glow=('G',), A='#ecb824', B='#34323a', F='#1f1d22', M='#8c8a92', G='#ff4436', K='#f3ecc4', X='#f3ecc4')),
+    dict(id=11, key='enemy-null', name='敵対文明・虚環', side='enemy',
+         shape='骨色の三日月が虚ろな核を囲む。胴が無い。', mark='欠けた環', glow='赤紫',
+         pal=Pal('#1c0a20', A='#efe4ea', B='#55305e', F='#2a1630', M='#b9a6b6', G='#ff5ade', K='#ff5ade')),
+]
+BY_KEY = {f['key']: f for f in FACTIONS}

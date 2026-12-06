@@ -1,6 +1,6 @@
 # CoreS3ストーリー導入・実機検証（未検証）
 
-Arduino-ESP323.3.13、QSPI PSRAM、320×240RGB565。通常の `pio run -e cores3` でコンパイル。M5BootLoader入り機器へ、この単独向けビルドを `pio upload` で上書きしない。mainにはランチャー対応の別セッションの作業が入っていないため、本PRの実機導入前には最新ランチャーアプリ契約との統合が必要。今回の作業では機器の書き込み・リセット・操作は行っていない。
+Arduino-ESP323.3.13、QSPI PSRAM、320×240RGB565。通常の `pio run -e cores3` でコンパイル。M5BootLoader入り機器へ、この単独向けビルドを `pio upload` で上書きしない。最新mainのランチャー対応を取り込み済み。`cores3-launcher` のshimと既存の導入手順を維持する。今回の作業では機器の書き込み・リセット・操作は行っていない。
 
 1. `python3 story/build_portraits.py` → `python3 story/build_story.py`。
 2. `python3 tools/make_assets.py /path/to/sd-root`（戦闘と物語の両素材）、または既存SDに `python3 story/install_sd.py /path/to/sd-root`。
