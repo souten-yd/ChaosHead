@@ -1,5 +1,6 @@
 {
   "allSceneCursorPlayback": 632,
+  "wasmLineLengthsMatchSceneData": true,
   "actualPortraitsDecoded": 65,
   "replayDoesNotMutateSave": true,
   "battlePaused": true,
