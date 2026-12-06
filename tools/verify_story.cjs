@@ -23,6 +23,12 @@ if(all.allStagesAuthored){
  await page.locator('[data-story="skip"]').click();
  await page.waitForSelector('#result[open]');
  assert.equal(await page.evaluate(()=>ChaosGame.core.storySeen(798)),1);
+ assert.equal(await page.locator('#resultTitle').innerText(),'最終作戦成功');
+ assert(await page.locator('#nextStage').isDisabled());
+ await page.locator('#backHangar').click();
+ await page.locator('#storyEnding').click();
+ for(let i=0;i<2;i++)await page.locator('[data-story="skip"]').click();
+ assert.equal(await page.evaluate(()=>ChaosGame.story.busy),false);
 }
 assert.deepEqual(errors,[]);const result={allSceneCursorPlayback:all.count,actualPortraitsDecoded:all.portraits,replayDoesNotMutateSave:true,battlePaused:true,inputIsolated:true,openingPersisted:true,corruptSidecarPreserved:true,combatSaveUnchanged:true,browserErrors:errors,finalVictoryToEpilogue:all.allStagesAuthored,fullCampaignAuthorshipComplete:all.allStagesAuthored,portraitAnimationAssetsComplete:false,hardwareTested:false};fs.writeFileSync(root+'/story/evidence/browser.json',JSON.stringify(result,null,2)+'\n');console.log(result);
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
