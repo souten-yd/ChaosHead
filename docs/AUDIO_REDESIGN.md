@@ -358,9 +358,10 @@ v1 と同じ 44 の key を作り直し、ゲームの呼び出しは変えま�
 
 ## 9. 切り替えと試聴
 
-- ゲーム: 既定は v1 のままです。
-  - `game/index.html?audio=v2` で新しい音になります（localStorage に記憶）。`?audio=v1` で戻ります。
-  - 音の ON/OFF の隣の「音: 旧/新」でも切り替えられます。
+- ゲーム: 既定は v2 です（2026-12-07 に利用者が決定）。
+  - `game/index.html?audio=v1` で旧の音に戻ります（localStorage に記憶）。`?audio=v2` で新へ戻ります。
+  - 見出しの「音: 旧/新」でも切り替えられます。
+  - 効果音の既定は手元の合成です。Stable Audio の生成（`sfx_sa/`）は比べる用で、ゲームでは鳴りません。
 - 試聴の頁: `preview/audio-v2.html`。場面ごとに旧／新を並べ、ループの継ぎ目を聞くボタンと声の見本があります。
 - 置き場: `assets/audio/v2/`（manifest.json・bgm・sfx・cues・voice）。v1（assets/audio 直下）は上書きしません。
 - 作り直しの手順:

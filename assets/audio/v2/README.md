@@ -1,9 +1,11 @@
 # CHAOS HEAD 音 v2（作り直し・試聴中）
 
-v1（この上の `assets/audio/`）は上書きしていません。ゲームは既定で v1 のまま鳴ります。v2 にするには次のどちらかを使います。
+v1（この上の `assets/audio/`）は上書きしていません。ゲームは既定で v2 が鳴ります（2026-12-07 に利用者が決定）。旧の v1 に戻すには次のどちらかを使います（選んだ方を覚えます）。
 
-- URL に `?audio=v2` を付ける（`?audio=v1` で戻る）
-- 音の ON/OFF の隣の「音: 旧/新」を押す
+- URL に `?audio=v1` を付ける（`?audio=v2` で新へ）
+- 見出しの「音: 旧/新」を押す
+
+効果音の既定は手元の合成（`sfx/`）です。Stable Audio の `sfx_sa/` は比べる用で、ゲームでは鳴りません。
 
 設計は [docs/AUDIO_REDESIGN.md](../../../docs/AUDIO_REDESIGN.md)、新旧の聞き比べは [preview/audio-v2.html](../../../preview/audio-v2.html) にあります。
 

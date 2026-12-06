@@ -1,8 +1,8 @@
 'use strict';
 /* Presentation, input and audio of the browser game.  Every rule of the battle lives in the
    shared C++ kernel (core.wasm); this file only reads its state and draws it. */
-/* Sound set: v1 (default) or v2. ?audio=v2|v1 chooses and is remembered in localStorage 'chaoshead.audio'; no v2 data = always v1. */
-const AUDIO_ON2=(()=>{if(!AUDIO_V2)return false;try{const q=new URLSearchParams(location.search).get('audio');if(q==='v1'||q==='v2')localStorage.setItem('chaoshead.audio',q);return localStorage.getItem('chaoshead.audio')==='v2'}catch(e){return new URLSearchParams(location.search).get('audio')==='v2'}})();
+/* Sound set: v2 (default) or v1. ?audio=v2|v1 chooses and is remembered in localStorage 'chaoshead.audio'; no v2 data = always v1. */
+const AUDIO_ON2=(()=>{if(!AUDIO_V2)return false;try{const q=new URLSearchParams(location.search).get('audio');if(q==='v1'||q==='v2')localStorage.setItem('chaoshead.audio',q);return localStorage.getItem('chaoshead.audio')!=='v1'}catch(e){return new URLSearchParams(location.search).get('audio')!=='v1'}})();
 const $=id=>document.getElementById(id),R=window.ChaosRenderer,sound=new ChaosAudio(AUDIO_ON2?AUDIO_V2:AUDIO);
 const ATTACKS=['beam','machinegun','sword','ram','special','strongest','finisher'];
 const STATE=['idle','move','attack','hit','death','victory','defeat'];          // AnimState 0..6 of the kernel
