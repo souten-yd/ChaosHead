@@ -75,7 +75,8 @@ class Combat {
   if(t)hurt(*t,damage);else hurtBase(u.side?0:1,damage);if(u.attack!=uint8_t(Attack::Machinegun)||u.hits==1)emit(EventType::Attack,&u);
  }
  // Winners celebrate, losers brace; dying units finish their death clip.
- void finish(){if(done||(ownHp>0&&enemyHp>0))return;if(storyMode&&stage.id==100&&ownHp>0){if(!charonSpawned_)return;for(const auto&u:units)if(alive(u)&&u.catalogIndex==kCharonIndex)return;}done=true;abilityActive=false;for(auto&p:projectiles)p.used=false;won=enemyHp<=0&&ownHp>0;uint8_t winner=won?0:1;
+ void finish(){if(done||(ownHp>0&&enemyHp>0))return;if(ownHp>0&&elapsed<holdWinMs){enemyHp=1;return;}  // holdWinMs: その時までは勝ちで閉じない（20 分デモの尺。既定 0 で本編は変わらない）
+if(storyMode&&stage.id==100&&ownHp>0){if(!charonSpawned_)return;for(const auto&u:units)if(alive(u)&&u.catalogIndex==kCharonIndex)return;}done=true;abilityActive=false;for(auto&p:projectiles)p.used=false;won=enemyHp<=0&&ownHp>0;uint8_t winner=won?0:1;
   if(won&&storyMode&&stage.id!=100)for(auto&u:units)if(alive(u)&&u.catalogIndex==kCharonIndex){u.target={};u.animation.restart(AnimState::Retreat);emit(EventType::Retreat,&u);}
   for(auto&u:units)if(alive(u)){u.target={};u.animation.restart(u.side==winner?AnimState::Victory:AnimState::Defeat);}emit(won?EventType::Victory:EventType::Defeat);}
  size_t sideCount(uint8_t side)const{size_t n=0;for(const auto&u:units)if(u.used&&u.side==side&&!u.boss)n++;return n;}
@@ -116,14 +117,14 @@ class Combat {
 public:
  SaveData settings=defaultSave();StageConfig stage=kStages[0];Fighter units[kUnitCapacity]{};Particle particles[kParticleCapacity]{};Projectile projectiles[kProjectileCapacity]{};
  int energy=180,incomeLevel=0,salvage=0;uint32_t elapsed=0,deckCooldown[kDeckSize]{},abilityCooldown=0,shieldMs=0,droppedEvents=0;
- float ownHp=1000,ownMaxHp=1000,enemyHp=1000;bool done=false,won=false,autoMode=false,abilityActive=false,storyMode=false;BaseAbility ability=BaseAbility::Artillery;float abilityTarget=1120;
+ float ownHp=1000,ownMaxHp=1000,enemyHp=1000;uint32_t holdWinMs=0;bool done=false,won=false,autoMode=false,abilityActive=false,storyMode=false;BaseAbility ability=BaseAbility::Artillery;float abilityTarget=1120;
  DeployError lastDeployError=DeployError::None;BattleStats stats{};
  Fighter*resolve(UnitHandle h){if(h.index<0||h.index>=int(kUnitCapacity))return nullptr;auto&v=units[h.index];return alive(v)&&v.generation==h.generation?&v:nullptr;}
  const Fighter*resolve(UnitHandle h)const{return const_cast<Combat*>(this)->resolve(h);}
  bool start(const SaveData&s,const StageConfig&config,uint32_t seed=1){
   if(!validDeck(s)||!validStage(config))return false;
   settings=s;stage=config;rng_=seed?seed:1;for(auto&u:units)u=Fighter{};for(auto&p:particles)p=Particle{};for(auto&p:projectiles)p=Projectile{};for(auto&v:deckCooldown)v=0;
-  energy=180;incomeLevel=salvage=0;elapsed=spawnClock_=incomeClock_=autoClock_=0;ownMaxHp=1000+s.baseLevel*300+clampi(s.legacyUpgrades[3],0,50)*180.f;ownHp=ownMaxHp;enemyHp=config.baseHp;done=won=abilityActive=autoMode=false;bossSpawned_=rewardClaimed_=charonSpawned_=false;storyMode=false;eventHead_=eventTail_=0;abilityCooldown=shieldMs=droppedEvents=0;abilityElapsed_=0;lastDeployError=DeployError::None;stats=BattleStats{};return true;
+  energy=180;incomeLevel=salvage=0;elapsed=spawnClock_=incomeClock_=autoClock_=0;ownMaxHp=1000+s.baseLevel*300+clampi(s.legacyUpgrades[3],0,50)*180.f;ownHp=ownMaxHp;enemyHp=config.baseHp;done=won=abilityActive=autoMode=false;holdWinMs=0;bossSpawned_=rewardClaimed_=charonSpawned_=false;storyMode=false;eventHead_=eventTail_=0;abilityCooldown=shieldMs=droppedEvents=0;abilityElapsed_=0;lastDeployError=DeployError::None;stats=BattleStats{};return true;
  }
  bool spawn(uint16_t key,bool boss=false){int n=key==kCharonKey?(storyMode?int(kCharonIndex):-1):unitIndex(key);if(n<0)return false;const auto&d=combatUnit(n);if(!boss&&sideCount(d.side)>=kSideLimit)return false;
   for(size_t i=0;i<kUnitCapacity;i++){auto&u=units[i];if(u.used)continue;u=Fighter{};u.used=true;generation_[i]=uint16_t(generation_[i]+1?generation_[i]+1:1);u.generation=generation_[i];u.catalogIndex=n;u.side=d.side;u.boss=boss;u.x=key==kCharonKey&&stage.id==100?1150.f:d.side?1055.f:145.f;u.attack=key==kCharonKey?uint8_t(Attack::Strongest):boss?uint8_t(Attack::Finisher):d.attack;

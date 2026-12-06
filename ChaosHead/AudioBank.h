@@ -80,10 +80,10 @@ public:
  void track(const char*path){ensureBegun();if(!path||!*path){running=false;pendingPath_[0]=0;M5.Speaker.stop(0);return;}if(running&&!strcmp(path,currentPath_))return;snprintf(pendingPath_,sizeof pendingPath_,"%s",path);pendingSince_=0;running=true;M5.Speaker.stop(0);}
  void bossTrack(const char*path){snprintf(bossPath_,sizeof bossPath_,"%s",path?path:"");}
  // 台詞の声: 行ごとに SD から読む（1 行分だけ・前の前の行の分を捨てる）。鳴っている声は切る
- bool voice(const char*path){ensureBegun();M5.Speaker.stop(4);if(!path)return false;voiceSlot_^=1;auto&c=voice_[voiceSlot_];free(c.pcm);c=Clip{};uint32_t t=millis();bool ok=readClip(path,c,1024*1024);voiceLoadMs=millis()-t;if(!ok){voiceErrors++;return false;}voices++;return M5.Speaker.playRaw(c.pcm,c.samples,16000,false,1,4,true);}
+ bool voice(const char*path){ensureBegun();M5.Speaker.stop(4);if(!path)return false;{CardLease lease;if(!SD.exists(path)){voiceMissing++;return false;}}voiceSlot_^=1;auto&c=voice_[voiceSlot_];free(c.pcm);c=Clip{};uint32_t t=millis();bool ok=readClip(path,c,1024*1024);voiceLoadMs=millis()-t;if(!ok){voiceErrors++;return false;}voices++;return M5.Speaker.playRaw(c.pcm,c.samples,16000,false,1,4,true);}
  void silenceVoice(){M5.Speaker.stop(4);}
  bool voicePlaying(){return begun_&&M5.Speaker.isPlaying(4);}
- uint32_t voices=0,voiceErrors=0,voiceLoadMs=0;
+ uint32_t voices=0,voiceErrors=0,voiceMissing=0,voiceLoadMs=0;
  void play(const char*name,bool important=false){
   int id=chaos::soundId(name);
 #ifdef CHAOS_DEMO

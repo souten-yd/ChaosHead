@@ -22,11 +22,12 @@ public:
  void finaleDone(){if(phase_==Phase::Finale)phase_=Phase::End;}
  void menu(){phase_=Phase::Menu;}
 };
-// 戦闘の尺: 大型機は bossAtMs（戦闘の経過、会話の間は進まない）までに出し、endAtMs で作戦を勝ちで閉じる。
-// 敵の基地の耐久を下げるだけ（大型機の出現と勝ちの判定は Combat の通常の処理）。
+// 尺をそろえる（会話の間は進まない戦闘の経過で）: bossAtMs までは大型機を出さず、そこで出す。holdMs までは勝ちで閉じず、endAtMs で必ず閉じる。
+// 敵の基地の耐久の上下を抑えるだけで、大型機の出現と勝ちの判定は通常の処理（Combat）。holdMs までは Combat の holdWinMs で勝ちの判定を待たせ、基地の耐久は大型機の線の半分より下げない（1 コマで 1000 近く減ることがある）
 inline void pace(Combat&b,const Step&s){
- if(b.done)return;
- if(b.stage.bossPercent&&b.elapsed>=s.bossAtMs){float threshold=float(b.stage.baseHp)*b.stage.bossPercent/100.f;if(b.enemyHp>threshold)b.enemyHp=threshold;}
+ if(b.done)return;const float base=float(b.stage.baseHp),threshold=b.stage.bossPercent?base*b.stage.bossPercent/100.f:base;
+ if(b.stage.bossPercent){if(b.elapsed<s.bossAtMs){if(b.enemyHp<threshold+base*.1f)b.enemyHp=threshold+base*.1f;}else if(b.enemyHp>threshold)b.enemyHp=threshold;}
+ b.holdWinMs=s.holdMs;if(b.elapsed<s.holdMs&&b.enemyHp<threshold*.5f)b.enemyHp=threshold*.5f;
  if(b.elapsed>=s.endAtMs)b.enemyHp=0;
 }
 // 台詞の声（無ければ nullptr。声の無い行は今までどおり文字だけ）

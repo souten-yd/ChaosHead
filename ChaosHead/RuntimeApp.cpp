@@ -112,7 +112,8 @@ void titleTouch(int x,int y){
 }
 #ifdef CHAOS_DEMO
 // デモの流れ（決まりは runtime/Demo.h）。保存は一切しない（setup で rehearsal と hold）
-void demoVoice(int scene,int line){const auto*v=scene>=0?chaos::demo::voice(uint16_t(scene),uint16_t(line)):nullptr;if(v)audio.voice(v->path);else audio.silenceVoice();}
+// 声は表（DemoData.h）に無くても決まった名前（/ChaosHead/demo/voice/<場面>_<行>.wav）が SD にあれば鳴らす（声は後から SD に足せる。ファームの入れ直しは要らない）
+void demoVoice(int scene,int line){if(scene<0){audio.silenceVoice();return;}const auto*v=chaos::demo::voice(uint16_t(scene),uint16_t(line));char path[64];if(!v)snprintf(path,sizeof path,"/ChaosHead/demo/voice/%d_%d.wav",scene,line);audio.voice(v?v->path:path);}
 bool demoVoiceBusy(){return audio.voicePlaying();}
 void openDemoMenu(){storyPlayer.clear();chapterCard.active=false;if(voyage.active())voyage.cancel();audio.stop();storage.images.clear();renderer.flushRle();demoRun.menu();demoScreen.reset();screen=Screen::Demo;audio.track(chaos::demo::kTitleBgm);}
 // 作戦: いつも章の扉から（3.5 秒かタップ）→ 航行 → 会話と戦闘（尺は demo::pace）→ 章の終わり → 次の作戦
@@ -391,8 +392,8 @@ void handleCommand(char*line){
   if(n>=2&&!strcmp(arg[1],"start")){demoStart(uint8_t(num(2,0)));Serial.println("OK demo start");return;}
   if(n>=2&&!strcmp(arg[1],"menu")){openDemoMenu();Serial.println("OK demo menu");return;}
   if(n>=2&&!strcmp(arg[1],"end")){if(screen==Screen::Battle&&!battle.done){battle.enemyHp=0;Serial.println("OK battle closed");}else Serial.println("ERR not in battle");return;}
-  Serial.printf("{\"phase\":%u,\"step\":%u,\"stage\":%u,\"screen\":\"%s\",\"scene\":%d,\"line\":%d,\"auto\":%d,\"voices\":%lu,\"voice_errors\":%lu,\"voice_load_ms\":%lu,\"voice_playing\":%d,\"sfx_kib\":%u,\"audio_gaps\":%lu,\"audio_gaps_total\":%lu,\"audio_errors\":%lu,\"battle_ms\":%lu,\"boss\":%d,\"done\":%d,\"won\":%d,\"psram_free\":%u,\"psram_largest\":%u,\"minutes\":%.1f}\n",
-   unsigned(demoRun.phase()),unsigned(demoRun.step()),unsigned(demoRun.current().stage),screenName(),storyPlayer.sceneId(),storyPlayer.lineIndex(),storyPlayer.autoMode()?1:0,(unsigned long)audio.voices,(unsigned long)audio.voiceErrors,(unsigned long)audio.voiceLoadMs,audio.voicePlaying()?1:0,unsigned(audio.demoSfxBytes/1024),(unsigned long)audio.queueGaps,(unsigned long)audio.gapsTotal,(unsigned long)audio.readErrors,(unsigned long)battle.elapsed,battle.stats.bossKills>0||false,battle.done?1:0,battle.won?1:0,unsigned(heap_caps_get_free_size(MALLOC_CAP_SPIRAM)),unsigned(heap_caps_get_largest_free_block(MALLOC_CAP_SPIRAM)),demoStartedMs?(millis()-demoStartedMs)/60000.f:0.f);
+  Serial.printf("{\"phase\":%u,\"step\":%u,\"stage\":%u,\"screen\":\"%s\",\"scene\":%d,\"line\":%d,\"auto\":%d,\"voices\":%lu,\"voice_errors\":%lu,\"voice_missing\":%lu,\"voice_load_ms\":%lu,\"voice_playing\":%d,\"sfx_kib\":%u,\"audio_gaps\":%lu,\"audio_gaps_total\":%lu,\"audio_errors\":%lu,\"battle_ms\":%lu,\"boss\":%d,\"done\":%d,\"won\":%d,\"psram_free\":%u,\"psram_largest\":%u,\"minutes\":%.1f}\n",
+   unsigned(demoRun.phase()),unsigned(demoRun.step()),unsigned(demoRun.current().stage),screenName(),storyPlayer.sceneId(),storyPlayer.lineIndex(),storyPlayer.autoMode()?1:0,(unsigned long)audio.voices,(unsigned long)audio.voiceErrors,(unsigned long)audio.voiceMissing,(unsigned long)audio.voiceLoadMs,audio.voicePlaying()?1:0,unsigned(audio.demoSfxBytes/1024),(unsigned long)audio.queueGaps,(unsigned long)audio.gapsTotal,(unsigned long)audio.readErrors,(unsigned long)battle.elapsed,battle.stats.bossKills>0||false,battle.done?1:0,battle.won?1:0,unsigned(heap_caps_get_free_size(MALLOC_CAP_SPIRAM)),unsigned(heap_caps_get_largest_free_block(MALLOC_CAP_SPIRAM)),demoStartedMs?(millis()-demoStartedMs)/60000.f:0.f);
 #else
   Serial.println("ERR not a demo build");
 #endif

@@ -95,8 +95,9 @@
   {
    "stage": 10,
    "fortress": 0,
-   "bossAtMs": 22000,
-   "endAtMs": 55000,
+   "bossAtMs": 30000,
+   "holdMs": 65000,
+   "endAtMs": 85000,
    "title": "灰梟、起動",
    "scenes": {
     "before": [
@@ -191,8 +192,9 @@
   {
    "stage": 20,
    "fortress": 1,
-   "bossAtMs": 22000,
-   "endAtMs": 55000,
+   "bossAtMs": 30000,
+   "holdMs": 65000,
+   "endAtMs": 85000,
    "title": "鉄と血の停戦",
    "scenes": {
     "before": [
@@ -301,8 +303,9 @@
   {
    "stage": 30,
    "fortress": 2,
-   "bossAtMs": 22000,
-   "endAtMs": 55000,
+   "bossAtMs": 30000,
+   "holdMs": 65000,
+   "endAtMs": 85000,
    "title": "森は侵略していなかった",
    "scenes": {
     "before": [
@@ -411,8 +414,9 @@
   {
    "stage": 40,
    "fortress": 3,
-   "bossAtMs": 22000,
-   "endAtMs": 55000,
+   "bossAtMs": 30000,
+   "holdMs": 65000,
+   "endAtMs": 85000,
    "title": "帰還命令は誰のために",
    "scenes": {
     "before": [
@@ -512,8 +516,9 @@
   {
    "stage": 50,
    "fortress": 4,
-   "bossAtMs": 22000,
-   "endAtMs": 55000,
+   "bossAtMs": 30000,
+   "holdMs": 65000,
+   "endAtMs": 85000,
    "title": "灯を返す港",
    "scenes": {
     "before": [
@@ -607,8 +612,9 @@
   {
    "stage": 60,
    "fortress": 5,
-   "bossAtMs": 22000,
-   "endAtMs": 55000,
+   "bossAtMs": 30000,
+   "holdMs": 65000,
+   "endAtMs": 85000,
    "title": "選び直せる記録",
    "scenes": {
     "before": [
@@ -711,8 +717,9 @@
   {
    "stage": 70,
    "fortress": 6,
-   "bossAtMs": 22000,
-   "endAtMs": 55000,
+   "bossAtMs": 30000,
+   "holdMs": 65000,
+   "endAtMs": 85000,
    "title": "中央のない一呼吸",
    "scenes": {
     "before": [

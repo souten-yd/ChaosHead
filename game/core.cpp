@@ -52,7 +52,7 @@ int storyMetric(int field){switch(field){case 0:return dialogue.active();case 1:
 void demoBegin(int from){demoRun.begin(uint8_t(from<0?0:from));}void demoMenu(){demoRun.menu();}
 int demoPhase(){return int(demoRun.phase());}int demoStep(){return demoRun.step();}int demoStepCount(){return demo::kStepCount;}
 void demoTitleCallDone(){demoRun.titleCallDone();}void demoPrologueDone(){demoRun.prologueDone();}void demoStepDone(){demoRun.stepDone();}void demoFinaleDone(){demoRun.finaleDone();}
-int demoStepInfo(int field,int index){const auto&s=demo::steps[index>=0&&index<demo::kStepCount?index:demoRun.step()];switch(field){case 0:return s.stage;case 1:return s.fortress;case 2:return int(s.bossAtMs);case 3:return int(s.endAtMs);default:return 0;}}
+int demoStepInfo(int field,int index){const auto&s=demo::steps[index>=0&&index<demo::kStepCount?index:demoRun.step()];switch(field){case 0:return s.stage;case 1:return s.fortress;case 2:return int(s.bossAtMs);case 3:return int(s.endAtMs);case 4:return int(s.holdMs);default:return 0;}}
 // 文字列を共有の置き場へ写してその番地を返す。kind: 0 タイトルコール曲 1 タイトル曲 2 序章曲 3 終幕曲 4 作戦の曲 5 作戦の大型機の曲 6 作戦の題 7 声の path（a=場面 id, b=行）
 uint32_t demoString(int kind,int a,int b){const char*src="";switch(kind){case 0:src=demo::kTitleCallBgm;break;case 1:src=demo::kTitleBgm;break;case 2:src=demo::kPrologueBgm;break;case 3:src=demo::kFinaleBgm;break;
   case 4:src=demo::steps[a>=0&&a<demo::kStepCount?a:0].bgm;break;case 5:src=demo::steps[a>=0&&a<demo::kStepCount?a:0].boss;break;case 6:src=demo::steps[a>=0&&a<demo::kStepCount?a:0].title;break;

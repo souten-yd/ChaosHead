@@ -23,11 +23,12 @@ int main(){
  SaveData saved=defaultSave();saved.baseLevel=4;saved.fortressLevels[saved.fortress]=4;for(int i=0;i<10;i++){saved.armor[i]=saved.weaponLevel[i]=saved.frame[i]=3;saved.deck[i]=demo::deck[i];saved.weapon[i]=255;}sealSave(saved);
  bool factions[12]{};for(int i=0;i<10;i++){int n=unitIndex(demo::deck[i]);assert(n>=0&&!kUnits[n].side);factions[kUnits[n].faction]=true;}
  for(int i=0;i<demo::kStepCount;i++){const auto&s=demo::steps[i];assert(story::released(s.stage)&&story::closesChapter(s.stage));assert(story::find((s.stage-1)*8+0)&&story::find((s.stage-1)*8+4));
-  assert(s.bossAtMs<s.endAtMs);
+  assert(s.bossAtMs<s.holdMs&&s.holdMs<=s.endAtMs);
   // 戦闘の尺: 会話の間は進まない経過時間で、bossAtMs の後に大型機が出て、endAtMs で勝ちで閉じる
   Combat c;assert(c.start(saved,kStages[s.stage-1],uint32_t(7+i)));c.autoMode=true;c.energy=9999;bool boss=false;uint32_t bossAt=0;
   while(!c.done&&c.elapsed<s.endAtMs+5000){demo::pace(c,s);c.update(33);Event e;while(c.popEvent(e))if(e.type==EventType::Boss&&!boss){boss=true;bossAt=c.elapsed;}}
-  assert(c.done&&c.won);assert(!kStages[s.stage-1].bossPercent||(boss&&bossAt<=s.bossAtMs+1000));
+  if(!(c.done&&c.won&&c.elapsed>=s.holdMs))fprintf(stderr,"FAIL step %d done %d won %d elapsed %u own %.0f enemy %.0f\n",i,c.done,c.won,unsigned(c.elapsed),c.ownHp,c.enemyHp);
+  assert(c.done&&c.won&&c.elapsed>=s.holdMs);assert(!kStages[s.stage-1].bossPercent||(boss&&bossAt>=s.bossAtMs&&bossAt<=s.bossAtMs+1000));
   printf("step %d stage %u faction %u boss %d at %u ms, closed at %u ms\n",i,unsigned(s.stage),unsigned(kStages[s.stage-1].faction),boss,unsigned(bossAt),unsigned(c.elapsed));
   factions[kStages[s.stage-1].faction]=true;}
  int covered=0;for(bool f:factions)covered+=f;assert(covered==12);  // 味方 5（デッキ）＋敵 7（作戦）＝ 12 勢力

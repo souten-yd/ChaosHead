@@ -3,19 +3,19 @@
 #include <stdint.h>
 namespace chaos { namespace demo {
 struct Voice {uint16_t scene;uint8_t line;const char*path;uint32_t bytes;uint16_t ms;};
-struct Step {uint16_t stage;uint8_t fortress;const char*bgm;const char*boss;uint32_t bossAtMs,endAtMs;const char*title;};
+struct Step {uint16_t stage;uint8_t fortress;const char*bgm;const char*boss;uint32_t bossAtMs,holdMs,endAtMs;const char*title;};
 inline const Voice voices[]={{65535,255,nullptr,0,0},
 {800,0,"/ChaosHead/demo/voice/800_0.wav",95036,11730},
 {800,1,"/ChaosHead/demo/voice/800_1.wav",115260,14210},
 };
 inline const Step steps[]={
-{10,0,"/ChaosHead/demo/bgm/hangar.wav","/ChaosHead/demo/bgm/hangar.wav",22000,55000,"灰梟、起動"},
-{20,1,"/ChaosHead/demo/bgm/hangar.wav","/ChaosHead/demo/bgm/hangar.wav",22000,55000,"鉄と血の停戦"},
-{30,2,"/ChaosHead/demo/bgm/hangar.wav","/ChaosHead/demo/bgm/hangar.wav",22000,55000,"森は侵略していなかった"},
-{40,3,"/ChaosHead/demo/bgm/hangar.wav","/ChaosHead/demo/bgm/hangar.wav",22000,55000,"帰還命令は誰のために"},
-{50,4,"/ChaosHead/demo/bgm/hangar.wav","/ChaosHead/demo/bgm/hangar.wav",22000,55000,"灯を返す港"},
-{60,5,"/ChaosHead/demo/bgm/hangar.wav","/ChaosHead/demo/bgm/hangar.wav",22000,55000,"選び直せる記録"},
-{70,6,"/ChaosHead/demo/bgm/hangar.wav","/ChaosHead/demo/bgm/hangar.wav",22000,55000,"中央のない一呼吸"},
+{10,0,"/ChaosHead/demo/bgm/hangar.wav","/ChaosHead/demo/bgm/hangar.wav",30000,65000,85000,"灰梟、起動"},
+{20,1,"/ChaosHead/demo/bgm/hangar.wav","/ChaosHead/demo/bgm/hangar.wav",30000,65000,85000,"鉄と血の停戦"},
+{30,2,"/ChaosHead/demo/bgm/hangar.wav","/ChaosHead/demo/bgm/hangar.wav",30000,65000,85000,"森は侵略していなかった"},
+{40,3,"/ChaosHead/demo/bgm/hangar.wav","/ChaosHead/demo/bgm/hangar.wav",30000,65000,85000,"帰還命令は誰のために"},
+{50,4,"/ChaosHead/demo/bgm/hangar.wav","/ChaosHead/demo/bgm/hangar.wav",30000,65000,85000,"灯を返す港"},
+{60,5,"/ChaosHead/demo/bgm/hangar.wav","/ChaosHead/demo/bgm/hangar.wav",30000,65000,85000,"選び直せる記録"},
+{70,6,"/ChaosHead/demo/bgm/hangar.wav","/ChaosHead/demo/bgm/hangar.wav",30000,65000,85000,"中央のない一呼吸"},
 };
 constexpr uint8_t kStepCount=7;
 inline const char*const kTitleCallBgm="/ChaosHead/demo/bgm/title_call.wav";

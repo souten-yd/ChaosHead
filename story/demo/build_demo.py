@@ -219,12 +219,12 @@ def main():
     steps = []
     for st in script['steps']:
         s = stages[st['stage']]
-        steps.append('{%d,%d,%s,%s,%d,%d,%s},' % (st['stage'], st['fortress'], cstr(bgm(*BATTLE.get(s['bgmFaction'], []), 'hangar')),
-                                                   cstr(bgm(BOSS.get(s['bgmFaction']), *BATTLE.get(s['bgmFaction'], []), 'hangar')), st['bossAtMs'], st['endAtMs'], cstr(st['title'])))
+        steps.append('{%d,%d,%s,%s,%d,%d,%d,%s},' % (st['stage'], st['fortress'], cstr(bgm(*BATTLE.get(s['bgmFaction'], []), 'hangar')),
+                                                   cstr(bgm(BOSS.get(s['bgmFaction']), *BATTLE.get(s['bgmFaction'], []), 'hangar')), st['bossAtMs'], st['holdMs'], st['endAtMs'], cstr(st['title'])))
     tc = script.get('titleCall') or {}
     d = [gen, '#pragma once', '#include <stdint.h>', 'namespace chaos { namespace demo {',
          'struct Voice {uint16_t scene;uint8_t line;const char*path;uint32_t bytes;uint16_t ms;};',
-         'struct Step {uint16_t stage;uint8_t fortress;const char*bgm;const char*boss;uint32_t bossAtMs,endAtMs;const char*title;};',
+         'struct Step {uint16_t stage;uint8_t fortress;const char*bgm;const char*boss;uint32_t bossAtMs,holdMs,endAtMs;const char*title;};',
          'inline const Voice voices[]={{65535,255,nullptr,0,0},']
     d += ['{%d,%d,%s,%d,%d},' % (sid, i, cstr(p), b, ms) for sid, i, p, b, ms in voices]
     d += ['};', 'inline const Step steps[]={'] + steps + ['};', f'constexpr uint8_t kStepCount={len(steps)};',
