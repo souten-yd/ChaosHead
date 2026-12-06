@@ -3,9 +3,9 @@
   "targetPerCategory": 50,
   "actualByCategory": {
     "machines": 9,
-    "wildlife": 6,
+    "wildlife": 9,
     "fortress": 9,
-    "hybrid": 6,
+    "hybrid": 9,
     "midboss": 8,
     "boss": 7
   },
@@ -949,6 +949,132 @@
       "source": "source/boss-industrial.png",
       "sourceRect": [
         1426,
+        0,
+        2172,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "wildlife-dunekeel",
+      "name": "デューンキール",
+      "faction": "wildlife",
+      "role": "砂地を横切る原生生物",
+      "silhouette": "伏せた舟底のような甲殻、砂を押す大きな後足と低い頭",
+      "motionPlan": "後足を左右交互に大きく開き、胴を砂の上で滑らせる。停止時に腹を砂へ沈める",
+      "category": "wildlife",
+      "path": "sprites/wildlife-dunekeel.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "ac3ec4c07804f916396c4ea930bf3635b0f8b3ee86060029389667ddd0b513af",
+      "source": "source/wildlife-ecology.png",
+      "sourceRect": [
+        0,
+        0,
+        706,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "wildlife-reedpouch",
+      "name": "リードパウチ",
+      "faction": "wildlife",
+      "role": "浅瀬の水位に合わせて呼び鳴く生物",
+      "silhouette": "太い一対の後脚と、喉に下がる紫色の気嚢",
+      "motionPlan": "着地後に喉の気嚢を膨らませる。水が深い時は脚を畳み短い跳躍で渡る",
+      "category": "wildlife",
+      "path": "sprites/wildlife-reedpouch.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "55c446e0a056c8a847411fe0339b24df4e530a6732b25a84eaad9a54ce5eff9b",
+      "source": "source/wildlife-ecology.png",
+      "sourceRect": [
+        705,
+        0,
+        1376,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "wildlife-echoweaver",
+      "name": "エコーウィーバー",
+      "faction": "wildlife",
+      "role": "洞窟の反響をたどる細身の生物",
+      "silhouette": "白い折れ曲がった脊柱、多対の膜状のひだ、左右に張った耳",
+      "motionPlan": "体の波を頭側から伝えて滑る。ひだを狭めて低い裂け目を抜け、耳を左右別に動かす",
+      "category": "wildlife",
+      "path": "sprites/wildlife-echoweaver.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "d2b58f0e5fe219382e534ddf781017f984d440c1797a4a2ed3d92771e6041f66",
+      "source": "source/wildlife-ecology.png",
+      "sourceRect": [
+        1346,
+        0,
+        2172,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "hybrid-seamserpent",
+      "name": "シーム・サーペント",
+      "faction": "hybrid",
+      "role": "空間の狭い坑道の救助・保線",
+      "silhouette": "鋼の背骨に沿って長く曲がる胴と柔らかい腹びれ",
+      "motionPlan": "蛇行に沿って背の支持節が追従し、支点をずらしながら曲がるときに腹びれを開く",
+      "category": "hybrid",
+      "path": "sprites/hybrid-seamserpent.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "a04970cc058f1e364237d8cefac43b4c2f0f9491d1f1f7a664528470ada1331a",
+      "source": "source/hybrid-adaptation.png",
+      "sourceRect": [
+        0,
+        0,
+        735,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "hybrid-archesporter",
+      "name": "アーチ・ポーター",
+      "faction": "hybrid",
+      "role": "長い脚で浅い水路をまたぐ荷役",
+      "silhouette": "高い中空荷台、細長い四脚、脚の力を補う筒状腱",
+      "motionPlan": "脚を一本ずつ上げながら荷台を水平に保つ。停留時は脚を折って荷台を下げる",
+      "category": "hybrid",
+      "path": "sprites/hybrid-archesporter.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "66b93dc01caa11b3d52b875782705ba3e30b7fae59c924af6b5626efe406dfe7",
+      "source": "source/hybrid-adaptation.png",
+      "sourceRect": [
+        735,
+        0,
+        1455,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "abyss-ambernettle",
+      "name": "アンバー・ネトル",
+      "faction": "enemy-abyss",
+      "role": "濁水での観測を続ける漂泳生物",
+      "silhouette": "白い陶質の弧と琥珀色の分節胴、その後ろに流れる糸状ひれ",
+      "motionPlan": "ひれを前後に波打たせて移動し、小さい補助翼を別々に傾けて流れに逆らう",
+      "category": "hybrid",
+      "path": "sprites/abyss-ambernettle.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "fc23bb95d8e9b4c376a88cee675410a6b1fbe67fdf1b3497a539abf0ebe78c46",
+      "source": "source/hybrid-adaptation.png",
+      "sourceRect": [
+        1455,
         0,
         2172,
         724
