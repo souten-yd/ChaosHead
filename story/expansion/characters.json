@@ -1,0 +1,7 @@
+[
+ {"id":"f3_5","faction":3,"factionKey":"ally-prism","name":"エリダ","role":"港湾調停官","species":"光晶生命","age":"成熟後期","past":"薄暮港の入港制限をめぐる争議で、燃料番と航路番の両方を経験した。","purpose":"救難艇向けの着艇枠を平時から分けておく。","speech":"相手の条件を復唱してから、自分の提案を短く述べる。","portraitCell":0},
+ {"id":"f3_6","faction":3,"factionKey":"ally-prism","name":"バルク","role":"光学機関士","species":"光晶生命","age":"成熟期","past":"高温炉を降りた後、補修工房で異種の冷却器を扱い始めた。","purpose":"観測機器を現地で修理できる部品構成に改める。","speech":"計器の比喩が多い。故障の話になると早口。","portraitCell":1},
+ {"id":"f3_7","faction":3,"factionKey":"ally-prism","name":"ティセ","role":"地表偵察員","species":"光晶生命","age":"若齢成体","past":"崩落した測量坑から一人で戻り、その時の傷を研磨せずに残している。","purpose":"人員が徒歩で帰れる経路を測って隊に渡す。","speech":"発見と推測を区別して短く報告する。","portraitCell":2},
+ {"id":"f3_8","faction":3,"factionKey":"ally-prism","name":"オルネ","role":"共鳴医","species":"光晶生命","age":"老成期","past":"冷却事故で自身の共鳴核にひびが入り、異種の治療班と共同で回復した。","purpose":"患者自身が治療の中断を伝えられる診察手順を普及させる。","speech":"行動を始める前に、患者へ何をするか告げる。","portraitCell":3},
+ {"id":"f3_9","faction":3,"factionKey":"ally-prism","name":"ナセル","role":"星図測量士","species":"光晶生命","age":"成熟期","past":"透過計が示さない航路を、小型艇の乗員の証言から復元した。","purpose":"目撃地点と不確実な観測点を残せる航路図を作る。","speech":"質問に座標で返し、後から目印を付け足す。","portraitCell":4}
+]

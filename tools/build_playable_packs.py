@@ -35,7 +35,7 @@ for name in ('chaoshead-browser-game.zip','chaoshead-cores3-sd.zip'):
 
 # A review/development art pack retains actual source art and only produced states.
 with zipfile.ZipFile(dist/'chaoshead-story-portraits.zip','w',zipfile.ZIP_DEFLATED) as z:
- for folder in ('art','portraits','boss','navigation','docs','evidence'):
+ for folder in ('art','portraits','boss','navigation','docs','evidence','expansion'):
   for p in sorted((ROOT/'story'/folder).rglob('*')):
    if p.is_file() and not p.is_relative_to(ROOT/'story/art/cg'):z.write(p,p.relative_to(ROOT))
  for name in ('README.md','PROGRESS.md','characters.json','campaign.json','scenes.json','portrait_manifest.json','portrait_availability.json','charon_manifest.json','build_charon.py','build_portraits.py','build_story.py','install_sd.py','index.html','bundle.js','dialogue_ui.js','portrait_runtime.js'):

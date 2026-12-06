@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "targetNewCharacters": 65,
+  "actualBasePortraits": 5,
+  "records": [
+    {
+      "id": "f3_5",
+      "path": "portraits/f3_5/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 45709,
+      "sha256": "f4816a4379d8c25b4451399ad42558ac5eb9b39ab16a6f0870a64cb590ce25c9",
+      "crc32": 1194352903,
+      "source": "source/ally-prism.png",
+      "sourceRect": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    {
+      "id": "f3_5",
+      "path": "portraits/f3_5/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "e90b3b3d8f1938b8ba7d221910f185985b34e122947d4da7c2b4f28e68fb1355",
+      "crc32": 2262283655,
+      "source": "source/ally-prism.png",
+      "sourceRect": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    {
+      "id": "f3_6",
+      "path": "portraits/f3_6/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 40458,
+      "sha256": "e21b65f3899d995a8e7e6cc1c1be51e35d412a32b27629801ad654cbf941470f",
+      "crc32": 4288043961,
+      "source": "source/ally-prism.png",
+      "sourceRect": [
+        512,
+        0,
+        1024,
+        512
+      ]
+    },
+    {
+      "id": "f3_6",
+      "path": "portraits/f3_6/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "bc89936bfdb851aa588cf15862966db7ff9621f97922b9034595ddf43e25ea2d",
+      "crc32": 1097652165,
+      "source": "source/ally-prism.png",
+      "sourceRect": [
+        512,
+        0,
+        1024,
+        512
+      ]
+    },
+    {
+      "id": "f3_7",
+      "path": "portraits/f3_7/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 37193,
+      "sha256": "cf3c79a9ef8be0640265074b555ea7f27f29a53e9fbbe9825059fe844efa1a20",
+      "crc32": 4047015462,
+      "source": "source/ally-prism.png",
+      "sourceRect": [
+        1024,
+        0,
+        1536,
+        512
+      ]
+    },
+    {
+      "id": "f3_7",
+      "path": "portraits/f3_7/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "db23f91822ea2116cf1a7e3e2460a6ee4cc74ca7e25b5683764b7d73a0fd20cf",
+      "crc32": 2148807157,
+      "source": "source/ally-prism.png",
+      "sourceRect": [
+        1024,
+        0,
+        1536,
+        512
+      ]
+    },
+    {
+      "id": "f3_8",
+      "path": "portraits/f3_8/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 45212,
+      "sha256": "57273e80dd4ce0db5565462bde49a298750a77464902adb5b9bbc78b1f63ec37",
+      "crc32": 234416812,
+      "source": "source/ally-prism.png",
+      "sourceRect": [
+        0,
+        512,
+        512,
+        1024
+      ]
+    },
+    {
+      "id": "f3_8",
+      "path": "portraits/f3_8/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "c1e088f3496b5abb0629f1a92f5dcfbd2d5818c8213093626a9408edb9397b08",
+      "crc32": 1587563313,
+      "source": "source/ally-prism.png",
+      "sourceRect": [
+        0,
+        512,
+        512,
+        1024
+      ]
+    },
+    {
+      "id": "f3_9",
+      "path": "portraits/f3_9/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 45838,
+      "sha256": "d9b7e9f8bc94b39c43fc57aab5fb96caeffde16a710a5b914ba7dc478a86e1ca",
+      "crc32": 3929246643,
+      "source": "source/ally-prism.png",
+      "sourceRect": [
+        512,
+        512,
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "f3_9",
+      "path": "portraits/f3_9/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "4440957eacdc1f15231d5d30d4d3b890075b05e75a9e4de9cd36397445fca71e",
+      "crc32": 2995744425,
+      "source": "source/ally-prism.png",
+      "sourceRect": [
+        512,
+        512,
+        1024,
+        1024
+      ]
+    }
+  ]
+}

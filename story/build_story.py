@@ -57,6 +57,15 @@ for key in ['interstellar','shuttle']:
  path=S/'navigation/sprites'/f'{key}.png'
  if path.exists():nav_images[key]='data:image/png;base64,'+base64.b64encode(path.read_bytes()).decode()
 data=dict(navigation=navigation,navImages=nav_images,charon='data:image/png;base64,'+charon if charon else None,portraitStates=portrait_states,cgs=cgs,wasm=base64.b64encode((ROOT/'game/core.wasm').read_bytes()).decode(),version=1,title='CHAOS HEAD — ASHEN HORIZON',characters=chars,campaign=campaign,scenes=scenes,portraits=art,artworkStatus='Base portraits only; animation layers pending',scriptStatus='All 100 stages authored; editorial review pending' if all(stage.get('scriptStatus')=='authored-unreviewed' for stage in campaign) else 'Mixed authored and templated draft; see each stage status')
+expansion=S/'expansion'
+expansion_manifest=expansion/'manifest.json'
+if expansion_manifest.is_file():
+ records=json.loads(expansion_manifest.read_text())['records']
+ expansion_art={record['id']:'data:image/png;base64,'+base64.b64encode((expansion/record['path']).read_bytes()).decode()
+                for record in records if record['format']=='rgba-png'}
+ data['expansionCharacters']=[dict(character,portraitImage=expansion_art[character['id']])
+                              for character in json.loads((expansion/'characters.json').read_text())
+                              if character['id'] in expansion_art]
 (S/'bundle.js').write_text('window.ChaosStoryData='+json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+';\n')
 print(f'{len(scenes)} scenes compiled; {len(art)} actual base portraits; draft status retained')
 
