@@ -2,11 +2,11 @@
   "version": 2,
   "targetPerCategory": 50,
   "actualByCategory": {
-    "machines": 6,
+    "machines": 9,
     "wildlife": 6,
     "fortress": 6,
     "hybrid": 6,
-    "midboss": 5,
+    "midboss": 8,
     "boss": 4
   },
   "records": [
@@ -697,6 +697,132 @@
       "source": "source/hybrid-terrain.png",
       "sourceRect": [
         1490,
+        0,
+        2172,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "human-switchspan",
+      "name": "スイッチスパン",
+      "faction": "human-ally",
+      "role": "地上班の渡橋支援",
+      "silhouette": "低い橙色の履帯車と、前に伸びる折り畳み甲板",
+      "motionPlan": "運搬中は甲板を畳み、停止後に支脚を出して左右の梁を揃えて伸ばす",
+      "category": "machines",
+      "path": "sprites/human-switchspan.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "65c373cf8d063732a17c30e52d58bfd6c1614dac0d3cf7a8428514b03c106e0a",
+      "source": "source/machines-logistics.png",
+      "sourceRect": [
+        0,
+        0,
+        946,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "crystal-plumbtriad",
+      "name": "プラム・トライアド",
+      "faction": "enemy-crystal",
+      "role": "断層と地表圧の測量",
+      "silhouette": "三本の細い脚で支える細長い結晶筐体と三角の測定レンズ",
+      "motionPlan": "三脚で荷重を移し、測定時はレンズを上下させる。斜面では片脚だけ伸ばす",
+      "category": "machines",
+      "path": "sprites/crystal-plumbtriad.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "b5a09c9e83e1a676178123881505184270f0b856434c5aa4949694b4b7e4cc2d",
+      "source": "source/machines-logistics.png",
+      "sourceRect": [
+        946,
+        0,
+        1371,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "orbit-hoistkite",
+      "name": "ホイスト・カイト",
+      "faction": "ally-orbit",
+      "role": "小口貨物の揚陸",
+      "silhouette": "左右の推進筒、短い操縦区画、腹下の吊り荷",
+      "motionPlan": "推進筒を傾けて前進、停留時に下の架台を下ろし、荷が揺れた方向と逆に姿勢を戻す",
+      "category": "machines",
+      "path": "sprites/orbit-hoistkite.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "95d5c8bfe3ab59cc99d23938b3248f37b64531810b610472770d9e1da3763719",
+      "source": "source/machines-logistics.png",
+      "sourceRect": [
+        1371,
+        0,
+        2172,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "abyss-skateguard",
+      "name": "スケート・ガード",
+      "faction": "enemy-abyss",
+      "role": "中ボス・浅海の圧力管路防衛",
+      "silhouette": "薄いエイの外套と平たい耐圧そり",
+      "motionPlan": "そりを伏せて外套の波で横移動、向きを変える際に片側の膜を畳む",
+      "category": "midboss",
+      "path": "sprites/abyss-skateguard.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "db809c022ff7402f8cec94e950eb2f214733753c2b29351b31e96b5ab41962a2",
+      "source": "source/midboss-guard.png",
+      "sourceRect": [
+        0,
+        0,
+        770,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "crystal-crescentkeeper",
+      "name": "クレセント・キーパー",
+      "faction": "enemy-crystal",
+      "role": "中ボス・坑道の外縁防衛",
+      "silhouette": "肩から前を覆う大きな半月形の結晶板と四脚",
+      "motionPlan": "前脚を踏ん張り半月板を傾けて防御。板を戻してから首を持ち上げる",
+      "category": "midboss",
+      "path": "sprites/crystal-crescentkeeper.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "fa1bac18f55a64da65fc644ef389739ecaa0bcee0e1ed1e0ab23e37609746282",
+      "source": "source/midboss-guard.png",
+      "sourceRect": [
+        770,
+        0,
+        1600,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "human-wheelbailiff",
+      "name": "ホイール・ベイリフ",
+      "faction": "human-enemy",
+      "role": "中ボス・装甲輸送の隊列護衛",
+      "silhouette": "巨大な単輪の上に偏った操縦席と大型把持腕",
+      "motionPlan": "単輪を切り返し短距離を加速、把持腕を伸ばす前に補助脚を出して反動を受ける",
+      "category": "midboss",
+      "path": "sprites/human-wheelbailiff.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "1f4c36da1e3c6a09ec40c2c5b5ffd2ddff9493d7b8111220cd74799d98564fea",
+      "source": "source/midboss-guard.png",
+      "sourceRect": [
+        1600,
         0,
         2172,
         724

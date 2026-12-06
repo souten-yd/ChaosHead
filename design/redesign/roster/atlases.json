@@ -243,5 +243,31 @@
       1490,
       2172
     ]
+  },
+  "machines-logistics": {
+    "category": "machines",
+    "size": [
+      2172,
+      724
+    ],
+    "edges": [
+      0,
+      946,
+      1371,
+      2172
+    ]
+  },
+  "midboss-guard": {
+    "category": "midboss",
+    "size": [
+      2172,
+      724
+    ],
+    "edges": [
+      0,
+      770,
+      1600,
+      2172
+    ]
   }
 }
