@@ -25,6 +25,8 @@ KNOTS = {
 }
 
 
+# Stage 1 is the tutorial and must be won by the autopilot with any one-slot change of the starting deck (tests/runtime_core_test.cpp).
+STAGE_OVERRIDES = {1: {'spawnEveryMs': 4000, 'baseHp': 600, 'reward': 100}}
 TIER_EXPONENT = 0.6  # < 1: the line-up tier climbs fast early and flattens
 
 
@@ -109,6 +111,8 @@ def main():
         if n in params:  # measured calibration replaces the curve for the two pressure knobs
             s['spawnEveryMs'] = int(params[n]['spawnEveryMs'])
             s['baseHp'] = int(params[n]['baseHp'])
+    for s in data['stages']:
+        s.update(STAGE_OVERRIDES.get(s['id'], {}))
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
     print('stages.json rewritten')
 

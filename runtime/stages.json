@@ -19,10 +19,10 @@
       "fortressLevel": 0,
       "background": 0,
       "bgmFaction": "human-enemy",
-      "spawnEveryMs": 2850,
+      "spawnEveryMs": 4000,
       "income": 16,
-      "baseHp": 751,
-      "reward": 60
+      "baseHp": 600,
+      "reward": 100
     },
     {
       "id": 2,
@@ -42,9 +42,9 @@
       "fortressLevel": 0,
       "background": 1,
       "bgmFaction": "wildlife",
-      "spawnEveryMs": 2045,
+      "spawnEveryMs": 1778,
       "income": 16,
-      "baseHp": 945,
+      "baseHp": 1027,
       "reward": 61
     },
     {
@@ -65,9 +65,9 @@
       "fortressLevel": 0,
       "background": 2,
       "bgmFaction": "enemy-iron",
-      "spawnEveryMs": 2757,
+      "spawnEveryMs": 2430,
       "income": 16,
-      "baseHp": 814,
+      "baseHp": 878,
       "reward": 62
     },
     {
@@ -88,9 +88,9 @@
       "fortressLevel": 0,
       "background": 3,
       "bgmFaction": "enemy-crystal",
-      "spawnEveryMs": 2947,
+      "spawnEveryMs": 2431,
       "income": 16,
-      "baseHp": 805,
+      "baseHp": 903,
       "reward": 64
     },
     {
@@ -111,9 +111,9 @@
       "fortressLevel": 0,
       "background": 0,
       "bgmFaction": "enemy-abyss",
-      "spawnEveryMs": 2685,
+      "spawnEveryMs": 2414,
       "income": 16,
-      "baseHp": 875,
+      "baseHp": 932,
       "reward": 65
     },
     {
@@ -134,9 +134,9 @@
       "fortressLevel": 0,
       "background": 1,
       "bgmFaction": "enemy-swarm",
-      "spawnEveryMs": 2563,
+      "spawnEveryMs": 2274,
       "income": 16,
-      "baseHp": 924,
+      "baseHp": 993,
       "reward": 66
     },
     {
@@ -157,9 +157,9 @@
       "fortressLevel": 0,
       "background": 2,
       "bgmFaction": "enemy-null",
-      "spawnEveryMs": 1547,
+      "spawnEveryMs": 1778,
       "income": 16,
-      "baseHp": 1284,
+      "baseHp": 1180,
       "reward": 67
     },
     {
@@ -180,9 +180,9 @@
       "fortressLevel": 0,
       "background": 3,
       "bgmFaction": "human-enemy",
-      "spawnEveryMs": 1486,
+      "spawnEveryMs": 1964,
       "income": 16,
-      "baseHp": 1348,
+      "baseHp": 1141,
       "reward": 68
     },
     {
@@ -203,9 +203,9 @@
       "fortressLevel": 0,
       "background": 0,
       "bgmFaction": "wildlife",
-      "spawnEveryMs": 1217,
+      "spawnEveryMs": 1938,
       "income": 16,
-      "baseHp": 1556,
+      "baseHp": 1177,
       "reward": 70
     },
     {
@@ -226,9 +226,9 @@
       "fortressLevel": 0,
       "background": 1,
       "bgmFaction": "enemy-iron",
-      "spawnEveryMs": 2481,
+      "spawnEveryMs": 1566,
       "income": 16,
-      "baseHp": 1039,
+      "baseHp": 1370,
       "reward": 71
     },
     {
@@ -249,9 +249,9 @@
       "fortressLevel": 0,
       "background": 2,
       "bgmFaction": "enemy-crystal",
-      "spawnEveryMs": 1024,
+      "spawnEveryMs": 1455,
       "income": 16,
-      "baseHp": 1808,
+      "baseHp": 1463,
       "reward": 72
     },
     {
@@ -272,9 +272,9 @@
       "fortressLevel": 0,
       "background": 3,
       "bgmFaction": "enemy-abyss",
-      "spawnEveryMs": 997,
+      "spawnEveryMs": 1300,
       "income": 16,
-      "baseHp": 1878,
+      "baseHp": 1601,
       "reward": 73
     },
     {
@@ -295,9 +295,9 @@
       "fortressLevel": 0,
       "background": 0,
       "bgmFaction": "enemy-swarm",
-      "spawnEveryMs": 1207,
+      "spawnEveryMs": 1343,
       "income": 16,
-      "baseHp": 1709,
+      "baseHp": 1603,
       "reward": 75
     },
     {
@@ -318,9 +318,9 @@
       "fortressLevel": 0,
       "background": 1,
       "bgmFaction": "enemy-null",
-      "spawnEveryMs": 901,
+      "spawnEveryMs": 1108,
       "income": 17,
-      "baseHp": 2079,
+      "baseHp": 1837,
       "reward": 76
     },
     {
@@ -341,9 +341,9 @@
       "fortressLevel": 0,
       "background": 2,
       "bgmFaction": "human-enemy",
-      "spawnEveryMs": 1085,
+      "spawnEveryMs": 1151,
       "income": 17,
-      "baseHp": 1898,
+      "baseHp": 1830,
       "reward": 77
     },
     {
@@ -364,9 +364,9 @@
       "fortressLevel": 0,
       "background": 3,
       "bgmFaction": "wildlife",
-      "spawnEveryMs": 1472,
+      "spawnEveryMs": 1414,
       "income": 17,
-      "baseHp": 1611,
+      "baseHp": 1650,
       "reward": 78
     },
     {
@@ -387,9 +387,9 @@
       "fortressLevel": 0,
       "background": 0,
       "bgmFaction": "enemy-iron",
-      "spawnEveryMs": 1214,
+      "spawnEveryMs": 1279,
       "income": 17,
-      "baseHp": 1843,
+      "baseHp": 1785,
       "reward": 79
     },
     {
@@ -410,9 +410,9 @@
       "fortressLevel": 0,
       "background": 1,
       "bgmFaction": "enemy-crystal",
-      "spawnEveryMs": 870,
+      "spawnEveryMs": 1157,
       "income": 17,
-      "baseHp": 2291,
+      "baseHp": 1930,
       "reward": 81
     },
     {
@@ -433,9 +433,9 @@
       "fortressLevel": 0,
       "background": 2,
       "bgmFaction": "enemy-abyss",
-      "spawnEveryMs": 929,
+      "spawnEveryMs": 1236,
       "income": 17,
-      "baseHp": 2241,
+      "baseHp": 1888,
       "reward": 82
     },
     {
@@ -456,9 +456,9 @@
       "fortressLevel": 0,
       "background": 3,
       "bgmFaction": "enemy-swarm",
-      "spawnEveryMs": 916,
+      "spawnEveryMs": 1171,
       "income": 17,
-      "baseHp": 2299,
+      "baseHp": 1984,
       "reward": 83
     },
     {
@@ -479,9 +479,9 @@
       "fortressLevel": 1,
       "background": 0,
       "bgmFaction": "enemy-null",
-      "spawnEveryMs": 1011,
+      "spawnEveryMs": 1447,
       "income": 17,
-      "baseHp": 2203,
+      "baseHp": 1777,
       "reward": 84
     },
     {
@@ -502,9 +502,9 @@
       "fortressLevel": 1,
       "background": 1,
       "bgmFaction": "human-enemy",
-      "spawnEveryMs": 1209,
+      "spawnEveryMs": 1576,
       "income": 17,
-      "baseHp": 2012,
+      "baseHp": 1715,
       "reward": 85
     },
     {
@@ -525,9 +525,9 @@
       "fortressLevel": 1,
       "background": 2,
       "bgmFaction": "wildlife",
-      "spawnEveryMs": 1370,
+      "spawnEveryMs": 1740,
       "income": 17,
-      "baseHp": 1896,
+      "baseHp": 1642,
       "reward": 87
     },
     {
@@ -548,9 +548,9 @@
       "fortressLevel": 1,
       "background": 3,
       "bgmFaction": "enemy-iron",
-      "spawnEveryMs": 1342,
+      "spawnEveryMs": 1704,
       "income": 17,
-      "baseHp": 1948,
+      "baseHp": 1689,
       "reward": 88
     },
     {
@@ -571,9 +571,9 @@
       "fortressLevel": 1,
       "background": 0,
       "bgmFaction": "enemy-crystal",
-      "spawnEveryMs": 1288,
+      "spawnEveryMs": 1614,
       "income": 17,
-      "baseHp": 2027,
+      "baseHp": 1771,
       "reward": 89
     },
     {
@@ -594,9 +594,9 @@
       "fortressLevel": 1,
       "background": 1,
       "bgmFaction": "enemy-abyss",
-      "spawnEveryMs": 1306,
+      "spawnEveryMs": 1749,
       "income": 17,
-      "baseHp": 2058,
+      "baseHp": 1727,
       "reward": 90
     },
     {
@@ -617,9 +617,9 @@
       "fortressLevel": 1,
       "background": 2,
       "bgmFaction": "enemy-swarm",
-      "spawnEveryMs": 1387,
+      "spawnEveryMs": 1762,
       "income": 17,
-      "baseHp": 2031,
+      "baseHp": 1760,
       "reward": 92
     },
     {
@@ -640,9 +640,9 @@
       "fortressLevel": 1,
       "background": 3,
       "bgmFaction": "enemy-null",
-      "spawnEveryMs": 1199,
+      "spawnEveryMs": 1504,
       "income": 17,
-      "baseHp": 2267,
+      "baseHp": 1979,
       "reward": 93
     },
     {
@@ -663,9 +663,9 @@
       "fortressLevel": 1,
       "background": 0,
       "bgmFaction": "human-enemy",
-      "spawnEveryMs": 1380,
+      "spawnEveryMs": 1505,
       "income": 17,
-      "baseHp": 2129,
+      "baseHp": 2021,
       "reward": 94
     },
     {
@@ -686,9 +686,9 @@
       "fortressLevel": 1,
       "background": 1,
       "bgmFaction": "wildlife",
-      "spawnEveryMs": 1363,
+      "spawnEveryMs": 1609,
       "income": 17,
-      "baseHp": 2191,
+      "baseHp": 1984,
       "reward": 95
     },
     {
@@ -709,9 +709,9 @@
       "fortressLevel": 1,
       "background": 2,
       "bgmFaction": "enemy-iron",
-      "spawnEveryMs": 1496,
+      "spawnEveryMs": 1814,
       "income": 17,
-      "baseHp": 2114,
+      "baseHp": 1883,
       "reward": 96
     },
     {
@@ -732,9 +732,9 @@
       "fortressLevel": 1,
       "background": 3,
       "bgmFaction": "enemy-crystal",
-      "spawnEveryMs": 1178,
+      "spawnEveryMs": 1506,
       "income": 17,
-      "baseHp": 2488,
+      "baseHp": 2147,
       "reward": 98
     },
     {
@@ -755,9 +755,9 @@
       "fortressLevel": 1,
       "background": 0,
       "bgmFaction": "enemy-abyss",
-      "spawnEveryMs": 1401,
+      "spawnEveryMs": 1804,
       "income": 17,
-      "baseHp": 2286,
+      "baseHp": 1965,
       "reward": 99
     },
     {
@@ -778,9 +778,9 @@
       "fortressLevel": 1,
       "background": 1,
       "bgmFaction": "enemy-swarm",
-      "spawnEveryMs": 1429,
+      "spawnEveryMs": 1902,
       "income": 17,
-      "baseHp": 2301,
+      "baseHp": 1938,
       "reward": 100
     },
     {
@@ -801,9 +801,9 @@
       "fortressLevel": 1,
       "background": 2,
       "bgmFaction": "enemy-null",
-      "spawnEveryMs": 1320,
+      "spawnEveryMs": 1712,
       "income": 17,
-      "baseHp": 2458,
+      "baseHp": 2104,
       "reward": 101
     },
     {
@@ -824,9 +824,9 @@
       "fortressLevel": 1,
       "background": 3,
       "bgmFaction": "human-enemy",
-      "spawnEveryMs": 1366,
+      "spawnEveryMs": 1489,
       "income": 17,
-      "baseHp": 2452,
+      "baseHp": 2328,
       "reward": 102
     },
     {
@@ -847,9 +847,9 @@
       "fortressLevel": 1,
       "background": 0,
       "bgmFaction": "wildlife",
-      "spawnEveryMs": 1412,
+      "spawnEveryMs": 1724,
       "income": 17,
-      "baseHp": 2445,
+      "baseHp": 2169,
       "reward": 104
     },
     {
@@ -870,9 +870,9 @@
       "fortressLevel": 1,
       "background": 1,
       "bgmFaction": "enemy-iron",
-      "spawnEveryMs": 1571,
+      "spawnEveryMs": 1854,
       "income": 17,
-      "baseHp": 2331,
+      "baseHp": 2111,
       "reward": 105
     },
     {
@@ -893,9 +893,9 @@
       "fortressLevel": 1,
       "background": 2,
       "bgmFaction": "enemy-crystal",
-      "spawnEveryMs": 1305,
+      "spawnEveryMs": 1451,
       "income": 18,
-      "baseHp": 2650,
+      "baseHp": 2486,
       "reward": 106
     },
     {
@@ -916,9 +916,9 @@
       "fortressLevel": 1,
       "background": 3,
       "bgmFaction": "enemy-abyss",
-      "spawnEveryMs": 1349,
+      "spawnEveryMs": 1561,
       "income": 18,
-      "baseHp": 2639,
+      "baseHp": 2417,
       "reward": 107
     },
     {
@@ -939,9 +939,9 @@
       "fortressLevel": 2,
       "background": 0,
       "bgmFaction": "enemy-swarm",
-      "spawnEveryMs": 1957,
+      "spawnEveryMs": 2078,
       "income": 18,
-      "baseHp": 2144,
+      "baseHp": 2068,
       "reward": 108
     },
     {
@@ -962,9 +962,9 @@
       "fortressLevel": 2,
       "background": 1,
       "bgmFaction": "enemy-null",
-      "spawnEveryMs": 1760,
+      "spawnEveryMs": 1657,
       "income": 18,
-      "baseHp": 2319,
+      "baseHp": 2404,
       "reward": 110
     },
     {
@@ -985,9 +985,9 @@
       "fortressLevel": 2,
       "background": 2,
       "bgmFaction": "human-enemy",
-      "spawnEveryMs": 1680,
+      "spawnEveryMs": 1572,
       "income": 18,
-      "baseHp": 2420,
+      "baseHp": 2518,
       "reward": 111
     },
     {
@@ -1008,9 +1008,9 @@
       "fortressLevel": 2,
       "background": 3,
       "bgmFaction": "wildlife",
-      "spawnEveryMs": 1856,
+      "spawnEveryMs": 1880,
       "income": 18,
-      "baseHp": 2312,
+      "baseHp": 2294,
       "reward": 112
     },
     {
@@ -1031,9 +1031,9 @@
       "fortressLevel": 2,
       "background": 0,
       "bgmFaction": "enemy-iron",
-      "spawnEveryMs": 2281,
+      "spawnEveryMs": 2133,
       "income": 18,
-      "baseHp": 2073,
+      "baseHp": 2157,
       "reward": 113
     },
     {
@@ -1054,9 +1054,9 @@
       "fortressLevel": 2,
       "background": 1,
       "bgmFaction": "enemy-crystal",
-      "spawnEveryMs": 1819,
+      "spawnEveryMs": 1736,
       "income": 18,
-      "baseHp": 2406,
+      "baseHp": 2474,
       "reward": 115
     },
     {
@@ -1077,9 +1077,9 @@
       "fortressLevel": 2,
       "background": 2,
       "bgmFaction": "enemy-abyss",
-      "spawnEveryMs": 1819,
+      "spawnEveryMs": 1736,
       "income": 18,
-      "baseHp": 2438,
+      "baseHp": 2507,
       "reward": 116
     },
     {
@@ -1100,9 +1100,9 @@
       "fortressLevel": 2,
       "background": 3,
       "bgmFaction": "enemy-swarm",
-      "spawnEveryMs": 2176,
+      "spawnEveryMs": 2076,
       "income": 18,
-      "baseHp": 2218,
+      "baseHp": 2281,
       "reward": 117
     },
     {
@@ -1123,9 +1123,9 @@
       "fortressLevel": 2,
       "background": 0,
       "bgmFaction": "enemy-null",
-      "spawnEveryMs": 1818,
+      "spawnEveryMs": 1701,
       "income": 18,
-      "baseHp": 2502,
+      "baseHp": 2604,
       "reward": 118
     },
     {
@@ -1146,9 +1146,9 @@
       "fortressLevel": 2,
       "background": 1,
       "bgmFaction": "human-enemy",
-      "spawnEveryMs": 1956,
+      "spawnEveryMs": 1842,
       "income": 18,
-      "baseHp": 2425,
+      "baseHp": 2514,
       "reward": 119
     },
     {
@@ -1192,9 +1192,9 @@
       "fortressLevel": 2,
       "background": 3,
       "bgmFaction": "enemy-iron",
-      "spawnEveryMs": 2548,
+      "spawnEveryMs": 2481,
       "income": 18,
-      "baseHp": 2141,
+      "baseHp": 2175,
       "reward": 122
     },
     {
@@ -1215,9 +1215,9 @@
       "fortressLevel": 2,
       "background": 0,
       "bgmFaction": "enemy-crystal",
-      "spawnEveryMs": 2201,
+      "spawnEveryMs": 2143,
       "income": 18,
-      "baseHp": 2376,
+      "baseHp": 2415,
       "reward": 123
     },
     {
@@ -1238,9 +1238,9 @@
       "fortressLevel": 2,
       "background": 1,
       "bgmFaction": "enemy-abyss",
-      "spawnEveryMs": 2186,
+      "spawnEveryMs": 2156,
       "income": 18,
-      "baseHp": 2425,
+      "baseHp": 2445,
       "reward": 124
     },
     {
@@ -1261,9 +1261,9 @@
       "fortressLevel": 2,
       "background": 2,
       "bgmFaction": "enemy-swarm",
-      "spawnEveryMs": 2596,
+      "spawnEveryMs": 2461,
       "income": 18,
-      "baseHp": 2222,
+      "baseHp": 2293,
       "reward": 125
     },
     {
@@ -1284,9 +1284,9 @@
       "fortressLevel": 2,
       "background": 3,
       "bgmFaction": "enemy-null",
-      "spawnEveryMs": 2002,
+      "spawnEveryMs": 1989,
       "income": 18,
-      "baseHp": 2635,
+      "baseHp": 2646,
       "reward": 127
     },
     {
@@ -1307,9 +1307,9 @@
       "fortressLevel": 2,
       "background": 0,
       "bgmFaction": "human-enemy",
-      "spawnEveryMs": 1974,
+      "spawnEveryMs": 1935,
       "income": 18,
-      "baseHp": 2697,
+      "baseHp": 2729,
       "reward": 128
     },
     {
@@ -1330,9 +1330,9 @@
       "fortressLevel": 2,
       "background": 1,
       "bgmFaction": "wildlife",
-      "spawnEveryMs": 2194,
+      "spawnEveryMs": 1934,
       "income": 18,
-      "baseHp": 2568,
+      "baseHp": 2770,
       "reward": 129
     },
     {
@@ -1353,9 +1353,9 @@
       "fortressLevel": 2,
       "background": 2,
       "bgmFaction": "enemy-iron",
-      "spawnEveryMs": 2624,
+      "spawnEveryMs": 2538,
       "income": 18,
-      "baseHp": 2339,
+      "baseHp": 2387,
       "reward": 130
     },
     {
@@ -1376,9 +1376,9 @@
       "fortressLevel": 2,
       "background": 3,
       "bgmFaction": "enemy-crystal",
-      "spawnEveryMs": 2342,
+      "spawnEveryMs": 2265,
       "income": 18,
-      "baseHp": 2539,
+      "baseHp": 2590,
       "reward": 132
     },
     {
@@ -1399,9 +1399,9 @@
       "fortressLevel": 3,
       "background": 0,
       "bgmFaction": "enemy-abyss",
-      "spawnEveryMs": 2762,
+      "spawnEveryMs": 2672,
       "income": 18,
-      "baseHp": 2330,
+      "baseHp": 2377,
       "reward": 133
     },
     {
@@ -1422,9 +1422,9 @@
       "fortressLevel": 3,
       "background": 1,
       "bgmFaction": "enemy-swarm",
-      "spawnEveryMs": 3131,
+      "spawnEveryMs": 2910,
       "income": 18,
-      "baseHp": 2189,
+      "baseHp": 2288,
       "reward": 134
     },
     {
@@ -1445,9 +1445,9 @@
       "fortressLevel": 3,
       "background": 2,
       "bgmFaction": "enemy-null",
-      "spawnEveryMs": 2513,
+      "spawnEveryMs": 2495,
       "income": 19,
-      "baseHp": 2530,
+      "baseHp": 2540,
       "reward": 135
     },
     {
@@ -1468,9 +1468,9 @@
       "fortressLevel": 3,
       "background": 3,
       "bgmFaction": "human-enemy",
-      "spawnEveryMs": 3339,
+      "spawnEveryMs": 3230,
       "income": 19,
-      "baseHp": 2159,
+      "baseHp": 2202,
       "reward": 136
     },
     {
@@ -1491,9 +1491,9 @@
       "fortressLevel": 3,
       "background": 0,
       "bgmFaction": "wildlife",
-      "spawnEveryMs": 2792,
+      "spawnEveryMs": 2940,
       "income": 19,
-      "baseHp": 2433,
+      "baseHp": 2359,
       "reward": 138
     },
     {
@@ -1514,9 +1514,9 @@
       "fortressLevel": 3,
       "background": 1,
       "bgmFaction": "enemy-iron",
-      "spawnEveryMs": 3561,
+      "spawnEveryMs": 3244,
       "income": 19,
-      "baseHp": 2128,
+      "baseHp": 2249,
       "reward": 139
     },
     {
@@ -1537,9 +1537,9 @@
       "fortressLevel": 3,
       "background": 2,
       "bgmFaction": "enemy-crystal",
-      "spawnEveryMs": 2973,
+      "spawnEveryMs": 2838,
       "income": 19,
-      "baseHp": 2398,
+      "baseHp": 2465,
       "reward": 140
     },
     {
@@ -1560,9 +1560,9 @@
       "fortressLevel": 3,
       "background": 3,
       "bgmFaction": "enemy-abyss",
-      "spawnEveryMs": 3089,
+      "spawnEveryMs": 2910,
       "income": 19,
-      "baseHp": 2369,
+      "baseHp": 2456,
       "reward": 141
     },
     {
@@ -1583,9 +1583,9 @@
       "fortressLevel": 3,
       "background": 0,
       "bgmFaction": "enemy-swarm",
-      "spawnEveryMs": 3275,
+      "spawnEveryMs": 3024,
       "income": 19,
-      "baseHp": 2312,
+      "baseHp": 2425,
       "reward": 142
     },
     {
@@ -1606,9 +1606,9 @@
       "fortressLevel": 3,
       "background": 1,
       "bgmFaction": "enemy-null",
-      "spawnEveryMs": 2941,
+      "spawnEveryMs": 2662,
       "income": 19,
-      "baseHp": 2492,
+      "baseHp": 2646,
       "reward": 144
     },
     {
@@ -1629,9 +1629,9 @@
       "fortressLevel": 3,
       "background": 2,
       "bgmFaction": "human-enemy",
-      "spawnEveryMs": 3656,
+      "spawnEveryMs": 3376,
       "income": 19,
-      "baseHp": 2209,
+      "baseHp": 2317,
       "reward": 145
     },
     {
@@ -1652,9 +1652,9 @@
       "fortressLevel": 3,
       "background": 3,
       "bgmFaction": "wildlife",
-      "spawnEveryMs": 2893,
+      "spawnEveryMs": 2817,
       "income": 19,
-      "baseHp": 2568,
+      "baseHp": 2610,
       "reward": 146
     },
     {
@@ -1675,9 +1675,9 @@
       "fortressLevel": 3,
       "background": 0,
       "bgmFaction": "enemy-iron",
-      "spawnEveryMs": 3388,
+      "spawnEveryMs": 3212,
       "income": 19,
-      "baseHp": 2358,
+      "baseHp": 2435,
       "reward": 147
     },
     {
@@ -1698,9 +1698,9 @@
       "fortressLevel": 3,
       "background": 1,
       "bgmFaction": "enemy-crystal",
-      "spawnEveryMs": 3294,
+      "spawnEveryMs": 2903,
       "income": 19,
-      "baseHp": 2422,
+      "baseHp": 2612,
       "reward": 148
     },
     {
@@ -1721,9 +1721,9 @@
       "fortressLevel": 3,
       "background": 2,
       "bgmFaction": "enemy-abyss",
-      "spawnEveryMs": 3706,
+      "spawnEveryMs": 3288,
       "income": 19,
-      "baseHp": 2277,
+      "baseHp": 2446,
       "reward": 150
     },
     {
@@ -1744,9 +1744,9 @@
       "fortressLevel": 3,
       "background": 3,
       "bgmFaction": "enemy-swarm",
-      "spawnEveryMs": 3935,
+      "spawnEveryMs": 3289,
       "income": 19,
-      "baseHp": 2229,
+      "baseHp": 2483,
       "reward": 151
     },
     {
@@ -1767,9 +1767,9 @@
       "fortressLevel": 3,
       "background": 0,
       "bgmFaction": "enemy-null",
-      "spawnEveryMs": 3540,
+      "spawnEveryMs": 3038,
       "income": 19,
-      "baseHp": 2411,
+      "baseHp": 2642,
       "reward": 152
     },
     {
@@ -1790,9 +1790,9 @@
       "fortressLevel": 3,
       "background": 1,
       "bgmFaction": "human-enemy",
-      "spawnEveryMs": 4180,
+      "spawnEveryMs": 3733,
       "income": 19,
-      "baseHp": 2213,
+      "baseHp": 2368,
       "reward": 153
     },
     {
@@ -1813,9 +1813,9 @@
       "fortressLevel": 3,
       "background": 2,
       "bgmFaction": "wildlife",
-      "spawnEveryMs": 3684,
+      "spawnEveryMs": 3588,
       "income": 19,
-      "baseHp": 2420,
+      "baseHp": 2459,
       "reward": 155
     },
     {
@@ -1836,9 +1836,9 @@
       "fortressLevel": 3,
       "background": 3,
       "bgmFaction": "enemy-iron",
-      "spawnEveryMs": 3809,
+      "spawnEveryMs": 3518,
       "income": 19,
-      "baseHp": 2404,
+      "baseHp": 2521,
       "reward": 156
     },
     {
@@ -1859,9 +1859,9 @@
       "fortressLevel": 4,
       "background": 0,
       "bgmFaction": "enemy-crystal",
-      "spawnEveryMs": 3541,
+      "spawnEveryMs": 3205,
       "income": 19,
-      "baseHp": 2544,
+      "baseHp": 2701,
       "reward": 157
     },
     {
@@ -1882,9 +1882,9 @@
       "fortressLevel": 4,
       "background": 1,
       "bgmFaction": "enemy-abyss",
-      "spawnEveryMs": 3760,
+      "spawnEveryMs": 3565,
       "income": 19,
-      "baseHp": 2487,
+      "baseHp": 2567,
       "reward": 158
     },
     {
@@ -1905,9 +1905,9 @@
       "fortressLevel": 4,
       "background": 2,
       "bgmFaction": "enemy-swarm",
-      "spawnEveryMs": 3939,
+      "spawnEveryMs": 3381,
       "income": 19,
-      "baseHp": 2448,
+      "baseHp": 2683,
       "reward": 159
     },
     {
@@ -1928,9 +1928,9 @@
       "fortressLevel": 4,
       "background": 3,
       "bgmFaction": "enemy-null",
-      "spawnEveryMs": 3686,
+      "spawnEveryMs": 3206,
       "income": 19,
-      "baseHp": 2579,
+      "baseHp": 2804,
       "reward": 161
     },
     {
@@ -1951,9 +1951,9 @@
       "fortressLevel": 4,
       "background": 0,
       "bgmFaction": "human-enemy",
-      "spawnEveryMs": 4294,
+      "spawnEveryMs": 3810,
       "income": 19,
-      "baseHp": 2382,
+      "baseHp": 2560,
       "reward": 162
     },
     {
@@ -1974,9 +1974,9 @@
       "fortressLevel": 4,
       "background": 1,
       "bgmFaction": "wildlife",
-      "spawnEveryMs": 3785,
+      "spawnEveryMs": 3938,
       "income": 19,
-      "baseHp": 2600,
+      "baseHp": 2538,
       "reward": 163
     },
     {
@@ -1997,9 +1997,9 @@
       "fortressLevel": 4,
       "background": 2,
       "bgmFaction": "enemy-iron",
-      "spawnEveryMs": 4044,
+      "spawnEveryMs": 3635,
       "income": 19,
-      "baseHp": 2527,
+      "baseHp": 2693,
       "reward": 164
     },
     {
@@ -2020,9 +2020,9 @@
       "fortressLevel": 4,
       "background": 3,
       "bgmFaction": "enemy-crystal",
-      "spawnEveryMs": 3808,
+      "spawnEveryMs": 3204,
       "income": 20,
-      "baseHp": 2649,
+      "baseHp": 2938,
       "reward": 165
     },
     {
@@ -2043,9 +2043,9 @@
       "fortressLevel": 4,
       "background": 0,
       "bgmFaction": "enemy-abyss",
-      "spawnEveryMs": 3832,
+      "spawnEveryMs": 3586,
       "income": 20,
-      "baseHp": 2668,
+      "baseHp": 2777,
       "reward": 167
     },
     {
@@ -2066,9 +2066,9 @@
       "fortressLevel": 4,
       "background": 1,
       "bgmFaction": "enemy-swarm",
-      "spawnEveryMs": 4067,
+      "spawnEveryMs": 3468,
       "income": 20,
-      "baseHp": 2601,
+      "baseHp": 2863,
       "reward": 168
     },
     {
@@ -2089,9 +2089,9 @@
       "fortressLevel": 4,
       "background": 2,
       "bgmFaction": "enemy-null",
-      "spawnEveryMs": 3729,
+      "spawnEveryMs": 3179,
       "income": 20,
-      "baseHp": 2769,
+      "baseHp": 3047,
       "reward": 169
     },
     {
@@ -2112,9 +2112,9 @@
       "fortressLevel": 4,
       "background": 3,
       "bgmFaction": "human-enemy",
-      "spawnEveryMs": 4928,
+      "spawnEveryMs": 4146,
       "income": 20,
-      "baseHp": 2366,
+      "baseHp": 2625,
       "reward": 170
     },
     {
@@ -2135,9 +2135,9 @@
       "fortressLevel": 4,
       "background": 0,
       "bgmFaction": "wildlife",
-      "spawnEveryMs": 4036,
+      "spawnEveryMs": 3955,
       "income": 20,
-      "baseHp": 2695,
+      "baseHp": 2727,
       "reward": 172
     },
     {
@@ -2158,9 +2158,9 @@
       "fortressLevel": 4,
       "background": 1,
       "bgmFaction": "enemy-iron",
-      "spawnEveryMs": 4007,
+      "spawnEveryMs": 3508,
       "income": 20,
-      "baseHp": 2733,
+      "baseHp": 2960,
       "reward": 173
     },
     {
@@ -2181,9 +2181,9 @@
       "fortressLevel": 4,
       "background": 2,
       "bgmFaction": "enemy-crystal",
-      "spawnEveryMs": 3848,
+      "spawnEveryMs": 3392,
       "income": 20,
-      "baseHp": 2826,
+      "baseHp": 3048,
       "reward": 174
     },
     {
@@ -2204,9 +2204,9 @@
       "fortressLevel": 4,
       "background": 3,
       "bgmFaction": "enemy-abyss",
-      "spawnEveryMs": 4055,
+      "spawnEveryMs": 3599,
       "income": 20,
-      "baseHp": 2764,
+      "baseHp": 2970,
       "reward": 175
     },
     {
@@ -2227,9 +2227,9 @@
       "fortressLevel": 4,
       "background": 0,
       "bgmFaction": "enemy-swarm",
-      "spawnEveryMs": 4162,
+      "spawnEveryMs": 3525,
       "income": 20,
-      "baseHp": 2746,
+      "baseHp": 3034,
       "reward": 176
     },
     {
@@ -2250,9 +2250,9 @@
       "fortressLevel": 4,
       "background": 1,
       "bgmFaction": "enemy-null",
-      "spawnEveryMs": 3815,
+      "spawnEveryMs": 3385,
       "income": 20,
-      "baseHp": 2919,
+      "baseHp": 3136,
       "reward": 178
     },
     {
@@ -2273,9 +2273,9 @@
       "fortressLevel": 4,
       "background": 2,
       "bgmFaction": "human-enemy",
-      "spawnEveryMs": 5006,
+      "spawnEveryMs": 4156,
       "income": 20,
-      "baseHp": 2501,
+      "baseHp": 2797,
       "reward": 179
     },
     {
@@ -2296,9 +2296,9 @@
       "fortressLevel": 4,
       "background": 3,
       "bgmFaction": "wildlife",
-      "spawnEveryMs": 4016,
+      "spawnEveryMs": 4152,
       "income": 20,
-      "baseHp": 2879,
+      "baseHp": 2822,
       "reward": 180
     }
   ]
