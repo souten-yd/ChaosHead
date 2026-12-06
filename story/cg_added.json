@@ -1,0 +1,272 @@
+{
+  "version": 1,
+  "author": "claude-added",
+  "enabled": true,
+  "note": "Claude が足した CG。authored の cg_manifest.json とは別。切り替えは story/cg_catalog.py を参照。",
+  "records": [
+    {
+      "id": 200,
+      "path": "cg/added/200.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 168460,
+      "sha256": "3fa548618c328d6e75ed1518af246e1a3de8992f31696485c5c5d3e80c456ced",
+      "crc32": 84545401,
+      "author": "claude-added",
+      "method": "recrop",
+      "source": "art/cg/border.png",
+      "sourceRect": [
+        965,
+        181,
+        1448,
+        543
+      ],
+      "sourceCell": 8,
+      "scene": "31:before",
+      "why": "作戦24（第3章）と同じ 008 の構図を避ける。同じ原画の下側（雪の輸送路を歩く隊列と配管）を切り出し、鋳造市の輸送路の絵にした。"
+    },
+    {
+      "id": 200,
+      "path": "cg/added/200.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "2097055b45900b087733615413de910e713dba8c75ed85a196bae21a4d3f479d",
+      "crc32": 1202964648,
+      "author": "claude-added",
+      "method": "recrop",
+      "source": "art/cg/border.png",
+      "sourceRect": [
+        965,
+        181,
+        1448,
+        543
+      ],
+      "sourceCell": 8,
+      "scene": "31:before",
+      "why": "作戦24（第3章）と同じ 008 の構図を避ける。同じ原画の下側（雪の輸送路を歩く隊列と配管）を切り出し、鋳造市の輸送路の絵にした。"
+    },
+    {
+      "id": 201,
+      "path": "cg/added/201.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 170498,
+      "sha256": "3eb5fa59aa65dfc72281df8e93e81e0f04dea5d6572d90bc31f6afa4e860206d",
+      "crc32": 266438036,
+      "author": "claude-added",
+      "method": "recrop",
+      "source": "art/cg/verdant.png",
+      "sourceRect": [
+        80,
+        190,
+        400,
+        430
+      ],
+      "sourceCell": 12,
+      "scene": "37:before",
+      "why": "作戦23 と同じ 012 の構図を避ける。原生生物と旧軍の線路を歩く隊に寄せた。"
+    },
+    {
+      "id": 201,
+      "path": "cg/added/201.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "bc4376a1190edd75eee1c9c915de7ddbd1a46478547d5f6e0e6bc63f6252664a",
+      "crc32": 189414265,
+      "author": "claude-added",
+      "method": "recrop",
+      "source": "art/cg/verdant.png",
+      "sourceRect": [
+        80,
+        190,
+        400,
+        430
+      ],
+      "sourceCell": 12,
+      "scene": "37:before",
+      "why": "作戦23 と同じ 012 の構図を避ける。原生生物と旧軍の線路を歩く隊に寄せた。"
+    },
+    {
+      "id": 202,
+      "path": "cg/added/202.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 158360,
+      "sha256": "7ce370f9ab02478bc1437cb128bbc4cbd38d9f2e0496325ea9e9d7d36d60248f",
+      "crc32": 724699029,
+      "author": "claude-added",
+      "method": "recrop",
+      "source": "art/cg/verdant.png",
+      "sourceRect": [
+        645,
+        230,
+        965,
+        470
+      ],
+      "sourceCell": 13,
+      "scene": "44:before",
+      "why": "作戦30 と同じ 013 の構図を避ける。根の上に渡した金属の足場を歩く人（「金属部分だけ踏むよ」）に寄せた。"
+    },
+    {
+      "id": 202,
+      "path": "cg/added/202.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "c17c3ee510332581c311a4011d143b00d5d3cf2980d00c2d575954789c2e1511",
+      "crc32": 1239681667,
+      "author": "claude-added",
+      "method": "recrop",
+      "source": "art/cg/verdant.png",
+      "sourceRect": [
+        645,
+        230,
+        965,
+        470
+      ],
+      "sourceCell": 13,
+      "scene": "44:before",
+      "why": "作戦30 と同じ 013 の構図を避ける。根の上に渡した金属の足場を歩く人（「金属部分だけ踏むよ」）に寄せた。"
+    },
+    {
+      "id": 203,
+      "path": "cg/added/203.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 134092,
+      "sha256": "2873b01a27f03d0458a1fef3cab88005e97328b96e9af9b34ddb0052452cfc80",
+      "crc32": 1723712015,
+      "author": "claude-added",
+      "method": "recrop",
+      "source": "art/cg/border.png",
+      "sourceRect": [
+        645,
+        730,
+        965,
+        970
+      ],
+      "sourceCell": 10,
+      "scene": "47:before",
+      "why": "作戦26 と同じ 010 の構図を避ける。深層の水の窓と、その前で記録を受け渡す人に寄せた。"
+    },
+    {
+      "id": 203,
+      "path": "cg/added/203.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "48c2e0b2386c904a6b161523b492025f993f3ae9e0606093d7ea69acd868c157",
+      "crc32": 709342460,
+      "author": "claude-added",
+      "method": "recrop",
+      "source": "art/cg/border.png",
+      "sourceRect": [
+        645,
+        730,
+        965,
+        970
+      ],
+      "sourceCell": 10,
+      "scene": "47:before",
+      "why": "作戦26 と同じ 010 の構図を避ける。深層の水の窓と、その前で記録を受け渡す人に寄せた。"
+    },
+    {
+      "id": 204,
+      "path": "cg/added/204.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 158568,
+      "sha256": "322a98cbc69bc4083a813e8feea90e4c6f54693b51cc81fa0d71eab0baa0e2a8",
+      "crc32": 2316943522,
+      "author": "claude-added",
+      "method": "recrop",
+      "source": "art/cg/border.png",
+      "sourceRect": [
+        40,
+        743,
+        440,
+        1043
+      ],
+      "sourceCell": 9,
+      "scene": "46:before",
+      "why": "作戦4 と同じ 009 の構図を避ける。晶洞の下の通路と水面の灯（測り手が立つ外周）に寄せた。"
+    },
+    {
+      "id": 204,
+      "path": "cg/added/204.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "43a876b197ed97b4478b74dcf793ff80208ee54b0db311aa7ac015556bbeafa5",
+      "crc32": 1891957803,
+      "author": "claude-added",
+      "method": "recrop",
+      "source": "art/cg/border.png",
+      "sourceRect": [
+        40,
+        743,
+        440,
+        1043
+      ],
+      "sourceCell": 9,
+      "scene": "46:before",
+      "why": "作戦4 と同じ 009 の構図を避ける。晶洞の下の通路と水面の灯（測り手が立つ外周）に寄せた。"
+    },
+    {
+      "id": 205,
+      "path": "cg/added/205.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 133952,
+      "sha256": "ba653952bd05b169cd4333f3de2c5f33b80d4582b7f6aef1591f80e00a9bd430",
+      "crc32": 3867473872,
+      "author": "claude-added",
+      "method": "recrop",
+      "source": "art/cg/revelation.png",
+      "sourceRect": [
+        483,
+        543,
+        965,
+        905
+      ],
+      "sourceCell": 40,
+      "scene": "38:before",
+      "why": "authored の 040 は CH-00（カロン）の頭と片側の重力輪が切れ、脚だけが映る。同じ原画の上側を切り出し、三角の胴と片側の重力輪（『片側重力輪の機体』）が入るようにした。"
+    },
+    {
+      "id": 205,
+      "path": "cg/added/205.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "3fecf5f7c79478bae2269d738701c257f083c47ca331d8abf98a1a632b25738f",
+      "crc32": 198056501,
+      "author": "claude-added",
+      "method": "recrop",
+      "source": "art/cg/revelation.png",
+      "sourceRect": [
+        483,
+        543,
+        965,
+        905
+      ],
+      "sourceCell": 40,
+      "scene": "38:before",
+      "why": "authored の 040 は CH-00（カロン）の頭と片側の重力輪が切れ、脚だけが映る。同じ原画の上側を切り出し、三角の胴と片側の重力輪（『片側重力輪の機体』）が入るようにした。"
+    }
+  ]
+}

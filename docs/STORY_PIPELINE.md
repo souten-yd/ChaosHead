@@ -8,7 +8,8 @@
 |---|---|---|
 | 台本 | `story/chapterNN.json` | その章の 10 ステージ分。`NN` は章の番号（第6章は `chapter06.json`、作戦 51〜60） |
 | 立ち絵（新しい人物・表情） | `story/portraits/<id>/` と `story/portrait_manifest.json` | `story/build_portraits.py` / `story/import_portraits.py` で作る |
-| イベント CG | `story/cg/NNN.png`（＋ `.rgb`）と `story/cg_manifest.json`、割り当ては `story/cg_refs.json` | `story/build_cg.py` / `story/attach_cg.py` で作る |
+| イベント CG | `story/cg/NNN.png`（＋ `.rgb`）と `story/cg_manifest.json`、割り当ては `story/cg_refs.json` | `story/build_cg.py` / `story/attach_cg.py` で作る。場面ごとの選び方と追加の絵は下の「イベント CG の割り当てと追加の絵」 |
+| CG の依頼 | `story/cg_requests.json` | 絵の欲しい場面を書く。絵の班が `cg_assign.json` に割り当てて `done` にする |
 | 章の惑星 | `story/navigation/galaxy.json` の `chapterPlanets` | 章ごとの惑星。惑星の `cg` は会話の背景にも使う |
 
 台本の 1 ステージの形:
@@ -25,6 +26,17 @@
 - 場面（moment）: `before`（出撃前）・`start`（作戦開始）・`important`（戦闘 12 秒後）・`boss`（大型機の出現。ボスのいるステージだけ）・`victory`・`defeat`・`after`（帰投）・`retreat`（カロン撤退。68/85/100 面）。
 - 行の 3 つ目（任意）に使えるもの: `expression`（neutral/anger/sad/smile/shock/hurt）・`pose`・`direction`・`position`（left/right）・`cg`（登録済みの `cg/NNN.png`）・`duration`・`skippable`・`reading`・`sfx`・`bgm`。
 - 話者は `story/characters.json` の `id`。
+
+### イベント CG の割り当てと追加の絵
+
+- **場面ごとの表** `story/cg_assign.json`: 「作戦:場面」→ 絵 と理由（`why`）。`attach_cg.py` の古い規則（章ごとの順送り）より優先する。いまは第4〜5章（作戦31〜50）の出撃前の 20 場面。
+- **追加の絵（Claude が作った物）** は authored の絵と別に置く。
+  - 作り方の表 `story/art/added/recipes.json` → `python3 story/build_cg_added.py` → `story/cg/added/NNN.png|.rgb`（id 200〜254）と `story/cg_added.json`（各行に `"author": "claude-added"`・作り方 `method`・元の絵 `source`・理由）。見比べの板は `story/evidence/added-cg-contact.png`。
+  - `story/art/cg/`・`story/cg/NNN.*`・`story/cg_manifest.json`（authored）は書き換えない。
+  - `cg_assign.json` で追加の絵を使う行には、必ず authored の `fallback` を書く。
+- **追加の絵を切る**: リポジトリごと切るなら `story/cg_added.json` の `"enabled"` を `false` にして、`python3 story/attach_cg.py && python3 story/build_all.py`。1 回だけ試すなら両方に `CHAOSHEAD_CG_ADDED=0` を付ける。どちらも `fallback` の authored の絵に戻る。
+- **作り直させるとき**: `recipes.json` の行を消し（または新しい絵に替え）、`cg_assign.json` の `cg` を替えて同じ手順を流す。
+- **依頼の受け皿** `story/cg_requests.json`: `{"key": "61:before", "want": "写っていてほしいもの", "status": "open", "by": "story"}` を足す。`python3 story/cg_requests.py` で未着手の一覧と、`done` なのに `cg_assign.json` と合わない行を検査する。
 
 ## 2. ビルド（1 コマンド）
 

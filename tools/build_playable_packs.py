@@ -11,6 +11,8 @@ web += list((ROOT/'story/portraits').rglob('*.png'))
 web += list((ROOT/'story/cg').glob('*.png'))
 web += [ROOT/'story/boss/charon.png',ROOT/'story/charon_manifest.json']
 web += [ROOT/'story/cg_manifest.json',ROOT/'story/cg_refs.json']
+# Claude-added event CG (author claude-added) live apart from the authored ones; see story/cg_catalog.py.
+web += list((ROOT/'story/cg/added').glob('*.png')) + [p for p in (ROOT/'story/cg_added.json',ROOT/'story/cg_assign.json') if p.exists()]
 web += [ROOT/'story/navigation'/name for name in ('index.html','ui.js','galaxy.json','manifest.json')]
 web += list((ROOT/'story/navigation/sprites').glob('*.png'))
 with zipfile.ZipFile(dist/'chaoshead-browser-game.zip','w',zipfile.ZIP_DEFLATED) as z:
@@ -44,8 +46,9 @@ with zipfile.ZipFile(dist/'chaoshead-story-cg.zip','w',zipfile.ZIP_DEFLATED) as 
  for folder in ('art/cg','cg'):
   for p in sorted((ROOT/'story'/folder).rglob('*')):
    if p.is_file():z.write(p,p.relative_to(ROOT))
- for name in ('cg_manifest.json','cg_refs.json','build_cg.py','attach_cg.py'):
-  p=ROOT/'story'/name;z.write(p,p.relative_to(ROOT))
+ for name in ('cg_manifest.json','cg_refs.json','build_cg.py','attach_cg.py','cg_catalog.py','build_cg_added.py','cg_added.json','cg_assign.json','cg_requests.json','cg_requests.py'):
+  p=ROOT/'story'/name
+  if p.exists():z.write(p,p.relative_to(ROOT))
 checks={}
 for name in ('chaoshead-browser-game.zip','chaoshead-cores3-sd.zip','chaoshead-story-portraits.zip','chaoshead-story-cg.zip'):
  p=dist/name

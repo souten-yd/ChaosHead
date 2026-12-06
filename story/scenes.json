@@ -5387,7 +5387,7 @@
         "text": "機材は出す。だが輸送路の自動隊は、貸与契約を受け付けない。私の許可では動かぬ。",
         "expression": "neutral",
         "pose": "normal",
-        "cg": "cg/018.png",
+        "cg": "cg/added/200.png",
         "position": "left"
       },
       {
@@ -5555,7 +5555,7 @@
         "text": "割れた面は修復できる。だが継ぎ目を消せば、いつ割れたかも消える。",
         "expression": "neutral",
         "pose": "normal",
-        "cg": "cg/019.png",
+        "cg": "cg/021.png",
         "position": "left"
       },
       {
@@ -5723,7 +5723,7 @@
         "text": "その封鎖は、破損を隠すためではない。外からの問いが、中の声を変えぬように閉じた。",
         "expression": "neutral",
         "pose": "normal",
-        "cg": "cg/020.png",
+        "cg": "cg/036.png",
         "position": "left"
       },
       {
@@ -5891,7 +5891,7 @@
         "text": "食事を取れなくても、食堂へ行く理由はあるか。",
         "expression": "neutral",
         "pose": "normal",
-        "cg": "cg/021.png",
+        "cg": "cg/035.png",
         "position": "left"
       },
       {
@@ -6059,7 +6059,7 @@
         "text": "ここは保管所であり、裁判所ではない。記録を見ても、私の無罪は確定しない。",
         "expression": "neutral",
         "pose": "normal",
-        "cg": "cg/022.png",
+        "cg": "cg/028.png",
         "position": "left"
       },
       {
@@ -6256,7 +6256,7 @@
         "text": "研究主任の一人だった。神経応答を救命信号として残す系を作った。説明が遅れたことは、取り消せない。",
         "expression": "neutral",
         "pose": "normal",
-        "cg": "cg/023.png",
+        "cg": "cg/033.png",
         "position": "left"
       },
       {
@@ -6424,7 +6424,7 @@
         "text": "〈紙を運ぶ足は、三度来た。最後の足だけ、地を鳴らさずに帰った〉",
         "expression": "neutral",
         "pose": "normal",
-        "cg": "cg/018.png",
+        "cg": "cg/added/201.png",
         "position": "left"
       },
       {
@@ -6592,7 +6592,7 @@
         "text": "型式CH-00。用途欄は配給輸送。だが輸送容量に対して、重力出力が過剰だ。",
         "expression": "neutral",
         "pose": "normal",
-        "cg": "cg/019.png",
+        "cg": "cg/added/205.png",
         "position": "left"
       },
       {
@@ -6760,7 +6760,7 @@
         "text": "私はセラ。欠落を公表すれば、記録庫そのものへの信頼が揺らぐ。我々の暮らしは、その信頼で続いている。",
         "expression": "neutral",
         "pose": "normal",
-        "cg": "cg/020.png",
+        "cg": "cg/018.png",
         "position": "left"
       },
       {
@@ -6928,7 +6928,7 @@
         "text": "最後に開く前に確認する。知った後、元へ戻すことはできぬ。",
         "expression": "neutral",
         "pose": "normal",
-        "cg": "cg/021.png",
+        "cg": "cg/019.png",
         "position": "left"
       },
       {
@@ -7342,7 +7342,7 @@
         "text": "データを複製する前に、あの夜の光がここに到達した時刻を計算してくれ。",
         "expression": "neutral",
         "pose": "normal",
-        "cg": "cg/025.png",
+        "cg": "cg/020.png",
         "position": "left"
       },
       {
@@ -7510,7 +7510,7 @@
         "text": "私がノヴァ。迎えなら、一人分の席で足りる。帳簿は二席に分けて縛って。",
         "expression": "neutral",
         "pose": "normal",
-        "cg": "cg/026.png",
+        "cg": "cg/034.png",
         "position": "left"
       },
       {
@@ -7678,7 +7678,7 @@
         "text": "〈白い床には根がある。鉄の人は見ない。踏む音で、根は人を覚えた〉",
         "expression": "neutral",
         "pose": "normal",
-        "cg": "cg/027.png",
+        "cg": "cg/added/202.png",
         "position": "left"
       },
       {
@@ -7846,7 +7846,7 @@
         "text": "私はアーク。うちの船が救助に向かえなかった理由を、同胞の前で示す職にいる。",
         "expression": "neutral",
         "pose": "normal",
-        "cg": "cg/028.png",
+        "cg": "cg/027.png",
         "position": "left"
       },
       {
@@ -8036,7 +8036,7 @@
         "text": "原器を持ち出せば、この港の時刻が人間の所有になる。以前も『校正』という言葉で鍵を持っていかれた。",
         "expression": "neutral",
         "pose": "normal",
-        "cg": "cg/029.png",
+        "cg": "cg/added/204.png",
         "position": "left"
       },
       {
@@ -8204,7 +8204,7 @@
         "text": "この音は水ではない。水圧の下から上げる容器に、呼吸を合わせる音だ。",
         "expression": "neutral",
         "pose": "normal",
-        "cg": "cg/024.png",
+        "cg": "cg/added/203.png",
         "position": "left"
       },
       {
@@ -8540,7 +8540,7 @@
         "text": "この照合機は署名者を隠す。署名者がいなくなれば救援の契約も止まる、と予測した。",
         "expression": "neutral",
         "pose": "normal",
-        "cg": "cg/026.png",
+        "cg": "cg/043.png",
         "position": "left"
       },
       {
@@ -8708,7 +8708,7 @@
         "text": "外環の灯を全点灯。予備港も使え。退避船の出港は私が認める。",
         "expression": "neutral",
         "pose": "normal",
-        "cg": "cg/027.png",
+        "cg": "cg/044.png",
         "position": "left"
       },
       {
