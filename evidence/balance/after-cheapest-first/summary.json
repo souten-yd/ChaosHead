@@ -1,0 +1,99 @@
+{
+ "tag": "after-cheapest-first",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "max_losses": 10,
+ "runs": {
+  "1": {
+   "furthest_stage": 8,
+   "cleared_all": false,
+   "battles": 22,
+   "total_attempts_over_clears": 15
+  },
+  "2": {
+   "furthest_stage": 8,
+   "cleared_all": false,
+   "battles": 20,
+   "total_attempts_over_clears": 13
+  },
+  "3": {
+   "furthest_stage": 8,
+   "cleared_all": false,
+   "battles": 22,
+   "total_attempts_over_clears": 15
+  },
+  "4": {
+   "furthest_stage": 8,
+   "cleared_all": false,
+   "battles": 21,
+   "total_attempts_over_clears": 14
+  },
+  "5": {
+   "furthest_stage": 8,
+   "cleared_all": false,
+   "battles": 22,
+   "total_attempts_over_clears": 15
+  },
+  "6": {
+   "furthest_stage": 8,
+   "cleared_all": false,
+   "battles": 22,
+   "total_attempts_over_clears": 15
+  },
+  "7": {
+   "furthest_stage": 8,
+   "cleared_all": false,
+   "battles": 27,
+   "total_attempts_over_clears": 20
+  },
+  "8": {
+   "furthest_stage": 8,
+   "cleared_all": false,
+   "battles": 24,
+   "total_attempts_over_clears": 17
+  }
+ },
+ "cleared_all_seeds": 0,
+ "stages_unwinnable_even_fully_upgraded": [
+  32,
+  34,
+  35,
+  38,
+  62,
+  67,
+  78,
+  81,
+  82,
+  86,
+  93,
+  100
+ ],
+ "stages_below_50pct_with_all_upgrades": [
+  32,
+  34,
+  35,
+  38,
+  62,
+  67,
+  78,
+  81,
+  82,
+  86,
+  93,
+  100
+ ],
+ "mean_win_rate_all_upgrades": 0.753,
+ "mean_first_try_win_rate_1_20": 0.593,
+ "mean_first_try_win_rate_21_60": null,
+ "mean_first_try_win_rate_61_100": null,
+ "battles_simulated": 10580,
+ "seconds": 0.8
+}

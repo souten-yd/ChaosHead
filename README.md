@@ -18,7 +18,7 @@ python3 -m venv .runtime/build-env
 PLATFORMIO_CORE_DIR="$PWD/.runtime/pio-core" .runtime/build-env/bin/pio run -e cores3
 ```
 
-The firmware has a compile-time assertion rejecting any Arduino-ESP32 version other than **3.3.13**. `platformio.ini` selects CoreS3, 16MB flash, OPI PSRAM and a 320×240 RGB565 framebuffer. Build output is under `.pio/build/cores3/`. No connected device is flashed by the build command. Preserve NVS when updating an existing device: do not erase the chip or flash the combined factory image over an existing save. The distributed SD pack contains an application image only.
+The firmware has a compile-time assertion rejecting any Arduino-ESP32 version other than **3.3.13**. `platformio.ini` selects CoreS3, 16MB flash, QSPI PSRAM (CoreS3 is QSPI; `cores3-launcher` env adds the launcher shim) and a 320×240 RGB565 framebuffer. Build output is under `.pio/build/cores3/`. No connected device is flashed by the build command. Preserve NVS when updating an existing device: do not erase the chip or flash the combined factory image over an existing save. The distributed SD pack contains an application image only.
 
 ## Prepare microSD
 
@@ -50,6 +50,10 @@ BGM streams 16kHz mono PCM from microSD through three fixed buffers. Effects are
 
 Legacy `stage`, `credits` and `up` NVS keys remain untouched. Migration preserves progression, credits, all legacy upgrade values and inherited combat bonuses. New CRC-protected saves have a backup; unknown/damaged blobs are preserved before recovery writes. Each fortress keeps its own modification level.
 
+## Balance simulation
+
+`python3 tools/simulate_campaign.py --tag after --seeds 1 2 3 4 5 6 7 8` builds `tools/sim/campaign_sim.cpp` (it includes `runtime/*.h` unchanged) and plays the whole campaign per seed with the autopilot from `defaultSave()`: win a stage, claim the reward, buy upgrades with a fixed policy (the slots the autopilot really deploys first, then fortress and technology), retry after a loss; a run stops after 10 straight losses. It also measures win rates for fresh decks with 0..103 purchases (`ladder.csv`). Output (CSV + JSON) goes to `evidence/balance/<tag>/` (about 2 s for 8 seeds); `SIM_CHEAP=1` switches to a naive cheapest-first purchase order. `--arena` runs `tools/sim/unit_arena.cpp` (cost-matched skirmishes of every unit in 6 situations) and `tools/analyze_units.py` summarises it. Unit statistics come from `tools/unit_stats.py`; stage numbers and line-ups from `tools/tune_stages.py` with the measured calibration `tools/stage_tuning.csv` (`campaign_sim tune`). `evidence/balance/before_after.csv` compares against the previous balance.
+
 ## Verification and boundaries
 
 - Arduino-ESP32 **3.3.13 compilation: passed locally**; [build log](evidence/cores3-build.log).
@@ -59,6 +63,6 @@ Legacy `stage`, `credits` and `up` NVS keys remain untouched. Migration preserve
 - Existing Combat Lab and Sound Lab checks remain available. All 218 distributed audio files are decoded and checked for format, clipping and near-silence.
 - GitHub Actions compiles the firmware and repeats native, asset and browser verification.
 
-**Device upload, real LCD/SD contention, speaker quality, sustained audio streaming, PSRAM fragmentation, actual FPS/frame times, touch/IMU behavior and NVS power-loss behavior are NOT TESTED on hardware.** The firmware DIAG screen and battle `D` overlay expose FPS, frame/work time, load time, PSRAM free space, cache usage, blocked image-read attempts and audio queue gaps. Browser timings are never device performance evidence. All 100 stages are structurally checked; full campaign balance has not been accepted.
+**Device upload, real LCD/SD contention, speaker quality, sustained audio streaming, PSRAM fragmentation, actual FPS/frame times, touch/IMU behavior and NVS power-loss behavior are NOT TESTED on hardware.** The firmware DIAG screen and battle `D` overlay expose FPS, frame/work time, load time, PSRAM free space, cache usage, blocked image-read attempts and audio queue gaps. Browser timings are never device performance evidence. All 100 stages are structurally checked. Campaign balance is measured by the native simulator below (autopilot player, fixed seeds); it has not been playtested by humans on the browser or the device.
 
 See [runtime/README.md](runtime/README.md) for formats and reproduction commands, and [evidence/](evidence/) for review evidence.

@@ -17,7 +17,7 @@ const blasts=Array.from({length:20},()=>({until:0,start:0,x:0,y:0,size:6,color:'
 const texts=Array.from({length:20},()=>({until:0,start:0,x:0,y:0,text:'',color:'#fff'}));
 const shots=Array.from({length:24},()=>({total:0,x0:0}));
 const byKey=new Map(DATA.units.map(u=>[u.runtimeKey,u])),factions=[...new Map(DATA.units.filter(u=>u.side==='ally').map(u=>[u.faction,u.factionName]))],factionNames=new Map(DATA.units.map(u=>[u.faction,u.factionName])),icons=new Map();
-const data=()=>new DataView(core.memory.buffer);
+const data=()=>new DataView(core.memory.buffer),STAT_MAX={};for(const k of ['cost','hp','damage'])STAT_MAX[k]=Math.max(...DATA.units.filter(u=>u.side==='ally').map(u=>u.stats[k]));
 
 function say(text,ms=3000){$('status').textContent=text;noticeUntil=performance.now()+ms}
 sound.onStatus=s=>{if(/開けません|必要です|効果音:/.test(s))say(s)};
@@ -25,7 +25,7 @@ function saveLocal(){try{const bytes=new Uint8Array(core.memory.buffer,core.save
 function loadLocal(){try{const s=localStorage.getItem(KEY);if(!s)return;const bytes=Uint8Array.from(atob(s),c=>c.charCodeAt(0));if(bytes.length!==core.saveBytes()){localStorage.setItem(KEY+'.original',s);say('以前のセーブを別名で保持しました。新しい編成で開始します。',7000);return}new Uint8Array(core.memory.buffer,core.saveAddress(),bytes.length).set(bytes);if(!core.restoreSave()){localStorage.setItem(KEY+'.original',s);say('破損したセーブを保管し、初期編成で開始します。',7000)}}catch(e){say('保存データを読み込めませんでした。元データは変更していません。',7000)}}
 const setting=(field,index=0)=>core.setting(field,index);
 function getMetrics(){for(let i=0;i<metrics.length;i++)metrics[i]=core.metric(i)}
-const unitCost=u=>40+u.family*9+u.variant*2,unitHp=u=>65+u.family*14+u.variant*3,unitDamage=u=>10+u.family*3+u.variant,unitReach=u=>({beam:95,machinegun:82,sword:26,ram:22,special:120,strongest:140,finisher:100})[u.primary],unitCooldown=u=>1100+u.family*90;
+const unitCost=u=>u.stats.cost,unitHp=u=>u.stats.hp,unitDamage=u=>u.stats.damage,unitReach=u=>u.stats.reach,unitCooldown=u=>1100+u.family*90;
 const techName=()=>setting(9,setting(10))?['prism','orbit','verdant'][setting(10)]:'native';
 const element=(tag,props={},...children)=>{const e=Object.assign(document.createElement(tag),props);e.append(...children);return e};
 
@@ -47,7 +47,7 @@ function updateHangar(){const stage=$('stage'),unlocked=setting(0),previous=+sta
  $('deckslots').replaceChildren(...Array.from({length:10},(_,i)=>{const u=byKey.get(setting(4,i)),b=element('button',{},element('em',{textContent:i===9?'0':String(i+1)}),portrait(u,setting(5,i),setting(6,i),setting(7,i),setting(8,i)),element('span',{textContent:`${i+1}. ${u.name}`}));b.classList.toggle('active',i===selectedSlot);b.onclick=()=>{selectedSlot=i;updateHangar();renderRoster()};return b}));
  const u=byKey.get(setting(4,selectedSlot));$('selectedSlot').textContent=`SLOT ${selectedSlot+1} / ${u.name}`;$('weapon').value=setting(5,selectedSlot);
  const bar=(label,value,max,text)=>[element('span',{textContent:label}),element('i',{},element('b',{style:`width:${Math.min(100,100*value/max)}%`})),element('span',{textContent:text})];
- $('unitStats').replaceChildren(...bar('コスト',unitCost(u),140,'E '+unitCost(u)),...bar('耐久',unitHp(u),220,unitHp(u)),...bar('火力',unitDamage(u),48,unitDamage(u)),...bar('射程',unitReach(u),140,unitReach(u)),...bar('再出撃',unitCooldown(u),2000,(unitCooldown(u)/1000).toFixed(1)+'s'),element('span',{textContent:'移動'}),element('span',{textContent:({biped:'二足',quadruped:'四足',tracks:'履帯',hover:'浮上',fly:'飛行',serpent:'蛇行'})[u.rig.kind]+(u.kind==='organic'?' / 生物':'')}),element('span'));
+ $('unitStats').replaceChildren(...bar('コスト',unitCost(u),STAT_MAX.cost,'E '+unitCost(u)),...bar('耐久',unitHp(u),STAT_MAX.hp,unitHp(u)),...bar('火力',unitDamage(u),STAT_MAX.damage,unitDamage(u)),...bar('射程',unitReach(u),140,unitReach(u)),...bar('速度',u.stats.speed,90,u.stats.speed),...bar('再出撃',unitCooldown(u),2000,(unitCooldown(u)/1000).toFixed(1)+'s'),element('span',{textContent:'移動'}),element('span',{textContent:({biped:'二足',quadruped:'四足',tracks:'履帯',hover:'浮上',fly:'飛行',serpent:'蛇行'})[u.rig.kind]+(u.kind==='organic'?' / 生物':'')}),element('span'));
  $('partUpgrades').replaceChildren(...['武器','装甲','フレーム'].map((name,i)=>{const v=setting([8,6,7][i],selectedSlot),b=element('button',{},name+' ',pips(v,3),element('small',{textContent:v<3?'CR '+(60+v*80):'MAX'}));b.disabled=v>=3||setting(1)<60+v*80;b.onclick=()=>{if(core.buyUpgrade(i+1,selectedSlot)){saveLocal();icons.clear();updateHangar();updateDeck();sound.playEffect('upgrade')}};return b}))}
 function rosterList(){return DATA.units.filter(u=>u.side==='ally'&&($('faction').value==='all'||u.faction===$('faction').value))}
 function renderRoster(){const list=rosterList(),pages=Math.ceil(list.length/12);rosterPage=Math.max(0,Math.min(rosterPage,pages-1));$('rosterPage').textContent=`${rosterPage+1} / ${pages} · ${list.length}機`;$('roster').replaceChildren(...list.slice(rosterPage*12,rosterPage*12+12).map(u=>{const b=element('button',{},portrait(u,ATTACKS.indexOf(u.primary)),element('span',{textContent:u.name}),element('small',{textContent:'E '+unitCost(u)}));b.classList.toggle('active',setting(4,selectedSlot)===u.runtimeKey);b.onclick=()=>{if(core.chooseUnit(selectedSlot,u.runtimeKey)){saveLocal();updateHangar();updateDeck();renderRoster();sound.playEffect('unit_select')}else say('この機体は別のデッキ枠に編成済みです。')};return b}))}

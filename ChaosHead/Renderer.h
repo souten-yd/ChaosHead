@@ -9,7 +9,32 @@ class Renderer {
   if(def.organic){canvas.fillEllipse(x+24,y+28,13,8,0x7c66);canvas.fillTriangle(x+10,y+23,x+4,y+31,x+15,y+29,0xbdd1);for(int i=0;i<3;i++)canvas.drawLine(x+16+i*8,y+33,x+14+i*8+(frame%2?2:-2),y+43,color);}
   else{canvas.fillRect(x+17,y+17,15,17,0x9cf3);canvas.fillRect(x+20,y+10,12,9,0x4208);canvas.fillRect(x+22,y+12,8,3,color);canvas.drawLine(x+20,y+32,x+18+(frame%2?3:0),y+43,0xffff);canvas.drawLine(x+29,y+32,x+31-(frame%2?3:0),y+43,0xffff);}
  }
+
+ // RLE 展開のキャッシュ（既定は無効）。(rig データの先頭, 部品, フレーム) をキーに、展開した RGB565 を PSRAM の固定の予算へ積む。
+ // 満杯になったら全部捨てて積み直す（rleResets）。素材の入れ替え（images.clear）のたびに flushRle() が要る。全素材の一括展開はしない。
+ struct RleEntry{const void*data;uint16_t part,frame;uint32_t offset,bytes;};
+ static constexpr size_t kRleSlots=1024,kRleMax=768;
+ bool rleOn=false;uint8_t*rlePool=nullptr;size_t rleBudget=0,rleUsed=0,rleCount=0;RleEntry rleEntries[kRleMax]{};int16_t rleTable[kRleSlots]{};
+ static size_t rleHash(const void*d,uint16_t part,uint16_t frame){uint32_t h=uint32_t((uintptr_t)d>>3)*2654435761u^(uint32_t(part)<<16|frame)*40503u;return (h^(h>>15))&(kRleSlots-1);}
+ const uint16_t*partPixels(const void*data,const chaos::RigHeader*rh,size_t part,uint8_t pose){
+  if(!rleOn||!rlePool||rh->flags==0||part>=rh->partCount||pose>=chaos::kPoseCount)return chaos::rigPartPixels(data,part,pose,scratch,96*96);
+  const auto&p=((const chaos::RigPart*)(rh+1))[part];uint16_t frame=p.map[pose];size_t slot=rleHash(data,uint16_t(part),frame);
+  for(size_t probe=0;probe<kRleSlots;probe++){int16_t e=rleTable[(slot+probe)&(kRleSlots-1)];if(!e)break;const auto&r=rleEntries[e-1];if(r.data==data&&r.part==part&&r.frame==frame){rleHits++;return (const uint16_t*)(rlePool+r.offset);}}
+  rleMisses++;const uint16_t*decoded=chaos::rigPartPixels(data,part,pose,scratch,96*96);if(!decoded)return nullptr;
+  size_t bytes=size_t(p.w)*p.h*2;if(bytes>rleBudget)return decoded;
+  if(rleUsed+bytes>rleBudget||rleCount>=kRleMax){flushRle();rleResets++;}
+  uint32_t offset=uint32_t(rleUsed);memcpy(rlePool+offset,decoded,bytes);rleUsed+=(bytes+15)&~size_t(15);rleEntries[rleCount]={data,uint16_t(part),frame,offset,uint32_t(bytes)};rleCount++;
+  size_t s=rleHash(data,uint16_t(part),frame);while(rleTable[s])s=(s+1)&(kRleSlots-1);rleTable[s]=int16_t(rleCount);return (const uint16_t*)(rlePool+offset);
+ }
 public:
+ uint32_t rleHits=0,rleMisses=0,rleResets=0;
+ bool rleEnabled()const{return rleOn;}size_t rleBytes()const{return rleUsed;}size_t rleBudgetBytes()const{return rleBudget;}size_t rleEntryCount()const{return rleCount;}
+ void flushRle(){rleUsed=rleCount=0;memset(rleTable,0,sizeof rleTable);}
+ // budgetBytes=0 または enable=false で無効化し、PSRAM を返す
+ bool setRleCache(bool enable,size_t budgetBytes=512*1024){
+  flushRle();rleHits=rleMisses=rleResets=0;if(rlePool){free(rlePool);rlePool=nullptr;}rleOn=false;rleBudget=0;
+  if(!enable||!budgetBytes)return true;rlePool=(uint8_t*)heap_caps_malloc(budgetBytes,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);if(!rlePool)return false;rleBudget=budgetBytes;rleOn=true;return true;
+ }
  Renderer(Storage&s,M5Canvas&c):storage(s),canvas(c){}
  void background(uint8_t id,int camera){const chaos::CachedAsset*a;const auto*m=image(chaos::AssetKind::Background,id,a);if(m)canvas.pushImage(-(camera/2)%320,25,m->w,m->h,(uint16_t*)a->data);else {canvas.fillRect(0,25,320,132,0x10a4);for(int i=0;i<10;i++){int x=i*54-(camera/3)%54;canvas.fillRect(x,65+i%3*14,38,92-i%3*14,0x2167);}}canvas.fillRect(0,155,320,10,0x2104);canvas.drawFastHLine(0,155,320,0x4b8e);}
  void fortress(uint8_t type,uint8_t level,uint8_t side,int x,int baseline=154){
@@ -22,7 +47,7 @@ public:
   if(u.animation.state==chaos::AnimState::Death&&u.animation.localFrame()>=6&&(u.animation.elapsed/60)%2)return;
   const auto*asset=storage.images.get(chaos::AssetKind::Rig,def.key);const chaos::RigHeader*rh=asset?(const chaos::RigHeader*)asset->data:nullptr;
   chaos::RigPort mount{int16_t(def.side?47-def.weaponX:def.weaponX),def.weaponY,0};
-  if(rh){const auto*parts=(const chaos::RigPart*)(rh+1);for(size_t i=0;i<rh->partCount;i++){const uint16_t*p=chaos::rigPartPixels(asset->data,i,pose,scratch,96*96);if(p)canvas.pushImage(x+parts[i].x,y+parts[i].y,parts[i].w,parts[i].h,p,(uint16_t)0xf81f);}mount=((const chaos::RigPort*)(parts+rh->partCount))[pose];}
+  if(rh){const auto*parts=(const chaos::RigPart*)(rh+1);for(size_t i=0;i<rh->partCount;i++){const uint16_t*p=partPixels(asset->data,rh,i,pose);if(p)canvas.pushImage(x+parts[i].x,y+parts[i].y,parts[i].w,parts[i].h,p,(uint16_t)0xf81f);}mount=((const chaos::RigPort*)(parts+rh->partCount))[pose];}
   else {const auto*body=storage.images.get(chaos::AssetKind::Body,def.key);if(body&&body->bytes==36864)canvas.pushImage(x,y,48,48,(uint16_t*)body->data+(u.animation.localFrame()%8)*48*48,(uint16_t)0xf81f);else basic(x,y,def,u.animation.localFrame());}
   if(u.animation.state!=chaos::AnimState::Death){uint16_t light=def.organic?0xafea:def.side?0xf986:0x07ff;
    if(u.armor){if(def.organic){for(int i=0;i<u.armor;i++)canvas.fillTriangle(x+12+i*5,y+22,x+10+i*5,y+15-i,x+15+i*5,y+23,0xbdd1);}else{canvas.fillRect(x+18,y+21,7+u.armor,5,0x6b8e);canvas.drawFastHLine(x+18,y+21,7+u.armor,0xbdf7);canvas.drawPixel(x+19,y+23,light);}}

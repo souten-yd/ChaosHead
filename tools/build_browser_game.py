@@ -5,6 +5,10 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 import renderer_bundle
 root=Path(__file__).resolve().parents[1];out=root/'game';data=renderer_bundle.embedded_data(root)
 catalog=json.loads((root/'runtime/catalog.json').read_text());data['stages']=catalog['stages'];data['factionKeys']=catalog['factions']
+# The cards show the same numbers the kernel uses (runtime/generated/Catalog.h comes from the same function).
+import unit_stats
+rank=unit_stats.rank_in_role(data['units'])
+for u in data['units']:u['stats']=unit_stats.stats(u,rank,catalog['factions'],u['locomotion'])
 audio=json.loads((root/'assets/audio/manifest.json').read_text());wasm=base64.b64encode((out/'core.wasm').read_bytes()).decode()
 script='const DATA='+json.dumps(data,ensure_ascii=False)+';\nconst AUDIO='+json.dumps(audio,ensure_ascii=False)+';\nconst CORE_WASM='+json.dumps(wasm)+';\n'
 html=(out/'template.html').read_text().replace('/*__GAME_DATA__*/',script).replace('/*__GAME_RENDERER__*/',renderer_bundle.renderer(root)).replace('/*__GAME_APP__*/',(out/'app.js').read_text())

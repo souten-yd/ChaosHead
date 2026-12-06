@@ -1,16 +1,17 @@
 """Generate a single stable faction+ID catalog for host, browser and CoreS3."""
 from pathlib import Path
-import hashlib,json,struct,zlib
+import hashlib,json,struct,sys,zlib
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import unit_stats
 ROOT=Path(__file__).resolve().parents[1]
 p=json.loads((ROOT/'preview/combat-profiles.json').read_text());rigs=json.loads((ROOT/'runtime/joints.json').read_text())['units'];units=p['units'];registry=json.loads((ROOT/'runtime/factions.json').read_text());assert [f['id'] for f in registry]==list(range(12));factions=[f['key'] for f in registry];assert len(set(factions))==12 and all(u['faction'] in factions for u in units)
 attacks=['beam','machinegun','sword','ram','special','strongest','finisher'];locomotion=['biped','quadruped','fly','hover','tracks','serpent']
 lines=['#pragma once','#include "../Types.h"','namespace chaos {']
-records=[]
+records=[];pos=unit_stats.rank_in_role(units)
 for u in units:
     faction=factions.index(u['faction']);key=(faction<<8)|u['id'];u['runtimeKey']=key;u['locomotion']=rigs[u['key']]['kind']
-    role=u['family'];variant=u['variant'];cost=40+role*9+variant*2;hp=65+role*14+variant*3;damage=10+role*3+variant
-    attack=attacks.index(u['primary']);reach={'beam':95,'machinegun':82,'sword':26,'ram':22,'special':120,'strongest':140,'finisher':100}[u['primary']]
-    values=[key,faction,u['id'],0 if u['side']=='ally' else 1,attack,locomotion.index(u['locomotion']),int(u['kind']=='organic'),role,*u['sockets']['weapon'],cost,hp,damage,reach,43+max(0,7-role)*2]
+    role=u['family'];st=unit_stats.stats(u,pos,factions,u['locomotion']);attack=attacks.index(u['primary'])
+    values=[key,faction,u['id'],0 if u['side']=='ally' else 1,attack,locomotion.index(u['locomotion']),int(u['kind']=='organic'),role,*u['sockets']['weapon'],st['cost'],st['hp'],st['damage'],st['reach'],st['speed']]
     records.append(values)
 audio=json.loads((ROOT/'assets/audio/manifest.json').read_text())
 identity=dict(keys=sorted(r[0] for r in records),factions=registry,
