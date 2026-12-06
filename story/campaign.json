@@ -1,0 +1,4302 @@
+[
+  {
+    "stage": 1,
+    "chapter": "灰の傭兵",
+    "title": "灰の傭兵：偵察",
+    "objective": "要塞を奪還する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_0",
+          "text": "偵察作戦だ。要塞を奪還する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f1_0",
+          "text": "境界を越えるな。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 2,
+    "chapter": "灰の傭兵",
+    "title": "灰の傭兵：接触",
+    "objective": "要塞を奪還する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_1",
+          "text": "接触作戦だ。要塞を奪還する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f1_1",
+          "text": "こちらにも守る者がいる。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 3,
+    "chapter": "灰の傭兵",
+    "title": "灰の傭兵：救出",
+    "objective": "要塞を奪還する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_2",
+          "text": "救出作戦だ。要塞を奪還する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f1_2",
+          "text": "生き残りたいなら話を聞け。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 4,
+    "chapter": "灰の傭兵",
+    "title": "灰の傭兵：補給",
+    "objective": "要塞を奪還する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_3",
+          "text": "補給作戦だ。要塞を奪還する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f1_3",
+          "text": "補給路を渡すわけにはいかない。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 5,
+    "chapter": "灰の傭兵",
+    "title": "灰の傭兵：交渉",
+    "objective": "要塞を奪還する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_4",
+          "text": "交渉作戦だ。要塞を奪還する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f1_4",
+          "text": "条件を提示しろ。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 6,
+    "chapter": "灰の傭兵",
+    "title": "灰の傭兵：反撃",
+    "objective": "要塞を奪還する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_5",
+          "text": "反撃作戦だ。要塞を奪還する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f1_0",
+          "text": "まだ戦いは終わっていない。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 7,
+    "chapter": "灰の傭兵",
+    "title": "灰の傭兵：潜入",
+    "objective": "要塞を奪還する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_6",
+          "text": "潜入作戦だ。要塞を奪還する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f1_1",
+          "text": "その記録を見たのか。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 8,
+    "chapter": "灰の傭兵",
+    "title": "灰の傭兵：突破",
+    "objective": "要塞を奪還する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_7",
+          "text": "突破作戦だ。要塞を奪還する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f1_2",
+          "text": "ここから先は戻れない。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 9,
+    "chapter": "灰の傭兵",
+    "title": "灰の傭兵：決戦準備",
+    "objective": "要塞を奪還する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_8",
+          "text": "決戦準備作戦だ。要塞を奪還する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f1_3",
+          "text": "最後の警告だ。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 10,
+    "chapter": "灰の傭兵",
+    "title": "灰の傭兵：決戦",
+    "objective": "要塞を奪還する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_9",
+          "text": "決戦作戦だ。要塞を奪還する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f1_4",
+          "text": "決着をつけよう。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "廃棄要塞の記録に司令官の署名が残る",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "この戦争の意味が変わったな。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 11,
+    "chapter": "鉄血の国境",
+    "title": "鉄血の国境：偵察",
+    "objective": "難民回廊を開く",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_0",
+          "text": "偵察作戦だ。難民回廊を開く。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f7_0",
+          "text": "境界を越えるな。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 12,
+    "chapter": "鉄血の国境",
+    "title": "鉄血の国境：接触",
+    "objective": "難民回廊を開く",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_1",
+          "text": "接触作戦だ。難民回廊を開く。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f7_1",
+          "text": "こちらにも守る者がいる。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 13,
+    "chapter": "鉄血の国境",
+    "title": "鉄血の国境：救出",
+    "objective": "難民回廊を開く",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_2",
+          "text": "救出作戦だ。難民回廊を開く。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f7_2",
+          "text": "生き残りたいなら話を聞け。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 14,
+    "chapter": "鉄血の国境",
+    "title": "鉄血の国境：補給",
+    "objective": "難民回廊を開く",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_3",
+          "text": "補給作戦だ。難民回廊を開く。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f7_3",
+          "text": "補給路を渡すわけにはいかない。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 15,
+    "chapter": "鉄血の国境",
+    "title": "鉄血の国境：交渉",
+    "objective": "難民回廊を開く",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_4",
+          "text": "交渉作戦だ。難民回廊を開く。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f7_4",
+          "text": "条件を提示しろ。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 16,
+    "chapter": "鉄血の国境",
+    "title": "鉄血の国境：反撃",
+    "objective": "難民回廊を開く",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_5",
+          "text": "反撃作戦だ。難民回廊を開く。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f7_0",
+          "text": "まだ戦いは終わっていない。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 17,
+    "chapter": "鉄血の国境",
+    "title": "鉄血の国境：潜入",
+    "objective": "難民回廊を開く",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_6",
+          "text": "潜入作戦だ。難民回廊を開く。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f7_1",
+          "text": "その記録を見たのか。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 18,
+    "chapter": "鉄血の国境",
+    "title": "鉄血の国境：突破",
+    "objective": "難民回廊を開く",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_7",
+          "text": "突破作戦だ。難民回廊を開く。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f7_2",
+          "text": "ここから先は戻れない。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 19,
+    "chapter": "鉄血の国境",
+    "title": "鉄血の国境：決戦準備",
+    "objective": "難民回廊を開く",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_8",
+          "text": "決戦準備作戦だ。難民回廊を開く。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f7_3",
+          "text": "最後の警告だ。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 20,
+    "chapter": "鉄血の国境",
+    "title": "鉄血の国境：決戦",
+    "objective": "難民回廊を開く",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_9",
+          "text": "決戦作戦だ。難民回廊を開く。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f7_4",
+          "text": "決着をつけよう。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "敵軍も同じ災害から逃れていた",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "この戦争の意味が変わったな。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 21,
+    "chapter": "緑の侵食",
+    "title": "緑の侵食：偵察",
+    "objective": "生態圏を横断する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_0",
+          "text": "偵察作戦だ。生態圏を横断する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f2_0",
+          "text": "境界を越えるな。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 22,
+    "chapter": "緑の侵食",
+    "title": "緑の侵食：接触",
+    "objective": "生態圏を横断する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_1",
+          "text": "接触作戦だ。生態圏を横断する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f2_1",
+          "text": "こちらにも守る者がいる。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 23,
+    "chapter": "緑の侵食",
+    "title": "緑の侵食：救出",
+    "objective": "生態圏を横断する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_2",
+          "text": "救出作戦だ。生態圏を横断する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f2_2",
+          "text": "生き残りたいなら話を聞け。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 24,
+    "chapter": "緑の侵食",
+    "title": "緑の侵食：補給",
+    "objective": "生態圏を横断する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_3",
+          "text": "補給作戦だ。生態圏を横断する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f2_3",
+          "text": "補給路を渡すわけにはいかない。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 25,
+    "chapter": "緑の侵食",
+    "title": "緑の侵食：交渉",
+    "objective": "生態圏を横断する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_4",
+          "text": "交渉作戦だ。生態圏を横断する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f2_4",
+          "text": "条件を提示しろ。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 26,
+    "chapter": "緑の侵食",
+    "title": "緑の侵食：反撃",
+    "objective": "生態圏を横断する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_5",
+          "text": "反撃作戦だ。生態圏を横断する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f2_0",
+          "text": "まだ戦いは終わっていない。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 27,
+    "chapter": "緑の侵食",
+    "title": "緑の侵食：潜入",
+    "objective": "生態圏を横断する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_6",
+          "text": "潜入作戦だ。生態圏を横断する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f2_1",
+          "text": "その記録を見たのか。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 28,
+    "chapter": "緑の侵食",
+    "title": "緑の侵食：突破",
+    "objective": "生態圏を横断する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_7",
+          "text": "突破作戦だ。生態圏を横断する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f2_2",
+          "text": "ここから先は戻れない。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 29,
+    "chapter": "緑の侵食",
+    "title": "緑の侵食：決戦準備",
+    "objective": "生態圏を横断する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_8",
+          "text": "決戦準備作戦だ。生態圏を横断する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f2_3",
+          "text": "最後の警告だ。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 30,
+    "chapter": "緑の侵食",
+    "title": "緑の侵食：決戦",
+    "objective": "生態圏を横断する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_9",
+          "text": "決戦作戦だ。生態圏を横断する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f2_4",
+          "text": "決着をつけよう。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "原生生物は重力網を修復している",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "この戦争の意味が変わったな。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 31,
+    "chapter": "プリズムの残響",
+    "title": "プリズムの残響：偵察",
+    "objective": "光学鍵を回収する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_0",
+          "text": "偵察作戦だ。光学鍵を回収する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f3_0",
+          "text": "境界を越えるな。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 32,
+    "chapter": "プリズムの残響",
+    "title": "プリズムの残響：接触",
+    "objective": "光学鍵を回収する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_1",
+          "text": "接触作戦だ。光学鍵を回収する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f3_1",
+          "text": "こちらにも守る者がいる。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 33,
+    "chapter": "プリズムの残響",
+    "title": "プリズムの残響：救出",
+    "objective": "光学鍵を回収する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_2",
+          "text": "救出作戦だ。光学鍵を回収する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f3_2",
+          "text": "生き残りたいなら話を聞け。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 34,
+    "chapter": "プリズムの残響",
+    "title": "プリズムの残響：補給",
+    "objective": "光学鍵を回収する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_3",
+          "text": "補給作戦だ。光学鍵を回収する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f3_3",
+          "text": "補給路を渡すわけにはいかない。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 35,
+    "chapter": "プリズムの残響",
+    "title": "プリズムの残響：交渉",
+    "objective": "光学鍵を回収する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_4",
+          "text": "交渉作戦だ。光学鍵を回収する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f3_4",
+          "text": "条件を提示しろ。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 36,
+    "chapter": "プリズムの残響",
+    "title": "プリズムの残響：反撃",
+    "objective": "光学鍵を回収する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_5",
+          "text": "反撃作戦だ。光学鍵を回収する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f3_0",
+          "text": "まだ戦いは終わっていない。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 37,
+    "chapter": "プリズムの残響",
+    "title": "プリズムの残響：潜入",
+    "objective": "光学鍵を回収する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_6",
+          "text": "潜入作戦だ。光学鍵を回収する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f3_1",
+          "text": "その記録を見たのか。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 38,
+    "chapter": "プリズムの残響",
+    "title": "プリズムの残響：突破",
+    "objective": "光学鍵を回収する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_7",
+          "text": "突破作戦だ。光学鍵を回収する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f3_2",
+          "text": "ここから先は戻れない。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 39,
+    "chapter": "プリズムの残響",
+    "title": "プリズムの残響：決戦準備",
+    "objective": "光学鍵を回収する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_8",
+          "text": "決戦準備作戦だ。光学鍵を回収する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f3_3",
+          "text": "最後の警告だ。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 40,
+    "chapter": "プリズムの残響",
+    "title": "プリズムの残響：決戦",
+    "objective": "光学鍵を回収する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_9",
+          "text": "決戦作戦だ。光学鍵を回収する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f3_4",
+          "text": "決着をつけよう。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "鍵は兵器ではなく停止装置だった",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "この戦争の意味が変わったな。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 41,
+    "chapter": "軌道からの使者",
+    "title": "軌道からの使者：偵察",
+    "objective": "軌道通信を復旧する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_0",
+          "text": "偵察作戦だ。軌道通信を復旧する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f4_0",
+          "text": "境界を越えるな。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 42,
+    "chapter": "軌道からの使者",
+    "title": "軌道からの使者：接触",
+    "objective": "軌道通信を復旧する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_1",
+          "text": "接触作戦だ。軌道通信を復旧する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f4_1",
+          "text": "こちらにも守る者がいる。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 43,
+    "chapter": "軌道からの使者",
+    "title": "軌道からの使者：救出",
+    "objective": "軌道通信を復旧する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_2",
+          "text": "救出作戦だ。軌道通信を復旧する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f4_2",
+          "text": "生き残りたいなら話を聞け。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 44,
+    "chapter": "軌道からの使者",
+    "title": "軌道からの使者：補給",
+    "objective": "軌道通信を復旧する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_3",
+          "text": "補給作戦だ。軌道通信を復旧する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f4_3",
+          "text": "補給路を渡すわけにはいかない。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 45,
+    "chapter": "軌道からの使者",
+    "title": "軌道からの使者：交渉",
+    "objective": "軌道通信を復旧する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_4",
+          "text": "交渉作戦だ。軌道通信を復旧する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f4_4",
+          "text": "条件を提示しろ。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 46,
+    "chapter": "軌道からの使者",
+    "title": "軌道からの使者：反撃",
+    "objective": "軌道通信を復旧する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_5",
+          "text": "反撃作戦だ。軌道通信を復旧する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f4_0",
+          "text": "まだ戦いは終わっていない。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 47,
+    "chapter": "軌道からの使者",
+    "title": "軌道からの使者：潜入",
+    "objective": "軌道通信を復旧する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_6",
+          "text": "潜入作戦だ。軌道通信を復旧する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f4_1",
+          "text": "その記録を見たのか。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 48,
+    "chapter": "軌道からの使者",
+    "title": "軌道からの使者：突破",
+    "objective": "軌道通信を復旧する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_7",
+          "text": "突破作戦だ。軌道通信を復旧する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f4_2",
+          "text": "ここから先は戻れない。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 49,
+    "chapter": "軌道からの使者",
+    "title": "軌道からの使者：決戦準備",
+    "objective": "軌道通信を復旧する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_8",
+          "text": "決戦準備作戦だ。軌道通信を復旧する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f4_3",
+          "text": "最後の警告だ。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 50,
+    "chapter": "軌道からの使者",
+    "title": "軌道からの使者：決戦",
+    "objective": "軌道通信を復旧する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_9",
+          "text": "決戦作戦だ。軌道通信を復旧する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f4_4",
+          "text": "決着をつけよう。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "軌道都市は地上を見捨てていた",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "この戦争の意味が変わったな。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 51,
+    "chapter": "生体融合",
+    "title": "生体融合：偵察",
+    "objective": "融合技術を守る",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_0",
+          "text": "偵察作戦だ。融合技術を守る。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f5_0",
+          "text": "境界を越えるな。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 52,
+    "chapter": "生体融合",
+    "title": "生体融合：接触",
+    "objective": "融合技術を守る",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_1",
+          "text": "接触作戦だ。融合技術を守る。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f5_1",
+          "text": "こちらにも守る者がいる。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 53,
+    "chapter": "生体融合",
+    "title": "生体融合：救出",
+    "objective": "融合技術を守る",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_2",
+          "text": "救出作戦だ。融合技術を守る。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f5_2",
+          "text": "生き残りたいなら話を聞け。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 54,
+    "chapter": "生体融合",
+    "title": "生体融合：補給",
+    "objective": "融合技術を守る",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_3",
+          "text": "補給作戦だ。融合技術を守る。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f5_3",
+          "text": "補給路を渡すわけにはいかない。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 55,
+    "chapter": "生体融合",
+    "title": "生体融合：交渉",
+    "objective": "融合技術を守る",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_4",
+          "text": "交渉作戦だ。融合技術を守る。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f5_4",
+          "text": "条件を提示しろ。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 56,
+    "chapter": "生体融合",
+    "title": "生体融合：反撃",
+    "objective": "融合技術を守る",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_5",
+          "text": "反撃作戦だ。融合技術を守る。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f5_0",
+          "text": "まだ戦いは終わっていない。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 57,
+    "chapter": "生体融合",
+    "title": "生体融合：潜入",
+    "objective": "融合技術を守る",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_6",
+          "text": "潜入作戦だ。融合技術を守る。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f5_1",
+          "text": "その記録を見たのか。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 58,
+    "chapter": "生体融合",
+    "title": "生体融合：突破",
+    "objective": "融合技術を守る",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_7",
+          "text": "突破作戦だ。融合技術を守る。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f5_2",
+          "text": "ここから先は戻れない。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 59,
+    "chapter": "生体融合",
+    "title": "生体融合：決戦準備",
+    "objective": "融合技術を守る",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_8",
+          "text": "決戦準備作戦だ。融合技術を守る。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f5_3",
+          "text": "最後の警告だ。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 60,
+    "chapter": "生体融合",
+    "title": "生体融合：決戦",
+    "objective": "融合技術を守る",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_9",
+          "text": "決戦作戦だ。融合技術を守る。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f5_4",
+          "text": "決着をつけよう。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "ゼロの記憶が復元される",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "この戦争の意味が変わったな。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 61,
+    "chapter": "深淵戦線",
+    "title": "深淵戦線：偵察",
+    "objective": "重力炉を停止する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_0",
+          "text": "偵察作戦だ。重力炉を停止する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f9_0",
+          "text": "境界を越えるな。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 62,
+    "chapter": "深淵戦線",
+    "title": "深淵戦線：接触",
+    "objective": "重力炉を停止する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_1",
+          "text": "接触作戦だ。重力炉を停止する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f9_1",
+          "text": "こちらにも守る者がいる。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 63,
+    "chapter": "深淵戦線",
+    "title": "深淵戦線：救出",
+    "objective": "重力炉を停止する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_2",
+          "text": "救出作戦だ。重力炉を停止する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f9_2",
+          "text": "生き残りたいなら話を聞け。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 64,
+    "chapter": "深淵戦線",
+    "title": "深淵戦線：補給",
+    "objective": "重力炉を停止する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_3",
+          "text": "補給作戦だ。重力炉を停止する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f9_3",
+          "text": "補給路を渡すわけにはいかない。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 65,
+    "chapter": "深淵戦線",
+    "title": "深淵戦線：交渉",
+    "objective": "重力炉を停止する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_4",
+          "text": "交渉作戦だ。重力炉を停止する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f9_4",
+          "text": "条件を提示しろ。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 66,
+    "chapter": "深淵戦線",
+    "title": "深淵戦線：反撃",
+    "objective": "重力炉を停止する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_5",
+          "text": "反撃作戦だ。重力炉を停止する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f9_0",
+          "text": "まだ戦いは終わっていない。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 67,
+    "chapter": "深淵戦線",
+    "title": "深淵戦線：潜入",
+    "objective": "重力炉を停止する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_6",
+          "text": "潜入作戦だ。重力炉を停止する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f9_1",
+          "text": "その記録を見たのか。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 68,
+    "chapter": "深淵戦線",
+    "title": "深淵戦線：突破",
+    "objective": "重力炉を停止する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_7",
+          "text": "突破作戦だ。重力炉を停止する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f9_2",
+          "text": "ここから先は戻れない。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 69,
+    "chapter": "深淵戦線",
+    "title": "深淵戦線：決戦準備",
+    "objective": "重力炉を停止する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_8",
+          "text": "決戦準備作戦だ。重力炉を停止する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f9_3",
+          "text": "最後の警告だ。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 70,
+    "chapter": "深淵戦線",
+    "title": "深淵戦線：決戦",
+    "objective": "重力炉を停止する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_9",
+          "text": "決戦作戦だ。重力炉を停止する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f9_4",
+          "text": "決着をつけよう。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "ソフィアが暴走の設計に関与していた",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "この戦争の意味が変わったな。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 71,
+    "chapter": "群体の意志",
+    "title": "群体の意志：偵察",
+    "objective": "群体との停戦を成立させる",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_0",
+          "text": "偵察作戦だ。群体との停戦を成立させる。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f10_0",
+          "text": "境界を越えるな。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 72,
+    "chapter": "群体の意志",
+    "title": "群体の意志：接触",
+    "objective": "群体との停戦を成立させる",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_1",
+          "text": "接触作戦だ。群体との停戦を成立させる。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f10_1",
+          "text": "こちらにも守る者がいる。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 73,
+    "chapter": "群体の意志",
+    "title": "群体の意志：救出",
+    "objective": "群体との停戦を成立させる",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_2",
+          "text": "救出作戦だ。群体との停戦を成立させる。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f10_2",
+          "text": "生き残りたいなら話を聞け。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 74,
+    "chapter": "群体の意志",
+    "title": "群体の意志：補給",
+    "objective": "群体との停戦を成立させる",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_3",
+          "text": "補給作戦だ。群体との停戦を成立させる。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f10_3",
+          "text": "補給路を渡すわけにはいかない。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 75,
+    "chapter": "群体の意志",
+    "title": "群体の意志：交渉",
+    "objective": "群体との停戦を成立させる",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_4",
+          "text": "交渉作戦だ。群体との停戦を成立させる。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f10_4",
+          "text": "条件を提示しろ。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 76,
+    "chapter": "群体の意志",
+    "title": "群体の意志：反撃",
+    "objective": "群体との停戦を成立させる",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_5",
+          "text": "反撃作戦だ。群体との停戦を成立させる。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f10_0",
+          "text": "まだ戦いは終わっていない。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 77,
+    "chapter": "群体の意志",
+    "title": "群体の意志：潜入",
+    "objective": "群体との停戦を成立させる",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_6",
+          "text": "潜入作戦だ。群体との停戦を成立させる。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f10_1",
+          "text": "その記録を見たのか。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 78,
+    "chapter": "群体の意志",
+    "title": "群体の意志：突破",
+    "objective": "群体との停戦を成立させる",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_7",
+          "text": "突破作戦だ。群体との停戦を成立させる。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f10_2",
+          "text": "ここから先は戻れない。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 79,
+    "chapter": "群体の意志",
+    "title": "群体の意志：決戦準備",
+    "objective": "群体との停戦を成立させる",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_8",
+          "text": "決戦準備作戦だ。群体との停戦を成立させる。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f10_3",
+          "text": "最後の警告だ。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 80,
+    "chapter": "群体の意志",
+    "title": "群体の意志：決戦",
+    "objective": "群体との停戦を成立させる",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_9",
+          "text": "決戦作戦だ。群体との停戦を成立させる。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f10_4",
+          "text": "決着をつけよう。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "群体は消された人類の記憶を保存する",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "この戦争の意味が変わったな。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 81,
+    "chapter": "無の王国",
+    "title": "無の王国：偵察",
+    "objective": "消去命令を阻止する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_0",
+          "text": "偵察作戦だ。消去命令を阻止する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f11_0",
+          "text": "境界を越えるな。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 82,
+    "chapter": "無の王国",
+    "title": "無の王国：接触",
+    "objective": "消去命令を阻止する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_1",
+          "text": "接触作戦だ。消去命令を阻止する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f11_1",
+          "text": "こちらにも守る者がいる。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 83,
+    "chapter": "無の王国",
+    "title": "無の王国：救出",
+    "objective": "消去命令を阻止する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_2",
+          "text": "救出作戦だ。消去命令を阻止する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f11_2",
+          "text": "生き残りたいなら話を聞け。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 84,
+    "chapter": "無の王国",
+    "title": "無の王国：補給",
+    "objective": "消去命令を阻止する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_3",
+          "text": "補給作戦だ。消去命令を阻止する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f11_3",
+          "text": "補給路を渡すわけにはいかない。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 85,
+    "chapter": "無の王国",
+    "title": "無の王国：交渉",
+    "objective": "消去命令を阻止する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_4",
+          "text": "交渉作戦だ。消去命令を阻止する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f11_4",
+          "text": "条件を提示しろ。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 86,
+    "chapter": "無の王国",
+    "title": "無の王国：反撃",
+    "objective": "消去命令を阻止する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_5",
+          "text": "反撃作戦だ。消去命令を阻止する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f11_0",
+          "text": "まだ戦いは終わっていない。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 87,
+    "chapter": "無の王国",
+    "title": "無の王国：潜入",
+    "objective": "消去命令を阻止する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_6",
+          "text": "潜入作戦だ。消去命令を阻止する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f11_1",
+          "text": "その記録を見たのか。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 88,
+    "chapter": "無の王国",
+    "title": "無の王国：突破",
+    "objective": "消去命令を阻止する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_7",
+          "text": "突破作戦だ。消去命令を阻止する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f11_2",
+          "text": "ここから先は戻れない。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 89,
+    "chapter": "無の王国",
+    "title": "無の王国：決戦準備",
+    "objective": "消去命令を阻止する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_8",
+          "text": "決戦準備作戦だ。消去命令を阻止する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f11_3",
+          "text": "最後の警告だ。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 90,
+    "chapter": "無の王国",
+    "title": "無の王国：決戦",
+    "objective": "消去命令を阻止する",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_9",
+          "text": "決戦作戦だ。消去命令を阻止する。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f11_4",
+          "text": "決着をつけよう。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "NULLは人類の命令を忠実に実行していた",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "この戦争の意味が変わったな。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 91,
+    "chapter": "最後の地平線",
+    "title": "最後の地平線：偵察",
+    "objective": "重力網の支配を終わらせる",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_0",
+          "text": "偵察作戦だ。重力網の支配を終わらせる。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f11_0",
+          "text": "境界を越えるな。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 92,
+    "chapter": "最後の地平線",
+    "title": "最後の地平線：接触",
+    "objective": "重力網の支配を終わらせる",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_1",
+          "text": "接触作戦だ。重力網の支配を終わらせる。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f11_1",
+          "text": "こちらにも守る者がいる。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 93,
+    "chapter": "最後の地平線",
+    "title": "最後の地平線：救出",
+    "objective": "重力網の支配を終わらせる",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_2",
+          "text": "救出作戦だ。重力網の支配を終わらせる。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f11_2",
+          "text": "生き残りたいなら話を聞け。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 94,
+    "chapter": "最後の地平線",
+    "title": "最後の地平線：補給",
+    "objective": "重力網の支配を終わらせる",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_3",
+          "text": "補給作戦だ。重力網の支配を終わらせる。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f11_3",
+          "text": "補給路を渡すわけにはいかない。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 95,
+    "chapter": "最後の地平線",
+    "title": "最後の地平線：交渉",
+    "objective": "重力網の支配を終わらせる",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_4",
+          "text": "交渉作戦だ。重力網の支配を終わらせる。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f11_4",
+          "text": "条件を提示しろ。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 96,
+    "chapter": "最後の地平線",
+    "title": "最後の地平線：反撃",
+    "objective": "重力網の支配を終わらせる",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_5",
+          "text": "反撃作戦だ。重力網の支配を終わらせる。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f11_0",
+          "text": "まだ戦いは終わっていない。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 97,
+    "chapter": "最後の地平線",
+    "title": "最後の地平線：潜入",
+    "objective": "重力網の支配を終わらせる",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_6",
+          "text": "潜入作戦だ。重力網の支配を終わらせる。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f11_1",
+          "text": "その記録を見たのか。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 98,
+    "chapter": "最後の地平線",
+    "title": "最後の地平線：突破",
+    "objective": "重力網の支配を終わらせる",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_7",
+          "text": "突破作戦だ。重力網の支配を終わらせる。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f11_2",
+          "text": "ここから先は戻れない。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 99,
+    "chapter": "最後の地平線",
+    "title": "最後の地平線：決戦準備",
+    "objective": "重力網の支配を終わらせる",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_8",
+          "text": "決戦準備作戦だ。重力網の支配を終わらせる。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f11_3",
+          "text": "最後の警告だ。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "作戦区域を確保。次の座標を送ります。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "負傷者を収容しろ。先へ進む。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  },
+  {
+    "stage": 100,
+    "chapter": "最後の地平線",
+    "title": "最後の地平線：決戦",
+    "objective": "重力網の支配を終わらせる",
+    "scenes": {
+      "before": [
+        {
+          "speaker": "f0_9",
+          "text": "決戦作戦だ。重力網の支配を終わらせる。",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f11_4",
+          "text": "決着をつけよう。",
+          "expression": "anger"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "全員、配置につけ。生きて帰るぞ。",
+          "pose": "command"
+        }
+      ],
+      "victory": [
+        {
+          "speaker": "f0_6",
+          "text": "要塞を犠牲にして世界を解放する",
+          "expression": "neutral"
+        },
+        {
+          "speaker": "f0_0",
+          "text": "この戦争の意味が変わったな。"
+        }
+      ],
+      "defeat": [
+        {
+          "speaker": "f0_1",
+          "text": "撤退命令。要塞を失えば全てが終わる。",
+          "expression": "hurt"
+        }
+      ]
+    }
+  }
+]
