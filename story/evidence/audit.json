@@ -1,0 +1,25 @@
+{
+  "base": "f7d64b4116c2ef4bd0e024bfbd289f08d208baf4",
+  "auditedHead": "f2ac90b081b20c3304421485808183e9220f4d0d",
+  "mergeConflicts": false,
+  "characters": 65,
+  "stages": 100,
+  "lines": 700,
+  "uniqueTexts": 124,
+  "speakersUsed": 45,
+  "actualPortraitPngs": 0,
+  "existingVerifier": "passed; only checks IDs and stage references; does not validate artwork or script quality",
+  "storyRuntimeIntegration": false,
+  "originalCombatSaveVersion": 2,
+  "hardware": "Shared CoreS3 owned by another session; no device operations in this worktree",
+  "missing": [
+    "65 actual portrait sets",
+    "100 individually authored scenes with battle triggers",
+    "40-60 event CG",
+    "shared dialogue engine",
+    "browser and CoreS3 integration",
+    "story save sidecar",
+    "asset and playback verification",
+    "offline distributions"
+  ]
+}
