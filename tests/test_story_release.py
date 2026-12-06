@@ -9,7 +9,7 @@ story/build_all.py, with no code change. These tests pin that contract:
 - CoreS3 (native C++) and the browser (WebAssembly) read the same release from
   runtime/StoryRelease.h through runtime/Campaign.h, so the decision is never written twice.
 """
-import importlib.util, json, shutil, subprocess, sys, tempfile, unittest
+import importlib.util, json, os, shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -169,3 +169,57 @@ class ReleaseTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class RewriteScriptTests(unittest.TestCase):
+    """The restructured script (story/rewrite, docs/STORY_REWRITE.md) builds through the same
+    pipeline as the default script, never mixes with it, and keeps its promise to the user:
+    species are met chapter by chapter, not all in the first five operations."""
+
+    def setUp(self):
+        self.saved = os.environ.get('CHAOS_STORY_SCRIPT')
+
+    def tearDown(self):
+        if self.saved is None:
+            os.environ.pop('CHAOS_STORY_SCRIPT', None)
+        else:
+            os.environ['CHAOS_STORY_SCRIPT'] = self.saved
+
+    def test_default_script_is_unchanged(self):
+        os.environ.pop('CHAOS_STORY_SCRIPT', None)
+        self.assertEqual(release.script_name(), 'codex')
+        self.assertNotIn('script', release.compute())
+        self.assertEqual(release.cast_additions(), [])
+
+    def test_rewrite_sources_pass_the_release_check(self):
+        os.environ['CHAOS_STORY_SCRIPT'] = 'rewrite'
+        errors, warnings, info = check.check_sources()
+        self.assertEqual(errors, [])
+        self.assertGreaterEqual(info['releasedChapters'], 5)
+        self.assertEqual(info['script'], 'rewrite')
+        lines, title = release.opening_source()
+        self.assertTrue(title and title['title'] and len(lines) >= 10, 'title call and prologue')
+        for path in (ROOT / 'story/rewrite').glob('chapter[0-9][0-9].json'):
+            self.assertEqual(json.loads(path.read_text())['author'], release.REWRITE_AUTHOR, path.name)
+
+    def test_species_are_met_chapter_by_chapter(self):
+        os.environ['CHAOS_STORY_SCRIPT'] = 'rewrite'
+        faction = {c['id']: c['factionKey'] for c in json.loads((ROOT / 'story/characters.json').read_text())}
+        faction.update({c['id']: c['factionKey'] for c in release.cast_additions()})
+        first = {'human-ally': 1, 'human-enemy': 1, 'wildlife': 1, 'enemy-iron': 2, 'ally-verdant': 3,
+                 'ally-prism': 4, 'enemy-crystal': 4, 'ally-orbit': 5, 'hybrid': 6, 'enemy-abyss': 7,
+                 'enemy-swarm': 7, 'enemy-null': 9}
+        for number, rows in release.chapter_sources().items():
+            for row in rows:
+                for pairs in row['scenes'].values():
+                    for speaker, *_ in pairs:
+                        self.assertGreaterEqual(number, first[faction[speaker]],
+                                                f'作戦{row["stage"]}: {speaker} ({faction[speaker]}) speaks before its chapter')
+
+    def test_pending_portrait_never_blocks_a_release(self):
+        os.environ['CHAOS_STORY_SCRIPT'] = 'rewrite'
+        pending = {c['id'] for c in release.cast_additions()}
+        self.assertTrue(pending)
+        _, warnings, _ = check.check_sources()
+        used = {w.split(': ')[1].split()[0] for w in warnings if w.endswith('(pending)')}
+        self.assertLessEqual(used, pending)

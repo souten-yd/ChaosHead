@@ -421,7 +421,7 @@ window.ChaosDialogueUI=class {
   for(let side=0;side<2;side++){const actor=this.actors[side],figure=figures[side],img=figure.querySelector('img');figure.classList.toggle('speaking',actor?.id===line.speaker);figure.classList.toggle('empty',!actor);figure.querySelector('figcaption').textContent=actor?.name||'';
    if(!actor){img.removeAttribute('src');continue;}
    const url=this.data.portraitStates?.[actor.id]?.[this.actorExpressions[side]]||this.data.portraits[actor.id];
-   figure.classList.toggle('missing',!url);if(!url){img.removeAttribute('src');img.alt=actor.name+'（立ち絵なし）';continue;}
+   const pending=!url&&actor.portraitStatus==='pending';/* a new character waiting for art: a shadow and the name */figure.classList.toggle('pending',pending);figure.classList.toggle('missing',!url&&!pending);if(!url){img.removeAttribute('src');img.alt=actor.name+(pending?'（立ち絵準備中）':'（立ち絵なし）');continue;}
    this.image(url);if(img.getAttribute('src')!==url)img.src=url;img.alt=actor.name;}
  }
 };
@@ -439,7 +439,7 @@ const style=document.createElement('style');style.textContent=`
 .story-actors figure{position:relative;margin:0;width:min(34%,260px);transition:opacity .2s,transform .2s,filter .2s;opacity:.55;filter:brightness(.7);transform:scale(.94);transform-origin:bottom center}
 .story-actors figure.speaking{opacity:1;filter:none;transform:none}.story-actors figure.empty{visibility:hidden}
 .story-actors img{display:block;width:100%;aspect-ratio:1;object-fit:contain;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
-.story-actors figure.missing img{visibility:hidden}.story-actors figure.missing::before{content:'立ち絵なし';position:absolute;inset:40% 0 auto;text-align:center;color:#99a5b1;font-size:13px}
+.story-actors figure.missing img,.story-actors figure.pending img{visibility:hidden}.story-actors figure.pending::before{content:'';position:absolute;left:22%;right:22%;top:18%;bottom:8%;background:radial-gradient(circle at 50% 22%,#3a4450 0 17%,transparent 18%),radial-gradient(ellipse at 50% 100%,#3a4450 0 48%,transparent 49%);opacity:.85}.story-actors figure.missing::before{content:'立ち絵なし';position:absolute;inset:40% 0 auto;text-align:center;color:#99a5b1;font-size:13px}
 .story-actors figcaption{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:12px;color:#dfe5ea;text-shadow:0 1px 3px #000}
 .story-box{position:relative;padding:12px 18px 14px;min-height:6.6em;border-top:2px solid #9c8461;background:linear-gradient(#18212b,#121920);cursor:pointer}
 .story-name{display:inline-block;color:#f0cf98;font-size:15px;letter-spacing:.06em;margin-bottom:4px}
