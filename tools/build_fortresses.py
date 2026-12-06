@@ -5,9 +5,34 @@ from PIL import Image
 root=Path(__file__).resolve().parents[1]/'assets/fortresses'
 source=Image.open(root/'atlas.png').convert('RGBA')
 entries=json.loads((root/'catalog.json').read_text())
+def main_body(cell):
+    """The atlas is cut on an even 5x2 grid, so a cell also catches stray ends of its neighbours
+    (a wheel, a gun tip, single dots).  Keep the largest opaque island and the islands that lie
+    within its box (antennas, spires); clear everything else to transparent."""
+    w,h=cell.size;alpha=cell.getchannel('A').load();label=[[0]*w for _ in range(h)];islands=[]
+    for sy in range(h):
+        for sx in range(w):
+            if alpha[sx,sy]<128 or label[sy][sx]:continue
+            n=len(islands)+1;stack=[(sx,sy)];label[sy][sx]=n;pts=[]
+            while stack:
+                x,y=stack.pop();pts.append((x,y))
+                for dx in (-1,0,1):
+                    for dy in (-1,0,1):
+                        u,v=x+dx,y+dy
+                        if 0<=u<w and 0<=v<h and not label[v][u] and alpha[u,v]>=128:label[v][u]=n;stack.append((u,v))
+            islands.append(pts)
+    if not islands:return cell
+    body=max(islands,key=len);x0=min(x for x,_ in body)-2;x1=max(x for x,_ in body)+2;y0=min(y for _,y in body)-2;y1=max(y for _,y in body)+2
+    out=cell.copy();px=out.load()
+    for pts in islands:
+        if pts is body:continue
+        if all(x0<=x<=x1 and y0<=y<=y1 for x,y in pts):continue
+        for x,y in pts:px[x,y]=(0,0,0,0)
+    return out
 for i,b in enumerate(entries):
     row,col=divmod(i,5)
     cell=source.crop((round(col*source.width/5),round(row*source.height/2),round((col+1)*source.width/5),round((row+1)*source.height/2)))
+    cell=main_body(cell)
     cell=cell.crop(cell.getchannel('A').point(lambda a:255 if a>=200 else 0).getbbox())
     cell.thumbnail((134,66),Image.Resampling.NEAREST)
     image=Image.new('RGBA',(144,80))
