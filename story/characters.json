@@ -1668,8 +1668,8 @@
     "speech": "管制官の丁寧な復唱。",
     "appearance": "濃い肌、圧力襟、痩せた顔",
     "factionKey": "ally-orbit",
-    "firstAppearance": null,
-    "storyRole": "設定済み・個別脚本への登場は未執筆",
+    "firstAppearance": 45,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "radio-text",
       "recording": null
@@ -1733,8 +1733,8 @@
     "speech": "実行手順を短く区切る。",
     "appearance": "茶の編み髪、義手、傷ついた船外装甲",
     "factionKey": "ally-orbit",
-    "firstAppearance": null,
-    "storyRole": "設定済み・個別脚本への登場は未執筆",
+    "firstAppearance": 41,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "radio-text",
       "recording": null
@@ -1798,8 +1798,8 @@
     "speech": "観測と推測を必ず分ける。",
     "appearance": "ジンバル望遠鏡頭、金色の断熱箔",
     "factionKey": "ally-orbit",
-    "firstAppearance": null,
-    "storyRole": "設定済み・個別脚本への登場は未執筆",
+    "firstAppearance": 42,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "radio-text",
       "recording": null
@@ -1863,8 +1863,8 @@
     "speech": "礼節を保つが自称は一人の私。",
     "appearance": "透明圧力帽、淡い皮膚、細い接続襟",
     "factionKey": "ally-orbit",
-    "firstAppearance": null,
-    "storyRole": "設定済み・個別脚本への登場は未執筆",
+    "firstAppearance": 45,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "radio-text",
       "recording": null
@@ -1928,8 +1928,8 @@
     "speech": "早口の皮肉。酸素量の話だけ急に真顔になる。",
     "appearance": "銀の巻き髪、補修した橙色ハーネス",
     "factionKey": "ally-orbit",
-    "firstAppearance": null,
-    "storyRole": "設定済み・個別脚本への登場は未執筆",
+    "firstAppearance": 43,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
     "voice": {
       "mode": "radio-text",
       "recording": null

@@ -7170,32 +7170,94 @@
     "trigger": "before",
     "lines": [
       {
-        "speaker": "f0_0",
-        "text": "偵察作戦だ。軌道通信を復旧する。",
+        "speaker": "f0_3",
+        "text": "アステリアの窓、ずっと暗いな。プリズマから離れたって、数字でしか分からない。",
         "expression": "neutral",
+        "pose": "normal",
         "cg": "cg/024.png",
         "position": "left"
       },
       {
-        "speaker": "f10_0",
-        "text": "我らは死者の声を忘れない。",
-        "expression": "anger",
-        "position": "right"
-      },
-      {
-        "speaker": "f0_8",
-        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "speaker": "f0_2",
+        "text": "同じ恒星を回ってるんだ。跳躍するほど遠かねえ。それでもカイトだけで行けば酸素が先に尽きる。",
         "expression": "neutral",
-        "position": "left"
+        "pose": "normal",
+        "position": "right"
       },
       {
         "speaker": "f0_0",
-        "text": "全員、配置につけ。生きて帰るぞ。",
-        "pose": "command",
+        "text": "基地はプリズマに置いてきた。ここから先は迎えに借りができる。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f4_1",
+        "text": "こちらオルビスのリラ。外環に現地基地を回した。礼を言う暇があったら、着艇灯を見て。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "灯が二列あります。右からも着艇許可。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f4_1",
+        "text": "私が点けたのは左だけ。右へ入った船は、帰ってきてない。",
+        "expression": "neutral",
+        "pose": "normal",
         "position": "right"
       }
     ],
-    "status": "templated-draft"
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 321,
+    "stage": 41,
+    "trigger": "start",
+    "lines": [
+      {
+        "speaker": "f4_1",
+        "text": "左の灯を維持する。群体の先導機を滑走面に入れるな。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_3",
+        "text": "了解。次に歓迎される時は、床がある場所で頼むよ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 322,
+    "stage": 41,
+    "trigger": "important",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "右の誘導灯、救難波と同じ優先度で割り込んでいます。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f4_1",
+        "text": "記録して。黙って切ると、また私が灯を見間違えたことになる。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      }
+    ],
+    "status": "authored-unreviewed"
   },
   {
     "id": 324,
@@ -7203,18 +7265,35 @@
     "trigger": "victory",
     "lines": [
       {
-        "speaker": "f0_6",
-        "text": "作戦区域を確保。次の座標を送ります。",
+        "speaker": "f0_3",
+        "text": "床だ。……宇宙で床を見るとはしゃぐ理由、今なら分かる。",
         "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f4_1",
+        "text": "ボルトで外環に留まってるだけよ。大事に踏んで。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "偽の着艇許可を分離できました。消える直前、認証時刻だけ飛びました。",
+        "expression": "neutral",
+        "pose": "normal",
         "position": "left"
       },
       {
         "speaker": "f0_0",
-        "text": "負傷者を収容しろ。先へ進む。",
+        "text": "飛んだ分を埋めるな。時間が抜けたまま、観測者へ届ける。",
+        "expression": "neutral",
+        "pose": "normal",
         "position": "right"
       }
     ],
-    "status": "templated-draft"
+    "status": "authored-unreviewed"
   },
   {
     "id": 325,
@@ -7222,13 +7301,36 @@
     "trigger": "defeat",
     "lines": [
       {
-        "speaker": "f0_1",
-        "text": "撤退命令。要塞を失えば全てが終わる。",
-        "expression": "hurt",
+        "speaker": "f4_1",
+        "text": "着艇板が割れた。引き返して。二列目はまだ生きてる。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "着艇中止。帰りの燃料を使い切るな。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 326,
+    "stage": 41,
+    "trigger": "after",
+    "lines": [
+      {
+        "speaker": "f4_1",
+        "text": "ケプラーが待ってる。あの日も、灯が一つ多かったと言っている。",
+        "expression": "neutral",
+        "pose": "normal",
         "position": "left"
       }
     ],
-    "status": "templated-draft"
+    "status": "authored-unreviewed"
   },
   {
     "id": 328,
@@ -7236,32 +7338,94 @@
     "trigger": "before",
     "lines": [
       {
-        "speaker": "f0_1",
-        "text": "接触作戦だ。軌道通信を復旧する。",
+        "speaker": "f4_2",
+        "text": "データを複製する前に、あの夜の光がここに到達した時刻を計算してくれ。",
         "expression": "neutral",
+        "pose": "normal",
         "cg": "cg/025.png",
         "position": "left"
       },
       {
-        "speaker": "f11_1",
-        "text": "旧命令を実行中。例外申請を拒否する。",
-        "expression": "anger",
+        "speaker": "f0_6",
+        "text": "光が来るまでの差、補正しました。これで旧軍の時刻と並びます。",
+        "expression": "neutral",
+        "pose": "normal",
         "position": "right"
       },
       {
-        "speaker": "f0_8",
-        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "speaker": "f4_2",
+        "text": "では見てくれ。あの点が地上の居住窓だ。最後まで明るかった。",
         "expression": "neutral",
+        "pose": "normal",
         "position": "left"
       },
       {
         "speaker": "f0_0",
-        "text": "全員、配置につけ。生きて帰るぞ。",
-        "pose": "command",
+        "text": "俺が中継器を渡した時刻には、もう避難完了の通知があった。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "窓だけじゃ住人がいた証明にはならない。でも通知だけで、誰もいなかったことにもならない。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f4_2",
+        "text": "窓を一つずつ追える原板を運ぶ。ヌルの管制が削除を要求してきた。理由は、管制時刻と合わないからだ。",
+        "expression": "neutral",
+        "pose": "normal",
         "position": "right"
       }
     ],
-    "status": "templated-draft"
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 329,
+    "stage": 42,
+    "trigger": "start",
+    "lines": [
+      {
+        "speaker": "f0_4",
+        "text": "観測架台を守る。ガラスと目を同時に撃たれるのは御免よ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f4_2",
+        "text": "仕様書では跳弾保証がない。私の計算も、どうか試さないでくれ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 330,
+    "stage": 42,
+    "trigger": "important",
+    "lines": [
+      {
+        "speaker": "f0_6",
+        "text": "旧時刻に丸める処理が、十九秒のずれを消しています。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "丸める前の数値を残して。ずれは今、私たちにとって観測対象よ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      }
+    ],
+    "status": "authored-unreviewed"
   },
   {
     "id": 332,
@@ -7269,18 +7433,35 @@
     "trigger": "victory",
     "lines": [
       {
-        "speaker": "f0_6",
-        "text": "作戦区域を確保。次の座標を送ります。",
+        "speaker": "f4_2",
+        "text": "原板は読める。線一本ずつ見よう。私の解釈も疑ってくれ。",
         "expression": "neutral",
+        "pose": "normal",
         "position": "left"
       },
       {
         "speaker": "f0_0",
-        "text": "負傷者を収容しろ。先へ進む。",
+        "text": "あの日の俺にも、そう言う人がいれば良かった。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "いました。問い返す余裕を部下から奪った命令が、残っています。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "……分かった。その記録も一緒に出す。",
+        "expression": "neutral",
+        "pose": "normal",
         "position": "right"
       }
     ],
-    "status": "templated-draft"
+    "status": "authored-unreviewed"
   },
   {
     "id": 333,
@@ -7288,13 +7469,36 @@
     "trigger": "defeat",
     "lines": [
       {
-        "speaker": "f0_1",
-        "text": "撤退命令。要塞を失えば全てが終わる。",
-        "expression": "hurt",
+        "speaker": "f4_2",
+        "text": "観測器の姿勢が崩れた。これ以上の読み取りは誤差が大きい。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "復旧までは断定しません。分からないところを、そのまま残します。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 334,
+    "stage": 42,
+    "trigger": "after",
+    "lines": [
+      {
+        "speaker": "f4_2",
+        "text": "貨物桟橋の乗員名簿が同じ夜に作られた。船が何人を載せたか、受け取った側に聞こう。",
+        "expression": "neutral",
+        "pose": "normal",
         "position": "left"
       }
     ],
-    "status": "templated-draft"
+    "status": "authored-unreviewed"
   },
   {
     "id": 336,
@@ -7302,32 +7506,94 @@
     "trigger": "before",
     "lines": [
       {
-        "speaker": "f0_2",
-        "text": "救出作戦だ。軌道通信を復旧する。",
+        "speaker": "f4_4",
+        "text": "私がノヴァ。迎えなら、一人分の席で足りる。帳簿は二席に分けて縛って。",
         "expression": "neutral",
+        "pose": "normal",
         "cg": "cg/026.png",
         "position": "left"
       },
       {
-        "speaker": "f1_2",
-        "text": "命令書には避難民の名前など載っていない。",
-        "expression": "anger",
+        "speaker": "f0_3",
+        "text": "一人で帳簿二席ぶん持って逃げてきたのか。",
+        "expression": "neutral",
+        "pose": "normal",
         "position": "right"
       },
       {
-        "speaker": "f0_8",
-        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "speaker": "f4_4",
+        "text": "人の名前を積めない船から降りたの。秤に乗せれば、持ち出せる重さだった。",
         "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f1_2",
+        "text": "旧軍の命令だ。名簿の欠員欄を消せ。私もその書式を渡された。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_4",
+        "text": "空欄にした奴と、空欄を作った奴が、今日は同じ通路にいるのね。",
+        "expression": "neutral",
+        "pose": "normal",
         "position": "left"
       },
       {
         "speaker": "f0_0",
-        "text": "全員、配置につけ。生きて帰るぞ。",
-        "pose": "command",
+        "text": "出口を確保する。誰が何を書いたかは、全員が出てから聞く。",
+        "expression": "neutral",
+        "pose": "normal",
         "position": "right"
       }
     ],
-    "status": "templated-draft"
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 337,
+    "stage": 43,
+    "trigger": "start",
+    "lines": [
+      {
+        "speaker": "f4_4",
+        "text": "帳簿を落としたら拾わないで。写しは私の袖にある。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_7",
+        "text": "なら袖ごと運ぶ。嫌なら自分で走れ、同じ出口だ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 338,
+    "stage": 43,
+    "trigger": "important",
+    "lines": [
+      {
+        "speaker": "f0_4",
+        "text": "敵隊が船腹に寄った。乗客の区画を撃つ角度じゃない。集荷口を狙ってる。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f4_4",
+        "text": "そこに控えがある。私を持ち帰って口止めするより、記録を捨てる方が早いんでしょうね。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      }
+    ],
+    "status": "authored-unreviewed"
   },
   {
     "id": 340,
@@ -7335,18 +7601,35 @@
     "trigger": "victory",
     "lines": [
       {
-        "speaker": "f0_6",
-        "text": "作戦区域を確保。次の座標を送ります。",
+        "speaker": "f4_4",
+        "text": "欠員、百十七。報告値はゼロ。私はどちらも書いてある紙を選んだ。",
         "expression": "neutral",
+        "pose": "normal",
         "position": "left"
       },
       {
-        "speaker": "f0_0",
-        "text": "負傷者を収容しろ。先へ進む。",
+        "speaker": "f1_2",
+        "text": "お前の乗船許可を取り消した処理は、地上で私が受理した。止められたはずだった。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f4_4",
+        "text": "許すかどうかは今決めない。訂正が出せる期限は、とっくに過ぎてるから。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "訂正で上書きせず、あなたたち二人の証言として残します。",
+        "expression": "neutral",
+        "pose": "normal",
         "position": "right"
       }
     ],
-    "status": "templated-draft"
+    "status": "authored-unreviewed"
   },
   {
     "id": 341,
@@ -7354,13 +7637,36 @@
     "trigger": "defeat",
     "lines": [
       {
-        "speaker": "f0_1",
-        "text": "撤退命令。要塞を失えば全てが終わる。",
-        "expression": "hurt",
+        "speaker": "f4_4",
+        "text": "桟橋を閉じる。帳簿は渡した。次は私自身の迎えに来て。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_3",
+        "text": "約束する。今度は席を三つ、きっちり空ける。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 342,
+    "stage": 43,
+    "trigger": "after",
+    "lines": [
+      {
+        "speaker": "f4_4",
+        "text": "欠員の収容予定先は生体区画。今は隔離されてる。誰かが残っていれば、名前が先に要る。",
+        "expression": "neutral",
+        "pose": "normal",
         "position": "left"
       }
     ],
-    "status": "templated-draft"
+    "status": "authored-unreviewed"
   },
   {
     "id": 344,
@@ -7368,32 +7674,94 @@
     "trigger": "before",
     "lines": [
       {
-        "speaker": "f0_3",
-        "text": "補給作戦だ。軌道通信を復旧する。",
+        "speaker": "f2_3",
+        "text": "〈白い床には根がある。鉄の人は見ない。踏む音で、根は人を覚えた〉",
         "expression": "neutral",
+        "pose": "normal",
         "cg": "cg/027.png",
         "position": "left"
       },
       {
-        "speaker": "f2_3",
-        "text": "地の底が泣いている。鉄の足音を止めろ。",
-        "expression": "anger",
+        "speaker": "f4_2",
+        "text": "昔の生体試験床だ。循環装置を止めた日から、酸素をこちらが出している。",
+        "expression": "neutral",
+        "pose": "normal",
         "position": "right"
       },
       {
-        "speaker": "f0_8",
-        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "speaker": "f0_5",
+        "text": "こちらっていうのは、誰のことだ。",
         "expression": "neutral",
+        "pose": "normal",
         "position": "left"
       },
       {
-        "speaker": "f0_0",
-        "text": "全員、配置につけ。生きて帰るぞ。",
-        "pose": "command",
+        "speaker": "f4_2",
+        "text": "根です。整備表から消された、元は実験個体だった。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_3",
+        "text": "床に命を借りてたとはね。金属部分だけ踏むよ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "退避を進めます。人間を運び終えても、大気は落とさないでください。",
+        "expression": "neutral",
+        "pose": "normal",
         "position": "right"
       }
     ],
-    "status": "templated-draft"
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 345,
+    "stage": 44,
+    "trigger": "start",
+    "lines": [
+      {
+        "speaker": "f0_7",
+        "text": "遮断板を手動で起こす。おい床、ちょっと重いものを載せるぞ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f2_3",
+        "text": "〈その足は重い。今度は、静かに〉",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 346,
+    "stage": 44,
+    "trigger": "important",
+    "lines": [
+      {
+        "speaker": "f4_2",
+        "text": "空調制御から停止を要求された。中央では、もう空室になっている。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_5",
+        "text": "信号が正しいかより先に、酸素が必要かを聞いてくれ。ここではまだ、全員が必要だ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      }
+    ],
+    "status": "authored-unreviewed"
   },
   {
     "id": 348,
@@ -7401,18 +7769,35 @@
     "trigger": "victory",
     "lines": [
       {
-        "speaker": "f0_6",
-        "text": "作戦区域を確保。次の座標を送ります。",
+        "speaker": "f2_3",
+        "text": "〈壁を出ても、息が続く。根は残る。離れる子に匂いを持たせる〉",
         "expression": "neutral",
+        "pose": "normal",
         "position": "left"
       },
       {
-        "speaker": "f0_0",
-        "text": "負傷者を収容しろ。先へ進む。",
+        "speaker": "f0_3",
+        "text": "お守りか。俺たちも持ってていいかな。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f4_2",
+        "text": "通気口に植えなければね。グレッグが格納庫を森にしたら泣く。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_5",
+        "text": "泣いてくれる技師がいるうちは、この区画も閉鎖しないで済む。",
+        "expression": "neutral",
+        "pose": "normal",
         "position": "right"
       }
     ],
-    "status": "templated-draft"
+    "status": "authored-unreviewed"
   },
   {
     "id": 349,
@@ -7420,13 +7805,36 @@
     "trigger": "defeat",
     "lines": [
       {
+        "speaker": "f4_2",
+        "text": "弁が閉じた。生体床を開け放したまま戦い続けられない。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_5",
+        "text": "無線を残して下がる。救助者が全員倒れて、また空室扱いになる前に。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 350,
+    "stage": 44,
+    "trigger": "after",
+    "lines": [
+      {
         "speaker": "f0_1",
-        "text": "撤退命令。要塞を失えば全てが終わる。",
-        "expression": "hurt",
+        "text": "地上の欠員はここへ搬入されていませんでした。輸送の再照会を、オルビス評議会へ求めます。",
+        "expression": "neutral",
+        "pose": "normal",
         "position": "left"
       }
     ],
-    "status": "templated-draft"
+    "status": "authored-unreviewed"
   },
   {
     "id": 352,
@@ -7434,32 +7842,116 @@
     "trigger": "before",
     "lines": [
       {
-        "speaker": "f0_4",
-        "text": "交渉作戦だ。軌道通信を復旧する。",
+        "speaker": "f4_0",
+        "text": "私はアーク。うちの船が救助に向かえなかった理由を、同胞の前で示す職にいる。",
         "expression": "neutral",
+        "pose": "normal",
         "cg": "cg/028.png",
         "position": "left"
       },
       {
-        "speaker": "f7_4",
-        "text": "炉を止めれば街が凍る。お前たちに責任が取れるか。",
-        "expression": "anger",
+        "speaker": "f7_3",
+        "text": "離脱艇の違約を執行する。燃料の貸し主に、送り先を決める権利がある。",
+        "expression": "neutral",
+        "pose": "normal",
         "position": "right"
       },
       {
-        "speaker": "f0_8",
-        "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
+        "speaker": "f4_3",
+        "text": "燃料の返済は協議する。誰を拾うかの裁量まで売った条項には、署名していない。",
         "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "緊急命令でかぶせられた署名ではないか、原文を両方並べて確認します。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f4_0",
+        "text": "よろしい。議長席は空ける。自分の判断について今日は被申立人だ。",
+        "expression": "neutral",
+        "pose": "normal",
         "position": "left"
       },
       {
         "speaker": "f0_0",
-        "text": "全員、配置につけ。生きて帰るぞ。",
-        "pose": "command",
+        "text": "なら通路を守る。守る条件に、俺たちへの賛成は付けない。",
+        "expression": "neutral",
+        "pose": "normal",
         "position": "right"
       }
     ],
-    "status": "templated-draft"
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 353,
+    "stage": 45,
+    "trigger": "start",
+    "lines": [
+      {
+        "speaker": "f4_3",
+        "text": "回線を公開します。言い争いで手が離せないので、砲はお願いします。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_7",
+        "text": "ちょうどいい。こっちは言い争いが下手だ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 354,
+    "stage": 45,
+    "trigger": "important",
+    "lines": [
+      {
+        "speaker": "f7_3",
+        "text": "提出された署名、貸し主の鍵のはずが、別の発信器から返った。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f4_3",
+        "text": "そこを消さずに止めてください。執行を止める証拠も、契約書の一部です。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 355,
+    "stage": 45,
+    "trigger": "boss",
+    "lines": [
+      {
+        "speaker": "f7_3",
+        "text": "上位契約機が来る。私の決裁では保留できない。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f4_0",
+        "text": "では私の港を貸そう。保留を宣言した当事者には、武器から隠れる場所が要る。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      }
+    ],
+    "status": "authored-unreviewed"
   },
   {
     "id": 356,
@@ -7467,18 +7959,35 @@
     "trigger": "victory",
     "lines": [
       {
-        "speaker": "f0_6",
-        "text": "作戦区域を確保。次の座標を送ります。",
+        "speaker": "f4_0",
+        "text": "聞かれたことには答える。あの夜、救難艇を一隻でも出すべきだった。私は許可を待った。",
         "expression": "neutral",
+        "pose": "normal",
         "position": "left"
       },
       {
-        "speaker": "f0_0",
-        "text": "負傷者を収容しろ。先へ進む。",
+        "speaker": "f4_3",
+        "text": "許可は来ませんでした。ですが閉鎖命令の控えはあり、時刻が二つあります。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f7_3",
+        "text": "地方の時計でも照合しよう。執行を始めた側として、時計を提供する。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "晶洞の時計なら、管制の修正に従っていません。向こうにも立ち会ってもらいます。",
+        "expression": "neutral",
+        "pose": "normal",
         "position": "right"
       }
     ],
-    "status": "templated-draft"
+    "status": "authored-unreviewed"
   },
   {
     "id": 357,
@@ -7486,13 +7995,36 @@
     "trigger": "defeat",
     "lines": [
       {
-        "speaker": "f0_1",
-        "text": "撤退命令。要塞を失えば全てが終わる。",
-        "expression": "hurt",
+        "speaker": "f4_3",
+        "text": "席が一つ潰れました。残りの出席者は保護区画へ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f4_0",
+        "text": "次も公開で開く。ここを撃った者に、議事の範囲を定めさせない。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      }
+    ],
+    "status": "authored-unreviewed"
+  },
+  {
+    "id": 358,
+    "stage": 45,
+    "trigger": "after",
+    "lines": [
+      {
+        "speaker": "f4_3",
+        "text": "晶洞の時刻原器が検疫を抜けられません。こちらから取りに行き、受け渡しを記録します。",
+        "expression": "neutral",
+        "pose": "normal",
         "position": "left"
       }
     ],
-    "status": "templated-draft"
+    "status": "authored-unreviewed"
   },
   {
     "id": 360,
