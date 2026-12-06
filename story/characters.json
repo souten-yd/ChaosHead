@@ -1,0 +1,2472 @@
+[
+  {
+    "id": "f0_0",
+    "faction": 0,
+    "name": "レオン",
+    "role": "司令官",
+    "portrait": "portraits/f0_0",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f0_1",
+    "faction": 0,
+    "name": "エレナ",
+    "role": "副官",
+    "portrait": "portraits/f0_1",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f0_2",
+    "faction": 0,
+    "name": "グレッグ",
+    "role": "整備士",
+    "portrait": "portraits/f0_2",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f0_3",
+    "faction": 0,
+    "name": "カイ",
+    "role": "偵察兵",
+    "portrait": "portraits/f0_3",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f0_4",
+    "faction": 0,
+    "name": "アイリス",
+    "role": "狙撃手",
+    "portrait": "portraits/f0_4",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f0_5",
+    "faction": 0,
+    "name": "ヴィクター",
+    "role": "軍医",
+    "portrait": "portraits/f0_5",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f0_6",
+    "faction": 0,
+    "name": "ミラ",
+    "role": "通信士",
+    "portrait": "portraits/f0_6",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f0_7",
+    "faction": 0,
+    "name": "ガルド",
+    "role": "重装兵",
+    "portrait": "portraits/f0_7",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f0_8",
+    "faction": 0,
+    "name": "ソフィア",
+    "role": "科学者",
+    "portrait": "portraits/f0_8",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f0_9",
+    "faction": 0,
+    "name": "ゼロ",
+    "role": "義体兵",
+    "portrait": "portraits/f0_9",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f1_0",
+    "faction": 1,
+    "name": "ヴォルフ",
+    "role": "指導者",
+    "portrait": "portraits/f1_0",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f1_1",
+    "faction": 1,
+    "name": "ヘルガ",
+    "role": "戦士",
+    "portrait": "portraits/f1_1",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f1_2",
+    "faction": 1,
+    "name": "ブラント",
+    "role": "技術者",
+    "portrait": "portraits/f1_2",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f1_3",
+    "faction": 1,
+    "name": "リヒター",
+    "role": "外交官",
+    "portrait": "portraits/f1_3",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f1_4",
+    "faction": 1,
+    "name": "ノア",
+    "role": "離反者",
+    "portrait": "portraits/f1_4",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f2_0",
+    "faction": 2,
+    "name": "根の母",
+    "role": "指導者",
+    "portrait": "portraits/f2_0",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f2_1",
+    "faction": 2,
+    "name": "灰牙",
+    "role": "戦士",
+    "portrait": "portraits/f2_1",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f2_2",
+    "faction": 2,
+    "name": "胞子の眼",
+    "role": "技術者",
+    "portrait": "portraits/f2_2",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f2_3",
+    "faction": 2,
+    "name": "古樹",
+    "role": "外交官",
+    "portrait": "portraits/f2_3",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f2_4",
+    "faction": 2,
+    "name": "夜鳴き",
+    "role": "離反者",
+    "portrait": "portraits/f2_4",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f3_0",
+    "faction": 3,
+    "name": "セラ",
+    "role": "指導者",
+    "portrait": "portraits/f3_0",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f3_1",
+    "faction": 3,
+    "name": "ルクス",
+    "role": "戦士",
+    "portrait": "portraits/f3_1",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f3_2",
+    "faction": 3,
+    "name": "イオン",
+    "role": "技術者",
+    "portrait": "portraits/f3_2",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f3_3",
+    "faction": 3,
+    "name": "ネリス",
+    "role": "外交官",
+    "portrait": "portraits/f3_3",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f3_4",
+    "faction": 3,
+    "name": "ヴェイル",
+    "role": "離反者",
+    "portrait": "portraits/f3_4",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f4_0",
+    "faction": 4,
+    "name": "アーク",
+    "role": "指導者",
+    "portrait": "portraits/f4_0",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f4_1",
+    "faction": 4,
+    "name": "リラ",
+    "role": "戦士",
+    "portrait": "portraits/f4_1",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f4_2",
+    "faction": 4,
+    "name": "ケプラー",
+    "role": "技術者",
+    "portrait": "portraits/f4_2",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f4_3",
+    "faction": 4,
+    "name": "シグマ",
+    "role": "外交官",
+    "portrait": "portraits/f4_3",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f4_4",
+    "faction": 4,
+    "name": "ノヴァ",
+    "role": "離反者",
+    "portrait": "portraits/f4_4",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f5_0",
+    "faction": 5,
+    "name": "リーフ",
+    "role": "指導者",
+    "portrait": "portraits/f5_0",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f5_1",
+    "faction": 5,
+    "name": "モス",
+    "role": "戦士",
+    "portrait": "portraits/f5_1",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f5_2",
+    "faction": 5,
+    "name": "アイヴィ",
+    "role": "技術者",
+    "portrait": "portraits/f5_2",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f5_3",
+    "faction": 5,
+    "name": "セージ",
+    "role": "外交官",
+    "portrait": "portraits/f5_3",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f5_4",
+    "faction": 5,
+    "name": "ソーン",
+    "role": "離反者",
+    "portrait": "portraits/f5_4",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f6_0",
+    "faction": 6,
+    "name": "アッシュ",
+    "role": "指導者",
+    "portrait": "portraits/f6_0",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f6_1",
+    "faction": 6,
+    "name": "レン",
+    "role": "戦士",
+    "portrait": "portraits/f6_1",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f6_2",
+    "faction": 6,
+    "name": "ユナ",
+    "role": "技術者",
+    "portrait": "portraits/f6_2",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f6_3",
+    "faction": 6,
+    "name": "クロム",
+    "role": "外交官",
+    "portrait": "portraits/f6_3",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f6_4",
+    "faction": 6,
+    "name": "エコー",
+    "role": "離反者",
+    "portrait": "portraits/f6_4",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f7_0",
+    "faction": 7,
+    "name": "フェルム",
+    "role": "指導者",
+    "portrait": "portraits/f7_0",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f7_1",
+    "faction": 7,
+    "name": "バルク",
+    "role": "戦士",
+    "portrait": "portraits/f7_1",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f7_2",
+    "faction": 7,
+    "name": "リベット",
+    "role": "技術者",
+    "portrait": "portraits/f7_2",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f7_3",
+    "faction": 7,
+    "name": "スラグ",
+    "role": "外交官",
+    "portrait": "portraits/f7_3",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f7_4",
+    "faction": 7,
+    "name": "フォージ",
+    "role": "離反者",
+    "portrait": "portraits/f7_4",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f8_0",
+    "faction": 8,
+    "name": "クォーツ",
+    "role": "指導者",
+    "portrait": "portraits/f8_0",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f8_1",
+    "faction": 8,
+    "name": "オパル",
+    "role": "戦士",
+    "portrait": "portraits/f8_1",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f8_2",
+    "faction": 8,
+    "name": "ルビー",
+    "role": "技術者",
+    "portrait": "portraits/f8_2",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f8_3",
+    "faction": 8,
+    "name": "ジオ",
+    "role": "外交官",
+    "portrait": "portraits/f8_3",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f8_4",
+    "faction": 8,
+    "name": "スピネル",
+    "role": "離反者",
+    "portrait": "portraits/f8_4",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f9_0",
+    "faction": 9,
+    "name": "ネメス",
+    "role": "指導者",
+    "portrait": "portraits/f9_0",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f9_1",
+    "faction": 9,
+    "name": "モラ",
+    "role": "戦士",
+    "portrait": "portraits/f9_1",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f9_2",
+    "faction": 9,
+    "name": "ヴォイド",
+    "role": "技術者",
+    "portrait": "portraits/f9_2",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f9_3",
+    "faction": 9,
+    "name": "ナディル",
+    "role": "外交官",
+    "portrait": "portraits/f9_3",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f9_4",
+    "faction": 9,
+    "name": "アンカー",
+    "role": "離反者",
+    "portrait": "portraits/f9_4",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f10_0",
+    "faction": 10,
+    "name": "クイーン",
+    "role": "指導者",
+    "portrait": "portraits/f10_0",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f10_1",
+    "faction": 10,
+    "name": "ドローン",
+    "role": "戦士",
+    "portrait": "portraits/f10_1",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f10_2",
+    "faction": 10,
+    "name": "シルク",
+    "role": "技術者",
+    "portrait": "portraits/f10_2",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f10_3",
+    "faction": 10,
+    "name": "ハイブ",
+    "role": "外交官",
+    "portrait": "portraits/f10_3",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f10_4",
+    "faction": 10,
+    "name": "スティング",
+    "role": "離反者",
+    "portrait": "portraits/f10_4",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f11_0",
+    "faction": 11,
+    "name": "NULL-0",
+    "role": "指導者",
+    "portrait": "portraits/f11_0",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f11_1",
+    "faction": 11,
+    "name": "NULL-1",
+    "role": "戦士",
+    "portrait": "portraits/f11_1",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f11_2",
+    "faction": 11,
+    "name": "NULL-2",
+    "role": "技術者",
+    "portrait": "portraits/f11_2",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f11_3",
+    "faction": 11,
+    "name": "NULL-3",
+    "role": "外交官",
+    "portrait": "portraits/f11_3",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  },
+  {
+    "id": "f11_4",
+    "faction": 11,
+    "name": "NULL-4",
+    "role": "離反者",
+    "portrait": "portraits/f11_4",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ]
+  }
+]
