@@ -1,0 +1,486 @@
+{
+ "house": "cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+ "items": [
+  {
+   "id": "title",
+   "kind": "bgm",
+   "scene": "タイトル",
+   "prompt": "main title theme 'Ashen Horizon': low strings and metallic percussion carry a noble home melody, building to full orchestra and choir, D minor, awe and adventure, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "duration_sec": 96,
+   "bpm": 84,
+   "loop": true,
+   "maps": [],
+   "note": ""
+  },
+  {
+   "id": "prologue",
+   "kind": "bgm",
+   "scene": "プロローグ（無線・冬）",
+   "prompt": "desolate frozen wasteland after collapse, solo piano and soft radio static texture, low sustained strings, cold wind, quiet hope, D minor, slow, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "duration_sec": 80,
+   "bpm": 70,
+   "loop": true,
+   "maps": [],
+   "note": ""
+  },
+  {
+   "id": "hangar",
+   "kind": "bgm",
+   "scene": "格納庫・灰梟のテーマ",
+   "prompt": "'Ash Owl' home theme: warm low strings melody over metallic hammer and anvil percussion, steady work groove in a fortress hangar, D dorian, hopeful craftsmanship, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "duration_sec": 80,
+   "bpm": 100,
+   "loop": true,
+   "maps": [],
+   "note": ""
+  },
+  {
+   "id": "voyage",
+   "kind": "bgm",
+   "scene": "航行・作戦地図",
+   "prompt": "fortress on the march across frozen plains, steady rolling caterpillar-track rhythm, low strings ostinato, horns, sense of journey and anticipation, adventurous, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "duration_sec": 88,
+   "bpm": 96,
+   "loop": true,
+   "maps": [],
+   "note": ""
+  },
+  {
+   "id": "talk_daily",
+   "kind": "bgm",
+   "scene": "会話・日常（食堂）",
+   "prompt": "mess hall warmth, small ensemble of low strings, acoustic guitar and soft clarinet, clinking cookware rhythm, gentle humor, homecoming, D major, cinematic hybrid orchestral score",
+   "duration_sec": 72,
+   "bpm": 96,
+   "loop": true,
+   "maps": [],
+   "note": "会話の場面"
+  },
+  {
+   "id": "talk_briefing",
+   "kind": "bgm",
+   "scene": "会話・作戦会議",
+   "prompt": "tactical briefing, tense pulsing low synth, ticking clock percussion, restrained strings, focused and calculating, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "duration_sec": 72,
+   "bpm": 90,
+   "loop": true,
+   "maps": [],
+   "note": ""
+  },
+  {
+   "id": "talk_intrigue",
+   "kind": "bgm",
+   "scene": "会話・リヒターの主題（穏やか）",
+   "prompt": "Richter's theme: graceful and beautiful chamber string quartet, warm, polite, elegant, A minor, gentle waltz-like lilt, intimate",
+   "duration_sec": 72,
+   "bpm": 72,
+   "loop": true,
+   "maps": [],
+   "note": "後半の冷たい変奏 richter_cold はこの曲から DSP で作る（同じ旋律を遅く・低く・歪ませる）"
+  },
+  {
+   "id": "ghost_broadcast",
+   "kind": "bgm",
+   "scene": "亡霊兵器・古い放送",
+   "prompt": "ghost war machines, old crackling radio broadcast textures, mechanical repetitive loop, endless distant alarm siren, cold minimal ostinato, dread, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "duration_sec": 72,
+   "bpm": 100,
+   "loop": true,
+   "maps": [],
+   "note": "STORY_MOOD の亡霊兵器"
+  },
+  {
+   "id": "talk_loss",
+   "kind": "bgm",
+   "scene": "会話・喪失",
+   "prompt": "elegy for the fallen, sorrowful solo cello and piano, soft choir, reading the names of the dead, tender and grieving, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "duration_sec": 80,
+   "bpm": 64,
+   "loop": true,
+   "maps": [],
+   "note": ""
+  },
+  {
+   "id": "talk_rally",
+   "kind": "bgm",
+   "scene": "会話・反撃・共闘",
+   "prompt": "rallying counterattack, rising snare roll and building brass, heroic choir, hope rekindled, uplifting and thrilling, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "duration_sec": 72,
+   "bpm": 120,
+   "loop": true,
+   "maps": [],
+   "note": ""
+  },
+  {
+   "id": "battle_human-ally",
+   "kind": "bgm",
+   "scene": "通常戦・human-ally",
+   "prompt": "battle theme, D minor dorian, bold french horns and trumpets heroic melody, snare march, taiko, driving string ostinato, hopeful and adventurous, energetic combat loop, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "duration_sec": 80,
+   "bpm": 112,
+   "loop": true,
+   "maps": [
+    "human-ally/battle",
+    "human-ally/frontier"
+   ],
+   "note": ""
+  },
+  {
+   "id": "battle_human-enemy",
+   "kind": "bgm",
+   "scene": "通常戦・human-enemy",
+   "prompt": "battle theme, A phrygian, aggressive distorted synth saw bass, low brass stabs, industrial snare, cold military menace, tense pursuit, energetic combat loop, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "duration_sec": 80,
+   "bpm": 122,
+   "loop": true,
+   "maps": [
+    "human-enemy/battle",
+    "human-enemy/frontier"
+   ],
+   "note": ""
+  },
+  {
+   "id": "battle_wildlife",
+   "kind": "bgm",
+   "scene": "通常戦・wildlife",
+   "prompt": "battle theme, C minor pentatonic, tribal wooden percussion and frame drums in 5/4, deep bamboo flute, primal growls of low strings, untamed and wild, energetic combat loop, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "duration_sec": 80,
+   "bpm": 100,
+   "loop": true,
+   "maps": [
+    "wildlife/battle",
+    "wildlife/frontier"
+   ],
+   "note": ""
+  },
+  {
+   "id": "battle_ally-prism",
+   "kind": "bgm",
+   "scene": "通常戦・ally-prism",
+   "prompt": "battle theme, G lydian, 3/4 waltz pulse, crystalline glass bells and celesta arpeggios rising, shimmering strings, bright wonder with heroic brass, energetic combat loop, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "duration_sec": 80,
+   "bpm": 108,
+   "loop": true,
+   "maps": [
+    "ally-prism/battle",
+    "ally-prism/frontier"
+   ],
+   "note": ""
+  },
+  {
+   "id": "battle_ally-orbit",
+   "kind": "bgm",
+   "scene": "通常戦・ally-orbit",
+   "prompt": "battle theme, B-flat minor, rotating ring bells, 5/4 pulse, huge sub bass gravity swells, spacious choir pads, majestic orbital march, energetic combat loop, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "duration_sec": 80,
+   "bpm": 104,
+   "loop": true,
+   "maps": [
+    "ally-orbit/battle",
+    "ally-orbit/frontier"
+   ],
+   "note": ""
+  },
+  {
+   "id": "battle_ally-verdant",
+   "kind": "bgm",
+   "scene": "通常戦・ally-verdant",
+   "prompt": "battle theme, F dorian, plucked harp and koto ostinato, woodwinds, warm cellos, organic hand percussion, renewal and resolve, driving, energetic combat loop, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "duration_sec": 80,
+   "bpm": 110,
+   "loop": true,
+   "maps": [
+    "ally-verdant/battle",
+    "ally-verdant/frontier"
+   ],
+   "note": ""
+  },
+  {
+   "id": "battle_hybrid",
+   "kind": "bgm",
+   "scene": "通常戦・hybrid",
+   "prompt": "battle theme, D major lydian, fusion of brass, glass bells and plucked strings, synth arpeggiator, soaring and triumphant, united future, energetic combat loop, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "duration_sec": 80,
+   "bpm": 118,
+   "loop": true,
+   "maps": [
+    "hybrid/battle",
+    "hybrid/frontier"
+   ],
+   "note": ""
+  },
+  {
+   "id": "battle_enemy-iron",
+   "kind": "bgm",
+   "scene": "通常戦・enemy-iron",
+   "prompt": "battle theme, E locrian, pounding industrial metal percussion, anvil hits, tritone brass, grinding distorted synth, relentless machine pressure, energetic combat loop, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "duration_sec": 80,
+   "bpm": 128,
+   "loop": true,
+   "maps": [
+    "enemy-iron/battle",
+    "enemy-iron/frontier"
+   ],
+   "note": ""
+  },
+  {
+   "id": "battle_enemy-crystal",
+   "kind": "bgm",
+   "scene": "通常戦・enemy-crystal",
+   "prompt": "battle theme, F-sharp octatonic, sharp 3/4, dissonant glass shards, stabbing pizzicato, unstable eerie brass, fractured and threatening, energetic combat loop, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "duration_sec": 80,
+   "bpm": 120,
+   "loop": true,
+   "maps": [
+    "enemy-crystal/battle",
+    "enemy-crystal/frontier"
+   ],
+   "note": ""
+  },
+  {
+   "id": "battle_enemy-abyss",
+   "kind": "bgm",
+   "scene": "通常戦・enemy-abyss",
+   "prompt": "battle theme, F minor, deep sub bass drones, sonar pings, slow heavy taiko, descending low brass, underwater pressure, ominous, energetic combat loop, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "duration_sec": 80,
+   "bpm": 92,
+   "loop": true,
+   "maps": [
+    "enemy-abyss/battle",
+    "enemy-abyss/frontier"
+   ],
+   "note": ""
+  },
+  {
+   "id": "battle_enemy-swarm",
+   "kind": "bgm",
+   "scene": "通常戦・enemy-swarm",
+   "prompt": "battle theme, B phrygian, fast 7/8 pulse, buzzing staccato strings, tight electronic percussion, frantic hive chase, relentless, energetic combat loop, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "duration_sec": 80,
+   "bpm": 148,
+   "loop": true,
+   "maps": [
+    "enemy-swarm/battle",
+    "enemy-swarm/frontier"
+   ],
+   "note": ""
+  },
+  {
+   "id": "battle_enemy-null",
+   "kind": "bgm",
+   "scene": "通常戦・enemy-null",
+   "prompt": "battle theme, F-sharp harmonic minor, hollow empty space, inharmonic ring tones, reversed swells, distant choir, sparse heavy hits, void dread, energetic combat loop, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "duration_sec": 80,
+   "bpm": 96,
+   "loop": true,
+   "maps": [
+    "enemy-null/battle",
+    "enemy-null/frontier"
+   ],
+   "note": ""
+  },
+  {
+   "id": "boss_human",
+   "kind": "bgm",
+   "scene": "ボス・人類系",
+   "prompt": "massive boss battle, D minor, colossal choir and full brass, double-time taiko, pounding low strings, desperate heroism, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "duration_sec": 88,
+   "bpm": 116,
+   "loop": true,
+   "maps": [
+    "human-ally/boss",
+    "human-enemy/boss",
+    "hybrid/boss"
+   ],
+   "note": ""
+  },
+  {
+   "id": "boss_beast",
+   "kind": "bgm",
+   "scene": "ボス・原生系",
+   "prompt": "giant beast boss, primal war drums, roaring low brass, frantic strings, wild ferocity, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "duration_sec": 88,
+   "bpm": 108,
+   "loop": true,
+   "maps": [
+    "wildlife/boss",
+    "ally-verdant/boss"
+   ],
+   "note": ""
+  },
+  {
+   "id": "boss_machine",
+   "kind": "bgm",
+   "scene": "ボス・鉄骸",
+   "prompt": "colossal war machine boss, crushing industrial percussion, heavy distorted synth and brass, tritone choir, overwhelming, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "duration_sec": 88,
+   "bpm": 132,
+   "loop": true,
+   "maps": [
+    "enemy-iron/boss"
+   ],
+   "note": ""
+  },
+  {
+   "id": "boss_crystal",
+   "kind": "bgm",
+   "scene": "ボス・結晶系",
+   "prompt": "crystal titan boss, shattering glass percussion, dissonant choir in 3/4, frantic string runs, alien and majestic, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "duration_sec": 88,
+   "bpm": 120,
+   "loop": true,
+   "maps": [
+    "enemy-crystal/boss",
+    "ally-prism/boss"
+   ],
+   "note": ""
+  },
+  {
+   "id": "boss_deep",
+   "kind": "bgm",
+   "scene": "ボス・深淵と虚環",
+   "prompt": "abyssal void boss, enormous sub bass, slow crushing hits, dark choir, eerie inharmonic bells, terrifying scale, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "duration_sec": 88,
+   "bpm": 96,
+   "loop": true,
+   "maps": [
+    "enemy-abyss/boss",
+    "enemy-null/boss",
+    "ally-orbit/boss"
+   ],
+   "note": ""
+  },
+  {
+   "id": "boss_swarm",
+   "kind": "bgm",
+   "scene": "ボス・群針",
+   "prompt": "swarm queen boss, frantic 7/8 pulse, buzzing strings, explosive percussion, relentless choir stabs, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "duration_sec": 88,
+   "bpm": 150,
+   "loop": true,
+   "maps": [
+    "enemy-swarm/boss"
+   ],
+   "note": ""
+  },
+  {
+   "id": "boss_charon",
+   "kind": "bgm",
+   "scene": "専用機カロン（リヒター）",
+   "prompt": "nemesis boss theme, elegant warm string chords twisted into cold distorted menace, pipe organ, pounding brass, betrayal and fury, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "duration_sec": 88,
+   "bpm": 112,
+   "loop": true,
+   "maps": [],
+   "note": ""
+  },
+  {
+   "id": "large_unit",
+   "kind": "bgm",
+   "scene": "大型機接近（突撃）",
+   "prompt": "alarm of approaching heavy unit, urgent driving ostinato, brass warning calls, accelerating percussion, adrenaline, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "duration_sec": 72,
+   "bpm": 124,
+   "loop": true,
+   "maps": [
+    "human-ally/assault",
+    "human-enemy/assault",
+    "wildlife/assault",
+    "ally-prism/assault",
+    "ally-orbit/assault",
+    "ally-verdant/assault",
+    "hybrid/assault",
+    "enemy-iron/assault",
+    "enemy-crystal/assault",
+    "enemy-abyss/assault",
+    "enemy-swarm/assault",
+    "enemy-null/assault"
+   ],
+   "note": ""
+  },
+  {
+   "id": "victory",
+   "kind": "bgm",
+   "scene": "勝利",
+   "prompt": "victory fanfare, triumphant brass and choir, D major, then warm celebratory theme, joyful relief, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "duration_sec": 48,
+   "bpm": 112,
+   "loop": true,
+   "maps": [
+    "human-ally/awakening",
+    "human-enemy/awakening",
+    "wildlife/awakening",
+    "ally-prism/awakening",
+    "ally-orbit/awakening",
+    "ally-verdant/awakening",
+    "hybrid/awakening",
+    "enemy-iron/awakening",
+    "enemy-crystal/awakening",
+    "enemy-abyss/awakening",
+    "enemy-swarm/awakening",
+    "enemy-null/awakening"
+   ],
+   "note": ""
+  },
+  {
+   "id": "defeat",
+   "kind": "bgm",
+   "scene": "敗北",
+   "prompt": "defeat, somber low strings and fading horn, smoke and ash, quiet resolve to try again, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "duration_sec": 30,
+   "bpm": 60,
+   "loop": false,
+   "maps": [],
+   "note": ""
+  },
+  {
+   "id": "chapter_end",
+   "kind": "bgm",
+   "scene": "章の終わり",
+   "prompt": "chapter ending, reflective and warm, piano and strings with distant horn theme, hope over a ruined horizon, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "duration_sec": 48,
+   "bpm": 76,
+   "loop": false,
+   "maps": [],
+   "note": ""
+  },
+  {
+   "id": "finale",
+   "kind": "bgm",
+   "scene": "終幕「灰燼の地平線」",
+   "prompt": "grand finale 'Ashen Horizon': the fortress's last voyage into the gravity well, full orchestra and choir with low strings and metallic percussion home theme at its largest, triumphant then bittersweet, ending with a lone solo cello, cinematic hybrid orchestral score, sci-fi war epic, heavy and weighty low end",
+   "duration_sec": 180,
+   "bpm": 84,
+   "loop": false,
+   "maps": [],
+   "note": ""
+  }
+ ],
+ "derived": [
+  {
+   "id": "richter_cold",
+   "from": "talk_intrigue",
+   "dsp": "0.8 倍速・5 半音下げ・低域の歪み・残響",
+   "scene": "リヒターの主題（冷たい変奏・68 以降）"
+  },
+  {
+   "id": "sunken_city",
+   "from": "hangar",
+   "dsp": "0.5 倍速（時間の遅れ）・7 半音下げ・低い持続音を重ねる",
+   "scene": "沈んだ街・時間の遅れ"
+  },
+  {
+   "id": "title_call",
+   "from": "title",
+   "dsp": "重い一打→1.2 秒の無音→主題（ループしない導入）",
+   "scene": "タイトルコール"
+  }
+ ],
+ "procedural": [
+  {
+   "id": "head_presence",
+   "scene": "《ヘッド》の音",
+   "note": "旋律なし。低い持続音と長い無音。手元の合成"
+  }
+ ]
+}
