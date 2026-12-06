@@ -1,0 +1,3780 @@
+{
+  "version": 1,
+  "complete": false,
+  "logicalTargetStates": 3900,
+  "actualBasePortraits": 65,
+  "missingCharacters": 0,
+  "animationLayersComplete": false,
+  "records": [
+    {
+      "id": "f0_0",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f0_0/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 37996,
+      "sha256": "abb28dbf00429317894f7cc8b8e70472eedbd514be08f16fc2f9bf13a61660b2",
+      "crc32": 3932774636,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/human-ally-front-atlas.png",
+      "sourceRect": [
+        0,
+        0,
+        397,
+        396
+      ]
+    },
+    {
+      "id": "f0_0",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f0_0/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "56ad50a56d36fba7fb923b6474db325a6d2793eeec0fe46ee5625a1a1fd110b4",
+      "crc32": 2435878682,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/human-ally-front-atlas.png",
+      "sourceRect": [
+        0,
+        0,
+        397,
+        396
+      ]
+    },
+    {
+      "id": "f0_1",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f0_1/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 36636,
+      "sha256": "b9bf2a4e97daf5e23b1e2d9ca47e3beec5bbf28d8db260c2861444a7e119f4d8",
+      "crc32": 818913817,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/human-ally-front-atlas.png",
+      "sourceRect": [
+        397,
+        0,
+        793,
+        396
+      ]
+    },
+    {
+      "id": "f0_1",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f0_1/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "3bcd794fb81c2bc5f4443c4cc865a670c9df6b4b03d06bd2b97d58ea491c055d",
+      "crc32": 4120220046,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/human-ally-front-atlas.png",
+      "sourceRect": [
+        397,
+        0,
+        793,
+        396
+      ]
+    },
+    {
+      "id": "f0_2",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f0_2/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 41482,
+      "sha256": "672d01e6806d883b4440f7b965d06130374b32786c840499e19142dcff9482dd",
+      "crc32": 2808337433,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/human-ally-front-atlas.png",
+      "sourceRect": [
+        793,
+        0,
+        1190,
+        396
+      ]
+    },
+    {
+      "id": "f0_2",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f0_2/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "15d3843a5454d2d62a18ba4b1ad3737d0716e7a7d0ffc3deae16aa3266fccc32",
+      "crc32": 888252705,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/human-ally-front-atlas.png",
+      "sourceRect": [
+        793,
+        0,
+        1190,
+        396
+      ]
+    },
+    {
+      "id": "f0_3",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f0_3/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 41511,
+      "sha256": "3c7c58ec14b7e403f9dd5508f09ff340165e795491be73649b16909f34626284",
+      "crc32": 3376332281,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/human-ally-front-atlas.png",
+      "sourceRect": [
+        1190,
+        0,
+        1586,
+        396
+      ]
+    },
+    {
+      "id": "f0_3",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f0_3/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "73bc66f12eacbce26519c86efd8096768145695f334aa7c087c33d08940b2cf6",
+      "crc32": 2203521054,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/human-ally-front-atlas.png",
+      "sourceRect": [
+        1190,
+        0,
+        1586,
+        396
+      ]
+    },
+    {
+      "id": "f0_4",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f0_4/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 45702,
+      "sha256": "d9f71b4d423959618ea185e819d3182449626c683bc4e524f1a112ded6f14da6",
+      "crc32": 3249102676,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/human-ally-front-atlas.png",
+      "sourceRect": [
+        1586,
+        0,
+        1983,
+        396
+      ]
+    },
+    {
+      "id": "f0_4",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f0_4/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "69d442b558a9bded488c2af4da19a2145f7012434a7cf082a202cea3fd5884c5",
+      "crc32": 176583194,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/human-ally-front-atlas.png",
+      "sourceRect": [
+        1586,
+        0,
+        1983,
+        396
+      ]
+    },
+    {
+      "id": "f0_5",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f0_5/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 37604,
+      "sha256": "704b0446250e5bd462bb59ab34061ea7b0ea2353a1f0cd427b16e27d61282c8f",
+      "crc32": 1645791787,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/human-ally-front-atlas.png",
+      "sourceRect": [
+        0,
+        396,
+        397,
+        793
+      ]
+    },
+    {
+      "id": "f0_5",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f0_5/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "3ccc333daf6bc9cdbddc9d69280305cf66fb6d74a34fd74fe483f5b6e488bd11",
+      "crc32": 2823248204,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/human-ally-front-atlas.png",
+      "sourceRect": [
+        0,
+        396,
+        397,
+        793
+      ]
+    },
+    {
+      "id": "f0_6",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f0_6/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 42113,
+      "sha256": "2a8fa3ea4628a83580c2fa60a66284b9048d7f2e8fc2f4e076fc7b4b6b01a39b",
+      "crc32": 2408914802,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/human-ally-front-atlas.png",
+      "sourceRect": [
+        397,
+        396,
+        793,
+        793
+      ]
+    },
+    {
+      "id": "f0_6",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f0_6/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "600e2eeb9fe98a511d7556c3171526e6ecd68f6aaffaa988a459f047191f3802",
+      "crc32": 3816978220,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/human-ally-front-atlas.png",
+      "sourceRect": [
+        397,
+        396,
+        793,
+        793
+      ]
+    },
+    {
+      "id": "f0_7",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f0_7/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 44982,
+      "sha256": "7b95ab0a418a129b3040bafaf34d35d7a046656264c3b5ae1e525e84c0bd8af7",
+      "crc32": 828214470,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/human-ally-front-atlas.png",
+      "sourceRect": [
+        793,
+        396,
+        1190,
+        793
+      ]
+    },
+    {
+      "id": "f0_7",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f0_7/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "0aabe0ea98b5f14908efa3de414e7c3856c5bb19ef16d16db38c0075e4889da3",
+      "crc32": 709931950,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/human-ally-front-atlas.png",
+      "sourceRect": [
+        793,
+        396,
+        1190,
+        793
+      ]
+    },
+    {
+      "id": "f0_8",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f0_8/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 43838,
+      "sha256": "4b32131768761286831d55d5085d0db77cc3819f9833bd8e1815a847879baae5",
+      "crc32": 3369171235,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/human-ally-front-atlas.png",
+      "sourceRect": [
+        1190,
+        396,
+        1586,
+        793
+      ]
+    },
+    {
+      "id": "f0_8",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f0_8/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "cb876aa4ab08a438c2007cbdf2bbdde9b19e165f4296b4f9fc1f591d355ac97a",
+      "crc32": 3489544752,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/human-ally-front-atlas.png",
+      "sourceRect": [
+        1190,
+        396,
+        1586,
+        793
+      ]
+    },
+    {
+      "id": "f0_9",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f0_9/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 37137,
+      "sha256": "d1c56800e134fbe90659240485608c135628398dc1520457b12afe43429d0b3a",
+      "crc32": 4159876333,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/human-ally-front-atlas.png",
+      "sourceRect": [
+        1586,
+        396,
+        1983,
+        793
+      ]
+    },
+    {
+      "id": "f0_9",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f0_9/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "bf3623b0d084f8bca5b3b6b5dd0638b33a1bd1535ca3843fda591bb7655da5f7",
+      "crc32": 208107830,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/human-ally-front-atlas.png",
+      "sourceRect": [
+        1586,
+        396,
+        1983,
+        793
+      ]
+    },
+    {
+      "id": "f1_0",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f1_0/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 50678,
+      "sha256": "4c73ec35d5bb11b0bc4eb42c429a094c3822abbf4f9d7611be4865d4b7a65eb8",
+      "crc32": 4280774273,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/human-enemy-front-atlas.png",
+      "sourceRect": [
+        0,
+        0,
+        434,
+        724
+      ]
+    },
+    {
+      "id": "f1_0",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f1_0/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "cac57abe992f18699962d961d50c8ca371ae40445ea32a998434e34791462cff",
+      "crc32": 2787186055,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/human-enemy-front-atlas.png",
+      "sourceRect": [
+        0,
+        0,
+        434,
+        724
+      ]
+    },
+    {
+      "id": "f1_1",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f1_1/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 48696,
+      "sha256": "30e15aaefc4b4c0bd9a21ec6a85e57e9e89871ff28b3caea6283e4b281e33f8b",
+      "crc32": 3273556839,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/human-enemy-front-atlas.png",
+      "sourceRect": [
+        434,
+        0,
+        869,
+        724
+      ]
+    },
+    {
+      "id": "f1_1",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f1_1/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "b82789fdf436399505c39c0939186202fadf444b67f5b0392e044d902ddbfb14",
+      "crc32": 772312829,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/human-enemy-front-atlas.png",
+      "sourceRect": [
+        434,
+        0,
+        869,
+        724
+      ]
+    },
+    {
+      "id": "f1_2",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f1_2/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 48693,
+      "sha256": "de04df4783c1060a426b0355007afb1ae472915bcfc969d5ec9b8c5ddb2d6875",
+      "crc32": 3825205209,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/human-enemy-front-atlas.png",
+      "sourceRect": [
+        869,
+        0,
+        1303,
+        724
+      ]
+    },
+    {
+      "id": "f1_2",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f1_2/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "7d6b3d4cc7d24e9fb23d7e094c088d2c0248e1a285646d249824b204157358c1",
+      "crc32": 1124585550,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/human-enemy-front-atlas.png",
+      "sourceRect": [
+        869,
+        0,
+        1303,
+        724
+      ]
+    },
+    {
+      "id": "f1_3",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f1_3/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 46012,
+      "sha256": "8a9e7af954e6298bcfa359e9ed51de63b3fd8666801524c10a20a8320d4f35ac",
+      "crc32": 1753551982,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/human-enemy-front-atlas.png",
+      "sourceRect": [
+        1303,
+        0,
+        1738,
+        724
+      ]
+    },
+    {
+      "id": "f1_3",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f1_3/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "e6c4133f092dfd55daf4c948037c43ab6fc62d4887eff0ef4e34313ffa18864f",
+      "crc32": 862394743,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/human-enemy-front-atlas.png",
+      "sourceRect": [
+        1303,
+        0,
+        1738,
+        724
+      ]
+    },
+    {
+      "id": "f1_4",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f1_4/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 44408,
+      "sha256": "f8691d8883cae0eb20cb9150d2d859ab45622baa7df242df1c0f648d912e12f8",
+      "crc32": 1865297119,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/human-enemy-front-atlas.png",
+      "sourceRect": [
+        1738,
+        0,
+        2172,
+        724
+      ]
+    },
+    {
+      "id": "f1_4",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f1_4/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "d134c0529ddd7107114e1c9f5c07bb72d3161f3e558ef249cf3a6cf49221a1dc",
+      "crc32": 2849956402,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/human-enemy-front-atlas.png",
+      "sourceRect": [
+        1738,
+        0,
+        2172,
+        724
+      ]
+    },
+    {
+      "id": "f2_0",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f2_0/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 48562,
+      "sha256": "8512407395d0087d2283c3a5a70b3f891f1200965afc66ddd1d8c80bd19a94e7",
+      "crc32": 1929653014,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/wildlife-front-atlas.png",
+      "sourceRect": [
+        0,
+        0,
+        441,
+        713
+      ]
+    },
+    {
+      "id": "f2_0",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f2_0/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "43af98d2030f59bf53e82be1a61339060e25cf1edbfd7e6cb8f5d150f3edd951",
+      "crc32": 2521039163,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/wildlife-front-atlas.png",
+      "sourceRect": [
+        0,
+        0,
+        441,
+        713
+      ]
+    },
+    {
+      "id": "f2_1",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f2_1/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 41567,
+      "sha256": "9fca0af09406c3c876c55f3d8867603a033349dcbf5a7e3ffbefafc656f271e7",
+      "crc32": 2610958496,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/wildlife-front-atlas.png",
+      "sourceRect": [
+        441,
+        0,
+        882,
+        713
+      ]
+    },
+    {
+      "id": "f2_1",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f2_1/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "2f91e5f02cdf72653eccfe8a3888695e71b04afb165596b00c5a7a3f5fb38d72",
+      "crc32": 2428563535,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/wildlife-front-atlas.png",
+      "sourceRect": [
+        441,
+        0,
+        882,
+        713
+      ]
+    },
+    {
+      "id": "f2_2",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f2_2/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 45018,
+      "sha256": "3f27f81896dd3194c2c2ccdc5a321e51671c9f6b885cca5a55d6184930e05be4",
+      "crc32": 3201152097,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/wildlife-front-atlas.png",
+      "sourceRect": [
+        882,
+        0,
+        1322,
+        713
+      ]
+    },
+    {
+      "id": "f2_2",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f2_2/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "1427143519573ff061666f153fa282cac8958883db92191414ddbf54b222e309",
+      "crc32": 1799337305,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/wildlife-front-atlas.png",
+      "sourceRect": [
+        882,
+        0,
+        1322,
+        713
+      ]
+    },
+    {
+      "id": "f2_3",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f2_3/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 45199,
+      "sha256": "57d485c02ca98cdc02603ca68650b93c3d5320a855e2be4ee37c7fb2845bf720",
+      "crc32": 1119353079,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/wildlife-front-atlas.png",
+      "sourceRect": [
+        1322,
+        0,
+        1763,
+        713
+      ]
+    },
+    {
+      "id": "f2_3",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f2_3/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "6a5fb9bbc5d6597bcf9f81f3a6a21ca1b1fb8d64db4ed30be3636da9344cb3a4",
+      "crc32": 2736414628,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/wildlife-front-atlas.png",
+      "sourceRect": [
+        1322,
+        0,
+        1763,
+        713
+      ]
+    },
+    {
+      "id": "f2_4",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f2_4/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 41927,
+      "sha256": "92ec46232f5878dd95edde2611c959584d7c9d2e71c6f10856a3df5c7f59c2ab",
+      "crc32": 3428807556,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/wildlife-front-atlas.png",
+      "sourceRect": [
+        1763,
+        0,
+        2204,
+        713
+      ]
+    },
+    {
+      "id": "f2_4",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f2_4/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "17aae84a4d7409866d73d2798d50b9ccf5be047cf3eff3f2938d4a08669b2c0f",
+      "crc32": 191196458,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/wildlife-front-atlas.png",
+      "sourceRect": [
+        1763,
+        0,
+        2204,
+        713
+      ]
+    },
+    {
+      "id": "f3_0",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f3_0/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 60959,
+      "sha256": "5846bd50915bb8a6ae417237a19897b15c5958c5205586af0ccc1c8d76f16ab1",
+      "crc32": 3520646920,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/ally-prism-front-atlas.png",
+      "sourceRect": [
+        0,
+        0,
+        434,
+        724
+      ]
+    },
+    {
+      "id": "f3_0",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f3_0/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "2679d774f7ba247b9b2250bd94882411531a97025ffae75db232f3f1cedad801",
+      "crc32": 1970081731,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/ally-prism-front-atlas.png",
+      "sourceRect": [
+        0,
+        0,
+        434,
+        724
+      ]
+    },
+    {
+      "id": "f3_1",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f3_1/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 58355,
+      "sha256": "701c86e746260ec45c154e455b0b7b42b5a30dd50d9a88a40e7d70914ae45583",
+      "crc32": 4290519655,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/ally-prism-front-atlas.png",
+      "sourceRect": [
+        434,
+        0,
+        869,
+        724
+      ]
+    },
+    {
+      "id": "f3_1",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f3_1/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "74f81ca40ee36153a19131a9d3e6ff670b2c51bb34a403a4936db15542b069c3",
+      "crc32": 662992819,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/ally-prism-front-atlas.png",
+      "sourceRect": [
+        434,
+        0,
+        869,
+        724
+      ]
+    },
+    {
+      "id": "f3_2",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f3_2/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 68643,
+      "sha256": "48eff1049f0078b91d63ed3971354eff6a1d03bd1e23646b5da87a98b8a6743c",
+      "crc32": 4284965860,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/ally-prism-front-atlas.png",
+      "sourceRect": [
+        869,
+        0,
+        1303,
+        724
+      ]
+    },
+    {
+      "id": "f3_2",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f3_2/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "7a631da7e4ed2c9c60c449ffacfdddd723bd90d14062e793aa66a29b73c4c1be",
+      "crc32": 622521112,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/ally-prism-front-atlas.png",
+      "sourceRect": [
+        869,
+        0,
+        1303,
+        724
+      ]
+    },
+    {
+      "id": "f3_3",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f3_3/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 64162,
+      "sha256": "2386babd3d362063e7c10ac78353c76b98131bfc01201dd2be02881c53d4e2bc",
+      "crc32": 2823667925,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/ally-prism-front-atlas.png",
+      "sourceRect": [
+        1303,
+        0,
+        1738,
+        724
+      ]
+    },
+    {
+      "id": "f3_3",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f3_3/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "1a9896efe092e6cff40e7ae1a4ea06592e6d715b2e408fffccc1eb205c2416cf",
+      "crc32": 300536075,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/ally-prism-front-atlas.png",
+      "sourceRect": [
+        1303,
+        0,
+        1738,
+        724
+      ]
+    },
+    {
+      "id": "f3_4",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f3_4/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 54993,
+      "sha256": "643dcc9e25a9c031106e09adb54661712881d16a8cdbf7094c6ce0cf1378fe3a",
+      "crc32": 2951073023,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/ally-prism-front-atlas.png",
+      "sourceRect": [
+        1738,
+        0,
+        2172,
+        724
+      ]
+    },
+    {
+      "id": "f3_4",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f3_4/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "96b26f1ffbc8ed474d7dcc88a4f6a532a407721cefbb59cd39aa0b132fbc4c07",
+      "crc32": 3873757323,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/ally-prism-front-atlas.png",
+      "sourceRect": [
+        1738,
+        0,
+        2172,
+        724
+      ]
+    },
+    {
+      "id": "f4_0",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f4_0/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 51081,
+      "sha256": "f78a33f5587f2e37007a2bd07ae5e5c630497d0fcb20d0512158d6ddcdc39dc7",
+      "crc32": 652057835,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/ally-orbit-front-atlas.png",
+      "sourceRect": [
+        0,
+        0,
+        434,
+        724
+      ]
+    },
+    {
+      "id": "f4_0",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f4_0/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "75287493bb4265dad204bc604455ff43cc6b8f5da8bfa0d1cfb7e44b573e3b4e",
+      "crc32": 2057309084,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/ally-orbit-front-atlas.png",
+      "sourceRect": [
+        0,
+        0,
+        434,
+        724
+      ]
+    },
+    {
+      "id": "f4_1",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f4_1/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 54690,
+      "sha256": "a05b2ad6bd3f863b28f891a1bddc1682da1c8805a9644682b65e1d37ce738979",
+      "crc32": 3518325947,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/ally-orbit-front-atlas.png",
+      "sourceRect": [
+        434,
+        0,
+        869,
+        724
+      ]
+    },
+    {
+      "id": "f4_1",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f4_1/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "7b31653e9b682c84969053fa2e18b2fac06e9f76d3857270787536fe017267e7",
+      "crc32": 13246974,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/ally-orbit-front-atlas.png",
+      "sourceRect": [
+        434,
+        0,
+        869,
+        724
+      ]
+    },
+    {
+      "id": "f4_2",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f4_2/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 58860,
+      "sha256": "1d962f6caafa84bb2eb53b66769f28977789f4486bfe4e348ec862fd959589f1",
+      "crc32": 248466724,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/ally-orbit-front-atlas.png",
+      "sourceRect": [
+        869,
+        0,
+        1303,
+        724
+      ]
+    },
+    {
+      "id": "f4_2",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f4_2/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "1d110dcd59d1f3485b38c6f47a0829d403e5ff4870a6c67a495150ba18b08850",
+      "crc32": 1940499796,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/ally-orbit-front-atlas.png",
+      "sourceRect": [
+        869,
+        0,
+        1303,
+        724
+      ]
+    },
+    {
+      "id": "f4_3",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f4_3/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 55388,
+      "sha256": "801138cbbd5f0b4d5c600c82c681aef64ec017c0528ecff9d1224136f277e467",
+      "crc32": 932154953,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/ally-orbit-front-atlas.png",
+      "sourceRect": [
+        1303,
+        0,
+        1738,
+        724
+      ]
+    },
+    {
+      "id": "f4_3",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f4_3/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "ea5872bca6dc53a9d3ee3568cedb940b9be07d3cca1ebfb6c9d55cc44095c905",
+      "crc32": 2249629404,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/ally-orbit-front-atlas.png",
+      "sourceRect": [
+        1303,
+        0,
+        1738,
+        724
+      ]
+    },
+    {
+      "id": "f4_4",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f4_4/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 54463,
+      "sha256": "eb0c612cda47015351047c2a7adf2a1806c9215ee083378719ae44430e1b8d98",
+      "crc32": 3558515906,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/ally-orbit-front-atlas.png",
+      "sourceRect": [
+        1738,
+        0,
+        2172,
+        724
+      ]
+    },
+    {
+      "id": "f4_4",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f4_4/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "3ef383d2b55047087d6eac715d84ce9c09d5f7202026fc074dce1eee61836a41",
+      "crc32": 1330846781,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/ally-orbit-front-atlas.png",
+      "sourceRect": [
+        1738,
+        0,
+        2172,
+        724
+      ]
+    },
+    {
+      "id": "f5_0",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f5_0/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 57273,
+      "sha256": "e2c69e5f7317760217e3d24b25e01081d3f10fd06001cd50ba920d425de390ee",
+      "crc32": 1865738475,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/ally-verdant-front-atlas.png",
+      "sourceRect": [
+        0,
+        0,
+        434,
+        724
+      ]
+    },
+    {
+      "id": "f5_0",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f5_0/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "77a6b22a39a9174916d79ac614aaa8dbe1c14b983fc2c569efce15b9759c77ea",
+      "crc32": 827387198,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/ally-verdant-front-atlas.png",
+      "sourceRect": [
+        0,
+        0,
+        434,
+        724
+      ]
+    },
+    {
+      "id": "f5_1",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f5_1/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 52744,
+      "sha256": "ea5b375731a34b2811a9b9299a512428860fd4874c5e7b9384aa26af8de2843f",
+      "crc32": 1265480453,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/ally-verdant-front-atlas.png",
+      "sourceRect": [
+        434,
+        0,
+        869,
+        724
+      ]
+    },
+    {
+      "id": "f5_1",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f5_1/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "cd67e539376af3f95ecf77ee7d52cf6a7b5d16e7abd630d805f748e2e8702b2e",
+      "crc32": 3760663808,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/ally-verdant-front-atlas.png",
+      "sourceRect": [
+        434,
+        0,
+        869,
+        724
+      ]
+    },
+    {
+      "id": "f5_2",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f5_2/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 60485,
+      "sha256": "157189cc46775652c880ed74fd3361c3cc209c7881cf75365f37a00cdb37aa8b",
+      "crc32": 2665113128,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/ally-verdant-front-atlas.png",
+      "sourceRect": [
+        869,
+        0,
+        1303,
+        724
+      ]
+    },
+    {
+      "id": "f5_2",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f5_2/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "8dddc695491ddcdfe89282efa7486d8f65ff9f841e060b2d7e0bbda2eed66098",
+      "crc32": 2646284224,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/ally-verdant-front-atlas.png",
+      "sourceRect": [
+        869,
+        0,
+        1303,
+        724
+      ]
+    },
+    {
+      "id": "f5_3",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f5_3/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 53400,
+      "sha256": "6a847d42b6c385e47f73ed86cc04c4cfb36106aefa9d70b5dd922ef077f096fc",
+      "crc32": 796810319,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/ally-verdant-front-atlas.png",
+      "sourceRect": [
+        1303,
+        0,
+        1738,
+        724
+      ]
+    },
+    {
+      "id": "f5_3",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f5_3/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "e20ddb38d2763e09459e51c6cb4f34f7399aaaf7ca89599744f90f1c038c1417",
+      "crc32": 3844401805,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/ally-verdant-front-atlas.png",
+      "sourceRect": [
+        1303,
+        0,
+        1738,
+        724
+      ]
+    },
+    {
+      "id": "f5_4",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f5_4/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 53574,
+      "sha256": "04e779206a9975fce3e0ad040aeb4eb0cc95a7340edde6a65feeebd4ba717e5f",
+      "crc32": 4155496298,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/ally-verdant-front-atlas.png",
+      "sourceRect": [
+        1738,
+        0,
+        2172,
+        724
+      ]
+    },
+    {
+      "id": "f5_4",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f5_4/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "8c198461030abf1fc3fb033d501b704c04598aa7634434fc5ea383bbf076e891",
+      "crc32": 788412583,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/ally-verdant-front-atlas.png",
+      "sourceRect": [
+        1738,
+        0,
+        2172,
+        724
+      ]
+    },
+    {
+      "id": "f6_0",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f6_0/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 49183,
+      "sha256": "7fb6e8e4f9c454177fcd6eac727bded67cda3bbe16af7d0913582bbf698f4488",
+      "crc32": 2698818553,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/hybrid-front-atlas.png",
+      "sourceRect": [
+        0,
+        0,
+        438,
+        718
+      ]
+    },
+    {
+      "id": "f6_0",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f6_0/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "f0059caa77587f3bf19a5c4e0f5ce1b9ff45db22145253df3eb4ff0e439a690e",
+      "crc32": 710320729,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/hybrid-front-atlas.png",
+      "sourceRect": [
+        0,
+        0,
+        438,
+        718
+      ]
+    },
+    {
+      "id": "f6_1",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f6_1/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 54755,
+      "sha256": "5b85170ab25ce06c8df364e066a0ded778e397bf8eb8ed09ddec1c5b604bdaa8",
+      "crc32": 2030491287,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/hybrid-front-atlas.png",
+      "sourceRect": [
+        438,
+        0,
+        875,
+        718
+      ]
+    },
+    {
+      "id": "f6_1",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f6_1/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "d71d13488baf438844f856dea3d5983b9fb238ef0ffc7e08df5cf171e4496bad",
+      "crc32": 2230050228,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/hybrid-front-atlas.png",
+      "sourceRect": [
+        438,
+        0,
+        875,
+        718
+      ]
+    },
+    {
+      "id": "f6_2",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f6_2/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 54812,
+      "sha256": "c0adcadaba6280edf7c7538854eb5387c76f92aff4dbe7396c111d0c0c07068d",
+      "crc32": 3656917978,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/hybrid-front-atlas.png",
+      "sourceRect": [
+        875,
+        0,
+        1313,
+        718
+      ]
+    },
+    {
+      "id": "f6_2",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f6_2/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "d435ae4f365ec2cf092930310fcc0bc32a59d7e03dd8b6ee68ea9a0e099d5c33",
+      "crc32": 3461614059,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/hybrid-front-atlas.png",
+      "sourceRect": [
+        875,
+        0,
+        1313,
+        718
+      ]
+    },
+    {
+      "id": "f6_3",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f6_3/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 53087,
+      "sha256": "361695ef8027b117d05c3c4469280b705238baac119228f8fa373d7b29f8cf92",
+      "crc32": 2985207111,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/hybrid-front-atlas.png",
+      "sourceRect": [
+        1313,
+        0,
+        1750,
+        718
+      ]
+    },
+    {
+      "id": "f6_3",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f6_3/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "feec026967c4c1b02b5b60d1f15b7dd5a1f703c6b9922c58abc73b70c40563e1",
+      "crc32": 3994714265,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/hybrid-front-atlas.png",
+      "sourceRect": [
+        1313,
+        0,
+        1750,
+        718
+      ]
+    },
+    {
+      "id": "f6_4",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f6_4/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 55498,
+      "sha256": "f030136230273edef1cbcf606d7ab5b03837019dc7ca77a50cde16ff4009c1f3",
+      "crc32": 2918126953,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/hybrid-front-atlas.png",
+      "sourceRect": [
+        1750,
+        0,
+        2188,
+        718
+      ]
+    },
+    {
+      "id": "f6_4",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f6_4/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "371f424d3eadc0921c840bdc18246bd889ced7f0d33c560f10cf57d7105c2b67",
+      "crc32": 1883907104,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/hybrid-front-atlas.png",
+      "sourceRect": [
+        1750,
+        0,
+        2188,
+        718
+      ]
+    },
+    {
+      "id": "f7_0",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f7_0/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 52238,
+      "sha256": "e96e2b4b4ae7380b3aa122da34212809528631dc3f938ce6c87c2a3171d46238",
+      "crc32": 2156298294,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-iron-front-atlas.png",
+      "sourceRect": [
+        0,
+        0,
+        434,
+        724
+      ]
+    },
+    {
+      "id": "f7_0",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f7_0/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "b5ba402b8957f1412c715e3d922481c118745a3dd84c38bc4a01e43f39340e6d",
+      "crc32": 1526881577,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-iron-front-atlas.png",
+      "sourceRect": [
+        0,
+        0,
+        434,
+        724
+      ]
+    },
+    {
+      "id": "f7_1",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f7_1/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 48375,
+      "sha256": "0079b469b897830772763f8ad69533c189e3e34f9cf2b3c678802c8e2b8fc329",
+      "crc32": 2365003820,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-iron-front-atlas.png",
+      "sourceRect": [
+        434,
+        0,
+        869,
+        724
+      ]
+    },
+    {
+      "id": "f7_1",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f7_1/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "c8cd62bf2b34cad506d271c6dbee3d24bac7e9c65252533dd1eac09334154f03",
+      "crc32": 1005677720,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-iron-front-atlas.png",
+      "sourceRect": [
+        434,
+        0,
+        869,
+        724
+      ]
+    },
+    {
+      "id": "f7_2",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f7_2/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 47104,
+      "sha256": "d8bcda995c1324dfc264efbb584abd2eeff9b4b79acceb60662578e167245dea",
+      "crc32": 3400145416,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-iron-front-atlas.png",
+      "sourceRect": [
+        869,
+        0,
+        1303,
+        724
+      ]
+    },
+    {
+      "id": "f7_2",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f7_2/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "40940904ed9d610831b228bc2f4ce194922f9d24390d275ace9ca2f6bf2c6329",
+      "crc32": 2618547151,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-iron-front-atlas.png",
+      "sourceRect": [
+        869,
+        0,
+        1303,
+        724
+      ]
+    },
+    {
+      "id": "f7_3",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f7_3/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 38696,
+      "sha256": "feb54c95e08ff0dde87616a39a8c8816537277c2c8919b5b1006033d6a883a65",
+      "crc32": 3650840224,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-iron-front-atlas.png",
+      "sourceRect": [
+        1303,
+        0,
+        1738,
+        724
+      ]
+    },
+    {
+      "id": "f7_3",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f7_3/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "2d223802763e1cb52fab0c6b9059b0a1e278eb28cacde26747e85e99382416ce",
+      "crc32": 2671631935,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-iron-front-atlas.png",
+      "sourceRect": [
+        1303,
+        0,
+        1738,
+        724
+      ]
+    },
+    {
+      "id": "f7_4",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f7_4/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 45655,
+      "sha256": "0b5521a99429fbfb32e7e985df43145bfcccdd7687bf1b361ffa5d76f3dd3c84",
+      "crc32": 2893066464,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-iron-front-atlas.png",
+      "sourceRect": [
+        1738,
+        0,
+        2172,
+        724
+      ]
+    },
+    {
+      "id": "f7_4",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f7_4/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "d9f8449e2a65ee19cbfe7e7ef1a6450d741a9a34a97ee60f13517ad90df1097e",
+      "crc32": 3175054341,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-iron-front-atlas.png",
+      "sourceRect": [
+        1738,
+        0,
+        2172,
+        724
+      ]
+    },
+    {
+      "id": "f8_0",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f8_0/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 56705,
+      "sha256": "c43d743fcc29ef0362f3b4f6580a19c6c5e7f10dff6fe827704b924e0696a9e8",
+      "crc32": 3264937115,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-crystal-front-atlas.png",
+      "sourceRect": [
+        0,
+        0,
+        434,
+        724
+      ]
+    },
+    {
+      "id": "f8_0",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f8_0/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "a84b24798e2805173c32c5dccef480f7aa35ac5535e700ea94b4d722c1dd1c94",
+      "crc32": 4078097688,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-crystal-front-atlas.png",
+      "sourceRect": [
+        0,
+        0,
+        434,
+        724
+      ]
+    },
+    {
+      "id": "f8_1",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f8_1/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 51328,
+      "sha256": "4806d83a695157f63e9c73e332c6a7bd564580b8d68adc93d37cd19f21d4d81a",
+      "crc32": 3299521442,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-crystal-front-atlas.png",
+      "sourceRect": [
+        434,
+        0,
+        869,
+        724
+      ]
+    },
+    {
+      "id": "f8_1",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f8_1/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "720ff855c069dc7e5d580c24edeb458421f8bb3756cedd8c399726f1e3496610",
+      "crc32": 3844965752,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-crystal-front-atlas.png",
+      "sourceRect": [
+        434,
+        0,
+        869,
+        724
+      ]
+    },
+    {
+      "id": "f8_2",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f8_2/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 44150,
+      "sha256": "98838c19da833e7934b29e8e34ac135931bb1f8649d9abf97e5d2bc6a4933279",
+      "crc32": 1318491580,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-crystal-front-atlas.png",
+      "sourceRect": [
+        869,
+        0,
+        1303,
+        724
+      ]
+    },
+    {
+      "id": "f8_2",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f8_2/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "8bbace8f05659c4286dbb03cdbcc80f0b9953a449e83296ad34bd43194cb6209",
+      "crc32": 1615730178,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-crystal-front-atlas.png",
+      "sourceRect": [
+        869,
+        0,
+        1303,
+        724
+      ]
+    },
+    {
+      "id": "f8_3",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f8_3/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 52128,
+      "sha256": "c7c7f28fa7cf68fecdd709c0b3182e89a8a7a6449a8d74a3b42ce37736d33eaf",
+      "crc32": 467951541,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-crystal-front-atlas.png",
+      "sourceRect": [
+        1303,
+        0,
+        1738,
+        724
+      ]
+    },
+    {
+      "id": "f8_3",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f8_3/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "dbe1e4855e194a5f2822bd98ccac37aff7d493812d83dd8c58c4658a0c3c484f",
+      "crc32": 3321881740,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-crystal-front-atlas.png",
+      "sourceRect": [
+        1303,
+        0,
+        1738,
+        724
+      ]
+    },
+    {
+      "id": "f8_4",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f8_4/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 44870,
+      "sha256": "8d1358eac26a7feb9ad99f03970a4e28e941a78d7fd6329a83826e82b3262756",
+      "crc32": 1034378725,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-crystal-front-atlas.png",
+      "sourceRect": [
+        1738,
+        0,
+        2172,
+        724
+      ]
+    },
+    {
+      "id": "f8_4",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f8_4/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "676e1f0c3d76953b984b6d2100e3638313032618ae1cb19077f4073ffc83946c",
+      "crc32": 2138784014,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-crystal-front-atlas.png",
+      "sourceRect": [
+        1738,
+        0,
+        2172,
+        724
+      ]
+    },
+    {
+      "id": "f9_0",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f9_0/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 56117,
+      "sha256": "4ca092ff36307afee1c1bff7917863e569e33d9b978b491f51234c81046caa58",
+      "crc32": 520881497,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-abyss-front-atlas.png",
+      "sourceRect": [
+        0,
+        0,
+        434,
+        725
+      ]
+    },
+    {
+      "id": "f9_0",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f9_0/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "cf71f20003866ae10fdc277a18bf7f3b66059c652cc41fd5888b53fa6fb3a399",
+      "crc32": 1592753805,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-abyss-front-atlas.png",
+      "sourceRect": [
+        0,
+        0,
+        434,
+        725
+      ]
+    },
+    {
+      "id": "f9_1",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f9_1/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 55383,
+      "sha256": "373655d0f7c60a1048fb6af040745f898132a6ebb5ce934cc150f51f74bb8e96",
+      "crc32": 314573237,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-abyss-front-atlas.png",
+      "sourceRect": [
+        434,
+        0,
+        868,
+        725
+      ]
+    },
+    {
+      "id": "f9_1",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f9_1/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "194b8bc8e41cc8c8cd5d80e70f861062387ee04c8a9bbfe528523304e61f562a",
+      "crc32": 1494909026,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-abyss-front-atlas.png",
+      "sourceRect": [
+        434,
+        0,
+        868,
+        725
+      ]
+    },
+    {
+      "id": "f9_2",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f9_2/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 55370,
+      "sha256": "e07f592fc7069a6db220bc77acd47e757570c457828b1a323ee576633ba8c79b",
+      "crc32": 1207047856,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-abyss-front-atlas.png",
+      "sourceRect": [
+        868,
+        0,
+        1301,
+        725
+      ]
+    },
+    {
+      "id": "f9_2",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f9_2/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "2347b23b5b4c683206bbb03a8dd499cf9cb01d725f4fbe8fb12f2191f9ff081c",
+      "crc32": 150967558,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-abyss-front-atlas.png",
+      "sourceRect": [
+        868,
+        0,
+        1301,
+        725
+      ]
+    },
+    {
+      "id": "f9_3",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f9_3/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 53833,
+      "sha256": "917ec19e4683e85012378695d3e074a3daa6449d0267efdb2451010c28d1ec0d",
+      "crc32": 3663225548,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-abyss-front-atlas.png",
+      "sourceRect": [
+        1301,
+        0,
+        1735,
+        725
+      ]
+    },
+    {
+      "id": "f9_3",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f9_3/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "fefcfb3aaf6f5269da1efc2b4281ad1f231cf5c48b46382fc0e5955b69722d09",
+      "crc32": 1508781630,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-abyss-front-atlas.png",
+      "sourceRect": [
+        1301,
+        0,
+        1735,
+        725
+      ]
+    },
+    {
+      "id": "f9_4",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f9_4/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 53254,
+      "sha256": "02d2a2b6d27665359b9c40fe3cde532e334f625313d323b4cc59d54b50b9b5a9",
+      "crc32": 3043885476,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-abyss-front-atlas.png",
+      "sourceRect": [
+        1735,
+        0,
+        2169,
+        725
+      ]
+    },
+    {
+      "id": "f9_4",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f9_4/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "a9498eb755937b3657e8cddbe71584db124bb8255fb3725cf006386f67e6173d",
+      "crc32": 4018956639,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-abyss-front-atlas.png",
+      "sourceRect": [
+        1735,
+        0,
+        2169,
+        725
+      ]
+    },
+    {
+      "id": "f10_0",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f10_0/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 54236,
+      "sha256": "60566abb5b90fdde387b4a58e83b68a9d3b8a8bdfe51140c109ccf6c28c97095",
+      "crc32": 4235550842,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-swarm-front-atlas.png",
+      "sourceRect": [
+        0,
+        0,
+        434,
+        724
+      ]
+    },
+    {
+      "id": "f10_0",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f10_0/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "45e5503a60adfe6ddeaa185a0de3cff704dcfab7734753372776551b9461b2ec",
+      "crc32": 1027280455,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-swarm-front-atlas.png",
+      "sourceRect": [
+        0,
+        0,
+        434,
+        724
+      ]
+    },
+    {
+      "id": "f10_1",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f10_1/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 45149,
+      "sha256": "d786e78ba25a80d5fce70e185f0561b2aa797c9e62f01daa4fd534262c8ba6ba",
+      "crc32": 3657754482,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-swarm-front-atlas.png",
+      "sourceRect": [
+        434,
+        0,
+        869,
+        724
+      ]
+    },
+    {
+      "id": "f10_1",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f10_1/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "d4da3158a87c37314f7298aea614c99a3ed84fc8ff48b03bb34f707aeedb964a",
+      "crc32": 1163380928,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-swarm-front-atlas.png",
+      "sourceRect": [
+        434,
+        0,
+        869,
+        724
+      ]
+    },
+    {
+      "id": "f10_2",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f10_2/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 52182,
+      "sha256": "23bf7f2ab9a9a2a100c7536f5553359bbad3d3e518198ed82a654bf9d3e2ecb6",
+      "crc32": 2076927725,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-swarm-front-atlas.png",
+      "sourceRect": [
+        869,
+        0,
+        1303,
+        724
+      ]
+    },
+    {
+      "id": "f10_2",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f10_2/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "44de04d8e6e662edd09a41aaf4e982c00821c2a34c620204ccc13a93cd843231",
+      "crc32": 1995196465,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-swarm-front-atlas.png",
+      "sourceRect": [
+        869,
+        0,
+        1303,
+        724
+      ]
+    },
+    {
+      "id": "f10_3",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f10_3/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 49373,
+      "sha256": "e98fdbb17a77eabf55e9d935195ce7d77e3360b359f22ea305921a43246cc4e5",
+      "crc32": 2368589765,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-swarm-front-atlas.png",
+      "sourceRect": [
+        1303,
+        0,
+        1738,
+        724
+      ]
+    },
+    {
+      "id": "f10_3",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f10_3/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "f3a169165f5bcea4d0e5c716e492f6b88f89761251b58e294afff7ca4f3d3744",
+      "crc32": 386098478,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-swarm-front-atlas.png",
+      "sourceRect": [
+        1303,
+        0,
+        1738,
+        724
+      ]
+    },
+    {
+      "id": "f10_4",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f10_4/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 39577,
+      "sha256": "1663d1155d19663e1be9940b2625048aa2bca2d9aef591687c4b9cc0686d75f5",
+      "crc32": 2415427712,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-swarm-front-atlas.png",
+      "sourceRect": [
+        1738,
+        0,
+        2172,
+        724
+      ]
+    },
+    {
+      "id": "f10_4",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f10_4/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "f088fe99789a1004b4caef4ad88a89f054e693e6ab8fa65a209e7e3850312080",
+      "crc32": 219964830,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-swarm-front-atlas.png",
+      "sourceRect": [
+        1738,
+        0,
+        2172,
+        724
+      ]
+    },
+    {
+      "id": "f11_0",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f11_0/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 46603,
+      "sha256": "24be66153f9dd0332db2179efea88e58ee5b6ff9a5e680cf56f323774addb5ed",
+      "crc32": 74108646,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-null-front-atlas.png",
+      "sourceRect": [
+        0,
+        0,
+        434,
+        724
+      ]
+    },
+    {
+      "id": "f11_0",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f11_0/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "3101f1ee1836191cf63604878d1729a8b2aa59220ad1c5e8894663882dd71320",
+      "crc32": 3320612258,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-null-front-atlas.png",
+      "sourceRect": [
+        0,
+        0,
+        434,
+        724
+      ]
+    },
+    {
+      "id": "f11_1",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f11_1/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 42364,
+      "sha256": "ef62caa22d73eeebc8e00ed3c19f87a494e10be24311447c22ed8519597890e6",
+      "crc32": 3818742046,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-null-front-atlas.png",
+      "sourceRect": [
+        434,
+        0,
+        869,
+        724
+      ]
+    },
+    {
+      "id": "f11_1",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f11_1/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "d58ae55afc8822be7173b91a5715088404debf814dd4f9f31893d744449fb3d0",
+      "crc32": 1737294780,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-null-front-atlas.png",
+      "sourceRect": [
+        434,
+        0,
+        869,
+        724
+      ]
+    },
+    {
+      "id": "f11_2",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f11_2/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 54548,
+      "sha256": "e4a61fee2e2131e0a0f36a5e32b0b84a6791c58d2b309d12a5467f40a8559f0e",
+      "crc32": 1789957220,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-null-front-atlas.png",
+      "sourceRect": [
+        869,
+        0,
+        1303,
+        724
+      ]
+    },
+    {
+      "id": "f11_2",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f11_2/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "096fcfa2931610d1aed971b0b5279be15b82f28e1858e3a248b3d90b9fbd0bda",
+      "crc32": 252261207,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-null-front-atlas.png",
+      "sourceRect": [
+        869,
+        0,
+        1303,
+        724
+      ]
+    },
+    {
+      "id": "f11_3",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f11_3/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 38237,
+      "sha256": "2417313b80fe6ae048e4d7f65087b4ca1ac9f5e714db132ab8438bdd10325f4c",
+      "crc32": 2174493807,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-null-front-atlas.png",
+      "sourceRect": [
+        1303,
+        0,
+        1738,
+        724
+      ]
+    },
+    {
+      "id": "f11_3",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f11_3/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "6aee30003d6fa27450827568c68fd8b47e4326c70ee70a9b46f02bb3af8da22b",
+      "crc32": 4157293331,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-null-front-atlas.png",
+      "sourceRect": [
+        1303,
+        0,
+        1738,
+        724
+      ]
+    },
+    {
+      "id": "f11_4",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f11_4/front.png",
+      "format": "rgba-png",
+      "width": 160,
+      "height": 160,
+      "bytes": 49051,
+      "sha256": "d9bfee15ac1b862880d5e239b467c3297727e866d82fe6ddda28b8165987f81b",
+      "crc32": 506799277,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-null-front-atlas.png",
+      "sourceRect": [
+        1738,
+        0,
+        2172,
+        724
+      ]
+    },
+    {
+      "id": "f11_4",
+      "state": {
+        "direction": "front",
+        "expression": "neutral",
+        "pose": "normal",
+        "mouth": "closed",
+        "eye": "normal"
+      },
+      "path": "portraits/f11_4/front.rgb",
+      "format": "rgb565le",
+      "width": 160,
+      "height": 160,
+      "bytes": 51200,
+      "sha256": "0990f0b0e274ab3014a042dbc15555f18aeccbb10630c88ba5ad70c8cd5696ba",
+      "crc32": 2430457523,
+      "anchor": [
+        0,
+        0
+      ],
+      "drawOrder": 0,
+      "source": "art/source/enemy-null-front-atlas.png",
+      "sourceRect": [
+        1738,
+        0,
+        2172,
+        724
+      ]
+    }
+  ]
+}
