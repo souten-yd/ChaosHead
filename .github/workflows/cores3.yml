@@ -58,6 +58,8 @@ jobs:
         run: |
           g++ -std=c++17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer tests/runtime_core_test.cpp -o /tmp/runtime-tests
           /tmp/runtime-tests .runtime/sd
+          g++ -std=c++17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer tests/title_test.cpp -o /tmp/title-tests
+          /tmp/title-tests
           python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Build shared browser combat kernel
         run: |
