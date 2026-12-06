@@ -94,6 +94,17 @@ for identity,anchor in emissions.items():
  if len(anchor['color'])!=7 or not anchor['color'].startswith('#'):
   raise ValueError(f'Invalid emission color: {identity}')
  int(anchor['color'][1:],16)
+emission_header=['#pragma once','#include <stdint.h>','namespace chaos { namespace story {',
+                 'struct SpeechEmission {uint8_t speaker,x,y,radius;uint16_t color;};',
+                 'inline constexpr SpeechEmission speechEmissions[]={']
+for identity,anchor in emissions.items():
+ color=int(anchor['color'][1:],16)
+ rgb565=((color>>19)&31)<<11|((color>>10)&63)<<5|((color>>3)&31)
+ emission_header.append(f'{{{ids[identity]},{anchor["x"]},{anchor["y"]},{anchor["radius"]},{rgb565}}},')
+emission_header+=['};','inline const SpeechEmission* speechEmission(uint8_t id){',
+                  ' for(const auto& anchor:speechEmissions)if(anchor.speaker==id)return &anchor;',
+                  ' return nullptr;','}','}}']
+(ROOT/'runtime/StoryEmission.h').write_text('\n'.join(emission_header)+'\n')
 data['emissionAnchors']=emissions
 expansion=S/'expansion'
 expansion_manifest=expansion/'manifest.json'
