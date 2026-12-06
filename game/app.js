@@ -1,5 +1,5 @@
 'use strict';
-const $=id=>document.getElementById(id),R=window.ChaosRenderer,sound=new ChaosAudio(AUDIO),ATTACKS=['beam','machinegun','sword','ram','special','strongest','finisher'],STATE=['idle','move','attack','hit','death','victory'],KEY='chaoshead.browser.save.v2';
+const $=id=>document.getElementById(id),R=window.ChaosRenderer,sound=new ChaosAudio(AUDIO),ATTACKS=['beam','machinegun','sword','ram','special','strongest','finisher'],STATE=['idle','move','attack','hit','death','victory','hit'],KEY='chaoshead.browser.save.v2';
 let core,view,loaded=false,running=false,paused=false,training=false,selectedSlot=0,rosterPage=0,camera=0,following=true,drag=null,accumulator=0,last=0,lastDraw=0,wonSaved=false,startCredits=0,baseFlash=-100,noticeUntil=0;
 const metrics=new Float32Array(27),fighters=Array.from({length:64},()=>({})),particles=Array.from({length:96},()=>({life:0,x:0,y:0,vx:0,vy:0,color:'#fff'}));
 const byKey=new Map(DATA.units.map(u=>[u.runtimeKey,u])),factions=[...new Map(DATA.units.filter(u=>u.side==='ally').map(u=>[u.faction,u.factionName]))],icons=new Map();
@@ -56,7 +56,7 @@ readUnits();if(following){let front=145;for(const u of fighters)if(u.used&&!u.si
 const mode=metrics[7]?['artillery','shield','strongest','charged','blackhole'][metrics[8]]:metrics[11]?'shield':metrics[4]-baseFlash<900?'artillery':'idle',p=metrics[7]?metrics[9]/7500:metrics[4]-baseFlash<900?.4+(metrics[4]-baseFlash)/4500:0;
 R.drawFortress(g,'ally',metrics[12],-camera,ground-74,1,metrics[4]/1000,mode,p,metrics[14]);g.save();g.translate(1200-camera,0);g.scale(-1,1);R.drawFortress(g,'enemy',metrics[16],0,ground-74,1,metrics[4]/1000,'idle',0,metrics[15]);g.restore();
 const scale=1.25,tech=metrics[25]?['prism','orbit','verdant'][metrics[24]]:'native';R.setTechnology(tech);
-for(const u of fighters){if(!u.used||u.x-camera<-100||u.x-camera>c.width+100)continue;const data=DATA.units[u.index],clip=data.rig.clips[u.state],phase=Math.min(.9999,(clip.loop?(u.animMs*clip.fps/1000)%clip.count:Math.min(clip.count-.001,u.animMs*clip.fps/1000))/clip.count),type=ATTACKS[u.attack],origin=u.x-camera+(u.side?24:-24)*scale;
+for(const u of fighters){if(!u.used||u.x-camera<-100||u.x-camera>c.width+100)continue;const data=DATA.units[u.index],clip=data.rig.clips[u.state]||{first:20,count:3,fps:4,loop:false},phase=Math.min(.9999,(clip.loop?(u.animMs*clip.fps/1000)%clip.count:Math.min(clip.count-.001,u.animMs*clip.fps/1000))/clip.count),type=ATTACKS[u.attack],origin=u.x-camera+(u.side?24:-24)*scale;
  R.setEquipment(u.weaponLevel,Math.max(u.armor,!u.side&&metrics[25]?1:0),u.frame);R.drawCore(g,data,origin,ground-44*scale,scale,phase*DATA.attacks[type].duration,STATE[u.state],type,u.weaponLevel,Math.abs(u.target-u.x)/scale,phase);
  if(u.boss){g.fillStyle='#6c3439';g.fillRect(u.x-camera-28,ground-72,56,5);g.fillStyle='#ffe3a0';g.fillRect(u.x-camera-28,ground-72,56*u.hp/u.maxHp,5);g.font='11px system-ui';g.fillText('BOSS',u.x-camera-15,ground-78)}
 }
