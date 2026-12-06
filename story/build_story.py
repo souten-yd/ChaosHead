@@ -24,6 +24,19 @@ for scene in transit:
  lines=[dict(line) for line in scene['lines']]
  if scene.get('cg'):lines[0]['cg']=scene['cg']
  scenes.append(dict(id=scene['id'],stage=scene['stage'],trigger='transit',lines=lines,status='authored-unreviewed'))
+cue_file=S/'audio_cues.json'
+if cue_file.is_file():
+ cues=json.loads(cue_file.read_text())
+ audio=json.loads((ROOT/'assets/audio/manifest.json').read_text())
+ music={track['key'] for track in audio['bgm']}
+ effects={effect['key'] for effect in audio['sfx']+audio['cues']}
+ by_id={str(scene['id']):scene for scene in scenes}
+ for scene_id,cue in cues.items():
+  if scene_id not in by_id or not cue or cue.keys()-{'bgm','sfx'}:
+   raise ValueError(f'Invalid story audio cue for scene {scene_id}')
+  if ('bgm' in cue and cue['bgm'] not in music) or ('sfx' in cue and cue['sfx'] not in effects):
+   raise ValueError(f'Unknown story audio asset for scene {scene_id}')
+  by_id[scene_id]['lines'][0].update(cue)
 scenes.sort(key=lambda s:s['id'])
 for scene in scenes:
  slots=[None,None];previous=1

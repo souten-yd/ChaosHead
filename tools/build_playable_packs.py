@@ -6,7 +6,7 @@ import hashlib,json,zipfile
 ROOT=Path(__file__).resolve().parents[1];dist=ROOT/'dist';dist.mkdir(exist_ok=True)
 web=[ROOT/'game/index.html',ROOT/'game/core.wasm',ROOT/'game/README.md',ROOT/'preview/index.html',ROOT/'preview/audio.html',ROOT/'preview/audio/audio-engine.js',ROOT/'assets/audio/manifest.json',ROOT/'assets/audio/README.md']
 web+=list((ROOT/'assets/audio').rglob('*.ogg'))
-web += [ROOT/'story'/name for name in ('index.html','bundle.js','dialogue_ui.js','portrait_runtime.js','README.md','portrait_manifest.json','scenes.json','characters.json','campaign.json','PROGRESS.md')]
+web += [ROOT/'story'/name for name in ('index.html','bundle.js','dialogue_ui.js','portrait_runtime.js','README.md','portrait_manifest.json','scenes.json','characters.json','campaign.json','audio_cues.json','PROGRESS.md')]
 web += list((ROOT/'story/portraits').rglob('*.png'))
 web += list((ROOT/'story/cg').glob('*.png'))
 web += [ROOT/'story/boss/charon.png',ROOT/'story/charon_manifest.json']
@@ -38,7 +38,7 @@ with zipfile.ZipFile(dist/'chaoshead-story-portraits.zip','w',zipfile.ZIP_DEFLAT
  for folder in ('art','portraits','boss','navigation','docs','evidence'):
   for p in sorted((ROOT/'story'/folder).rglob('*')):
    if p.is_file() and not p.is_relative_to(ROOT/'story/art/cg'):z.write(p,p.relative_to(ROOT))
- for name in ('README.md','PROGRESS.md','characters.json','campaign.json','scenes.json','portrait_manifest.json','portrait_availability.json','charon_manifest.json','build_charon.py','build_portraits.py','build_story.py','install_sd.py','index.html','bundle.js','dialogue_ui.js','portrait_runtime.js'):
+ for name in ('README.md','PROGRESS.md','characters.json','campaign.json','scenes.json','audio_cues.json','portrait_manifest.json','portrait_availability.json','charon_manifest.json','build_charon.py','build_portraits.py','build_story.py','install_sd.py','index.html','bundle.js','dialogue_ui.js','portrait_runtime.js'):
   p=ROOT/'story'/name;z.write(p,p.relative_to(ROOT))
 expansion=ROOT/'story/expansion'
 expansion_manifest=json.loads((expansion/'manifest.json').read_text())
