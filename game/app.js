@@ -13,7 +13,18 @@ let core,memory,loaded=false,running=false,paused=false,training=false,selectedS
 let storyUI=null,storyImportant=false;const STORY_KEY='chaoshead.story.v1';
 function storyStore(){try{const a=new Uint8Array(core.memory.buffer,core.storySaveAddress(),core.storySaveBytes());localStorage.setItem(STORY_KEY,btoa(String.fromCharCode(...a)))}catch(e){say('物語の閲覧履歴を保存できません。')}}
 function storyLoad(){try{const raw=localStorage.getItem(STORY_KEY);if(!raw)return;const a=Uint8Array.from(atob(raw),c=>c.charCodeAt(0));if(a.length!==core.storySaveBytes()){if(!localStorage.getItem(STORY_KEY+'.original'))localStorage.setItem(STORY_KEY+'.original',raw);return;}new Uint8Array(core.memory.buffer,core.storySaveAddress(),a.length).set(a);if(!core.storyRestore()&&!localStorage.getItem(STORY_KEY+'.original'))localStorage.setItem(STORY_KEY+'.original',raw)}catch(e){core.storyRestore()}}
-function storyPlay(trigger,onDone=()=>{}){if(training||!$('storyMode').checked){onDone();return;}const t=['before','start','important','boss','victory','defeat','after','retreat'].indexOf(trigger);storyUI.play((Math.round(metrics[13])-1)*8+t,{onDone})}
+/* Story campaign: only released chapters (window.ChaosStoryRelease, built from story/chapterNN.json) play scenes. */
+const RELEASE=window.ChaosStoryRelease||{releasedThrough:0,releasedChapters:0,chapters:[]};
+const KANJI='〇一二三四五六七八九十';function chapterName(n){return '第'+(n<=10?KANJI[n]:n)+'章'}
+function storyChapter(stage){return RELEASE.chapters[Math.ceil(stage/10)-1]}
+function storyReleased(stage){return stage>=1&&stage<=RELEASE.releasedThrough}
+function storyOn(stage){return !!$('storyMode')?.checked&&storyReleased(stage)}
+function storyRow(stage){return window.ChaosStoryData?.campaign?.[stage-1]}
+function chapterCard(stage,ending,onDone){const chapter=storyChapter(stage);if(!chapter){onDone();return}let card=$('chapterCard');if(!card){card=element('dialog',{id:'chapterCard'});card.setAttribute('aria-label','章の表示');card.addEventListener('cancel',e=>e.preventDefault());document.body.append(card)}
+ const next=storyChapter(stage+1),closing=ending?(next&&next.status==='released'?`次は${chapterName(next.number)}「${next.name}」`:`${chapterName(chapter.number+1)}は制作中です。作戦 ${String(chapter.last+1).padStart(2,'0')} 以降は戦闘のみで遊べます。`):`${chapter.planet||''}　作戦 ${String(chapter.first).padStart(2,'0')}–${String(chapter.last).padStart(2,'0')}`;
+ card.className=ending?'end':'';card.replaceChildren(element('small',{textContent:ending?'CHAPTER COMPLETE':'CHAPTER '+chapter.number}),element('h2',{textContent:chapterName(chapter.number)+(ending?'　完':'')}),element('p',{textContent:ending?'「'+chapter.name+'」':chapter.name}),element('p',{textContent:closing}),element('p',{className:'small',textContent:'クリック／タップで続ける'}));
+ let done=false;const finish=()=>{if(done)return;done=true;clearTimeout(timer);card.close();onDone()};const timer=setTimeout(finish,ending?6000:3500);card.onclick=finish;card.onkeydown=e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();finish()}};card.showModal()}
+function storyPlay(trigger,onDone=()=>{}){if(training||!storyOn(Math.round(metrics[13]))){onDone();return;}const t=['before','start','important','boss','victory','defeat','after','retreat'].indexOf(trigger);storyUI.play((Math.round(metrics[13])-1)*8+t,{onDone})}
 
 const view={w:640,z:1},metrics=new Float32Array(27);
 const fighters=Array.from({length:64},()=>({used:0,px:0,seen:-1}));
@@ -42,11 +53,18 @@ function pips(value,max){const p=element('span',{className:'pips'});for(let i=0;
 
 /* ------------------------------------------------------------------ hangar */
 function stageRow(id){return DATA.stages[id-1]}
+function updateStoryBrief(stage){const box=$('storyBrief'),chapter=storyChapter(stage),row=storyRow(stage),unlocked=setting(0),target=Math.min(unlocked,100),cont=$('continueStory');
+ box.hidden=!$('storyMode').checked||!chapter;cont.hidden=!$('storyMode').checked||!storyReleased(target)||!storyRow(target);
+ if(!cont.hidden)cont.textContent=`続きから 作戦${String(target).padStart(2,'0')}`;
+ if(box.hidden)return;
+ if(storyReleased(stage)&&row)box.replaceChildren(element('div',{className:'chapter',textContent:`${chapterName(chapter.number)}　${chapter.name}　／　${chapter.planet||''}`}),element('h3',{textContent:`作戦 ${String(stage).padStart(2,'0')}「${row.title}」`}),element('p',{textContent:row.objective}));
+ else box.replaceChildren(element('div',{className:'chapter',textContent:`${chapterName(chapter.number)}　${chapter.name}`}),element('p',{className:'note',textContent:`${chapterName(chapter.number)}は制作中です。この作戦はストーリーなしの戦闘として出撃します（${chapterName(RELEASE.releasedChapters)}・作戦 ${RELEASE.releasedThrough} までが物語つき）。`}))}
 function updateOperations(){const stage=$('stage'),unlocked=setting(0),chosen=+stage.value||1,first=opsPage*20+1;$('opsPage').textContent=`作戦 ${String(first).padStart(2,'0')}–${String(first+19).padStart(2,'0')} / 解放 ${unlocked}`;$('opsPrev').disabled=opsPage<=0;$('opsNext').disabled=opsPage>=4;
- $('ops').replaceChildren(...Array.from({length:20},(_,i)=>{const id=first+i,b=element('button',{textContent:String(id).padStart(2,'0'),title:`作戦 ${id}${id%5===0?' / BOSS':''}`});b.className=(id<=unlocked?'open ':'')+(id%5===0?'boss ':'')+(id<unlocked?'cleared ':'')+(id===chosen?'active':'');b.disabled=id>unlocked;b.onclick=()=>{stage.value=id;updateOperations()};return b}));
+ $('ops').replaceChildren(...Array.from({length:20},(_,i)=>{const id=first+i,b=element('button',{textContent:String(id).padStart(2,'0'),title:`作戦 ${id}${id%5===0?' / BOSS':''}`});b.className=(id<=unlocked?'open ':'')+(id%5===0?'boss ':'')+(id<unlocked?'cleared ':'')+(id===chosen?'active ':'')+(id%10===1&&storyReleased(id)?'chapter-start':'');if(storyReleased(id)&&storyRow(id))b.title+=` 「${storyRow(id).title}」`;b.disabled=id>unlocked;b.onclick=()=>{stage.value=id;updateOperations()};return b}));
+ updateStoryBrief(chosen);
  const row=stageRow(chosen),faction=DATA.factionKeys[row[5]];$('brief').replaceChildren(...[['作戦',`${String(chosen).padStart(2,'0')}${row[6]?' / 大型機あり':''}`],['戦域',ENV_NAMES[row[4]]],['敵勢力',factionNames.get(faction)||faction],['敵拠点',`${DATA.fortresses[row[2]].name} 改造${row[3]} / HP ${row[11]}`],['報酬',`CR ${row[12]}`]].flatMap(([k,v])=>[element('dt',{textContent:k}),element('dd',{textContent:v})]));
  const enemies=[...new Set(row[7].slice(0,row[1]))].map(k=>byKey.get(k)).filter(Boolean);$('lineup').replaceChildren(...enemies.map(u=>Object.assign(portrait(u,-1),{title:u.name})),...(row[6]&&byKey.get(row[8])?[Object.assign(portrait(byKey.get(row[8]),6),{className:'boss',title:'BOSS '+byKey.get(row[8]).name})]:[]))}
-function updateHangar(){const stage=$('stage'),unlocked=setting(0),previous=+stage.value||unlocked;stage.replaceChildren(...Array.from({length:100},(_,i)=>{const o=element('option',{value:i+1,textContent:`作戦 ${String(i+1).padStart(2,'0')}${(i+1)%5===0?' / BOSS':''}`});o.disabled=i+1>unlocked;return o}));stage.value=Math.min(previous,unlocked);opsPage=Math.floor((+stage.value-1)/20);updateOperations();
+function updateHangar(){const stage=$('stage'),unlocked=setting(0),previous=+stage.value||unlocked;stage.replaceChildren(...Array.from({length:100},(_,i)=>{const o=element('option',{value:i+1,textContent:`作戦 ${String(i+1).padStart(2,'0')}${(i+1)%5===0?' / BOSS':''}${$('storyMode').checked&&storyReleased(i+1)&&storyRow(i+1)?'　'+storyRow(i+1).title:''}`});o.disabled=i+1>unlocked;return o}));stage.value=Math.min(previous,unlocked);opsPage=Math.floor((+stage.value-1)/20);updateOperations();
  $('fortress').value=setting(2);$('technology').value=setting(10);$('credits').textContent='CR '+setting(1);const lv=setting(3);$('fortressInfo').replaceChildren(DATA.fortresses[setting(2)].name+' / 改造 ',pips(lv,4),` ${lv} / 4 — `+['榴弾砲のみ','装甲増設','防御シールド解放','戦略主砲・格納庫','全砲門斉射・荷電粒子砲・ブラックホール解放'][lv]);$('baseUpgrade').textContent=lv<4?`要塞改造 / CR ${100+lv*100}`:'最終改造済み';$('baseUpgrade').disabled=lv>=4||setting(1)<100+lv*100;
  $('research').replaceChildren(...['光晶','環星','翠脈'].map((name,i)=>{const v=setting(9,i),b=element('button',{},name+' ',pips(v,3),element('small',{textContent:v<3?'CR '+(120+v*100):'MAX'}));b.disabled=v>=3||setting(1)<120+v*100;b.onclick=()=>{if(core.buyUpgrade(4+i,0)){saveLocal();icons.clear();updateHangar();updateDeck();sound.playEffect('exchange')}};return b}));
  $('deckslots').replaceChildren(...Array.from({length:10},(_,i)=>{const u=byKey.get(setting(4,i)),b=element('button',{},element('em',{textContent:i===9?'0':String(i+1)}),portrait(u,setting(5,i),setting(6,i),setting(7,i),setting(8,i)),element('span',{textContent:`${i+1}. ${u.name}`}));b.classList.toggle('active',i===selectedSlot);b.onclick=()=>{selectedSlot=i;updateHangar();renderRoster()};return b}));
@@ -68,7 +86,7 @@ function setupUI(){DATA.fortresses.forEach((f,i)=>$('fortress').append(element('
  $('stage').onchange=()=>{opsPage=Math.floor((+$('stage').value-1)/20);updateOperations()};$('opsPrev').onclick=()=>{opsPage--;updateOperations()};$('opsNext').onclick=()=>{opsPage++;updateOperations()};
  $('fortress').onchange=()=>{core.chooseFortress(+$('fortress').value);saveLocal();icons.clear();updateHangar();updateDeck()};$('technology').onchange=()=>{core.chooseTech(+$('technology').value);saveLocal();icons.clear();updateHangar();updateDeck()};$('weapon').onchange=()=>{core.chooseWeapon(selectedSlot,+$('weapon').value);saveLocal();icons.clear();updateHangar();updateDeck()};$('baseUpgrade').onclick=()=>{if(core.buyUpgrade(0,0)){saveLocal();updateHangar();sound.playEffect('upgrade')}};
  $('faction').onchange=()=>{rosterPage=0;renderRoster()};$('previousRoster').onclick=()=>{rosterPage--;renderRoster()};$('nextRoster').onclick=()=>{rosterPage++;renderRoster()};$('rosterPanel').ontoggle=()=>{if($('rosterPanel').open)renderRoster()};
- $('storyOpening').onclick=()=>storyUI.play(800,{replay:true});$('start').onclick=()=>start(false);$('practice').onclick=()=>start(true);$('pause').onclick=togglePause;$('auto').onclick=()=>{if(running&&!paused){core.toggleAuto();refreshUI()}};$('boost').onclick=()=>{if(running&&!paused&&!core.boost())say('収入強化に必要なエネルギーが足りません。')};$('retreat').onclick=returnHangar;
+ $('storyMode').onchange=()=>updateHangar();$('continueStory').onclick=()=>{$('stage').value=Math.min(setting(0),100);updateOperations();start(false)};$('storyOpening').onclick=()=>storyUI.play(800,{replay:true});$('start').onclick=()=>start(false);$('practice').onclick=()=>start(true);$('pause').onclick=togglePause;$('auto').onclick=()=>{if(running&&!paused){core.toggleAuto();refreshUI()}};$('boost').onclick=()=>{if(running&&!paused&&!core.boost())say('収入強化に必要なエネルギーが足りません。')};$('retreat').onclick=returnHangar;
  const pan=d=>{following=false;camera=Math.max(0,Math.min(WORLD-view.w,camera+d));$('follow').classList.remove('active')};$('panLeft').onclick=()=>pan(-140);$('panRight').onclick=()=>pan(140);$('follow').onclick=()=>{following=!following;$('follow').classList.toggle('active',following)};
  $('sound').onclick=()=>{sound.muted=!sound.muted;$('sound').textContent=sound.muted?'音 OFF':'音 ON'};$('nextStage').onclick=()=>{const id=+metrics[13];$('result').close();$('stage').value=Math.min(setting(0),id+1);start(false)};$('backHangar').onclick=()=>{$('result').close();returnHangar()};
  $('abilities').replaceChildren(...abilityNames.map((name,i)=>{const b=element('button',{},abilityIcon(i),element('b',{textContent:name}),element('small',{textContent:`${abilityKeys[i]} / E${abilityCosts[i]}`}),element('span',{className:'cd'}));b.dataset.ability=i;b.onclick=()=>ability(i);return b}));
@@ -79,7 +97,7 @@ function setupUI(){DATA.fortresses.forEach((f,i)=>$('fortress').append(element('
 function resize(){const c=$('arena'),dpr=window.devicePixelRatio||1,pixels=Math.max(320,Math.round((c.parentElement.clientWidth||1000)*dpr));view.z=Math.max(1,Math.round(pixels/640));view.w=Math.ceil(pixels/view.z);c.width=view.w*view.z;c.height=VIEW_H*view.z;c.style.height=Math.round(VIEW_H*view.z/dpr)+'px';camera=Math.max(0,Math.min(WORLD-view.w,camera))}
 
 const TRAVEL_KEY='chaoshead.travel.v1';
-let travelDialog,travelUI;
+let travelDialog,travelUI,travelHead;
 function loadTravel(){
  core.navInitialize();
  try{
@@ -104,14 +122,15 @@ function storeTravel(){
 }
 function setupTravel(){
  const screen=element('canvas',{width:320,height:240});
- screen.style.cssText='display:block;width:min(640px,80vw);image-rendering:pixelated';
- const skip=element('button',{textContent:'到着まで省略'});
+ const skip=element('button',{textContent:'到着まで省略',className:'primary'});
  const cancel=element('button',{textContent:'中止'});
- travelDialog=element('dialog',{id:'travelDialog'},screen,skip,cancel);
+ travelHead=element('div',{className:'travel-head'});
+ travelDialog=element('dialog',{id:'travelDialog'},travelHead,screen,element('div',{className:'row'},cancel,skip));
  travelDialog.setAttribute('aria-label','作戦地点への航行');
  document.body.append(travelDialog);
  travelUI=new ChaosNavigationUI(core,window.ChaosStoryData,screen);
  travelUI.drawBase=(g,x,t,type)=>R.drawFortress(g,'ally',setting(11,type),x,77,1,t,'move',0,type);
+ travelUI.baseName=type=>DATA.fortresses[type]?.name||'現地基地';
  skip.onclick=()=>core.navSkip();
  cancel.onclick=()=>{core.navCancel();travelDialog.close();};
  travelDialog.addEventListener('cancel',()=>core.navCancel());
@@ -122,8 +141,10 @@ function tickTravel(delta){
  travelUI.draw();
  if(core.navMetric(14)){
   const target=core.navMetric(4);
-  core.chooseFortress(core.navMetric(10));
+  const base=core.navMetric(10),changed=base!==setting(2);
+  core.chooseFortress(base);
   storeTravel();
+  if(changed)say(`現地基地《${DATA.fortresses[base].name}》に搭乗しました。`,5000);
   saveLocal();
   travelDialog.close();
   start(false,target);
@@ -131,22 +152,25 @@ function tickTravel(delta){
 }
 
 /* ------------------------------------------------------------------ battle flow */
-function start(isTraining,arrival=0){
+function start(isTraining,arrival=0,skipCard=false){
  const stage=isTraining?5:arrival||+$('stage').value;
- if(!isTraining&&!arrival&&$('storyMode').checked){
-  if(storyUI.busy||travelDialog.open)return;
+ if(!isTraining&&!arrival&&storyOn(stage)){
+  if(storyUI.busy||travelDialog.open||$('chapterCard')?.open)return;
+  if(stage%10===1&&!skipCard){chapterCard(stage,false,()=>start(false,0,true));return;}
   const map=window.ChaosStoryData.navigation;
   const origin=map.chapterPlanets[Math.floor((core.navMetric(5)-1)/10)];
   core.navChooseBase(origin,setting(2));
   if(!core.navBegin(stage)){say('未解放の作戦です。');return;}
+  const row=storyRow(stage),chapter=storyChapter(stage);
+  travelHead.replaceChildren(element('small',{textContent:chapterName(chapter.number)+'　'+chapter.name}),element('strong',{textContent:`作戦 ${String(stage).padStart(2,'0')}「${row?.title||''}」へ　`+(core.navMetric(6)===core.navMetric(7)?`${map.planets[core.navMetric(7)]?.name||''}（地上移動）`:`${map.planets[core.navMetric(6)]?.name||''} → ${map.planets[core.navMetric(7)]?.name||''}`)}));
   travelUI.draw();
   travelDialog.showModal();
   return;
  }
- storyUI?.cancel();storyImportant=false;startCredits=setting(1);if(!core.startStage(stage,isTraining)){say('作戦・デッキを確認してください。');return}core.storyBattle($('storyMode').checked&&!isTraining?1:0);training=isTraining;running=true;paused=false;wonSaved=false;camera=0;following=true;accumulator=0;fxClock=0;shake=flash=0;banner=null;baseFlash=-1e9;ended=-1;hurtAt=[-1e9,-1e9];
+ storyUI?.cancel();storyImportant=false;startCredits=setting(1);if(!core.startStage(stage,isTraining)){say('作戦・デッキを確認してください。');return}core.storyBattle(storyOn(stage)&&!isTraining?1:0);training=isTraining;running=true;paused=false;wonSaved=false;camera=0;following=true;accumulator=0;fxClock=0;shake=flash=0;banner=null;baseFlash=-1e9;ended=-1;hurtAt=[-1e9,-1e9];
  for(const p of particles)p.life=0;for(const b of blasts)b.until=0;for(const t of texts)t.until=0;for(const s of shots)s.total=0;for(const f of fighters){f.used=0;f.seen=-1}
  sound.stop();getMetrics();lastHp=[metrics[0],metrics[1]];sound.playBgm(AUDIO.themes[metrics[22]].key,'battle');$('hangar').classList.add('hide');$('intro').classList.add('hide');$('follow').classList.add('active');$('pause').textContent='一時停止';resize();$('arena').focus({preventScroll:true});$('battle').scrollIntoView({block:'start'});
- showBanner(isTraining?'演習開始':`作戦 ${String(stage).padStart(2,'0')} 開始`,'#6fe3ee',1600);say(isTraining?'演習開始。要塞の最終兵装を試せます。':'作戦開始。カードで出撃、またはAUTO出撃を使ってください。',5000);refreshUI();if(!isTraining&&$('storyMode').checked){const begin=()=>storyPlay('before',()=>storyPlay('start'));if(!core.storySeen(800))storyUI.play(800,{onDone:begin});else begin();}}
+ showBanner(isTraining?'演習開始':`作戦 ${String(stage).padStart(2,'0')} 開始`,'#6fe3ee',1600);say(isTraining?'演習開始。要塞の最終兵装を試せます。':'作戦開始。カードで出撃、またはAUTO出撃を使ってください。',5000);refreshUI();if(!isTraining&&storyOn(stage)){const begin=()=>storyPlay('before',()=>storyPlay('start'));if(!core.storySeen(800))storyUI.play(800,{onDone:begin});else begin();}}
 function returnHangar(){storyUI?.cancel();running=false;paused=false;sound.stop();$('hangar').classList.remove('hide');$('intro').classList.remove('hide');if($('result').open)$('result').close();core.startStage(Math.min(setting(0),+$('stage').value||1),0);getMetrics();updateHangar();updateDeck();refreshUI();saveLocal()}
 function togglePause(){if(!running||metrics[5])return;paused=!paused;$('pause').textContent=paused?'再開':'一時停止';if(paused){sound.stop();say('一時停止中',86400000)}else{sound.playBgm(AUDIO.themes[metrics[22]].key,metrics[13]%5===0?'boss':'battle');say('作戦再開')}}
 function deploy(i){if(!running||paused||storyUI?.busy||metrics[5])return;const card=$('deployments').children[i];if(core.deploy(i)){card.classList.remove('pulse');void card.offsetWidth;card.classList.add('pulse')}else say(DEPLOY_ERRORS[core.deployError?core.deployError():0]||'エネルギー・出撃待ち・同時出撃上限を確認してください。');refreshUI()}
@@ -181,7 +205,7 @@ function events(){const n=core.drainEvents(),base=core.eventAddress(),view8=data
 function readUnits(){const base=core.unitAddress(),v=data();for(let i=0;i<64;i++){const p=base+i*80,u=fighters[i],used=v.getUint32(p,true);if(!used){u.used=0;u.seen=-1;continue}const key=v.getUint32(p+4,true),x=v.getFloat32(p+56,true),fresh=!u.used||u.key!==key||Math.abs(x-u.x)>40;u.px=fresh?x:u.x;u.used=used;u.seen=0;u.key=key;u.index=v.getUint32(p+8,true);u.side=v.getUint32(p+12,true);u.attack=v.getUint32(p+16,true);u.state=v.getUint32(p+20,true);u.pose=v.getUint32(p+24,true);u.frameIndex=v.getUint32(p+28,true);u.animMs=v.getUint32(p+32,true);u.boss=v.getUint32(p+36,true);u.slot=v.getUint32(p+40,true);u.armor=v.getUint32(p+44,true);u.frame=v.getUint32(p+48,true);u.weaponLevel=v.getUint32(p+52,true);u.x=x;u.hp=v.getFloat32(p+60,true);u.maxHp=v.getFloat32(p+64,true);u.target=v.getFloat32(p+68,true);u.cooldown=v.getUint32(p+72,true);u.flash=v.getUint32(p+76,true)}
  /* Drawing-load test only (ChaosGame.stress=n): fills free view slots with copies of living units. The kernel never sees them. */
  if(stress){const real=fighters.filter(u=>u.used&&u.seen!==-2);let k=0,n=real.length;for(const u of fighters){if(n>=stress||!real.length)break;if(u.used)continue;Object.assign(u,real[k%real.length]);u.x=u.px=camera+40+((k*53)%Math.max(60,view.w-80));u.state=[1,2,2,3,0][k%5];u.boss=0;u.seen=-2;k++;n++}}}
-function result(){if(wonSaved)return;wonSaved=true;saveLocal();storyPlay(metrics[6]?'victory':'defeat',()=>{if(metrics[6])storyPlay('after',showResult);else showResult();});}
+function result(){if(wonSaved)return;wonSaved=true;saveLocal();const stage=Math.round(metrics[13]),closing=()=>{if(!training&&metrics[6]&&stage%10===0&&storyOn(stage))chapterCard(stage,true,showResult);else showResult()};storyPlay(metrics[6]?'victory':'defeat',()=>{if(metrics[6])storyPlay('after',closing);else showResult();});}
 function showResult(){const won=!!metrics[6];$('result').className=won?'won':'lost';$('resultTitle').textContent=won?'作戦成功':'作戦失敗';$('resultText').textContent=training?'演習終了。報酬・改造データへの変更はありません。':`報酬 CR ${setting(1)-startCredits} / 合計 CR ${setting(1)}。${won?'次の作戦が解放されました。':'編成と改造を見直して再出撃できます。'}`;
  const stat=i=>core.battleStat?core.battleStat(i):0,s=Math.floor(metrics[4]/1000);$('resultStats').replaceChildren(...[['出撃',stat(0)],['撃破',stat(2)],['損失',stat(1)],['大型機',stat(3)],['兵装使用',stat(7)],['時間',`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`]].map(([k,v])=>element('div',{},element('b',{textContent:v}),k)));
  $('nextStage').disabled=training||!won||metrics[13]>=100;$('result').showModal()}
@@ -254,7 +278,7 @@ function loop(now){const delta=Math.min(100,now-last||16);last=now;storyUI?.tick
  if(loaded){const begin=performance.now();draw(now,Math.min(1,accumulator/TICK));if(!running&&!$('hangar').classList.contains('hide'))drawHangar(now);frameStats.push(performance.now()-begin);if(frameStats.length>240)frameStats.shift();if(now-uiClock>=66){uiClock=now;refreshUI();if(performance.now()>noticeUntil&&$('status').textContent)$('status').textContent=''}}
  requestAnimationFrame(loop)}
 const frameStats=[];let stress=0,inFrame=false;
-(async()=>{const bytes=Uint8Array.from(atob(CORE_WASM),c=>c.charCodeAt(0)),instance=await WebAssembly.instantiate(bytes);core=instance.instance.exports;core.__wasm_call_ctors?.();core.initialize();await R.init();loadLocal();loadTravel();setupTravel();storyLoad();storyUI=new ChaosDialogueUI(core,window.ChaosStoryData,{onSave:storyStore,onAudio:l=>{if(l.sfx)sound.playEffect(l.sfx);if(l.bgm){const [theme,mood]=l.bgm.split('/');sound.playBgm(theme,mood);}}});loaded=true;getMetrics();setupUI();$('loading').textContent='500 機体・関節リグ・10 要塞 準備完了';requestAnimationFrame(loop);
+(async()=>{const bytes=Uint8Array.from(atob(CORE_WASM),c=>c.charCodeAt(0)),instance=await WebAssembly.instantiate(bytes);core=instance.instance.exports;core.__wasm_call_ctors?.();core.initialize();await R.init();loadLocal();loadTravel();setupTravel();storyLoad();storyUI=new ChaosDialogueUI(core,window.ChaosStoryData,{debug:false,onSave:storyStore,onAudio:l=>{if(l.sfx)sound.playEffect(l.sfx);if(l.bgm){const [theme,mood]=l.bgm.split('/');sound.playBgm(theme,mood);}}});loaded=true;getMetrics();setupUI();$('loading').textContent='500 機体・関節リグ・10 要塞 準備完了';requestAnimationFrame(loop);
  window.ChaosGame={get story(){return storyUI},core,metrics,fighters,sound,start,advance,returnHangar,saveLocal,setting,view,frameStats,get running(){return running},get paused(){return paused},get training(){return training},set stress(n){stress=n},get camera(){return camera}}})().catch(e=>{$('loading').textContent='読み込みに失敗しました: '+e.message;console.error(e)});
 window.addEventListener('pagehide',()=>sound.dispose());
 
