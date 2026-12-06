@@ -24,10 +24,11 @@ async function drain(page,record){return page.evaluate(record=>{const g=ChaosGam
  while(ui.busy&&guard++<4000){const scene=ui.scene;if(!scene)break;const i=g.core.storyMetric(1),line=scene.lines[i];
   if(!scenes.length||scenes[scenes.length-1].id!==scene.id)scenes.push({id:scene.id,stage:scene.stage,trigger:scene.trigger,heading:document.querySelector('.story-chapter').textContent+' / '+document.querySelector('.story-where').textContent,lines:0});
   const node=document.getElementById('storyDialog'),figure=node.querySelector('.story-actors figure.speaking'),expected=data.portraitStates?.[line.speaker]?.[line.expression||'neutral']||data.portraits[line.speaker];
+  const pending=data.characters.find(c=>c.id===line.speaker)?.portraitStatus==='pending';/* new character: shown by name until its portrait arrives */
   if(ui.lastIndex===i){scenes[scenes.length-1].lines++;
-   if(!expected)problems.push(scene.id+':'+i+' no portrait for '+line.speaker);
+   if(pending){}else if(!expected)problems.push(scene.id+':'+i+' no portrait for '+line.speaker);
    else if(!figure||figure.querySelector('img').getAttribute('src')!==expected)problems.push(scene.id+':'+i+' speaker portrait not shown');
-   if(node.querySelector('.story-actors figure.missing'))problems.push(scene.id+':'+i+' missing portrait placeholder');
+   if(!pending&&node.querySelector('.story-actors figure.missing'))problems.push(scene.id+':'+i+' missing portrait placeholder');
    if(!node.querySelector('.story-name').textContent)problems.push(scene.id+':'+i+' empty name');
    if(line.cg&&!data.cgs[line.cg])problems.push(scene.id+':'+i+' CG not bundled '+line.cg);
    if(!node.querySelector('.story-backdrop').style.backgroundImage)problems.push(scene.id+':'+i+' no backdrop');}
@@ -35,6 +36,15 @@ async function drain(page,record){return page.evaluate(record=>{const g=ChaosGam
  return {problems,scenes};},record);}
 
 async function waitOpen(page,selector){await page.waitForSelector(selector+'[open]',{timeout:15000});}
+
+/* A script with a title call (story/rewrite) opens stage 1 with the title and the prologue before
+   the chapter card. Click the title, check and step the prologue lines, then go on. */
+async function prelude(page){const scenes=[],problems=[];for(let i=0;i<200;i++){
+  if(await page.evaluate(()=>!!document.getElementById('chapterCard')?.open))break;
+  if(await page.evaluate(()=>!!document.getElementById('titleCall')?.open)){await page.locator('#titleCall').click();continue;}
+  if(await page.evaluate(()=>ChaosGame.story.busy)){const r=await drain(page);scenes.push(...r.scenes);problems.push(...r.problems);continue;}
+  await page.waitForTimeout(100);}
+ assert.deepEqual(problems,[],'prologue dialogue problems');return scenes;}
 
 async function battle(page,{win=true,tactic='auto'}={}){const story=[],problems=[];
  for(let round=0;round<40;round++){
@@ -53,7 +63,7 @@ async function sortie(page,stage,{via='continue',win=true,shoot=null,tactic='aut
  if(via==='continue'){const label=await page.locator('#continueStory').innerText();assert.match(label,new RegExp(String(stage).padStart(2,'0')),'continue targets stage '+stage);await page.locator('#continueStory').click();}
  else await page.locator('#nextStage').click();
  const step={stage,title:row.title,chapterCard:false,travel:false};
- if(stage%10===1){await waitOpen(page,'#chapterCard');step.chapterCard=await page.locator('#chapterCard').innerText();assert.match(step.chapterCard,new RegExp(release.chapters[(stage-1)/10].name));if(shoot)await page.screenshot({path:`${out}/${shoot}-chapter.png`});await page.locator('#chapterCard').click();}
+ if(stage%10===1){if(stage===1)step.prologue=(await prelude(page)).map(s=>s.trigger);await waitOpen(page,'#chapterCard');step.chapterCard=await page.locator('#chapterCard').innerText();assert.match(step.chapterCard,new RegExp(release.chapters[(stage-1)/10].name));if(shoot)await page.screenshot({path:`${out}/${shoot}-chapter.png`});await page.locator('#chapterCard').click();}
  await waitOpen(page,'#travelDialog');step.travel=await page.locator('#travelDialog .travel-head').innerText();assert(step.travel.includes(row.title),'travel names the operation');
  if(shoot){await page.waitForTimeout(700);await page.screenshot({path:`${out}/${shoot}-travel.png`});}
  await page.locator('#travelDialog').getByText('到着まで省略',{exact:true}).click();
@@ -97,7 +107,7 @@ async function sortie(page,stage,{via='continue',win=true,shoot=null,tactic='aut
    const r=await battle(page);plain={stage,brief,won:r.won,story:r.story.length};assert.equal(r.story.length,0);await page.locator('#backHangar').click();}
   /* Phone width: hangar, a chapter card, travel and a dialogue line. */
   const phone=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});phone.on('pageerror',e=>errors.push(e.message));
-  await open(phone);await phone.locator('#hangar').screenshot({path:out+'/sp-hangar.png'});await phone.locator('#continueStory').click();await waitOpen(phone,'#chapterCard');await phone.screenshot({path:out+'/sp-chapter.png'});await phone.locator('#chapterCard').click();
+  await open(phone);await phone.locator('#hangar').screenshot({path:out+'/sp-hangar.png'});await phone.locator('#continueStory').click();await prelude(phone);await waitOpen(phone,'#chapterCard');await phone.screenshot({path:out+'/sp-chapter.png'});await phone.locator('#chapterCard').click();
   await waitOpen(phone,'#travelDialog');await phone.waitForTimeout(700);await phone.screenshot({path:out+'/sp-travel.png'});await phone.locator('#travelDialog').getByText('到着まで省略',{exact:true}).click();await waitOpen(phone,'#storyDialog');
   for(let i=0;i<9;i++){await phone.locator('#storyDialog .story-box').click();await phone.waitForTimeout(60)}await phone.waitForTimeout(900);await phone.screenshot({path:out+'/sp-dialogue.png'});
   await phone.locator('[data-story="log"]').click();await phone.screenshot({path:out+'/sp-log.png'});

@@ -48,7 +48,8 @@ for it in plan["items"]:
             time.sleep(5); res = json.loads(get(f"/addon/v1/jobs/{urllib.parse.quote(res['job_id'], safe='')}"))
         if res.get("asset_id") or res.get("state") == "canceled" or (raw / "STOP").exists():
             break
-        print(it["id"], "retry after", (res.get("error") or {}).get("message", "")[:160], flush=True)
+        err = res.get("error") or res.get("detail") or ""
+        print(it["id"], "retry after", str(err.get("message", err) if isinstance(err, dict) else err)[:200], flush=True)
         time.sleep(60)
     res["_elapsed_sec"] = round(time.time() - t0, 1); res["_request"] = body
     rec.write_text(json.dumps(res, ensure_ascii=False, indent=1))
