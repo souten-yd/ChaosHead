@@ -1,0 +1,885 @@
+{
+  "bgm": 60,
+  "effects": 44,
+  "cinematicCues": 5,
+  "checkedFiles": 218,
+  "oggFormat": "48000Hz stereo Vorbis",
+  "wavFormat": "16000Hz mono PCM16",
+  "allDecoded": true,
+  "clipping": false,
+  "nearSilence": false,
+  "measurements": [
+    {
+      "key": "human-ally/frontier",
+      "group": "bgm",
+      "duration": 18.823521,
+      "oggPeak": 0.477711,
+      "oggRms": 0.084947,
+      "pcmLoopJump": 6.1e-05
+    },
+    {
+      "key": "human-ally/battle",
+      "group": "bgm",
+      "duration": 17.142854,
+      "oggPeak": 0.668821,
+      "oggRms": 0.129966,
+      "pcmLoopJump": 0.000122
+    },
+    {
+      "key": "human-ally/assault",
+      "group": "bgm",
+      "duration": 15.737708,
+      "oggPeak": 0.538793,
+      "oggRms": 0.130015,
+      "pcmLoopJump": 0.000122
+    },
+    {
+      "key": "human-ally/boss",
+      "group": "bgm",
+      "duration": 16.551729,
+      "oggPeak": 0.575678,
+      "oggRms": 0.129968,
+      "pcmLoopJump": 9.2e-05
+    },
+    {
+      "key": "human-ally/awakening",
+      "group": "bgm",
+      "duration": 16.0,
+      "oggPeak": 0.654209,
+      "oggRms": 0.129807,
+      "pcmLoopJump": 0.000122
+    },
+    {
+      "key": "human-enemy/frontier",
+      "group": "bgm",
+      "duration": 17.142854,
+      "oggPeak": 0.507957,
+      "oggRms": 0.084795,
+      "pcmLoopJump": 3.1e-05
+    },
+    {
+      "key": "human-enemy/battle",
+      "group": "bgm",
+      "duration": 15.737708,
+      "oggPeak": 0.693208,
+      "oggRms": 0.129976,
+      "pcmLoopJump": 0.000122
+    },
+    {
+      "key": "human-enemy/assault",
+      "group": "bgm",
+      "duration": 14.545458,
+      "oggPeak": 0.610912,
+      "oggRms": 0.129879,
+      "pcmLoopJump": 3.1e-05
+    },
+    {
+      "key": "human-enemy/boss",
+      "group": "bgm",
+      "duration": 15.238104,
+      "oggPeak": 0.573821,
+      "oggRms": 0.129939,
+      "pcmLoopJump": 0.000122
+    },
+    {
+      "key": "human-enemy/awakening",
+      "group": "bgm",
+      "duration": 14.769229,
+      "oggPeak": 0.695796,
+      "oggRms": 0.129766,
+      "pcmLoopJump": 3.1e-05
+    },
+    {
+      "key": "wildlife/frontier",
+      "group": "bgm",
+      "duration": 26.666667,
+      "oggPeak": 0.417498,
+      "oggRms": 0.084858,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "wildlife/battle",
+      "group": "bgm",
+      "duration": 24.0,
+      "oggPeak": 0.681027,
+      "oggRms": 0.129822,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "wildlife/assault",
+      "group": "bgm",
+      "duration": 21.818188,
+      "oggPeak": 0.552698,
+      "oggRms": 0.12959,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "wildlife/boss",
+      "group": "bgm",
+      "duration": 23.076917,
+      "oggPeak": 0.57794,
+      "oggRms": 0.129496,
+      "pcmLoopJump": 3.1e-05
+    },
+    {
+      "key": "wildlife/awakening",
+      "group": "bgm",
+      "duration": 22.222229,
+      "oggPeak": 0.718774,
+      "oggRms": 0.129641,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "ally-prism/frontier",
+      "group": "bgm",
+      "duration": 14.693875,
+      "oggPeak": 0.479841,
+      "oggRms": 0.084943,
+      "pcmLoopJump": 3.1e-05
+    },
+    {
+      "key": "ally-prism/battle",
+      "group": "bgm",
+      "duration": 13.333333,
+      "oggPeak": 0.676492,
+      "oggRms": 0.130143,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "ally-prism/assault",
+      "group": "bgm",
+      "duration": 12.203396,
+      "oggPeak": 0.579753,
+      "oggRms": 0.130078,
+      "pcmLoopJump": 6.1e-05
+    },
+    {
+      "key": "ally-prism/boss",
+      "group": "bgm",
+      "duration": 12.857146,
+      "oggPeak": 0.563926,
+      "oggRms": 0.130123,
+      "pcmLoopJump": 0.000458
+    },
+    {
+      "key": "ally-prism/awakening",
+      "group": "bgm",
+      "duration": 12.413792,
+      "oggPeak": 0.67356,
+      "oggRms": 0.129888,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "ally-orbit/frontier",
+      "group": "bgm",
+      "duration": 25.531917,
+      "oggPeak": 0.556225,
+      "oggRms": 0.084872,
+      "pcmLoopJump": 3.1e-05
+    },
+    {
+      "key": "ally-orbit/battle",
+      "group": "bgm",
+      "duration": 23.076917,
+      "oggPeak": 0.739211,
+      "oggRms": 0.129885,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "ally-orbit/assault",
+      "group": "bgm",
+      "duration": 21.052625,
+      "oggPeak": 0.603979,
+      "oggRms": 0.129872,
+      "pcmLoopJump": 6.1e-05
+    },
+    {
+      "key": "ally-orbit/boss",
+      "group": "bgm",
+      "duration": 22.222229,
+      "oggPeak": 0.573333,
+      "oggRms": 0.129975,
+      "pcmLoopJump": 6.1e-05
+    },
+    {
+      "key": "ally-orbit/awakening",
+      "group": "bgm",
+      "duration": 21.428563,
+      "oggPeak": 0.696259,
+      "oggRms": 0.129847,
+      "pcmLoopJump": 0.000214
+    },
+    {
+      "key": "ally-verdant/frontier",
+      "group": "bgm",
+      "duration": 19.2,
+      "oggPeak": 0.421201,
+      "oggRms": 0.085093,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "ally-verdant/battle",
+      "group": "bgm",
+      "duration": 17.454542,
+      "oggPeak": 0.633359,
+      "oggRms": 0.129918,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "ally-verdant/assault",
+      "group": "bgm",
+      "duration": 16.0,
+      "oggPeak": 0.56095,
+      "oggRms": 0.12991,
+      "pcmLoopJump": 9.2e-05
+    },
+    {
+      "key": "ally-verdant/boss",
+      "group": "bgm",
+      "duration": 16.842104,
+      "oggPeak": 0.576588,
+      "oggRms": 0.129779,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "ally-verdant/awakening",
+      "group": "bgm",
+      "duration": 16.271187,
+      "oggPeak": 0.694068,
+      "oggRms": 0.12976,
+      "pcmLoopJump": 0.000122
+    },
+    {
+      "key": "hybrid/frontier",
+      "group": "bgm",
+      "duration": 17.777771,
+      "oggPeak": 0.529704,
+      "oggRms": 0.084975,
+      "pcmLoopJump": 3.1e-05
+    },
+    {
+      "key": "hybrid/battle",
+      "group": "bgm",
+      "duration": 16.271187,
+      "oggPeak": 0.714272,
+      "oggRms": 0.130025,
+      "pcmLoopJump": 6.1e-05
+    },
+    {
+      "key": "hybrid/assault",
+      "group": "bgm",
+      "duration": 15.0,
+      "oggPeak": 0.560463,
+      "oggRms": 0.129863,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "hybrid/boss",
+      "group": "bgm",
+      "duration": 15.737708,
+      "oggPeak": 0.583594,
+      "oggRms": 0.129929,
+      "pcmLoopJump": 6.1e-05
+    },
+    {
+      "key": "hybrid/awakening",
+      "group": "bgm",
+      "duration": 15.238104,
+      "oggPeak": 0.689545,
+      "oggRms": 0.129896,
+      "pcmLoopJump": 9.2e-05
+    },
+    {
+      "key": "enemy-iron/frontier",
+      "group": "bgm",
+      "duration": 16.271187,
+      "oggPeak": 0.496433,
+      "oggRms": 0.084704,
+      "pcmLoopJump": 3.1e-05
+    },
+    {
+      "key": "enemy-iron/battle",
+      "group": "bgm",
+      "duration": 15.0,
+      "oggPeak": 0.665914,
+      "oggRms": 0.129784,
+      "pcmLoopJump": 3.1e-05
+    },
+    {
+      "key": "enemy-iron/assault",
+      "group": "bgm",
+      "duration": 13.913042,
+      "oggPeak": 0.570059,
+      "oggRms": 0.130021,
+      "pcmLoopJump": 3.1e-05
+    },
+    {
+      "key": "enemy-iron/boss",
+      "group": "bgm",
+      "duration": 14.545458,
+      "oggPeak": 0.586512,
+      "oggRms": 0.129829,
+      "pcmLoopJump": 0.000122
+    },
+    {
+      "key": "enemy-iron/awakening",
+      "group": "bgm",
+      "duration": 14.117646,
+      "oggPeak": 0.641103,
+      "oggRms": 0.129665,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "enemy-crystal/frontier",
+      "group": "bgm",
+      "duration": 13.090917,
+      "oggPeak": 0.452485,
+      "oggRms": 0.084963,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "enemy-crystal/battle",
+      "group": "bgm",
+      "duration": 12.0,
+      "oggPeak": 0.638534,
+      "oggRms": 0.130174,
+      "pcmLoopJump": 3.1e-05
+    },
+    {
+      "key": "enemy-crystal/assault",
+      "group": "bgm",
+      "duration": 11.076917,
+      "oggPeak": 0.569894,
+      "oggRms": 0.129964,
+      "pcmLoopJump": 3.1e-05
+    },
+    {
+      "key": "enemy-crystal/boss",
+      "group": "bgm",
+      "duration": 11.612896,
+      "oggPeak": 0.555934,
+      "oggRms": 0.129958,
+      "pcmLoopJump": 0.000519
+    },
+    {
+      "key": "enemy-crystal/awakening",
+      "group": "bgm",
+      "duration": 11.25,
+      "oggPeak": 0.676964,
+      "oggRms": 0.129855,
+      "pcmLoopJump": 3.1e-05
+    },
+    {
+      "key": "enemy-abyss/frontier",
+      "group": "bgm",
+      "duration": 23.414625,
+      "oggPeak": 0.523618,
+      "oggRms": 0.084808,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "enemy-abyss/battle",
+      "group": "bgm",
+      "duration": 20.869563,
+      "oggPeak": 0.693417,
+      "oggRms": 0.129906,
+      "pcmLoopJump": 3.1e-05
+    },
+    {
+      "key": "enemy-abyss/assault",
+      "group": "bgm",
+      "duration": 18.823521,
+      "oggPeak": 0.54856,
+      "oggRms": 0.129889,
+      "pcmLoopJump": 9.2e-05
+    },
+    {
+      "key": "enemy-abyss/boss",
+      "group": "bgm",
+      "duration": 20.0,
+      "oggPeak": 0.544014,
+      "oggRms": 0.129986,
+      "pcmLoopJump": 0.000305
+    },
+    {
+      "key": "enemy-abyss/awakening",
+      "group": "bgm",
+      "duration": 19.2,
+      "oggPeak": 0.766624,
+      "oggRms": 0.129902,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "enemy-swarm/frontier",
+      "group": "bgm",
+      "duration": 24.347833,
+      "oggPeak": 0.545301,
+      "oggRms": 0.084776,
+      "pcmLoopJump": 6.1e-05
+    },
+    {
+      "key": "enemy-swarm/battle",
+      "group": "bgm",
+      "duration": 22.702708,
+      "oggPeak": 0.697254,
+      "oggRms": 0.129992,
+      "pcmLoopJump": 9.2e-05
+    },
+    {
+      "key": "enemy-swarm/assault",
+      "group": "bgm",
+      "duration": 21.265812,
+      "oggPeak": 0.575358,
+      "oggRms": 0.129997,
+      "pcmLoopJump": 6.1e-05
+    },
+    {
+      "key": "enemy-swarm/boss",
+      "group": "bgm",
+      "duration": 22.105271,
+      "oggPeak": 0.555036,
+      "oggRms": 0.130058,
+      "pcmLoopJump": 0.000183
+    },
+    {
+      "key": "enemy-swarm/awakening",
+      "group": "bgm",
+      "duration": 21.538458,
+      "oggPeak": 0.753406,
+      "oggRms": 0.129901,
+      "pcmLoopJump": 0.000183
+    },
+    {
+      "key": "enemy-null/frontier",
+      "group": "bgm",
+      "duration": 22.325583,
+      "oggPeak": 0.537666,
+      "oggRms": 0.084936,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "enemy-null/battle",
+      "group": "bgm",
+      "duration": 20.0,
+      "oggPeak": 0.705998,
+      "oggRms": 0.129964,
+      "pcmLoopJump": 6.1e-05
+    },
+    {
+      "key": "enemy-null/assault",
+      "group": "bgm",
+      "duration": 18.113208,
+      "oggPeak": 0.507533,
+      "oggRms": 0.130037,
+      "pcmLoopJump": 0.000305
+    },
+    {
+      "key": "enemy-null/boss",
+      "group": "bgm",
+      "duration": 19.2,
+      "oggPeak": 0.570476,
+      "oggRms": 0.129922,
+      "pcmLoopJump": 6.1e-05
+    },
+    {
+      "key": "enemy-null/awakening",
+      "group": "bgm",
+      "duration": 18.461542,
+      "oggPeak": 0.738618,
+      "oggRms": 0.129818,
+      "pcmLoopJump": 3.1e-05
+    },
+    {
+      "key": "beam_fire",
+      "group": "sfx",
+      "duration": 0.65,
+      "oggPeak": 0.576473,
+      "oggRms": 0.222108,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "machinegun_burst",
+      "group": "sfx",
+      "duration": 0.36,
+      "oggPeak": 0.660946,
+      "oggRms": 0.108188,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "sword_swing",
+      "group": "sfx",
+      "duration": 0.4,
+      "oggPeak": 0.721986,
+      "oggRms": 0.1805,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "ram_impact",
+      "group": "sfx",
+      "duration": 0.55,
+      "oggPeak": 0.752033,
+      "oggRms": 0.201899,
+      "pcmLoopJump": 0.000244
+    },
+    {
+      "key": "missile_launch",
+      "group": "sfx",
+      "duration": 0.65,
+      "oggPeak": 0.673543,
+      "oggRms": 0.211996,
+      "pcmLoopJump": 0.000427
+    },
+    {
+      "key": "missile_impact",
+      "group": "sfx",
+      "duration": 0.8,
+      "oggPeak": 0.713781,
+      "oggRms": 0.211791,
+      "pcmLoopJump": 6.1e-05
+    },
+    {
+      "key": "rail_fire",
+      "group": "sfx",
+      "duration": 1.25,
+      "oggPeak": 0.704582,
+      "oggRms": 0.166574,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "shield_on",
+      "group": "sfx",
+      "duration": 0.7,
+      "oggPeak": 0.433185,
+      "oggRms": 0.222125,
+      "pcmLoopJump": 0.000153
+    },
+    {
+      "key": "shield_hit",
+      "group": "sfx",
+      "duration": 0.45,
+      "oggPeak": 0.494088,
+      "oggRms": 0.222396,
+      "pcmLoopJump": 9.2e-05
+    },
+    {
+      "key": "unit_hit",
+      "group": "sfx",
+      "duration": 0.25,
+      "oggPeak": 0.644138,
+      "oggRms": 0.219169,
+      "pcmLoopJump": 0.000275
+    },
+    {
+      "key": "unit_destroy",
+      "group": "sfx",
+      "duration": 0.85,
+      "oggPeak": 0.739098,
+      "oggRms": 0.162767,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "base_hit",
+      "group": "sfx",
+      "duration": 0.8,
+      "oggPeak": 0.777619,
+      "oggRms": 0.170855,
+      "pcmLoopJump": 9.2e-05
+    },
+    {
+      "key": "base_destroy",
+      "group": "sfx",
+      "duration": 2.4,
+      "oggPeak": 0.750033,
+      "oggRms": 0.098336,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "base_engine",
+      "group": "sfx",
+      "duration": 1.5,
+      "oggPeak": 0.559262,
+      "oggRms": 0.221362,
+      "pcmLoopJump": 0.000214
+    },
+    {
+      "key": "base_deploy",
+      "group": "sfx",
+      "duration": 1.0,
+      "oggPeak": 0.551768,
+      "oggRms": 0.221192,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "base_artillery",
+      "group": "sfx",
+      "duration": 1.1,
+      "oggPeak": 0.743333,
+      "oggRms": 0.145265,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "organic_beam",
+      "group": "sfx",
+      "duration": 0.7,
+      "oggPeak": 0.608151,
+      "oggRms": 0.222108,
+      "pcmLoopJump": 3.1e-05
+    },
+    {
+      "key": "organic_spore",
+      "group": "sfx",
+      "duration": 0.65,
+      "oggPeak": 0.68254,
+      "oggRms": 0.103785,
+      "pcmLoopJump": 3.1e-05
+    },
+    {
+      "key": "organic_claw",
+      "group": "sfx",
+      "duration": 0.4,
+      "oggPeak": 0.731075,
+      "oggRms": 0.180812,
+      "pcmLoopJump": 3.1e-05
+    },
+    {
+      "key": "organic_ram",
+      "group": "sfx",
+      "duration": 0.7,
+      "oggPeak": 0.719356,
+      "oggRms": 0.200901,
+      "pcmLoopJump": 3.1e-05
+    },
+    {
+      "key": "organic_acid",
+      "group": "sfx",
+      "duration": 0.8,
+      "oggPeak": 0.689134,
+      "oggRms": 0.096043,
+      "pcmLoopJump": 3.1e-05
+    },
+    {
+      "key": "organic_roar",
+      "group": "sfx",
+      "duration": 1.5,
+      "oggPeak": 0.482707,
+      "oggRms": 0.220437,
+      "pcmLoopJump": 3.1e-05
+    },
+    {
+      "key": "organic_ultimate_fire",
+      "group": "sfx",
+      "duration": 1.8,
+      "oggPeak": 0.787949,
+      "oggRms": 0.142607,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "organic_hit",
+      "group": "sfx",
+      "duration": 0.45,
+      "oggPeak": 0.652442,
+      "oggRms": 0.219319,
+      "pcmLoopJump": 9.2e-05
+    },
+    {
+      "key": "organic_destroy",
+      "group": "sfx",
+      "duration": 1.2,
+      "oggPeak": 0.700968,
+      "oggRms": 0.158454,
+      "pcmLoopJump": 3.1e-05
+    },
+    {
+      "key": "boss_enter",
+      "group": "sfx",
+      "duration": 3.0,
+      "oggPeak": 0.414849,
+      "oggRms": 0.221459,
+      "pcmLoopJump": 0.000275
+    },
+    {
+      "key": "boss_phase",
+      "group": "sfx",
+      "duration": 2.3,
+      "oggPeak": 0.417519,
+      "oggRms": 0.221389,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "boss_hit",
+      "group": "sfx",
+      "duration": 0.5,
+      "oggPeak": 0.633694,
+      "oggRms": 0.220137,
+      "pcmLoopJump": 0.00058
+    },
+    {
+      "key": "boss_destroy",
+      "group": "sfx",
+      "duration": 3.2,
+      "oggPeak": 0.737242,
+      "oggRms": 0.149016,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "ultimate_charge",
+      "group": "sfx",
+      "duration": 3.2,
+      "oggPeak": 0.540516,
+      "oggRms": 0.170648,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "ultimate_fire",
+      "group": "sfx",
+      "duration": 1.7,
+      "oggPeak": 0.737447,
+      "oggRms": 0.148062,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "ultimate_impact",
+      "group": "sfx",
+      "duration": 2.0,
+      "oggPeak": 0.763724,
+      "oggRms": 0.108607,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "particle_charge",
+      "group": "sfx",
+      "duration": 3.2,
+      "oggPeak": 0.531921,
+      "oggRms": 0.170672,
+      "pcmLoopJump": 3.1e-05
+    },
+    {
+      "key": "particle_fire",
+      "group": "sfx",
+      "duration": 2.0,
+      "oggPeak": 0.745916,
+      "oggRms": 0.137122,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "particle_impact",
+      "group": "sfx",
+      "duration": 2.0,
+      "oggPeak": 0.733663,
+      "oggRms": 0.135712,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "blackhole_charge",
+      "group": "sfx",
+      "duration": 3.2,
+      "oggPeak": 0.614061,
+      "oggRms": 0.171156,
+      "pcmLoopJump": 0.000153
+    },
+    {
+      "key": "blackhole_fire",
+      "group": "sfx",
+      "duration": 1.7,
+      "oggPeak": 0.747346,
+      "oggRms": 0.155866,
+      "pcmLoopJump": 9.2e-05
+    },
+    {
+      "key": "blackhole_impact",
+      "group": "sfx",
+      "duration": 3.0,
+      "oggPeak": 0.554775,
+      "oggRms": 0.22126,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "ui_click",
+      "group": "sfx",
+      "duration": 0.12,
+      "oggPeak": 0.663833,
+      "oggRms": 0.134242,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "unit_select",
+      "group": "sfx",
+      "duration": 0.15,
+      "oggPeak": 0.663797,
+      "oggRms": 0.112654,
+      "pcmLoopJump": 0.000122
+    },
+    {
+      "key": "upgrade",
+      "group": "sfx",
+      "duration": 0.85,
+      "oggPeak": 0.653099,
+      "oggRms": 0.221629,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "exchange",
+      "group": "sfx",
+      "duration": 1.4,
+      "oggPeak": 0.66746,
+      "oggRms": 0.179129,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "victory",
+      "group": "sfx",
+      "duration": 1.6,
+      "oggPeak": 0.66591,
+      "oggRms": 0.167653,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "defeat",
+      "group": "sfx",
+      "duration": 1.5,
+      "oggPeak": 0.779863,
+      "oggRms": 0.12497,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "boss_encounter",
+      "group": "cues",
+      "duration": 12.0,
+      "oggPeak": 0.591382,
+      "oggRms": 0.150558,
+      "pcmLoopJump": 3.1e-05
+    },
+    {
+      "key": "boss_transition",
+      "group": "cues",
+      "duration": 12.0,
+      "oggPeak": 0.600853,
+      "oggRms": 0.150589,
+      "pcmLoopJump": 3.1e-05
+    },
+    {
+      "key": "ultimate_sequence",
+      "group": "cues",
+      "duration": 12.0,
+      "oggPeak": 0.621188,
+      "oggRms": 0.150384,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "particle_sequence",
+      "group": "cues",
+      "duration": 12.0,
+      "oggPeak": 0.603252,
+      "oggRms": 0.150338,
+      "pcmLoopJump": 0.0
+    },
+    {
+      "key": "blackhole_sequence",
+      "group": "cues",
+      "duration": 12.0,
+      "oggPeak": 0.53283,
+      "oggRms": 0.150472,
+      "pcmLoopJump": 0.0
+    }
+  ]
+}

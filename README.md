@@ -11,6 +11,11 @@
 
 This is a browser asset and motion preview. Body motion uses translation and rotation; articulated walking, game balance and firmware integration are not included. The firmware below still selects IDs 0-39 per side. Browser verification and screenshots are in [preview/evidence](preview/evidence/); CoreS3 memory/FPS and hardware behavior remain unverified.
 
+## Original music and sound pack
+[Sound Lab](preview/audio.html) previews 12 faction themes with five eight-bar loops each (60 BGM), 44 effects and five twelve-second cinematic music cues. It includes charge, release and impact sequences for ultimate weapons, charged-particle fire and black-hole cannons, plus boss encounter and transformation cues.
+
+[Download sound pack](dist/chaoshead-sound-pack.zip). Extract it and open `preview/audio.html`; audio files are relative local assets. The source score, original synthesis code, stereo OGG, mono PCM WAV, hashes, measurements and playback checks are included. See [audio documentation](assets/audio/README.md). The sounds have not been tested through a CoreS3 amplifier or speaker.
+
 ## 200-unit sprite artwork
 The [sprite pack](assets/chaoshead-sprites/README.txt) contains 100 allied and 100 enemy designs, transparent PNG sheets, RGB565 SD files, source atlases, generation prompts, and a reproducible pack builder. [Download ZIP](assets/chaoshead-sprites/chaoshead-200-sprites.zip).
 

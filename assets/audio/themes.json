@@ -1,0 +1,14 @@
+[
+{"key":"human-ally","name":"人類・味方","title":"鋼の進軍","bpm":112,"root":50,"scale":[0,2,3,5,7,9,10],"meter":4,"voice":"brass","motif":[0,2,4,3,2,4,6,4],"color":"#74e6f1","description":"金属的なドラムと明確な旋律。人類側の推進力と団結。"},
+{"key":"human-enemy","name":"人類・敵","title":"赤鉄の警戒","bpm":122,"root":45,"scale":[0,1,3,5,7,8,10],"meter":4,"voice":"saw","motif":[0,1,0,4,3,1,5,4],"color":"#ff8b68","description":"半音の圧迫感、低いベース、機械的なリズム。"},
+{"key":"wildlife","name":"原生生物","title":"原生の脈動","bpm":100,"root":48,"scale":[0,3,5,7,10],"meter":5,"voice":"wood","motif":[0,2,1,3,2,4,3,1],"color":"#c8e28b","description":"木質の打音、息の長い笛、非対称な部族的拍子。"},
+{"key":"ally-prism","name":"友好文明・光晶","title":"光晶の航路","bpm":108,"root":55,"scale":[0,2,4,6,7,9,11],"meter":3,"voice":"glass","motif":[0,2,4,6,5,3,1,4],"color":"#91e6ff","description":"透明な倍音、結晶ベル、三拍子の上昇アルペジオ。"},
+{"key":"ally-orbit","name":"友好文明・環星","title":"環星の公転","bpm":104,"root":46,"scale":[0,2,3,5,7,8,10],"meter":5,"voice":"ring","motif":[0,4,2,5,3,1,6,4],"color":"#e6bd76","description":"五拍子の公転、円環的なベル、重力を感じる低域。"},
+{"key":"ally-verdant","name":"友好文明・翠脈","title":"翠脈の共鳴","bpm":110,"root":53,"scale":[0,2,3,5,7,9,10],"meter":4,"voice":"pluck","motif":[0,1,3,2,4,6,5,3],"color":"#92efb2","description":"分岐する撥弦、木管に近い柔らかい主旋律、再生の和声。"},
+{"key":"hybrid","name":"交流技術融合機","title":"交差する未来","bpm":118,"root":50,"scale":[0,2,4,5,7,9,11],"meter":4,"voice":"hybrid","motif":[0,2,4,5,4,2,6,4],"color":"#c5b2ff","description":"人類のリズムに結晶・環状・木質の三文明の音色を統合。"},
+{"key":"enemy-iron","name":"敵対文明・鉄骸","title":"鉄骸の圧力","bpm":128,"root":40,"scale":[0,1,3,5,6,8,10],"meter":4,"voice":"saw","motif":[0,0,1,3,0,4,3,1],"color":"#ff9a70","description":"重い工業打撃、歪んだ低音、半音と三全音による威圧。"},
+{"key":"enemy-crystal","name":"敵対文明・紫晶","title":"紫晶の断層","bpm":120,"root":54,"scale":[0,1,3,4,6,7,9,10],"meter":3,"voice":"glass","motif":[0,3,1,5,2,6,4,1],"color":"#df9aff","description":"不安定な結晶和声と鋭い三拍子。友好光晶とは異なる緊張。"},
+{"key":"enemy-abyss","name":"敵対文明・深淵","title":"深淵の圧力","bpm":92,"root":41,"scale":[0,2,3,5,7,8,10],"meter":4,"voice":"deep","motif":[4,3,1,0,5,4,2,0],"color":"#80c4ff","description":"深いサブベース、反響するソナー、下降する旋律。"},
+{"key":"enemy-swarm","name":"敵対文明・群針","title":"群針の追撃","bpm":148,"root":47,"scale":[0,1,3,5,7,8,10],"meter":7,"voice":"pulse","motif":[0,1,3,1,4,3,2,0],"color":"#e3e67b","description":"七拍子の細かいパルスと刺すような短音、群体の圧力。"},
+{"key":"enemy-null","name":"敵対文明・虚環","title":"虚環の静寂","bpm":96,"root":42,"scale":[0,2,3,5,7,8,11],"meter":4,"voice":"ring","motif":[0,6,4,2,1,5,3,0],"color":"#ffafcc","description":"空白と低い重力音、非整数倍音の環状音、遅れて迫る脅威。"}
+]

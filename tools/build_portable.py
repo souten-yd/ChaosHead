@@ -6,7 +6,7 @@ out=ROOT/'dist/chaoshead-combat-lab.zip'
 out.parent.mkdir(exist_ok=True)
 files=[ROOT/'README.md']
 for directory in ('preview','assets','tools'):
-    files.extend(p for p in (ROOT/directory).rglob('*') if p.is_file() and p.suffix not in ('.zip','.pyc') and '__pycache__' not in p.parts)
+    files.extend(p for p in (ROOT/directory).rglob('*') if p.is_file() and not (p.is_relative_to(ROOT/'assets/audio') or p.is_relative_to(ROOT/'preview/audio') or p==ROOT/'preview/audio.html') and p.suffix not in ('.zip','.pyc') and '__pycache__' not in p.parts)
 with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:
     for p in sorted(files):z.write(p,p.relative_to(ROOT))
 with zipfile.ZipFile(out) as z:
