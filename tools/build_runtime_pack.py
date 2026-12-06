@@ -4,6 +4,8 @@ Never deletes the destination directory. Every installed file is checksummed.
 from pathlib import Path
 from PIL import Image,ImageDraw
 import argparse,hashlib,json,math,shutil,struct,subprocess,sys,zlib
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import art_set
 ROOT=Path(__file__).resolve().parents[1]
 KINDS=dict(Body=1,Rig=2,Weapon=3,Fortress=4,Hull=5,Background=6,Stage=7,Bgm=8,Sfx=9,Cue=10)
 PART_NAMES=['hull','armor','turret','missile','main','hangar','shield','reactor','capacitor','singularity']
@@ -78,10 +80,10 @@ def main():
         assert path.startswith('/ChaosHead/') and '..' not in path and len(path.encode())<96
         target=out/path.lstrip('/');target.parent.mkdir(exist_ok=True,parents=True);temporary=target.with_suffix(target.suffix+'.part');temporary.write_bytes(raw);temporary.replace(target)
         records.append(dict(kind=KINDS[kind],id=id,path=path,bytes=len(raw),crc=zlib.crc32(raw),sha256=hashlib.sha256(raw).hexdigest()))
-    # The old 8-frame RGB565 material is retained alongside every articulated rig.
+    # An 8-frame RGB565 body (fallback without a rig) is installed alongside every articulated rig.
     for u in data['units']:
         faction=u['faction'];uid=u['id'];key=u['runtimeKey']
-        source=(ROOT/'assets/chaoshead-sprites/sd/ChaosHead/units'/u['side']/f'{uid:02}.rgb') if faction.startswith('human-') else ROOT/'assets/expansion/sd/ChaosHead/units'/faction/f'{uid:02}.rgb'
+        source=art_set.rgb(u['key'],faction,u['side'],uid)      # the redesigned body when the unit has one; originals stay in the repository
         raw=source.read_bytes();assert len(raw)==36864
         install('Body',key,f'/ChaosHead/units/{faction}/{uid:02}.rgb',raw)
         install('Rig',key,f'/ChaosHead/rigs/{faction}/{uid:02}.chr',(ROOT/'.runtime/rigs'/faction/f'{uid:02}.chr').read_bytes())
@@ -116,5 +118,5 @@ def main():
     lines=['#pragma once','#include "../AssetFormat.h"','namespace chaos {','struct ImageDef{uint16_t kind,id,w,h,frames;int16_t pivotX,pivotY;};','constexpr ImageDef kImages[]={']
     lines+=[' {'+','.join(map(str,r))+'},' for r in sorted(images)];lines+=['};','inline const ImageDef*imageDef(AssetKind kind,uint16_t id){for(const auto&d:kImages)if(d.kind==uint16_t(kind)&&d.id==id)return &d;return nullptr;}','constexpr const char*kSoundNames[]={'+','.join(json.dumps(n) for n,i in audio_defs)+'};','inline int soundId(const char*name){for(size_t i=0;i<sizeof(kSoundNames)/sizeof(kSoundNames[0]);i++)if(!strcmp(name,kSoundNames[i]))return i;return -1;}','}']
     (ROOT/'runtime/generated/Images.h').write_text('\n'.join(lines)+'\n')
-    print(f'Installed {len(records)} indexed SD assets, {sum(r["bytes"] for r in records):,} bytes; original 500 bodies preserved')
+    print(f'Installed {len(records)} indexed SD assets, {sum(r["bytes"] for r in records):,} bytes; {sum(1 for u in data["units"] if art_set.redesigned(u["key"]))} redesigned bodies, originals untouched in assets/')
 if __name__=='__main__':main()
