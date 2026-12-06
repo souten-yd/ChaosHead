@@ -3,6 +3,7 @@
 #include <SD.h>
 #include <SPI.h>
 #include <esp_heap_caps.h>
+#include "Perf.h"
 #include "../runtime/AssetCache.h"
 #include "../runtime/generated/Images.h"
 #include "../runtime/generated/Stages.h"
@@ -18,10 +19,12 @@ public:
  chaos::AssetCache images;
  Storage():images(*this,4*1024*1024,psramAllocate,free){}
  bool read(const chaos::AssetRecord&r,void*out,size_t n)override{
-  if(!mounted||!chaos::safePath(r.path)||n!=r.bytes)return false;CardLease lease;uint32_t start=micros();File f=SD.open(r.path,FILE_READ);bool ok=f&&f.size()==n&&f.read((uint8_t*)out,n)==n;f.close();uint32_t elapsed=micros()-start;if(elapsed>maxReadMicros)maxReadMicros=elapsed;return ok;
+  if(!mounted||!chaos::safePath(r.path)||n!=r.bytes)return false;CardLease lease;uint32_t start=micros();File f=SD.open(r.path,FILE_READ);bool ok=f&&f.size()==n&&f.read((uint8_t*)out,n)==n;f.close();uint32_t elapsed=micros()-start;if(elapsed>maxReadMicros)maxReadMicros=elapsed;perf().add(PsSd,elapsed);return ok;
  }
  bool begin(){
-  CardLease lease;SPI.begin(36,35,37,4);mounted=SD.begin(4,SPI,20000000);if(!mounted){strcpy(status,"NO SD / BASIC ART");return false;}
+  // 再呼び出し可（sdinit コマンド・SD の差し替え後）。前の台帳と cache を捨ててから読み直す
+  CardLease lease;if(mounted){SD.end();mounted=false;}manifestReady=false;images.clear();images.records(nullptr,0);if(records_){free(records_);records_=nullptr;}count_=0;
+  SPI.begin(36,35,37,4);mounted=SD.begin(4,SPI,20000000);if(!mounted){strcpy(status,"NO SD / BASIC ART");return false;}
   File f=SD.open("/ChaosHead/manifest.bin",FILE_READ);chaos::ManifestHeader h{};
   if(!f||f.read((uint8_t*)&h,sizeof h)!=sizeof h||memcmp(h.magic,"CHMF",4)||h.version!=1||!h.count||h.count>2048||h.recordBytes!=h.count*sizeof(chaos::AssetRecord)||f.size()!=sizeof h+h.recordBytes){f.close();strcpy(status,"INVALID MANIFEST");return false;}
   records_=(chaos::AssetRecord*)psramAllocate(h.recordBytes);if(!records_){f.close();strcpy(status,"MANIFEST MEMORY FAIL");return false;}
