@@ -60,6 +60,23 @@ def outline_source(root=ROOT):
     return {row['stage']: row for row in json.loads(path.read_text())['stages']}
 
 
+def cast_additions(root=ROOT):
+    """New characters of the selected script, shown by name until their portrait arrives."""
+    path = script_dir(root) / 'cast_additions.json'
+    if script_name() == 'codex' or not path.exists():
+        return []
+    rows = []
+    for c in json.loads(path.read_text())['characters']:
+        row = dict(portrait=f"portraits/{c['id']}", directions=['front'], mouth=['closed'], expressions=['neutral'],
+                   poses=['normal'], eye=['normal'], relations=[], profileStatus='authored-unreviewed',
+                   portraitStatus='pending')
+        row.update(c)
+        row.setdefault('personality', c.get('purpose', ''))
+        row.setdefault('clothing', c.get('appearance', ''))
+        rows.append(row)
+    return rows
+
+
 def cg_refs_path(root=ROOT):
     return script_dir(root) / 'cg_refs.json'
 

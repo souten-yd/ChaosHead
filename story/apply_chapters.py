@@ -9,7 +9,11 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT))
 import release
-campaign=json.loads((ROOT/'campaign.json').read_text());known={c['id'] for c in json.loads((ROOT/'characters.json').read_text())};seen=set()
+campaign=json.loads((ROOT/'campaign.json').read_text());seen=set()
+characters=json.loads((ROOT/'characters.json').read_text())
+# New characters of the selected script join the cast (by name only until their portrait exists).
+have={c['id'] for c in characters};characters+=[c for c in release.cast_additions(ROOT.parent) if c['id'] not in have]
+known={c['id'] for c in characters}
 for number,rows in sorted(release.chapter_sources(ROOT.parent).items()):
  for new in rows:
   stage=new['stage']
@@ -35,7 +39,6 @@ if release.script_name()!='codex':
    if plan.get(key):row[key]=plan[key]
   row['scenes']={};row['scriptStatus']='outline' if plan else 'planned'
 (ROOT/'campaign.json').write_text(json.dumps(campaign,ensure_ascii=False,indent=2)+'\n')
-characters=json.loads((ROOT/'characters.json').read_text())
 for c in characters:
  stages=[s['stage'] for s in campaign if any(l['speaker']==c['id'] for lines in s['scenes'].values() for l in lines)]
  c['firstAppearance']=min(stages) if stages else None

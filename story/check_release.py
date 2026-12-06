@@ -42,6 +42,9 @@ def check_sources(root=ROOT):
     info = release.compute(root)
     shipped = {c['number'] for c in info['chapters'] if c['status'] == 'released'}
     characters = {c['id']: c for c in load(root, 'story/characters.json')}
+    for c in release.cast_additions(root):
+        characters.setdefault(c['id'], c)
+    pending = {i for i, c in characters.items() if c.get('portraitStatus') == 'pending'}
     stages = load(root, 'runtime/stages.json')['stages']
     galaxy = load(root, 'story/navigation/galaxy.json')
     portraits = load(root, 'story/portrait_manifest.json')['records']
@@ -61,7 +64,8 @@ def check_sources(root=ROOT):
         if speaker not in characters:
             errors.append(f'{at}: unknown speaker {speaker}')
         elif speaker not in base:
-            (errors if ships else warnings).append(f'{at}: {speaker} has no portrait image')
+            # A new character waiting for its portrait is shown by name; that never blocks a release.
+            (errors if ships and speaker not in pending else warnings).append(f'{at}: {speaker} has no portrait image' + (' (pending)' if speaker in pending else ''))
         if not isinstance(text, str) or not text.strip():
             errors.append(f'{at}: empty text')
         elif ships and len(text) > LONG_LINE:

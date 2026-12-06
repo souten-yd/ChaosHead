@@ -24,10 +24,11 @@ async function drain(page,record){return page.evaluate(record=>{const g=ChaosGam
  while(ui.busy&&guard++<4000){const scene=ui.scene;if(!scene)break;const i=g.core.storyMetric(1),line=scene.lines[i];
   if(!scenes.length||scenes[scenes.length-1].id!==scene.id)scenes.push({id:scene.id,stage:scene.stage,trigger:scene.trigger,heading:document.querySelector('.story-chapter').textContent+' / '+document.querySelector('.story-where').textContent,lines:0});
   const node=document.getElementById('storyDialog'),figure=node.querySelector('.story-actors figure.speaking'),expected=data.portraitStates?.[line.speaker]?.[line.expression||'neutral']||data.portraits[line.speaker];
+  const pending=data.characters.find(c=>c.id===line.speaker)?.portraitStatus==='pending';/* new character: shown by name until its portrait arrives */
   if(ui.lastIndex===i){scenes[scenes.length-1].lines++;
-   if(!expected)problems.push(scene.id+':'+i+' no portrait for '+line.speaker);
+   if(pending){}else if(!expected)problems.push(scene.id+':'+i+' no portrait for '+line.speaker);
    else if(!figure||figure.querySelector('img').getAttribute('src')!==expected)problems.push(scene.id+':'+i+' speaker portrait not shown');
-   if(node.querySelector('.story-actors figure.missing'))problems.push(scene.id+':'+i+' missing portrait placeholder');
+   if(!pending&&node.querySelector('.story-actors figure.missing'))problems.push(scene.id+':'+i+' missing portrait placeholder');
    if(!node.querySelector('.story-name').textContent)problems.push(scene.id+':'+i+' empty name');
    if(line.cg&&!data.cgs[line.cg])problems.push(scene.id+':'+i+' CG not bundled '+line.cg);
    if(!node.querySelector('.story-backdrop').style.backgroundImage)problems.push(scene.id+':'+i+' no backdrop');}
