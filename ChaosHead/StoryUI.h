@@ -1,6 +1,7 @@
 #pragma once
 #include "Storage.h"
 #include "../runtime/StoryAssets.h"
+#include "../runtime/StoryTextLayout.h"
 #include "../runtime/StoryBoss.h"
 #include <Preferences.h>
 namespace device {
@@ -11,7 +12,31 @@ class StoryUI {
  void loadPortrait(uint8_t character,uint8_t expression=0){uint16_t id=chaos::story::portraitKey(character,expression);if(character>=65||used_>=sizeof(cache)/sizeof(cache[0]))return;for(size_t i=0;i<used_;i++)if(cache[i].id==id)return;const auto&r=chaos::story::portraitAsset(id);if(!r.path||r.bytes!=chaos::story::kPortraitBytes)return;uint32_t t=micros();auto*p=(uint16_t*)psramAllocate(r.bytes);if(!p){loadFailures++;return;}{CardLease lease;File f=SD.open(r.path);bool ok=f&&f.size()==r.bytes&&f.read((uint8_t*)p,r.bytes)==r.bytes;f.close();if(!ok||chaos::crc32(p,r.bytes)!=r.crc){free(p);loadFailures++;return;}}cache[used_++]={id,p};loadMicros+=micros()-t;}
  void loadCG(uint8_t id){if(id>=48)return;for(size_t i=0;i<cgCount_;i++)if(cgCache_[i].id==id)return;if(cgCount_>=chaos::story::kSceneCGSlots){loadFailures++;return;}const auto&r=chaos::story::cgAssets[id];if(!r.path||r.bytes!=chaos::story::kSceneCGBytes)return;uint32_t start=micros();auto*p=(uint16_t*)psramAllocate(r.bytes);if(!p){loadFailures++;return;}{CardLease lease;File file=SD.open(r.path);bool ok=file&&file.size()==r.bytes&&file.read((uint8_t*)p,r.bytes)==r.bytes;file.close();if(!ok||chaos::crc32(p,r.bytes)!=r.crc){free(p);loadFailures++;return;}}cgCache_[cgCount_++]={id,p};loadMicros+=micros()-start;}
  void loadCharon(){uint32_t start=micros();auto*p=(uint16_t*)psramAllocate(chaos::story::kCharonBytes);if(!p){loadFailures++;return;}{CardLease lease;File file=SD.open("/ChaosHead/story/boss/charon.rgb");bool ok=file&&file.size()==chaos::story::kCharonBytes&&file.read((uint8_t*)p,chaos::story::kCharonBytes)==chaos::story::kCharonBytes;file.close();if(!ok||chaos::crc32(p,chaos::story::kCharonBytes)!=chaos::story::kCharonCrc){free(p);loadFailures++;return;}}charon_=p;loadMicros+=micros()-start;}
- void lineText(M5Canvas&c,const char*text,size_t bytes){int x=8,y=160;char glyph[5]{};for(size_t i=0;i<bytes;){size_t next=chaos::story::utf8Next(text,i),n=next-i;if(n>4)break;memcpy(glyph,text+i,n);glyph[n]=0;int w=c.textWidth(glyph);if(x+w>312||glyph[0]=='\n'){x=8;y+=14;}if(y>205)break;if(glyph[0]!='\n'){c.drawString(glyph,x,y);x+=w;}i=next;}}
+ void lineText(M5Canvas& canvas,const char* text,size_t visible){
+  using namespace chaos::story;
+  auto measure=[&](const char* character,size_t bytes){
+   char glyph[5]{};
+   if(bytes>4)return 0;
+   memcpy(glyph,character,bytes);
+   return int(canvas.textWidth(glyph));
+  };
+  size_t start=0;
+  for(int row=0;row<kDialogueRows&&start<visible;row++){
+   const TextRow layout=layoutRow(text,start,kDialogueWidth,measure);
+   int x=8;
+   for(size_t offset=layout.first;offset<layout.end&&offset<visible;){
+    const size_t end=utf8Next(text,offset),bytes=end-offset;
+    if(bytes>4||end>visible)break;
+    char glyph[5]{};
+    memcpy(glyph,text+offset,bytes);
+    canvas.drawString(glyph,x,158+row*14);
+    x+=canvas.textWidth(glyph);
+    offset=end;
+   }
+   if(layout.next<=start)break;
+   start=layout.next;
+  }
+ }
 public:
  bool enabled=true;uint32_t loadFailures=0,loadMicros=0;uint16_t stage=1;uint8_t completedTrigger=255;
  void begin(){prefs.begin("chaosstory",false);size_t n=prefs.getBytesLength("data");if(n==sizeof save_&&prefs.getBytes("data",&save_,sizeof save_)==sizeof save_&&chaos::story::valid(save_))return;if(n){if(n>4096)protected_=true;else{void*p=malloc(n);if(!p)protected_=true;else{if(prefs.getBytes("data",p,n)!=n)protected_=true;else{char key[16];snprintf(key,sizeof key,"raw%08lx",(unsigned long)chaos::crc32(p,n));if(!prefs.isKey(key)&&prefs.putBytes(key,p,n)!=n)protected_=true;}free(p);}}}if(prefs.getBytesLength("backup")!=sizeof save_||prefs.getBytes("backup",&save_,sizeof save_)!=sizeof save_||!chaos::story::valid(save_))save_=chaos::story::initialSave();}

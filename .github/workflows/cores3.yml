@@ -71,6 +71,8 @@ jobs:
           /tmp/story-tests
           g++ -std=c++17 -O1 tests/story_assets_budget_test.cpp -o /tmp/story-cache-tests
           /tmp/story-cache-tests
+          g++ -std=c++17 -O1 tests/story_text_layout_test.cpp -o /tmp/story-layout-tests
+          /tmp/story-layout-tests
           g++ -std=c++17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer tests/story_boss_test.cpp -o /tmp/story-boss-tests
           /tmp/story-boss-tests
           g++ -std=c++17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer tests/travel_test.cpp -o /tmp/travel-tests
