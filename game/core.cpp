@@ -3,6 +3,7 @@
 #include "../runtime/Progression.h"
 #include "../runtime/StoryData.h"
 #include "../runtime/Travel.h"
+#include "../runtime/Campaign.h"
 extern "C" void*memset(void*p,int v,size_t n){auto*q=(volatile unsigned char*)p;for(size_t i=0;i<n;i++)q[i]=v;return p;}
 extern "C" void*memcpy(void*d,const void*s,size_t n){auto*a=(volatile unsigned char*)d;auto*b=(const volatile unsigned char*)s;for(size_t i=0;i<n;i++)a[i]=b[i];return d;}
 extern "C" void*memmove(void*d,const void*s,size_t n){auto*a=(volatile unsigned char*)d;auto*b=(const volatile unsigned char*)s;if(a<b)for(size_t i=0;i<n;i++)a[i]=b[i];else for(size_t i=n;i;i--)a[i-1]=b[i-1];return d;}
@@ -33,6 +34,8 @@ void storyTick(int dt){if(dt>=0)dialogue.update(dt);}
 void storyNext(){dialogue.next();}
 int storySkip(){return dialogue.skip();}
 void storyCancel(){dialogue.cancel();}
+// 物語の公開範囲と章の流れ（runtime/Campaign.h。CoreS3 と同じ判定）
+int storyReleased(int stage){return story::released(stage);}int storyReleasedThrough(){return story::kReleasedThrough;}int storyOpensChapter(int stage){return story::opensChapter(stage);}int storyClosesChapter(int stage){return story::closesChapter(stage);}int storyContinueStage(int unlocked){return story::continueStage(unlocked);}
 void storyAuto(int enabled){narrative.autoMode=enabled?1:0;story::seal(narrative);}
 int storyMetric(int field){switch(field){case 0:return dialogue.active();case 1:return dialogue.index();case 2:return dialogue.visibleBytes();case 3:return dialogue.mouth();case 4:return dialogue.eye();case 5:return dialogue.completeText();case 6:return narrative.autoMode;case 7:return dialogue.cg();default:return 0;}}
 void initialize(){saved=defaultSave();game.start(saved,kStages[0],17);}

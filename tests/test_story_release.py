@@ -5,9 +5,11 @@ story/build_all.py, with no code change. These tests pin that contract:
 - the release is derived from the chapter files (complete + contiguous, optional cap),
 - a released chapter with a missing portrait, unknown speaker, bad CG, missing moment or a
   boss-scene mismatch fails the check, while an unfinished chapter never blocks the build,
-- the committed build outputs match the chapter sources (a forgotten rebuild fails).
+- the committed build outputs match the chapter sources (a forgotten rebuild fails),
+- CoreS3 (native C++) and the browser (WebAssembly) read the same release from
+  runtime/StoryRelease.h through runtime/Campaign.h, so the decision is never written twice.
 """
-import importlib.util, json, shutil, sys, tempfile, unittest
+import importlib.util, json, shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -113,6 +115,56 @@ class ReleaseTests(unittest.TestCase):
             edit(root, 1, lambda rows: rows[0]['scenes']['before'][0].__setitem__(1, '書き換えた台詞'))
             errors = check.check_generated(root)
             self.assertTrue(any('stale' in e for e in errors))
+
+    def test_release_header_follows_new_chapter(self):
+        directory, root = sandbox()
+        with directory:
+            for name in ('StoryData.h', 'StoryRelease.h'):
+                shutil.copyfile(ROOT / 'runtime' / name, root / 'runtime' / name)
+            self.assertEqual(check.check_generated(root), [])
+            complete_chapter(root, 6)
+            self.assertIn('kReleasedThrough=60;', release.header(root=root))
+            errors = check.check_generated(root)
+            self.assertTrue(any('StoryRelease.h is stale' in e for e in errors))
+
+    def expected_flow(self, info):
+        """The rules in runtime/Campaign.h written out from release.py's numbers."""
+        through = info['releasedThrough']
+        rows = []
+        for stage in (1, 2, 10, 11, 41, 50, 51, 60, 61, 100):
+            ok = 1 <= stage <= through
+            rows.append([stage, int(ok), int(ok and stage % 10 == 1), int(ok and stage % 10 == 0)])
+        cont = [[u, min(max(u, 1), 100) if min(max(u, 1), 100) <= through else 0] for u in (0, 1, 7, 50, 51, 100, 120)]
+        return dict(through=through, stages=rows, cont=cont)
+
+    def test_cores3_and_browser_share_the_release_rules(self):
+        info = release.compute()
+        expected = self.expected_flow(info)
+        stages = ','.join(str(r[0]) for r in expected['stages'])
+        unlocked = ','.join(str(r[0]) for r in expected['cont'])
+        compiler = shutil.which('g++') or shutil.which('clang++')
+        if compiler:
+            with tempfile.TemporaryDirectory() as tmp:
+                source = Path(tmp) / 'flow.cpp'
+                source.write_text('#include <cstdio>\n#include <initializer_list>\n#include "%s"\nint main(){using namespace chaos::story;'
+                                  'printf("%%d\\n",int(kReleasedThrough));for(int s:{%s})printf("%%d %%d %%d %%d\\n",s,released(s),opensChapter(s),closesChapter(s));'
+                                  'for(int u:{%s})printf("%%d %%d\\n",u,continueStage(u));}' % (ROOT / 'runtime/Campaign.h', stages, unlocked))
+                subprocess.run([compiler, '-std=c++17', str(source), '-o', str(Path(tmp) / 'flow')], check=True)
+                lines = subprocess.run([str(Path(tmp) / 'flow')], check=True, capture_output=True, text=True).stdout.split('\n')
+            self.assertEqual(int(lines[0]), expected['through'])
+            rows = [list(map(int, l.split())) for l in lines[1:] if l]
+            self.assertEqual(rows, expected['stages'] + expected['cont'])
+        node = shutil.which('node')
+        if node:
+            script = ('const fs=require("fs");WebAssembly.instantiate(fs.readFileSync(process.argv[1])).then(({instance})=>{const c=instance.exports;'
+                      'c.__wasm_call_ctors?.();c.initialize();const out=[c.storyReleasedThrough()];'
+                      'for(const s of [%s])out.push([s,c.storyReleased(s),c.storyOpensChapter(s),c.storyClosesChapter(s)]);'
+                      'for(const u of [%s])out.push([u,c.storyContinueStage(u)]);console.log(JSON.stringify(out))})' % (stages, unlocked))
+            out = json.loads(subprocess.run([node, '-e', script, str(ROOT / 'game/core.wasm')], check=True, capture_output=True, text=True).stdout)
+            self.assertEqual(out[0], expected['through'], 'game/core.wasm is stale')
+            self.assertEqual(out[1:], expected['stages'] + expected['cont'])
+        if not compiler and not node:
+            self.skipTest('no C++ compiler or node')
 
 
 if __name__ == '__main__':
