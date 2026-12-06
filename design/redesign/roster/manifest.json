@@ -3,7 +3,7 @@
   "targetPerCategory": 50,
   "actualByCategory": {
     "machines": 6,
-    "wildlife": 3,
+    "wildlife": 6,
     "fortress": 6,
     "hybrid": 3,
     "midboss": 5,
@@ -571,6 +571,69 @@
       "source": "source/midboss-frontier.png",
       "sourceRect": [
         1650,
+        0,
+        2172,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "wildlife-cliffpad",
+      "name": "クリフパッド",
+      "faction": "wildlife",
+      "role": "断崖を伝う夜行性の原生生物",
+      "silhouette": "扁平な胴、左右に張った四肢、大きな吸着趾と長い尾",
+      "motionPlan": "斜面に沿って胴を伏せる、吸着趾を順に外して横へ移る、尾を巻いて向きを変える",
+      "category": "wildlife",
+      "path": "sprites/wildlife-cliffpad.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "df046303098dea4944f843d097149f85a9ce236dace858c2b7722e705b5b2325",
+      "source": "source/wildlife-terrain.png",
+      "sourceRect": [
+        0,
+        0,
+        735,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "wildlife-marshstilt",
+      "name": "マーシュ・スティルト",
+      "faction": "wildlife",
+      "role": "浅瀬を移動する水辺の節足生物",
+      "silhouette": "湾曲した半透明の甲殻を高く支える細長い八脚",
+      "motionPlan": "水面を触角で探る、脚を交互に抜いて歩く、危険時に胴を沈めて脚を畳む",
+      "category": "wildlife",
+      "path": "sprites/wildlife-marshstilt.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "b9907c024523f9ef34bf08f5ee24e19600528fdf09649a0124bb04f2320d3811",
+      "source": "source/wildlife-terrain.png",
+      "sourceRect": [
+        735,
+        0,
+        1508,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "wildlife-wheelcoil",
+      "name": "ホイールコイル",
+      "faction": "wildlife",
+      "role": "礫地を転がって渡る装甲生物",
+      "silhouette": "厚い節を背に並べ、全身を環に巻く小頭の生物",
+      "motionPlan": "地面を押して巻き込み、体の節ごと回転して移動、減速時は頭を先に出して体を開く",
+      "category": "wildlife",
+      "path": "sprites/wildlife-wheelcoil.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "d09d58dc11dd3ecc831a75f7a8e5f31e49b01ee53ebd5f3d285b7496ee031d4f",
+      "source": "source/wildlife-terrain.png",
+      "sourceRect": [
+        1508,
         0,
         2172,
         724

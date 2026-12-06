@@ -217,5 +217,18 @@
       1650,
       2172
     ]
+  },
+  "wildlife-terrain": {
+    "category": "wildlife",
+    "size": [
+      2172,
+      724
+    ],
+    "edges": [
+      0,
+      735,
+      1508,
+      2172
+    ]
   }
 }
