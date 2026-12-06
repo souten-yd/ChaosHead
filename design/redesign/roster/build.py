@@ -66,10 +66,12 @@ def build():
         {'version': 2, 'targetPerCategory': 50, 'actualByCategory': dict(counts), 'records': records}, ensure_ascii=False, indent=2) + '\n')
     cards = {category: [] for category in categories}
     for record in records:
+        rig_page = Path('rigs') / record['id'] / 'index.html'
+        rig_link = f'<p><a href="{escape(rig_page.as_posix())}">可動試作を開く</a></p>' if (ROOT / rig_page).is_file() else ''
         cards[record['category']].append(
             f'<article><img src="{escape(record["path"])}" width="256" height="160" alt="{escape(record["name"])}">'
             f'<h2>{escape(record["name"])}</h2><p>{escape(record["role"])}</p>'
-            f'<p>{escape(record["silhouette"])}</p><p>予定動作：{escape(record["motionPlan"])}</p></article>'
+            f'<p>{escape(record["silhouette"])}</p><p>予定動作：{escape(record["motionPlan"])}</p>{rig_link}</article>'
         )
     (ROOT / 'index.html').write_text(
         '<!doctype html><html lang="ja"><meta charset="utf-8">'
