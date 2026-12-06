@@ -4,8 +4,8 @@
   "actualByCategory": {
     "machines": 12,
     "wildlife": 9,
-    "fortress": 9,
-    "hybrid": 9,
+    "fortress": 12,
+    "hybrid": 12,
     "midboss": 11,
     "boss": 7
   },
@@ -1201,6 +1201,132 @@
       "source": "source/midboss-crossings.png",
       "sourceRect": [
         1575,
+        0,
+        2172,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "hybrid-siltpiston",
+      "name": "シルト・ピストン",
+      "faction": "hybrid",
+      "role": "泥地の短距離搬送",
+      "silhouette": "低く幅広い両生類の胴と、かかとの外側に折れた銀色の補助機構",
+      "motionPlan": "水かきを広げて接地。脚を曲げて跳躍を予告し、着地で空気ばねが縮む",
+      "category": "hybrid",
+      "path": "sprites/hybrid-siltpiston.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "9c1cf582beca29d62765d637096cb4aef06cb045141575b094e46cdce694e8f7",
+      "source": "source/hybrid-crossers.png",
+      "sourceRect": [
+        0,
+        0,
+        730,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "swarm-liftmason",
+      "name": "リフト・メイソン",
+      "faction": "enemy-swarm",
+      "role": "段差をまたぐ巣材の搬送",
+      "silhouette": "高い逆関節を持つ昆虫の胴と、密閉した黄色の荷を吊るす湾曲クレーン",
+      "motionPlan": "長脚で足場を探しながら荷を水平保持。着地後に背の吊り腕を回して荷を下ろす",
+      "category": "hybrid",
+      "path": "sprites/swarm-liftmason.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "601aac959a8d6bb0c631e75c84cc5c963972a016e2aac9ea5a1a4a1060529d88",
+      "source": "source/hybrid-crossers.png",
+      "sourceRect": [
+        730,
+        0,
+        1425,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "abyss-tailshunt",
+      "name": "テール・シャント",
+      "faction": "enemy-abyss",
+      "role": "狭い深層水路の先行観測",
+      "silhouette": "青黒いウナギ状の胴、頭に偏った金属環、開閉する尾びれ",
+      "motionPlan": "首の環を固定して胴だけ蛇行させる。広い水路に出ると尾びれを開き急加速",
+      "category": "hybrid",
+      "path": "sprites/abyss-tailshunt.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "cde277b4b2066900570183f006a0bd57e3c1d2b12c984f98830dd537d7a7820f",
+      "source": "source/hybrid-crossers.png",
+      "sourceRect": [
+        1425,
+        0,
+        2172,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "iron-scissorspan",
+      "name": "シザー・スパン",
+      "faction": "enemy-iron",
+      "role": "工廠の部材を運び、段差に橋を架ける移動要塞",
+      "silhouette": "大型の二連履帯、平たい鉄甲板、折り畳まれた長い昇降梁",
+      "motionPlan": "走行中は梁を低く畳む。停車後に地面へ支持材を下ろし、昇降梁を段階的にせり出す",
+      "category": "fortress",
+      "path": "sprites/iron-scissorspan.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "1febb8d8509573a6d9788be786349050a4fc97d6acb87bd723da872d4fd09604",
+      "source": "source/fortress-carriers.png",
+      "sourceRect": [
+        0,
+        0,
+        692,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "crystal-ribcarrier",
+      "name": "リブ・キャリア",
+      "faction": "enemy-crystal",
+      "role": "坑道の地上班を運ぶ移動避難拠点",
+      "silhouette": "多数の短い柱脚と、背の下に空洞を通す低い紫色の晶礁アーチ",
+      "motionPlan": "脚の歩幅を別々に変えて車体を保ち、停止時は空洞側面の桟橋を下ろす",
+      "category": "fortress",
+      "path": "sprites/crystal-ribcarrier.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "97d7810539646514532e87aefd6b13dc5e0cbbe6b1780983c2f70e54ed52e08d",
+      "source": "source/fortress-carriers.png",
+      "sourceRect": [
+        692,
+        0,
+        1434,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "human-duneferry",
+      "name": "デューン・フェリー",
+      "faction": "human-enemy",
+      "role": "砂地を横断する地上輸送要塞",
+      "silhouette": "大きく膨らんだ低圧車輪列と、低い流線形の胴、小さな操縦塔",
+      "motionPlan": "車輪を上下させながら砂地を渡る。乗降時は胴を地面近くへ沈める",
+      "category": "fortress",
+      "path": "sprites/human-duneferry.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "21226601d8b6d35f2137dc85fe293b00ffe821ae97054a268d2abbd6397e934b",
+      "source": "source/fortress-carriers.png",
+      "sourceRect": [
+        1434,
         0,
         2172,
         724
