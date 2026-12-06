@@ -9,12 +9,13 @@ const bytes=await (await fetch('core-demo.wasm')).arrayBuffer();
 const core=(await WebAssembly.instantiate(bytes)).instance.exports;core.__wasm_call_ctors?.();core.initialize();
 const mem=()=>core.memory.buffer,cstr=a=>{const u=new Uint8Array(mem(),a);let n=0;while(u[n])n++;return new TextDecoder().decode(u.subarray(0,n))};
 const str=(k,a=0,b=0)=>cstr(core.demoString(k,a,b));
-const base=p=>p.replace(/^.*\//,'').replace(/\.wav$/,'');
+// SD のパス → 曲の名前。v1 の曲（/ChaosHead/audio/bgm/<勢力>/<曲>.wav、v2 がまだ無い作戦の代わり）は 'v1:bgm/<勢力>/<曲>'
+const base=p=>p.startsWith('/ChaosHead/audio/')?'v1:'+p.slice(17).replace(/\.wav$/,''):p.replace(/^.*\//,'').replace(/\.wav$/,'');
 const screens=['door','title','card','battle','end'];
 function show(id){for(const s of screens)$(s).classList.toggle('on',s===id)}
 /* ---- audio: 曲は wasm の表（DemoData.h）を優先し、空なら bundle の代わりを使う */
 const bgmEl=new Audio();bgmEl.loop=true;bgmEl.volume=.5;let bgmName='',muted=false,voiceEl=null;const log=[];
-function bgm(name){if(name===bgmName)return;bgmName=name;log.push('bgm:'+name);if(!name){bgmEl.pause();return}bgmEl.src=D.bgmBase+name+'.wav';if(!muted)bgmEl.play().catch(()=>{})}
+function bgm(name){if(name===bgmName)return;bgmName=name;log.push('bgm:'+name);if(!name){bgmEl.pause();return}bgmEl.src=name.startsWith('v1:')?'../assets/audio/'+name.slice(3)+'.ogg':D.bgmBase+name+'.wav';if(!muted)bgmEl.play().catch(()=>{})}
 const stepBgm=(i,boss)=>base(str(boss?5:4,i))||D.steps[i][boss?'boss':'bgm'];
 const fixedBgm=(k,key)=>base(str(k))||D.bgm[key];
 $('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'BGM OFF':'BGM ON';if(muted)bgmEl.pause();else if(bgmName)bgmEl.play().catch(()=>{})};

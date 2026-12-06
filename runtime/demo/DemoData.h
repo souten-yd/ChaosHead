@@ -9,21 +9,21 @@ inline const Voice voices[]={{65535,255,nullptr,0,0},
 {800,1,"/ChaosHead/demo/voice/800_1.wav",115260,14210},
 };
 inline const Step steps[]={
-{10,0,"/ChaosHead/demo/bgm/hangar.wav","/ChaosHead/demo/bgm/hangar.wav",30000,65000,85000,"灰梟、起動"},
-{20,1,"/ChaosHead/demo/bgm/hangar.wav","/ChaosHead/demo/bgm/hangar.wav",30000,65000,85000,"鉄と血の停戦"},
-{30,2,"/ChaosHead/demo/bgm/hangar.wav","/ChaosHead/demo/bgm/hangar.wav",30000,65000,85000,"森は侵略していなかった"},
-{40,3,"/ChaosHead/demo/bgm/hangar.wav","/ChaosHead/demo/bgm/hangar.wav",30000,65000,85000,"帰還命令は誰のために"},
-{50,4,"/ChaosHead/demo/bgm/hangar.wav","/ChaosHead/demo/bgm/hangar.wav",30000,65000,85000,"灯を返す港"},
-{60,5,"/ChaosHead/demo/bgm/hangar.wav","/ChaosHead/demo/bgm/hangar.wav",30000,65000,85000,"選び直せる記録"},
-{70,6,"/ChaosHead/demo/bgm/hangar.wav","/ChaosHead/demo/bgm/hangar.wav",30000,65000,85000,"中央のない一呼吸"},
+{10,0,"/ChaosHead/audio/bgm/enemy-iron/battle.wav","/ChaosHead/audio/bgm/enemy-iron/boss.wav",30000,65000,85000,"灰梟、起動"},
+{20,1,"/ChaosHead/audio/bgm/enemy-swarm/battle.wav","/ChaosHead/audio/bgm/enemy-swarm/boss.wav",30000,65000,85000,"鉄と血の停戦"},
+{30,2,"/ChaosHead/demo/bgm/battle_wildlife.wav","/ChaosHead/audio/bgm/wildlife/boss.wav",30000,65000,85000,"森は侵略していなかった"},
+{40,3,"/ChaosHead/audio/bgm/enemy-abyss/battle.wav","/ChaosHead/audio/bgm/enemy-abyss/boss.wav",30000,65000,85000,"帰還命令は誰のために"},
+{50,4,"/ChaosHead/demo/bgm/battle_human-enemy.wav","/ChaosHead/audio/bgm/human-enemy/boss.wav",30000,65000,85000,"灯を返す港"},
+{60,5,"/ChaosHead/audio/bgm/enemy-crystal/battle.wav","/ChaosHead/audio/bgm/enemy-crystal/boss.wav",30000,65000,85000,"選び直せる記録"},
+{70,6,"/ChaosHead/audio/bgm/enemy-null/battle.wav","/ChaosHead/audio/bgm/enemy-null/boss.wav",30000,65000,85000,"中央のない一呼吸"},
 };
 constexpr uint8_t kStepCount=7;
 inline const char*const kTitleCallBgm="/ChaosHead/demo/bgm/title_call.wav";
 inline const char*const kTitleBgm="/ChaosHead/demo/bgm/title.wav";
 inline const char*const kPrologueBgm="/ChaosHead/demo/bgm/prologue.wav";
-inline const char*const kFinaleBgm="/ChaosHead/demo/bgm/hangar.wav";
-inline const char*const kVictoryBgm="";
-inline const char*const kChapterEndBgm="";
+inline const char*const kFinaleBgm="/ChaosHead/demo/bgm/title.wav";
+inline const char*const kVictoryBgm="/ChaosHead/audio/bgm/human-ally/awakening.wav";
+inline const char*const kChapterEndBgm="/ChaosHead/demo/bgm/talk_daily.wav";
 inline const char*const kTitleKicker="2186 — 重力の網が切れた冬";
 inline const char*const kTitleMain="CHAOS HEAD";
 inline const char*const kTitleSub="ASHEN HORIZON";

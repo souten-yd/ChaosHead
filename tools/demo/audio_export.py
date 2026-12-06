@@ -29,6 +29,10 @@ DEMO = Path(__file__).resolve().parents[2]
 AUDIO = Path(os.environ.get("CHAOS_AUDIO_V2", str(Path(__file__).resolve().parents[2].parent / "audio")))
 OUT = DEMO / ".runtime" / "demo-audio"
 A2 = AUDIO / "tools" / "audio_v2"
+# 音の班の生成したての曲（仕上げ前）。仕上げ済み（manifest）に無いデモの曲だけここから取る
+RAW = Path(os.environ.get("CHAOS_AUDIO_V2_RAW", str(AUDIO.parent.parent / "ChaosHead-audio-v2-raw")))
+RAW_WANT = ["battle_human-enemy", "battle_wildlife", "battle_enemy-iron", "battle_enemy-crystal", "battle_enemy-abyss", "battle_enemy-swarm", "battle_enemy-null",
+            "boss_human", "boss_beast", "boss_machine", "boss_crystal", "boss_deep", "boss_swarm", "victory", "chapter_end", "finale"]
 sys.path.insert(0, str(A2))
 import measure  # noqa: E402
 import device_pack  # noqa: E402  small_speaker
@@ -106,6 +110,21 @@ def do_bgm():
         size = write16(OUT / "bgm" / f"{t['scene']}.wav", y)
         rep[t["scene"]] = {"bytes": size, "ms": int(len(y) / SR * 1000), "loop": bool(loop), "lufs": lufs16(y)}
         print("bgm", t["scene"], rep[t["scene"]], flush=True)
+    # 仕上げ前の曲: ループの切り出しが無いので 90 秒で切り、頭と終わりを 1.5 秒ずつフェード（継ぎ目はフェードで鳴る。報告に書く）
+    for name in RAW_WANT:
+        src = RAW / f"{name}.wav"
+        if name in rep or not src.exists():
+            continue
+        x, sr = measure.decode(src, 48000)
+        x = x.mean(0)[: int(BGM_MAX_SEC * 48000)]
+        y = signal.resample_poly(x, 1, 3)
+        f = int(1.5 * SR)
+        y[:f] *= np.linspace(0, 1, f); y[-f:] *= np.linspace(1, 0, f)
+        y = device_pack.small_speaker(y)
+        y = to_lufs(y, BGM_LUFS)
+        size = write16(OUT / "bgm" / f"{name}.wav", y)
+        rep[name] = {"bytes": size, "ms": int(len(y) / SR * 1000), "loop": False, "raw": True, "lufs": lufs16(y)}
+        print("bgm(raw)", name, rep[name], flush=True)
     return rep
 
 
@@ -137,9 +156,18 @@ def post(path, body, timeout=2400):
         return {"state": "conn_error", "error": {"message": str(e)[:300]}}
 
 
-def wait(res, max_sec=3600):
-    t0 = time.time()
+def wait(res, max_sec=3600, run_sec=None):
+    """仕事を待つ。run_sec: 走り出してからの上限（声。超えたら取り消して列を空ける。音の班の曲を待たせないため）"""
+    t0 = time.time(); started = None
     while res.get("state") in ("queued", "running", "pending") and res.get("job_id"):
+        if res.get("state") == "running" and not (res.get("result") or {}).get("wait") and started is None:
+            started = time.time()
+        if run_sec and started and time.time() - started > run_sec:
+            try:
+                urllib.request.urlopen(urllib.request.Request(f"{BASE}/addon/v1/jobs/{urllib.parse.quote(res['job_id'], safe='')}", method="DELETE"), timeout=30).read()
+            except Exception:  # noqa: BLE001
+                pass
+            return {"state": "timeout", "error": {"message": f"走り出して {run_sec} 秒で終わらず取り消した"}}
         if (OUT / "STOP").exists() or time.time() - t0 > max_sec:
             return {"state": "aborted", "error": {"message": "STOP か時間切れ"}}
         time.sleep(3)
@@ -149,6 +177,23 @@ def wait(res, max_sec=3600):
         except Exception:  # noqa: BLE001
             time.sleep(5)
     return res
+
+
+def kanji_numbers(text):
+    d = "〇一二三四五六七八九"
+    def conv(m):
+        n = int(m.group())
+        if n == 0:
+            return "零"
+        out = ""
+        for unit, name in ((10000, "万"), (1000, "千"), (100, "百"), (10, "十"), (1, "")):
+            q, n = divmod(n, unit)
+            if q:
+                out += ("" if q == 1 and name in ("千", "百", "十") else d[q] if q < 10 else conv_small(q)) + name
+        return out
+    def conv_small(q):
+        return kanji_numbers(str(q))
+    return re.sub(r"[0-9]+", conv, text)
 
 
 def script_lines():
@@ -245,14 +290,15 @@ def do_voice():
             text = l["text"]
             for k, v in readings.items():
                 text = text.replace(k, v["tts"])
+            text = kanji_numbers(text)  # 「2186年」で合成が終わらなかった（2 回）。数字は漢数字の読みで渡す
             res = None
             for attempt in range(3):
                 t0 = time.time()
                 res = wait(post("/addon/v1/agent/generate", {"task": "speech.tts.synthesize", "content_language": "ja", "quality": "quality",
-                                                             "input": {"text": text, "voice_id": vid, "emotion": "neutral"}}))
+                                                             "input": {"text": text, "voice_id": vid, "emotion": "neutral"}}), run_sec=max(150, 4 * len(text)))
                 el = round(time.time() - t0, 1)
                 print(time.strftime("%H:%M:%S"), key, vk, res.get("state"), el, (res.get("error") or {}).get("message", "")[:150] if not res.get("asset_id") else "", flush=True)
-                if res.get("asset_id"):
+                if res.get("asset_id") or res.get("state") == "timeout":
                     break
                 if (OUT / "STOP").exists():
                     return

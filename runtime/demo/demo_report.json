@@ -4,9 +4,49 @@
  "missing_voice": 118,
  "voice_ms": 25940,
  "bgm": {
-  "hangar": {
-   "bytes": 505916,
-   "ms": 62382
+  "v1:enemy-iron/battle": {
+   "v1": true
+  },
+  "v1:enemy-iron/boss": {
+   "v1": true
+  },
+  "v1:enemy-swarm/battle": {
+   "v1": true
+  },
+  "v1:enemy-swarm/boss": {
+   "v1": true
+  },
+  "battle_wildlife": {
+   "bytes": 626492,
+   "ms": 77248
+  },
+  "v1:wildlife/boss": {
+   "v1": true
+  },
+  "v1:enemy-abyss/battle": {
+   "v1": true
+  },
+  "v1:enemy-abyss/boss": {
+   "v1": true
+  },
+  "battle_human-enemy": {
+   "bytes": 608572,
+   "ms": 75036
+  },
+  "v1:human-enemy/boss": {
+   "v1": true
+  },
+  "v1:enemy-crystal/battle": {
+   "v1": true
+  },
+  "v1:enemy-crystal/boss": {
+   "v1": true
+  },
+  "v1:enemy-null/battle": {
+   "v1": true
+  },
+  "v1:enemy-null/boss": {
+   "v1": true
   },
   "title_call": {
    "bytes": 377916,
@@ -19,6 +59,13 @@
   "prologue": {
    "bytes": 444732,
    "ms": 54845
+  },
+  "v1:human-ally/awakening": {
+   "v1": true
+  },
+  "talk_daily": {
+   "bytes": 527164,
+   "ms": 65017
   }
  },
  "sfx": 58,

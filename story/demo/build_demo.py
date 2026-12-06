@@ -108,6 +108,9 @@ def main():
         for n in names:
             if not n:
                 continue
+            if n.startswith('v1:'):  # v2 の曲がまだ無いときの代わり: 本編の SD にある v1 の曲（16kHz の PCM・そのまま流せる）
+                bgm_used[n] = {'v1': True}
+                return f'/ChaosHead/audio/bgm/{n[3:]}.wav'
             src = bgm_dir / f'{n}.wav'
             if src.exists():
                 size, ms = wav_info(src)
@@ -219,8 +222,8 @@ def main():
     steps = []
     for st in script['steps']:
         s = stages[st['stage']]
-        steps.append('{%d,%d,%s,%s,%d,%d,%d,%s},' % (st['stage'], st['fortress'], cstr(bgm(*BATTLE.get(s['bgmFaction'], []), 'hangar')),
-                                                   cstr(bgm(BOSS.get(s['bgmFaction']), *BATTLE.get(s['bgmFaction'], []), 'hangar')), st['bossAtMs'], st['holdMs'], st['endAtMs'], cstr(st['title'])))
+        steps.append('{%d,%d,%s,%s,%d,%d,%d,%s},' % (st['stage'], st['fortress'], cstr(bgm(*BATTLE.get(s['bgmFaction'], []), f"v1:{s['bgmFaction']}/battle", 'hangar')),
+                                                   cstr(bgm(BOSS.get(s['bgmFaction']), f"v1:{s['bgmFaction']}/boss", 'hangar')), st['bossAtMs'], st['holdMs'], st['endAtMs'], cstr(st['title'])))
     tc = script.get('titleCall') or {}
     d = [gen, '#pragma once', '#include <stdint.h>', 'namespace chaos { namespace demo {',
          'struct Voice {uint16_t scene;uint8_t line;const char*path;uint32_t bytes;uint16_t ms;};',
@@ -231,9 +234,9 @@ def main():
           f'inline const char*const kTitleCallBgm={cstr(bgm("title_call", "title"))};',
           f'inline const char*const kTitleBgm={cstr(bgm("title", "hangar"))};',
           f'inline const char*const kPrologueBgm={cstr(bgm(script["prologue"]["bgm"], "prologue"))};',
-          f'inline const char*const kFinaleBgm={cstr(bgm(script["finale"]["bgm"], "chapter_end", "hangar"))};',
-          f'inline const char*const kVictoryBgm={cstr(bgm("victory"))};',
-          f'inline const char*const kChapterEndBgm={cstr(bgm("chapter_end"))};',
+          f'inline const char*const kFinaleBgm={cstr(bgm(script["finale"]["bgm"], "title", "hangar"))};',
+          f'inline const char*const kVictoryBgm={cstr(bgm("victory", "v1:human-ally/awakening"))};',
+          f'inline const char*const kChapterEndBgm={cstr(bgm("chapter_end", "talk_daily"))};',
           f'inline const char*const kTitleKicker={cstr(tc.get("kicker"))};', f'inline const char*const kTitleMain={cstr(tc.get("title"))};',
           f'inline const char*const kTitleSub={cstr(tc.get("subtitle"))};', f'inline const char*const kTitleJapanese={cstr(tc.get("japanese"))};',
           f'inline const char*const kTitleTagline={cstr(tc.get("tagline"))};',
