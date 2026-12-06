@@ -13,4 +13,7 @@ struct Tilt {
  // 横の加速度から、このフレームのカメラの移動量（0 なら動かさない）
  float delta(float ax) const { if (!on) return 0.f; float d = ax - offset; return (d > kDead || d < -kDead) ? d * kGain[sens] : 0.f; }
 };
+// 試験用の無音の設定（NVS の名前空間 "chaosaud"。既存のセーブには触れない）
+inline bool loadMute(){Preferences p;if(!p.begin("chaosaud",true))return false;bool m=p.getBool("mute",false);p.end();return m;}
+inline void saveMute(bool m){Preferences p;if(!p.begin("chaosaud",false))return;p.putBool("mute",m);p.end();}
 }

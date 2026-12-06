@@ -12,20 +12,20 @@ COLS = [("t_s", lambda j, t: t), ("stage", lambda j, t: j["stage"]), ("battles",
         ("push", lambda j, t: j["sections_ms"]["push"]["avg"]), ("sd", lambda j, t: j["sections_ms"]["sd"]["avg"]), ("audio", lambda j, t: j["sections_ms"]["audio"]["avg"]),
         ("psram_free", lambda j, t: j["psram"]["free"]), ("psram_min", lambda j, t: j["psram"]["min_since_reset"]), ("psram_largest", lambda j, t: j["psram"]["largest"]), ("psram_largest_min", lambda j, t: j["psram"]["largest_min_since_reset"]),
         ("int_free", lambda j, t: j["internal"]["free"]), ("int_min", lambda j, t: j["internal"]["min_since_reset"]), ("int_largest", lambda j, t: j["internal"]["largest"]),
-        ("battle_img_reads", lambda j, t: j["battle_image_sd_reads"]), ("units", lambda j, t: j["units"]), ("audio_gaps", lambda j, t: j["audio_gaps"]), ("audio_errors", lambda j, t: j["audio_errors"])]
+        ("battle_img_reads", lambda j, t: j["battle_image_sd_reads"]), ("units", lambda j, t: j["units"]), ("audio_gaps", lambda j, t: j["audio_gaps"]), ("audio_errors", lambda j, t: j["audio_errors"]), ("lcd_checks", lambda j, t: j["test"].get("lcd_checks", 0)), ("lcd_bad", lambda j, t: j["test"].get("lcd_bad", 0)), ("lcd_worst", lambda j, t: j["test"].get("lcd_worst", 0))]
 
 ap = argparse.ArgumentParser()
 add_port_arg(ap)
 ap.add_argument("--minutes", type=float, default=30)
 ap.add_argument("--csv", required=True)
-ap.add_argument("--present", default="full", choices=["full", "diff", "dma"])
+ap.add_argument("--present", default="dbufdiff", choices=["full", "diff", "dma", "dbuf", "dbufdiff"])
 ap.add_argument("--rle", default="off", choices=["on", "off"])
 ap.add_argument("--cap", type=int, default=33)
 a = ap.parse_args()
 d = Dev(a.port)
 code = 0
 try:
-    for c in ("present " + a.present, "rle on 512" if a.rle == "on" else "rle off", "cap %d" % a.cap):
+    for c in ("mute on", "present " + a.present, "rle on 512" if a.rle == "on" else "rle off", "cap %d" % a.cap):
         print(c, "->", d.cmd(c))
     r = d.cmd("soak %g" % a.minutes)
     print(r)

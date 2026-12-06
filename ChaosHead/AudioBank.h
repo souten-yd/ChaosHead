@@ -5,7 +5,9 @@ namespace device {
 class AudioBank {
  Storage&storage;chaos::AssetCache sounds;struct Track{File file;int id=-1;chaos::WavInfo info{};bool valid=false;} tracks[2];
  File stream;chaos::WavInfo streamInfo{};uint32_t remaining=0;int current=-1,pending=-1;uint8_t nextBuffer=0;bool running=false,hasQueued=false,starved=false;uint32_t duckUntil=0;
- alignas(16) int16_t buffers[3][1024]{};std::atomic<bool> busy[3]{};
+ static constexpr size_t kBufSamples=4096; // 256 ms/枚。キューは 2 枚までなので最大 512 ms 先まで積め、1 フレームが長くても途切れない（実測 12/06: 1024 サンプルでは戦闘 30 秒に 187 回）
+ int16_t(*buffers)[kBufSamples]=nullptr; // PSRAM（内部 RAM を背景キャッシュへ回すため）。prepare で確保
+ std::atomic<bool> busy[3]{};
  static void release(void*arg,const void*data,uint8_t channel){if(channel!=0)return;auto*self=(AudioBank*)arg;for(int i=0;i<3;i++)if(data==self->buffers[i])self->busy[i].store(false,std::memory_order_release);}
  bool verifyTrack(Track&t,int id){
   const auto*r=storage.images.record(chaos::AssetKind::Bgm,id);if(!r)return false;CardLease lease;File f=SD.open(r->path,FILE_READ);if(!f||f.size()!=r->bytes)return false;
@@ -18,6 +20,8 @@ class AudioBank {
   CardLease lease;stream=meta->file;if(!stream||stream.size()!=r->bytes||!stream.seek(meta->info.offset)){stream=File();return false;}streamInfo=meta->info;remaining=streamInfo.bytes;current=id;running=true;hasQueued=starved=false;return true;
  }
 public:
+ bool muted=false; // 出力の音量だけ 0 にする。再生処理・SD 読み込み・バッファ供給は通常どおり（計測の条件を変えない）
+ void setMuted(bool m){muted=m;M5.Speaker.setVolume(m?0:128);}
  uint32_t queueGaps=0,readErrors=0;size_t loadedSounds=0;
  AudioBank(Storage&s):storage(s),sounds(s,2*1024*1024,psramAllocate,free){}
  size_t memory()const{return sounds.used();}
@@ -26,14 +30,14 @@ public:
   {CardLease lease;stream=File();for(auto&t:tracks){t.file.close();t=Track{};}}sounds.clear();for(auto&b:busy)b.store(false);current=-1;loadedSounds=0;
  }
  void prepare(uint8_t faction){
-  stop();sounds.records(storage.records(),storage.count());queueGaps=readErrors=0;
+  stop();if(!buffers)buffers=(int16_t(*)[kBufSamples])heap_caps_calloc(3,sizeof(int16_t)*kBufSamples,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);sounds.records(storage.records(),storage.count());queueGaps=readErrors=0;
   if(storage.manifestReady){
    for(size_t i=0;i<sizeof(chaos::kSoundNames)/sizeof(chaos::kSoundNames[0]);i++){
     auto*a=sounds.load(chaos::AssetKind::Sfx,i);chaos::WavInfo info;if(a&&chaos::parseWav((const uint8_t*)a->data,a->bytes,a->bytes,info))loadedSounds++;
    }
    verifyTrack(tracks[0],faction*5+1);verifyTrack(tracks[1],faction*5+3);
   }
-  M5.Speaker.setBufferReleaseCallback(this,release);M5.Speaker.begin();M5.Speaker.setVolume(128);M5.Speaker.setChannelVolume(0,80);for(int i=1;i<4;i++)M5.Speaker.setChannelVolume(i,150);
+  M5.Speaker.setBufferReleaseCallback(this,release);M5.Speaker.begin();M5.Speaker.setVolume(muted?0:128);M5.Speaker.setChannelVolume(0,80);for(int i=1;i<4;i++)M5.Speaker.setChannelVolume(i,150);
   sounds.lock(true);if(tracks[0].valid)openTrack(tracks[0].id);
  }
  void boss(){if(tracks[1].valid)pending=tracks[1].id;}
@@ -47,6 +51,7 @@ public:
  void update(){
   M5.Speaker.setChannelVolume(0,millis()<duckUntil?38:80);if(!running)return;if(pending==current)pending=-1;
   if(pending>=0&&pending!=current){bool held=false;for(auto&b:busy)held|=b.load(std::memory_order_acquire);if(!M5.Speaker.isPlaying(0)&&!held){int id=pending;pending=-1;if(!openTrack(id)){running=false;readErrors++;}}else return;}
+ for(int fill=0;fill<3;fill++){
   if(M5.Speaker.isPlaying(0)>=2)return;
   if(hasQueued&&!M5.Speaker.isPlaying(0)&&!starved){queueGaps++;starved=true;}
   int slot=-1;for(int j=0;j<3;j++){int i=(nextBuffer+j)%3;if(!busy[i].load(std::memory_order_acquire)){slot=i;break;}}if(slot<0)return;
@@ -55,6 +60,7 @@ public:
    size_t amount=sizeof buffers[slot]-bytes;if(amount>remaining)amount=remaining;size_t got=stream.read((uint8_t*)buffers[slot]+bytes,amount);if(got!=amount||!got){running=false;readErrors++;return;}bytes+=got;remaining-=got;
   }}
   busy[slot].store(true,std::memory_order_release);if(!M5.Speaker.playRaw(buffers[slot],bytes/2,16000,false,1,0,false))busy[slot].store(false);else{nextBuffer=(slot+1)%3;hasQueued=true;starved=false;}
+ }
  }
 };
 }

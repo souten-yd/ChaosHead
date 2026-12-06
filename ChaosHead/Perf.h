@@ -6,8 +6,9 @@
 #include <algorithm>
 #include <stdint.h>
 namespace device {
-enum PerfSection : uint8_t { PsUpdate, PsDraw, PsPush, PsSd, PsAudio, PsCount };
-inline const char* const kPerfSectionName[PsCount] = {"update", "draw", "push", "sd", "audio"};
+// PsBg 以降は draw の内訳（戦闘画面のみ。draw の時間に含まれる）
+enum PerfSection : uint8_t { PsUpdate, PsDraw, PsPush, PsSd, PsAudio, PsBg, PsFort, PsUnits, PsFx, PsHud, PsCount };
+inline const char* const kPerfSectionName[PsCount] = {"update", "draw", "push", "sd", "audio", "draw_bg", "draw_fort", "draw_units", "draw_fx", "draw_hud"};
 struct Series {
  static constexpr size_t N = 256;  // 直近 256 フレームの履歴（p95・p99 はここから出す）
  uint32_t v[N]{};

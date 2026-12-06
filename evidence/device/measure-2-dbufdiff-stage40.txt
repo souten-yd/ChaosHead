@@ -1,0 +1,6 @@
+dbufdiff normal    fps  28.9 int avg  34.5 p95  50.0 p99  53.9 | upd  0.4 draw  17.1 (bg  9.0 fort  1.1 units   3.8 fx  0.0 hud  2.6) push 14.4 sd 0.9 aud  0.9 | u 29 gaps 0 imgSD 0  [dbufdiff]
+dbufdiff bench     fps  14.1 int avg  70.8 p95  78.5 p99  80.1 | upd  1.7 draw  49.7 (bg  8.9 fort  2.3 units  34.9 fx  0.2 hud  2.6) push 15.9 sd 1.9 aud  1.9 | u 60 gaps 0 imgSD 0  [dbufdiff]
+dbuf normal        fps  22.3 int avg  44.8 p95  50.6 p99  51.1 | upd  0.5 draw  18.4 (bg  9.5 fort  1.0 units   4.6 fx  0.1 hud  2.6) push 23.0 sd 1.2 aud  1.2 | u 34 gaps 0 imgSD 0  [dbufdiff]
+dbuf bench         fps  14.3 int avg  69.6 p95  75.8 p99  78.2 | upd  1.6 draw  51.1 (bg  9.5 fort  2.5 units  35.5 fx  0.2 hud  2.6) push 13.2 sd 1.9 aud  1.9 | u 60 gaps 0 imgSD 0  [dbufdiff]
+diff normal        fps  26.9 int avg  37.1 p95  50.8 p99  54.6 | upd  0.4 draw  17.0 (bg  9.0 fort  1.1 units   3.7 fx  0.0 hud  2.6) push 17.1 sd 1.0 aud  1.0 | u 31 gaps 0 imgSD 0  [dbufdiff]
+diff bench         fps  13.9 int avg  71.8 p95  78.4 p99  79.5 | upd  1.7 draw  50.2 (bg  9.2 fort  2.4 units  35.2 fx  0.2 hud  2.6) push 16.1 sd 1.9 aud  2.0 | u 60 gaps 0 imgSD 0  [dbufdiff]
