@@ -1,27 +1,24 @@
 #pragma once
 #include "Storage.h"
-#include "../runtime/StoryData.h"
-#include "../runtime/StoryPortraits.h"
-#include "../runtime/StoryCG.h"
+#include "../runtime/StoryAssets.h"
 #include "../runtime/StoryBoss.h"
-#include "../runtime/StoryBossArt.h"
 #include <Preferences.h>
 namespace device {
 class StoryUI {
- struct Entry{uint16_t id=65535;uint16_t*data=nullptr;};Entry cache[16];size_t used_=0;struct CGEntry{uint8_t id=255;uint16_t*data=nullptr;};CGEntry cgCache_[3];size_t cgCount_=0;uint16_t*charon_=nullptr;uint8_t queue_[8]{},queueCount_=0;
+ struct Entry{uint16_t id=65535;uint16_t*data=nullptr;};Entry cache[chaos::story::kPortraitSlots];size_t used_=0;struct CGEntry{uint8_t id=255;uint16_t*data=nullptr;};CGEntry cgCache_[chaos::story::kSceneCGSlots];size_t cgCount_=0;uint16_t*charon_=nullptr;uint8_t queue_[8]{},queueCount_=0;
  chaos::story::Save save_=chaos::story::initialSave();chaos::story::Player player_;Preferences prefs;bool protected_=false,replaying_=false;int lastIndex_=-1;int actors_[2]={-1,-1};uint8_t actorExpressions_[2]{};const chaos::story::Line*history_[64]{};uint8_t historyCount_=0,logCursor_=0;uint16_t renderedScene_=65535,renderedIndex_=65535;size_t renderedBytes_=SIZE_MAX;bool renderedAuto_=false,renderedLog_=false;uint8_t renderedCursor_=255;
  void persist(){if(protected_)return;chaos::story::seal(save_);chaos::story::Save previous{};if(prefs.getBytesLength("data")==sizeof previous&&prefs.getBytes("data",&previous,sizeof previous)==sizeof previous&&chaos::story::valid(previous))if(prefs.putBytes("backup",&previous,sizeof previous)!=sizeof previous)return;prefs.putBytes("data",&save_,sizeof save_);}
- void loadPortrait(uint8_t character,uint8_t expression=0){uint16_t id=chaos::story::portraitKey(character,expression);if(character>=65||used_>=sizeof(cache)/sizeof(cache[0]))return;for(size_t i=0;i<used_;i++)if(cache[i].id==id)return;const auto&r=chaos::story::portraitAsset(id);if(!r.path||r.bytes!=51200)return;uint32_t t=micros();auto*p=(uint16_t*)psramAllocate(r.bytes);if(!p){loadFailures++;return;}{CardLease lease;File f=SD.open(r.path);bool ok=f&&f.size()==r.bytes&&f.read((uint8_t*)p,r.bytes)==r.bytes;f.close();if(!ok||chaos::crc32(p,r.bytes)!=r.crc){free(p);loadFailures++;return;}}cache[used_++]={id,p};loadMicros+=micros()-t;}
- void loadCG(uint8_t id){if(id>=48)return;for(size_t i=0;i<cgCount_;i++)if(cgCache_[i].id==id)return;if(cgCount_>=3){loadFailures++;return;}const auto&r=chaos::story::cgAssets[id];if(!r.path||r.bytes!=153600)return;uint32_t start=micros();auto*p=(uint16_t*)psramAllocate(r.bytes);if(!p){loadFailures++;return;}{CardLease lease;File file=SD.open(r.path);bool ok=file&&file.size()==r.bytes&&file.read((uint8_t*)p,r.bytes)==r.bytes;file.close();if(!ok||chaos::crc32(p,r.bytes)!=r.crc){free(p);loadFailures++;return;}}cgCache_[cgCount_++]={id,p};loadMicros+=micros()-start;}
+ void loadPortrait(uint8_t character,uint8_t expression=0){uint16_t id=chaos::story::portraitKey(character,expression);if(character>=65||used_>=sizeof(cache)/sizeof(cache[0]))return;for(size_t i=0;i<used_;i++)if(cache[i].id==id)return;const auto&r=chaos::story::portraitAsset(id);if(!r.path||r.bytes!=chaos::story::kPortraitBytes)return;uint32_t t=micros();auto*p=(uint16_t*)psramAllocate(r.bytes);if(!p){loadFailures++;return;}{CardLease lease;File f=SD.open(r.path);bool ok=f&&f.size()==r.bytes&&f.read((uint8_t*)p,r.bytes)==r.bytes;f.close();if(!ok||chaos::crc32(p,r.bytes)!=r.crc){free(p);loadFailures++;return;}}cache[used_++]={id,p};loadMicros+=micros()-t;}
+ void loadCG(uint8_t id){if(id>=48)return;for(size_t i=0;i<cgCount_;i++)if(cgCache_[i].id==id)return;if(cgCount_>=chaos::story::kSceneCGSlots){loadFailures++;return;}const auto&r=chaos::story::cgAssets[id];if(!r.path||r.bytes!=chaos::story::kSceneCGBytes)return;uint32_t start=micros();auto*p=(uint16_t*)psramAllocate(r.bytes);if(!p){loadFailures++;return;}{CardLease lease;File file=SD.open(r.path);bool ok=file&&file.size()==r.bytes&&file.read((uint8_t*)p,r.bytes)==r.bytes;file.close();if(!ok||chaos::crc32(p,r.bytes)!=r.crc){free(p);loadFailures++;return;}}cgCache_[cgCount_++]={id,p};loadMicros+=micros()-start;}
  void loadCharon(){uint32_t start=micros();auto*p=(uint16_t*)psramAllocate(chaos::story::kCharonBytes);if(!p){loadFailures++;return;}{CardLease lease;File file=SD.open("/ChaosHead/story/boss/charon.rgb");bool ok=file&&file.size()==chaos::story::kCharonBytes&&file.read((uint8_t*)p,chaos::story::kCharonBytes)==chaos::story::kCharonBytes;file.close();if(!ok||chaos::crc32(p,chaos::story::kCharonBytes)!=chaos::story::kCharonCrc){free(p);loadFailures++;return;}}charon_=p;loadMicros+=micros()-start;}
  void lineText(M5Canvas&c,const char*text,size_t bytes){int x=8,y=160;char glyph[5]{};for(size_t i=0;i<bytes;){size_t next=chaos::story::utf8Next(text,i),n=next-i;if(n>4)break;memcpy(glyph,text+i,n);glyph[n]=0;int w=c.textWidth(glyph);if(x+w>312||glyph[0]=='\n'){x=8;y+=14;}if(y>205)break;if(glyph[0]!='\n'){c.drawString(glyph,x,y);x+=w;}i=next;}}
 public:
  bool enabled=true;uint32_t loadFailures=0,loadMicros=0;uint16_t stage=1;uint8_t completedTrigger=255;
  void begin(){prefs.begin("chaosstory",false);size_t n=prefs.getBytesLength("data");if(n==sizeof save_&&prefs.getBytes("data",&save_,sizeof save_)==sizeof save_&&chaos::story::valid(save_))return;if(n){if(n>4096)protected_=true;else{void*p=malloc(n);if(!p)protected_=true;else{if(prefs.getBytes("data",p,n)!=n)protected_=true;else{char key[16];snprintf(key,sizeof key,"raw%08lx",(unsigned long)chaos::crc32(p,n));if(!prefs.isKey(key)&&prefs.putBytes(key,p,n)!=n)protected_=true;}free(p);}}}if(prefs.getBytesLength("backup")!=sizeof save_||prefs.getBytes("backup",&save_,sizeof save_)!=sizeof save_||!chaos::story::valid(save_))save_=chaos::story::initialSave();}
 void drawBoss(M5Canvas&c,const chaos::Fighter&u,int camera){int x=int(u.x)-camera;if(x<-96||x>416)return;uint8_t frame=u.animation.state==chaos::AnimState::Retreat?7:u.animation.state==chaos::AnimState::Death?6:u.animation.state==chaos::AnimState::Hit?5:u.animation.state==chaos::AnimState::Attack?(u.animation.elapsed<200?3:4):u.hp<u.maxHp*.5?6:u.animation.state==chaos::AnimState::Move?1+(u.animation.elapsed/150)%2:0;if(charon_)c.pushImage(x-48,64,96,96,charon_+frame*96*96,(uint16_t)0xf81f);else{c.fillRoundRect(x-30,103,60,45,4,0x4208);c.drawCircle(x+22,100,15,0xfd20);}if(u.animation.state==chaos::AnimState::Attack&&u.animation.elapsed>=200&&u.animation.elapsed<430){c.drawLine(x-28,108,int(u.targetX)-camera,133,0x07ff);c.drawLine(x-28,109,int(u.targetX)-camera,134,0xffff);}c.fillRect(x-35,60,70,3,0x7800);c.fillRect(x-35,60,int(70*u.hp/u.maxHp),2,0xffe0);}
- bool active()const{return player_.active();}bool openingSeen()const{return chaos::story::seen(save_,800);}size_t memory()const{return used_*51200+cgCount_*153600+(charon_?chaos::story::kCharonBytes:0);}
+ bool active()const{return player_.active();}bool openingSeen()const{return chaos::story::seen(save_,800);}size_t memory()const{return used_*chaos::story::kPortraitBytes+cgCount_*chaos::story::kSceneCGBytes+(charon_?chaos::story::kCharonBytes:0);}
  void clear(){player_.cancel();queueCount_=0;completedTrigger=255;for(auto&e:cache){free(e.data);e=Entry{};}used_=0;for(auto&e:cgCache_){free(e.data);e=CGEntry{};}cgCount_=0;free(charon_);charon_=nullptr;}
- void prepare(uint16_t id,bool opening=false){clear();stage=id;loadMicros=loadFailures=0;for(const auto&s:chaos::story::scenes)if((s.stage==id&&s.trigger!=chaos::story::Trigger::Transit)||(opening&&s.id==800))for(size_t i=0;i<s.count;i++){loadPortrait(s.lines[i].speaker,s.lines[i].expression);loadCG(s.lines[i].cg);}if(chaos::charonEncounter(id))loadCharon();}
+ void prepare(uint16_t id,bool opening=false){clear();stage=id;loadMicros=loadFailures=0;chaos::story::visitBattleStoryAssets(id,opening,[this](const chaos::story::Line& line){loadPortrait(line.speaker,line.expression);loadCG(line.cg);});if(chaos::charonEncounter(id))loadCharon();}
  bool endingSeen()const{return chaos::story::seen(save_,798);}
  bool play(uint8_t trigger,bool replay=false){
   if(!enabled)return false;
@@ -56,9 +53,7 @@ void drawBoss(M5Canvas&c,const chaos::Fighter&u,int camera){int x=int(u.x)-camer
   return play(4,true);
  }
  bool playTransit(uint16_t id){
-  const chaos::story::Scene* scene=nullptr;
-  for(const auto& candidate:chaos::story::scenes)
-   if(candidate.stage==id&&candidate.trigger==chaos::story::Trigger::Transit){scene=&candidate;break;}
+  const auto* scene=chaos::story::transitForStage(id);
   if(!enabled||!scene||chaos::story::seen(save_,scene->id))return false;
   clear();
   loadMicros=loadFailures=0;
