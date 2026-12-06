@@ -337,7 +337,7 @@ def add_legs(b,main,box,kind):
         front=index>=(len(legs)+1)//2 if len(legs)>1 else False;phase=(index&1)|(2 if front else 0)
         pivot=(middle(p[0] for p in leg if p[1]==top),top)
         if height>=7:
-            knee=top+height//2;kx=middle(p[0] for p in leg if p[1]==knee)
+            knee=top+height//2;kx=middle([p[0] for p in leg if p[1]==knee] or [p[0] for p in leg])      # a leg may skip a row (scraps under it)
             upper=b.add(f'leg{index}_upper','leg_upper',{p for p in leg if p[1]<=knee},pivot,phase=phase,under=True,reach=height)
             below=[p[0] for p in leg if p[1]==knee+1] or [kx]
             if upper>=0:b.add(f'leg{index}_lower','leg_lower',{p for p in leg if p[1]>knee},(middle(below),knee),parent=upper,phase=phase,under=True,reach=bottom-knee)
