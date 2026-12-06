@@ -198511,16 +198511,16 @@
       "accent": "#e8c588",
       "tech": "native",
       "bounds": [
-        14,
+        18,
         12,
-        129,
+        124,
         74
       ],
       "width": 144,
       "height": 80,
       "sheet": "../assets/fortresses/dune/hull.png",
       "rgb": "dune/hull.rgb",
-      "sha256": "93ca8c82e181e6a1848bc6729a865b4666765b4c34e96f0cf3f735094f2c2371",
+      "sha256": "caa18805db7346255380b772242711b38fd6a02f18d3d2d5a3facdf6ccdf99c5",
       "sockets": {
         "turret": [
           94,
@@ -198535,12 +198535,12 @@
           41
         ],
         "reactor": [
-          15,
+          19,
           47
         ],
         "shield": [
-          20,
-          27
+          23,
+          28
         ],
         "hangar": [
           35,
@@ -198568,8 +198568,8 @@
             52
           ],
           [
-            110,
-            50
+            113,
+            52
           ]
         ]
       },
@@ -198603,7 +198603,7 @@
       "accent": "#b1e5f8",
       "tech": "native",
       "bounds": [
-        7,
+        6,
         9,
         136,
         74
@@ -198612,26 +198612,26 @@
       "height": 80,
       "sheet": "../assets/fortresses/boreal/hull.png",
       "rgb": "boreal/hull.rgb",
-      "sha256": "4c54a37b4a6ec7abfa86e90c1b31046dfe3cf820db6cd70701e9e5139ae4f36d",
+      "sha256": "ab7dfc13603bb08093bcb95b8f3e02a4f8937e2f0a0f2339fb6d3a9c0cb296c8",
       "sockets": {
         "turret": [
-          94,
-          40
+          91,
+          34
         ],
         "main": [
-          100,
-          35
+          91,
+          34
         ],
         "missile": [
           26,
           41
         ],
         "reactor": [
-          12,
+          14,
           47
         ],
         "shield": [
-          20,
+          28,
           24
         ],
         "hangar": [
@@ -198695,7 +198695,7 @@
       "accent": "#fb947d",
       "tech": "native",
       "bounds": [
-        7,
+        6,
         9,
         136,
         74
@@ -198704,7 +198704,7 @@
       "height": 80,
       "sheet": "../assets/fortresses/caldera/hull.png",
       "rgb": "caldera/hull.rgb",
-      "sha256": "e25392b9cd5d8a89b1b651394f81b6183563e57c883e9dfa11d3fcdf96b49213",
+      "sha256": "e013281f818475e91bc1f42bc83533ae26ac8438b61c0cdd6f2abb0cb1315bd6",
       "sockets": {
         "turret": [
           94,
@@ -198879,49 +198879,49 @@
       "accent": "#ffd18d",
       "tech": "orbit",
       "bounds": [
-        25,
-        12,
-        118,
+        28,
+        9,
+        115,
         74
       ],
       "width": 144,
       "height": 80,
       "sheet": "../assets/fortresses/orbit-ring/hull.png",
       "rgb": "orbit-ring/hull.rgb",
-      "sha256": "ed2474edbb5abb059f9b283bd2b724134cbf018b4ead2d30f5918b4ba113b5fc",
+      "sha256": "7329789925c0e3b16e2989d678a9019112c08b9cbe2f00d459f5d8e83aeff87b",
       "sockets": {
         "turret": [
           94,
           34
         ],
         "main": [
-          95,
-          28
+          96,
+          27
         ],
         "missile": [
-          26,
+          28,
           41
         ],
         "reactor": [
-          25,
+          28,
           45
         ],
         "shield": [
-          26,
+          29,
           39
         ],
         "hangar": [
-          35,
-          60
+          38,
+          59
         ],
         "armor": [
           [
-            27,
-            46
+            28,
+            45
           ],
           [
             42,
-            53
+            54
           ],
           [
             60,
@@ -198932,11 +198932,11 @@
             52
           ],
           [
-            96,
-            54
+            95,
+            52
           ],
           [
-            110,
+            113,
             46
           ]
         ]
@@ -198971,36 +198971,36 @@
       "accent": "#a6efb8",
       "tech": "verdant",
       "bounds": [
-        23,
-        9,
-        120,
+        27,
+        11,
+        116,
         74
       ],
       "width": 144,
       "height": 80,
       "sheet": "../assets/fortresses/verdant-root/hull.png",
       "rgb": "verdant-root/hull.rgb",
-      "sha256": "f9d1cfffac5201dde1b8b2979cbc8e0fc1f904f94560a6bc84352f6d0fa1ee07",
+      "sha256": "ea83c0f7acdadac38be0e1374196b30d7e00473cd0db9328901fb1aaac1494b2",
       "sockets": {
         "turret": [
           94,
           34
         ],
         "main": [
-          95,
+          97,
           33
         ],
         "missile": [
-          26,
+          31,
           41
         ],
         "reactor": [
-          24,
-          41
+          31,
+          42
         ],
         "shield": [
-          25,
-          23
+          32,
+          24
         ],
         "hangar": [
           35,
@@ -199008,7 +199008,7 @@
         ],
         "armor": [
           [
-            27,
+            33,
             55
           ],
           [
@@ -199028,8 +199028,8 @@
             52
           ],
           [
-            115,
-            52
+            110,
+            54
           ]
         ]
       },
@@ -199063,35 +199063,35 @@
       "accent": "#a1dfda",
       "tech": "native",
       "bounds": [
-        15,
+        17,
         12,
-        128,
+        125,
         74
       ],
       "width": 144,
       "height": 80,
       "sheet": "../assets/fortresses/tidal/hull.png",
       "rgb": "tidal/hull.rgb",
-      "sha256": "d1fcc39d8c1e9d3306779552e609119d40b2459541632ddb1a0dda27c51848d3",
+      "sha256": "1c693b1dfa04b11d98328c493f70dc068bac6a2a597476acfbef7536a3c07bc9",
       "sockets": {
         "turret": [
-          94,
-          38
+          88,
+          35
         ],
         "main": [
-          100,
-          33
+          88,
+          35
         ],
         "missile": [
           26,
           41
         ],
         "reactor": [
-          15,
-          47
+          17,
+          52
         ],
         "shield": [
-          19,
+          29,
           36
         ],
         "hangar": [
@@ -199156,7 +199156,7 @@
       "tech": "native",
       "bounds": [
         5,
-        11,
+        15,
         138,
         74
       ],
@@ -199164,27 +199164,27 @@
       "height": 80,
       "sheet": "../assets/fortresses/iron-rail/hull.png",
       "rgb": "iron-rail/hull.rgb",
-      "sha256": "20a3e30b4d96d2e466a56daf4a5d343571db1ad8b3313bef49e2c7779f75b9fe",
+      "sha256": "df811a71f7979a70d9f095871c16669a2c4434a48c908bd45bdc6aa96885964b",
       "sockets": {
         "turret": [
           94,
-          34
+          33
         ],
         "main": [
-          97,
-          32
+          92,
+          31
         ],
         "missile": [
           26,
-          44
-        ],
-        "reactor": [
-          12,
           47
         ],
+        "reactor": [
+          14,
+          51
+        ],
         "shield": [
-          18,
-          44
+          25,
+          47
         ],
         "hangar": [
           35,
