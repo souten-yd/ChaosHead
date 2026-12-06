@@ -26,6 +26,12 @@ def install(output):
    raw=source.read_bytes()
    if len(raw)!=record['width']*record['height']*record['frames']*2 or hashlib.sha256(raw).hexdigest()!=record['sha256'] or zlib.crc32(raw)!=record['crc32']:raise ValueError('Navigation asset integrity failure')
    records.append((record,raw))
+ arc=ROOT.parent/'design/redesign/roster/rigs/prism-arcindex'
+ if (arc/'cores3.json').is_file():
+  record=json.loads((arc/'cores3.json').read_text())
+  raw=(arc/'arc-index.rgb').read_bytes()
+  if len(raw)!=record['bytes'] or len(raw)!=record['width']*record['height']*record['frames']*2 or hashlib.sha256(raw).hexdigest()!=record['sha256'] or zlib.crc32(raw)!=record['crc32']:raise ValueError('Arc Index integrity failure')
+  records.append((dict(record,path='variants/arc-index.rgb'),raw))
  for record,raw in records:
   dest=output/'ChaosHead/story'/record['path'];dest.parent.mkdir(parents=True,exist_ok=True)
   with tempfile.NamedTemporaryFile(dir=dest.parent,delete=False) as tmp:tmp.write(raw);path=Path(tmp.name)
