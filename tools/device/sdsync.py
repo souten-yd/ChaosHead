@@ -39,6 +39,8 @@ def sha256_file(p):
 def device_list(d):
     out = {}
     for ln in d.cmd("sdls /ChaosHead -r", timeout=60, until=b"END"):
+        if ln.startswith("ERR notdir"):
+            return out  # まだ /ChaosHead が無いカード（初回）
         if ln.startswith("ERR"):
             raise SystemExit("sdls: " + ln)
         if ln.startswith("F "):

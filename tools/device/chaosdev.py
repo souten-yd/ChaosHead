@@ -30,13 +30,19 @@ def add_port_arg(ap):
 
 class Dev:
     def __init__(self, port=None, timeout=5.0):
-        self.ser = serial.Serial()
-        self.ser.port = port or default_port()
-        self.ser.baudrate = 115200
-        self.ser.timeout = timeout
-        self.ser.dtr = False
-        self.ser.rts = False
-        self.ser.open()
+        port = port or default_port()
+        if "://" in port:
+            # bridge.py の socket://127.0.0.1:7781 など。開き直しても機器はリセットされない
+            self.ser = serial.serial_for_url(port, timeout=timeout)
+        else:
+            # 注意: USB-Serial-JTAG は開くたびにリセットされることがある（実機で確認）。続けて操作するときは bridge.py を使う
+            self.ser = serial.Serial()
+            self.ser.port = port
+            self.ser.baudrate = 115200
+            self.ser.timeout = timeout
+            self.ser.dtr = False
+            self.ser.rts = False
+            self.ser.open()
         self.ser.reset_input_buffer()
 
     def close(self):
