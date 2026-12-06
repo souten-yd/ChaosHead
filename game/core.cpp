@@ -2,19 +2,27 @@
 #include "../runtime/Combat.h"
 #include "../runtime/Progression.h"
 #include "../runtime/StoryData.h"
+#include "../runtime/Travel.h"
 extern "C" void*memset(void*p,int v,size_t n){auto*q=(volatile unsigned char*)p;for(size_t i=0;i<n;i++)q[i]=v;return p;}
 extern "C" void*memcpy(void*d,const void*s,size_t n){auto*a=(volatile unsigned char*)d;auto*b=(const volatile unsigned char*)s;for(size_t i=0;i<n;i++)a[i]=b[i];return d;}
 extern "C" void*memmove(void*d,const void*s,size_t n){auto*a=(volatile unsigned char*)d;auto*b=(const volatile unsigned char*)s;if(a<b)for(size_t i=0;i<n;i++)a[i]=b[i];else for(size_t i=n;i;i--)a[i-1]=b[i-1];return d;}
 using namespace chaos;
 namespace {
 SaveData saved;Combat game;bool practice=false;
-story::Save narrative=story::initialSave();story::Player dialogue;
+story::Save narrative=story::initialSave();story::Player dialogue;nav::Save navigation=nav::initial();nav::Journey journey;
 struct ViewUnit{uint32_t used,key,index,side,attack,state,pose,localFrame,elapsed,boss,slot,armor,frame,weaponLevel;float x,hp,maxHp,targetX;uint32_t cooldown,flash;};
 static_assert(sizeof(ViewUnit)==80,"browser unit ABI");ViewUnit view[kUnitCapacity];
 struct ViewEvent{uint32_t type,key,attack,side;float x;int32_t value;};ViewEvent events[64];
 struct ViewProjectile{uint32_t used;float x,targetX;uint32_t remaining,side,attack;};ViewProjectile projectiles[kProjectileCapacity];
 }
 extern "C" {
+void navInitialize(){navigation=nav::initial(saved.unlocked);int p=nav::planetOf(navigation.currentStage);if(nav::baseAllowed(p,saved.fortress)){navigation.bases[p]=saved.fortress;nav::seal(navigation);}}
+uint32_t navSaveAddress(){return (uintptr_t)&navigation;}uint32_t navSaveBytes(){return sizeof navigation;}
+int navRestore(){if(nav::valid(navigation))return 1;navInitialize();return 0;}
+int navBegin(int target){return target>=1&&target<=100&&journey.begin(navigation,target,saved.unlocked);}
+void navTick(int dt){if(dt>=0)journey.update(dt);}void navSkip(){journey.skip();}void navCancel(){journey.cancel();}
+int navChooseBase(int planet,int base){if(planet<0||planet>=8||base<0||base>=10||!nav::baseAllowed(planet,base)||journey.active())return 0;navigation.bases[planet]=base;nav::seal(navigation);return 1;}
+int navMetric(int field){int from=nav::planetOf(journey.from()),to=nav::planetOf(journey.target());switch(field){case 0:return journey.active();case 1:return int(journey.phase());case 2:return journey.progress();case 3:return journey.from();case 4:return journey.target();case 5:return navigation.currentStage;case 6:return from;case 7:return to;case 8:return nav::planets[from].star;case 9:return nav::planets[to].star;case 10:return navigation.bases[to];case 11:return journey.age();case 12:return journey.legIndex();case 13:return journey.legCount();case 14:return journey.arrived();default:return 0;}}
 uint32_t storySaveAddress(){return (uintptr_t)&narrative;}
 uint32_t storySaveBytes(){return sizeof narrative;}
 int storyRestore(){if(story::valid(narrative))return 1;narrative=story::initialSave();return 0;}

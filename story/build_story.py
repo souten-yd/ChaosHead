@@ -47,7 +47,11 @@ portrait_states={}
 for record in json.loads((S/'portrait_manifest.json').read_text())['records']:
  if record['format']=='rgba-png' and record['state']['expression']!='neutral':portrait_states.setdefault(record['id'],{})[record['state']['expression']]='data:image/png;base64,'+base64.b64encode((S/record['path']).read_bytes()).decode()
 charon=base64.b64encode((S/'boss/charon.png').read_bytes()).decode() if (S/'boss/charon.png').exists() else ''
-data=dict(charon='data:image/png;base64,'+charon if charon else None,portraitStates=portrait_states,cgs=cgs,wasm=base64.b64encode((ROOT/'game/core.wasm').read_bytes()).decode(),version=1,title='CHAOS HEAD — ASHEN HORIZON',characters=chars,campaign=campaign,scenes=scenes,portraits=art,artworkStatus='Base portraits only; animation layers pending',scriptStatus='Mixed authored and templated draft; see each stage status')
+navigation=json.loads((S/'navigation/galaxy.json').read_text());nav_images={}
+for key in ['interstellar','shuttle']:
+ path=S/'navigation/sprites'/f'{key}.png'
+ if path.exists():nav_images[key]='data:image/png;base64,'+base64.b64encode(path.read_bytes()).decode()
+data=dict(navigation=navigation,navImages=nav_images,charon='data:image/png;base64,'+charon if charon else None,portraitStates=portrait_states,cgs=cgs,wasm=base64.b64encode((ROOT/'game/core.wasm').read_bytes()).decode(),version=1,title='CHAOS HEAD — ASHEN HORIZON',characters=chars,campaign=campaign,scenes=scenes,portraits=art,artworkStatus='Base portraits only; animation layers pending',scriptStatus='Mixed authored and templated draft; see each stage status')
 (S/'bundle.js').write_text('window.ChaosStoryData='+json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+';\n')
 print(f'{len(scenes)} scenes compiled; {len(art)} actual base portraits; draft status retained')
 
