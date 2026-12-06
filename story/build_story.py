@@ -68,7 +68,9 @@ if expansion_manifest.is_file():
  records=json.loads(expansion_manifest.read_text())['records']
  expansion_art={record['id']:'data:image/png;base64,'+base64.b64encode((expansion/record['path']).read_bytes()).decode()
                 for record in records if record['format']=='rgba-png'}
- data['expansionCharacters']=[dict(character,portraitImage=expansion_art[character['id']])
+ # When the script casts an expansion character its picture is already in data.portraits (story/index.html
+ # falls back to it); embedding it twice would cost ~3 MB in each of game/index.html and story/bundle.js.
+ data['expansionCharacters']=[dict(character,**({} if character['id'] in art else {'portraitImage':expansion_art[character['id']]}))
                               for character in json.loads((expansion/'characters.json').read_text())
                               if character['id'] in expansion_art]
 (S/'bundle.js').write_text('window.ChaosStoryData='+json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+';\n')

@@ -2,7 +2,7 @@
 
 利用者の依頼「タイトルコールから新しく作り直す。面白くなるなら全部書き直してよい（筋・人物の役割・展開すべて）。立ち絵のある種族は残す」に対する構成案です。
 新しい版の台本は `story/rewrite/`（作者の印 `"author": "claude-rewrite"`）にあり、Codex 版（`story/chapterNN.json`）とは混ざりません。
-切り替えは `python3 story/build_all.py --script rewrite`（既定は今のまま Codex 版）。仕組みは文末「ビルドと切り替え」。
+2026-12-07 から本線の既定はこの新しい版（全 100 作戦を公開）。Codex 版は `python3 story/build_all.py --script codex` で組める。仕組みは文末「ビルドと切り替え」。
 
 雰囲気・BGM・声の印象は [STORY_MOOD.md](STORY_MOOD.md)、新しい人物は [STORY_CAST_ADDITIONS.md](STORY_CAST_ADDITIONS.md)、足りない CG は [STORY_CG_REQUESTS.md](STORY_CG_REQUESTS.md)。
 
@@ -292,10 +292,10 @@
 
 ## 11. ビルドと切り替え
 
-- `story/release.py` の `CHAOS_STORY_SCRIPT`（`codex` 既定／`rewrite`）が台本の置き場を決める。公開範囲の判定・C++ の生成表（`runtime/StoryRelease.h`）・台詞の表（`runtime/StoryData.h`）・ブラウザはすべてこの一か所から作られるので、ブラウザと CoreS3 で判定を二重に持たない。
-- `python3 story/build_all.py --script rewrite` で新しい版を組む（生成物を書き換えるので、プレビュー用の別の作業場で行う）。
+- `story/release.py` の `CHAOS_STORY_SCRIPT`（`rewrite` 既定／`codex`）が台本の置き場を決める。公開範囲の判定・C++ の生成表（`runtime/StoryRelease.h`）・台詞の表（`runtime/StoryData.h`）・ブラウザはすべてこの一か所から作られるので、ブラウザと CoreS3 で判定を二重に持たない。
+- `python3 story/build_all.py` で新しい版（既定）を組む。Codex 版は `--script codex`（生成物を書き換えるので、比べる時は別の作業場で行う）。公開の上限は台本の置き場の `release.json`（`{"maxChapter": N}`）。新しい版には置いていないので全 100 作戦が出る。
 - `python3 story/check_release.py --sources --script rewrite` で新しい版を検査（話者・立ち絵・CG・場面のそろい・boss の有無・作者の印・プロローグ）。
-- 新しい人物は `story/rewrite/cast_additions.json`。新しい版を組む時だけ `characters.json` に足され、立ち絵が届くまでは「立ち絵待ち」（名前だけ表示・検査は警告）。
+- 新しい人物は `story/rewrite/cast_additions.json`。`characters.json` は毎回 65 人の原本（`release.base_characters()`）から組み直し、選んだ台本の人物と expansion の人物だけを後ろに足す（台本を切り替えても他方の人物が残らない）。要の 6 人は立ち絵が届くまでは「立ち絵待ち」（名前だけ表示・検査は警告）。
 - タイトルコールは `story/rewrite/prologue.json` の `titleCall`。ある時だけ、ゲームは作戦 1 の前にタイトル → プロローグ → 第一章の扉の順で見せる（Codex 版では変わらない）。
 
 ### HTML の次の版（8802 など）に新しい版を載せる手順（統合班向け）
@@ -305,7 +305,8 @@
 3. `python3 story/check_release.py --script rewrite` が `0 errors` であることを確かめる（警告は立ち絵待ちの人物だけのはず）。
 4. `NODE_PATH=<playwright> CHAOSHEAD_URL=http://127.0.0.1:<port>/game/index.html node tools/verify_story_campaign.cjs` で 100 面を通す。
 5. 配信は `systemd-run --user --unit=<名前> python3 -m http.server <port> --directory <作業場>`。LAN へ見せる時は `http://<この機械の LAN の住所>:<port>/game/index.html`。
-6. 新しい版を本線の既定にする時は、`story/release.py` の `script_name()` の既定を `rewrite` に変えて全部を組み直す（CoreS3 の StoryData.h・StoryRelease.h も同じ一か所から変わる）。
+6. 既定は `story/release.py` の `DEFAULT_SCRIPT`（2026-12-07 に `rewrite` へ切り替え済み）。CoreS3 の StoryData.h・StoryRelease.h・StoryPortraits.h も同じ一か所から変わる。
+7. CoreS3 は expansion の人物の立ち絵も SD（`/ChaosHead/story/expansion/portraits/<id>/front.rgb`、`story/install_sd.py` が入れる）から読む。PSRAM の立ち絵の枠は 16 枚（約 800 KB）のままで、人数が増えても使う量は変わらない。
 
 ## 12. 書き上がりの状態（2026-12-07）
 
@@ -319,5 +320,5 @@
 ## 13. Codex 版との関係
 
 1. Codex 版は 100 作戦と終幕まで書き上がった（story-campaign）。新しい版は世界の真相・人物の役割から違うので、**台詞は混ぜない**。本番にする方は利用者が遊び比べて決める。
-2. 新しい版を本番にする時は `--script rewrite` を既定に切り替えるだけ。Codex 版の航行中の会話（`story/navigation/transit.json`）は筋が合わないので、新しい版用に `story/rewrite/transit.json` を書く。
+2. 新しい版は 2026-12-07 に本線の既定になった（利用者の決定）。Codex 版の航行中の会話（`story/navigation/transit.json`）は筋が合わないので、新しい版用に `story/rewrite/transit.json` を書く。
 3. 人物は Codex の expansion を正とし、新しい版はその設定（役・性格・話し方）に台詞を合わせる。
