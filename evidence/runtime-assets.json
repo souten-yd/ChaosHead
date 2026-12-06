@@ -2,9 +2,9 @@
   "units": 500,
   "preservedPngSheets": 500,
   "preservedRgbFiles": 500,
-  "redesignedUnits": 200,
-  "originalUnitsInUse": 300,
-  "jointParts": 2967,
+  "redesignedUnits": 240,
+  "originalUnitsInUse": 260,
+  "jointParts": 2989,
   "poses": 35,
   "restPosePixelExact": true,
   "sdRecords": 1759,
@@ -13,506 +13,506 @@
   "stagePlans": [
     {
       "stage": 1,
-      "bytes": 1854828,
+      "bytes": 1767700,
       "cacheEntries": 38
     },
     {
       "stage": 2,
-      "bytes": 2005572,
+      "bytes": 1918444,
       "cacheEntries": 38
     },
     {
       "stage": 3,
-      "bytes": 1990476,
+      "bytes": 1903348,
       "cacheEntries": 41
     },
     {
       "stage": 4,
-      "bytes": 1950340,
+      "bytes": 1863212,
       "cacheEntries": 41
     },
     {
       "stage": 5,
-      "bytes": 2027836,
+      "bytes": 1940708,
       "cacheEntries": 42
     },
     {
       "stage": 6,
-      "bytes": 1938520,
+      "bytes": 1851392,
       "cacheEntries": 41
     },
     {
       "stage": 7,
-      "bytes": 1935980,
+      "bytes": 1848852,
       "cacheEntries": 41
     },
     {
       "stage": 8,
-      "bytes": 1918868,
+      "bytes": 1831740,
       "cacheEntries": 39
     },
     {
       "stage": 9,
-      "bytes": 2076276,
+      "bytes": 1989148,
       "cacheEntries": 39
     },
     {
       "stage": 10,
-      "bytes": 2009920,
+      "bytes": 1922792,
       "cacheEntries": 41
     },
     {
       "stage": 11,
-      "bytes": 1919496,
+      "bytes": 1832368,
       "cacheEntries": 40
     },
     {
       "stage": 12,
-      "bytes": 1999840,
+      "bytes": 1912712,
       "cacheEntries": 40
     },
     {
       "stage": 13,
-      "bytes": 1914272,
+      "bytes": 1827144,
       "cacheEntries": 41
     },
     {
       "stage": 14,
-      "bytes": 1931224,
+      "bytes": 1844096,
       "cacheEntries": 40
     },
     {
       "stage": 15,
-      "bytes": 1931852,
+      "bytes": 1844724,
       "cacheEntries": 39
     },
     {
       "stage": 16,
-      "bytes": 2009220,
+      "bytes": 1922092,
       "cacheEntries": 38
     },
     {
       "stage": 17,
-      "bytes": 2005040,
+      "bytes": 1917912,
       "cacheEntries": 41
     },
     {
       "stage": 18,
-      "bytes": 1976864,
+      "bytes": 1889736,
       "cacheEntries": 41
     },
     {
       "stage": 19,
-      "bytes": 2057032,
+      "bytes": 1969904,
       "cacheEntries": 41
     },
     {
       "stage": 20,
-      "bytes": 1967084,
+      "bytes": 1879956,
       "cacheEntries": 42
     },
     {
       "stage": 21,
-      "bytes": 1992336,
+      "bytes": 1905208,
       "cacheEntries": 42
     },
     {
       "stage": 22,
-      "bytes": 1897816,
+      "bytes": 1810688,
       "cacheEntries": 41
     },
     {
       "stage": 23,
-      "bytes": 2039528,
+      "bytes": 1952400,
       "cacheEntries": 39
     },
     {
       "stage": 24,
-      "bytes": 1999348,
+      "bytes": 1912220,
       "cacheEntries": 42
     },
     {
       "stage": 25,
-      "bytes": 2036476,
+      "bytes": 1949348,
       "cacheEntries": 43
     },
     {
       "stage": 26,
-      "bytes": 2069060,
+      "bytes": 1981932,
       "cacheEntries": 42
     },
     {
       "stage": 27,
-      "bytes": 1939362,
+      "bytes": 1852234,
       "cacheEntries": 42
     },
     {
       "stage": 28,
-      "bytes": 1981236,
+      "bytes": 1894108,
       "cacheEntries": 42
     },
     {
       "stage": 29,
-      "bytes": 1823316,
+      "bytes": 1736188,
       "cacheEntries": 40
     },
     {
       "stage": 30,
-      "bytes": 2111406,
+      "bytes": 2024278,
       "cacheEntries": 40
     },
     {
       "stage": 31,
-      "bytes": 2036228,
+      "bytes": 1949100,
       "cacheEntries": 42
     },
     {
       "stage": 32,
-      "bytes": 2008744,
+      "bytes": 1921616,
       "cacheEntries": 42
     },
     {
       "stage": 33,
-      "bytes": 2011632,
+      "bytes": 1924504,
       "cacheEntries": 41
     },
     {
       "stage": 34,
-      "bytes": 1976812,
+      "bytes": 1889684,
       "cacheEntries": 42
     },
     {
       "stage": 35,
-      "bytes": 1987484,
+      "bytes": 1900356,
       "cacheEntries": 42
     },
     {
       "stage": 36,
-      "bytes": 1826788,
+      "bytes": 1739660,
       "cacheEntries": 40
     },
     {
       "stage": 37,
-      "bytes": 2074418,
+      "bytes": 1987290,
       "cacheEntries": 39
     },
     {
       "stage": 38,
-      "bytes": 2059036,
+      "bytes": 1971908,
       "cacheEntries": 42
     },
     {
       "stage": 39,
-      "bytes": 2028376,
+      "bytes": 1941248,
       "cacheEntries": 42
     },
     {
       "stage": 40,
-      "bytes": 2103438,
+      "bytes": 2016310,
       "cacheEntries": 43
     },
     {
       "stage": 41,
-      "bytes": 1973256,
+      "bytes": 1886128,
       "cacheEntries": 45
     },
     {
       "stage": 42,
-      "bytes": 1987120,
+      "bytes": 1899992,
       "cacheEntries": 45
     },
     {
       "stage": 43,
-      "bytes": 1913036,
+      "bytes": 1825908,
       "cacheEntries": 44
     },
     {
       "stage": 44,
-      "bytes": 2047356,
+      "bytes": 1960228,
       "cacheEntries": 42
     },
     {
       "stage": 45,
-      "bytes": 2137344,
+      "bytes": 2050216,
       "cacheEntries": 46
     },
     {
       "stage": 46,
-      "bytes": 2038436,
+      "bytes": 1951308,
       "cacheEntries": 45
     },
     {
       "stage": 47,
-      "bytes": 2045018,
+      "bytes": 1957890,
       "cacheEntries": 45
     },
     {
       "stage": 48,
-      "bytes": 1992088,
+      "bytes": 1904960,
       "cacheEntries": 45
     },
     {
       "stage": 49,
-      "bytes": 1969864,
+      "bytes": 1882736,
       "cacheEntries": 45
     },
     {
       "stage": 50,
-      "bytes": 1979108,
+      "bytes": 1891980,
       "cacheEntries": 46
     },
     {
       "stage": 51,
-      "bytes": 2044812,
+      "bytes": 1957684,
       "cacheEntries": 42
     },
     {
       "stage": 52,
-      "bytes": 2153900,
+      "bytes": 2066772,
       "cacheEntries": 45
     },
     {
       "stage": 53,
-      "bytes": 2044952,
+      "bytes": 1957824,
       "cacheEntries": 44
     },
     {
       "stage": 54,
-      "bytes": 2049332,
+      "bytes": 1962204,
       "cacheEntries": 45
     },
     {
       "stage": 55,
-      "bytes": 2075252,
+      "bytes": 1988124,
       "cacheEntries": 46
     },
     {
       "stage": 56,
-      "bytes": 1974972,
+      "bytes": 1887844,
       "cacheEntries": 44
     },
     {
       "stage": 57,
-      "bytes": 2006470,
+      "bytes": 1919342,
       "cacheEntries": 45
     },
     {
       "stage": 58,
-      "bytes": 2045688,
+      "bytes": 1958560,
       "cacheEntries": 42
     },
     {
       "stage": 59,
-      "bytes": 2128868,
+      "bytes": 2041740,
       "cacheEntries": 45
     },
     {
       "stage": 60,
-      "bytes": 2129190,
+      "bytes": 2042062,
       "cacheEntries": 46
     },
     {
       "stage": 61,
-      "bytes": 2067140,
+      "bytes": 1980012,
       "cacheEntries": 47
     },
     {
       "stage": 62,
-      "bytes": 1987820,
+      "bytes": 1900692,
       "cacheEntries": 46
     },
     {
       "stage": 63,
-      "bytes": 2007144,
+      "bytes": 1920016,
       "cacheEntries": 47
     },
     {
       "stage": 64,
-      "bytes": 1934280,
+      "bytes": 1847152,
       "cacheEntries": 45
     },
     {
       "stage": 65,
-      "bytes": 2227026,
+      "bytes": 2139898,
       "cacheEntries": 47
     },
     {
       "stage": 66,
-      "bytes": 2088172,
+      "bytes": 2001044,
       "cacheEntries": 46
     },
     {
       "stage": 67,
-      "bytes": 2127278,
+      "bytes": 2040150,
       "cacheEntries": 47
     },
     {
       "stage": 68,
-      "bytes": 2110996,
+      "bytes": 2023868,
       "cacheEntries": 46
     },
     {
       "stage": 69,
-      "bytes": 2005296,
+      "bytes": 1918168,
       "cacheEntries": 47
     },
     {
       "stage": 70,
-      "bytes": 2062622,
+      "bytes": 1975494,
       "cacheEntries": 47
     },
     {
       "stage": 71,
-      "bytes": 1974052,
+      "bytes": 1886924,
       "cacheEntries": 45
     },
     {
       "stage": 72,
-      "bytes": 2180484,
+      "bytes": 2093356,
       "cacheEntries": 45
     },
     {
       "stage": 73,
-      "bytes": 2126636,
+      "bytes": 2039508,
       "cacheEntries": 47
     },
     {
       "stage": 74,
-      "bytes": 2143512,
+      "bytes": 2056384,
       "cacheEntries": 47
     },
     {
       "stage": 75,
-      "bytes": 2199072,
+      "bytes": 2111944,
       "cacheEntries": 48
     },
     {
       "stage": 76,
-      "bytes": 2027556,
+      "bytes": 1940428,
       "cacheEntries": 47
     },
     {
       "stage": 77,
-      "bytes": 2087018,
+      "bytes": 1999890,
       "cacheEntries": 47
     },
     {
       "stage": 78,
-      "bytes": 1999992,
+      "bytes": 1912864,
       "cacheEntries": 45
     },
     {
       "stage": 79,
-      "bytes": 2233196,
+      "bytes": 2146068,
       "cacheEntries": 45
     },
     {
       "stage": 80,
-      "bytes": 2191246,
+      "bytes": 2104118,
       "cacheEntries": 48
     },
     {
       "stage": 81,
-      "bytes": 2156764,
+      "bytes": 2069636,
       "cacheEntries": 49
     },
     {
       "stage": 82,
-      "bytes": 2209932,
+      "bytes": 2122804,
       "cacheEntries": 49
     },
     {
       "stage": 83,
-      "bytes": 2075412,
+      "bytes": 1988284,
       "cacheEntries": 49
     },
     {
       "stage": 84,
-      "bytes": 2128600,
+      "bytes": 2041472,
       "cacheEntries": 49
     },
     {
       "stage": 85,
-      "bytes": 2088490,
+      "bytes": 2001362,
       "cacheEntries": 48
     },
     {
       "stage": 86,
-      "bytes": 2253444,
+      "bytes": 2166316,
       "cacheEntries": 46
     },
     {
       "stage": 87,
-      "bytes": 2154018,
+      "bytes": 2066890,
       "cacheEntries": 49
     },
     {
       "stage": 88,
-      "bytes": 2157100,
+      "bytes": 2069972,
       "cacheEntries": 49
     },
     {
       "stage": 89,
-      "bytes": 2211984,
+      "bytes": 2124856,
       "cacheEntries": 49
     },
     {
       "stage": 90,
-      "bytes": 2109830,
+      "bytes": 2022702,
       "cacheEntries": 50
     },
     {
       "stage": 91,
-      "bytes": 2125696,
+      "bytes": 2038568,
       "cacheEntries": 49
     },
     {
       "stage": 92,
-      "bytes": 2006332,
+      "bytes": 1919204,
       "cacheEntries": 46
     },
     {
       "stage": 93,
-      "bytes": 2263752,
+      "bytes": 2176624,
       "cacheEntries": 46
     },
     {
       "stage": 94,
-      "bytes": 2157680,
+      "bytes": 2070552,
       "cacheEntries": 49
     },
     {
       "stage": 95,
-      "bytes": 2196560,
+      "bytes": 2109432,
       "cacheEntries": 50
     },
     {
       "stage": 96,
-      "bytes": 2208096,
+      "bytes": 2120968,
       "cacheEntries": 49
     },
     {
       "stage": 97,
-      "bytes": 2071750,
+      "bytes": 1984622,
       "cacheEntries": 49
     },
     {
       "stage": 98,
-      "bytes": 2126032,
+      "bytes": 2038904,
       "cacheEntries": 49
     },
     {
       "stage": 99,
-      "bytes": 2024036,
+      "bytes": 1936908,
       "cacheEntries": 46
     },
     {
       "stage": 100,
-      "bytes": 2276218,
+      "bytes": 2189090,
       "cacheEntries": 47
     }
   ],
-  "worstPlanBytes": 2276218,
+  "worstPlanBytes": 2189090,
   "maxCacheEntries": 50,
   "imageBudgetBytes": 4194304,
   "sfxBytes": 1876392,

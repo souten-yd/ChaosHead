@@ -23,7 +23,7 @@ FACTIONS = [
          pal=Pal('#0c1c18', A='#eadfc2', B='#23877a', F='#14463f', M='#cf7440', G='#74ffa6', K='#cf7440')),
     dict(id=6, key='hybrid', name='交流技術融合機', side='ally',
          shape='連合の機体に異星の部品を 1 つだけ載せる。', mark='紫の帯', glow='薄紫',
-         pal=Pal('#120f24', glow=('G', 'X'), A='#b7bfd2', B='#6b54b8', F='#2b2c44', M='#66737f', G='#cbbaff', K='#ffc53d', X='#8dfcff')),
+         pal=Pal('#120f24', glow=('G', 'X', 'V'), A='#b7bfd2', B='#6b54b8', F='#2b2c44', M='#66737f', G='#cbbaff', K='#ffc53d', X='#8dfcff', O='#c9913f', C='#cf7440', V='#74ffa6')),
     dict(id=7, key='enemy-iron', name='敵対文明・鉄骸', side='enemy',
          shape='錆びた箱と鋲。煙突、ドリル、炉の格子。', mark='炉の十字', glow='橙の炉火',
          pal=Pal('#170c08', A='#96552e', B='#5a443b', F='#2c1e1a', M='#7a6456', G='#ffab26', K='#ffd98a')),
