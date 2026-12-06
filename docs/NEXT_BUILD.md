@@ -54,4 +54,5 @@ LAN の `http://<この機械>:8802/game/` で配っている「次の版」の�
 
 | 日時 | コミット | 入れた物 | 試験 |
 |---|---|---|---|
+| 2026-12-07 | 702f3b4 | integrate-codex db408be（#11・#12 入り）。本線の上限ファイルは次の版では消す | unittest（1 件は次の版で省略）・check_release（rewrite 0 エラー）・C++ 4 本・pio 2 本・verify_title / audio_v2 / browser_game / story_boss / story_campaign / motion / combat_preview / sound_lab 合格（verify_story は上の理由で次の版では通らない）。実画面: タイトル → はじめから → タイトルコール → 序章（PC と 390px）、要塞 v2（作戦 8・31・62）、エラー 0 |
 | 2026-12-07 | 936783a | integrate-codex（Codex＋#10）・新しい版の台本（8649bb4）・音 v2（8fd4f0d）・要塞 v2（a5bc3fa） | unittest 30（1 件は次の版で省略）・check_release（rewrite 0 エラー、警告 87 は立ち絵待ち）・verify / expansion verify・C++ 4 本・pio 2 本・verify_story_boss / story_campaign（100 作戦）/ motion / browser_game / combat_preview / sound_lab / title / audio_v2 合格。実画面: PC と 390px で会話（expansion の人物）・船内会話・要塞 v2（鉄骸・群針）を目で確認、エラー 0 |
