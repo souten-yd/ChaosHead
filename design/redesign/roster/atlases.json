@@ -387,5 +387,31 @@
       1455,
       2172
     ]
+  },
+  "machines-escort": {
+    "category": "machines",
+    "size": [
+      2172,
+      724
+    ],
+    "edges": [
+      0,
+      710,
+      1460,
+      2172
+    ]
+  },
+  "midboss-crossings": {
+    "category": "midboss",
+    "size": [
+      2172,
+      724
+    ],
+    "edges": [
+      0,
+      782,
+      1575,
+      2172
+    ]
   }
 }

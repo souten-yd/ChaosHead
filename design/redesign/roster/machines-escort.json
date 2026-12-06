@@ -1,0 +1,5 @@
+[
+ {"id":"human-snowrelay","name":"スノー・リレー","faction":"human-ally","role":"雪原での偵察と帰路の誘導","silhouette":"後部の短い履帯、前部の長いスキー板、畳める探照灯","motionPlan":"前部のスキーを傾けて斜面を渡り、停止して探照灯を展開する"},
+ {"id":"iron-hingebulwark","name":"ヒンジ・ブルワーク","faction":"enemy-iron","role":"地上の輸送列を防護する装甲車","silhouette":"短く低い履帯車に、前へせり出す大きな矩形盾","motionPlan":"盾を伏せて走行、停止から盾を起こし、傾けた盾の下を味方が通る"},
+ {"id":"orbit-needleescort","name":"ニードル・エスコート","faction":"ally-orbit","role":"輸送艇に随伴する高速機","silhouette":"細い操縦部と後退した三日月翼、空隙を挟んだ推進環","motionPlan":"旋回で翼を傾け、減速時に推進環の向きを変えて機首を戻す"}
+]

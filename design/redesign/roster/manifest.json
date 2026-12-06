@@ -2,11 +2,11 @@
   "version": 2,
   "targetPerCategory": 50,
   "actualByCategory": {
-    "machines": 9,
+    "machines": 12,
     "wildlife": 9,
     "fortress": 9,
     "hybrid": 9,
-    "midboss": 8,
+    "midboss": 11,
     "boss": 7
   },
   "records": [
@@ -1075,6 +1075,132 @@
       "source": "source/hybrid-adaptation.png",
       "sourceRect": [
         1455,
+        0,
+        2172,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "human-snowrelay",
+      "name": "スノー・リレー",
+      "faction": "human-ally",
+      "role": "雪原での偵察と帰路の誘導",
+      "silhouette": "後部の短い履帯、前部の長いスキー板、畳める探照灯",
+      "motionPlan": "前部のスキーを傾けて斜面を渡り、停止して探照灯を展開する",
+      "category": "machines",
+      "path": "sprites/human-snowrelay.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "145b3c64bf9802b826e200e433b1acb7fdb7fcf6bf9ac5cfa8aa9fda2ecb4c76",
+      "source": "source/machines-escort.png",
+      "sourceRect": [
+        0,
+        0,
+        710,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "iron-hingebulwark",
+      "name": "ヒンジ・ブルワーク",
+      "faction": "enemy-iron",
+      "role": "地上の輸送列を防護する装甲車",
+      "silhouette": "短く低い履帯車に、前へせり出す大きな矩形盾",
+      "motionPlan": "盾を伏せて走行、停止から盾を起こし、傾けた盾の下を味方が通る",
+      "category": "machines",
+      "path": "sprites/iron-hingebulwark.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "0d07568de73cc4349a564be0698285769094ddd38d24cdf297260a5daeb1541a",
+      "source": "source/machines-escort.png",
+      "sourceRect": [
+        710,
+        0,
+        1460,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "orbit-needleescort",
+      "name": "ニードル・エスコート",
+      "faction": "ally-orbit",
+      "role": "輸送艇に随伴する高速機",
+      "silhouette": "細い操縦部と後退した三日月翼、空隙を挟んだ推進環",
+      "motionPlan": "旋回で翼を傾け、減速時に推進環の向きを変えて機首を戻す",
+      "category": "machines",
+      "path": "sprites/orbit-needleescort.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "adabd72156e7b947575a1b4d33f270d3477f1c7cb584d4ceb172f395b304417e",
+      "source": "source/machines-escort.png",
+      "sourceRect": [
+        1460,
+        0,
+        2172,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "verdant-clampthicket",
+      "name": "クランプ・シケット",
+      "faction": "ally-verdant",
+      "role": "中ボス・樹冠下の通行管理",
+      "silhouette": "苔の殻を挟むように開く脚と、下に垂れた根",
+      "motionPlan": "歩行時は殻を上げ、停止して根を地面に広げる。根を収めてから脚を掛け替える",
+      "category": "midboss",
+      "path": "sprites/verdant-clampthicket.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "5b68cbcb4c97509b01cdf26c8eeeb7239ad760994b5e498ea1ea4a58e430301c",
+      "source": "source/midboss-crossings.png",
+      "sourceRect": [
+        0,
+        0,
+        782,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "orbit-ringcordon",
+      "name": "リング・コードン",
+      "faction": "ally-orbit",
+      "role": "中ボス・航路を遮断する哨戒機",
+      "silhouette": "前傾した輪状の盾、薄い機体、下に並ぶ四つの推進器",
+      "motionPlan": "輪を傾けて浮上方向を切り替え、通路に横を向けて盾を広げる",
+      "category": "midboss",
+      "path": "sprites/orbit-ringcordon.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "79774af3ca9a3967f2242803837b9f501936650de0f453e39ca720c11dc030c3",
+      "source": "source/midboss-crossings.png",
+      "sourceRect": [
+        782,
+        0,
+        1575,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "prism-forksentinel",
+      "name": "フォーク・センチネル",
+      "faction": "ally-prism",
+      "role": "中ボス・照合施設の防衛機",
+      "silhouette": "独立して浮く球形の晶核と、隙間を挟んだ結晶台座、上方の二股部品",
+      "motionPlan": "核と台座の間隔を変えて車高を制御し、上の二股部品を別々に回して姿勢を保つ",
+      "category": "midboss",
+      "path": "sprites/prism-forksentinel.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "581937f01f0c3c81849aa1e8a4be100edc4bba32e60fc68e5970490146b5ee39",
+      "source": "source/midboss-crossings.png",
+      "sourceRect": [
+        1575,
         0,
         2172,
         724
