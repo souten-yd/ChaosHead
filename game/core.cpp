@@ -1,7 +1,12 @@
 // Shared Combat/Progression code compiled freestanding to WebAssembly.
 #include "../runtime/Combat.h"
 #include "../runtime/Progression.h"
+#ifdef CHAOS_DEMO
+#include "../runtime/demo/StoryData.h"  // 20 分デモの版の物語の表（CoreS3 の CHAOS_DEMO と同じ）
+#include "../runtime/Demo.h"
+#else
 #include "../runtime/StoryData.h"
+#endif
 #include "../runtime/Travel.h"
 #include "../runtime/Campaign.h"
 #include "../runtime/Title.h"
@@ -10,6 +15,9 @@ extern "C" void*memcpy(void*d,const void*s,size_t n){auto*a=(volatile unsigned c
 extern "C" void*memmove(void*d,const void*s,size_t n){auto*a=(volatile unsigned char*)d;auto*b=(const volatile unsigned char*)s;if(a<b)for(size_t i=0;i<n;i++)a[i]=b[i];else for(size_t i=n;i;i--)a[i-1]=b[i-1];return d;}
 using namespace chaos;
 namespace {
+#ifdef CHAOS_DEMO
+demo::Run demoRun;char demoText[160];
+#endif
 SaveData saved;Combat game;bool practice=false;title::Menu titleMenu;
 story::Save narrative=story::initialSave();story::Player dialogue;nav::Save navigation=nav::initial();nav::Journey journey;
 struct ViewUnit{uint32_t used,key,index,side,attack,state,pose,localFrame,elapsed,boss,slot,armor,frame,weaponLevel;float x,hp,maxHp,targetX;uint32_t cooldown,flash;};
@@ -39,6 +47,24 @@ void storyCancel(){dialogue.cancel();}
 int storyReleased(int stage){return story::released(stage);}int storyReleasedThrough(){return story::kReleasedThrough;}int storyOpensChapter(int stage){return story::opensChapter(stage);}int storyClosesChapter(int stage){return story::closesChapter(stage);}int storyContinueStage(int unlocked){return story::continueStage(unlocked);}
 void storyAuto(int enabled){narrative.autoMode=enabled?1:0;story::seal(narrative);}
 int storyMetric(int field){switch(field){case 0:return dialogue.active();case 1:return dialogue.index();case 2:return dialogue.visibleBytes();case 3:return dialogue.mouth();case 4:return dialogue.eye();case 5:return dialogue.completeText();case 6:return narrative.autoMode;case 7:return dialogue.cg();default:return 0;}}
+#ifdef CHAOS_DEMO
+// 20 分デモ（runtime/Demo.h。流れと戦闘の尺の判定は CoreS3 と同じ物。JS は呼ぶだけ）。保存は一切しない。
+void demoBegin(int from){demoRun.begin(uint8_t(from<0?0:from));}void demoMenu(){demoRun.menu();}
+int demoPhase(){return int(demoRun.phase());}int demoStep(){return demoRun.step();}int demoStepCount(){return demo::kStepCount;}
+void demoTitleCallDone(){demoRun.titleCallDone();}void demoPrologueDone(){demoRun.prologueDone();}void demoStepDone(){demoRun.stepDone();}void demoFinaleDone(){demoRun.finaleDone();}
+int demoStepInfo(int field,int index){const auto&s=demo::steps[index>=0&&index<demo::kStepCount?index:demoRun.step()];switch(field){case 0:return s.stage;case 1:return s.fortress;case 2:return int(s.bossAtMs);case 3:return int(s.endAtMs);default:return 0;}}
+// 文字列を共有の置き場へ写してその番地を返す。kind: 0 タイトルコール曲 1 タイトル曲 2 序章曲 3 終幕曲 4 作戦の曲 5 作戦の大型機の曲 6 作戦の題 7 声の path（a=場面 id, b=行）
+uint32_t demoString(int kind,int a,int b){const char*src="";switch(kind){case 0:src=demo::kTitleCallBgm;break;case 1:src=demo::kTitleBgm;break;case 2:src=demo::kPrologueBgm;break;case 3:src=demo::kFinaleBgm;break;
+  case 4:src=demo::steps[a>=0&&a<demo::kStepCount?a:0].bgm;break;case 5:src=demo::steps[a>=0&&a<demo::kStepCount?a:0].boss;break;case 6:src=demo::steps[a>=0&&a<demo::kStepCount?a:0].title;break;
+  case 7:{const auto*v=demo::voice(uint16_t(a),uint16_t(b));src=v&&v->path?v->path:"";break;}default:break;}
+ size_t n=0;while(src&&src[n]&&n<sizeof demoText-1){demoText[n]=src[n];n++;}demoText[n]=0;return (uintptr_t)demoText;}
+int demoVoiceMs(int scene,int line){const auto*v=demo::voice(uint16_t(scene),uint16_t(line));return v&&v->path?int(v->ms):0;}
+// いまの作戦の戦闘を始める（CoreS3 の startBattle と同じ: デモのデッキ・演習の装備・オートで出撃）
+int demoBattle(){const auto&s=demoRun.current();SaveData session=saved;if(s.fortress<10)session.fortress=s.fortress;session.unlocked=100;session.baseLevel=4;session.fortressLevels[session.fortress]=4;
+ for(size_t i=0;i<kDeckSize;i++){session.armor[i]=session.frame[i]=session.weaponLevel[i]=3;session.deck[i]=demo::deck[i];session.weapon[i]=255;}sealSave(session);
+ practice=true;int ok=game.start(session,kStages[s.stage-1],17+s.stage*971);if(ok){game.energy=9999;game.autoMode=true;game.storyMode=true;}return ok;}
+void demoTick(int dt){if(dt<0)return;if(demoRun.phase()==demo::Phase::Sortie)demo::pace(game,demoRun.current());game.update(dt);}
+#endif
 void initialize(){saved=defaultSave();game.start(saved,kStages[0],17);}
 // タイトル画面（runtime/Title.h。CoreS3 と同じ判定）。titleSelect などの戻り値は title::Action の番号。
 void titleOpen(){titleMenu.open(saved);}int titleCursor(){return titleMenu.cursor;}int titleConfirming(){return titleMenu.confirming;}

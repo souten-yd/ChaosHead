@@ -26,6 +26,7 @@ jobs:
           set -o pipefail
           pio run -e cores3 | tee evidence/ci-cores3-build.log
           pio run -e cores3-launcher | tee evidence/ci-cores3-launcher-build.log
+          pio run -e cores3-demo | tee evidence/ci-cores3-demo-build.log
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cores3-arduino-3.3.13-firmware
@@ -60,6 +61,8 @@ jobs:
           /tmp/runtime-tests .runtime/sd
           g++ -std=c++17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer tests/title_test.cpp -o /tmp/title-tests
           /tmp/title-tests
+          g++ -std=c++17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -DCHAOS_DEMO tests/demo_test.cpp -o /tmp/demo-tests
+          /tmp/demo-tests
           python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Build shared browser combat kernel
         run: |

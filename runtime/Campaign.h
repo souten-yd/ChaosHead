@@ -1,7 +1,11 @@
 #pragma once
 // 物語の流れの決まり（ブラウザの WebAssembly と CoreS3 が同じものを使う）。
 // どの章を物語つきで遊ぶかは story/release.py が決め、runtime/StoryRelease.h に生成する。ここに章の数や中身は書かない。
+#ifdef CHAOS_DEMO
+#include "demo/StoryRelease.h"  // 20 分デモの版（story/demo/build_demo.py）
+#else
 #include "StoryRelease.h"
+#endif
 namespace chaos { namespace story {
 constexpr int kStagesPerChapter=10;
 inline bool released(int stage){return stage>=1&&stage<=kReleasedThrough;}
