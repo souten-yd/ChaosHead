@@ -1,0 +1,46 @@
+{
+ "summary": {
+  "units": 500,
+  "unitsWithFindings": 500,
+  "findings": 6122,
+  "byKind": {
+   "detached": {
+    "findings": 174,
+    "units": 35
+   },
+   "crack": {
+    "findings": 3719,
+    "units": 416
+   },
+   "torn": {
+    "findings": 625,
+    "units": 335
+   },
+   "pivot": {
+    "findings": 142,
+    "units": 116
+   },
+   "mount": {
+    "findings": 0,
+    "units": 0
+   },
+   "sunk": {
+    "findings": 960,
+    "units": 269
+   },
+   "levitate": {
+    "findings": 2,
+    "units": 2
+   },
+   "corpse": {
+    "findings": 500,
+    "units": 500
+   },
+   "clipped": {
+    "findings": 0,
+    "units": 0
+   }
+  },
+  "source": "tools/build_joint_rigs.py @ f7d64b4"
+ }
+}
