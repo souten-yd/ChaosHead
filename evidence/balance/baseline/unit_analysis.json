@@ -1,0 +1,698 @@
+{
+ "allies": {
+  "units": 200,
+  "avg_mean": -0.213,
+  "avg_stdev": 0.44,
+  "avg_min": -0.91,
+  "avg_max": 0.762,
+  "per_situation_stdev": {
+   "swarm": 0.482,
+   "heavy": 0.43,
+   "melee": 0.572,
+   "ranged": 0.442,
+   "mixed": 0.431,
+   "fast": 0.417
+  },
+  "dominated_units": 149,
+  "dominated_examples": [
+   [
+    9,
+    1540
+   ],
+   [
+    10,
+    768
+   ],
+   [
+    11,
+    5
+   ],
+   [
+    12,
+    5
+   ],
+   [
+    13,
+    5
+   ],
+   [
+    14,
+    5
+   ],
+   [
+    15,
+    5
+   ],
+   [
+    16,
+    5
+   ],
+   [
+    17,
+    5
+   ],
+   [
+    18,
+    5
+   ],
+   [
+    19,
+    5
+   ],
+   [
+    20,
+    1540
+   ]
+  ],
+  "units_in_top_quartile_of_some_situation": 76,
+  "winners_by_situation": {
+   "swarm": 787.0,
+   "heavy": 787.0,
+   "melee": 60.0,
+   "ranged": 1565.0,
+   "mixed": 787.0,
+   "fast": 787.0
+  },
+  "by_attack": {
+   "beam": {
+    "n": 50,
+    "swarm": 0.106,
+    "heavy": -0.212,
+    "melee": 0.422,
+    "ranged": -0.543,
+    "mixed": -0.302,
+    "fast": -0.015,
+    "avg": -0.091
+   },
+   "machinegun": {
+    "n": 50,
+    "swarm": -0.231,
+    "heavy": -0.462,
+    "melee": 0.061,
+    "ranged": -0.756,
+    "mixed": -0.501,
+    "fast": -0.249,
+    "avg": -0.356
+   },
+   "sword": {
+    "n": 30,
+    "swarm": -0.027,
+    "heavy": -0.722,
+    "melee": 0.506,
+    "ranged": -0.769,
+    "mixed": -0.556,
+    "fast": -0.223,
+    "avg": -0.299
+   },
+   "ram": {
+    "n": 40,
+    "swarm": -0.736,
+    "heavy": -0.802,
+    "melee": -0.673,
+    "ranged": -0.935,
+    "mixed": -0.796,
+    "fast": -0.628,
+    "avg": -0.762
+   },
+   "special": {
+    "n": 30,
+    "swarm": 0.77,
+    "heavy": 0.461,
+    "melee": 1.0,
+    "ranged": 0.387,
+    "mixed": 0.546,
+    "fast": 0.68,
+    "avg": 0.641
+   }
+  },
+  "by_family": {
+   "0": {
+    "n": 20,
+    "swarm": -0.376,
+    "heavy": -0.615,
+    "melee": -0.199,
+    "ranged": -0.841,
+    "mixed": -0.594,
+    "fast": -0.305,
+    "avg": -0.488
+   },
+   "1": {
+    "n": 20,
+    "swarm": -0.588,
+    "heavy": -0.751,
+    "melee": -0.347,
+    "ranged": -0.915,
+    "mixed": -0.729,
+    "fast": -0.605,
+    "avg": -0.656
+   },
+   "2": {
+    "n": 20,
+    "swarm": -0.024,
+    "heavy": -0.359,
+    "melee": 0.176,
+    "ranged": -0.624,
+    "mixed": -0.335,
+    "fast": -0.105,
+    "avg": -0.212
+   },
+   "3": {
+    "n": 20,
+    "swarm": -0.086,
+    "heavy": -0.604,
+    "melee": 0.372,
+    "ranged": -0.727,
+    "mixed": -0.558,
+    "fast": -0.222,
+    "avg": -0.304
+   },
+   "4": {
+    "n": 20,
+    "swarm": 0.084,
+    "heavy": -0.222,
+    "melee": 0.326,
+    "ranged": -0.428,
+    "mixed": -0.322,
+    "fast": 0.056,
+    "avg": -0.084
+   },
+   "5": {
+    "n": 20,
+    "swarm": 0.012,
+    "heavy": -0.303,
+    "melee": 0.221,
+    "ranged": -0.637,
+    "mixed": -0.365,
+    "fast": -0.141,
+    "avg": -0.202
+   },
+   "6": {
+    "n": 20,
+    "swarm": 0.357,
+    "heavy": -0.002,
+    "melee": 0.616,
+    "ranged": -0.115,
+    "mixed": 0.079,
+    "fast": 0.256,
+    "avg": 0.199
+   },
+   "7": {
+    "n": 20,
+    "swarm": 0.159,
+    "heavy": -0.148,
+    "melee": 0.543,
+    "ranged": -0.385,
+    "mixed": -0.146,
+    "fast": 0.061,
+    "avg": 0.014
+   },
+   "8": {
+    "n": 20,
+    "swarm": -0.341,
+    "heavy": -0.59,
+    "melee": -0.081,
+    "ranged": -0.695,
+    "mixed": -0.522,
+    "fast": -0.293,
+    "avg": -0.42
+   },
+   "9": {
+    "n": 20,
+    "swarm": 0.132,
+    "heavy": -0.09,
+    "melee": 0.493,
+    "ranged": -0.324,
+    "mixed": -0.121,
+    "fast": 0.068,
+    "avg": 0.026
+   }
+  },
+  "by_locomotion": {
+   "biped": {
+    "n": 110,
+    "swarm": -0.135,
+    "heavy": -0.445,
+    "melee": 0.154,
+    "ranged": -0.65,
+    "mixed": -0.446,
+    "fast": -0.205,
+    "avg": -0.288
+   },
+   "quadruped": {
+    "n": 24,
+    "swarm": -0.004,
+    "heavy": -0.172,
+    "melee": 0.189,
+    "ranged": -0.315,
+    "mixed": -0.135,
+    "fast": 0.046,
+    "avg": -0.065
+   },
+   "hover": {
+    "n": 51,
+    "swarm": 0.006,
+    "heavy": -0.331,
+    "melee": 0.277,
+    "ranged": -0.538,
+    "mixed": -0.296,
+    "fast": -0.082,
+    "avg": -0.161
+   },
+   "tracks": {
+    "n": 15,
+    "swarm": 0.081,
+    "heavy": -0.247,
+    "melee": 0.459,
+    "ranged": -0.49,
+    "mixed": -0.325,
+    "fast": 0.067,
+    "avg": -0.076
+   }
+  },
+  "by_faction": {
+   "0": {
+    "n": 100,
+    "swarm": -0.096,
+    "heavy": -0.37,
+    "melee": 0.177,
+    "ranged": -0.6,
+    "mixed": -0.395,
+    "fast": -0.147,
+    "avg": -0.238
+   },
+   "3": {
+    "n": 20,
+    "swarm": -0.042,
+    "heavy": -0.371,
+    "melee": 0.265,
+    "ranged": -0.542,
+    "mixed": -0.337,
+    "fast": -0.098,
+    "avg": -0.187
+   },
+   "4": {
+    "n": 20,
+    "swarm": -0.042,
+    "heavy": -0.371,
+    "melee": 0.265,
+    "ranged": -0.542,
+    "mixed": -0.337,
+    "fast": -0.098,
+    "avg": -0.187
+   },
+   "5": {
+    "n": 20,
+    "swarm": -0.042,
+    "heavy": -0.371,
+    "melee": 0.265,
+    "ranged": -0.542,
+    "mixed": -0.337,
+    "fast": -0.098,
+    "avg": -0.187
+   },
+   "6": {
+    "n": 40,
+    "swarm": -0.034,
+    "heavy": -0.361,
+    "melee": 0.219,
+    "ranged": -0.534,
+    "mixed": -0.312,
+    "fast": -0.099,
+    "avg": -0.187
+   }
+  }
+ },
+ "enemies": {
+  "units": 300,
+  "avg_mean": 0.124,
+  "avg_stdev": 0.472,
+  "avg_min": -0.804,
+  "avg_max": 1.0,
+  "per_situation_stdev": {
+   "swarm": 0.541,
+   "heavy": 0.427,
+   "melee": 0.487,
+   "ranged": 0.523,
+   "mixed": 0.518,
+   "fast": 0.539
+  },
+  "dominated_units": 118,
+  "dominated_examples": [
+   [
+    266,
+    256
+   ],
+   [
+    267,
+    256
+   ],
+   [
+    268,
+    256
+   ],
+   [
+    269,
+    256
+   ],
+   [
+    270,
+    256
+   ],
+   [
+    271,
+    256
+   ],
+   [
+    272,
+    256
+   ],
+   [
+    273,
+    261
+   ],
+   [
+    274,
+    261
+   ],
+   [
+    275,
+    259
+   ],
+   [
+    280,
+    1796
+   ],
+   [
+    281,
+    1796
+   ]
+  ],
+  "units_in_top_quartile_of_some_situation": 98,
+  "winners_by_situation": {
+   "swarm": 557.0,
+   "heavy": 557.0,
+   "melee": 316.0,
+   "ranged": 557.0,
+   "mixed": 557.0,
+   "fast": 557.0
+  },
+  "by_attack": {
+   "beam": {
+    "n": 65,
+    "swarm": 0.621,
+    "heavy": 0.642,
+    "melee": 0.918,
+    "ranged": -0.37,
+    "mixed": -0.066,
+    "fast": 0.043,
+    "avg": 0.298
+   },
+   "machinegun": {
+    "n": 65,
+    "swarm": 0.453,
+    "heavy": 0.545,
+    "melee": 0.874,
+    "ranged": -0.66,
+    "mixed": -0.235,
+    "fast": -0.213,
+    "avg": 0.127
+   },
+   "sword": {
+    "n": 45,
+    "swarm": 0.566,
+    "heavy": 0.409,
+    "melee": 0.642,
+    "ranged": -0.507,
+    "mixed": -0.37,
+    "fast": -0.305,
+    "avg": 0.073
+   },
+   "ram": {
+    "n": 70,
+    "swarm": -0.521,
+    "heavy": -0.258,
+    "melee": -0.18,
+    "ranged": -0.896,
+    "mixed": -0.782,
+    "fast": -0.77,
+    "avg": -0.568
+   },
+   "special": {
+    "n": 50,
+    "swarm": 0.99,
+    "heavy": 0.936,
+    "melee": 1.0,
+    "ranged": 0.548,
+    "mixed": 0.703,
+    "fast": 0.751,
+    "avg": 0.821
+   },
+   "strongest": {
+    "n": 5,
+    "swarm": 1.0,
+    "heavy": 1.0,
+    "melee": 1.0,
+    "ranged": 1.0,
+    "mixed": 1.0,
+    "fast": 1.0,
+    "avg": 1.0
+   }
+  },
+  "by_family": {
+   "0": {
+    "n": 30,
+    "swarm": 0.413,
+    "heavy": 0.494,
+    "melee": 0.752,
+    "ranged": -0.692,
+    "mixed": -0.514,
+    "fast": -0.48,
+    "avg": -0.005
+   },
+   "1": {
+    "n": 30,
+    "swarm": -0.183,
+    "heavy": 0.086,
+    "melee": -0.006,
+    "ranged": -0.731,
+    "mixed": -0.511,
+    "fast": -0.533,
+    "avg": -0.313
+   },
+   "2": {
+    "n": 30,
+    "swarm": 0.198,
+    "heavy": 0.216,
+    "melee": 0.444,
+    "ranged": -0.734,
+    "mixed": -0.483,
+    "fast": -0.549,
+    "avg": -0.151
+   },
+   "3": {
+    "n": 30,
+    "swarm": 0.574,
+    "heavy": 0.58,
+    "melee": 0.819,
+    "ranged": -0.369,
+    "mixed": -0.154,
+    "fast": 0.028,
+    "avg": 0.247
+   },
+   "4": {
+    "n": 30,
+    "swarm": 0.299,
+    "heavy": 0.313,
+    "melee": 0.46,
+    "ranged": -0.437,
+    "mixed": -0.191,
+    "fast": -0.169,
+    "avg": 0.046
+   },
+   "5": {
+    "n": 30,
+    "swarm": 0.468,
+    "heavy": 0.507,
+    "melee": 0.78,
+    "ranged": -0.478,
+    "mixed": -0.147,
+    "fast": -0.066,
+    "avg": 0.177
+   },
+   "6": {
+    "n": 30,
+    "swarm": 0.714,
+    "heavy": 0.647,
+    "melee": 0.899,
+    "ranged": 0.222,
+    "mixed": 0.342,
+    "fast": 0.399,
+    "avg": 0.537
+   },
+   "7": {
+    "n": 30,
+    "swarm": 0.424,
+    "heavy": 0.477,
+    "melee": 0.745,
+    "ranged": -0.411,
+    "mixed": -0.06,
+    "fast": -0.076,
+    "avg": 0.183
+   },
+   "8": {
+    "n": 30,
+    "swarm": 0.299,
+    "heavy": 0.394,
+    "melee": 0.612,
+    "ranged": -0.397,
+    "mixed": -0.128,
+    "fast": -0.039,
+    "avg": 0.124
+   },
+   "9": {
+    "n": 30,
+    "swarm": 0.571,
+    "heavy": 0.595,
+    "melee": 0.753,
+    "ranged": 0.021,
+    "mixed": 0.151,
+    "fast": 0.279,
+    "avg": 0.395
+   }
+  },
+  "by_locomotion": {
+   "biped": {
+    "n": 95,
+    "swarm": 0.387,
+    "heavy": 0.413,
+    "melee": 0.624,
+    "ranged": -0.557,
+    "mixed": -0.308,
+    "fast": -0.254,
+    "avg": 0.051
+   },
+   "quadruped": {
+    "n": 80,
+    "swarm": 0.274,
+    "heavy": 0.398,
+    "melee": 0.512,
+    "ranged": -0.211,
+    "mixed": -0.059,
+    "fast": -0.038,
+    "avg": 0.146
+   },
+   "fly": {
+    "n": 10,
+    "swarm": 0.488,
+    "heavy": 0.55,
+    "melee": 0.74,
+    "ranged": -0.488,
+    "mixed": -0.199,
+    "fast": -0.149,
+    "avg": 0.157
+   },
+   "hover": {
+    "n": 85,
+    "swarm": 0.438,
+    "heavy": 0.474,
+    "melee": 0.708,
+    "ranged": -0.376,
+    "mixed": -0.119,
+    "fast": -0.057,
+    "avg": 0.178
+   },
+   "tracks": {
+    "n": 20,
+    "swarm": 0.61,
+    "heavy": 0.565,
+    "melee": 0.867,
+    "ranged": -0.314,
+    "mixed": -0.041,
+    "fast": 0.045,
+    "avg": 0.289
+   },
+   "serpent": {
+    "n": 10,
+    "swarm": 0.032,
+    "heavy": 0.109,
+    "melee": 0.264,
+    "ranged": -0.731,
+    "mixed": -0.391,
+    "fast": -0.362,
+    "avg": -0.18
+   }
+  },
+  "by_faction": {
+   "1": {
+    "n": 100,
+    "swarm": 0.386,
+    "heavy": 0.464,
+    "melee": 0.66,
+    "ranged": -0.461,
+    "mixed": -0.212,
+    "fast": -0.139,
+    "avg": 0.117
+   },
+   "2": {
+    "n": 50,
+    "swarm": 0.253,
+    "heavy": 0.343,
+    "melee": 0.446,
+    "ranged": -0.287,
+    "mixed": -0.14,
+    "fast": -0.118,
+    "avg": 0.083
+   },
+   "7": {
+    "n": 30,
+    "swarm": 0.414,
+    "heavy": 0.438,
+    "melee": 0.663,
+    "ranged": -0.398,
+    "mixed": -0.151,
+    "fast": -0.11,
+    "avg": 0.143
+   },
+   "8": {
+    "n": 30,
+    "swarm": 0.414,
+    "heavy": 0.438,
+    "melee": 0.663,
+    "ranged": -0.398,
+    "mixed": -0.151,
+    "fast": -0.11,
+    "avg": 0.143
+   },
+   "9": {
+    "n": 30,
+    "swarm": 0.414,
+    "heavy": 0.438,
+    "melee": 0.663,
+    "ranged": -0.398,
+    "mixed": -0.151,
+    "fast": -0.11,
+    "avg": 0.143
+   },
+   "10": {
+    "n": 30,
+    "swarm": 0.414,
+    "heavy": 0.438,
+    "melee": 0.663,
+    "ranged": -0.398,
+    "mixed": -0.151,
+    "fast": -0.11,
+    "avg": 0.143
+   },
+   "11": {
+    "n": 30,
+    "swarm": 0.414,
+    "heavy": 0.438,
+    "melee": 0.663,
+    "ranged": -0.398,
+    "mixed": -0.151,
+    "fast": -0.11,
+    "avg": 0.143
+   }
+  }
+ }
+}

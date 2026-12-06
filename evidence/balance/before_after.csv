@@ -1,0 +1,5 @@
+tag,seeds,cleared_all_100,furthest_stage_per_seed,stages_below_50pct_with_all_upgrades,mean_win_rate_all_upgrades,mean_win_rate_no_upgrades,first_try_1_10,mean_attempts_1_10,first_try_11_20,mean_attempts_11_20,first_try_21_40,mean_attempts_21_40,first_try_41_60,mean_attempts_41_60,first_try_61_80,mean_attempts_61_80,first_try_81_100,mean_attempts_81_100
+baseline,8,0,25 26 30 30 28 27 30 27,64,0.357,0.03,0.95,1.07,0.97,1.02,0.51,3.6,,,,,,
+after,8,8,100 100 100 100 100 100 100 100,12,0.753,0.04,0.92,1.1,0.84,1.17,0.9,1.1,0.72,1.37,0.69,1.4,0.67,1.61
+baseline-cheapest-first,8,0,11 24 21 21 24 25 25 21,64,0.357,0.03,0.71,1.51,0.62,1.84,0.33,5.71,,,,,,
+after-cheapest-first,8,0,8 8 8 8 8 8 8 8,12,0.753,0.04,0.59,2.81,,,,,,,,,,
