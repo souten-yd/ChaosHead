@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "actualVehicles": 2,
+  "records": [
+    {
+      "id": "shuttle",
+      "path": "navigation/sprites/shuttle.png",
+      "format": "rgba-png-sheet",
+      "width": 32,
+      "height": 24,
+      "frames": 8,
+      "bytes": 6990,
+      "sha256": "efcd4df4a245a8a5c706c7a4e6b4bc7097a3d32c18a6c704fac6099b6844b2a0",
+      "crc32": 4147939995
+    },
+    {
+      "id": "shuttle",
+      "path": "navigation/sprites/shuttle.rgb",
+      "format": "rgb565le-frames",
+      "width": 32,
+      "height": 24,
+      "frames": 8,
+      "bytes": 12288,
+      "sha256": "8bdd8471e693f1ae4ee0a6186376002677b4b34b5c73a471551d22786fcffeed",
+      "crc32": 244432417
+    },
+    {
+      "id": "interstellar",
+      "path": "navigation/sprites/interstellar.png",
+      "format": "rgba-png-sheet",
+      "width": 64,
+      "height": 40,
+      "frames": 8,
+      "bytes": 18124,
+      "sha256": "3ce50180fba6e49f75834f9018db9f7dcfa6ab15fbe0a53fd91a825fd5089d97",
+      "crc32": 1177611530
+    },
+    {
+      "id": "interstellar",
+      "path": "navigation/sprites/interstellar.rgb",
+      "format": "rgb565le-frames",
+      "width": 64,
+      "height": 40,
+      "frames": 8,
+      "bytes": 40960,
+      "sha256": "b21c584eb0a12ec0ebbb3231fa44709e1e9131e976a3280c8c80af5343a507f6",
+      "crc32": 914381187
+    }
+  ]
+}

@@ -9,8 +9,12 @@ catalog=json.loads((root/'runtime/catalog.json').read_text());data['stages']=cat
 import unit_stats
 rank=unit_stats.rank_in_role(data['units'])
 for u in data['units']:u['stats']=unit_stats.stats(u,rank,catalog['factions'],u['locomotion'])
+sys.path.insert(0,str(root/'story'))
+import release
+# Which chapters the game plays with story (story/release.py derives it from chapterNN.json).
+story_release='window.ChaosStoryRelease='+json.dumps(release.compute(root),ensure_ascii=False)+';\n'
 audio=json.loads((root/'assets/audio/manifest.json').read_text());wasm=base64.b64encode((out/'core.wasm').read_bytes()).decode()
 script='const DATA='+json.dumps(data,ensure_ascii=False)+';\nconst AUDIO='+json.dumps(audio,ensure_ascii=False)+';\nconst CORE_WASM='+json.dumps(wasm)+';\n'
-html=(out/'template.html').read_text().replace('/*__GAME_DATA__*/',script).replace('/*__GAME_RENDERER__*/',renderer_bundle.renderer(root)).replace('/*__GAME_APP__*/',(out/'app.js').read_text())
+html=(out/'template.html').read_text().replace('/*__GAME_DATA__*/',script).replace('/*__GAME_RENDERER__*/',renderer_bundle.renderer(root)).replace('/*__STORY_DATA__*/',(root/'story/bundle.js').read_text()+story_release).replace('/*__STORY_UI__*/',(root/'story/dialogue_ui.js').read_text()).replace('/*__NAV_UI__*/',(root/'story/navigation/ui.js').read_text()).replace('/*__GAME_APP__*/',(out/'app.js').read_text())
 (out/'index.html').write_text(html)
-print('Browser game bundled:',len(data['units']),'units, 10 fortresses, same C++ combat kernel')
+print('Browser game bundled:',len(data['units']),'units, 10 fortresses, same C++ combat kernel; story through stage',release.compute(root)['releasedThrough'])

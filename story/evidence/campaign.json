@@ -1,0 +1,844 @@
+{
+ "releasedThrough": 50,
+ "stagesPlayed": 50,
+ "defeatChecked": true,
+ "saveResumeChecked": true,
+ "plainBattleBeyondRelease": {
+  "stage": 51,
+  "brief": "第六章　生体融合\n\n第六章は制作中です。この作戦はストーリーなしの戦闘として出撃します（第五章・作戦 50 までが物語つき）。",
+  "won": true,
+  "story": 0
+ },
+ "browserErrors": [],
+ "seconds": 26,
+ "harness": "credits granted through a sealed save and spent with the game purchase path; battles accelerated with AUTO",
+ "steps": [
+  {
+   "stage": 1,
+   "title": "帰る場所のない者たち",
+   "won": false,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": true,
+   "travel": "第一章　灰の傭兵\n作戦 01「帰る場所のない者たち」へ　地球（地上移動）",
+   "scenes": [
+    "opening",
+    "before",
+    "start",
+    "important",
+    "defeat"
+   ]
+  },
+  {
+   "stage": 1,
+   "title": "帰る場所のない者たち",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": true,
+   "travel": "第一章　灰の傭兵\n作戦 01「帰る場所のない者たち」へ　地球（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 2,
+   "title": "鉄の下の子守歌",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第一章　灰の傭兵\n作戦 02「鉄の下の子守歌」へ　地球（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 3,
+   "title": "炉を守る敵",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第一章　灰の傭兵\n作戦 03「炉を守る敵」へ　地球（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 4,
+   "title": "石に刻まれた名前",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第一章　灰の傭兵\n作戦 04「石に刻まれた名前」へ　地球（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 5,
+   "title": "底へ届く声",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第一章　灰の傭兵\n作戦 05「底へ届く声」へ　地球（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "boss",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 6,
+   "title": "名簿の外の兵士",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第一章　灰の傭兵\n作戦 06「名簿の外の兵士」へ　地球（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 7,
+   "title": "停止要求",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第一章　灰の傭兵\n作戦 07「停止要求」へ　地球（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 8,
+   "title": "善意の配給表",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第一章　灰の傭兵\n作戦 08「善意の配給表」へ　地球（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 9,
+   "title": "地図にない水脈",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第一章　灰の傭兵\n作戦 09「地図にない水脈」へ　地球（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 10,
+   "title": "灰梟、離床",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第一章　灰の傭兵\n作戦 10「灰梟、離床」へ　地球（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "boss",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 11,
+   "title": "境界線の狙撃手",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": true,
+   "travel": "第二章　鉄血の国境\n作戦 11「境界線の狙撃手」へ　地球（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 12,
+   "title": "圧力差のある条約",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第二章　鉄血の国境\n作戦 12「圧力差のある条約」へ　地球（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 13,
+   "title": "ほどけない証言",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第二章　鉄血の国境\n作戦 13「ほどけない証言」へ　地球（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 14,
+   "title": "私が開ける扉",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第二章　鉄血の国境\n作戦 14「私が開ける扉」へ　地球（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 15,
+   "title": "将軍の冬",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第二章　鉄血の国境\n作戦 15「将軍の冬」へ　地球（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "boss",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 16,
+   "title": "証拠は預けない",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第二章　鉄血の国境\n作戦 16「証拠は預けない」へ　地球（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 17,
+   "title": "契約の外側で",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第二章　鉄血の国境\n作戦 17「契約の外側で」へ　地球（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 18,
+   "title": "二枚の死者名簿",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第二章　鉄血の国境\n作戦 18「二枚の死者名簿」へ　地球（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 19,
+   "title": "閉じた水槽",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第二章　鉄血の国境\n作戦 19「閉じた水槽」へ　地球（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 20,
+   "title": "停戦の署名者",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第二章　鉄血の国境\n作戦 20「停戦の署名者」へ　地球（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "boss",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 21,
+   "title": "緑に返された患者",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": true,
+   "travel": "第三章　緑の侵食\n作戦 21「緑に返された患者」へ　地球 → ヴェルダ",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 22,
+   "title": "返却できない臓器",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第三章　緑の侵食\n作戦 22「返却できない臓器」へ　ヴェルダ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 23,
+   "title": "警報は歌に似ていた",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第三章　緑の侵食\n作戦 23「警報は歌に似ていた」へ　ヴェルダ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 24,
+   "title": "規格外の鼓動",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第三章　緑の侵食\n作戦 24「規格外の鼓動」へ　ヴェルダ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 25,
+   "title": "隣り合う結晶",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第三章　緑の侵食\n作戦 25「隣り合う結晶」へ　ヴェルダ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "boss",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 26,
+   "title": "生かし続ける檻",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第三章　緑の侵食\n作戦 26「生かし続ける檻」へ　ヴェルダ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 27,
+   "title": "群れを離れた花",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第三章　緑の侵食\n作戦 27「群れを離れた花」へ　ヴェルダ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 28,
+   "title": "命令が生えた根",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第三章　緑の侵食\n作戦 28「命令が生えた根」へ　ヴェルダ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 29,
+   "title": "借りを返す兵士",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第三章　緑の侵食\n作戦 29「借りを返す兵士」へ　ヴェルダ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 30,
+   "title": "森は侵略していなかった",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第三章　緑の侵食\n作戦 30「森は侵略していなかった」へ　ヴェルダ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "boss",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 31,
+   "title": "光へ運ぶ鋼",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": true,
+   "travel": "第四章　プリズムの残響\n作戦 31「光へ運ぶ鋼」へ　ヴェルダ → プリズマ",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 32,
+   "title": "割れ目を消さない",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第四章　プリズムの残響\n作戦 32「割れ目を消さない」へ　プリズマ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 33,
+   "title": "他人の記憶の鍵",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第四章　プリズムの残響\n作戦 33「他人の記憶の鍵」へ　プリズマ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 34,
+   "title": "覚えていない夕飯",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第四章　プリズムの残響\n作戦 34「覚えていない夕飯」へ　プリズマ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 35,
+   "title": "二十秒目の命令",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第四章　プリズムの残響\n作戦 35「二十秒目の命令」へ　プリズマ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "boss",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 36,
+   "title": "紙の署名",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第四章　プリズムの残響\n作戦 36「紙の署名」へ　プリズマ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 37,
+   "title": "森が覚えた靴音",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第四章　プリズムの残響\n作戦 37「森が覚えた靴音」へ　プリズマ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 38,
+   "title": "渡し守の設計図",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第四章　プリズムの残響\n作戦 38「渡し守の設計図」へ　プリズマ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 39,
+   "title": "美しい嘘の街",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第四章　プリズムの残響\n作戦 39「美しい嘘の街」へ　プリズマ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 40,
+   "title": "帰還命令は誰のために",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第四章　プリズムの残響\n作戦 40「帰還命令は誰のために」へ　プリズマ（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "boss",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 41,
+   "title": "窓のない夜明け",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": true,
+   "travel": "第五章　軌道からの使者\n作戦 41「窓のない夜明け」へ　プリズマ → オルビス軌道拠点",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 42,
+   "title": "光は遅れて届く",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第五章　軌道からの使者\n作戦 42「光は遅れて届く」へ　オルビス軌道拠点（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 43,
+   "title": "桟橋の人数",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第五章　軌道からの使者\n作戦 43「桟橋の人数」へ　オルビス軌道拠点（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 44,
+   "title": "空気を育てる床",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第五章　軌道からの使者\n作戦 44「空気を育てる床」へ　オルビス軌道拠点（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 45,
+   "title": "同じ席で異議を",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第五章　軌道からの使者\n作戦 45「同じ席で異議を」へ　オルビス軌道拠点（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "boss",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 46,
+   "title": "三つの時計",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第五章　軌道からの使者\n作戦 46「三つの時計」へ　オルビス軌道拠点（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 47,
+   "title": "水を渡った電文",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第五章　軌道からの使者\n作戦 47「水を渡った電文」へ　オルビス軌道拠点（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 48,
+   "title": "返事を待つあいだ",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第五章　軌道からの使者\n作戦 48「返事を待つあいだ」へ　オルビス軌道拠点（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 49,
+   "title": "読み上げない名前",
+   "won": false,
+   "retries": 2,
+   "forcedUnlock": true,
+   "chapterCard": false,
+   "travel": "第五章　軌道からの使者\n作戦 49「読み上げない名前」へ　オルビス軌道拠点（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "defeat",
+    "victory",
+    "after"
+   ]
+  },
+  {
+   "stage": 50,
+   "title": "灯を返す港",
+   "won": true,
+   "retries": 0,
+   "forcedUnlock": false,
+   "chapterCard": false,
+   "travel": "第五章　軌道からの使者\n作戦 50「灯を返す港」へ　オルビス軌道拠点（地上移動）",
+   "scenes": [
+    "before",
+    "start",
+    "important",
+    "boss",
+    "victory",
+    "after"
+   ]
+  }
+ ]
+}

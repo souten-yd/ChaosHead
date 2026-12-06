@@ -1,0 +1,11 @@
+# tools/verify_story_campaign.cjs writes a screenshot set on every run; keep a small reviewed subset.
+*.png
+!pc-hangar.png
+!pc-01-chapter.png
+!pc-21-travel.png
+!pc-21-before.png
+!pc-41-before.png
+!pc-50-result.png
+!sp-hangar.png
+!sp-travel.png
+!sp-dialogue.png

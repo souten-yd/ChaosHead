@@ -1,0 +1,149 @@
+Processing cores3 (platform: https://github.com/pioarduino/platform-espressif32/releases/download/55.03.313/platform-espressif32.zip; board: m5stack-cores3; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/m5stack-cores3.html
+PLATFORM: Espressif 32 (55.3.313) > M5Stack CoreS3
+HARDWARE: ESP32S3 240MHz, 320KB RAM, 16MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-builtin, esp-prog, esp-prog-2, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES:
+ - contrib-piohome @ 3.4.4
+ - framework-arduinoespressif32 @ 3.3.13
+ - framework-arduinoespressif32-libs @ 5.5.0+sha.a45de8ccca1
+ - tool-esptoolpy @ 5.6.0
+ - tool-xtensa-esp-elf-gdb @ 17.1.0+20260402
+ - toolchain-xtensa-esp-elf @ 14.4.0+20261030
+Converting ChaosHead.ino
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 46 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- M5Unified @ 0.3.1
+|-- M5GFX @ 0.3.1
+|-- SD @ 3.3.13
+|-- Preferences @ 3.3.13
+|-- SPI @ 3.3.13
+Building in release mode
+Compiling .pio/build/cores3/src/ChaosHead.ino.cpp.o
+Compiling .pio/build/cores3/src/RuntimeApp.cpp.o
+Linking .pio/build/cores3/firmware.elf
+                            Memory Type Usage Summary
+┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Memory Type/Section ┃ Used [bytes] ┃ Used [%] ┃ Remain [bytes] ┃ Total [bytes] ┃
+┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ Flash Code          │       545796 │          │                │               │
+│    .text            │       545796 │          │                │               │
+│ Flash Data          │       409492 │          │                │               │
+│    .rodata          │       383140 │          │                │               │
+│    .eh_frame        │        26096 │          │                │               │
+│    .appdesc         │          256 │          │                │               │
+│ DIRAM               │       129763 │    37.97 │         211997 │        341760 │
+│    .text            │        57199 │    16.74 │                │               │
+│    .bss             │        51944 │     15.2 │                │               │
+│    .data            │        20620 │     6.03 │                │               │
+│ IRAM                │        16384 │    100.0 │              0 │         16384 │
+│    .text            │        15356 │    93.73 │                │               │
+│    .vectors         │         1028 │     6.27 │                │               │
+│ RTC FAST            │           40 │     0.49 │           8152 │          8192 │
+│    .rtc_reserved    │           40 │     0.49 │                │               │
+│ RTC SLOW            │           32 │     0.42 │           7648 │          7680 │
+│    .force_slow      │           32 │     0.42 │                │               │
+└─────────────────────┴──────────────┴──────────┴────────────────┴───────────────┘
+Total image size: 1049523 bytes (.bin may be padded larger)
+Note: The reported total sizes may be smaller than those in the technical reference manual due to reserved memory and application configuration. The total flash size available for the application is not included by default, as it cannot be reliably determined due to the presence of other data like the bootloader, partition table, and application partition size. The total external RAM size is not included either, because the amount of RAM connected to the chip is detected at boot and is not known during the build.
+Retrieving maximum program size .pio/build/cores3/firmware.elf
+Checking size .pio/build/cores3/firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [==        ]  22.1% (used 72564 bytes from 327680 bytes)
+Flash: [==        ]  15.6% (used 1023139 bytes from 6553600 bytes)
+Building .pio/build/cores3/firmware.bin
+esptool v5.6.0
+Creating ESP32-S3 image...
+Merged 3 ELF sections.
+Successfully created ESP32-S3 image.
+Creating binary "firmware.factory.bin" with:
+    Offset   | File
+ -  0x0000   | bootloader.bin
+ -  0x8000   | partitions.bin
+ -  0xe000   | boot_app0.bin
+ -  0x10000  | firmware.bin
+Successfully created combined binary image.
+========================= [SUCCESS] Took 7.71 seconds =========================
+
+Processing cores3-launcher (platform: https://github.com/pioarduino/platform-espressif32/releases/download/55.03.313/platform-espressif32.zip; board: m5stack-cores3; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/m5stack-cores3.html
+PLATFORM: Espressif 32 (55.3.313) > M5Stack CoreS3
+HARDWARE: ESP32S3 240MHz, 320KB RAM, 16MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-builtin, esp-prog, esp-prog-2, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES:
+ - contrib-piohome @ 3.4.4
+ - framework-arduinoespressif32 @ 3.3.13
+ - framework-arduinoespressif32-libs @ 5.5.0+sha.a45de8ccca1
+ - tool-esptoolpy @ 5.6.0
+ - tool-xtensa-esp-elf-gdb @ 17.1.0+20260402
+ - toolchain-xtensa-esp-elf @ 14.4.0+20261030
+Converting ChaosHead.ino
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 46 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- M5Unified @ 0.3.1
+|-- M5GFX @ 0.3.1
+|-- SD @ 3.3.13
+|-- Preferences @ 3.3.13
+|-- SPI @ 3.3.13
+Building in release mode
+Compiling .pio/build/cores3-launcher/src/ChaosHead.ino.cpp.o
+Compiling .pio/build/cores3-launcher/src/RuntimeApp.cpp.o
+Linking .pio/build/cores3-launcher/firmware.elf
+                            Memory Type Usage Summary
+┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Memory Type/Section ┃ Used [bytes] ┃ Used [%] ┃ Remain [bytes] ┃ Total [bytes] ┃
+┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ Flash Code          │       547756 │          │                │               │
+│    .text            │       547756 │          │                │               │
+│ Flash Data          │       410400 │          │                │               │
+│    .rodata          │       383764 │          │                │               │
+│    .eh_frame        │        26380 │          │                │               │
+│    .appdesc         │          256 │          │                │               │
+│ DIRAM               │       129763 │    37.97 │         211997 │        341760 │
+│    .text            │        57199 │    16.74 │                │               │
+│    .bss             │        51944 │     15.2 │                │               │
+│    .data            │        20620 │     6.03 │                │               │
+│ IRAM                │        16384 │    100.0 │              0 │         16384 │
+│    .text            │        15356 │    93.73 │                │               │
+│    .vectors         │         1028 │     6.27 │                │               │
+│ RTC FAST            │           40 │     0.49 │           8152 │          8192 │
+│    .rtc_reserved    │           40 │     0.49 │                │               │
+│ RTC SLOW            │           32 │     0.42 │           7648 │          7680 │
+│    .force_slow      │           32 │     0.42 │                │               │
+└─────────────────────┴──────────────┴──────────┴────────────────┴───────────────┘
+Total image size: 1052391 bytes (.bin may be padded larger)
+Note: The reported total sizes may be smaller than those in the technical reference manual due to reserved memory and application configuration. The total flash size available for the application is not included by default, as it cannot be reliably determined due to the presence of other data like the bootloader, partition table, and application partition size. The total external RAM size is not included either, because the amount of RAM connected to the chip is detected at boot and is not known during the build.
+Retrieving maximum program size .pio/build/cores3-launcher/firmware.elf
+Checking size .pio/build/cores3-launcher/firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [==        ]  22.1% (used 72564 bytes from 327680 bytes)
+Flash: [==        ]  15.7% (used 1025723 bytes from 6553600 bytes)
+Building .pio/build/cores3-launcher/firmware.bin
+esptool v5.6.0
+Creating ESP32-S3 image...
+Merged 3 ELF sections.
+Successfully created ESP32-S3 image.
+Creating binary "firmware.factory.bin" with:
+    Offset   | File
+ -  0x0000   | bootloader.bin
+ -  0x8000   | partitions.bin
+ -  0xe000   | boot_app0.bin
+ -  0x10000  | firmware.bin
+Successfully created combined binary image.
+========================= [SUCCESS] Took 7.51 seconds =========================
+
+Environment      Status    Duration
+---------------  --------  ------------
+cores3           SUCCESS   00:00:07.712
+cores3-launcher  SUCCESS   00:00:07.510
+========================= 2 succeeded in 00:00:15.222 =========================

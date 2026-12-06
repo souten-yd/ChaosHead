@@ -1,0 +1,1097 @@
+{
+  "f0_0": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f0_0/front.png",
+        "sha256": "3a7c5e4e5a05e6897e4316d73ea87fef3345529542ec0dbaec4385c1fb496ee5"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f0_1": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f0_1/front.png",
+        "sha256": "52b92d9b04116ff8a4f14d881b418ffdd540149d8f3f98971c08b55b8df3af4a"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f0_2": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f0_2/front.png",
+        "sha256": "f1dbadab5b46e5fbc7630eddf70cf65894b28d526d731420a6ef8576f123bace"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f0_3": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f0_3/front.png",
+        "sha256": "999eca6a7fa620a727fb7ec5a3929dc732a4f1c42531bf54ac5e1bf899d5d6fb"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f0_4": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f0_4/front.png",
+        "sha256": "3345562667cc154424158ad14c3306a6d541fe0ab2dc504641a49c86703c29e9"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f0_5": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f0_5/front.png",
+        "sha256": "f23669b571f1a77065824d72f51bcfb09d601af865980a7ce35cbaac97a86412"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f0_6": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f0_6/front.png",
+        "sha256": "1890122444e442036842e1d6cf49fa3322ba8e6fb8f9df58df158d7318637cb6"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f0_7": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f0_7/front.png",
+        "sha256": "8388200c13bf91098bd3921869efeb7316e2e043e8873a56f216e0ed516dba0a"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f0_8": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f0_8/front.png",
+        "sha256": "8bd709f6d8d04def815b8b67de0f8f82f6ffb096b3d61c433ac585f6e6510837"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f0_9": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f0_9/front.png",
+        "sha256": "eb9c157f165618d78e1bfd657859f0ec3b25d30717ed8e1d1dab05b7e23ab5b4"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f1_0": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f1_0/front.png",
+        "sha256": "9264de7a5ead69845bd13d345962b93d793ac9b43b35d024c6ab375ad4061674"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f1_1": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f1_1/front.png",
+        "sha256": "9cb4081fa81897f6eabfb67654d64ee8e430c5696220a28f28eb93a20f704a2e"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f1_2": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f1_2/front.png",
+        "sha256": "5a534c6ed51fb5b4eb982348eb7fb9e95e2a4a3083a2c119518ced875f67b98f"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f1_3": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f1_3/front.png",
+        "sha256": "9862ea758d04f5ea6409156b4132bdc63700fe97e25f9260b99c8889448dbb09"
+      },
+      {
+        "state": {
+          "direction": "front",
+          "expression": "anger",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f1_3/expression/anger.png",
+        "sha256": "f62eee565d9076ea0a0f879b8a74e8a87a6fb205c91bddae442fcb797da956c2"
+      },
+      {
+        "state": {
+          "direction": "front",
+          "expression": "sad",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f1_3/expression/sad.png",
+        "sha256": "b84d4f0edac8bc59f0a5601178ba2c6feee2b5fcf2546b5e30fa653a282ac0a7"
+      },
+      {
+        "state": {
+          "direction": "front",
+          "expression": "smile",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f1_3/expression/smile.png",
+        "sha256": "4bf542810c33524308d1854ab0e7d817c1c22ad0891a2168c8b92a358a15063a"
+      },
+      {
+        "state": {
+          "direction": "front",
+          "expression": "shock",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f1_3/expression/shock.png",
+        "sha256": "9fefa4118c0b48ff23b5bc169349020a2ff20114c65d59db2908d27f9dd8900f"
+      },
+      {
+        "state": {
+          "direction": "front",
+          "expression": "hurt",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f1_3/expression/hurt.png",
+        "sha256": "fe29fc7de4cc1138587e16703a172f008a8ea1e1416c9e6dd9097c0cbf1298db"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f1_4": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f1_4/front.png",
+        "sha256": "8d2723a20d98d76cf23fb81daedb44ae675b2cbf8b3c56a1dbc93f9e7f23f35d"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f2_0": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f2_0/front.png",
+        "sha256": "705438c700864887908d1574227bcbc55b8a029f3ec881096d9ee881422e75c0"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f2_1": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f2_1/front.png",
+        "sha256": "62b02060d6a99062654559ff64945668f5b637229b1dcc23c4fe27a876b99fee"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f2_2": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f2_2/front.png",
+        "sha256": "6381a8411fe6a287c84e8e6607861de502565cf80c8c3c4eaf60dd7efecaf48f"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f2_3": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f2_3/front.png",
+        "sha256": "12a1cb52a3ce0d1bac0aa1ecb7467fe6a481fdc8030aa08a1fbe2e33f101833a"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f2_4": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f2_4/front.png",
+        "sha256": "d599faedbbb4b722df9c7717fbf761959d17f3463953aedd34b86e5998552121"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f3_0": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f3_0/front.png",
+        "sha256": "cee3a86d90656c9213e6126a688a5b29fa033945446d4241ed649b169c396e77"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f3_1": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f3_1/front.png",
+        "sha256": "ddf3d350be609d0b298fc22184a79b5823371af40b6439d89e45e590c1563210"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f3_2": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f3_2/front.png",
+        "sha256": "2e866235bfc9b39b69fea91b6ae2a33877a70659768a9b5795e6c99f1f50b2e3"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f3_3": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f3_3/front.png",
+        "sha256": "c2b879185d7b2f2e5153af1a2764078dc94137253ae0a3ae2347024f9da078ab"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f3_4": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f3_4/front.png",
+        "sha256": "4be65e097b814ac1f7610a1a916692826c19aa78602531ce8d2a056a8122376d"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f4_0": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f4_0/front.png",
+        "sha256": "c9a4bfab10e38490c91f0a1bac1fa15c1093f8dc1ecb58de490380adb0c7f93f"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f4_1": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f4_1/front.png",
+        "sha256": "9cc52e633585f9d75f016fa8493cb28105fd9fa5a75f6ec7c62ab4a27eef1c4f"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f4_2": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f4_2/front.png",
+        "sha256": "1714d6a77815a4ae6220ef92335066bb3cfd6e17ed2b09cfd2ae8b03957f9352"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f4_3": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f4_3/front.png",
+        "sha256": "83a950ab6e5b046d2799f1b2d0c02b711fc145a1df32f5726a31503f3ee3c506"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f4_4": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f4_4/front.png",
+        "sha256": "0811b0a0a82c4606fbd82205dfac53517e921a43a85e7779e3fc906b4f3e91bf"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f5_0": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f5_0/front.png",
+        "sha256": "50b7d3f5e8a3433d1d315731c1a54de060618334ffe542f7344902f4a2015ac0"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f5_1": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f5_1/front.png",
+        "sha256": "2c7cfe37ce15cb6be472fc4e55e465b3f0a330b9c22b30ae9cd86602c2b820bd"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f5_2": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f5_2/front.png",
+        "sha256": "6f20098f45fcddfc5dc4a559e0eba60b79c3f97b014820eb6b4f30cd07495422"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f5_3": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f5_3/front.png",
+        "sha256": "362926d9006913f5baa87426034bb555f812c9084c73dd5546d013a10b3dabcd"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f5_4": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f5_4/front.png",
+        "sha256": "ae564e6fecbe92497ff70b731db336d65c90d46273720bfb310fd3d76deec6ed"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f6_0": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f6_0/front.png",
+        "sha256": "3f9c3bffb965e2c4139b739d7d98878a04f3c7204ac09c4a2705ca4e977687d4"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f6_1": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f6_1/front.png",
+        "sha256": "408b6ca27b98ee1a328c2158ebadd6d625a9286ce9479279dc0554f0acb091a4"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f6_2": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f6_2/front.png",
+        "sha256": "c5699ae8515090710572c57c80dc549894b1f7a4b87bbc715b5d73d0ca9999ae"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f6_3": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f6_3/front.png",
+        "sha256": "1fbfbb375b419e1286199664f6eb4c706ec8dd2e5f59463a2e93251d97e758f2"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f6_4": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f6_4/front.png",
+        "sha256": "f40121085be35fd25e031e9dcdc0f682e3f3ec41dec87f6ff1d473bcec714c46"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f7_0": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f7_0/front.png",
+        "sha256": "b125617a6e3f5f3a35acb34d2faeab5312f9a83fb782f3ba7c0861a5f09829b0"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f7_1": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f7_1/front.png",
+        "sha256": "3b52e1d8e88a9105a4c6e39576d2ed1fadfea46b883db0a1710b154126887d48"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f7_2": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f7_2/front.png",
+        "sha256": "2a31ecef107ec77c5131b15c4d83a8ca982e6fac172da8454e27e25bf0069820"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f7_3": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f7_3/front.png",
+        "sha256": "d605564b1fa4f16e13df817a08398f137cb0fc08c137219d267cb7f0f890ea2d"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f7_4": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f7_4/front.png",
+        "sha256": "b4436af89f75ae2270c13b6ee4dbc2d90a80dcb955e08d30dc468c1f88d2d464"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f8_0": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f8_0/front.png",
+        "sha256": "75284e009a1e9c80ec02554620dac9344124df080a333ef1564c05db218eea74"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f8_1": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f8_1/front.png",
+        "sha256": "54ee94b7504b828cbf2ce7adc4d84c662b5e98f00650748020a23d3f5aaaf194"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f8_2": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f8_2/front.png",
+        "sha256": "1539899a974eb2d853d86b2c7f9dd7d4c531107f06f61e14bcb84d6ac0c4337a"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f8_3": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f8_3/front.png",
+        "sha256": "a130b289ee5415bc72dac4c791029dd9bbfa4f0087c2d1bd900a9108456e81c2"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f8_4": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f8_4/front.png",
+        "sha256": "b00ec50e18f647324d213bf26961c8cb7c3316db68dc54f3895a34e86ee013ca"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f9_0": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f9_0/front.png",
+        "sha256": "b140ac1eb8e7bc33039b26093923e88d6407d6f4d6d16ace3860fc5c086a7ab1"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f9_1": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f9_1/front.png",
+        "sha256": "a59d643860e0643291a9850aa1de1764440cdc27fe4e8110b87d1f30857313e2"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f9_2": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f9_2/front.png",
+        "sha256": "2636bf42ae7f95e293182b537e5757cd64e0604f4b45c5a3bf442b2a90a092cb"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f9_3": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f9_3/front.png",
+        "sha256": "80e36230552db17ec0c858572c19776dad3b7aab510ebfb740a5e8be34b4a623"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f9_4": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f9_4/front.png",
+        "sha256": "02c6642865ef603b78c2dca16d741141f9230786322b9912712933da3590d21a"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f10_0": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f10_0/front.png",
+        "sha256": "3c49f55ff9151216a87a7d65fe07d4161042b1abb0a8dec4d9b53d52c14c098e"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f10_1": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f10_1/front.png",
+        "sha256": "882b64f79ce937e1b103debce5fa5862ea34fcbc2d237bc84ad31a96313183da"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f10_2": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f10_2/front.png",
+        "sha256": "aeac92d52ab454db65424aa5b41759b8b1f6885275c63cfb0421235d224145df"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f10_3": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f10_3/front.png",
+        "sha256": "bad4004070863b46bc4a343fe4d697e37bc14e8b0773b45cdb2a27e9b00e1481"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f10_4": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f10_4/front.png",
+        "sha256": "d800a9e16a1191d82462a54c387baa15401ebb54203ecce7911f505ed92c4c7f"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f11_0": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f11_0/front.png",
+        "sha256": "8da7ff40e4353fd04f1afc6470f5c5ac27e3ebba917cc739679f65d8ec884dae"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f11_1": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f11_1/front.png",
+        "sha256": "4209838f6b974a4d4ae70ecff93b808efffd101fa099dec077da6864a823f11c"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f11_2": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f11_2/front.png",
+        "sha256": "ccb03ee8665463304ca3bd5fcb3517a60256b0addce2a6d50e8635fb639ed587"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f11_3": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f11_3/front.png",
+        "sha256": "749a0268fdf3c39cffd0ad59a7675d8970278419467e8bf8c81e600504dc364d"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  },
+  "f11_4": {
+    "actualPngFiles": [
+      {
+        "state": {
+          "direction": "front",
+          "expression": "neutral",
+          "pose": "normal",
+          "mouth": "closed",
+          "eye": "normal"
+        },
+        "path": "portraits/f11_4/front.png",
+        "sha256": "d246b0a18476d288374b190ad32f724e433ec815034f8325afa3dc4d7462415a"
+      }
+    ],
+    "allRequestedStatesAvailable": false
+  }
+}

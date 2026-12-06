@@ -27,4 +27,25 @@ class DistConsistency(unittest.TestCase):
             self.assertEqual(json.loads(z.read('apps/chaoshead/app.json'))['version'], version)
         self.assertIn(version, (ROOT / 'README.md').read_text(), 'README does not state the firmware version')
 
+
+class StoryDistConsistency(unittest.TestCase):
+    def test_story_browser_and_sd_payloads_match_real_manifest(self):
+        manifest=json.loads((ROOT/'story/portrait_manifest.json').read_text())
+        with zipfile.ZipFile(DIST/'chaoshead-browser-game.zip') as web,zipfile.ZipFile(DIST/'chaoshead-cores3-sd.zip') as sd:
+            for name in ('index.html','bundle.js','dialogue_ui.js','portrait_manifest.json'):
+                self.assertEqual(web.read('story/'+name),(ROOT/'story'/name).read_bytes())
+            for record in manifest['records']:
+                if record['format']=='rgb565le':
+                    raw=sd.read('ChaosHead/story/'+record['path'])
+                else:
+                    raw=web.read('story/'+record['path'])
+                self.assertEqual(sha(raw),record['sha256'])
+    def test_distribution_checksums_and_incomplete_flag(self):
+        manifest=json.loads((DIST/'story-distribution.json').read_text())
+        self.assertFalse(manifest['productionComplete'])
+        for name,record in manifest['files'].items():
+            raw=(DIST/name).read_bytes()
+            self.assertEqual(len(raw),record['bytes'])
+            self.assertEqual(sha(raw),record['sha256'])
+
 if __name__ == '__main__': unittest.main()

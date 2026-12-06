@@ -1,6 +1,6 @@
 # CHAOS HEAD
 
-A playable siege prototype for the browser and M5Stack CoreS3 (firmware **v0.2.0**). Both versions use the same C++ combat and progression kernel. **CoreS3 builds use Arduino-ESP32 3.3.13**, pinned to pioarduino platform `55.03.313`, M5Unified `0.3.1` and M5GFX `0.3.1`.
+A playable siege prototype for the browser and M5Stack CoreS3 (firmware **v0.3.0-dev.1**). Both versions use the same C++ combat and progression kernel. **CoreS3 builds use Arduino-ESP32 3.3.13**, pinned to pioarduino platform `55.03.313`, M5Unified `0.3.1` and M5GFX `0.3.1`.
 
 ## Play in a browser
 
@@ -69,3 +69,7 @@ Legacy `stage`, `credits` and `up` NVS keys remain untouched. Migration preserve
 **Not yet tested on hardware:** a 30-minute soak, NVS power-loss behaviour, SD removal/corruption at runtime, speaker quality with BGM and effects together, and human playtesting of touch/IMU feel. The firmware SETUP screen and battle `D` overlay expose FPS, frame/work time, load time, PSRAM free space, cache usage, blocked image-read attempts and audio queue gaps. Browser timings are never device performance evidence. All 100 stages are structurally checked. Campaign balance is measured by the native simulator below (autopilot player, fixed seeds); it has not been playtested by humans on the browser or the device.
 
 See [runtime/README.md](runtime/README.md) for formats and reproduction commands, and [evidence/](evidence/) for review evidence.
+
+## ASHEN HORIZON — work in progress
+
+[Story Lab](story/index.html) has 65 actual base portraits and profiles. Chapters one through four (stages 1–40) and the opening are individually authored; 60 stages remain templated drafts. The browser and both CoreS3 builds share the C++ dialogue state machine and separate CRC story save. Actual portrait animation layers, event CG, remaining scripts and story hardware validation are incomplete. [Progress and evidence](story/README.md). Adding a chapter: drop `story/chapterNN.json` (+ art) and run `python3 story/build_all.py`; the browser game plays story for every fully authored chapter and runs later stages as plain battles ([pipeline](docs/STORY_PIPELINE.md)). PR #2 stays draft; development CI is not production acceptance.

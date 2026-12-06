@@ -1,0 +1,1639 @@
+{
+  "version": 1,
+  "complete": true,
+  "actualScenes": 48,
+  "records": [
+    {
+      "id": 0,
+      "path": "cg/000.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 157295,
+      "sha256": "eecb5a5257b981dbc8c110582d5c4208791757b114673b34fa72273d3d4641b9",
+      "crc32": 329637551,
+      "source": "art/cg/opening.png",
+      "sourceRect": [
+        0,
+        0,
+        483,
+        543
+      ]
+    },
+    {
+      "id": 0,
+      "path": "cg/000.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "c69a6f97f4a01f8aa0fa5f0455386210a06e079703d283af44797261debbc000",
+      "crc32": 1381542243,
+      "source": "art/cg/opening.png",
+      "sourceRect": [
+        0,
+        0,
+        483,
+        543
+      ]
+    },
+    {
+      "id": 1,
+      "path": "cg/001.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 149360,
+      "sha256": "6feb64606569475485be548469df9ddf467705e32e52e12396d4c163ef2c57fb",
+      "crc32": 2634924564,
+      "source": "art/cg/opening.png",
+      "sourceRect": [
+        483,
+        0,
+        965,
+        543
+      ]
+    },
+    {
+      "id": 1,
+      "path": "cg/001.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "bec6a3a4851da100ea21a6b4055c1aac5c15c8cdbfb677d0ec522797529789e2",
+      "crc32": 3752279634,
+      "source": "art/cg/opening.png",
+      "sourceRect": [
+        483,
+        0,
+        965,
+        543
+      ]
+    },
+    {
+      "id": 2,
+      "path": "cg/002.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 149951,
+      "sha256": "60be315df12cd4ec571485526902155342c455bd306cdd7695b41769d5e4e539",
+      "crc32": 2415808404,
+      "source": "art/cg/opening.png",
+      "sourceRect": [
+        965,
+        0,
+        1448,
+        543
+      ]
+    },
+    {
+      "id": 2,
+      "path": "cg/002.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "6a8d9e9f04d8615cf348beaced4d793e2add4b4fcb026892dc66e542992b3087",
+      "crc32": 943174030,
+      "source": "art/cg/opening.png",
+      "sourceRect": [
+        965,
+        0,
+        1448,
+        543
+      ]
+    },
+    {
+      "id": 3,
+      "path": "cg/003.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 152062,
+      "sha256": "76443886b6b4e7cb61626d5171593e733b76053850d67e73c77d7452450a4383",
+      "crc32": 1305225945,
+      "source": "art/cg/opening.png",
+      "sourceRect": [
+        0,
+        543,
+        483,
+        1086
+      ]
+    },
+    {
+      "id": 3,
+      "path": "cg/003.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "83a665efbfd096b37a488038fd2d91c74c9d048ae08edfff3c90084c243bda52",
+      "crc32": 727350500,
+      "source": "art/cg/opening.png",
+      "sourceRect": [
+        0,
+        543,
+        483,
+        1086
+      ]
+    },
+    {
+      "id": 4,
+      "path": "cg/004.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 158139,
+      "sha256": "252b550bcc0872f6d72bb2c2cf278d966d4dae99d651661863595fa48d9e251b",
+      "crc32": 1646958059,
+      "source": "art/cg/opening.png",
+      "sourceRect": [
+        483,
+        543,
+        965,
+        1086
+      ]
+    },
+    {
+      "id": 4,
+      "path": "cg/004.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "9729566c357ebcf5979304143bcf3a041a88782c2fc6f318a12851f0cba34a2d",
+      "crc32": 2703403050,
+      "source": "art/cg/opening.png",
+      "sourceRect": [
+        483,
+        543,
+        965,
+        1086
+      ]
+    },
+    {
+      "id": 5,
+      "path": "cg/005.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 154435,
+      "sha256": "ae811dde68031c8bb7faa51ad7e2858f7a01731a08be41f4750155fb543e94ff",
+      "crc32": 1518306163,
+      "source": "art/cg/opening.png",
+      "sourceRect": [
+        965,
+        543,
+        1448,
+        1086
+      ]
+    },
+    {
+      "id": 5,
+      "path": "cg/005.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "3c91b7a06162d2f0cae23e780e7a9a771ec450b5b08a94384ffaddd68ed7543e",
+      "crc32": 1174721365,
+      "source": "art/cg/opening.png",
+      "sourceRect": [
+        965,
+        543,
+        1448,
+        1086
+      ]
+    },
+    {
+      "id": 6,
+      "path": "cg/006.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 165771,
+      "sha256": "6b0e6a9101af56b64f2d3ccc241333a9b69d87a3712efaf28183a04a9772d25f",
+      "crc32": 1753461141,
+      "source": "art/cg/border.png",
+      "sourceRect": [
+        0,
+        0,
+        483,
+        543
+      ]
+    },
+    {
+      "id": 6,
+      "path": "cg/006.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "96aca745001a298b4c822feba593754398ee6530cd12872447d2fc47dca47673",
+      "crc32": 875688890,
+      "source": "art/cg/border.png",
+      "sourceRect": [
+        0,
+        0,
+        483,
+        543
+      ]
+    },
+    {
+      "id": 7,
+      "path": "cg/007.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 158631,
+      "sha256": "2c8d28cee0c1db80be4ddf02c708a827f24f33e403610f00cb9da19be9ea0d43",
+      "crc32": 2510542245,
+      "source": "art/cg/border.png",
+      "sourceRect": [
+        483,
+        0,
+        965,
+        543
+      ]
+    },
+    {
+      "id": 7,
+      "path": "cg/007.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "160ca1b829fafb3e1b776e08e67f10697e4b2d6f5c80168e6d20268f8221a344",
+      "crc32": 3100887452,
+      "source": "art/cg/border.png",
+      "sourceRect": [
+        483,
+        0,
+        965,
+        543
+      ]
+    },
+    {
+      "id": 8,
+      "path": "cg/008.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 164863,
+      "sha256": "3736caad182a1370d93bd8be37cd769eb45b657cdfb3bfba66ff4b019b01c7e7",
+      "crc32": 2685107868,
+      "source": "art/cg/border.png",
+      "sourceRect": [
+        965,
+        0,
+        1448,
+        543
+      ]
+    },
+    {
+      "id": 8,
+      "path": "cg/008.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "a5e74f541e05f80604d57cc1d676f2dc831155ae6ba8cb93c09ee86c539705fb",
+      "crc32": 2048984145,
+      "source": "art/cg/border.png",
+      "sourceRect": [
+        965,
+        0,
+        1448,
+        543
+      ]
+    },
+    {
+      "id": 9,
+      "path": "cg/009.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 164086,
+      "sha256": "9cb79403a46127571bab30a6448a3690af33d94d97beb42c8f1daa337d299e16",
+      "crc32": 989613545,
+      "source": "art/cg/border.png",
+      "sourceRect": [
+        0,
+        543,
+        483,
+        1086
+      ]
+    },
+    {
+      "id": 9,
+      "path": "cg/009.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "3cf44236496db6e96e4b6007a395c29696e2540aae8435e787ed353c9fadcd8b",
+      "crc32": 1465268078,
+      "source": "art/cg/border.png",
+      "sourceRect": [
+        0,
+        543,
+        483,
+        1086
+      ]
+    },
+    {
+      "id": 10,
+      "path": "cg/010.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 147962,
+      "sha256": "0c989f8e548c571e346f35e46631a6336b2f7c11477b59d9498930948bdf56b8",
+      "crc32": 3632236120,
+      "source": "art/cg/border.png",
+      "sourceRect": [
+        483,
+        543,
+        965,
+        1086
+      ]
+    },
+    {
+      "id": 10,
+      "path": "cg/010.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "584a9b62b90c30406f886b77e7a3404f3cdc777782238bcf1870ba9281bcd34f",
+      "crc32": 1552596665,
+      "source": "art/cg/border.png",
+      "sourceRect": [
+        483,
+        543,
+        965,
+        1086
+      ]
+    },
+    {
+      "id": 11,
+      "path": "cg/011.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 176534,
+      "sha256": "b8ac1b53dcc737a6872d4f618c17089efcd9afdb7b3a4dcc7657d656ce77ed4e",
+      "crc32": 3047780615,
+      "source": "art/cg/border.png",
+      "sourceRect": [
+        965,
+        543,
+        1448,
+        1086
+      ]
+    },
+    {
+      "id": 11,
+      "path": "cg/011.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "774dd015efc8a3ba34f1b92356ab2f5be539563114f1bf386af0ce4c5a729d5b",
+      "crc32": 116906083,
+      "source": "art/cg/border.png",
+      "sourceRect": [
+        965,
+        543,
+        1448,
+        1086
+      ]
+    },
+    {
+      "id": 12,
+      "path": "cg/012.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 176236,
+      "sha256": "17a0e1e8a66e727c74e9d9dc163735b91b2421b0698b0e639502072dd7662398",
+      "crc32": 2210176895,
+      "source": "art/cg/verdant.png",
+      "sourceRect": [
+        0,
+        0,
+        483,
+        543
+      ]
+    },
+    {
+      "id": 12,
+      "path": "cg/012.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "d9630ae793844d84ab935eb0e09a7c9e39712777ce77ec7510c08486db07d8b3",
+      "crc32": 141883444,
+      "source": "art/cg/verdant.png",
+      "sourceRect": [
+        0,
+        0,
+        483,
+        543
+      ]
+    },
+    {
+      "id": 13,
+      "path": "cg/013.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 170748,
+      "sha256": "91ed670ac56db4426c6474c995bf0b7b26c10d925eda83301c3fc009ee66aced",
+      "crc32": 3702185135,
+      "source": "art/cg/verdant.png",
+      "sourceRect": [
+        483,
+        0,
+        965,
+        543
+      ]
+    },
+    {
+      "id": 13,
+      "path": "cg/013.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "6b00cf3f4553c75f54a577d3ac5f774c56bef115f6ee32878d6fe2fe006d48fd",
+      "crc32": 3053855000,
+      "source": "art/cg/verdant.png",
+      "sourceRect": [
+        483,
+        0,
+        965,
+        543
+      ]
+    },
+    {
+      "id": 14,
+      "path": "cg/014.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 156487,
+      "sha256": "99e414492fd4ac0b44ec10f938874d2800ac2b21a81b2a4e2cbae947560c3673",
+      "crc32": 3231903573,
+      "source": "art/cg/verdant.png",
+      "sourceRect": [
+        965,
+        0,
+        1448,
+        543
+      ]
+    },
+    {
+      "id": 14,
+      "path": "cg/014.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "be24b49cf3df2902c3e0390269b27cb4d81379bc4f462f5511eb789a02ac5aa2",
+      "crc32": 3469584675,
+      "source": "art/cg/verdant.png",
+      "sourceRect": [
+        965,
+        0,
+        1448,
+        543
+      ]
+    },
+    {
+      "id": 15,
+      "path": "cg/015.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 171608,
+      "sha256": "9d14412a246882927c1cc02e66ec0c301d96a7df39e07f3f4d9a7bc49b37098f",
+      "crc32": 617535334,
+      "source": "art/cg/verdant.png",
+      "sourceRect": [
+        0,
+        543,
+        483,
+        1086
+      ]
+    },
+    {
+      "id": 15,
+      "path": "cg/015.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "b4a162a44e442a5cfa9dace7648798379af7dec62ea04528f72b9571a8840ee2",
+      "crc32": 3681627237,
+      "source": "art/cg/verdant.png",
+      "sourceRect": [
+        0,
+        543,
+        483,
+        1086
+      ]
+    },
+    {
+      "id": 16,
+      "path": "cg/016.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 157694,
+      "sha256": "05a0cfd578cafb2864cd93d41f2da554a9c4c03a0d8e6a89000762546a3fc7ff",
+      "crc32": 3992579484,
+      "source": "art/cg/verdant.png",
+      "sourceRect": [
+        483,
+        543,
+        965,
+        1086
+      ]
+    },
+    {
+      "id": 16,
+      "path": "cg/016.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "b8c9b77e9f5240e08f0d57eb3c488ffdd68bcd08223995789d8ea10bfee3ede7",
+      "crc32": 966112286,
+      "source": "art/cg/verdant.png",
+      "sourceRect": [
+        483,
+        543,
+        965,
+        1086
+      ]
+    },
+    {
+      "id": 17,
+      "path": "cg/017.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 160881,
+      "sha256": "a5a47b9ea8fa0b19afd50fa63afc59447abbe0e34417c07a10f4f8c1dc3a8925",
+      "crc32": 4066740438,
+      "source": "art/cg/verdant.png",
+      "sourceRect": [
+        965,
+        543,
+        1448,
+        1086
+      ]
+    },
+    {
+      "id": 17,
+      "path": "cg/017.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "a9abc9bdfbe496f10af13fd2097d4ad3ac4563443d663911aeab02565faa681d",
+      "crc32": 3134901566,
+      "source": "art/cg/verdant.png",
+      "sourceRect": [
+        965,
+        543,
+        1448,
+        1086
+      ]
+    },
+    {
+      "id": 18,
+      "path": "cg/018.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 172882,
+      "sha256": "88736c2c55fddf52fd537f29208c82f2e2a57c4fe37673099a52433a50038b7f",
+      "crc32": 4047483889,
+      "source": "art/cg/prism.png",
+      "sourceRect": [
+        0,
+        0,
+        483,
+        543
+      ]
+    },
+    {
+      "id": 18,
+      "path": "cg/018.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "c8ab08f7e104a9962e22987ebaf9aeb1ac13745f6c70a0d30a4f5050d8bb7c37",
+      "crc32": 555695532,
+      "source": "art/cg/prism.png",
+      "sourceRect": [
+        0,
+        0,
+        483,
+        543
+      ]
+    },
+    {
+      "id": 19,
+      "path": "cg/019.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 146080,
+      "sha256": "c2a244323944d7c4b23b69b6e3e29894e047cac94285b7af110538ab328d9166",
+      "crc32": 2948470322,
+      "source": "art/cg/prism.png",
+      "sourceRect": [
+        483,
+        0,
+        965,
+        543
+      ]
+    },
+    {
+      "id": 19,
+      "path": "cg/019.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "c293b045545cac6fe73b1e269fe829fc159bd3981ee7e6b05c2d063a6f1df47e",
+      "crc32": 645264262,
+      "source": "art/cg/prism.png",
+      "sourceRect": [
+        483,
+        0,
+        965,
+        543
+      ]
+    },
+    {
+      "id": 20,
+      "path": "cg/020.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 149391,
+      "sha256": "2ce49ecec2d1b638adad441eabd6b38b7ee184d0fe3caaa346d148cc75f6ff36",
+      "crc32": 3729164880,
+      "source": "art/cg/prism.png",
+      "sourceRect": [
+        965,
+        0,
+        1448,
+        543
+      ]
+    },
+    {
+      "id": 20,
+      "path": "cg/020.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "a69d52fab6ab0514f94abedfc15a5e75b7d9f2ae16cc948893d2154095dceb48",
+      "crc32": 3338660482,
+      "source": "art/cg/prism.png",
+      "sourceRect": [
+        965,
+        0,
+        1448,
+        543
+      ]
+    },
+    {
+      "id": 21,
+      "path": "cg/021.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 157561,
+      "sha256": "ed6b3106169625389089ab61a89ff951dd67c729fe7ec1b711ee70a903adcd14",
+      "crc32": 1898173159,
+      "source": "art/cg/prism.png",
+      "sourceRect": [
+        0,
+        543,
+        483,
+        1086
+      ]
+    },
+    {
+      "id": 21,
+      "path": "cg/021.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "0e0bada66f0839ad390f9d8a540c2c6cd4b8e93c458d6785cabd2560157a5b89",
+      "crc32": 3824323251,
+      "source": "art/cg/prism.png",
+      "sourceRect": [
+        0,
+        543,
+        483,
+        1086
+      ]
+    },
+    {
+      "id": 22,
+      "path": "cg/022.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 138517,
+      "sha256": "fcb646dab4a4157a65e6df9408acc755bf6611b62a7c6ef1d6368d307ef1f8e4",
+      "crc32": 3527785409,
+      "source": "art/cg/prism.png",
+      "sourceRect": [
+        483,
+        543,
+        965,
+        1086
+      ]
+    },
+    {
+      "id": 22,
+      "path": "cg/022.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "35ad034b44533e7ea7c6469695389b9da7e4477cc2fa00a02bc2ea6bb3739017",
+      "crc32": 3157090964,
+      "source": "art/cg/prism.png",
+      "sourceRect": [
+        483,
+        543,
+        965,
+        1086
+      ]
+    },
+    {
+      "id": 23,
+      "path": "cg/023.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 162531,
+      "sha256": "0f393fde80ac67b159cbfe788600310602f62604804439f6726953dcf61131c6",
+      "crc32": 2636652298,
+      "source": "art/cg/prism.png",
+      "sourceRect": [
+        965,
+        543,
+        1448,
+        1086
+      ]
+    },
+    {
+      "id": 23,
+      "path": "cg/023.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "b0167d8b43a5448aae5c14801378592bba0e20a7db53685d2deb63f8f6ef9b73",
+      "crc32": 3986260370,
+      "source": "art/cg/prism.png",
+      "sourceRect": [
+        965,
+        543,
+        1448,
+        1086
+      ]
+    },
+    {
+      "id": 24,
+      "path": "cg/024.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 168267,
+      "sha256": "86cfc7e0e4bd0dc7637c09091d243e484d0339ce570785cb04e75ef0a6bf898f",
+      "crc32": 1873346922,
+      "source": "art/cg/orbit.png",
+      "sourceRect": [
+        0,
+        0,
+        483,
+        543
+      ]
+    },
+    {
+      "id": 24,
+      "path": "cg/024.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "288a1fa056417aae2793ff11e39655f720792f846dd9daf4bb6ae3d3abd24494",
+      "crc32": 3386233730,
+      "source": "art/cg/orbit.png",
+      "sourceRect": [
+        0,
+        0,
+        483,
+        543
+      ]
+    },
+    {
+      "id": 25,
+      "path": "cg/025.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 152402,
+      "sha256": "75f0d4e77b13f6757d861d8ae7d401579872ccc8e710744858a1e2e37ccaa025",
+      "crc32": 380995470,
+      "source": "art/cg/orbit.png",
+      "sourceRect": [
+        483,
+        0,
+        965,
+        543
+      ]
+    },
+    {
+      "id": 25,
+      "path": "cg/025.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "7562a326e660fd646023d21467aefec58b3a4ad7888a1b9e4d20995f96ddd40c",
+      "crc32": 660035525,
+      "source": "art/cg/orbit.png",
+      "sourceRect": [
+        483,
+        0,
+        965,
+        543
+      ]
+    },
+    {
+      "id": 26,
+      "path": "cg/026.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 138565,
+      "sha256": "f1e8718015eed03a54c621cd50d73874627460308d20277e0a9364c4c1db8471",
+      "crc32": 2183809489,
+      "source": "art/cg/orbit.png",
+      "sourceRect": [
+        965,
+        0,
+        1448,
+        543
+      ]
+    },
+    {
+      "id": 26,
+      "path": "cg/026.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "1d5e2e895b54030ee1df1bd84c64332cb56d41c5dce2c44bec4f3575116fc963",
+      "crc32": 611008089,
+      "source": "art/cg/orbit.png",
+      "sourceRect": [
+        965,
+        0,
+        1448,
+        543
+      ]
+    },
+    {
+      "id": 27,
+      "path": "cg/027.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 149427,
+      "sha256": "181a8e8b7fa1420a0cb4f1676da07c9128ce39ab758930c95d4d472f55168318",
+      "crc32": 2617510458,
+      "source": "art/cg/orbit.png",
+      "sourceRect": [
+        0,
+        543,
+        483,
+        1086
+      ]
+    },
+    {
+      "id": 27,
+      "path": "cg/027.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "32bcb5d5a507cee4fb32b2d69a88099942f993f197ddec736b3ab1d25d7184e7",
+      "crc32": 3725365187,
+      "source": "art/cg/orbit.png",
+      "sourceRect": [
+        0,
+        543,
+        483,
+        1086
+      ]
+    },
+    {
+      "id": 28,
+      "path": "cg/028.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 152466,
+      "sha256": "a99428310d6995bcb83c30fb2900b1b8cbb7e91022a9bed30e85be690983c767",
+      "crc32": 2783975319,
+      "source": "art/cg/orbit.png",
+      "sourceRect": [
+        483,
+        543,
+        965,
+        1086
+      ]
+    },
+    {
+      "id": 28,
+      "path": "cg/028.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "040794ef639873627828bedf56a43f4daf883eb121ea9ef6fe368040e81a355a",
+      "crc32": 1785838740,
+      "source": "art/cg/orbit.png",
+      "sourceRect": [
+        483,
+        543,
+        965,
+        1086
+      ]
+    },
+    {
+      "id": 29,
+      "path": "cg/029.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 140711,
+      "sha256": "2809e5c811dcef898ad97839c98d6f58105d60664fafff2a92f8fcb8854932ea",
+      "crc32": 3505616152,
+      "source": "art/cg/orbit.png",
+      "sourceRect": [
+        965,
+        543,
+        1448,
+        1086
+      ]
+    },
+    {
+      "id": 29,
+      "path": "cg/029.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "5182b47385a642aaf3476879e451fa964273f576401c9f51f2892c8da0d1d114",
+      "crc32": 2631531879,
+      "source": "art/cg/orbit.png",
+      "sourceRect": [
+        965,
+        543,
+        1448,
+        1086
+      ]
+    },
+    {
+      "id": 30,
+      "path": "cg/030.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 166320,
+      "sha256": "ba560c85b72ef92e2045bd26c24637e3319013cfd9f982120c6fab774ae4e9e1",
+      "crc32": 2179585699,
+      "source": "art/cg/betrayal.png",
+      "sourceRect": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    {
+      "id": 30,
+      "path": "cg/030.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "fd96a78569f59bd37aec335d92e5716929463bf78f1c24bc873e716a7a09098c",
+      "crc32": 1297006976,
+      "source": "art/cg/betrayal.png",
+      "sourceRect": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    {
+      "id": 31,
+      "path": "cg/031.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 143362,
+      "sha256": "4937a23ce5b65c5dab53c2ef11d713db9abece04df0fc98e1cf0e361fd6a71be",
+      "crc32": 2848200740,
+      "source": "art/cg/betrayal.png",
+      "sourceRect": [
+        512,
+        0,
+        1024,
+        512
+      ]
+    },
+    {
+      "id": 31,
+      "path": "cg/031.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "ab8a0900b3a4a01cedfb4861f6711650a9451869f0d50ceb666c8e2b00a8699e",
+      "crc32": 1820873167,
+      "source": "art/cg/betrayal.png",
+      "sourceRect": [
+        512,
+        0,
+        1024,
+        512
+      ]
+    },
+    {
+      "id": 32,
+      "path": "cg/032.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 140812,
+      "sha256": "aedcfb2eae2026f0a530c1bef1269c56fda69ab84ae29326e07e81c8ac965840",
+      "crc32": 1645243230,
+      "source": "art/cg/betrayal.png",
+      "sourceRect": [
+        1024,
+        0,
+        1536,
+        512
+      ]
+    },
+    {
+      "id": 32,
+      "path": "cg/032.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "1980dff0a4e88ddbb82cf7e27ddae9124ebf5d5242b8f1e94d7deb4b45c2519a",
+      "crc32": 60716763,
+      "source": "art/cg/betrayal.png",
+      "sourceRect": [
+        1024,
+        0,
+        1536,
+        512
+      ]
+    },
+    {
+      "id": 33,
+      "path": "cg/033.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 144024,
+      "sha256": "004cb3bb2e804ab4bf1477853a92027743b245773473baaf93e1a579dd2a9032",
+      "crc32": 3986597934,
+      "source": "art/cg/betrayal.png",
+      "sourceRect": [
+        0,
+        512,
+        512,
+        1024
+      ]
+    },
+    {
+      "id": 33,
+      "path": "cg/033.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "221839d5876292fe6551357e6d9ff1780bef2bc957d0fec4718c2a01a5060d3b",
+      "crc32": 2573703664,
+      "source": "art/cg/betrayal.png",
+      "sourceRect": [
+        0,
+        512,
+        512,
+        1024
+      ]
+    },
+    {
+      "id": 34,
+      "path": "cg/034.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 144357,
+      "sha256": "6351cbf56e6c5b3cc57ec64f5bf5291248a6f3c33a274f62a9832a65ef9ad68b",
+      "crc32": 623908033,
+      "source": "art/cg/betrayal.png",
+      "sourceRect": [
+        512,
+        512,
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": 34,
+      "path": "cg/034.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "748db9e8e5172905e8efdc3b1f22293ff9b20abbbfd6328e33753641ac722d84",
+      "crc32": 2254223726,
+      "source": "art/cg/betrayal.png",
+      "sourceRect": [
+        512,
+        512,
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": 35,
+      "path": "cg/035.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 143586,
+      "sha256": "851d3841bbfa58fa71fe596adfc0da4feaf8ee9050b5153654ee7f7ad9c7d432",
+      "crc32": 2552044618,
+      "source": "art/cg/betrayal.png",
+      "sourceRect": [
+        1024,
+        512,
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": 35,
+      "path": "cg/035.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "d62ab6f079e59d367da3b092c465badac3ccf76ce7c4cc79a9ceea7ef8b8ae7c",
+      "crc32": 1303314946,
+      "source": "art/cg/betrayal.png",
+      "sourceRect": [
+        1024,
+        512,
+        1536,
+        1024
+      ]
+    },
+    {
+      "id": 36,
+      "path": "cg/036.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 133859,
+      "sha256": "e720cc81999bdd4723357b976ad597fc4845c4297c1d43516426c0d292ae954c",
+      "crc32": 2803702089,
+      "source": "art/cg/revelation.png",
+      "sourceRect": [
+        0,
+        0,
+        483,
+        543
+      ]
+    },
+    {
+      "id": 36,
+      "path": "cg/036.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "55a2711c437f3a4293b4d139cb2ac3605952ce149ad122e9fec8184adcda47a8",
+      "crc32": 1990042315,
+      "source": "art/cg/revelation.png",
+      "sourceRect": [
+        0,
+        0,
+        483,
+        543
+      ]
+    },
+    {
+      "id": 37,
+      "path": "cg/037.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 161206,
+      "sha256": "62be7ffa069ffb919cb1b3e91110bc1ff2e1847c37940ac622b00900bff608e5",
+      "crc32": 163736721,
+      "source": "art/cg/revelation.png",
+      "sourceRect": [
+        483,
+        0,
+        965,
+        543
+      ]
+    },
+    {
+      "id": 37,
+      "path": "cg/037.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "dbab0b51efee6783715b11580dae09821e4cd558063fa1a754e423723793636a",
+      "crc32": 2721132985,
+      "source": "art/cg/revelation.png",
+      "sourceRect": [
+        483,
+        0,
+        965,
+        543
+      ]
+    },
+    {
+      "id": 38,
+      "path": "cg/038.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 118209,
+      "sha256": "53b53d5432212d5155ca4411ce03f860720ed3f1e5483f4490d0f14290f4bc47",
+      "crc32": 2762374684,
+      "source": "art/cg/revelation.png",
+      "sourceRect": [
+        965,
+        0,
+        1448,
+        543
+      ]
+    },
+    {
+      "id": 38,
+      "path": "cg/038.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "0d7472dc8c7c062f947b707b64b5ee811cfa45d02dc22b9ccb9d70599b8605db",
+      "crc32": 1355301881,
+      "source": "art/cg/revelation.png",
+      "sourceRect": [
+        965,
+        0,
+        1448,
+        543
+      ]
+    },
+    {
+      "id": 39,
+      "path": "cg/039.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 112099,
+      "sha256": "546e65bcdd96708f75094ea2f88f8d156bdc8b26b2826145035f7996e2e45433",
+      "crc32": 819070006,
+      "source": "art/cg/revelation.png",
+      "sourceRect": [
+        0,
+        543,
+        483,
+        1086
+      ]
+    },
+    {
+      "id": 39,
+      "path": "cg/039.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "3911c9f2a39520c6fe7c1d3c7634c4d646eaf82bc8fc2a08a4f72046055f74c6",
+      "crc32": 632250822,
+      "source": "art/cg/revelation.png",
+      "sourceRect": [
+        0,
+        543,
+        483,
+        1086
+      ]
+    },
+    {
+      "id": 40,
+      "path": "cg/040.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 134179,
+      "sha256": "a04df68d36207bdddb573edb3c16d6c8731d46765aaa9be75ab87146327108fc",
+      "crc32": 4166058547,
+      "source": "art/cg/revelation.png",
+      "sourceRect": [
+        483,
+        543,
+        965,
+        1086
+      ]
+    },
+    {
+      "id": 40,
+      "path": "cg/040.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "b97fea222710402f35701a0fa48f2b344d53395e8dfb54530e1dc6fd295d3881",
+      "crc32": 3849517259,
+      "source": "art/cg/revelation.png",
+      "sourceRect": [
+        483,
+        543,
+        965,
+        1086
+      ]
+    },
+    {
+      "id": 41,
+      "path": "cg/041.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 140547,
+      "sha256": "352692cd3089a0a79a219bda2616909677562f7c1de86d32e8b5dcf9d30566a6",
+      "crc32": 3062882280,
+      "source": "art/cg/revelation.png",
+      "sourceRect": [
+        965,
+        543,
+        1448,
+        1086
+      ]
+    },
+    {
+      "id": 41,
+      "path": "cg/041.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "7510898447b127e3305ccc567f13bc92bbcae4b95ff050f86c532b442636cb86",
+      "crc32": 1640636758,
+      "source": "art/cg/revelation.png",
+      "sourceRect": [
+        965,
+        543,
+        1448,
+        1086
+      ]
+    },
+    {
+      "id": 42,
+      "path": "cg/042.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 172155,
+      "sha256": "e70bc44884ef356be6f36f00b6523720b9869b0690beca2cd602fcf1c8943b2e",
+      "crc32": 558817669,
+      "source": "art/cg/horizon.png",
+      "sourceRect": [
+        0,
+        0,
+        483,
+        543
+      ]
+    },
+    {
+      "id": 42,
+      "path": "cg/042.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "4897e1341c554ba675298ebd545e5d0728c4b64a5429f1cca8d8ea9418890eff",
+      "crc32": 2620695379,
+      "source": "art/cg/horizon.png",
+      "sourceRect": [
+        0,
+        0,
+        483,
+        543
+      ]
+    },
+    {
+      "id": 43,
+      "path": "cg/043.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 152444,
+      "sha256": "ac439361343e0b9003b83f42089a628cefd60b86fdef394cc9ffd9f4b104faa8",
+      "crc32": 3659505575,
+      "source": "art/cg/horizon.png",
+      "sourceRect": [
+        483,
+        0,
+        965,
+        543
+      ]
+    },
+    {
+      "id": 43,
+      "path": "cg/043.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "d2839591d76ef80bbf56741183a103589af2fad2b7b5a31488f1bffc519efd9a",
+      "crc32": 988890542,
+      "source": "art/cg/horizon.png",
+      "sourceRect": [
+        483,
+        0,
+        965,
+        543
+      ]
+    },
+    {
+      "id": 44,
+      "path": "cg/044.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 157267,
+      "sha256": "814b2d922fe29c0a33943e3666a857cbfd605ffe4bbf62a8c5e2e97d8ff45395",
+      "crc32": 354220496,
+      "source": "art/cg/horizon.png",
+      "sourceRect": [
+        965,
+        0,
+        1448,
+        543
+      ]
+    },
+    {
+      "id": 44,
+      "path": "cg/044.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "7e2a9f184b47f19ff71a1497da5722b3b94109a4e9ba1f178c321f3811407335",
+      "crc32": 3950623021,
+      "source": "art/cg/horizon.png",
+      "sourceRect": [
+        965,
+        0,
+        1448,
+        543
+      ]
+    },
+    {
+      "id": 45,
+      "path": "cg/045.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 151330,
+      "sha256": "f3fba0be308281942f7695e4ecf45aa7bc68a4f93d6f56600a814d78787e469a",
+      "crc32": 3365494345,
+      "source": "art/cg/horizon.png",
+      "sourceRect": [
+        0,
+        543,
+        483,
+        1086
+      ]
+    },
+    {
+      "id": 45,
+      "path": "cg/045.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "6812c47e44ffdcff5fd3b47e557203b653c28a3462e4952f112e013a4230e81a",
+      "crc32": 1951774014,
+      "source": "art/cg/horizon.png",
+      "sourceRect": [
+        0,
+        543,
+        483,
+        1086
+      ]
+    },
+    {
+      "id": 46,
+      "path": "cg/046.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 155295,
+      "sha256": "ef193e4f33e7c02b5e20d967370d746542140848378edf15d58c824ee2024875",
+      "crc32": 4281669962,
+      "source": "art/cg/horizon.png",
+      "sourceRect": [
+        483,
+        543,
+        965,
+        1086
+      ]
+    },
+    {
+      "id": 46,
+      "path": "cg/046.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "15b9abe1cf846c9b94a0ca5a9c70bb8f237feff344c3dd54539393953101a8ff",
+      "crc32": 1615194375,
+      "source": "art/cg/horizon.png",
+      "sourceRect": [
+        483,
+        543,
+        965,
+        1086
+      ]
+    },
+    {
+      "id": 47,
+      "path": "cg/047.png",
+      "format": "rgb-png",
+      "width": 320,
+      "height": 240,
+      "bytes": 164244,
+      "sha256": "24564408c552c8a0da56e9640a16f6bebde0ac900eb20e3866c987f13195159f",
+      "crc32": 2890488124,
+      "source": "art/cg/horizon.png",
+      "sourceRect": [
+        965,
+        543,
+        1448,
+        1086
+      ]
+    },
+    {
+      "id": 47,
+      "path": "cg/047.rgb",
+      "format": "rgb565le",
+      "width": 320,
+      "height": 240,
+      "bytes": 153600,
+      "sha256": "5a100aa0d1c19340544d94d064d55b9e882b693cbf1f5031301917c590a4ef6f",
+      "crc32": 3594750165,
+      "source": "art/cg/horizon.png",
+      "sourceRect": [
+        965,
+        543,
+        1448,
+        1086
+      ]
+    }
+  ]
+}

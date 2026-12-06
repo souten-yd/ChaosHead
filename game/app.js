@@ -10,6 +10,22 @@ const ENVIRONMENTS=['city','desert','snow','volcano'],ENV_NAMES=['市街','砂�
 const abilityNames=['榴弾砲','防御シールド','全砲門斉射','荷電粒子砲','ブラックホール'],abilityCosts=[80,120,260,260,260],abilityLevels=[0,2,4,4,4],abilityKeys=['Q','W','E','R','T'],abilityCooldowns=[8000,20000,20000,20000,20000];
 const DEPLOY_ERRORS=['','作戦は終了しています。','このデッキ枠は使えません。','出撃準備中です。','エネルギーが足りません。','同時出撃の上限です。撃破されるか前進するまで待機。'];
 let core,memory,loaded=false,running=false,paused=false,training=false,selectedSlot=0,rosterPage=0,opsPage=0,camera=0,following=true,drag=null,accumulator=0,last=0,wonSaved=false,startCredits=0,noticeUntil=0,fxClock=0,shake=0,flash=0,flashColor='#fff',banner=null,baseFlash=-1e9,ended=-1,lastHp=[0,0],hurtAt=[-1e9,-1e9],uiClock=0;
+let storyUI=null,storyImportant=false;const STORY_KEY='chaoshead.story.v1';
+function storyStore(){try{const a=new Uint8Array(core.memory.buffer,core.storySaveAddress(),core.storySaveBytes());localStorage.setItem(STORY_KEY,btoa(String.fromCharCode(...a)))}catch(e){say('物語の閲覧履歴を保存できません。')}}
+function storyLoad(){try{const raw=localStorage.getItem(STORY_KEY);if(!raw)return;const a=Uint8Array.from(atob(raw),c=>c.charCodeAt(0));if(a.length!==core.storySaveBytes()){if(!localStorage.getItem(STORY_KEY+'.original'))localStorage.setItem(STORY_KEY+'.original',raw);return;}new Uint8Array(core.memory.buffer,core.storySaveAddress(),a.length).set(a);if(!core.storyRestore()&&!localStorage.getItem(STORY_KEY+'.original'))localStorage.setItem(STORY_KEY+'.original',raw)}catch(e){core.storyRestore()}}
+/* Story campaign: only released chapters (window.ChaosStoryRelease, built from story/chapterNN.json) play scenes. */
+const RELEASE=window.ChaosStoryRelease||{releasedThrough:0,releasedChapters:0,chapters:[]};
+const KANJI='〇一二三四五六七八九十';function chapterName(n){return '第'+(n<=10?KANJI[n]:n)+'章'}
+function storyChapter(stage){return RELEASE.chapters[Math.ceil(stage/10)-1]}
+function storyReleased(stage){return stage>=1&&stage<=RELEASE.releasedThrough}
+function storyOn(stage){return !!$('storyMode')?.checked&&storyReleased(stage)}
+function storyRow(stage){return window.ChaosStoryData?.campaign?.[stage-1]}
+function chapterCard(stage,ending,onDone){const chapter=storyChapter(stage);if(!chapter){onDone();return}let card=$('chapterCard');if(!card){card=element('dialog',{id:'chapterCard'});card.setAttribute('aria-label','章の表示');card.addEventListener('cancel',e=>e.preventDefault());document.body.append(card)}
+ const next=storyChapter(stage+1),closing=ending?(next&&next.status==='released'?`次は${chapterName(next.number)}「${next.name}」`:`${chapterName(chapter.number+1)}は制作中です。作戦 ${String(chapter.last+1).padStart(2,'0')} 以降は戦闘のみで遊べます。`):`${chapter.planet||''}　作戦 ${String(chapter.first).padStart(2,'0')}–${String(chapter.last).padStart(2,'0')}`;
+ card.className=ending?'end':'';card.replaceChildren(element('small',{textContent:ending?'CHAPTER COMPLETE':'CHAPTER '+chapter.number}),element('h2',{textContent:chapterName(chapter.number)+(ending?'　完':'')}),element('p',{textContent:ending?'「'+chapter.name+'」':chapter.name}),element('p',{textContent:closing}),element('p',{className:'small',textContent:'クリック／タップで続ける'}));
+ let done=false;const finish=()=>{if(done)return;done=true;clearTimeout(timer);card.close();onDone()};const timer=setTimeout(finish,ending?6000:3500);card.onclick=finish;card.onkeydown=e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();finish()}};card.showModal()}
+function storyPlay(trigger,onDone=()=>{}){if(training||!storyOn(Math.round(metrics[13]))){onDone();return;}const t=['before','start','important','boss','victory','defeat','after','retreat'].indexOf(trigger);storyUI.play((Math.round(metrics[13])-1)*8+t,{onDone})}
+
 const view={w:640,z:1},metrics=new Float32Array(27);
 const fighters=Array.from({length:64},()=>({used:0,px:0,seen:-1}));
 const particles=Array.from({length:160},()=>({life:0,max:1,x:0,y:0,vx:0,vy:0,gravity:0,color:'#fff',size:1}));
@@ -37,11 +53,18 @@ function pips(value,max){const p=element('span',{className:'pips'});for(let i=0;
 
 /* ------------------------------------------------------------------ hangar */
 function stageRow(id){return DATA.stages[id-1]}
+function updateStoryBrief(stage){const box=$('storyBrief'),chapter=storyChapter(stage),row=storyRow(stage),unlocked=setting(0),target=Math.min(unlocked,100),cont=$('continueStory');
+ box.hidden=!$('storyMode').checked||!chapter;cont.hidden=!$('storyMode').checked||!storyReleased(target)||!storyRow(target);
+ if(!cont.hidden)cont.textContent=`続きから 作戦${String(target).padStart(2,'0')}`;
+ if(box.hidden)return;
+ if(storyReleased(stage)&&row)box.replaceChildren(element('div',{className:'chapter',textContent:`${chapterName(chapter.number)}　${chapter.name}　／　${chapter.planet||''}`}),element('h3',{textContent:`作戦 ${String(stage).padStart(2,'0')}「${row.title}」`}),element('p',{textContent:row.objective}));
+ else box.replaceChildren(element('div',{className:'chapter',textContent:`${chapterName(chapter.number)}　${chapter.name}`}),element('p',{className:'note',textContent:`${chapterName(chapter.number)}は制作中です。この作戦はストーリーなしの戦闘として出撃します（${chapterName(RELEASE.releasedChapters)}・作戦 ${RELEASE.releasedThrough} までが物語つき）。`}))}
 function updateOperations(){const stage=$('stage'),unlocked=setting(0),chosen=+stage.value||1,first=opsPage*20+1;$('opsPage').textContent=`作戦 ${String(first).padStart(2,'0')}–${String(first+19).padStart(2,'0')} / 解放 ${unlocked}`;$('opsPrev').disabled=opsPage<=0;$('opsNext').disabled=opsPage>=4;
- $('ops').replaceChildren(...Array.from({length:20},(_,i)=>{const id=first+i,b=element('button',{textContent:String(id).padStart(2,'0'),title:`作戦 ${id}${id%5===0?' / BOSS':''}`});b.className=(id<=unlocked?'open ':'')+(id%5===0?'boss ':'')+(id<unlocked?'cleared ':'')+(id===chosen?'active':'');b.disabled=id>unlocked;b.onclick=()=>{stage.value=id;updateOperations()};return b}));
+ $('ops').replaceChildren(...Array.from({length:20},(_,i)=>{const id=first+i,b=element('button',{textContent:String(id).padStart(2,'0'),title:`作戦 ${id}${id%5===0?' / BOSS':''}`});b.className=(id<=unlocked?'open ':'')+(id%5===0?'boss ':'')+(id<unlocked?'cleared ':'')+(id===chosen?'active ':'')+(id%10===1&&storyReleased(id)?'chapter-start':'');if(storyReleased(id)&&storyRow(id))b.title+=` 「${storyRow(id).title}」`;b.disabled=id>unlocked;b.onclick=()=>{stage.value=id;updateOperations()};return b}));
+ updateStoryBrief(chosen);
  const row=stageRow(chosen),faction=DATA.factionKeys[row[5]];$('brief').replaceChildren(...[['作戦',`${String(chosen).padStart(2,'0')}${row[6]?' / 大型機あり':''}`],['戦域',ENV_NAMES[row[4]]],['敵勢力',factionNames.get(faction)||faction],['敵拠点',`${DATA.fortresses[row[2]].name} 改造${row[3]} / HP ${row[11]}`],['報酬',`CR ${row[12]}`]].flatMap(([k,v])=>[element('dt',{textContent:k}),element('dd',{textContent:v})]));
  const enemies=[...new Set(row[7].slice(0,row[1]))].map(k=>byKey.get(k)).filter(Boolean);$('lineup').replaceChildren(...enemies.map(u=>Object.assign(portrait(u,-1),{title:u.name})),...(row[6]&&byKey.get(row[8])?[Object.assign(portrait(byKey.get(row[8]),6),{className:'boss',title:'BOSS '+byKey.get(row[8]).name})]:[]))}
-function updateHangar(){const stage=$('stage'),unlocked=setting(0),previous=+stage.value||unlocked;stage.replaceChildren(...Array.from({length:100},(_,i)=>{const o=element('option',{value:i+1,textContent:`作戦 ${String(i+1).padStart(2,'0')}${(i+1)%5===0?' / BOSS':''}`});o.disabled=i+1>unlocked;return o}));stage.value=Math.min(previous,unlocked);opsPage=Math.floor((+stage.value-1)/20);updateOperations();
+function updateHangar(){const stage=$('stage'),unlocked=setting(0),previous=+stage.value||unlocked;stage.replaceChildren(...Array.from({length:100},(_,i)=>{const o=element('option',{value:i+1,textContent:`作戦 ${String(i+1).padStart(2,'0')}${(i+1)%5===0?' / BOSS':''}${$('storyMode').checked&&storyReleased(i+1)&&storyRow(i+1)?'　'+storyRow(i+1).title:''}`});o.disabled=i+1>unlocked;return o}));stage.value=Math.min(previous,unlocked);opsPage=Math.floor((+stage.value-1)/20);updateOperations();
  $('fortress').value=setting(2);$('technology').value=setting(10);$('credits').textContent='CR '+setting(1);const lv=setting(3);$('fortressInfo').replaceChildren(DATA.fortresses[setting(2)].name+' / 改造 ',pips(lv,4),` ${lv} / 4 — `+['榴弾砲のみ','装甲増設','防御シールド解放','戦略主砲・格納庫','全砲門斉射・荷電粒子砲・ブラックホール解放'][lv]);$('baseUpgrade').textContent=lv<4?`要塞改造 / CR ${100+lv*100}`:'最終改造済み';$('baseUpgrade').disabled=lv>=4||setting(1)<100+lv*100;
  $('research').replaceChildren(...['光晶','環星','翠脈'].map((name,i)=>{const v=setting(9,i),b=element('button',{},name+' ',pips(v,3),element('small',{textContent:v<3?'CR '+(120+v*100):'MAX'}));b.disabled=v>=3||setting(1)<120+v*100;b.onclick=()=>{if(core.buyUpgrade(4+i,0)){saveLocal();icons.clear();updateHangar();updateDeck();sound.playEffect('exchange')}};return b}));
  $('deckslots').replaceChildren(...Array.from({length:10},(_,i)=>{const u=byKey.get(setting(4,i)),b=element('button',{},element('em',{textContent:i===9?'0':String(i+1)}),portrait(u,setting(5,i),setting(6,i),setting(7,i),setting(8,i)),element('span',{textContent:`${i+1}. ${u.name}`}));b.classList.toggle('active',i===selectedSlot);b.onclick=()=>{selectedSlot=i;updateHangar();renderRoster()};return b}));
@@ -63,25 +86,95 @@ function setupUI(){DATA.fortresses.forEach((f,i)=>$('fortress').append(element('
  $('stage').onchange=()=>{opsPage=Math.floor((+$('stage').value-1)/20);updateOperations()};$('opsPrev').onclick=()=>{opsPage--;updateOperations()};$('opsNext').onclick=()=>{opsPage++;updateOperations()};
  $('fortress').onchange=()=>{core.chooseFortress(+$('fortress').value);saveLocal();icons.clear();updateHangar();updateDeck()};$('technology').onchange=()=>{core.chooseTech(+$('technology').value);saveLocal();icons.clear();updateHangar();updateDeck()};$('weapon').onchange=()=>{core.chooseWeapon(selectedSlot,+$('weapon').value);saveLocal();icons.clear();updateHangar();updateDeck()};$('baseUpgrade').onclick=()=>{if(core.buyUpgrade(0,0)){saveLocal();updateHangar();sound.playEffect('upgrade')}};
  $('faction').onchange=()=>{rosterPage=0;renderRoster()};$('previousRoster').onclick=()=>{rosterPage--;renderRoster()};$('nextRoster').onclick=()=>{rosterPage++;renderRoster()};$('rosterPanel').ontoggle=()=>{if($('rosterPanel').open)renderRoster()};
- $('start').onclick=()=>start(false);$('practice').onclick=()=>start(true);$('pause').onclick=togglePause;$('auto').onclick=()=>{if(running&&!paused){core.toggleAuto();refreshUI()}};$('boost').onclick=()=>{if(running&&!paused&&!core.boost())say('収入強化に必要なエネルギーが足りません。')};$('retreat').onclick=returnHangar;
+ $('storyMode').onchange=()=>updateHangar();$('continueStory').onclick=()=>{$('stage').value=Math.min(setting(0),100);updateOperations();start(false)};$('storyOpening').onclick=()=>storyUI.play(800,{replay:true});$('start').onclick=()=>start(false);$('practice').onclick=()=>start(true);$('pause').onclick=togglePause;$('auto').onclick=()=>{if(running&&!paused){core.toggleAuto();refreshUI()}};$('boost').onclick=()=>{if(running&&!paused&&!core.boost())say('収入強化に必要なエネルギーが足りません。')};$('retreat').onclick=returnHangar;
  const pan=d=>{following=false;camera=Math.max(0,Math.min(WORLD-view.w,camera+d));$('follow').classList.remove('active')};$('panLeft').onclick=()=>pan(-140);$('panRight').onclick=()=>pan(140);$('follow').onclick=()=>{following=!following;$('follow').classList.toggle('active',following)};
  $('sound').onclick=()=>{sound.muted=!sound.muted;$('sound').textContent=sound.muted?'音 OFF':'音 ON'};$('nextStage').onclick=()=>{const id=+metrics[13];$('result').close();$('stage').value=Math.min(setting(0),id+1);start(false)};$('backHangar').onclick=()=>{$('result').close();returnHangar()};
  $('abilities').replaceChildren(...abilityNames.map((name,i)=>{const b=element('button',{},abilityIcon(i),element('b',{textContent:name}),element('small',{textContent:`${abilityKeys[i]} / E${abilityCosts[i]}`}),element('span',{className:'cd'}));b.dataset.ability=i;b.onclick=()=>ability(i);return b}));
- window.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;const key=e.key.toLowerCase();if(key==='p'){togglePause();e.preventDefault()}if(running&&!paused&&/^\d$/.test(key)){deploy(key==='0'?9:+key-1);e.preventDefault()}const i=['q','w','e','r','t'].indexOf(key);if(i>=0&&running){ability(i);e.preventDefault()}if(key==='arrowleft')$('panLeft').click();if(key==='arrowright')$('panRight').click()});
+ window.addEventListener('keydown',e=>{if(storyUI?.busy||travelDialog?.open)return;if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;const key=e.key.toLowerCase();if(key==='p'){togglePause();e.preventDefault()}if(running&&!paused&&/^\d$/.test(key)){deploy(key==='0'?9:+key-1);e.preventDefault()}const i=['q','w','e','r','t'].indexOf(key);if(i>=0&&running){ability(i);e.preventDefault()}if(key==='arrowleft')$('panLeft').click();if(key==='arrowright')$('panRight').click()});
  const canvas=$('arena');canvas.onpointerdown=e=>{drag={x:e.clientX,camera};canvas.setPointerCapture(e.pointerId)};canvas.onpointermove=e=>{if(drag){following=false;$('follow').classList.remove('active');camera=Math.max(0,Math.min(WORLD-view.w,drag.camera-(e.clientX-drag.x)*view.w/canvas.clientWidth))}};canvas.onpointerup=()=>drag=null;canvas.onpointercancel=()=>drag=null;
  window.addEventListener('resize',resize);document.addEventListener('visibilitychange',()=>{if(document.hidden&&running&&!paused)togglePause()});resize();updateHangar();updateDeck();renderRoster();$('start').disabled=$('practice').disabled=false}
 /* Integer zoom: one sprite pixel is always a whole number of device pixels. */
 function resize(){const c=$('arena'),dpr=window.devicePixelRatio||1,pixels=Math.max(320,Math.round((c.parentElement.clientWidth||1000)*dpr));view.z=Math.max(1,Math.round(pixels/640));view.w=Math.ceil(pixels/view.z);c.width=view.w*view.z;c.height=VIEW_H*view.z;c.style.height=Math.round(VIEW_H*view.z/dpr)+'px';camera=Math.max(0,Math.min(WORLD-view.w,camera))}
 
+const TRAVEL_KEY='chaoshead.travel.v1';
+let travelDialog,travelUI,travelHead;
+function loadTravel(){
+ core.navInitialize();
+ try{
+  const raw=localStorage.getItem(TRAVEL_KEY);
+  if(!raw)return;
+  let valid=false;
+  try{
+   const bytes=Uint8Array.from(atob(raw),c=>c.charCodeAt(0));
+   if(bytes.length===core.navSaveBytes()){
+    new Uint8Array(core.memory.buffer,core.navSaveAddress(),bytes.length).set(bytes);
+    valid=!!core.navRestore();
+   }
+  }catch{}
+  if(!valid&&!localStorage.getItem(TRAVEL_KEY+'.original'))localStorage.setItem(TRAVEL_KEY+'.original',raw);
+ }catch{}
+}
+function storeTravel(){
+ try{
+  const bytes=new Uint8Array(core.memory.buffer,core.navSaveAddress(),core.navSaveBytes());
+  localStorage.setItem(TRAVEL_KEY,btoa(String.fromCharCode(...bytes)));
+ }catch{}
+}
+function setupTravel(){
+ const screen=element('canvas',{width:320,height:240});
+ const skip=element('button',{textContent:'到着まで省略',className:'primary'});
+ const cancel=element('button',{textContent:'中止'});
+ travelHead=element('div',{className:'travel-head'});
+ travelDialog=element('dialog',{id:'travelDialog'},travelHead,screen,element('div',{className:'row'},cancel,skip));
+ travelDialog.setAttribute('aria-label','作戦地点への航行');
+ document.body.append(travelDialog);
+ travelUI=new ChaosNavigationUI(core,window.ChaosStoryData,screen);
+ travelUI.drawBase=(g,x,t,type)=>R.drawFortress(g,'ally',setting(11,type),x,77,1,t,'move',0,type);
+ travelUI.baseName=type=>DATA.fortresses[type]?.name||'現地基地';
+ skip.onclick=()=>core.navSkip();
+ cancel.onclick=()=>{core.navCancel();travelDialog.close();};
+ travelDialog.addEventListener('cancel',()=>core.navCancel());
+}
+function tickTravel(delta){
+ if(!travelDialog?.open)return;
+ core.navTick(Math.round(delta));
+ travelUI.draw();
+ if(core.navMetric(14)){
+  const target=core.navMetric(4);
+  const base=core.navMetric(10),changed=base!==setting(2);
+  core.chooseFortress(base);
+  storeTravel();
+  if(changed)say(`現地基地《${DATA.fortresses[base].name}》に搭乗しました。`,5000);
+  saveLocal();
+  travelDialog.close();
+  start(false,target);
+ }
+}
+
 /* ------------------------------------------------------------------ battle flow */
-function start(isTraining){const stage=isTraining?5:+$('stage').value;startCredits=setting(1);if(!core.startStage(stage,isTraining)){say('作戦・デッキを確認してください。');return}training=isTraining;running=true;paused=false;wonSaved=false;camera=0;following=true;accumulator=0;fxClock=0;shake=flash=0;banner=null;baseFlash=-1e9;ended=-1;hurtAt=[-1e9,-1e9];
+function start(isTraining,arrival=0,skipCard=false){
+ const stage=isTraining?5:arrival||+$('stage').value;
+ if(!isTraining&&!arrival&&storyOn(stage)){
+  if(storyUI.busy||travelDialog.open||$('chapterCard')?.open)return;
+  if(stage%10===1&&!skipCard){chapterCard(stage,false,()=>start(false,0,true));return;}
+  const map=window.ChaosStoryData.navigation;
+  const origin=map.chapterPlanets[Math.floor((core.navMetric(5)-1)/10)];
+  core.navChooseBase(origin,setting(2));
+  if(!core.navBegin(stage)){say('未解放の作戦です。');return;}
+  const row=storyRow(stage),chapter=storyChapter(stage);
+  travelHead.replaceChildren(element('small',{textContent:chapterName(chapter.number)+'　'+chapter.name}),element('strong',{textContent:`作戦 ${String(stage).padStart(2,'0')}「${row?.title||''}」へ　`+(core.navMetric(6)===core.navMetric(7)?`${map.planets[core.navMetric(7)]?.name||''}（地上移動）`:`${map.planets[core.navMetric(6)]?.name||''} → ${map.planets[core.navMetric(7)]?.name||''}`)}));
+  travelUI.draw();
+  travelDialog.showModal();
+  return;
+ }
+ storyUI?.cancel();storyImportant=false;startCredits=setting(1);if(!core.startStage(stage,isTraining)){say('作戦・デッキを確認してください。');return}core.storyBattle(storyOn(stage)&&!isTraining?1:0);training=isTraining;running=true;paused=false;wonSaved=false;camera=0;following=true;accumulator=0;fxClock=0;shake=flash=0;banner=null;baseFlash=-1e9;ended=-1;hurtAt=[-1e9,-1e9];
  for(const p of particles)p.life=0;for(const b of blasts)b.until=0;for(const t of texts)t.until=0;for(const s of shots)s.total=0;for(const f of fighters){f.used=0;f.seen=-1}
  sound.stop();getMetrics();lastHp=[metrics[0],metrics[1]];sound.playBgm(AUDIO.themes[metrics[22]].key,'battle');$('hangar').classList.add('hide');$('intro').classList.add('hide');$('follow').classList.add('active');$('pause').textContent='一時停止';resize();$('arena').focus({preventScroll:true});$('battle').scrollIntoView({block:'start'});
- showBanner(isTraining?'演習開始':`作戦 ${String(stage).padStart(2,'0')} 開始`,'#6fe3ee',1600);say(isTraining?'演習開始。要塞の最終兵装を試せます。':'作戦開始。カードで出撃、またはAUTO出撃を使ってください。',5000);refreshUI()}
-function returnHangar(){running=false;paused=false;sound.stop();$('hangar').classList.remove('hide');$('intro').classList.remove('hide');if($('result').open)$('result').close();core.startStage(Math.min(setting(0),+$('stage').value||1),0);getMetrics();updateHangar();updateDeck();refreshUI();saveLocal()}
+ showBanner(isTraining?'演習開始':`作戦 ${String(stage).padStart(2,'0')} 開始`,'#6fe3ee',1600);say(isTraining?'演習開始。要塞の最終兵装を試せます。':'作戦開始。カードで出撃、またはAUTO出撃を使ってください。',5000);refreshUI();if(!isTraining&&storyOn(stage)){const begin=()=>storyPlay('before',()=>storyPlay('start'));if(!core.storySeen(800))storyUI.play(800,{onDone:begin});else begin();}}
+function returnHangar(){storyUI?.cancel();running=false;paused=false;sound.stop();$('hangar').classList.remove('hide');$('intro').classList.remove('hide');if($('result').open)$('result').close();core.startStage(Math.min(setting(0),+$('stage').value||1),0);getMetrics();updateHangar();updateDeck();refreshUI();saveLocal()}
 function togglePause(){if(!running||metrics[5])return;paused=!paused;$('pause').textContent=paused?'再開':'一時停止';if(paused){sound.stop();say('一時停止中',86400000)}else{sound.playBgm(AUDIO.themes[metrics[22]].key,metrics[13]%5===0?'boss':'battle');say('作戦再開')}}
-function deploy(i){if(!running||paused||metrics[5])return;const card=$('deployments').children[i];if(core.deploy(i)){card.classList.remove('pulse');void card.offsetWidth;card.classList.add('pulse')}else say(DEPLOY_ERRORS[core.deployError?core.deployError():0]||'エネルギー・出撃待ち・同時出撃上限を確認してください。');refreshUI()}
-function ability(i){if(!running||paused||metrics[5])return;if(!core.activate(i))say(metrics[12]<abilityLevels[i]?`${abilityNames[i]}は要塞改造 ${abilityLevels[i]} で解放されます。`:'エネルギー、または兵装の再使用待ちを確認してください。');else say(i<2?abilityNames[i]+'を使用':abilityNames[i]+' チャージ開始',4500);refreshUI()}
+function deploy(i){if(!running||paused||storyUI?.busy||metrics[5])return;const card=$('deployments').children[i];if(core.deploy(i)){card.classList.remove('pulse');void card.offsetWidth;card.classList.add('pulse')}else say(DEPLOY_ERRORS[core.deployError?core.deployError():0]||'エネルギー・出撃待ち・同時出撃上限を確認してください。');refreshUI()}
+function ability(i){if(!running||paused||storyUI?.busy||metrics[5])return;if(!core.activate(i))say(metrics[12]<abilityLevels[i]?`${abilityNames[i]}は要塞改造 ${abilityLevels[i]} で解放されます。`:'エネルギー、または兵装の再使用待ちを確認してください。');else say(i<2?abilityNames[i]+'を使用':abilityNames[i]+' チャージ開始',4500);refreshUI()}
 
 /* ------------------------------------------------------------------ effect pools (fixed size, never allocate in battle) */
 function spark(x,y,vx,vy,life,color,size=1,gravity=90){for(const p of particles)if(p.life<=0){p.life=p.max=life;p.x=x;p.y=y;p.vx=vx;p.vy=vy;p.gravity=gravity;p.color=color;p.size=size;return}}
@@ -98,7 +191,8 @@ function events(){const n=core.drainEvents(),base=core.eventAddress(),view8=data
  if(type===2){burst(x,GROUND-18,3,tint,45);if(value>0)floatText(x,GROUND-40,String(value),side?'#ffd9a0':'#ff9d8c');sound.playEffect(organic?'organic_hit':'unit_hit',.55)}
  if(type===3){const big=!!value;boom(x,GROUND-18,big?14:7,organic?'#c8e28b':'#ffb35c');burst(x,GROUND-18,big?18:8,organic?'#b9c77a':'#ffcf8a',big?110:70,2);if(big){boom(x-12,GROUND-30,10,'#ffb35c',140);boom(x+10,GROUND-12,11,'#fff0c0',300);quake(7);flash=.5;flashColor='#fff3d0';sound.playEffect('boss_destroy')}else quake(1.5);sound.playEffect(organic?'organic_destroy':'unit_destroy',.55)}
  if(type===10){sound.playEffect('boss_phase');burst(x,GROUND-22,16,'#e2a6ed',120,2);boom(x,GROUND-22,12,'#e2a6ed');quake(4);showBanner('敵大型機 第二形態','#e2a6ed',1800);say('敵大型機が第二形態へ移行。',4000)}
- if(type===4){sound.playBgm(AUDIO.themes[metrics[22]].key,'boss');sound.playEffect('boss_enter');showBanner('WARNING — 大型機接近','#ef6f5e',2600);quake(3);say('敵大型機が出現。前線を維持してください。',5000)}
+ if(type===11){storyPlay('retreat');say('カロンが離脱。破損した重力輪の痕跡を記録します。',5000);}
+ if(type===4){storyPlay('boss');sound.playBgm(AUDIO.themes[metrics[22]].key,'boss');sound.playEffect('boss_enter');showBanner('WARNING — 大型機接近','#ef6f5e',2600);quake(3);say('敵大型機が出現。前線を維持してください。',5000)}
  if(type===5||type===6){sound.cancelSequence();sound.playEffect(type===5?'victory':'defeat');if(type===5)sound.playBgm('human-ally','awakening');ended=fxClock;const bx=type===5?WORLD-70:70;for(let k=0;k<7;k++)boom(bx+(Math.random()-.5)*110,GROUND-12-Math.random()*50,8+Math.random()*8,k%2?'#ffb35c':'#fff0c0',k*170);quake(8);flash=.6;flashColor=type===5?'#fff3d0':'#ff8a7a';showBanner(type===5?'敵拠点 撃破':'自軍要塞 陥落',type===5?'#6fe3ee':'#ef6f5e',2400)}
  if(type>=7&&type<=9){const kind=metrics[8]===4?'blackhole':metrics[8]===3?'particle':'ultimate';
   if(type===7){sound.duck(7,.2);sound.playEffect(kind+'_charge');say(abilityNames[metrics[8]]+' チャージ中',3400)}
@@ -111,10 +205,11 @@ function events(){const n=core.drainEvents(),base=core.eventAddress(),view8=data
 function readUnits(){const base=core.unitAddress(),v=data();for(let i=0;i<64;i++){const p=base+i*80,u=fighters[i],used=v.getUint32(p,true);if(!used){u.used=0;u.seen=-1;continue}const key=v.getUint32(p+4,true),x=v.getFloat32(p+56,true),fresh=!u.used||u.key!==key||Math.abs(x-u.x)>40;u.px=fresh?x:u.x;u.used=used;u.seen=0;u.key=key;u.index=v.getUint32(p+8,true);u.side=v.getUint32(p+12,true);u.attack=v.getUint32(p+16,true);u.state=v.getUint32(p+20,true);u.pose=v.getUint32(p+24,true);u.frameIndex=v.getUint32(p+28,true);u.animMs=v.getUint32(p+32,true);u.boss=v.getUint32(p+36,true);u.slot=v.getUint32(p+40,true);u.armor=v.getUint32(p+44,true);u.frame=v.getUint32(p+48,true);u.weaponLevel=v.getUint32(p+52,true);u.x=x;u.hp=v.getFloat32(p+60,true);u.maxHp=v.getFloat32(p+64,true);u.target=v.getFloat32(p+68,true);u.cooldown=v.getUint32(p+72,true);u.flash=v.getUint32(p+76,true)}
  /* Drawing-load test only (ChaosGame.stress=n): fills free view slots with copies of living units. The kernel never sees them. */
  if(stress){const real=fighters.filter(u=>u.used&&u.seen!==-2);let k=0,n=real.length;for(const u of fighters){if(n>=stress||!real.length)break;if(u.used)continue;Object.assign(u,real[k%real.length]);u.x=u.px=camera+40+((k*53)%Math.max(60,view.w-80));u.state=[1,2,2,3,0][k%5];u.boss=0;u.seen=-2;k++;n++}}}
-function result(){if(wonSaved)return;wonSaved=true;saveLocal();const won=!!metrics[6];$('result').className=won?'won':'lost';$('resultTitle').textContent=won?'作戦成功':'作戦失敗';$('resultText').textContent=training?'演習終了。報酬・改造データへの変更はありません。':`報酬 CR ${setting(1)-startCredits} / 合計 CR ${setting(1)}。${won?'次の作戦が解放されました。':'編成と改造を見直して再出撃できます。'}`;
+function result(){if(wonSaved)return;wonSaved=true;saveLocal();const stage=Math.round(metrics[13]),closing=()=>{if(!training&&metrics[6]&&stage%10===0&&storyOn(stage))chapterCard(stage,true,showResult);else showResult()};storyPlay(metrics[6]?'victory':'defeat',()=>{if(metrics[6])storyPlay('after',closing);else showResult();});}
+function showResult(){const won=!!metrics[6];$('result').className=won?'won':'lost';$('resultTitle').textContent=won?'作戦成功':'作戦失敗';$('resultText').textContent=training?'演習終了。報酬・改造データへの変更はありません。':`報酬 CR ${setting(1)-startCredits} / 合計 CR ${setting(1)}。${won?'次の作戦が解放されました。':'編成と改造を見直して再出撃できます。'}`;
  const stat=i=>core.battleStat?core.battleStat(i):0,s=Math.floor(metrics[4]/1000);$('resultStats').replaceChildren(...[['出撃',stat(0)],['撃破',stat(2)],['損失',stat(1)],['大型機',stat(3)],['兵装使用',stat(7)],['時間',`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`]].map(([k,v])=>element('div',{},element('b',{textContent:v}),k)));
  $('nextStage').disabled=training||!won||metrics[13]>=100;$('result').showModal()}
-function refreshUI(){if(!loaded)return;getMetrics();const active=running&&!paused&&!metrics[5],energy=metrics[2],own=core.sideUnits?core.sideUnits(0):metrics[18],cap=core.sideUnits?30:64;
+function refreshUI(){if(!loaded)return;getMetrics();const active=running&&!paused&&!storyUI?.busy&&!metrics[5],energy=metrics[2],own=core.sideUnits?core.sideUnits(0):metrics[18],cap=core.sideUnits?30:64;
  $('pause').disabled=$('retreat').disabled=!running;$('auto').disabled=!active;$('auto').textContent='AUTO 出撃 '+(metrics[19]?'ON':'OFF');$('auto').classList.toggle('on',!!metrics[19]);$('boost').disabled=!active||energy<100+metrics[3]*60||metrics[3]>=8;$('boost').textContent=metrics[3]>=8?'収入 MAX':`収入強化 Lv${metrics[3]} / E${100+metrics[3]*60}`;
  for(const b of $('deployments').children){const i=+b.dataset.slot,u=byKey.get(setting(4,i)),cost=unitCost(u),cd=core.deckCooldown(i),state=!active?'idle':cd>0?'wait':own>=cap?'full':energy<cost?'poor':'ready';b.disabled=state!=='ready';if(b.dataset.state!==state){b.dataset.state=state;b.className='deploy '+state+(b.classList.contains('pulse')?' pulse':'')}
   b.querySelector('.wipe').style.height=Math.min(100,cd/unitCooldown(u)*100)+'%';b.querySelector('.need i').style.width=Math.min(100,energy/cost*100)+'%';const why=state==='wait'?(cd/1000).toFixed(1)+'s':state==='poor'?'あと E'+Math.ceil(cost-energy):state==='full'?'上限':'';const label=b.querySelector('.why');if(label.textContent!==why)label.textContent=why}
@@ -155,7 +250,7 @@ function draw(time,blend){const c=$('arena'),g=c.getContext('2d'),W=view.w,live=
  drawBase(g,'enemy',WORLD-camera,metrics[15],metrics[16],t,fx-hurtAt[1]<260?'hit':'idle',fx-hurtAt[1]<260?(fx-hurtAt[1])/260:0,over&&metrics[6]?ruin:0);
  if(metrics[11]){const q=(fx/900)%1,cx=118-camera,cy=GROUND-34;g.strokeStyle='#80e1ee';g.lineWidth=2;g.globalAlpha=.85;g.beginPath();g.ellipse(cx,cy,34,52,0,-Math.PI/2,Math.PI/2);g.stroke();g.lineWidth=1;g.globalAlpha=.35;for(let i=1;i<4;i++){g.beginPath();g.ellipse(cx,cy,34-i*8,52,0,-Math.PI/2,Math.PI/2);g.stroke()}g.globalAlpha=1-q;g.beginPath();g.ellipse(cx,cy,34+q*8,52+q*8,0,-Math.PI/2,Math.PI/2);g.stroke();g.globalAlpha=1}
  const tech=metrics[25]?['prism','orbit','verdant'][metrics[24]]:'native';
- for(let pass=0;pass<2;pass++)for(const u of fighters){if(!u.used||(u.state===4)!==(pass===0))continue;const x=u.px+(u.x-u.px)*(live?blend:1)-camera;if(x<-90||x>W+90)continue;const unit=DATA.units[u.index],clip=unit.rig.clips[u.state]||DEFEAT_CLIP,ms=u.animMs+(live?blend*TICK:0),phase=Math.min(.9999,(clip.loop?(ms*clip.fps/1000)%clip.count:Math.min(clip.count-.001,ms*clip.fps/1000))/clip.count),type=ATTACKS[u.attack]||unit.primary,scale=u.boss?1.25:1;
+ for(let pass=0;pass<2;pass++)for(const u of fighters){if(!u.used||(u.state===4)!==(pass===0))continue;const x=u.px+(u.x-u.px)*(live?blend:1)-camera;if(x<-90||x>W+90)continue;if(u.index===500){drawCharon(g,u,x);continue;}const unit=DATA.units[u.index],clip=unit.rig.clips[u.state]||DEFEAT_CLIP,ms=u.animMs+(live?blend*TICK:0),phase=Math.min(.9999,(clip.loop?(ms*clip.fps/1000)%clip.count:Math.min(clip.count-.001,ms*clip.fps/1000))/clip.count),type=ATTACKS[u.attack]||unit.primary,scale=u.boss?1.25:1;
   R.setTechnology(u.side?'native':tech);R.setEquipment(u.weaponLevel,Math.max(u.armor,!u.side&&metrics[25]?1:0),u.frame);R.drawCore(g,unit,x+(u.side?24:-24)*scale,GROUND-44*scale,scale,phase*DATA.attacks[type].duration,STATE[u.state]||'idle',type,u.weaponLevel,Math.abs(u.target-(x+camera))/scale,phase);
   if(u.state!==4){const top=GROUND-50*scale-R.jointAltitude(unit);if(u.boss){R.rect(g,x-24,top-8,48,4,'#1a0f12');R.rect(g,x-23,top-7,46*u.hp/u.maxHp,2,'#ffe3a0');g.fillStyle='#ef6f5e';g.font='7px monospace';g.fillText('BOSS',x-9,top-10)}else if(u.hp<u.maxHp){R.rect(g,x-8,top,16,2,'#10161c');R.rect(g,x-8,top,16*u.hp/u.maxHp,2,u.side?'#ef6f5e':'#6fe3ee')}
    if(u.flash>40){g.globalAlpha=.8;R.star(g,x+(u.side?4:-4),GROUND-20,4,'#fff');g.globalAlpha=1}}}
@@ -175,14 +270,16 @@ function drawHangar(time){const t=time/1000,bay=$('bay'),g=bay.getContext('2d');
  R.setTechnology(techName());R.setEquipment(setting(8,selectedSlot),setting(6,selectedSlot),setting(7,selectedSlot));s.save();s.scale(2,2);R.drawUnit(s,u,6,16,1,t%19.2,'cycle',weapon===255?u.primary:ATTACKS[weapon],setting(8,selectedSlot),70);s.restore();s.fillStyle='#f2c14e';s.font='10px monospace';s.fillText(['待機','移動','攻撃','被弾','撃破','勝利'][Math.floor((t%19.2)/3.2)],6,13)}
 
 /* ------------------------------------------------------------------ loop */
-function advance(dt){if(!running||paused)return;core.tick(dt);fxClock+=dt;getMetrics();events();
+function advance(dt){if(!running||paused||storyUI?.busy)return;core.tick(dt);fxClock+=dt;getMetrics();events();if(!storyImportant&&metrics[4]>=12000&&!metrics[5]){storyImportant=true;storyPlay('important');}
  for(let side=0;side<2;side++){const hp=metrics[side];if(hp<lastHp[side]-.5){hurtAt[side]=fxClock;const x=side?WORLD-95:95;burst(x+(Math.random()-.5)*30,GROUND-20-Math.random()*34,4,side?'#ffb38a':'#b5e7ff',60);$(side?'enemyGauge':'ownGauge').classList.remove('hurt');void $(side?'enemyGauge':'ownGauge').offsetWidth;$(side?'enemyGauge':'ownGauge').classList.add('hurt');if(!side)quake(2)}lastHp[side]=hp}
  const k=dt/1000;for(const p of particles)if(p.life>0){p.life-=k;p.x+=p.vx*k;p.y+=p.vy*k;p.vy+=p.gravity*k;if(p.y>GROUND+4&&p.gravity>0){p.y=GROUND+4;p.vy*=-.3;p.vx*=.5}}
  shake=Math.max(0,shake-dt*.02);flash=Math.max(0,flash-dt*.004);if(metrics[5]){if(ended<0)ended=fxClock;/* live play shows the collapse first; an externally fast-forwarded battle reports at once */if(!inFrame||fxClock-ended>=1600)result()}}
-function loop(now){const delta=Math.min(100,now-last||16);last=now;if(running&&!paused){accumulator+=delta;let count=0;inFrame=true;while(accumulator>=TICK&&count++<4){advance(TICK);accumulator-=TICK}inFrame=false;if(accumulator>TICK)accumulator=TICK}
+function loop(now){const delta=Math.min(100,now-last||16);last=now;storyUI?.tick(delta);tickTravel(delta);if(!travelDialog?.open&&running&&!paused&&!storyUI?.busy){accumulator+=delta;let count=0;inFrame=true;while(accumulator>=TICK&&count++<4){advance(TICK);accumulator-=TICK}inFrame=false;if(accumulator>TICK)accumulator=TICK}
  if(loaded){const begin=performance.now();draw(now,Math.min(1,accumulator/TICK));if(!running&&!$('hangar').classList.contains('hide'))drawHangar(now);frameStats.push(performance.now()-begin);if(frameStats.length>240)frameStats.shift();if(now-uiClock>=66){uiClock=now;refreshUI();if(performance.now()>noticeUntil&&$('status').textContent)$('status').textContent=''}}
  requestAnimationFrame(loop)}
 const frameStats=[];let stress=0,inFrame=false;
-(async()=>{const bytes=Uint8Array.from(atob(CORE_WASM),c=>c.charCodeAt(0)),instance=await WebAssembly.instantiate(bytes);core=instance.instance.exports;core.__wasm_call_ctors?.();core.initialize();await R.init();loadLocal();loaded=true;getMetrics();setupUI();$('loading').textContent='500 機体・関節リグ・10 要塞 準備完了';requestAnimationFrame(loop);
- window.ChaosGame={core,metrics,fighters,sound,start,advance,returnHangar,saveLocal,setting,view,frameStats,get running(){return running},get paused(){return paused},get training(){return training},set stress(n){stress=n},get camera(){return camera}}})().catch(e=>{$('loading').textContent='読み込みに失敗しました: '+e.message;console.error(e)});
+(async()=>{const bytes=Uint8Array.from(atob(CORE_WASM),c=>c.charCodeAt(0)),instance=await WebAssembly.instantiate(bytes);core=instance.instance.exports;core.__wasm_call_ctors?.();core.initialize();await R.init();loadLocal();loadTravel();setupTravel();storyLoad();storyUI=new ChaosDialogueUI(core,window.ChaosStoryData,{debug:false,onSave:storyStore,onAudio:l=>{if(l.sfx)sound.playEffect(l.sfx);if(l.bgm){const [theme,mood]=l.bgm.split('/');sound.playBgm(theme,mood);}}});loaded=true;getMetrics();setupUI();$('loading').textContent='500 機体・関節リグ・10 要塞 準備完了';requestAnimationFrame(loop);
+ window.ChaosGame={get story(){return storyUI},core,metrics,fighters,sound,start,advance,returnHangar,saveLocal,setting,view,frameStats,get running(){return running},get paused(){return paused},get training(){return training},set stress(n){stress=n},get camera(){return camera}}})().catch(e=>{$('loading').textContent='読み込みに失敗しました: '+e.message;console.error(e)});
 window.addEventListener('pagehide',()=>sound.dispose());
+
+let charonSprite=null;function drawCharon(g,u,x){if(!charonSprite&&window.ChaosStoryData.charon){charonSprite=new Image();charonSprite.src=window.ChaosStoryData.charon;}if(!charonSprite?.complete)return;const frame=u.state===7?7:u.state===4?6:u.state===3?5:u.state===2?(u.animMs<200?3:4):u.hp<u.maxHp*.5?6:u.state===1?1+Math.floor(u.animMs/150)%2:0;g.drawImage(charonSprite,frame*96,0,96,96,x-48,GROUND-91,96,96);if(u.state===2&&u.animMs>200&&u.animMs<430)R.glowLine(g,x-30,GROUND-52,u.target-camera,GROUND-20,'#a4e8ff',5);R.rect(g,x-35,GROUND-95,70,4,'#512e28');R.rect(g,x-35,GROUND-95,70*u.hp/u.maxHp,3,'#eac17a');g.fillStyle='#f0d8b0';g.font='9px monospace';g.fillText('CH-00 CHARON',x-35,GROUND-99);}

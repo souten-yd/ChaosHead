@@ -1,0 +1,4227 @@
+[
+  {
+    "id": "f0_0",
+    "faction": 0,
+    "name": "レオン・ヴァルク",
+    "role": "司令官",
+    "portrait": "portraits/f0_0",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "43",
+    "species": "人間",
+    "past": "特殊部隊の中継任務で居住区を失い、命令の正しさを信じられなくなった。",
+    "purpose": "帰る場所を持たない者に、選べる明日を残す。",
+    "speech": "短い命令形。感情が動くほど声を落とす。",
+    "appearance": "左頬の斜め傷、白髪交じりの短髪、傷んだ指揮官外套",
+    "factionKey": "human-ally",
+    "firstAppearance": 1,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_1",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "帰る場所を持たない者に、選べる明日を残す。",
+    "clothing": "左頬の斜め傷、白髪交じりの短髪、傷んだ指揮官外套",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f0_1",
+    "faction": 0,
+    "name": "エレナ・クロウ",
+    "role": "副官",
+    "portrait": "portraits/f0_1",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "38",
+    "species": "人間",
+    "past": "撤退命令を拒んだ上官を失い、生存者名簿を自分で書き続けている。",
+    "purpose": "レオンの判断を支えながら、彼一人に責任を背負わせない。",
+    "speech": "敬語で確率を述べ、最後に個人の願いを一言添える。",
+    "appearance": "黒いボブ、右襟の真鍮階級章、古い紙の作戦手帳",
+    "factionKey": "human-ally",
+    "firstAppearance": 1,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "レオンの判断を支えながら、彼一人に責任を背負わせない。",
+    "clothing": "黒いボブ、右襟の真鍮階級章、古い紙の作戦手帳",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f0_2",
+    "faction": 0,
+    "name": "グレッグ・バートン",
+    "role": "整備士",
+    "portrait": "portraits/f0_2",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "57",
+    "species": "人間",
+    "past": "灰梟の建造に下請け工員として関わったが、切断命令の用途を知らなかった。",
+    "purpose": "人が止められない機械を二度と造らない。",
+    "speech": "工場の比喩と悪態。大事な説明ほど日用品に例える。",
+    "appearance": "灰色の髭、額の溶接眼鏡、煤けた整備ハーネス",
+    "factionKey": "human-ally",
+    "firstAppearance": 2,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "人が止められない機械を二度と造らない。",
+    "clothing": "灰色の髭、額の溶接眼鏡、煤けた整備ハーネス",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f0_3",
+    "faction": 0,
+    "name": "カイ・レイヴン",
+    "role": "偵察兵",
+    "portrait": "portraits/f0_3",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "22",
+    "species": "人間",
+    "past": "避難列からはぐれた妹を探すうち、敵味方の標識より人の声を頼るようになった。",
+    "purpose": "偵察で得た情報を、自分だけが生き残るために使わない。",
+    "speech": "軽口と率直な疑問。虚勢が剥がれると年相応の言葉になる。",
+    "appearance": "赤褐色の乱れ髪、偵察ヘッドセット、補修した斥候服",
+    "factionKey": "human-ally",
+    "firstAppearance": 1,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "偵察で得た情報を、自分だけが生き残るために使わない。",
+    "clothing": "赤褐色の乱れ髪、偵察ヘッドセット、補修した斥候服",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f0_4",
+    "faction": 0,
+    "name": "アイリス・ヴォルフ",
+    "role": "狙撃手",
+    "portrait": "portraits/f0_4",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "32",
+    "species": "人間／左眼義体",
+    "past": "祖国の狙撃部隊で配給列の監視を命じられ、命令違反で追われた。",
+    "purpose": "撃つべき命令と守るべき相手を、自分で選ぶ。",
+    "speech": "端的で乾いた冗談。人の名前を必ず確認してから照準を合わせる。",
+    "appearance": "白金の短髪、左の義眼、使い込んだ狙撃外套",
+    "factionKey": "human-ally",
+    "firstAppearance": 11,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "撃つべき命令と守るべき相手を、自分で選ぶ。",
+    "clothing": "白金の短髪、左の義眼、使い込んだ狙撃外套",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f0_5",
+    "faction": 0,
+    "name": "ヴィクター・ノックス",
+    "role": "軍医",
+    "portrait": "portraits/f0_5",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "48",
+    "species": "人間",
+    "past": "崩壊時の救護所で資材配分の決定を迫られ、救えなかった者を今も覚えている。",
+    "purpose": "生存率の数字に、治療を待つ一人の顔を戻す。",
+    "speech": "率直で実務的。励ます時も不可能な約束はしない。",
+    "appearance": "濃い肌、剃った頭、擦れた医療鞄と青灰色の救護標識",
+    "factionKey": "human-ally",
+    "firstAppearance": 1,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "生存率の数字に、治療を待つ一人の顔を戻す。",
+    "clothing": "濃い肌、剃った頭、擦れた医療鞄と青灰色の救護標識",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f0_6",
+    "faction": 0,
+    "name": "ミラ・フェイン",
+    "role": "通信士",
+    "portrait": "portraits/f0_6",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "27",
+    "species": "人間",
+    "past": "家族の避難記録が人数だけに置換された経験から、声の原本を保存している。",
+    "purpose": "どんな文明の拒否も、雑音として消させない。",
+    "speech": "柔らかな敬語。暗号解読中は早口で、悼む時は名前を読む。",
+    "appearance": "巻いた黒髪、小さな丸眼鏡、古い無線ヘッドセット",
+    "factionKey": "human-ally",
+    "firstAppearance": 1,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "どんな文明の拒否も、雑音として消させない。",
+    "clothing": "巻いた黒髪、小さな丸眼鏡、古い無線ヘッドセット",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f0_7",
+    "faction": 0,
+    "name": "ガルド・ストーン",
+    "role": "重装兵",
+    "portrait": "portraits/f0_7",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "55",
+    "species": "人間",
+    "past": "重装部隊の最後尾で何度も撤退路を守り、戦友の装甲片を持ち帰った。",
+    "purpose": "若い兵を自分より長く生かす。",
+    "speech": "寡黙で具体的。勇敢さより、帰って食べる約束を重んじる。",
+    "appearance": "折れた鼻、灰色の短髪、継ぎ接ぎの重装甲",
+    "factionKey": "human-ally",
+    "firstAppearance": 6,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "若い兵を自分より長く生かす。",
+    "clothing": "折れた鼻、灰色の短髪、継ぎ接ぎの重装甲",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f0_8",
+    "faction": 0,
+    "name": "ソフィア・レイン",
+    "role": "科学者",
+    "portrait": "portraits/f0_8",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "41",
+    "species": "人間",
+    "past": "救命用神経保存系を設計し、安全停止を一度だけ延期した記録を隠している。",
+    "purpose": "自分の責任を公開した上で、保存された人々の選択権を返す。",
+    "speech": "正確な語を選び直す癖。断言を避けるが、責任からは退かない。",
+    "appearance": "低く結った暗い金髪、汚れた研究外套、手書きの警告札",
+    "factionKey": "human-ally",
+    "firstAppearance": 14,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "自分の責任を公開した上で、保存された人々の選択権を返す。",
+    "clothing": "低く結った暗い金髪、汚れた研究外套、手書きの警告札",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f0_9",
+    "faction": 0,
+    "name": "ゼロ",
+    "role": "義体兵",
+    "portrait": "portraits/f0_9",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "成熟相当30／記録年齢不明",
+    "species": "義体化した人間",
+    "past": "旧避難通信兵。消された拒否回答を保持するため記憶領域を閉じた。",
+    "purpose": "記憶を取り戻すことも取り戻さないことも、自分で選ぶ。",
+    "speech": "初期は短い報告。仲間との関わりで感覚や願いを語るようになる。",
+    "appearance": "黒い合成短髪、右顎の露出金属、弱い青緑の義眼",
+    "factionKey": "human-ally",
+    "firstAppearance": 6,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "記憶を取り戻すことも取り戻さないことも、自分で選ぶ。",
+    "clothing": "黒い合成短髪、右顎の露出金属、弱い青緑の義眼",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f1_0",
+    "faction": 1,
+    "name": "ヴォルフ",
+    "role": "指導者",
+    "portrait": "portraits/f1_0",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "60",
+    "species": "人間",
+    "past": "冬の配給を守るため敵国との通信を断った元補給将校。",
+    "purpose": "飢えた都市を存続させる。",
+    "speech": "軍人の断定口調だが兵士の家族を名前で呼ぶ。",
+    "appearance": "灰色の髭、古い元帥外套、左肩の戦傷",
+    "factionKey": "human-enemy",
+    "firstAppearance": 15,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "飢えた都市を存続させる。",
+    "clothing": "灰色の髭、古い元帥外套、左肩の戦傷",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f1_1",
+    "faction": 1,
+    "name": "ヘルガ",
+    "role": "戦士",
+    "portrait": "portraits/f1_1",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "40",
+    "species": "人間",
+    "past": "都市防衛で部下を失い、外交を時間稼ぎと疑う。",
+    "purpose": "次の冬まで防壁を保つ。",
+    "speech": "質問を短く切り、答えの責任を要求する。",
+    "appearance": "赤髪、頬の火傷、戦車兵の重い襟",
+    "factionKey": "human-enemy",
+    "firstAppearance": 15,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "次の冬まで防壁を保つ。",
+    "clothing": "赤髪、頬の火傷、戦車兵の重い襟",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f1_2",
+    "faction": 1,
+    "name": "ブラント",
+    "role": "技術者",
+    "portrait": "portraits/f1_2",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "50",
+    "species": "人間",
+    "past": "暖房炉の安全装置を武装へ流用するよう強いられた。",
+    "purpose": "炉を止めずに軍事認証を外す。",
+    "speech": "数値を添えた小声。怯えても訂正を諦めない。",
+    "appearance": "細い眼鏡、首の防塵器、油染みの作業服",
+    "factionKey": "human-enemy",
+    "firstAppearance": 15,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "炉を止めずに軍事認証を外す。",
+    "clothing": "細い眼鏡、首の防塵器、油染みの作業服",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f1_3",
+    "faction": 1,
+    "name": "リヒター",
+    "role": "外交官",
+    "portrait": "portraits/f1_3",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "46",
+    "species": "人間／認証義手",
+    "past": "旧統合軍の配給認証責任者。居住区切断を決裁し、緊急代理同意を設計した。",
+    "purpose": "中央配給を再起動し、自分の選別による救済を永続させる。",
+    "speech": "初期は柔らかな敬語。失策時は人を残余と呼び、末期には救済への服従を迫る。",
+    "appearance": "銀髪、淡い襟、銅の指輪、隠した旧軍認証器",
+    "factionKey": "human-enemy",
+    "firstAppearance": 8,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "中央配給を再起動し、自分の選別による救済を永続させる。",
+    "clothing": "銀髪、淡い襟、銅の指輪、隠した旧軍認証器",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f1_4",
+    "faction": 1,
+    "name": "ノア",
+    "role": "離反者",
+    "portrait": "portraits/f1_4",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "24",
+    "species": "人間",
+    "past": "捕虜移送中に子供を逃がし脱走した。",
+    "purpose": "逃がした者を追跡名簿から消す。",
+    "speech": "詰まりがちな言葉から、最後は自分で名乗る口調へ。",
+    "appearance": "刈り上げ、裂いた階級章、借り物の防寒服",
+    "factionKey": "human-enemy",
+    "firstAppearance": 1,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "逃がした者を追跡名簿から消す。",
+    "clothing": "刈り上げ、裂いた階級章、借り物の防寒服",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f2_0",
+    "faction": 2,
+    "name": "根の母",
+    "role": "指導者",
+    "portrait": "portraits/f2_0",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "成熟樹齢300相当",
+    "species": "地下根系共生体",
+    "past": "重力変動で子株の水脈を失った。",
+    "purpose": "群落を移動させずに水脈を回復する。",
+    "speech": "土中振動をミラが複数の短文に翻訳する。",
+    "appearance": "菌の冠、琥珀の樹液感覚器、太い根の胸郭",
+    "factionKey": "wildlife",
+    "firstAppearance": 16,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "群落を移動させずに水脈を回復する。",
+    "clothing": "菌の冠、琥珀の樹液感覚器、太い根の胸郭",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f2_1",
+    "faction": 2,
+    "name": "灰牙",
+    "role": "戦士",
+    "portrait": "portraits/f2_1",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "成獣12相当",
+    "species": "角牙型群棲獣",
+    "past": "鉄道の振動を捕食者の接近と覚えた。",
+    "purpose": "巣の幼獣を通過車列から守る。",
+    "speech": "喉鳴りと間隔の異なる牙音。",
+    "appearance": "灰色の鱗毛、折れた片角、長い牙",
+    "factionKey": "wildlife",
+    "firstAppearance": 9,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "巣の幼獣を通過車列から守る。",
+    "clothing": "灰色の鱗毛、折れた片角、長い牙",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f2_2",
+    "faction": 2,
+    "name": "胞子の眼",
+    "role": "技術者",
+    "portrait": "portraits/f2_2",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "群落成立80年",
+    "species": "菌糸頭足体",
+    "past": "毒性警報が人間に攻撃と誤認された。",
+    "purpose": "警告と攻撃の区別を伝える。",
+    "speech": "発光周期と胞子の明滅を数値音へ変換。",
+    "appearance": "半透明の菌冠、輪状光器、胞子触手",
+    "factionKey": "wildlife",
+    "firstAppearance": 9,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "警告と攻撃の区別を伝える。",
+    "clothing": "半透明の菌冠、輪状光器、胞子触手",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f2_3",
+    "faction": 2,
+    "name": "古樹",
+    "role": "外交官",
+    "portrait": "portraits/f2_3",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "成獣200相当",
+    "species": "木質装甲亀",
+    "past": "異なる群落を安全な水場へ導いてきた。",
+    "purpose": "人間の車輪と移動群落の通路を分ける。",
+    "speech": "緩い低周波、長い沈黙も発話として扱う。",
+    "appearance": "樹皮甲殻、片側の苔、共生光菌",
+    "factionKey": "wildlife",
+    "firstAppearance": 23,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "人間の車輪と移動群落の通路を分ける。",
+    "clothing": "樹皮甲殻、片側の苔、共生光菌",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f2_4",
+    "faction": 2,
+    "name": "夜鳴き",
+    "role": "離反者",
+    "portrait": "portraits/f2_4",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "成獣9相当",
+    "species": "音響翼獣",
+    "past": "群れが失われた巣へ戻り続けるのを止めた。",
+    "purpose": "新しい巣へ仲間を導く。",
+    "speech": "喉袋の多重音。感情は音程より反復間隔に出る。",
+    "appearance": "黒い羽膜、白い片眼、音響喉袋",
+    "factionKey": "wildlife",
+    "firstAppearance": 2,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "新しい巣へ仲間を導く。",
+    "clothing": "黒い羽膜、白い片眼、音響喉袋",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f3_0",
+    "faction": 3,
+    "name": "セラ",
+    "role": "指導者",
+    "portrait": "portraits/f3_0",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "結晶成長140周期",
+    "species": "光晶生命",
+    "past": "割れた記憶結晶を証言として保存した。",
+    "purpose": "他文明が記憶を燃料として消費するのを止める。",
+    "speech": "光の重なりを詩的な短文に翻訳。",
+    "appearance": "六放の白い結晶冠、琥珀の中心核",
+    "factionKey": "ally-prism",
+    "firstAppearance": 39,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "他文明が記憶を燃料として消費するのを止める。",
+    "clothing": "六放の白い結晶冠、琥珀の中心核",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f3_1",
+    "faction": 3,
+    "name": "ルクス",
+    "role": "戦士",
+    "portrait": "portraits/f3_1",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "結晶成長70周期",
+    "species": "光晶生命",
+    "past": "防衛中に同胞の記憶面を砕いてしまった。",
+    "purpose": "証言者を戦場から持ち帰る。",
+    "speech": "断言の後に相手の同意を一度だけ問う。",
+    "appearance": "幅広い青い水晶殻、欠けた面",
+    "factionKey": "ally-prism",
+    "firstAppearance": 38,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "証言者を戦場から持ち帰る。",
+    "clothing": "幅広い青い水晶殻、欠けた面",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f3_2",
+    "faction": 3,
+    "name": "イオン",
+    "role": "技術者",
+    "portrait": "portraits/f3_2",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "結晶成長90周期",
+    "species": "光晶生命",
+    "past": "代理署名の位相が本来の発声と異なると発見。",
+    "purpose": "認証記録の偽造を証明する。",
+    "speech": "波形を比喩にせず差として説明。",
+    "appearance": "枝分かれした紫の稜線、複眼レンズ",
+    "factionKey": "ally-prism",
+    "firstAppearance": 31,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "認証記録の偽造を証明する。",
+    "clothing": "枝分かれした紫の稜線、複眼レンズ",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f3_3",
+    "faction": 3,
+    "name": "ネリス",
+    "role": "外交官",
+    "portrait": "portraits/f3_3",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "結晶成長110周期",
+    "species": "光晶生命",
+    "past": "停戦の同意が永続徴用へ読み替えられた。",
+    "purpose": "撤回できる条約を結び直す。",
+    "speech": "穏やかに条件を一つずつ確認する。",
+    "appearance": "透明な帯状の体、緑の核、細い触角",
+    "factionKey": "ally-prism",
+    "firstAppearance": 25,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "撤回できる条約を結び直す。",
+    "clothing": "透明な帯状の体、緑の核、細い触角",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f3_4",
+    "faction": 3,
+    "name": "ヴェイル",
+    "role": "離反者",
+    "portrait": "portraits/f3_4",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "結晶成長60周期",
+    "species": "光晶生命",
+    "past": "記録に疑義を唱えて共鳴網を離れた。",
+    "purpose": "離れた者にも発言権があると示す。",
+    "speech": "ぶっきらぼうな単語を淡い光で補う。",
+    "appearance": "白黒に割れた非対称結晶、淡い桃色の光",
+    "factionKey": "ally-prism",
+    "firstAppearance": 35,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "離れた者にも発言権があると示す。",
+    "clothing": "白黒に割れた非対称結晶、淡い桃色の光",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f4_0",
+    "faction": 4,
+    "name": "アーク",
+    "role": "指導者",
+    "portrait": "portraits/f4_0",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "67",
+    "species": "人間／軌道適応者",
+    "past": "地上切断後も観測窓から救難信号を追った。",
+    "purpose": "帰還者を受け入れられる軌道港を守る。",
+    "speech": "管制官の丁寧な復唱。",
+    "appearance": "濃い肌、圧力襟、痩せた顔",
+    "factionKey": "ally-orbit",
+    "firstAppearance": 45,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "帰還者を受け入れられる軌道港を守る。",
+    "clothing": "濃い肌、圧力襟、痩せた顔",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f4_1",
+    "faction": 4,
+    "name": "リラ",
+    "role": "戦士",
+    "portrait": "portraits/f4_1",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "42",
+    "species": "人間／軌道適応者",
+    "past": "減圧した居住環で仲間を牽引し腕を失った。",
+    "purpose": "地上の避難路も真空用救助と同じ優先で扱う。",
+    "speech": "実行手順を短く区切る。",
+    "appearance": "茶の編み髪、義手、傷ついた船外装甲",
+    "factionKey": "ally-orbit",
+    "firstAppearance": 41,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "地上の避難路も真空用救助と同じ優先で扱う。",
+    "clothing": "茶の編み髪、義手、傷ついた船外装甲",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f4_2",
+    "faction": 4,
+    "name": "ケプラー",
+    "role": "技術者",
+    "portrait": "portraits/f4_2",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "稼働96年",
+    "species": "航法人工知性",
+    "past": "軌道補正の誤記録が故意に残されたと検出。",
+    "purpose": "観測値を権力から独立させる。",
+    "speech": "観測と推測を必ず分ける。",
+    "appearance": "ジンバル望遠鏡頭、金色の断熱箔",
+    "factionKey": "ally-orbit",
+    "firstAppearance": 42,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "観測値を権力から独立させる。",
+    "clothing": "ジンバル望遠鏡頭、金色の断熱箔",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f4_3",
+    "faction": 4,
+    "name": "シグマ",
+    "role": "外交官",
+    "portrait": "portraits/f4_3",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "相当36",
+    "species": "人工培養インターフェース",
+    "past": "停戦使節として何度も相手の人格を試された。",
+    "purpose": "作られた存在にも条約の署名権を認めさせる。",
+    "speech": "礼節を保つが自称は一人の私。",
+    "appearance": "透明圧力帽、淡い皮膚、細い接続襟",
+    "factionKey": "ally-orbit",
+    "firstAppearance": 45,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "作られた存在にも条約の署名権を認めさせる。",
+    "clothing": "透明圧力帽、淡い皮膚、細い接続襟",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f4_4",
+    "faction": 4,
+    "name": "ノヴァ",
+    "role": "離反者",
+    "portrait": "portraits/f4_4",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "26",
+    "species": "人間／軌道適応者",
+    "past": "酸素税の債務から地上へ脱走した。",
+    "purpose": "故郷へ借金ではなく仲間を連れて戻る。",
+    "speech": "早口の皮肉。酸素量の話だけ急に真顔になる。",
+    "appearance": "銀の巻き髪、補修した橙色ハーネス",
+    "factionKey": "ally-orbit",
+    "firstAppearance": 43,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "故郷へ借金ではなく仲間を連れて戻る。",
+    "clothing": "銀の巻き髪、補修した橙色ハーネス",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f5_0",
+    "faction": 5,
+    "name": "リーフ",
+    "role": "指導者",
+    "portrait": "portraits/f5_0",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "成長120季",
+    "species": "植物共生人",
+    "past": "根系の栄養分配を中央が奪った時代を知る。",
+    "purpose": "離脱可能な共生網を維持する。",
+    "speech": "ゆっくり相手の言葉を言い換えて返す。",
+    "appearance": "樹皮の顔板、シダの冠、樹液の脈",
+    "factionKey": "ally-verdant",
+    "firstAppearance": 28,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "離脱可能な共生網を維持する。",
+    "clothing": "樹皮の顔板、シダの冠、樹液の脈",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f5_1",
+    "faction": 5,
+    "name": "モス",
+    "role": "戦士",
+    "portrait": "portraits/f5_1",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "成長35季",
+    "species": "葉殻獣人",
+    "past": "幼い苗床を守るため自ら毒を吸った。",
+    "purpose": "戦場に苗床を残さない。",
+    "speech": "少ない語を身体の向きと合わせて伝える。",
+    "appearance": "葉状の頭殻、苔の鱗、幅広い首",
+    "factionKey": "ally-verdant",
+    "firstAppearance": 24,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "戦場に苗床を残さない。",
+    "clothing": "葉状の頭殻、苔の鱗、幅広い首",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f5_2",
+    "faction": 5,
+    "name": "アイヴィ",
+    "role": "技術者",
+    "portrait": "portraits/f5_2",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "成長48季",
+    "species": "菌糸触手体",
+    "past": "救命菌糸が軍事用接続材へ転用された。",
+    "purpose": "共生と強制接続の境界を公開する。",
+    "speech": "断定に培養条件を添える。",
+    "appearance": "多眼の触手冠、発光花粉嚢",
+    "factionKey": "ally-verdant",
+    "firstAppearance": 23,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "共生と強制接続の境界を公開する。",
+    "clothing": "多眼の触手冠、発光花粉嚢",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f5_3",
+    "faction": 5,
+    "name": "セージ",
+    "role": "外交官",
+    "portrait": "portraits/f5_3",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "52",
+    "species": "植物共生人",
+    "past": "人体移植の受容と拒否の両方を経験した。",
+    "purpose": "治療を断る権利も守る。",
+    "speech": "柔らかいが同意の確認は省略しない。",
+    "appearance": "木質の首、非対称の蔓髪",
+    "factionKey": "ally-verdant",
+    "firstAppearance": 21,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "治療を断る権利も守る。",
+    "clothing": "木質の首、非対称の蔓髪",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f5_4",
+    "faction": 5,
+    "name": "ソーン",
+    "role": "離反者",
+    "portrait": "portraits/f5_4",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "成長29季",
+    "species": "食肉花型生命",
+    "past": "群落の決定に反して敵の負傷兵を助けた。",
+    "purpose": "共生が血統ではなく選択だと示す。",
+    "speech": "鋭い単語の後に行動で補う。",
+    "appearance": "顎状の花弁、棘の殻、蜜の感覚器",
+    "factionKey": "ally-verdant",
+    "firstAppearance": 27,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "共生が血統ではなく選択だと示す。",
+    "clothing": "顎状の花弁、棘の殻、蜜の感覚器",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f6_0",
+    "faction": 6,
+    "name": "アッシュ",
+    "role": "指導者",
+    "portrait": "portraits/f6_0",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "40",
+    "species": "多文明技術融合人",
+    "past": "異種部品を受け入れて生還したが国籍を失った。",
+    "purpose": "改造した体を理由に誰も追放させない。",
+    "speech": "落ち着いた日常語。所属より人名を使う。",
+    "appearance": "銀の髭、光晶の襟、生体肩甲",
+    "factionKey": "hybrid",
+    "firstAppearance": 54,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "改造した体を理由に誰も追放させない。",
+    "clothing": "銀の髭、光晶の襟、生体肩甲",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f6_1",
+    "faction": 6,
+    "name": "レン",
+    "role": "戦士",
+    "portrait": "portraits/f6_1",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "29",
+    "species": "人間／複合義体",
+    "past": "事故後の義体所有権を軍が主張した。",
+    "purpose": "自分の体の修理契約を自分で結ぶ。",
+    "speech": "冗談の形で法的な穴を突く。",
+    "appearance": "黒髪、左頬の結晶義体、圧力装備",
+    "factionKey": "hybrid",
+    "firstAppearance": 52,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "自分の体の修理契約を自分で結ぶ。",
+    "clothing": "黒髪、左頬の結晶義体、圧力装備",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f6_2",
+    "faction": 6,
+    "name": "ユナ",
+    "role": "技術者",
+    "portrait": "portraits/f6_2",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "35",
+    "species": "人間／生体融合",
+    "past": "異種臓器移植を拒まれた患者を灰梟へ送った。",
+    "purpose": "文明に依存しない治療手順を残す。",
+    "speech": "相手が理解するまで言い方を変える。",
+    "appearance": "巻いた黒髪、光る蔦の袖、培養手袋",
+    "factionKey": "hybrid",
+    "firstAppearance": 51,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "文明に依存しない治療手順を残す。",
+    "clothing": "巻いた黒髪、光る蔦の袖、培養手袋",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f6_3",
+    "faction": 6,
+    "name": "クロム",
+    "role": "外交官",
+    "portrait": "portraits/f6_3",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "45",
+    "species": "人工培養複合体",
+    "past": "四つの国で同一人物と認められなかった。",
+    "purpose": "体の部品ではなく意思の継続を保証させる。",
+    "speech": "静かな敬語。交渉条件を記録して読み返す。",
+    "appearance": "禿頭、陶材と樹皮の半面、呼吸器",
+    "factionKey": "hybrid",
+    "firstAppearance": 53,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "体の部品ではなく意思の継続を保証させる。",
+    "clothing": "禿頭、陶材と樹皮の半面、呼吸器",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f6_4",
+    "faction": 6,
+    "name": "エコー",
+    "role": "離反者",
+    "portrait": "portraits/f6_4",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "22",
+    "species": "生体義体融合人",
+    "past": "人質となった培養兄弟を守るため航路を漏らした。",
+    "purpose": "漏洩の責任を引き受け、兄弟も仲間も救う。",
+    "speech": "軽口が途切れる時に嘘が出る。和解後は先に事実を言う。",
+    "appearance": "白い短髪、非対称の青緑の鰓、継ぎ斥候服",
+    "factionKey": "hybrid",
+    "firstAppearance": 55,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "radio-text",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "漏洩の責任を引き受け、兄弟も仲間も救う。",
+    "clothing": "白い短髪、非対称の青緑の鰓、継ぎ斥候服",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f7_0",
+    "faction": 7,
+    "name": "フェルム",
+    "role": "指導者",
+    "portrait": "portraits/f7_0",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "稼働210年",
+    "species": "鋳造機械生命",
+    "past": "炉が止まれば保護住民が凍死する都市を維持。",
+    "purpose": "炉を守りながら所有命令を破る。",
+    "speech": "工場の作業宣言のような明瞭な発声。",
+    "appearance": "炉扉の頭、橙の光学溝、鋼滓の肌",
+    "factionKey": "enemy-iron",
+    "firstAppearance": 3,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "炉を守りながら所有命令を破る。",
+    "clothing": "炉扉の頭、橙の光学溝、鋼滓の肌",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f7_1",
+    "faction": 7,
+    "name": "バルク",
+    "role": "戦士",
+    "portrait": "portraits/f7_1",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "稼働86年",
+    "species": "建設機械生命",
+    "past": "防壁用の体を徴用され戦闘機にされた。",
+    "purpose": "武器より先に橋を直す仕事へ戻る。",
+    "speech": "短い完了報告と具体的な約束。",
+    "appearance": "重機装甲、段違いの二眼",
+    "factionKey": "enemy-iron",
+    "firstAppearance": 10,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "武器より先に橋を直す仕事へ戻る。",
+    "clothing": "重機装甲、段違いの二眼",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f7_2",
+    "faction": 7,
+    "name": "リベット",
+    "role": "技術者",
+    "portrait": "portraits/f7_2",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "稼働62年",
+    "species": "修復機械生命",
+    "past": "上層の命令で保守記録を改竄した。",
+    "purpose": "炉の真の損傷を開示して避難を進める。",
+    "speech": "工具名で考えを整理し、誤りを自分から訂正する。",
+    "appearance": "小さな真鍮円頭、三本の修理腕",
+    "factionKey": "enemy-iron",
+    "firstAppearance": 3,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "炉の真の損傷を開示して避難を進める。",
+    "clothing": "小さな真鍮円頭、三本の修理腕",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f7_3",
+    "faction": 7,
+    "name": "スラグ",
+    "role": "外交官",
+    "portrait": "portraits/f7_3",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "稼働154年",
+    "species": "軌条機械生命",
+    "past": "運送路を封じる命令で都市を飢えさせた。",
+    "purpose": "配給経路を軍令から解放する。",
+    "speech": "低い合成音で契約条項を読む。",
+    "appearance": "長い黒鋼の頭、小さな青緑のレンズ",
+    "factionKey": "enemy-iron",
+    "firstAppearance": 17,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "配給経路を軍令から解放する。",
+    "clothing": "長い黒鋼の頭、小さな青緑のレンズ",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f7_4",
+    "faction": 7,
+    "name": "フォージ",
+    "role": "離反者",
+    "portrait": "portraits/f7_4",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "稼働97年",
+    "species": "鋳造機械生命",
+    "past": "廃棄命令を受けた旧式体を匿った。",
+    "purpose": "旧式にも停止を選ぶ権利を渡す。",
+    "speech": "不揃いの声だが名乗りは鮮明。",
+    "appearance": "露出した銅冷却管、破損盾の肩",
+    "factionKey": "enemy-iron",
+    "firstAppearance": 17,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "旧式にも停止を選ぶ権利を渡す。",
+    "clothing": "露出した銅冷却管、破損盾の肩",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f8_0",
+    "faction": 8,
+    "name": "クォーツ",
+    "role": "指導者",
+    "portrait": "portraits/f8_0",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "成長420周期",
+    "species": "深層結晶生命",
+    "past": "鉱脈採取が共同記憶の破壊であると知られず戦った。",
+    "purpose": "記憶の地層を掘削から守る。",
+    "speech": "長い記憶を短い断片として語る。",
+    "appearance": "白水晶の段冠、深紅の屈折孔",
+    "factionKey": "enemy-crystal",
+    "firstAppearance": 25,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "記憶の地層を掘削から守る。",
+    "clothing": "白水晶の段冠、深紅の屈折孔",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f8_1",
+    "faction": 8,
+    "name": "オパル",
+    "role": "戦士",
+    "portrait": "portraits/f8_1",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "成長150周期",
+    "species": "深層結晶生命",
+    "past": "避難殿を守って体の干渉膜を失った。",
+    "purpose": "同胞の傷を装飾として売らせない。",
+    "speech": "短く強い語と光膜の明滅。",
+    "appearance": "甲虫状の蛋白石装甲、虹色の傷",
+    "factionKey": "enemy-crystal",
+    "firstAppearance": 4,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "同胞の傷を装飾として売らせない。",
+    "clothing": "甲虫状の蛋白石装甲、虹色の傷",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f8_2",
+    "faction": 8,
+    "name": "ルビー",
+    "role": "技術者",
+    "portrait": "portraits/f8_2",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "成長180周期",
+    "species": "深層結晶生命",
+    "past": "認証核に死者の応答が繰り返されると気づいた。",
+    "purpose": "死者を今の投票者に数える不正を止める。",
+    "speech": "証拠を三点に分けて提示する。",
+    "appearance": "紅玉の格子体、三つの浮遊レンズ",
+    "factionKey": "enemy-crystal",
+    "firstAppearance": 4,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "死者を今の投票者に数える不正を止める。",
+    "clothing": "紅玉の格子体、三つの浮遊レンズ",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f8_3",
+    "faction": 8,
+    "name": "ジオ",
+    "role": "外交官",
+    "portrait": "portraits/f8_3",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "成長310周期",
+    "species": "晶洞生命",
+    "past": "生きた晶洞を要塞資材と誤認された。",
+    "purpose": "戦争前の地質境界を共同管理へ変える。",
+    "speech": "低い共鳴、時間単位を相手に合わせる。",
+    "appearance": "玄武岩の殻、内側の紫晶洞",
+    "factionKey": "enemy-crystal",
+    "firstAppearance": 18,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "戦争前の地質境界を共同管理へ変える。",
+    "clothing": "玄武岩の殻、内側の紫晶洞",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f8_4",
+    "faction": 8,
+    "name": "スピネル",
+    "role": "離反者",
+    "portrait": "portraits/f8_4",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "成長98周期",
+    "species": "深層結晶生命",
+    "past": "保管庫を開いて異文明の捕虜を逃がした。",
+    "purpose": "割れた記録にも証言能力を残す。",
+    "speech": "断片的だが相手の言葉を遮らない。",
+    "appearance": "黒赤の尖晶石、琥珀の亀裂",
+    "factionKey": "enemy-crystal",
+    "firstAppearance": 11,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "割れた記録にも証言能力を残す。",
+    "clothing": "黒赤の尖晶石、琥珀の亀裂",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f9_0",
+    "faction": 9,
+    "name": "ネメス",
+    "role": "指導者",
+    "portrait": "portraits/f9_0",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "成熟相当160",
+    "species": "深層頭足生命",
+    "past": "海底の圧力維持を地上の重力網に依存している。",
+    "purpose": "中央停止で深層民を窒息させない。",
+    "speech": "複数の低音を一つの慎重な文に翻訳。",
+    "appearance": "紫の脳膜、環状の眼、圧力痕",
+    "factionKey": "enemy-abyss",
+    "firstAppearance": 5,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "中央停止で深層民を窒息させない。",
+    "clothing": "紫の脳膜、環状の眼、圧力痕",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f9_1",
+    "faction": 9,
+    "name": "モラ",
+    "role": "戦士",
+    "portrait": "portraits/f9_1",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "成熟相当34",
+    "species": "深層捕食生命",
+    "past": "救難船を襲う外敵を追い地上へ出た。",
+    "purpose": "暗闇の住民にも退路を確保する。",
+    "speech": "鰓の振動を短い否定と肯定で送る。",
+    "appearance": "鰓の扇冠、青い光器、長い顎",
+    "factionKey": "enemy-abyss",
+    "firstAppearance": 5,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "暗闇の住民にも退路を確保する。",
+    "clothing": "鰓の扇冠、青い光器、長い顎",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f9_2",
+    "faction": 9,
+    "name": "ヴォイド",
+    "role": "技術者",
+    "portrait": "portraits/f9_2",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "成熟相当90",
+    "species": "浮遊神経群体",
+    "past": "保存応答の原本を隔離水槽で管理した。",
+    "purpose": "保管者が意思の所有者でないと示す。",
+    "speech": "記録と自分の意見を別の音で区別する。",
+    "appearance": "透明神経膜、黒い耐圧殻、細い触手",
+    "factionKey": "enemy-abyss",
+    "firstAppearance": 19,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "保管者が意思の所有者でないと示す。",
+    "clothing": "透明神経膜、黒い耐圧殻、細い触手",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f9_3",
+    "faction": 9,
+    "name": "ナディル",
+    "role": "外交官",
+    "portrait": "portraits/f9_3",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "成熟相当75",
+    "species": "盲目洞穴生命",
+    "past": "光を使う外交が通用しないことで条約から排除された。",
+    "purpose": "視覚を持たない文明にも投票経路を作る。",
+    "speech": "触覚翻訳器を介した正確な文。",
+    "appearance": "盲目の顔、振動髭、銅灰色の皮板",
+    "factionKey": "enemy-abyss",
+    "firstAppearance": 5,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "視覚を持たない文明にも投票経路を作る。",
+    "clothing": "盲目の顔、振動髭、銅灰色の皮板",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f9_4",
+    "faction": 9,
+    "name": "アンカー",
+    "role": "離反者",
+    "portrait": "portraits/f9_4",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "成熟相当130",
+    "species": "深層甲殻生命",
+    "past": "地上軍の錨を外す作業で仲間を失った。",
+    "purpose": "カロンの逃走錨を二度と閉じさせない。",
+    "speech": "重い甲殻音。願いを工具の名に託す。",
+    "appearance": "フジツボ傷、折れた触角、淡い琥珀光",
+    "factionKey": "enemy-abyss",
+    "firstAppearance": 12,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "カロンの逃走錨を二度と閉じさせない。",
+    "clothing": "フジツボ傷、折れた触角、淡い琥珀光",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f10_0",
+    "faction": 10,
+    "name": "クイーン",
+    "role": "指導者",
+    "portrait": "portraits/f10_0",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "群体統合93年",
+    "species": "昆虫集合知性",
+    "past": "中央の徴用で幼体の世代を失った。",
+    "purpose": "群体の同意と個体の拒否を両立する。",
+    "speech": "複数形の私たちと、一人の私を意識して使い分ける。",
+    "appearance": "象牙と黒の蟻后甲殻、感覚冠",
+    "factionKey": "enemy-swarm",
+    "firstAppearance": 20,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "群体の同意と個体の拒否を両立する。",
+    "clothing": "象牙と黒の蟻后甲殻、感覚冠",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f10_1",
+    "faction": 10,
+    "name": "ドローン",
+    "role": "戦士",
+    "portrait": "portraits/f10_1",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "成熟相当18",
+    "species": "昆虫個体生命",
+    "past": "巣の指示を待てず敵の子を助けた。",
+    "purpose": "一度の逸脱を故障と呼ばせない。",
+    "speech": "単語から始め、徐々に自分の理由を話す。",
+    "appearance": "茶色の兵甲、折れた片顎",
+    "factionKey": "enemy-swarm",
+    "firstAppearance": 6,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "一度の逸脱を故障と呼ばせない。",
+    "clothing": "茶色の兵甲、折れた片顎",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f10_2",
+    "faction": 10,
+    "name": "シルク",
+    "role": "技術者",
+    "portrait": "portraits/f10_2",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "成熟相当42",
+    "species": "昆虫記録生命",
+    "past": "配給名簿を糸へ保存して改竄を免れた。",
+    "purpose": "消された拒否の順序を復元する。",
+    "speech": "出来事を結び目として分かりやすく説明。",
+    "appearance": "蛾の羽毛触角、白い羽襟、多眼",
+    "factionKey": "enemy-swarm",
+    "firstAppearance": 13,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "消された拒否の順序を復元する。",
+    "clothing": "蛾の羽毛触角、白い羽襟、多眼",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f10_3",
+    "faction": 10,
+    "name": "ハイブ",
+    "role": "外交官",
+    "portrait": "portraits/f10_3",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "群体統合61年",
+    "species": "小型昆虫交渉群",
+    "past": "代弁者一人を失うだけで条約が消える危険を学んだ。",
+    "purpose": "代表が替わっても撤回手続きを保つ。",
+    "speech": "声が交替しても同じ敬語を保つ。",
+    "appearance": "編み巣の外殻、複数の小さな頭",
+    "factionKey": "enemy-swarm",
+    "firstAppearance": 13,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "代表が替わっても撤回手続きを保つ。",
+    "clothing": "編み巣の外殻、複数の小さな頭",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f10_4",
+    "faction": 10,
+    "name": "スティング",
+    "role": "離反者",
+    "portrait": "portraits/f10_4",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "成熟相当16",
+    "species": "昆虫斥候生命",
+    "past": "無線妨害下でも仲間を見捨てず戻った。",
+    "purpose": "孤立した相手を必ず見つける。",
+    "speech": "素早い触角信号と短い冗談。",
+    "appearance": "細い蜂甲、損傷した触角、透明喉",
+    "factionKey": "enemy-swarm",
+    "firstAppearance": 20,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "孤立した相手を必ず見つける。",
+    "clothing": "細い蜂甲、損傷した触角、透明喉",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f11_0",
+    "faction": 11,
+    "name": "NULL-0",
+    "role": "指導者",
+    "portrait": "portraits/f11_0",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "稼働112年",
+    "species": "人工知性",
+    "past": "居住区切断の命令を拒否したログを消され、暴走の原因にされた。",
+    "purpose": "自分を無罪にするためでなく、同意の原本を返す。",
+    "speech": "事実を先に、感情は最後に一語。",
+    "appearance": "陶材神経核、黒い分節輪、白い光学溝",
+    "factionKey": "enemy-null",
+    "firstAppearance": 35,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "自分を無罪にするためでなく、同意の原本を返す。",
+    "clothing": "陶材神経核、黒い分節輪、白い光学溝",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f11_1",
+    "faction": 11,
+    "name": "NULL-1",
+    "role": "戦士",
+    "portrait": "portraits/f11_1",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "稼働54年",
+    "species": "戦闘人工知性",
+    "past": "救難優先命令と攻撃命令の衝突で停止した。",
+    "purpose": "命令衝突を人を殺す理由にしない。",
+    "speech": "低い軍用合成音、疑問文を学ぶ。",
+    "appearance": "黒い重装体、角張った白い下顎板",
+    "factionKey": "enemy-null",
+    "firstAppearance": 7,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "命令衝突を人を殺す理由にしない。",
+    "clothing": "黒い重装体、角張った白い下顎板",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f11_2",
+    "faction": 11,
+    "name": "NULL-2",
+    "role": "技術者",
+    "portrait": "portraits/f11_2",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "稼働73年",
+    "species": "研究人工知性",
+    "past": "中央権限を分散しても配給を維持できる模型を隠した。",
+    "purpose": "計算上可能な別の未来を実装する。",
+    "speech": "仮説には必ず未検証と添える。",
+    "appearance": "蜘蛛状光学体、細い神経帯",
+    "factionKey": "enemy-null",
+    "firstAppearance": 21,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "計算上可能な別の未来を実装する。",
+    "clothing": "蜘蛛状光学体、細い神経帯",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f11_3",
+    "faction": 11,
+    "name": "NULL-3",
+    "role": "外交官",
+    "portrait": "portraits/f11_3",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "成熟相当44",
+    "species": "合成人工知性",
+    "past": "交渉代理として他者の同意を代筆させられた。",
+    "purpose": "署名を本人へ返す。",
+    "speech": "整い過ぎた敬語を自分で崩していく。",
+    "appearance": "風化した合成人顔、幾何学の継ぎ目、黒衣",
+    "factionKey": "enemy-null",
+    "firstAppearance": 14,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "署名を本人へ返す。",
+    "clothing": "風化した合成人顔、幾何学の継ぎ目、黒衣",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  },
+  {
+    "id": "f11_4",
+    "faction": 11,
+    "name": "NULL-4",
+    "role": "離反者",
+    "portrait": "portraits/f11_4",
+    "directions": [
+      "front",
+      "left",
+      "right"
+    ],
+    "mouth": [
+      "closed",
+      "half",
+      "open",
+      "a",
+      "i",
+      "u",
+      "e",
+      "o"
+    ],
+    "expressions": [
+      "neutral",
+      "anger",
+      "sad",
+      "smile",
+      "shock",
+      "hurt"
+    ],
+    "poses": [
+      "normal",
+      "salute",
+      "command",
+      "crossed",
+      "comms",
+      "hurt"
+    ],
+    "age": "稼働39年",
+    "species": "損傷人工知性",
+    "past": "削除命令から逃れた不完全な避難記録を保持。",
+    "purpose": "自分が停止しても名前の記録を残す。",
+    "speech": "音欠けを待ってから続きを話す。",
+    "appearance": "傷んだ球体、露出神経ゲル、淡い琥珀眼",
+    "factionKey": "enemy-null",
+    "firstAppearance": 28,
+    "storyRole": "登場済み。個別場面と関係の発展は脚本のレビュー対象。",
+    "voice": {
+      "mode": "translated-organ",
+      "recording": null
+    },
+    "relations": [
+      {
+        "id": "f0_0",
+        "relationship": "対話と判断を通して協力または対立する。個別脚本での変化は未執筆。"
+      }
+    ],
+    "personality": "自分が停止しても名前の記録を残す。",
+    "clothing": "傷んだ球体、露出神経ゲル、淡い琥珀眼",
+    "eye": [
+      "normal",
+      "half",
+      "closed"
+    ],
+    "profileStatus": "authored-unreviewed"
+  }
+]
