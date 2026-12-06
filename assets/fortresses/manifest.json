@@ -190,35 +190,35 @@
     "accent": "#b1e5f8",
     "tech": "native",
     "bounds": [
-      11,
+      6,
       9,
-      132,
+      136,
       74
     ],
     "width": 144,
     "height": 80,
     "sheet": "boreal/hull.png",
     "rgb": "boreal/hull.rgb",
-    "sha256": "03e9685dd587b09a33db340035f6d04622d5ba29fccec2b57deb6ab847014f35",
+    "sha256": "ab7dfc13603bb08093bcb95b8f3e02a4f8937e2f0a0f2339fb6d3a9c0cb296c8",
     "sockets": {
       "turret": [
         91,
-        39
+        34
       ],
       "main": [
-        104,
-        35
+        91,
+        34
       ],
       "missile": [
         26,
         41
       ],
       "reactor": [
-        12,
+        14,
         47
       ],
       "shield": [
-        24,
+        28,
         24
       ],
       "hangar": [
@@ -282,7 +282,7 @@
     "accent": "#fb947d",
     "tech": "native",
     "bounds": [
-      7,
+      6,
       9,
       136,
       74
@@ -291,7 +291,7 @@
     "height": 80,
     "sheet": "caldera/hull.png",
     "rgb": "caldera/hull.rgb",
-    "sha256": "e25392b9cd5d8a89b1b651394f81b6183563e57c883e9dfa11d3fcdf96b49213",
+    "sha256": "e013281f818475e91bc1f42bc83533ae26ac8438b61c0cdd6f2abb0cb1315bd6",
     "sockets": {
       "turret": [
         94,
@@ -558,16 +558,16 @@
     "accent": "#a6efb8",
     "tech": "verdant",
     "bounds": [
-      28,
-      12,
-      115,
+      27,
+      11,
+      116,
       74
     ],
     "width": 144,
     "height": 80,
     "sheet": "verdant-root/hull.png",
     "rgb": "verdant-root/hull.rgb",
-    "sha256": "789087f21e8d997669cff9bf1396e510e3b73de8d53b4eb0d2fbd48363eae186",
+    "sha256": "ea83c0f7acdadac38be0e1374196b30d7e00473cd0db9328901fb1aaac1494b2",
     "sockets": {
       "turret": [
         94,
@@ -578,16 +578,16 @@
         33
       ],
       "missile": [
-        29,
+        31,
         41
       ],
       "reactor": [
-        29,
-        41
+        31,
+        42
       ],
       "shield": [
-        30,
-        23
+        32,
+        24
       ],
       "hangar": [
         35,
@@ -595,8 +595,8 @@
       ],
       "armor": [
         [
-          31,
-          56
+          33,
+          55
         ],
         [
           42,
@@ -615,7 +615,7 @@
           52
         ],
         [
-          109,
+          110,
           54
         ]
       ]
@@ -650,35 +650,35 @@
     "accent": "#a1dfda",
     "tech": "native",
     "bounds": [
-      21,
+      17,
       12,
-      121,
+      125,
       74
     ],
     "width": 144,
     "height": 80,
     "sheet": "tidal/hull.png",
     "rgb": "tidal/hull.rgb",
-    "sha256": "2b89933b266e5febe0295d7983035adc70754915ddb598bf65a391f53af93806",
+    "sha256": "1c693b1dfa04b11d98328c493f70dc068bac6a2a597476acfbef7536a3c07bc9",
     "sockets": {
       "turret": [
-        94,
-        39
+        88,
+        35
       ],
       "main": [
-        100,
-        38
+        88,
+        35
       ],
       "missile": [
         26,
         41
       ],
       "reactor": [
-        21,
-        47
+        17,
+        52
       ],
       "shield": [
-        25,
+        29,
         36
       ],
       "hangar": [
@@ -743,7 +743,7 @@
     "tech": "native",
     "bounds": [
       5,
-      11,
+      15,
       138,
       74
     ],
@@ -751,27 +751,27 @@
     "height": 80,
     "sheet": "iron-rail/hull.png",
     "rgb": "iron-rail/hull.rgb",
-    "sha256": "20a3e30b4d96d2e466a56daf4a5d343571db1ad8b3313bef49e2c7779f75b9fe",
+    "sha256": "df811a71f7979a70d9f095871c16669a2c4434a48c908bd45bdc6aa96885964b",
     "sockets": {
       "turret": [
         94,
-        34
+        33
       ],
       "main": [
-        97,
-        32
+        92,
+        31
       ],
       "missile": [
         26,
-        44
-      ],
-      "reactor": [
-        12,
         47
       ],
+      "reactor": [
+        14,
+        51
+      ],
       "shield": [
-        18,
-        44
+        25,
+        47
       ],
       "hangar": [
         35,
