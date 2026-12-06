@@ -21,6 +21,8 @@ struct Pose{
  uint32_t stars;   // 背景の星の流れた量（0.1px）。離脱で加速・航行は一定・跳躍で速く・接近で減速。減らない
  uint32_t road;    // 地上の路面の目印の流れた量（0.1px）。基地の走りと一緒に動く。減らない
  uint32_t clock;   // 出発からの時間（ms）。コマ送り・揺れはこれで決める（段ごとに 0 へ戻さない）
+ uint8_t ship;     // 恒星間船の絵のコマ（0〜7）。止まっている間は 0/6 をゆっくり、進む間は噴射の 1/2。泡の 3/4 は使わない（点滅に見える）
+ uint16_t glow;    // 跳躍の光（‰）。跳躍に入る瞬間だけ強く出て消える。船の上に重ねる（CoreS3 は 500 以上の間だけ泡のコマ 3 で描く）
 };
 inline uint16_t ease(uint32_t x){if(x>=1000)return 1000;return uint16_t(uint64_t(x)*x*(3000-2*x)/1000000);}
 class Journey{
@@ -48,6 +50,9 @@ public:
   o.road=road;if(!ground(cur)&&legs_[cur].phase!=Phase::Board)o.drive=1000;
   // 小型艇: 段の中で緩急
   const Phase ph=legs_[cur].phase;if(ph==Phase::Launch||ph==Phase::Dock||ph==Phase::Undock||ph==Phase::Descent||ph==Phase::Board)o.craft=ease(part(cur));
+  // 恒星間船の絵: 意味のある時だけ噴射と光を出す
+  {const bool moving=ph==Phase::Cruise||ph==Phase::Jump||(ph==Phase::Depart&&part(cur)>=500)||(ph==Phase::Approach&&part(cur)<500);o.ship=moving?uint8_t(1+((now/130)&1)):((now/400)&1)?6:0;
+   if(ph==Phase::Jump)o.glow=uint16_t(local<120?local*1000/120:local<600?1000-(local-120)*1000/480:0);}
   // 星図の船と背景の星
   uint32_t cruise=0,jump=0,spanStart=0,span=0;for(uint8_t i=0;i<count_;i++){const Phase p=legs_[i].phase;if(p==Phase::Cruise)cruise=legs_[i].duration;if(p==Phase::Jump)jump=legs_[i].duration;if(p==Phase::Cruise||p==Phase::Jump)span+=legs_[i].duration;else if(!span)spanStart+=legs_[i].duration;}
   if(span)o.route=now<=spanStart?0:ease(uint32_t(uint64_t(now-spanStart)*1000/span));

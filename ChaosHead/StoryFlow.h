@@ -77,8 +77,8 @@ public:
   for(int i=0;i<starCount;i++){c.fillRect(stars[i].x-2,stars[i].y-2,4,4,ui::rgb(184,220,224));jpText(c,stars[i].x<265?stars[i].x:265,stars[i].y+11,stars[i].name,ui::rgb(184,220,224),middle_left);}
   const uint8_t fromPlanet=chaos::nav::planetOf(journey_.from()),toPlanet=chaos::nav::planetOf(journey_.target());
   const auto&from=stars[chaos::nav::planets[fromPlanet].star],&to=stars[chaos::nav::planets[toPlanet].star];
-  if(phase>=Phase::Depart&&phase<=Phase::Approach){sprite(c,0,from.x+(to.x-from.x)*along,from.y+(to.y-from.y)*along,frame,1.4f);}
-  else if(phase==Phase::Dock||phase==Phase::Undock){sprite(c,0,195,87,frame,2);sprite(c,1,phase==Phase::Dock?60+110*craft:170-110*craft,108,frame,1.5f);}
+  // 乗船・離船は船が待つ星の上で済ませる（船は飛ばない）。泡のコマは跳躍の光が強い間だけ
+  if(phase>=Phase::Dock&&phase<=Phase::Undock){const float x=from.x+(to.x-from.x)*along,y=from.y+(to.y-from.y)*along;if(phase==Phase::Dock||phase==Phase::Undock)sprite(c,1,x,y+36*(phase==Phase::Dock?1-craft:craft),frame,1);sprite(c,0,x,y,pose.glow>=500?3:pose.ship,1.4f);}
   else if(phase==Phase::Launch||phase==Phase::Descent){c.fillCircle(160,340,210,ui::rgb(41,79,97));sprite(c,1,160,phase==Phase::Launch?155-105*craft:50+105*craft,frame,2);}
   else{c.fillRect(0,148,320,34,ui::rgb(53,66,74));for(int i=0;i<12;i++){int x=int(wrap(i*37-pose.road/10.f,360));c.drawFastHLine(x,155,16,ui::rgb(132,145,138));}
    uint8_t type=journey_.legIndex()==0?baseAt(fromPlanet):baseAt(toPlanet);c.setClipRect(0,0,320,182);r.fortress(type,game.fortressLevels[type<10?type:0],0,int(15+70*drive),150);c.clearClipRect();

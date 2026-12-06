@@ -14,6 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import release  # noqa: E402
+import cg_catalog  # noqa: E402
 
 ROOT = release.ROOT
 TRIGGERS = ['before', 'start', 'important', 'boss', 'victory', 'defeat', 'after', 'retreat']
@@ -47,8 +48,8 @@ def check_sources(root=ROOT):
     base = {r['id'] for r in portraits if r['format'] == 'rgba-png' and r['state']['expression'] == 'neutral'
             and (root / 'story' / r['path']).is_file()}
     variants = {(r['id'], r['state']['expression']) for r in portraits if r['format'] == 'rgba-png'}
-    cg_manifest = load(root, 'story/cg_manifest.json') if (root / 'story/cg_manifest.json').exists() else {'records': []}
-    cg_paths = {r['path'] for r in cg_manifest['records'] if r['format'] == 'rgb-png' and (root / 'story' / r['path']).is_file()}
+    cg_paths = {r['path'] for r in cg_catalog.records(root / 'story')
+                if r['format'] == 'rgb-png' and (root / 'story' / r['path']).is_file()}
     cg_refs = load(root, 'story/cg_refs.json') if (root / 'story/cg_refs.json').exists() else {}
 
     for number, rows in release.chapter_sources(root).items():

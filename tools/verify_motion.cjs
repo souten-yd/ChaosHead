@@ -4,6 +4,8 @@
    each frame: carrier on the star map, shuttle, mobile base, star field, road marks, progress
    bar and the animation clock. Within one scene every one of them must move one way only
    (no going back, no shaking) and must not teleport.
+   The carrier keeps its place while the shuttle boards (no cut back to the left), and the bubble
+   frames of its sheet are only an overlay at the moment of the jump (no blinking).
    Journeys: same planet (the opening: stage 1 → 1), planet to planet in one system (40 → 41),
    star to star with a jump (20 → 21).
    The opening dialogue (scene 800) is checked too: the portraits must not grow and shrink from line
@@ -47,8 +49,8 @@ async function run(page,journey,profile,keepFrames){
   while(c.navMetric(0)&&i<3000){const dt=schedule(i);now+=dt;window.__rec={sprites:[]};window.__step(now);const r=window.__rec;window.__rec=null;
    if(!c.navMetric(0)&&!c.navMetric(14))break;
    rows.push({i,dt:Math.round(dt*100)/100,phase:c.navMetric(1),leg:c.navMetric(12),p:c.navMetric(2),age:c.navMetric(11),
-    ship:r.sprites.find(s=>s.key==='interstellar'&&s.y<150&&!(s.x===195&&s.y===87))||null,shuttle:r.sprites.find(s=>s.key==='shuttle')||null,
-    frame:r.sprites[0]?.frame??null,base:r.base||null,star:r.star??null,road:r.road??null,bar:r.bar??null});
+    ship:r.sprites.find(s=>s.key==='interstellar')||null,overlay:r.sprites.filter(s=>s.key==='interstellar').length>1,shuttle:r.sprites.find(s=>s.key==='shuttle')||null,
+    frame:r.sprites.find(s=>s.key==='shuttle')?.frame??null,base:r.base||null,star:r.star??null,road:r.road??null,bar:r.bar??null});
    if(keepFrames&&now-shot>=100){shot=now;pictures.push(window.__nav.canvas.toDataURL('image/png'))}
    i++;}
   if(dialog.open)dialog.close();c.navCancel();
@@ -62,9 +64,13 @@ async function openingPortraits(page){
   ui.cancel();return rows;});}
 
 /* Which picture is on screen. Changing scene is a cut; inside one scene things must move one way. */
-const SCENE={1:'ground',10:'ground',11:'ground',2:'ascent',9:'ascent',3:'dock',8:'dock',4:'space',5:'space',6:'space',7:'space'};
+const SCENE={1:'ground',10:'ground',11:'ground',2:'ascent',9:'ascent',3:'space',8:'space',4:'space',5:'space',6:'space',7:'space'};
 const wrap=(d,m)=>((d%m)+m+m/2)%m-m/2;
 function analyse(rows,journey){const issues=[];const add=(kind,row,detail)=>issues.push({kind,frame:row.i,phase:row.phase,detail});
+ /* The carrier picture itself is never swapped for the bubble frames (3/4: blinks); the jump light is an overlay, once per jump. */
+ let flashes=0;for(let k=0;k<rows.length;k++){const r=rows[k];if(r.ship&&(r.ship.frame===3||r.ship.frame===4))add('carrier-bubble-frame',r,'frame '+r.ship.frame);
+  if(r.overlay&&r.phase!==6)add('glow-outside-jump',r,'');if(r.overlay&&!rows[k-1]?.overlay)flashes++;}
+ if(flashes>1)add('glow-blinks',rows[rows.length-1],flashes+' separate flashes');
  for(let k=1;k<rows.length;k++){const a=rows[k-1],b=rows[k],same=SCENE[a.phase]===SCENE[b.phase];
   if(a.bar!=null&&b.bar!=null&&b.bar<a.bar-0.01)add('progress-bar-back',b,`${a.bar.toFixed(1)} → ${b.bar.toFixed(1)}`);
   if(a.base&&b.base&&b.base.t<a.base.t-1e-6)add('base-clock-back',b,`${a.base.t} → ${b.base.t}`);
@@ -72,7 +78,7 @@ function analyse(rows,journey){const issues=[];const add=(kind,row,detail)=>issu
   if(!same)continue;
   if(a.ship&&b.ship){const d=Math.hypot(b.ship.x-a.ship.x,b.ship.y-a.ship.y),ref=Math.hypot(...(journey.dir||[1,0]));const along=((b.ship.x-a.ship.x)*journey.dir[0]+(b.ship.y-a.ship.y)*journey.dir[1])/ref;
    if(along<-0.01)add('carrier-back',b,`moved ${along.toFixed(1)} px against the route`);else if(d>Math.max(8,b.dt*0.25))add('carrier-teleport',b,`${d.toFixed(1)} px in ${b.dt} ms`);}
-  if(a.shuttle&&b.shuttle&&a.phase===b.phase){const dx=b.shuttle.x-a.shuttle.x,dy=b.shuttle.y-a.shuttle.y,want={2:[0,-1],9:[0,1],3:[1,0],8:[-1,0],10:[0,1]}[b.phase];
+  if(a.shuttle&&b.shuttle&&a.phase===b.phase){const dx=b.shuttle.x-a.shuttle.x,dy=b.shuttle.y-a.shuttle.y,want={2:[0,-1],9:[0,1],3:[0,-1],8:[0,1],10:[0,1]}[b.phase];
    if(want&&dx*want[0]+dy*want[1]<-0.01)add('shuttle-back',b,`(${dx.toFixed(1)},${dy.toFixed(1)})`);}
   if(a.base&&b.base){if(b.base.x<a.base.x-0.01)add('base-back',b,`${a.base.x.toFixed(1)} → ${b.base.x.toFixed(1)}`);else if(b.base.x-a.base.x>Math.max(6,b.dt*0.2))add('base-teleport',b,`${(b.base.x-a.base.x).toFixed(1)} px in ${b.dt} ms`);}
   if(a.star!=null&&b.star!=null){const d=wrap(b.star-a.star,320);if(d>0.01)add('stars-back',b,`+${d.toFixed(1)} px`);}

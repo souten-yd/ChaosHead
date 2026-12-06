@@ -6,7 +6,7 @@ using namespace chaos::nav;
 static bool groundScene(Phase p){return p==Phase::Ground||p==Phase::Arrival||p==Phase::Board;}
 // 動きの単調さ: 航行の画面で動くものが、どんなフレーム間隔でも戻らない・揺れない・飛ばない（利用者の指摘「進んだり戻ったり」）
 static void motion(uint16_t from,uint16_t to,uint32_t seed,int mode){Save s=initial(from);s.currentStage=from;seal(s);Journey j;assert(j.begin(s,to,100));
- Pose last=j.pose();Phase lastPhase=j.phase();uint32_t lastElapsed=0,rnd=seed;int steps=0;
+ Pose last=j.pose();Phase lastPhase=j.phase();int flashes=0;uint32_t lastElapsed=0,rnd=seed;int steps=0;
  assert(last.overall==0&&last.clock==0&&last.drive==0&&last.route==0&&last.stars==0&&last.road==0);
  while(j.active()&&steps<100000){rnd=rnd*1103515245u+12345u;uint32_t dt=mode==0?16:mode==1?33:mode==2?1+(rnd>>16)%120:(steps%50==49?5000:16);j.update(dt);steps++;
   const Pose p=j.pose();const Phase ph=j.phase();const uint32_t step=j.elapsed()-lastElapsed;lastElapsed=j.elapsed();
@@ -16,7 +16,10 @@ static void motion(uint16_t from,uint16_t to,uint32_t seed,int mode){Save s=init
   assert(int(p.route)-last.route<=step*1500/1800+2);assert(p.stars-last.stars<=step*1000/1600+2);assert(p.road-last.road<=step*1500/1000+2);
   if(groundScene(ph)&&groundScene(lastPhase))assert(p.drive>=last.drive); // 地上の場面の中で基地は後ろへ戻らない
   if(ph==lastPhase&&ph!=Phase::Ground&&ph!=Phase::Arrival)assert(p.craft>=last.craft);
+  assert(p.ship!=3&&p.ship!=4&&p.ship<8);assert(ph==Phase::Jump||p.glow==0); // 船を泡の絵へ入れ替えない・光は跳躍の間だけ
+  if(p.glow&&!last.glow)flashes++;
   last=p;lastPhase=ph;}
+ assert(flashes<=1); // 光は跳躍の瞬間に 1 回だけ
  assert(j.arrived()&&s.currentStage==to);const Pose end=j.pose();assert(end.overall==1000&&end.drive==1000&&end.clock==j.total());
  if(planets[planetOf(from)].star!=planets[planetOf(to)].star||planetOf(from)!=planetOf(to))assert(end.route==1000&&end.stars>0);}
 // フレーム間隔によらず、同じ経過時間なら同じ絵（描画とカーネルの時計がずれない）
