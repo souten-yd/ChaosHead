@@ -228,7 +228,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--sources', action='store_true', help='only check sources, not build outputs')
     parser.add_argument('--quiet', action='store_true', help='do not list warnings')
-    parser.add_argument('--script', choices=sorted(release.SCRIPTS), help='which script to check (default: CHAOS_STORY_SCRIPT or codex)')
+    parser.add_argument('--script', choices=sorted(release.SCRIPTS), help='which script to check (default: CHAOS_STORY_SCRIPT or rewrite)')
     args = parser.parse_args()
     if args.script:
         os.environ['CHAOS_STORY_SCRIPT'] = args.script

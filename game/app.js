@@ -305,6 +305,8 @@ function loop(now){const delta=Math.min(100,now-last||16);last=now;storyUI?.tick
  requestAnimationFrame(loop)}
 const frameStats=[];let stress=0,inFrame=false;
 (async()=>{const bytes=Uint8Array.from(atob(CORE_WASM),c=>c.charCodeAt(0)),instance=await WebAssembly.instantiate(bytes);core=instance.instance.exports;core.__wasm_call_ctors?.();core.initialize();await R.init();loadLocal();loadTravel();setupTravel();storyLoad();storyUI=new ChaosDialogueUI(core,window.ChaosStoryData,{debug:false,onSave:storyStore,onAudio:l=>{if(l.sfx)sound.playEffect(l.sfx);if(l.bgm){const [theme,mood]=l.bgm.split('/');sound.playBgm(theme,mood);}}});loaded=true;getMetrics();setupUI();$('loading').textContent='500 機体・関節リグ・10 要塞 準備完了';requestAnimationFrame(loop);ChaosTitle.boot();
+ /* はじめから: 台本にタイトルコールがあれば タイトルコール → 序章（既読にする）→ 第一章の扉。序章を二度出さない。 */
+ if(typeof ChaosTitle!=='undefined'&&window.ChaosStoryData?.titleCall)ChaosTitle.prologue=done=>{if(!$('storyMode').checked||!storyReleased(1)){done();return}titleCall(()=>{if(!storyUI.play(800,{replay:core.storySeen(800)===1,onDone:done}))done()})};
  window.ChaosGame={get story(){return storyUI},title:ChaosTitle,core,metrics,fighters,sound,start,advance,returnHangar,saveLocal,setting,view,frameStats,get running(){return running},get paused(){return paused},get training(){return training},set stress(n){stress=n},get camera(){return camera}}})().catch(e=>{$('loading').textContent='読み込みに失敗しました: '+e.message;console.error(e)});
 window.addEventListener('pagehide',()=>sound.dispose());
 

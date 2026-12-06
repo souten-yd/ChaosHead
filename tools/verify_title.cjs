@@ -6,7 +6,8 @@ const root=path.resolve(__dirname,'..'),out=root+'/evidence/title',KEY='chaoshea
 (async()=>{const browser=await chromium.launch({headless:true,args:['--no-sandbox','--mute-audio']});const report={};try{
  for(const [name,viewport] of [['pc',{width:1440,height:900}],['sp',{width:390,height:844}]]){
   const page=await browser.newPage({viewport}),errors=[];page.on('pageerror',e=>errors.push(e.message));
-  const open=async q=>{await page.goto('file://'+root+'/game/index.html'+q);await page.waitForFunction(()=>window.ChaosGame)};
+  /* The pointer stays where the last click was; park it off the menu so a hover never moves the title cursor before it is checked. */
+  const open=async q=>{await page.mouse.move(1,1);await page.goto('file://'+root+'/game/index.html'+q);await page.waitForFunction(()=>window.ChaosGame)};
   const items=()=>page.evaluate(()=>[...document.querySelectorAll('#title .menu button')].map(b=>({text:b.firstChild.textContent,disabled:b.disabled,cursor:b.classList.contains('cursor')})));
   /* 自動のブラウザでは既定で出ない・?title=0 でも出ない */
   await open('');assert.equal(await page.evaluate(()=>ChaosGame.title.open),false);
@@ -18,7 +19,7 @@ const root=path.resolve(__dirname,'..'),out=root+'/evidence/title',KEY='chaoshea
   /* はじめから（進行なし）→ 確認なしでタイトルが閉じ、作戦 01 へ（物語 ON なら章の扉・プロローグ・航行のどれかが開く） */
   await page.locator('#title .menu button').first().click();
   assert.equal(await page.evaluate(()=>ChaosGame.title.open),false);
-  const started=await page.evaluate(()=>!!(ChaosGame.story.busy||document.getElementById('chapterCard')?.open||document.getElementById('travelDialog')?.open||ChaosGame.running));assert.ok(started,'new game leads into operation 01');
+  const started=await page.evaluate(()=>!!(ChaosGame.story.busy||document.getElementById('titleCall')?.open||document.getElementById('chapterCard')?.open||document.getElementById('travelDialog')?.open||ChaosGame.running));assert.ok(started,'new game leads into operation 01');
   /* 進行を作る: CR と解放を書き込んで保存 → 開き直すと「続きから」が初期の項目 */
   await open('');await page.evaluate(()=>{const c=ChaosGame.core,a=new DataView(c.memory.buffer,c.saveAddress(),c.saveBytes());a.setUint16(6,12,true);a.setInt32(8,777,true);const bytes=new Uint8Array(c.memory.buffer,c.saveAddress(),c.saveBytes()-4);let crc=~0;for(const b of bytes){crc^=b;for(let j=0;j<8;j++)crc=(crc>>>1)^(0xedb88320&-(crc&1));}a.setUint32(c.saveBytes()-4,(~crc)>>>0,true);if(!c.restoreSave())throw Error('save rejected');ChaosGame.saveLocal()});
   const before=await page.evaluate(k=>localStorage.getItem(k),KEY);
