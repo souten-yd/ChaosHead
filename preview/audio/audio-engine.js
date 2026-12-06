@@ -9,10 +9,13 @@ class ChaosAudio{
  url(path){return new URL(path,this.root).href}
  async playBgm(faction,role='battle'){
   const track=this.catalog.bgm.find(t=>t.faction===faction&&t.role===role)||this.catalog.bgm.find(t=>t.faction==='human-ally'&&t.role===role);
-  if(!track)return null;
+  return track?this.playTrack(track):null;
+ }
+ async playScene(scene){const track=this.catalog.scenes?.[scene];return track?this.playTrack(track):null}
+ async playTrack(track){
   if(this.music?.dataset.key===track.key){if(this.music.paused)await this.music.play().catch(e=>this.onStatus('再生には画面の操作が必要です: '+e.message));return track}
   if(this.old){this.old.pause();this.old.src=''}this.old=this.music;
-  const a=new Audio(this.url(track.ogg));a.preload='auto';a.loop=true;a.volume=0;a.dataset.key=track.key;this.music=a;this.fadeStart=performance.now();
+  const a=new Audio(this.url(track.ogg));a.preload='auto';a.loop=track.loop!==false;a.volume=0;a.dataset.key=track.key;this.music=a;this.fadeStart=performance.now();
   try{await a.play();this.onStatus(track.name)}catch(e){this.onStatus('音源を開けませんでした: '+e.message)}return track;
  }
  pause(){if(this.music)this.music.pause();if(this.old)this.old.pause()}

@@ -1,0 +1,701 @@
+{
+ "note": "game-audio（Stable Audio 3 Small-SFX）が入ったら比べる用。短い音も 2 秒で頼む（schema の助言）。",
+ "items": [
+  {
+   "id": "sa_beam_fire",
+   "kind": "sfx",
+   "key": "beam_fire",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "sci-fi heavy laser cannon shot, deep bass punch, sharp zap, short",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_machinegun_burst",
+   "kind": "sfx",
+   "key": "machinegun_burst",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "heavy mech autocannon burst of five shots, metallic, punchy",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_sword_swing",
+   "kind": "sfx",
+   "key": "sword_swing",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "huge energy blade swing whoosh with metallic ring",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_ram_impact",
+   "kind": "sfx",
+   "key": "ram_impact",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "armored mech ramming impact, heavy metal crunch, low thud",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_missile_launch",
+   "kind": "sfx",
+   "key": "missile_launch",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "missile launch whoosh, rocket ignition hiss, heavy",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_missile_impact",
+   "kind": "sfx",
+   "key": "missile_impact",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "missile explosion impact, deep boom, debris",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_rail_fire",
+   "kind": "sfx",
+   "key": "rail_fire",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "railgun charge and powerful electromagnetic shot, deep crack",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_shield_on",
+   "kind": "sfx",
+   "key": "shield_on",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "energy shield activation hum, rising electric shimmer",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_shield_hit",
+   "kind": "sfx",
+   "key": "shield_hit",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "bullet hitting energy shield, glassy ping and crackle",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_unit_hit",
+   "kind": "sfx",
+   "key": "unit_hit",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "small metal armor hit, short impact",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_unit_destroy",
+   "kind": "sfx",
+   "key": "unit_destroy",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "mech destroyed explosion, metal debris, medium",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_base_hit",
+   "kind": "sfx",
+   "key": "base_hit",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "giant fortress hull struck, deep metallic boom, resonance",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_base_destroy",
+   "kind": "sfx",
+   "key": "base_destroy",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "massive fortress destruction, chain of huge explosions, collapsing metal",
+     "duration_sec": 4
+    }
+   }
+  },
+  {
+   "id": "sa_base_engine",
+   "kind": "sfx",
+   "key": "base_engine",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "huge engine startup rumble, low machine drone rising",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_base_deploy",
+   "kind": "sfx",
+   "key": "base_deploy",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "heavy hydraulic deploy, metal clamps landing",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_base_artillery",
+   "kind": "sfx",
+   "key": "base_artillery",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "huge artillery cannon shot, deep boom with echo",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_organic_beam",
+   "kind": "sfx",
+   "key": "organic_beam",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "organic bio energy beam, wet wobbling zap",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_organic_spore",
+   "kind": "sfx",
+   "key": "organic_spore",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "spores bursting, popping organic puffs",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_organic_claw",
+   "kind": "sfx",
+   "key": "organic_claw",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "monster claw slash, tearing, heavy",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_organic_ram",
+   "kind": "sfx",
+   "key": "organic_ram",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "giant beast charge impact with growl",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_organic_acid",
+   "kind": "sfx",
+   "key": "organic_acid",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "acid spit sizzling and bubbling",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_organic_roar",
+   "kind": "sfx",
+   "key": "organic_roar",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "giant alien beast roar, deep and terrifying",
+     "duration_sec": 4
+    }
+   }
+  },
+  {
+   "id": "sa_organic_ultimate_fire",
+   "kind": "sfx",
+   "key": "organic_ultimate_fire",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "monster unleashing massive energy blast with roar",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_organic_hit",
+   "kind": "sfx",
+   "key": "organic_hit",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "creature hit, wet thud",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_organic_destroy",
+   "kind": "sfx",
+   "key": "organic_destroy",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "giant creature death cry and collapse",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_boss_enter",
+   "kind": "sfx",
+   "key": "boss_enter",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "colossal war machine approaching, deep horn and ground rumble",
+     "duration_sec": 4
+    }
+   }
+  },
+  {
+   "id": "sa_boss_phase",
+   "kind": "sfx",
+   "key": "boss_phase",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "boss transformation, rising energy then explosive burst",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_boss_hit",
+   "kind": "sfx",
+   "key": "boss_hit",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "heavy armor hit on giant robot, deep metallic clang",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_boss_destroy",
+   "kind": "sfx",
+   "key": "boss_destroy",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "colossal boss destruction, multiple massive explosions, long rumble tail",
+     "duration_sec": 4
+    }
+   }
+  },
+  {
+   "id": "sa_ultimate_charge",
+   "kind": "sfx",
+   "key": "ultimate_charge",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "superweapon charging, rising energy whine and rumble",
+     "duration_sec": 4
+    }
+   }
+  },
+  {
+   "id": "sa_ultimate_fire",
+   "kind": "sfx",
+   "key": "ultimate_fire",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "superweapon firing, massive beam blast",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_ultimate_impact",
+   "kind": "sfx",
+   "key": "ultimate_impact",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "enormous explosion shockwave, deep boom, long tail",
+     "duration_sec": 4
+    }
+   }
+  },
+  {
+   "id": "sa_particle_charge",
+   "kind": "sfx",
+   "key": "particle_charge",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "particle cannon charging, crackling rising electricity",
+     "duration_sec": 4
+    }
+   }
+  },
+  {
+   "id": "sa_particle_fire",
+   "kind": "sfx",
+   "key": "particle_fire",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "particle cannon blast, bright powerful beam",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_particle_impact",
+   "kind": "sfx",
+   "key": "particle_impact",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "particle beam impact explosion, crackling energy",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_blackhole_charge",
+   "kind": "sfx",
+   "key": "blackhole_charge",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "black hole generator charging, deep gravitational warble",
+     "duration_sec": 4
+    }
+   }
+  },
+  {
+   "id": "sa_blackhole_fire",
+   "kind": "sfx",
+   "key": "blackhole_fire",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "black hole launch, deep sucking whoosh",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_blackhole_impact",
+   "kind": "sfx",
+   "key": "blackhole_impact",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "black hole collapse implosion then deep boom",
+     "duration_sec": 4
+    }
+   }
+  },
+  {
+   "id": "sa_ui_click",
+   "kind": "sfx",
+   "key": "ui_click",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "clean futuristic UI click",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_unit_select",
+   "kind": "sfx",
+   "key": "unit_select",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "futuristic UI select blip, two tones",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_upgrade",
+   "kind": "sfx",
+   "key": "upgrade",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "upgrade complete chime, rising sparkle",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_exchange",
+   "kind": "sfx",
+   "key": "exchange",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "futuristic coin exchange chime, metallic",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_victory",
+   "kind": "sfx",
+   "key": "victory",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "short victory brass stinger, triumphant",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_defeat",
+   "kind": "sfx",
+   "key": "defeat",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "short defeat low brass stinger, somber",
+     "duration_sec": 2
+    }
+   }
+  },
+  {
+   "id": "sa_story_lever",
+   "kind": "sfx",
+   "key": "story_lever",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "heavy metal lever pulled in two stages, rusty industrial mechanism clunk, deep",
+     "duration_sec": 3
+    }
+   }
+  },
+  {
+   "id": "sa_story_tracks",
+   "kind": "sfx",
+   "key": "story_tracks",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "giant tank treads of a colossal moving fortress grinding over rubble, deep rumbling metal links",
+     "duration_sec": 5
+    }
+   }
+  },
+  {
+   "id": "sa_story_reactor",
+   "kind": "sfx",
+   "key": "story_reactor",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "huge reactor ignition: charging whine, deep low boom, then steady humming drone",
+     "duration_sec": 6
+    }
+   }
+  },
+  {
+   "id": "sa_story_mess",
+   "kind": "sfx",
+   "key": "story_mess",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "metal canteen pots and trays clinking in a mess hall, light, warm",
+     "duration_sec": 3
+    }
+   }
+  },
+  {
+   "id": "sa_story_radio",
+   "kind": "sfx",
+   "key": "story_radio",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "old radio static, tuning sweep, signal locks in and becomes clear",
+     "duration_sec": 3
+    }
+   }
+  },
+  {
+   "id": "sa_story_ghost_command",
+   "kind": "sfx",
+   "key": "story_ghost_command",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "short distinctive electronic signal, two ringing copper tones, eerie, clean",
+     "duration_sec": 1.5
+    }
+   }
+  },
+  {
+   "id": "sa_story_time_dilation",
+   "kind": "sfx",
+   "key": "story_time_dilation",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "time slowing down near a black hole, deep pitch dropping and stretching drone",
+     "duration_sec": 6
+    }
+   }
+  },
+  {
+   "id": "sa_story_charon_wheel",
+   "kind": "sfx",
+   "key": "story_charon_wheel",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "massive rotating gravity wheel, deep metallic whirring hum, ominous",
+     "duration_sec": 5
+    }
+   }
+  },
+  {
+   "id": "sa_story_charon_anchor",
+   "kind": "sfx",
+   "key": "story_charon_anchor",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "giant harpoon anchor fired and biting into metal hull, heavy impact",
+     "duration_sec": 3
+    }
+   }
+  },
+  {
+   "id": "sa_story_hatch_open",
+   "kind": "sfx",
+   "key": "story_hatch_open",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "heavy airlock hatch opening, air hiss release, massive door lands with a thud",
+     "duration_sec": 4
+    }
+   }
+  },
+  {
+   "id": "sa_story_hatch_fail",
+   "kind": "sfx",
+   "key": "story_hatch_fail",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "heavy airlock hatch fails to open, three dull clunks and a low denial buzz",
+     "duration_sec": 3
+    }
+   }
+  },
+  {
+   "id": "sa_story_answer_yes",
+   "kind": "sfx",
+   "key": "story_answer_yes",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "glass chime chord rising and opening, hopeful, crystalline",
+     "duration_sec": 5
+    }
+   }
+  },
+  {
+   "id": "sa_story_answer_no",
+   "kind": "sfx",
+   "key": "story_answer_no",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "glass chime chord falling to a hollow open fifth, cold, crystalline",
+     "duration_sec": 5
+    }
+   }
+  },
+  {
+   "id": "sa_text_advance",
+   "kind": "sfx",
+   "key": "text_advance",
+   "task": "audio.sfx.generate",
+   "body": {
+    "input": {
+     "prompt": "tiny soft clean UI tick, very short",
+     "duration_sec": 0.5
+    }
+   }
+  }
+ ]
+}

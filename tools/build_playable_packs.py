@@ -5,7 +5,10 @@ from pathlib import Path
 import hashlib,json,zipfile
 ROOT=Path(__file__).resolve().parents[1];dist=ROOT/'dist';dist.mkdir(exist_ok=True)
 web=[ROOT/'game/index.html',ROOT/'game/core.wasm',ROOT/'game/README.md',ROOT/'preview/index.html',ROOT/'preview/audio.html',ROOT/'preview/audio/audio-engine.js',ROOT/'assets/audio/manifest.json',ROOT/'assets/audio/README.md']
-web+=list((ROOT/'assets/audio').rglob('*.ogg'))
+# 音: 既定の v2 を全部と v1 の効果音・cue。v1 の BGM（約 15 MB）と比べる用の v2/sfx_sa は ZIP の上限（95 MB）のため入れない。
+# ZIP の中で ?audio=v1 にすると BGM は鳴らない（効果音は鳴る）。旧の BGM はリポジトリと試聴の頁で聞ける。
+web+=[p for p in (ROOT/'assets/audio').rglob('*.ogg') if not p.relative_to(ROOT/'assets/audio').parts[0]=='bgm' and 'sfx_sa' not in p.parts]
+web+=[ROOT/'assets/audio/v2/manifest.json',ROOT/'assets/audio/v2/README.md']
 web += [ROOT/'story'/name for name in ('index.html','bundle.js','dialogue_ui.js','portrait_runtime.js','README.md','portrait_manifest.json','scenes.json','characters.json','campaign.json','PROGRESS.md')]
 web += list((ROOT/'story/portraits').rglob('*.png'))
 web += list((ROOT/'story/cg').glob('*.png'))
@@ -17,7 +20,7 @@ web += [ROOT/'story/navigation'/name for name in ('index.html','ui.js','galaxy.j
 web += list((ROOT/'story/navigation/sprites').glob('*.png'))
 with zipfile.ZipFile(dist/'chaoshead-browser-game.zip','w',zipfile.ZIP_DEFLATED) as z:
  for p in sorted(web):z.write(p,p.relative_to(ROOT))
- z.writestr('PLAY.txt','Extract this archive and open game/index.html. Keep the folders together. The game runs offline. The browser bundle includes OGG audio; CoreS3 WAV/RGB assets are in the separate SD pack.\n')
+ z.writestr('PLAY.txt','Extract this archive and open game/index.html. Keep the folders together. The game runs offline. The browser bundle includes the default (v2) OGG audio; the old v1 music is not in this archive; CoreS3 WAV/RGB assets are in the separate SD pack.\n')
 sd=ROOT/'.runtime/sd'
 with zipfile.ZipFile(dist/'chaoshead-cores3-sd.zip','w',zipfile.ZIP_DEFLATED) as z:
  for p in sorted(sd.rglob('*')):
