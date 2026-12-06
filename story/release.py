@@ -74,7 +74,37 @@ def cast_additions(root=ROOT):
         row.setdefault('personality', c.get('purpose', ''))
         row.setdefault('clothing', c.get('appearance', ''))
         rows.append(row)
+    return rows + expansion_cast(root, {r['id'] for r in rows})
+
+
+def expansion_cast(root=ROOT, taken=()):
+    """Characters of story/expansion (each species' extra cast with portraits) that the rewrite
+    script may speak with.  Their portrait is story/expansion/portraits/<id>/front.png; a missing
+    picture falls back to the name only, like a pending new character."""
+    path = root / 'story/expansion/characters.json'
+    if script_name() == 'codex' or not path.exists():
+        return []
+    base = {c['id'] for c in json.loads((root / 'story/characters.json').read_text())}
+    rows = []
+    for c in json.loads(path.read_text()):
+        if c['id'] in base:
+            continue
+        if c['id'] in taken:
+            raise ValueError(f"{c['id']}: rewrite cast_additions reuses an expansion id")
+        picture = root / 'story/expansion/portraits' / c['id'] / 'front.png'
+        row = dict(portrait=f"expansion/portraits/{c['id']}", directions=['front'], mouth=['closed'],
+                   expressions=['neutral'], poses=['normal'], eye=['normal'], relations=[],
+                   profileStatus='expansion', portraitStatus='expansion' if picture.exists() else 'pending',
+                   appearance='', clothing='', personality=c.get('purpose', ''), voice={'mode': 'radio-text', 'recording': None})
+        row.update({k: v for k, v in c.items() if k != 'portraitCell'})
+        rows.append(row)
     return rows
+
+
+def transit_source(root=ROOT):
+    """Shipboard talk on the way to a new planet: [{id, stage, cg?, lines:[{speaker,text,...}]}]."""
+    path = script_dir(root) / 'transit.json' if script_name() != 'codex' else root / 'story/navigation/transit.json'
+    return json.loads(path.read_text()) if path.exists() else []
 
 
 def cg_refs_path(root=ROOT):

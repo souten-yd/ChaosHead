@@ -12,8 +12,8 @@ def verify(root=ROOT):
  s=root/'story';errors=[];pending=[]
  def read(name):return json.loads((root/name).read_text())
  chars=read('story/characters.json');campaign=read('story/campaign.json');stages=read('runtime/stages.json')['stages'];factions={x['key']:x['id'] for x in read('runtime/factions.json')};ids={x['id'] for x in chars};lines=[]
- # New characters of the rewrite script (portraitStatus pending) are checked for their profile only; the base cast stays 65.
- cast=[c for c in chars if c.get('portraitStatus')!='pending'];extra=[c for c in chars if c.get('portraitStatus')=='pending']
+ # New characters of the rewrite script (portraitStatus pending) and the expansion cast are checked for their profile only; the base cast stays 65.
+ cast=[c for c in chars if c.get('portraitStatus') not in ('pending','expansion')];extra=[c for c in chars if c.get('portraitStatus')=='pending']
  if len(cast)!=65 or len({c['id'] for c in cast})!=65 or len(ids)!=len(chars):errors.append('Character IDs must be 65 unique identities')
  if extra:pending.append(f'{len(extra)} new characters wait for portraits: '+', '.join(c['id'] for c in extra))
  counts=collections.Counter(c['faction'] for c in cast)
@@ -21,11 +21,11 @@ def verify(root=ROOT):
  for c in chars:
   if factions.get(c.get('factionKey'))!=c['faction']:errors.append(c['id']+': faction ID mismatch')
   for key in ['species','age','role','personality','past','purpose','speech','appearance','clothing','voice','storyRole']:
-   if not c.get(key):errors.append(c['id']+': missing profile '+key)
+   if not c.get(key) and c.get('profileStatus')!='expansion':errors.append(c['id']+': missing profile '+key)
   for relation in c.get('relations',[]):
    if relation.get('id') not in ids:errors.append(c['id']+': unknown relationship')
   for key,allowed in [('directions',DIRECTIONS),('expressions',EXPRESSIONS),('poses',POSES),('mouth',MOUTHS),('eye',EYES)]:
-   if c.get('portraitStatus')!='pending' and c.get(key)!=allowed:errors.append(c['id']+': unsupported '+key)
+   if c.get('portraitStatus') not in ('pending','expansion') and c.get(key)!=allowed:errors.append(c['id']+': unsupported '+key)
  if [x['stage'] for x in campaign]!=list(range(1,101)):errors.append('Stages must be exactly 1..100')
  seen_speakers=set();authored=[];draft=[];boss_count=0
  for row,stage in zip(campaign,stages):

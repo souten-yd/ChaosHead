@@ -1,9 +1,9 @@
 {
  "author": "claude-rewrite",
- "note": "新しい版（story/rewrite）だけで使う人物。立ち絵が届くまで portraitStatus は pending（名前だけ表示）。詳細は docs/STORY_CAST_ADDITIONS.md。",
+ "note": "新しい版（story/rewrite）だけで使う、expansion（story/expansion）に合う人がいない要の人物。id は expansion とぶつからない番号（各種族 _10 以降・人類 f0_20 以降）。立ち絵が届くまで portraitStatus は pending（名前だけ表示）。詳細は docs/STORY_CAST_ADDITIONS.md。",
  "characters": [
   {
-   "id": "f0_10",
+   "id": "f0_20",
    "faction": 0,
    "factionKey": "human-ally",
    "name": "リナ・レイヴン",
@@ -21,25 +21,7 @@
    "priority": "A"
   },
   {
-   "id": "f1_5",
-   "faction": 1,
-   "factionKey": "human-enemy",
-   "name": "カサンドラ・オルセン",
-   "role": "制御塔守備隊長",
-   "age": "51",
-   "species": "人間",
-   "past": "崩落の夜も制御塔を守り、上の決定を疑わずに部下を生かした。",
-   "purpose": "塔と部下を最後まで守る。命令の中身は、知らされた分だけ信じてきた。",
-   "speech": "低く、区切って話す。部下は必ず階級と名前で呼ぶ。",
-   "appearance": "灰色の三つ編み、裾の長い塔守備隊の外套、左腕に重力計の籠手",
-   "voice": {
-    "mode": "radio-text",
-    "recording": null
-   },
-   "priority": "A"
-  },
-  {
-   "id": "f3_5",
+   "id": "f3_10",
    "faction": 3,
    "factionKey": "ally-prism",
    "name": "オリエル",
@@ -57,7 +39,7 @@
    "priority": "A"
   },
   {
-   "id": "f4_5",
+   "id": "f4_10",
    "faction": 4,
    "factionKey": "ally-orbit",
    "name": "ミオ",
@@ -75,7 +57,7 @@
    "priority": "A"
   },
   {
-   "id": "f6_5",
+   "id": "f6_10",
    "faction": 6,
    "factionKey": "hybrid",
    "name": "ヴェスタ",
@@ -93,7 +75,7 @@
    "priority": "A"
   },
   {
-   "id": "f10_5",
+   "id": "f10_10",
    "faction": 10,
    "factionKey": "enemy-swarm",
    "name": "ヒトリ",
@@ -111,43 +93,7 @@
    "priority": "A"
   },
   {
-   "id": "f11_5",
-   "faction": 11,
-   "factionKey": "enemy-null",
-   "name": "NULL-5 ヘラルド",
-   "role": "《ヘッド》の通訳",
-   "age": "稼働44年",
-   "species": "通訳人工知性",
-   "past": "ヌルの中で唯一、崩落の後もヘッドのそばに残り、閉じた耳の前で待ち続けた。",
-   "purpose": "ヘッドの沈黙を、誤訳せずに伝える。",
-   "speech": "二つの声で話す。自分の言葉と、ヘッドの沈黙（長い間）。",
-   "appearance": "中が空洞の白い輪の体、中心に重力レンズの核、周りに浮かぶ光の記号",
-   "voice": {
-    "mode": "radio-text",
-    "recording": null
-   },
-   "priority": "A"
-  },
-  {
-   "id": "f7_5",
-   "faction": 7,
-   "factionKey": "enemy-iron",
-   "name": "ボルト",
-   "role": "鋳造市生まれの見習い",
-   "age": "稼働3年",
-   "species": "鋳造機械生命",
-   "past": "崩落の後に鋳造市の大炉で鋳造された、最初の『統合軍を知らない』機械。",
-   "purpose": "グレッグの弟子になり、星々の船を直すこと。",
-   "speech": "元気な作業報告。知らない言葉をすぐ真似する。",
-   "appearance": "小型の鋳造体、まだ煤のついていない明るい銅色の装甲、大きすぎる工具帯",
-   "voice": {
-    "mode": "radio-text",
-    "recording": null
-   },
-   "priority": "A"
-  },
-  {
-   "id": "f5_5",
+   "id": "f5_10",
    "faction": 5,
    "factionKey": "ally-verdant",
    "name": "ネム",
@@ -158,60 +104,6 @@
    "purpose": "他の星の根の歌を聞くこと。",
    "speech": "覚えたての丁寧語と、根の言い回しが混ざる。",
    "appearance": "小柄、頭に双葉、蔓で編んだ翻訳機の首飾り、裸足",
-   "voice": {
-    "mode": "radio-text",
-    "recording": null
-   },
-   "priority": "B"
-  },
-  {
-   "id": "f8_5",
-   "faction": 8,
-   "factionKey": "enemy-crystal",
-   "name": "ヘマタイト",
-   "role": "晶洞の守備隊長",
-   "age": "成長260周期",
-   "species": "深層結晶生命",
-   "past": "光晶との境界で百年守りに就き、人類も光晶も信じない。",
-   "purpose": "死者の結晶を、一つも持ち出させない。",
-   "speech": "短く硬い命令口調。認めた相手には黙って背を向けて守る。",
-   "appearance": "赤黒い鉄晶の重装体、肩に砕けた古傷の結晶、槍状の腕",
-   "voice": {
-    "mode": "radio-text",
-    "recording": null
-   },
-   "priority": "B"
-  },
-  {
-   "id": "f9_5",
-   "faction": 9,
-   "factionKey": "enemy-abyss",
-   "name": "ラーゲ",
-   "role": "深層の潜航士",
-   "age": "成熟相当19",
-   "species": "深層捕食生命",
-   "past": "モラの妹分。地上の光を見たくて、禁じられた浅い海まで潜ってきた。",
-   "purpose": "空というものを、自分の目で見る。",
-   "speech": "早く短い鰓音。興奮すると言葉が泡になる。",
-   "appearance": "細身で発光する斑点、潜航用の外殻ヘルメット、尾に巻いた救命索",
-   "voice": {
-    "mode": "radio-text",
-    "recording": null
-   },
-   "priority": "B"
-  },
-  {
-   "id": "f2_5",
-   "faction": 2,
-   "factionKey": "wildlife",
-   "name": "ときはみ",
-   "role": "井戸の縁の群れ生物",
-   "age": "不明",
-   "species": "重力適応型群棲生物",
-   "past": "沈んだ下層区の重力の井戸の縁に、崩落の後から棲みついた。時間の遅い場所へ子を産む。",
-   "purpose": "井戸の斜面の、安全な道を知っている。",
-   "speech": "音が遅れて届く鳴き声（言葉なし）。",
-   "appearance": "半透明の長い体、体の後ろ半分が残像のように遅れて見える、淡い紫の光",
    "voice": {
     "mode": "radio-text",
     "recording": null

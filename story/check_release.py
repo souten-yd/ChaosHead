@@ -52,6 +52,9 @@ def check_sources(root=ROOT):
     portraits = load(root, 'story/portrait_manifest.json')['records']
     base = {r['id'] for r in portraits if r['format'] == 'rgba-png' and r['state']['expression'] == 'neutral'
             and (root / 'story' / r['path']).is_file()}
+    # Expansion characters bring their own portrait (story/expansion/portraits/<id>/front.png).
+    base |= {i for i, c in characters.items() if c.get('portraitStatus') == 'expansion'
+             and (root / 'story' / c['portrait'] / 'front.png').is_file()}
     variants = {(r['id'], r['state']['expression']) for r in portraits if r['format'] == 'rgba-png'}
     cg_paths = {r['path'] for r in cg_catalog.records(root / 'story')
                 if r['format'] == 'rgb-png' and (root / 'story' / r['path']).is_file()}
@@ -92,6 +95,12 @@ def check_sources(root=ROOT):
     for index, line in enumerate(opening):
         extra = {k: v for k, v in line.items() if k not in ('speaker', 'text')}
         check_line(f'opening[{index}]', [line.get('speaker'), line.get('text'), extra], True)
+    # Shipboard talk on the way to a planet plays before that stage, so it ships with it.
+    for scene in release.transit_source(root):
+        ships_transit = release.chapter_of(scene['stage']) in shipped
+        for index, line in enumerate(scene['lines']):
+            extra = {k: v for k, v in line.items() if k not in ('speaker', 'text')}
+            check_line(f"transit {scene['id']} (作戦{scene['stage']})[{index}]", [line.get('speaker'), line.get('text'), extra], ships_transit)
     if title_call is not None and not str(title_call.get('title', '')).strip():
         errors.append('prologue titleCall: missing title')
     if release.script_name() == 'rewrite':
