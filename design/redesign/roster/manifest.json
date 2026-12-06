@@ -4,7 +4,7 @@
   "actualByCategory": {
     "machines": 6,
     "wildlife": 3,
-    "fortress": 3,
+    "fortress": 6,
     "hybrid": 3,
     "midboss": 2,
     "boss": 1
@@ -380,6 +380,69 @@
       "height": 160,
       "sha256": "2b6ab7c71d8f2ae25dea0dfee1b8655a8059253b132d1507404e02676b254e9c",
       "source": "source/machines-survey.png",
+      "sourceRect": [
+        1448,
+        0,
+        2172,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "human-milegate",
+      "name": "マイルゲート",
+      "faction": "human-enemy",
+      "role": "街道上の移動検問・救護",
+      "silhouette": "六軸の装輪車体と段状の艦橋、前方の連結車",
+      "motionPlan": "連結部を曲げて段差を越える、停車して前車を切り離し搬入口を開く",
+      "category": "fortress",
+      "path": "sprites/human-milegate.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "3dd959c567c46a387cab7ff3e2cfcad2353717c3a40e4f920ea986e13998b17a",
+      "source": "source/fortress-frontier.png",
+      "sourceRect": [
+        0,
+        0,
+        724,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "swarm-nestcaravan",
+      "name": "ネスト・キャラバン",
+      "faction": "enemy-swarm",
+      "role": "群体の幼生輸送・防衛",
+      "silhouette": "ダンゴムシ状の低い分節殻、細い多脚、背面に畳んだ扇",
+      "motionPlan": "左右で脚の着地をずらして移動、外殻を閉じて輸送槽を保護、背の扇を開いて通信",
+      "category": "fortress",
+      "path": "sprites/swarm-nestcaravan.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "29c0d4b03c1cac111f348427ea4371faadad17f574a6b9a067ec146732bd465c",
+      "source": "source/fortress-frontier.png",
+      "sourceRect": [
+        724,
+        0,
+        1448,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "null-silentbridge",
+      "name": "サイレント・ブリッジ",
+      "faction": "enemy-null",
+      "role": "途絶した回線をつなぐ移動中継拠点",
+      "silhouette": "離れた浮上艇をつなぐ片持ちの高いアーチ、中空の甲板",
+      "motionPlan": "二つの浮上艇が独立して地表を追従、停留時に梁を伸ばし中継器を展開",
+      "category": "fortress",
+      "path": "sprites/null-silentbridge.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "d793aaf2a66645d098e95e419a58b2698f994d8816ac088f18b5f5fbf016a5cd",
+      "source": "source/fortress-frontier.png",
       "sourceRect": [
         1448,
         0,

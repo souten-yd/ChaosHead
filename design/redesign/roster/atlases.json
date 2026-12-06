@@ -72,5 +72,18 @@
       1448,
       2172
     ]
+  },
+  "fortress-frontier": {
+    "category": "fortress",
+    "size": [
+      2172,
+      724
+    ],
+    "edges": [
+      0,
+      724,
+      1448,
+      2172
+    ]
   }
 }
