@@ -77,27 +77,11 @@
     "Stage 73: retreat not authored",
     "Stage 74: retreat not authored",
     "Stage 75: retreat not authored",
-    "Stage 76: start not authored",
-    "Stage 76: important not authored",
-    "Stage 76: after not authored",
     "Stage 76: retreat not authored",
-    "Stage 77: start not authored",
-    "Stage 77: important not authored",
-    "Stage 77: after not authored",
     "Stage 77: retreat not authored",
-    "Stage 78: start not authored",
-    "Stage 78: important not authored",
-    "Stage 78: after not authored",
     "Stage 78: retreat not authored",
-    "Stage 79: start not authored",
-    "Stage 79: important not authored",
-    "Stage 79: after not authored",
     "Stage 79: retreat not authored",
-    "Stage 80: start not authored",
-    "Stage 80: important not authored",
-    "Stage 80: after not authored",
     "Stage 80: retreat not authored",
-    "Stage 80: boss scene missing",
     "Stage 81: start not authored",
     "Stage 81: important not authored",
     "Stage 81: after not authored",
@@ -183,13 +167,13 @@
     "Stage 100: retreat not authored",
     "Stage 100: boss scene missing",
     "Direction/expression/mouth/eye/pose layers are not produced",
-    "25 stages remain templated drafts",
+    "20 stages remain templated drafts",
     "Repeated templated dialogue remains"
   ],
   "characters": 65,
   "stages": 100,
-  "lines": 1543,
-  "uniqueTexts": 1410,
+  "lines": 1599,
+  "uniqueTexts": 1495,
   "speakersUsed": 65,
   "actualBasePortraits": 65,
   "actualRgb565": 70,
@@ -271,14 +255,14 @@
     72,
     73,
     74,
-    75
-  ],
-  "templatedDraftStages": [
+    75,
     76,
     77,
     78,
     79,
-    80,
+    80
+  ],
+  "templatedDraftStages": [
     81,
     82,
     83,
@@ -303,39 +287,23 @@
   "repeatedTexts": [
     {
       "text": "敵の信号を記録して。戦闘の背後に同じ重力網の痕跡がある。",
-      "count": 25
+      "count": 20
     },
     {
       "text": "全員、配置につけ。生きて帰るぞ。",
-      "count": 25
+      "count": 20
     },
     {
       "text": "撤退命令。要塞を失えば全てが終わる。",
-      "count": 25
+      "count": 20
     },
     {
       "text": "作戦区域を確保。次の座標を送ります。",
-      "count": 22
+      "count": 18
     },
     {
       "text": "負傷者を収容しろ。先へ進む。",
-      "count": 22
-    },
-    {
-      "text": "我らは死者の声を忘れない。",
-      "count": 4
-    },
-    {
-      "text": "旧命令を実行中。例外申請を拒否する。",
-      "count": 4
-    },
-    {
-      "text": "命令書には避難民の名前など載っていない。",
-      "count": 4
-    },
-    {
-      "text": "地の底が泣いている。鉄の足音を止めろ。",
-      "count": 4
+      "count": 18
     }
   ],
   "artVisualReview": "Source contact sheet reviewed; per-state continuity and background cleanup remain pending",
