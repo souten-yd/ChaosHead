@@ -24,6 +24,7 @@ if(all.allStagesAuthored&&finalReleased){
  await page.waitForSelector('#storyDialog[open]');
  await page.locator('[data-story="skip"]').click();
  await page.waitForFunction(()=>ChaosGame.core.storySeen(796));
+ assert.equal(await page.evaluate(()=>ChaosGame.sound.music?.dataset.key),'human-ally/frontier');
  assert.equal(await page.locator('#result').evaluate(el=>el.open),false);
  await page.locator('[data-story="skip"]').click();
  await page.waitForSelector('#result[open]');
@@ -50,6 +51,7 @@ await page.evaluate(()=>{
 await page.locator('#stage').evaluate(el=>{const option=el.querySelector('[value="41"]');option.disabled=false;el.value='41';});
 await page.locator('#start').click();
 await page.waitForFunction(()=>ChaosGame.story.scene?.id===805);
+assert.equal(await page.evaluate(()=>ChaosGame.sound.music?.dataset.key),'ally-orbit/frontier');
 const cruiseAge=await page.evaluate(()=>ChaosGame.core.navMetric(11));
 await page.waitForTimeout(100);
 assert.equal(await page.evaluate(()=>ChaosGame.core.navMetric(11)),cruiseAge);

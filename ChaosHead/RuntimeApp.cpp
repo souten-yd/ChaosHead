@@ -14,6 +14,7 @@
 #include "Present.h"
 #include "Tilt.h"
 #include "StoryUI.h"
+#include "../runtime/StoryAudio.h"
 #include "ArcIndexUI.h"
 #include "StoryPerf.h"
 #include "StoryFlow.h"
@@ -27,7 +28,7 @@ namespace {
 using namespace chaos;
 #include "Version.h"
 constexpr const char*kFirmwareVersion=CHAOS_VERSION;
-device::StoryUI storyPlayer;device::StoryPerf storyPerf;bool storyEnabled=true,storyImportant=false,storyOutcome=false,transitChecked=false;
+device::StoryUI storyPlayer;device::StoryPerf storyPerf;bool storyEnabled=true,storyImportant=false,storyOutcome=false,transitChecked=false,endingReplay=false;
 // Prisma の Arc Index（関節つきの姿勢の絵を戦闘の間だけ PSRAM に持つ）
 device::ArcIndexUI arcIndex;
 // 章の扉と終わり・航行（判定は runtime/Campaign.h、ブラウザと共通）。rehearsal はシリアルの試験用: 保存を書かず、解放範囲を仮に広げ、演習の装備で戦う
@@ -49,15 +50,53 @@ bool inside(int x,int y,int bx,int by,int w,int h){return x>=bx&&x<bx+w&&y>=by&&
 uint16_t unlockedNow(){return rehearsal&&rehearsalUnlocked?rehearsalUnlocked:save.unlocked;}
 void persist(){if(rehearsal)return;if(!saveStore.store(save))message("SAVE FAILED / ORIGINAL PRESERVED");}
 uint8_t effectiveAttack(size_t i){int n=unitIndex(save.deck[i]);return n<0?0:save.weapon[i]==255?kUnits[n].attack:save.weapon[i];}
-void prepareHangar(){arcIndex.release();storyPlayer.clear();if(voyage.active())voyage.cancel();trial.release();audio.stop();storage.images.clear();renderer.flushRle();storage.prepareFortress(save.fortress,save.baseLevel,0);forceOpening=false;screen=Screen::Hangar;}
+void prepareHangar(){endingReplay=false;arcIndex.release();storyPlayer.clear();if(voyage.active())voyage.cancel();trial.release();audio.stop();storage.images.clear();renderer.flushRle();storage.prepareFortress(save.fortress,save.baseLevel,0);forceOpening=false;screen=Screen::Hangar;}
 void filtered(){friendlyCount=0;for(size_t i=0;i<kCatalogCount;i++)if(!kUnits[i].side&&(factionFilter<0||kUnits[i].faction==factionFilter))friendly[friendlyCount++]=i;if(rosterPage>=(friendlyCount+3)/4)rosterPage=0;}
 void prepareRoster(){storage.images.clear();renderer.flushRle();for(size_t i=0;i<4;i++){size_t j=rosterPage*4+i;if(j<friendlyCount){auto&d=kUnits[friendly[j]];storage.prepareUnit(d.key,d.attack,0);}}}
 void enterDeck(){audio.stop();screen=Screen::Deck;filtered();prepareRoster();}
+bool bossMusic=false;
+uint16_t appliedSceneAudio=65535;
+
+void prepareStoryAudio(int faction,uint16_t stage,bool opening,bool replay=false){
+ int16_t tracks[4]{};
+ size_t count=0;
+ for(const auto& cue:story::audioCues){
+  const auto* scene=story::find(cue.scene);
+  if(!scene||cue.track<0)continue;
+  const bool use=replay?(cue.scene==796||cue.scene==798):
+   (faction<0?(scene->trigger==story::Trigger::Transit&&scene->stage==stage):
+    ((scene->stage==stage&&scene->trigger!=story::Trigger::Transit)||(opening&&cue.scene==800)));
+  if(!use)continue;
+  bool duplicate=false;
+  for(size_t i=0;i<count;i++)duplicate|=tracks[i]==cue.track;
+  if(!duplicate&&count<4)tracks[count++]=cue.track;
+ }
+ audio.prepare(faction,tracks,count);
+ appliedSceneAudio=65535;
+}
+
+void updateAudio(){
+ if(screen!=Screen::Battle&&!storyPlayer.active())return;
+ device::Timed t(device::PsAudio);
+ const auto id=storyPlayer.activeSceneId();
+ if(id!=appliedSceneAudio){
+  const auto* cue=story::audioCue(id);
+  if(cue){
+   audio.select(cue->track);
+   if(cue->effect)audio.play(cue->effect);
+  }else if(id==65535&&screen==Screen::Battle&&!battle.done){
+   audio.select(battle.stage.faction*5+(bossMusic?3:1));
+  }
+  appliedSceneAudio=id;
+ }
+ audio.update();
+}
+
 void startBattle(bool training,uint16_t stageOverride=0){
  arcIndex.release();
  audio.stop();storage.images.clear();renderer.flushRle();canvas.fillScreen(ui::kBg);kit.plate(40,92,240,50);text(160,108,"LOADING OPERATION",ui::kSand);text(160,126,"NO IMAGE SD READS IN BATTLE",ui::kDim);presenter.settle();canvas.pushSprite(0,0);presenter.invalidate();uint32_t start=millis();
  uint16_t stageId=stageOverride?stageOverride:training?5:selectedStage;practice=training;storyPlayer.enabled=!training&&storyEnabled&&chaos::story::released(stageId);storyImportant=storyOutcome=chapterClosed=false;auto c=storage.stage(stageId);SaveData session=save;if(training||rehearsal){session.baseLevel=4;session.fortressLevels[session.fortress]=4;for(size_t i=0;i<kDeckSize;i++)session.armor[i]=session.frame[i]=session.weaponLevel[i]=3;sealSave(session);}
- if(storyPlayer.enabled)storyPlayer.prepare(stageId,forceOpening||!storyPlayer.openingSeen());else storyPlayer.clear();storage.prepare(session,c);arcIndex.preload(session,storage.mounted);audio.prepare(c.faction);storage.images.lock(true);if(!battle.start(session,c,fixedSeed?fixedSeed:(millis()|1))){message("INVALID STAGE / DECK");prepareHangar();return;}battle.storyMode=storyPlayer.enabled;if(training||rehearsal)battle.energy=9999;cues.start();unlockedAtStart=save.unlocked;
+ if(storyPlayer.enabled)storyPlayer.prepare(stageId,forceOpening||!storyPlayer.openingSeen());else storyPlayer.clear();storage.prepare(session,c);arcIndex.preload(session,storage.mounted);bossMusic=false;if(storyPlayer.enabled)prepareStoryAudio(c.faction,stageId,forceOpening||!storyPlayer.openingSeen());else audio.prepare(c.faction);storage.images.lock(true);if(!battle.start(session,c,fixedSeed?fixedSeed:(millis()|1))){message("INVALID STAGE / DECK");prepareHangar();return;}battle.storyMode=storyPlayer.enabled;if(training||rehearsal)battle.energy=9999;cues.start();unlockedAtStart=save.unlocked;
  loadMs=millis()-start;imageReadsAtBattle=storage.images.readCount;camera=0;deckPage=0;selectedAbility=BaseAbility::Artillery;screen=Screen::Battle;banner[0]=0;lastFrame=millis();lastFrameUs=micros();if(test.mode!=TestMode::Soak)device::perf().reset();if(!training&&chaos::play::firstAppearance(stageId)){snprintf(banner,sizeof banner,"FIRST CONTACT: %s",chaos::play::factionShort(c.faction));}{bool opening=forceOpening;forceOpening=false;if(storyPlayer.enabled){if(opening||!storyPlayer.openingSeen())storyPlayer.play(8);else if(!storyPlayer.play(0))storyPlayer.play(1);}}
 }
 // 出撃（ブラウザの start と同じ順）: 公開中の章なら 章の扉（最初の作戦）→ 航行 → 戦闘。公開範囲の外は物語なしの戦闘。
@@ -92,7 +131,7 @@ void effects(){Event e;while(battle.popEvent(e)){
  else if(e.type==EventType::Hit||e.type==EventType::Death){audio.play(e.type==EventType::Death?(organic?"organic_destroy":"unit_destroy"):(organic?"organic_hit":"unit_hit"));if(e.type==EventType::Death&&e.value)audio.play("boss_destroy",true);bool death=e.type==EventType::Death;renderer.impact(e.x,e.side?ui::kSand:ui::kRust,death);
   // 破片: 撃破は 5 個（大型機 14 個）を上へ散らす。機械は鋼と橙、生物は淡い緑。被弾は火花 2 個。
   int count=death?(e.value?14:5):2;for(auto&p:battle.particles)if(!p.life){p={e.x+float(random(-6,7)),float(death?random(126,140):134),float(random(-42,43)),float(death?random(-58,-14):random(-30,2)),uint16_t(organic?(count&1?ui::kOlive:ui::kDim):(count&1?ui::kAmber:ui::kDim)),uint16_t(death?750:220)};if(!--count)break;}}
- else if(e.type==EventType::Boss){storyPlayer.play(3);audio.boss();audio.play("boss_enter",true);}
+ else if(e.type==EventType::Boss){bossMusic=true;storyPlayer.play(3);audio.boss();audio.play("boss_enter",true);}
  else if(e.type==EventType::Retreat){storyPlayer.play(7);message("CHARON RETREAT / TRACK RECORDED");}
  else if(e.type==EventType::BossPhase)audio.play("boss_phase",true);
  else if(e.type==EventType::Victory)audio.play("victory",true);
@@ -175,7 +214,7 @@ void drawHangar(){char b[96];
  else if(chapter){char name[24];device::chapterName(name,sizeof name,chapter->number);snprintf(b,sizeof b,"%sは制作中・戦闘のみ",name);device::jpText(canvas,50,80,b,ui::kDim,middle_left);}
  else{snprintf(b,sizeof b,"FORTRESS %02u",save.fortress+1);kit.left(50,80,b,ui::kDim);}kit.pips(243,77,save.baseLevel,4);button(8,94,30,40,"<");button(282,94,30,40,">");
  int price=upgradePrice(save,0);if(price)snprintf(b,sizeof b,"REFIT BASE / CR %d",price);else snprintf(b,sizeof b,"BASE AT MAX");button(8,152,148,32,b,!price||save.credits<price?Tone::Off:Tone::Normal);button(164,152,148,32,"DECK / 10 UNITS");
- button(8,192,96,32,"EQUIP");button(112,192,96,32,"SETUP");button(216,192,96,32,"DRILL");if(banner[0])text(160,233,banner,ui::kAmber);
+ button(8,192,96,32,"EQUIP");button(112,192,96,32,"SETUP");button(216,192,96,32,"DRILL");if(storyPlayer.endingSeen())button(8,225,98,15,"ENDING REPLAY");if(banner[0])text(208,233,banner,ui::kAmber);
 }
 void draw(){if(storyPlayer.active()){storyPlayer.draw(canvas);return;}if(chapterCard.active){chapterCard.draw(canvas);return;}if(screen==Screen::Travel){voyage.draw(canvas,renderer,save);return;}if(!(screen==Screen::Battle&&device::opt.hud2&&(frameNo&1)&&!diagOverlay&&!banner[0]&&!battle.done&&!forceHud))canvas.fillScreen(ui::kBg);char b[96];
  if(screen==Screen::Battle){drawBattle();return;}
@@ -208,6 +247,12 @@ void touch(int x,int y){if(storyPlayer.active()){storyPlayer.input(x,y);return;}
  if(screen==Screen::Redesign){if(y>=196){if(x<160){trial.plan=(trial.plan+(x<80?device::RedesignTrial::kPlans-1:1))%device::RedesignTrial::kPlans;trial.load();}else if(x<236)trial.page=(trial.page+1)%trial.pages();else{trial.release();screen=Screen::Diagnostics;}}return;}
  if(screen==Screen::Diagnostics){if(y>=205){if(x<108){audio.stop();storage.images.clear();screen=Screen::Redesign;trial.load();}else if(x<212)prepareHangar();else{audio.setMuted(!audio.muted);device::saveMute(audio.muted);}}else if(y>=170&&y<196){if(x<108){if(calibrateTilt())message("TILT ZEROED");}else if(x<212){tilt.sens=(tilt.sens+1)%device::Tilt::kLevels;tilt.save();}else{tilt.on=!tilt.on;tilt.save();}}return;}
  if(screen==Screen::Hangar){
+  if(y>=225&&x<108&&storyPlayer.endingSeen()){
+   presenter.settle();
+   endingReplay=storyPlayer.beginEndingReplay();
+   if(endingReplay)prepareStoryAudio(-1,100,false,true);
+   return;
+  }
 #ifdef CHAOS_LAUNCHER
   if(x<76&&y<24){audio.stop();M5.Speaker.stop();launcher::back();}
 #endif
@@ -382,17 +427,29 @@ void runtimeLoop(){
 #ifdef CHAOS_LAUNCHER
  static bool confirmed=false;if(!confirmed&&millis()>30000){confirmed=true;launcher::confirm();}  // 30 秒動いた＝正常に起動できたとランチャーへ知らせる
 #endif
- uint32_t now=millis();if(frameCapMs&&now-lastFrame<frameCapMs){if(screen==Screen::Battle){device::Timed t(device::PsAudio);audio.update();}delay(1);return;}
+ uint32_t now=millis();if(frameCapMs&&now-lastFrame<frameCapMs){updateAudio();delay(1);return;}
  uint32_t dt=now-lastFrame;if(!dt)dt=1;lastFrame=now;uint32_t start=micros(),interval=start-lastFrameUs;lastFrameUs=start;lastIntervalUs=interval;frameNo++;
  testDrive(now);
  if(chapterCard.active&&chapterCard.update(dt))chapterDone();
  if(screen==Screen::Title)titleScreen.update(dt);
  // 航行（Travel.h の Pose が正）。恒星間の巡航に入ったら、その作戦の船内の会話（transit）を 1 度だけ挟む。会話の間は航行を止める
- if(screen==Screen::Travel&&!storyPlayer.active()){storyPlayer.completedTrigger=255;voyage.update(dt);if(!transitChecked&&voyage.journey().phase()==nav::Phase::Cruise){transitChecked=true;presenter.settle();storyPlayer.playTransit(voyage.journey().target());}else if(voyage.arrived())arrive();}
+ if(screen==Screen::Travel&&!storyPlayer.active()){if(storyPlayer.completedTrigger==uint8_t(story::Trigger::Transit))audio.stop();storyPlayer.completedTrigger=255;voyage.update(dt);if(!transitChecked&&voyage.journey().phase()==nav::Phase::Cruise){transitChecked=true;presenter.settle();if(storyPlayer.playTransit(voyage.journey().target()))prepareStoryAudio(-1,voyage.journey().target(),false);}else if(voyage.arrived())arrive();}
  bool narrativeFrame=storyPlayer.active();if(narrativeFrame)storyPlayer.update(dt);
  else if(screen==Screen::Battle&&storyPlayer.enabled&&storyPlayer.completedTrigger!=255){uint8_t done=storyPlayer.completedTrigger;storyPlayer.completedTrigger=255;if(done==8)storyPlayer.play(0);else if(done==0)storyPlayer.play(1);else if(done==4)storyPlayer.play(6);if(!storyPlayer.active())storyPlayer.nextQueued();narrativeFrame=storyPlayer.active();}
  // 章の終わり: 公開中の章の最後の作戦に勝ち、勝利・帰投の会話が済んだら（ブラウザの result と同じ順）
  if(screen==Screen::Battle&&!narrativeFrame&&!chapterClosed&&!chapterCard.active&&storyOutcome&&battle.done&&battle.won&&!practice&&storyPlayer.enabled&&!storyPlayer.pending()&&storyPlayer.completedTrigger==255&&chaos::story::closesChapter(battle.stage.id)){chapterClosed=true;chapterCard.open(battle.stage.id,true);}
+ // エンディングの回想（Codex）: 最終勝利の会話のあと後日談を続け、終わったら格納庫へ戻る
+ if(endingReplay&&!storyPlayer.active()&&storyPlayer.completedTrigger!=255){
+  const uint8_t trigger=storyPlayer.completedTrigger;
+  storyPlayer.completedTrigger=255;
+  if(trigger==4&&storyPlayer.play(6,true))narrativeFrame=true;
+  else{
+   endingReplay=false;
+   presenter.settle();
+   audio.stop();
+   storyPlayer.clear();
+  }
+ }
  uint64_t storyPush=device::perf().secSum[device::PsPush],storyAudio=device::perf().secSum[device::PsAudio];
  if(screen==Screen::Battle&&!narrativeFrame){
   {device::Timed t(device::PsUpdate);if(!battle.done){if(device::opt.substep){uint32_t left=dt;int guard=0;while(left&&guard++<8){uint32_t step=left>33?33:left;battle.update(step);left-=step;}}else battle.update(dt);effects();if(uint8_t cue=cues.poll(battle)){if(cue&chaos::play::BossSoon)message("LARGE UNIT SIGNAL RISING");if(cue&chaos::play::Finish)message("ENEMY BASE CRITICAL / PUSH");if(cue&chaos::play::Danger)message("DANGER / FORTRESS CRITICAL");}if(!practice&&!rehearsal&&battle.claimReward(save)){streak.record(battle.won,false);persist();}}else battle.update(dt);}
@@ -405,13 +462,13 @@ void runtimeLoop(){
  if(presenter.overlaps()){
   {device::Timed t(device::PsDraw);draw();}
   {device::Timed t(device::PsPush);presenter.settle();}
-  if(screen==Screen::Battle){device::Timed t(device::PsAudio);audio.update();}
+  updateAudio();
   {device::Timed t(device::PsPush);presenter.push();}
  }else{
   {device::Timed t(device::PsPush);presenter.settle();}
   {device::Timed t(device::PsDraw);draw();}
   {device::Timed t(device::PsPush);presenter.push();}
-  if(screen==Screen::Battle){device::Timed t(device::PsAudio);audio.update();}
+  updateAudio();
  }
  if(screen==Screen::Battle&&!narrativeFrame)renderer.tickEffects();
  workUs=micros()-start;device::perf().frame(interval,workUs);if(narrativeFrame){storyPerf.wasActive=true;storyPerf.frame(interval,workUs,uint32_t(device::perf().secSum[device::PsPush]-storyPush),uint32_t(device::perf().secSum[device::PsAudio]-storyAudio));}else if(storyPerf.wasActive){storyPerf.wasActive=false;storyPerf.report(storyPlayer.loadMicros,audio.queueGaps,audio.readErrors,storyPlayer.memory());}

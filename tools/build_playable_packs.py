@@ -9,7 +9,7 @@ web=[ROOT/'game/index.html',ROOT/'game/core.wasm',ROOT/'game/README.md',ROOT/'pr
 # ZIP の中で ?audio=v1 にすると BGM は鳴らない（効果音は鳴る）。旧の BGM はリポジトリと試聴の頁で聞ける。
 web+=[p for p in (ROOT/'assets/audio').rglob('*.ogg') if not p.relative_to(ROOT/'assets/audio').parts[0]=='bgm' and 'sfx_sa' not in p.parts]
 web+=[ROOT/'assets/audio/v2/manifest.json',ROOT/'assets/audio/v2/README.md']
-web += [ROOT/'story'/name for name in ('index.html','bundle.js','dialogue_ui.js','portrait_runtime.js','README.md','portrait_manifest.json','scenes.json','characters.json','campaign.json','PROGRESS.md')]
+web += [ROOT/'story'/name for name in ('index.html','bundle.js','dialogue_ui.js','portrait_runtime.js','README.md','portrait_manifest.json','scenes.json','characters.json','campaign.json','audio_cues.json','emission_anchors.json','PROGRESS.md')]
 web += list((ROOT/'story/portraits').rglob('*.png'))
 web += list((ROOT/'story/cg').glob('*.png'))
 web += [ROOT/'story/boss/charon.png',ROOT/'story/charon_manifest.json']
@@ -51,7 +51,7 @@ with zipfile.ZipFile(dist/'chaoshead-story-portraits.zip','w',zipfile.ZIP_DEFLAT
    if p in skip:continue
    # story/evidence/motion は動きの検査の記録（GIF・コマ・数値）。配布の包みには入れない
    if p.is_file() and not p.is_relative_to(ROOT/'story/art/cg') and not p.is_relative_to(ROOT/'story/evidence/motion'):z.write(p,p.relative_to(ROOT))
- for name in ('README.md','PROGRESS.md','characters.json','campaign.json','scenes.json','portrait_manifest.json','portrait_availability.json','charon_manifest.json','build_charon.py','build_portraits.py','build_story.py','install_sd.py','index.html','bundle.js','dialogue_ui.js','portrait_runtime.js'):
+ for name in ('README.md','PROGRESS.md','characters.json','campaign.json','scenes.json','audio_cues.json','emission_anchors.json','portrait_manifest.json','portrait_availability.json','charon_manifest.json','build_charon.py','build_portraits.py','build_story.py','install_sd.py','index.html','bundle.js','dialogue_ui.js','portrait_runtime.js'):
   p=ROOT/'story'/name;z.write(p,p.relative_to(ROOT))
 expansion=ROOT/'story/expansion'
 expansion_manifest=json.loads((expansion/'manifest.json').read_text())

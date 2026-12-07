@@ -1,0 +1,5 @@
+[
+  {"id":"human-milegate","name":"マイルゲート","faction":"human-enemy","role":"街道上の移動検問・救護","silhouette":"六軸の装輪車体と段状の艦橋、前方の連結車","motionPlan":"連結部を曲げて段差を越える、停車して前車を切り離し搬入口を開く"},
+  {"id":"swarm-nestcaravan","name":"ネスト・キャラバン","faction":"enemy-swarm","role":"群体の幼生輸送・防衛","silhouette":"ダンゴムシ状の低い分節殻、細い多脚、背面に畳んだ扇","motionPlan":"左右で脚の着地をずらして移動、外殻を閉じて輸送槽を保護、背の扇を開いて通信"},
+  {"id":"null-silentbridge","name":"サイレント・ブリッジ","faction":"enemy-null","role":"途絶した回線をつなぐ移動中継拠点","silhouette":"離れた浮上艇をつなぐ片持ちの高いアーチ、中空の甲板","motionPlan":"二つの浮上艇が独立して地表を追従、停留時に梁を伸ばし中継器を展開"}
+]

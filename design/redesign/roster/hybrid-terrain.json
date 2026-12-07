@@ -1,0 +1,5 @@
+[
+ {"id":"hybrid-burrowtender","name":"バロウ・テンダー","faction":"hybrid","role":"崩落坑道の掘削・救助","silhouette":"地面近くの白い分節胴、鋼の掘削頭、腹の細い移動帯","motionPlan":"腹で滑りつつ前肢で地盤を調べる、頭を下げて土を押す、後ろの節を曲げて方向転換"},
+ {"id":"verdant-canopyhinge","name":"キャノピー・ヒンジ","faction":"ally-verdant","role":"樹冠付近の採取・保全","silhouette":"苔をまとった縦長の胴、左右に開く陶製の鉤腕、赤い共生根","motionPlan":"片腕を支点に胴を持ち上げ、反対の鉤を掛け直す。停止時に共生根が足場を補助する"},
+ {"id":"abyss-coilwisp","name":"コイル・ウィスプ","faction":"enemy-abyss","role":"浅層から深層へ観測器を運ぶ偵察生物","silhouette":"浮遊する渦巻き殻、下に吊るされた頭部、小さな機械の安定翼と感覚触手","motionPlan":"外周の安定翼を別々に傾けて旋回、触手を流れに合わせ、浮力を切り替えて急降下"}
+]
