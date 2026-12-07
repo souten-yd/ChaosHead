@@ -14,7 +14,7 @@ try{
  await page.waitForFunction(()=>window.BattleLab&&BattleLab.selection.entry,null,{timeout:60000});
  const declared=JSON.parse(fs.readFileSync(path.join(root,'design/redesign/roster/cores3/manifest.json'),'utf8')).records.length;
  const counts=await page.evaluate(()=>{const n=k=>BattleLab.entries.filter(e=>e.kind===k).length;return {entries:BattleLab.entries.length,rigTotal:BattleLab.rigTotal,rig:n('rig'),lab:n('lab'),codex:n('codex'),arc:n('arc'),core:n('core')}});
- assert.equal(counts.rigTotal,declared);assert.equal(counts.rig,declared);
+ assert.equal(counts.rigTotal,declared);assert.equal(counts.rig,await page.evaluate(()=>[...LabBattle.illustratedRigs.keys()].filter(key=>!key.includes('@')).length));
  assert.equal(counts.rig+counts.arc+counts.core,500);assert(counts.codex>0);
  await page.evaluate(()=>Promise.all([...LabBattle.illustratedRigs.values()].map(r=>r.ready)));
  await page.click('#blPause');
@@ -37,7 +37,7 @@ try{
    if(e.type==='unit'&&e.rig){BattleLab.setView('zoom');run(e,e.id+' 拡大');BattleLab.setView('battle')}}
   // 物語の配置: 置かれた作戦を選ぶと roster の絵で描く。置かれていない作戦では元の描き方
   let placed=0;for(const e of BattleLab.entries){if(e.type!=='unit')continue;for(const a of BattleLab.appear[e.index]){const st=LabBattle.CODEX.stages[a.stage],id=st&&(a.boss?st.boss:st.skins&&st.skins[e.index]);
-    BattleLab.select(e.id,{stage:a.stage,boss:a.boss});BattleLab.seek(100);draws++;if(id){placed++;const rig=LabBattle.illustratedRigs.get(e.unit.key);const want=rig?.placement===id?'rig':'codex';if(BattleLab.path!==want)bad.push(e.id+' 作戦 '+a.stage+': 配置の絵が出ない')}else if(BattleLab.path==='codex')bad.push(e.id+' 作戦 '+a.stage+': 配置が無いのに roster の絵')}}
+    BattleLab.select(e.id,{stage:a.stage,boss:a.boss});BattleLab.seek(100);draws++;if(id){placed++;const rig=LabBattle.illustratedRigFor(e.unit.key,a.stage,a.boss);const want=rig?.placement===id?'rig':'codex';if(BattleLab.path!==want)bad.push(e.id+' 作戦 '+a.stage+': 配置の絵が出ない')}else if(BattleLab.path==='codex')bad.push(e.id+' 作戦 '+a.stage+': 配置が無いのに roster の絵')}}
   return {draws,motions,zoomMotions,placed,paths,bad};
  });
  assert.deepEqual(sweep.bad.slice(0,20),[]);assert(sweep.placed>0);

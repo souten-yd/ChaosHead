@@ -1,0 +1,94 @@
+{
+  "unit": "iron-kilncolossus",
+  "source": "../../sprites/iron-kilncolossus.png",
+  "sourceSha256": "220edd916fc1b83d74f140d47696d4ff054673c2bf4061e51fc0428207cf9a2a",
+  "drawOrder": [
+    "rear_legs",
+    "front_legs",
+    "chassis",
+    "mill",
+    "drive_arm"
+  ],
+  "parts": {
+    "rear_legs": {
+      "path": "rear_legs.png",
+      "origin": [
+        15,
+        99
+      ],
+      "pivot": [
+        47,
+        8
+      ],
+      "size": [
+        105,
+        56
+      ],
+      "sha256": "248f0afc0a78dfbbac3980f6e781456be6980cbf099b8f06550c8154c4af1d71"
+    },
+    "front_legs": {
+      "path": "front_legs.png",
+      "origin": [
+        119,
+        103
+      ],
+      "pivot": [
+        48,
+        4
+      ],
+      "size": [
+        115,
+        52
+      ],
+      "sha256": "8666a7c6a66fa2c39222105161d9ffcb11a07aff3c79be6be3a48e0ad946b848"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        15,
+        3
+      ],
+      "pivot": [
+        113,
+        151
+      ],
+      "size": [
+        159,
+        152
+      ],
+      "sha256": "e6a83ccb961304bb5c2bacf8ee4319dbc9582675f641edc0555d816dd19b2d16"
+    },
+    "mill": {
+      "path": "mill.png",
+      "origin": [
+        168,
+        34
+      ],
+      "pivot": [
+        36,
+        45
+      ],
+      "size": [
+        73,
+        93
+      ],
+      "sha256": "cedde3910c5036c1758650b7e5cfe536cb05ae9556e1df969ff3abf5ee190663"
+    },
+    "drive_arm": {
+      "path": "drive_arm.png",
+      "origin": [
+        143,
+        56
+      ],
+      "pivot": [
+        10,
+        23
+      ],
+      "size": [
+        66,
+        45
+      ],
+      "sha256": "596b02e660bb85f3e1cdc8d9569a810ce39b39e007221ad058b1d22b83719fa5"
+    }
+  }
+}

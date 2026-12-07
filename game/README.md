@@ -172,3 +172,9 @@ Dune Keel articulates the third stage 86 story skin on `wildlife-46`.
 The broad hind paddle pushes off as the front paddle folds. The
 finisher compresses the body before an upward surge with the keel
 tilted back.
+
+Kiln Colossus uses the stage 80 boss variant of `enemy-iron-29`.
+It walks on alternating crawler legs and raises its mill wheel before
+driving it down. The same catalog key still uses Anvil Warden in stages
+87 and 94 and for regular enemies. CoreS3 preloads the stage variant
+within the existing illustrated cache budget.

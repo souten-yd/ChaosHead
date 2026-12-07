@@ -46,7 +46,7 @@ def _cut(text, start, end, what):
 def illustrated_script(root=ROOT):
     painted_rigs=root / "design/redesign/roster/rigs"
     painted_script='\n'.join((painted_rigs/rig/name).read_text()
-        for rig in ('army-telltale','wildlife-basaltbell','orbit-periapsis','swarm-shearstitch','iron-talusrigger','crystal-veilcathedral','abyss-tidemantle','null-deadletter','verdant-rootlantern','ally-breakwater','swarm-gyromantis','wildlife-ribbonray','iron-anvilwarden','swarm-scarletarbiter','orbit-mantascout','wildlife-stoneshovel','wildlife-reedstrider','hybrid-spinecourier','null-parallax','crystal-crescentkeeper','abyss-skateguard','human-wheelbailiff','abyss-pressurebell','swarm-wingchoir','crystal-tripillar','prism-forksentinel','verdant-clampthicket','iron-hingebulwark','null-shardledger','wildlife-wheelcoil','wildlife-duneplow','wildlife-dunekeel') for name in ('parts.js','render.js'))
+        for rig in ('army-telltale','wildlife-basaltbell','orbit-periapsis','swarm-shearstitch','iron-talusrigger','crystal-veilcathedral','abyss-tidemantle','null-deadletter','verdant-rootlantern','ally-breakwater','swarm-gyromantis','wildlife-ribbonray','iron-anvilwarden','swarm-scarletarbiter','orbit-mantascout','wildlife-stoneshovel','wildlife-reedstrider','hybrid-spinecourier','null-parallax','crystal-crescentkeeper','abyss-skateguard','human-wheelbailiff','abyss-pressurebell','swarm-wingchoir','crystal-tripillar','prism-forksentinel','verdant-clampthicket','iron-hingebulwark','null-shardledger','wildlife-wheelcoil','wildlife-duneplow','wildlife-dunekeel','iron-kilncolossus') for name in ('parts.js','render.js'))
     annelid_png=(painted_rigs.parent/'sprites/hybrid-bellows-annelid.png').read_bytes()
     painted_script+='\nconst annelidEmbedded="data:image/png;base64,'+base64.b64encode(annelid_png).decode()+'";\n'
     painted_script+=(painted_rigs/'hybrid-bellows-annelid/render.js').read_text()+'\n'+(root/'game/illustrated-rigs.js').read_text()
@@ -71,7 +71,7 @@ def battle_script(root=ROOT):
             f'const VIEW_H={view.group(1)},GROUND=VIEW_H-{view.group(2)},ATTACKS={attacks.group(1)},STATE={states.group(1)},DEFEAT_CLIP={defeat.group(1)};\n'
             'const metrics=new Float64Array(32);let camera=0;const R={star,glowLine,ring,jointAltitude};'
             'const arcIndexRig=new ArcIndexRenderer(window.ArcIndexParts);\n' + codex +
-            '\nreturn {drawIllustratedRig,illustratedRigs,VIEW_H,GROUND,ATTACKS,STATE,DEFEAT_CLIP,CODEX,codexLook,codexBase,codexTop,drawCodexUnit,drawCodexBase,drawArcIndex,arcIndexRig,'
+            '\nreturn {drawIllustratedRig,illustratedRigFor,illustratedRigs,VIEW_H,GROUND,ATTACKS,STATE,DEFEAT_CLIP,CODEX,codexLook,codexBase,codexTop,drawCodexUnit,drawCodexBase,drawArcIndex,arcIndexRig,'
             'setStage(n){metrics[13]=n}};\n})();')
 
 

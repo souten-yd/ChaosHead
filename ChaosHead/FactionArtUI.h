@@ -5,18 +5,19 @@
 namespace device {
 class FactionArtUI {
  // Reserve slots for the enemy roster, one boss and the entire allied deck.
- static constexpr size_t kSlots=8+1+chaos::kDeckSize;
+ static constexpr size_t kSlots=8+2+chaos::kDeckSize;
  static constexpr size_t kBudget=3*1024*1024;
- struct Slot { uint16_t key; uint16_t* pixels; uint8_t frames, alternateMask; };
+ struct Slot { uint16_t key, stage; uint16_t* pixels; uint8_t frames, alternateMask; };
  Slot slots_[kSlots]{};
  size_t loaded_=0,bytesLoaded_=0;
+ uint16_t stage_=0;
 
- void load(uint16_t key){
+ void load(uint16_t key,uint16_t stage=0){
   using namespace chaos;
   if(loaded_==kSlots)return;
-  for(size_t i=0;i<loaded_;i++)if(slots_[i].key==key)return;
+  for(size_t i=0;i<loaded_;i++)if(slots_[i].key==key&&slots_[i].stage==stage)return;
   const FactionArt* art=nullptr;
-  for(const auto&entry:kIllustratedArt)if(entry.key==key){art=&entry;break;}
+  for(const auto&entry:kIllustratedArt)if(entry.key==key&&entry.stage==stage){art=&entry;break;}
   if(!art)return;
   const size_t bytes=size_t(art->frames)*kFactionPoseWidth*kFactionPoseHeight*2;
   if(bytes>kBudget-bytesLoaded_)return;
@@ -24,7 +25,7 @@ class FactionArtUI {
   if(!pixels)return;
   const bool ok=fileRead(art->path,pixels,bytes);
   if(ok&&crc32(pixels,bytes)==art->crc){
-   slots_[loaded_++]={key,pixels,art->frames,art->alternateMask};
+   slots_[loaded_++]={key,stage,pixels,art->frames,art->alternateMask};
    bytesLoaded_+=bytes;
   }else free(pixels);
  }
@@ -38,6 +39,8 @@ public:
  void preload(const chaos::StageConfig& stage,const chaos::SaveData& save,bool mounted){
   release();
   if(!mounted)return;
+  stage_=stage.id;
+  load(stage.bossKey,stage.id);
   load(stage.bossKey);
   for(size_t i=0;i<stage.enemyCount&&i<8;i++)
    if(stage.enemyKeys[i]!=stage.bossKey)load(stage.enemyKeys[i]);
@@ -50,7 +53,12 @@ public:
   const auto key=kUnits[unit.catalogIndex].key;
 
   const Slot* slot=nullptr;
-  for(size_t i=0;i<loaded_;i++)if(slots_[i].key==key){slot=&slots_[i];break;}
+  for(size_t i=0;i<loaded_;i++){
+   const auto& candidate=slots_[i];
+   if(candidate.key!=key)continue;
+   if(unit.boss&&candidate.stage==stage_){slot=&candidate;break;}
+   if(candidate.stage==0)slot=&candidate;
+  }
   if(!slot)return false;
   const bool alternate=(slot->alternateMask&(1u<<unit.attack))!=0;
   if(!unit.side&&((unit.attack!=kUnits[unit.catalogIndex].attack&&!alternate)||unit.armor||unit.frame||unit.weaponLevel))return false;

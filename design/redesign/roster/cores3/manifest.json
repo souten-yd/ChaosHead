@@ -300,6 +300,21 @@
       "crc32": 161003190
     },
     {
+      "id": 1821,
+      "stage": 80,
+      "alternates": [
+        6
+      ],
+      "path": "illustrated-enemy-iron-29-stage-80.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 43,
+      "bytes": 346752,
+      "sha256": "b67e491a0295597b546daf4f82650e5fe1d5bebc751ba3d9b71df3c2a48f559c",
+      "crc32": 3189460866
+    },
+    {
       "id": 2056,
       "alternates": [
         4,

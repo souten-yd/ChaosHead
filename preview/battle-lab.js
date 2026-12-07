@@ -64,10 +64,10 @@ function paint(g,spec,x,target,phase,fx){
  B.setStage(spec.stage||0);
  const codex=B.codexLook(fighter,unit);
  if(codex){B.drawCodexUnit(g,fighter,x,codex,unit,fx,phase,type);return 'codex'}
- if(B.drawIllustratedRig(g,unit,fighter,x,GROUND,phase,scale,fx,target))return 'rig';
+ if(B.drawIllustratedRig(g,unit,fighter,x,GROUND,phase,scale,fx,target,spec.stage))return 'rig';
  if(B.drawArcIndex(g,unit,fighter,x,phase,scale,fx))return 'arc';
  drawCore(g,unit,fighter,x,phase,scale,type);return 'core'}
-function expectedPath(spec){const rig=rigTable.get(spec.unit.key),st=CODEX.stages[spec.stage];const id=spec.boss?st?.boss:st?.skins?.[spec.index];if(placement(spec.stage,spec.index,spec.boss)&&rig?.placement!==id)return 'codex';if(rig)return 'rig';
+function expectedPath(spec){const rig=B.illustratedRigFor(spec.unit.key,spec.stage,spec.boss),st=CODEX.stages[spec.stage];const id=spec.boss?st?.boss:st?.skins?.[spec.index];if(placement(spec.stage,spec.index,spec.boss)&&rig?.placement!==id)return 'codex';if(rig)return 'rig';
  if(spec.unit.key==='ally-prism-00'&&spec.attack===0)return 'arc';return 'core'}
 
 /* ---- 選択と動き ---- */
@@ -83,7 +83,7 @@ function buildMotions(){const e=sel.entry;let list;
   const attack=path==='rig'?(sel.boss?6:primary):weaponIndex();
   list=[0,1,2,3,4].map(state=>({label:STATE_LABEL[state],state,attack}));
   if(path==='rig'&&!sel.boss){
-   for(const alternative of Object.keys(rigTable.get(sel.unit.key)?.alternate||{}).map(Number)){
+   for(const alternative of Object.keys(B.illustratedRigFor(sel.unit.key,sel.stage,sel.boss)?.alternate||{}).map(Number)){
     if(alternative!==attack)list.push({label:ATTACKS[alternative],state:2,attack:alternative});
    }
   }

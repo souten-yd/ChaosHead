@@ -1,5 +1,6 @@
 // Catalog IDs stay stable across saves and both versions of the battle engine.
 const illustratedRigs = new Map([
+  ['enemy-iron-29@80', {ready:kilnColossusReady, draw:drawKilnColossus, size:.24, altitude:6, stock:4, alternate:{6:'finisher'}, placement:'iron-kilncolossus'}],
   ['wildlife-46', {ready:duneKeelReady, draw:drawDuneKeel, size:.24, altitude:5, stock:5, alternate:{6:'finisher'}, placement:'wildlife-dunekeel'}],
   ['wildlife-48', {ready:dunePlowReady, draw:drawDunePlow, size:.24, altitude:5, stock:5, alternate:{6:'finisher'}, placement:'wildlife-duneplow'}],
   ['wildlife-47', {ready:wheelCoilReady, draw:drawWheelCoil, size:.25, altitude:4, stock:5, alternate:{6:'finisher'}, placement:'wildlife-wheelcoil'}],
@@ -39,8 +40,12 @@ for (const rig of illustratedRigs.values()) {
   rig.ready.then(()=>{rig.loaded=true;}).catch(()=>{rig.loaded=false;});
 }
 
-function drawIllustratedRig(ctx,unit,fighter,x,ground,phase,scale,time,targetX) {
-  const rig=illustratedRigs.get(unit.key);
+function illustratedRigFor(key,stage,boss) {
+  return (boss && illustratedRigs.get(key+'@'+stage)) || illustratedRigs.get(key);
+}
+
+function drawIllustratedRig(ctx,unit,fighter,x,ground,phase,scale,time,targetX,stage) {
+  const rig=illustratedRigFor(unit.key,stage,fighter.boss);
   const alternate=fighter.state===2?rig?.alternate?.[fighter.attack]:null;
   const mode=alternate||illustratedModes[fighter.state];
   if(!rig?.loaded||!mode)return false;
