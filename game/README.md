@@ -114,3 +114,7 @@ leg groups brace as the articulated shield tilts forward. The boss
 finisher swings the shield sideways, with the neck counterbalancing.
 The existing chapter-specific boss placements in stages 25 and 60
 remain available.
+
+Skate Guard uses `enemy-abyss-18` in the stage 40 boss slot. The two
+mantle flaps undulate with a phase offset. The ram lowers the sled
+runner, while the boss finisher pulls back and surges forward.

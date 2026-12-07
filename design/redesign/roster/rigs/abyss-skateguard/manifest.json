@@ -1,0 +1,77 @@
+{
+  "unit": "abyss-skateguard",
+  "source": "../../sprites/abyss-skateguard.png",
+  "sourceSha256": "db809c022ff7402f8cec94e950eb2f214733753c2b29351b31e96b5ab41962a2",
+  "drawOrder": [
+    "dorsal_flap",
+    "chassis",
+    "runner",
+    "lower_flap"
+  ],
+  "parts": {
+    "dorsal_flap": {
+      "path": "dorsal_flap.png",
+      "origin": [
+        58,
+        52
+      ],
+      "pivot": [
+        105,
+        30
+      ],
+      "size": [
+        170,
+        41
+      ],
+      "sha256": "5a62dfb8f52eddec7ad50713789a0e548e4b067c8a7134c30b2a9097a8c0d985"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        10,
+        82
+      ],
+      "pivot": [
+        118,
+        72
+      ],
+      "size": [
+        238,
+        58
+      ],
+      "sha256": "afc7da57032cf6f4a7f84ef46b189fe07d46a070e717396bc0e21e9c4238dd66"
+    },
+    "runner": {
+      "path": "runner.png",
+      "origin": [
+        49,
+        135
+      ],
+      "pivot": [
+        111,
+        7
+      ],
+      "size": [
+        190,
+        20
+      ],
+      "sha256": "28d6cc386abe6252045c998526c9dcc0849a7561dea591667f74720dfec07efb"
+    },
+    "lower_flap": {
+      "path": "lower_flap.png",
+      "origin": [
+        8,
+        83
+      ],
+      "pivot": [
+        124,
+        15
+      ],
+      "size": [
+        163,
+        56
+      ],
+      "sha256": "d7d1f835727e96b27b3f29ccb03b912cdca4659a10dd7497049310604a64a532"
+    }
+  }
+}
