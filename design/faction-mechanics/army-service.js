@@ -16,6 +16,15 @@ const armyService=[
   {id:'army-coupler',name:'コンボイ・カプラー',rank:'機体',mobility:'二連履帯・旋回連結器',
    origin:'護送隊の間に入る連結車。後車を固定点にして前車だけを横へ振り、隊列の切れ目を押さえる。',
    colors:['#bcb2d6','#504660','#ffd78a'], patrolRig:'coupler',weapons:['連結車短射','護送索引き','二車体突き回し']},
+  {id:'army-visor',name:'バイザー・ライン',rank:'機体',mobility:'遮蔽面開閉・短脚',
+   origin:'通路の監視窓を移設する端末。上下の遮蔽面を畳んで通過し、停止と同時に窓を切り替える。',
+   colors:['#c8b3ba','#534451','#ffd793'],patrolRig:'visor',weapons:['窓間短射','二面閉鎖','遮蔽脇交差射']},
+  {id:'army-buttress',name:'デッドボルト',rank:'機体',mobility:'三点支柱・短距離踏込',
+   origin:'傾いた検問架台を固定する機体。三本の支柱で荷重を受け、一点を外して次の位置へ踏み込む。',
+   colors:['#b6c1a8','#485448','#ffbd93'],patrolRig:'bolt',weapons:['支柱側短射','支点送り','三点固定反動撃']},
+  {id:'army-traverse',name:'トラバース・アイ',rank:'機体',mobility:'回転架台・側方浮上',
+   origin:'封鎖区画を見回る浮上端末。胴を横に流したまま架台を回し、見失った車線を探し直す。',
+   colors:['#acbfda','#424c69','#ffe3a4'],patrolRig:'traverse',weapons:['架台短射','逆回転退避','連続走査射']},
 ];
 
 function armyBollard(unit,mode,t,p,c) {
@@ -103,12 +112,56 @@ function armyCoupler(unit,mode,t,p,c) {
   if(mode===4&&p>.36)for(let i=0;i<3;i++)humanBurst(unit,70+(p-.36)*150-i*13,i*11-4,24,6);
 }
 
+function armyVisor(unit,mode,t,p,c) {
+  const stride=Math.sin(t*(mode===1?6:2.1));
+  ctx.translate(mode===1?Math.sin(t*2)*43:0,stride*4);
+  for(const side of [-1,1]){
+    const x=side*24+stride*side*(mode===1?16:5);
+    humanRod(unit,side*16,12,x,45,9);
+    humanPanel(unit,x+4,47,26,8);
+    const y=side*(24+(mode===3?-c*16:c*12));
+    humanPanel(unit,51,y,24,26,side*(.25+c*.52));
+    if(mode===4&&p>.35)humanRod(unit,51,y,154+p*55,side*9,3.4);
+  }
+  humanPanel(unit,-9,0,79,35);
+  if(mode===2&&p>.37)humanBurst(unit,59+p*133,0,18,4);
+  if(mode===3)humanPanel(unit,67,0,12,22+c*39);
+}
+
+function armyBolt(unit,mode,t,p,c) {
+  const step=t*(mode===1?5.7:2.1);
+  ctx.translate(mode===1?Math.sin(t*2)*40:mode===3?c*61:0,Math.sin(step)*4);
+  humanPanel(unit,-9,-7,85,29);
+  for(const [i,x] of [-40,0,40].entries()){
+    const stride=Math.sin(step+i*tau/3);
+    const foot=[x+stride*(mode===1?17:6),46+c*5-Math.max(0,stride)*(mode===1?13:3)];
+    humanRod(unit,x*.67,3,...foot,11);
+    humanPanel(unit,...foot,23,9);
+    if(mode===4&&p>.36)humanBurst(unit,69+(p-.36)*147-i*13,25+i*9,22,5);
+  }
+  if(mode===2&&p>.38)humanBurst(unit,46+p*140,-8,18,4);
+  if(mode===3)humanBurst(unit,-47-c*25,42,19,4);
+}
+
+function armyTraverse(unit,mode,t,p,c) {
+  const sway=Math.sin(t*(mode===1?4.4:2));
+  ctx.translate(mode===1?Math.sin(t*2)*53:mode===3?-c*55:0,sway*(mode===1?18:6));
+  humanPanel(unit,-8,0,87,28,sway*.13);
+  const angle=mode===3?-c*1.21:sway*.36+c*.19;
+  const tip=[17+51*Math.cos(angle),51*Math.sin(angle)];
+  humanRod(unit,17,0,...tip,11);
+  humanPanel(unit,...tip,17,13,angle);
+  if(mode===2&&p>.37)humanBurst(unit,tip[0]+p*128,tip[1],18,4);
+  if(mode===3)humanBurst(unit,-52-c*24,14,22,5);
+  if(mode===4&&p>.35)for(let i=0;i<3;i++)humanRod(unit,...tip,153+p*54,(i-1)*29+sway*11,3);
+}
+
 function drawArmyService(unit,mode,t) {
   ctx.save();
   ctx.translate(233,154);
   ctx.scale(1.55,1.55);
   const p=t%2.3/2.3,c=mode>=2?Math.sin(p*Math.PI)**2:0;
-  const render={bollard:armyBollard,arcwheel:armyArcwheel,fence:armyFence,watch:armyWatch,coupler:armyCoupler};
+  const render={bollard:armyBollard,arcwheel:armyArcwheel,fence:armyFence,watch:armyWatch,coupler:armyCoupler,visor:armyVisor,bolt:armyBolt,traverse:armyTraverse};
   render[unit.patrolRig](unit,mode,t,p,c);
   ctx.restore();
 }
