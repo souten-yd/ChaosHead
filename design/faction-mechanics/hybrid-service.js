@@ -16,6 +16,15 @@ const hybridService=[
   {id:'hybrid-spiracle',name:'スパイラクル・スレッド',rank:'機体',mobility:'分節・側面牽引',
    origin:'狭い通気ダクトで気密を検査する六節機。節を反対向きに曲げて壁に張り付き、二つ先の節を引き寄せる。',
    colors:['#94c5d3','#405862','#f8c4b6'], tissue:'thread',weapons:['気門連射','湾曲牽引','六節締上げ']},
+  {id:'hybrid-cilia',name:'シリア・スケーター',rank:'機体',mobility:'繊毛列・側方滑走',
+   origin:'浸水した培養槽の壁を清掃する機体。腹の繊毛を波のように倒し、胴を横滑りさせる。',
+   colors:['#a2d4cb','#3c585b','#ffdbac'],tissue:'cilia',weapons:['繊毛パルス','横流れ退避','八列排流波']},
+  {id:'hybrid-cartilage',name:'カーティリッジ・フレーム',rank:'機体',mobility:'軟骨枠・四脚',
+   origin:'床に段差のある病棟で担架を支えた機体。軟骨に似た枠をたわませ、四本の脚へ荷重を配る。',
+   colors:['#d9b5bc','#5e4855','#d9f7a7'],tissue:'brace',weapons:['枠端押し','軟骨防壁','荷重反発撃']},
+  {id:'hybrid-ligament',name:'リガメント・ギャフ',rank:'機体',mobility:'二足・伸縮腱索',
+   origin:'崩れた搬送路で荷を取る補助機。金属脚で踏ん張り、片腕の腱索で離れた荷を回収する。',
+   colors:['#b8bedc','#454866','#ffe49a'],tissue:'gaff',weapons:['腕端短打','腱索引寄せ','反動二段打ち']},
 ];
 
 function myomerRun(unit,mode,t,p,c) {
@@ -97,12 +106,59 @@ function spiracleThread(unit,mode,t,p,c) {
   if(mode===3)hybridJoint(points[5],[165-c*52,16],unit,4);
 }
 
+function ciliaSkate(unit,mode,t,p,c) {
+  const flow=t*(mode===1?6.8:2.4);
+  ctx.translate(mode===1?Math.sin(t*2)*52:mode===3?-c*51:0,Math.sin(flow)*(mode===1?9:4));
+  hybridSac(-7,-4,54,17,Math.sin(flow)*.09,unit);
+  for(let i=0;i<8;i++){
+    const x=i*12-49;
+    const bend=Math.sin(flow-i*.86)*(mode===1?14:6)+c*8;
+    hybridJoint([x,7],[x+bend,27+Math.abs(bend)*.35],unit,3.8);
+    if(mode===4&&p>.35+i*.025)hybridWave(55+p*141-i*11,24+i*4,9+c*16,unit,2.5);
+  }
+  if(mode===2&&p>.37)hybridWave(52+p*132,5,10,unit);
+  if(mode===3)hybridWave(63+c*29,31,8+c*18,unit,2.7);
+}
+
+function cartilageFrame(unit,mode,t,p,c) {
+  const pace=t*(mode===1?5.8:2);
+  ctx.translate(mode===1?Math.sin(t*2)*40:0,Math.sin(pace)*4);
+  const y=-13+c*(mode===3?12:-9);
+  hybridSac(-6,y,47,17,.07,unit);
+  for(const [i,x] of [-40,-14,17,41].entries()){
+    const step=Math.sin(pace+i*Math.PI)*(mode===1?17:5);
+    const knee=[x+step,21];
+    hybridJoint([x*.73,y+8],knee,unit,7);
+    hybridJoint(knee,[x+step*.8,46-Math.max(0,step)*.6],unit,6);
+  }
+  if(mode===2&&p>.36)hybridWave(56+p*139,8,11,unit);
+  if(mode===3)hybridSac(57,4,13,19+c*19,.11,unit);
+  if(mode===4&&p>.36)for(let i=0;i<3;i++)hybridWave(55+(p-.36)*149-i*12,i*15,12+c*13,unit,3);
+}
+
+function ligamentGaff(unit,mode,t,p,c) {
+  const stride=Math.sin(t*(mode===1?5.7:2.1));
+  ctx.translate(mode===1?Math.sin(t*2)*42:0,stride*4);
+  hybridSac(-18,-11,34,22,-.2,unit);
+  for(const side of [-1,1]){
+    const knee=[side*20+side*stride*10,26];
+    hybridJoint([side*10,4],knee,unit,8);
+    hybridJoint(knee,[knee[0]+side*12,49],unit,7);
+  }
+  const elbow=[21+c*24,-17-stride*7], tip=[47+c*41,8-c*10];
+  hybridJoint([-8,-8],elbow,unit,8);
+  hybridJoint(elbow,tip,unit,6);
+  if(mode===2&&p>.37)hybridWave(tip[0]+(p-.37)*154,8,11,unit);
+  if(mode===3)hybridJoint(tip,[171-c*59,19],unit,3.4);
+  if(mode===4&&p>.36)for(const dy of [-13,17])hybridWave(tip[0]+(p-.36)*120,dy,10+c*13,unit,3.1);
+}
+
 function drawHybridService(unit,mode,t) {
   ctx.save();
   ctx.translate(233,154);
   ctx.scale(1.55,1.55);
   const p=t%2.3/2.3, c=mode>=2?Math.sin(p*Math.PI)**2:0;
-  const render={run:myomerRun,creep:septumCreep,wing:alarWing,capsule:capsuleRide,thread:spiracleThread};
+  const render={run:myomerRun,creep:septumCreep,wing:alarWing,capsule:capsuleRide,thread:spiracleThread,cilia:ciliaSkate,brace:cartilageFrame,gaff:ligamentGaff};
   render[unit.tissue](unit,mode,t,p,c);
   ctx.restore();
 }
