@@ -350,16 +350,23 @@ function swarmPod(unit,x,y,angle,pulse) {
     ctx.restore();
     return;
   }
-  plate([[-s,-s*.48],[-s*.1,-s*.73],[s,s*.05],[-s*.1,s*.73],[-s,s*.48]],shell,edge);
+  const art=factionArt.get(unit.id);
+  if(art)ctx.drawImage(art.hull,-s,-s*.73,s*2,s*1.46);
+  else plate([[-s,-s*.48],[-s*.1,-s*.73],[s,s*.05],[-s*.1,s*.73],[-s,s*.48]],shell,edge);
   for (const sign of [-1,1]) {
     ctx.save();
     ctx.translate(-s*.25,sign*s*.25);
     ctx.rotate(sign * pulse*(unit.chassis==='folding'?1.12:unit.chassis==='vane'?.81:.52));
-    plate([[-s*.5,0],[s*.24,0],[0,sign*s*.94],[-s*.48,sign*s*.59]],edge,shell);
+    if(art){
+      ctx.scale(1,sign);
+      ctx.drawImage(art.fin,-s*.5,-s*.08,s*.74,s*1.02);
+    }else plate([[-s*.5,0],[s*.24,0],[0,sign*s*.94],[-s*.48,sign*s*.59]],edge,shell);
     ctx.restore();
   }
-  ctx.fillStyle=light;
-  ctx.fillRect(0,-1.4,s*.45,2.8);
+  if(!art){
+    ctx.fillStyle=light;
+    ctx.fillRect(0,-1.4,s*.45,2.8);
+  }
   ctx.restore();
 }
 

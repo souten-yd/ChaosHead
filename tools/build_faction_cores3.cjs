@@ -6,7 +6,7 @@ const {createHash}=require('node:crypto');
 const {pathToFileURL}=require('node:url');
 const root=path.resolve(__dirname,'..');
 const lab=path.join(root,'design/faction-mechanics');
-const artSources=['abyss-parts.generated.js','abyss-art.js','soft-body.js'];
+const artSources=['faction-parts.generated.js','faction-art.js','abyss-art.js','soft-body.js','swarm.js'];
 const sourceHash=createHash('sha256');
 for(const file of artSources)sourceHash.update(fs.readFileSync(path.join(lab,file)));
 const artSourceSha256=sourceHash.digest('hex');
@@ -66,8 +66,10 @@ function crc32(bytes){
     return {scale,x:width/2-(left+right)*scale/2,y:height-3-bottom*scale};
    }
    return sources.filter(({key})=>drawFactionRig.has(key)&&(!artOnly||drawFactionRig.hasAuthoredArt(key))).map(({key,attack})=>{
-    const fit=/^enemy-(?:iron-|crystal-|abyss-|[0-9])/.test(key)?poseBounds(key,attack):null;
-    return {key,authored:drawFactionRig.hasAuthoredArt(key),frames:poses.map(pose=>{
+    const authored=drawFactionRig.hasAuthoredArt(key);
+    const needsFit=authored||/^enemy-(?:iron-|crystal-|abyss-|[0-9])/.test(key);
+    const fit=needsFit?poseBounds(key,attack):null;
+    return {key,authored,frames:poses.map(pose=>{
     ctx.setTransform(1,0,0,1,0,0);
     ctx.clearRect(0,0,width,height);
     if(fit){

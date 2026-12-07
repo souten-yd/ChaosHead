@@ -2,21 +2,6 @@
 
 // PNGs use a root-to-tip texture axis. The soft-body spine supplies the
 // positions and widths so movement and effect sockets share the same pose.
-const abyssArt = new Map();
-const abyssArtReady = Promise.all(Object.entries(abyssPartSources).map(async ([id, sources]) => {
-  try {
-    const entries = await Promise.all(Object.entries(sources).map(async ([role, source]) => {
-      const image = new Image();
-      image.src = source;
-      await image.decode();
-      return [role, image];
-    }));
-    abyssArt.set(id, Object.fromEntries(entries));
-  } catch (error) {
-    console.error('Faction art decode failed: ' + id, error);
-  }
-}));
-
 function drawAbyssRibbon(ctx, image, spine) {
   ctx.save();
   ctx.beginPath();

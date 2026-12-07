@@ -9,7 +9,7 @@ function drawAbyss(ctx, unit, mode, t, battlePhase) {
   const moving = mode === 1;
   const pulse = t * unit.cadence * (moving ? 1.6 : 1);
   const centers = [];
-  const art = abyssArt.get(unit.id);
+  const art = factionArt.get(unit.id);
 
   const thrust = moving && unit.arms === 6 ? Math.sin(t * 3.4) ** 4 : 0;
   ctx.save();

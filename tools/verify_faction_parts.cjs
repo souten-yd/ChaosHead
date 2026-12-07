@@ -9,24 +9,27 @@ const {chromium} = require('playwright');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file));
 const lab = 'design/faction-mechanics';
-const bundle = read(lab + '/abyss-parts.generated.js').toString();
+const bundle = read(lab + '/faction-parts.generated.js').toString();
 const catalog = JSON.parse(read('runtime/catalog.json'));
 const atlasManifest = JSON.parse(read(lab + '/cores3/manifest.json'));
 const idPairs = {
   'abyss-vent': 'enemy-abyss-00',
   'abyss-siphon': 'enemy-abyss-01',
   'abyss-bathy': 'enemy-abyss-18',
+  'swarm-stitch': 'enemy-swarm-01',
+  'swarm-lantern': 'enemy-swarm-20',
 };
-const parts = JSON.parse(bundle.split('const abyssPartSources = ')[1].trim().slice(0, -1));
+const parts = JSON.parse(bundle.split('const factionPartSources = ')[1].trim().slice(0, -1));
 
 function verifyAssets() {
   assert.deepEqual(Object.keys(parts), Object.keys(idPairs));
   const digest = createHash('sha256');
-  for (const file of ['abyss-parts.generated.js', 'abyss-art.js', 'soft-body.js']) digest.update(read(lab + '/' + file));
+  for (const file of ['faction-parts.generated.js', 'faction-art.js', 'abyss-art.js', 'soft-body.js', 'swarm.js']) digest.update(read(lab + '/' + file));
   const expectedSourceHash = digest.digest('hex');
   for (const [id, key] of Object.entries(idPairs)) {
     for (const [role, uri] of Object.entries(parts[id])) {
-      const source = read(lab + '/art/abyss/' + id.slice(6) + '-' + role + '.png');
+      const [family, name] = id.split('-');
+      const source = read(lab + '/art/' + family + '/' + name + '-' + role + '.png');
       assert.equal(uri, 'data:image/png;base64,' + source.toString('base64'));
     }
     const unit = catalog.units.find(unit => unit.key === key);
@@ -38,6 +41,17 @@ function verifyAssets() {
     assert.equal(raw.length, 282240);
     assert.equal(createHash('sha256').update(raw).digest('hex'), record.sha256);
     assert.equal(crc32(raw), record.crc32);
+    if (id.startsWith('swarm-')) {
+      for (let frame = 0; frame < record.frames; frame++) {
+        for (let y = 0; y < record.height; y++) {
+          const xs = y === 0 || y === record.height - 1 ? Array.from({length: record.width}, (_, x) => x) : [0, record.width - 1];
+          for (const x of xs) {
+            const offset = ((frame * record.height + y) * record.width + x) * 2;
+            assert.equal(raw.readUInt16LE(offset), 0xf81f, key + ' touches the edge in pose ' + frame);
+          }
+        }
+      }
+    }
     const header = read('runtime/FactionArt.h').toString();
     assert.ok(header.includes('{' + unit.runtimeKey + ',"/ChaosHead/story/variants/' + record.path + '",' + record.crc32 + 'u}'));
   }
@@ -54,7 +68,7 @@ async function verifyBrowser(browser) {
     await drawFactionRig.ready;
     return {missing: drawFactionRig.missingArt(), present: keys.map(key => drawFactionRig.hasAuthoredArt(key))};
   }, Object.values(idPairs));
-  assert.deepEqual(selection, {missing: [], present: [true, true, true]});
+  assert.deepEqual(selection, {missing: [], present: Object.values(idPairs).map(() => true)});
   await page.close();
 
   const failed = await browser.newPage();

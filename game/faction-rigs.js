@@ -249,8 +249,8 @@ function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX) 
   }
   return true;
 }
-drawFactionRig.ready=abyssArtReady;
-drawFactionRig.hasAuthoredArt=key=>abyssArt.has(campaignRigs.get(key)?.unit?.id);
-drawFactionRig.missingArt=()=>Object.keys(abyssPartSources).filter(id=>!abyssArt.has(id));
+drawFactionRig.ready=factionArtReady;
+drawFactionRig.hasAuthoredArt=key=>factionArt.has(campaignRigs.get(key)?.unit?.id);
+drawFactionRig.missingArt=()=>Object.keys(factionPartSources).filter(id=>!factionArt.has(id));
 drawFactionRig.has=key=>Boolean(campaignRigs.get(key)?.unit);
 return drawFactionRig;
