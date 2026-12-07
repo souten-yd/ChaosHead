@@ -13,6 +13,12 @@ const coalitionCommand=[
   {id:'ally-airbridge',name:'エアブリッジ・アーク',rank:'大ボス',mobility:'四基傾転・搬送台分離',
    origin:'道路の落ちた地区へ搬送台を降ろす輸送機。前後で二基ずつ推進角を変え、台を水平に保ったまま空中で荷を渡す。',
    colors:['#abbce5','#454d70','#ffdfaa'], rescueBoss:'airbridge',weapons:['四基援護射','分離台防壁','空路展開・全翼掃射']},
+  {id:'ally-quayside',name:'キーサイド・レスキュー',rank:'中ボス',mobility:'交互接地・双吊り腕',
+   origin:'崩れた岸壁で救難艇を引き上げる車両。支持脚を下ろし、二本の吊り腕を別々に伸ばして艇の傾きを直す。',
+   colors:['#bfcebe','#495e57','#ffdb8e'],rescueBoss:'quay',weapons:['吊り腕援護射','救難索引き寄せ','双腕救出反動撃']},
+  {id:'ally-harbor',name:'ハーバー・アセンブラー',rank:'大ボス',mobility:'三連浮台・桟橋展開',
+   origin:'港を失った集落に桟橋を運ぶ救難艦。三枚の浮台を開き、連結桁の角度を変えて波を受け流す。',
+   colors:['#afc4da','#405d72','#ffcf92'],rescueBoss:'harbor',weapons:['浮台順射','防波桟橋','三連展開・水路掃射']},
 ];
 
 function coalitionBarrier(unit,mode,t,p,c) {
@@ -86,12 +92,47 @@ function coalitionAirbridge(unit,mode,t,p,c) {
   if(mode===3)humanPanel(unit,86,11,13,32+c*46,c*.12);
 }
 
+function coalitionQuay(unit,mode,t,p,c) {
+  const stride=Math.sin(t*(mode===1?5.4:2));
+  ctx.translate(mode===1?Math.sin(t*2)*41:0,stride*4);
+  humanPanel(unit,-17,3,91,27);
+  for(const side of [-1,1]){
+    const x=side*(36+c*12);
+    humanRod(unit,side*20,10,x,40+side*stride*7,8);
+    humanPanel(unit,x,40+side*stride*7,24,8);
+    const elbow=[23+c*11,side*(25+stride*4)];
+    const tip=[61+c*29,side*19];
+    humanRod(unit,3,side*8,...elbow,8);
+    humanRod(unit,...elbow,...tip,6);
+    if(mode===2&&p>.4+side*.06)humanBurst(unit,tip[0]+p*128,tip[1],16,4);
+    if(mode===3)humanRod(unit,...tip,161-c*57,side*16,3.2);
+    if(mode===4&&p>.36)humanBurst(unit,tip[0]+(p-.36)*145,tip[1],26,7);
+  }
+}
+
+function coalitionHarbor(unit,mode,t,p,c) {
+  const swell=Math.sin(t*(mode===1?4.6:2));
+  ctx.translate(mode===1?Math.sin(t*2)*37:0,swell*6);
+  const points=[];
+  for(let i=0;i<3;i++){
+    const x=(i-1)*(54+c*14);
+    const y=Math.sin(t*3-i)*6+(i-1)*c*(mode===3?19:9);
+    points.push([x,y]);
+    humanPanel(unit,x,y,56,26,(i-1)*(swell*.18+c*.24));
+    humanPanel(unit,x,y+16,42,9);
+    if(mode===2&&p>.35+i*.07)humanBurst(unit,x+33+p*128,y,16,5);
+    if(mode===4&&p>.35+i*.06)humanRod(unit,x,y,149+p*53,(i-1)*28,3.7);
+  }
+  for(let i=1;i<points.length;i++)humanRod(unit,...points[i-1],...points[i],5);
+  if(mode===3)humanPanel(unit,76+c*15,0,13,38+c*43,.24*c);
+}
+
 function drawCoalitionCommand(unit,mode,t){
   ctx.save();
   ctx.translate(233,154);
   ctx.scale(1.55,1.55);
   const p=t%2.3/2.3,c=mode>=2?Math.sin(p*Math.PI)**2:0;
-  const render={barrier:coalitionBarrier,span:coalitionSpan,pulley:coalitionPulley,airbridge:coalitionAirbridge};
+  const render={barrier:coalitionBarrier,span:coalitionSpan,pulley:coalitionPulley,airbridge:coalitionAirbridge,quay:coalitionQuay,harbor:coalitionHarbor};
   render[unit.rescueBoss](unit,mode,t,p,c);
   ctx.restore();
 }
