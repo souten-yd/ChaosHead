@@ -37,6 +37,22 @@ const orbitService = [
     colors:['#c7d792','#425440','#ffd6a7'], service:'spring',
     weapons:['置錘投射','空錘跳越','逆荷重大跳撃'],
   },
+  {id:'orbit-telescout',name:'テレスカウト',rank:'機体',mobility:'伸縮塔・浮遊',
+   origin:'船体の死角を調べる測距艇。胴を静止させ、二段のアームを伸ばして検査器だけを角へ送る。',
+   colors:['#a7d5ce','#375470','#fcd9a7'],service:'tower',
+   weapons:['測距端射','塔端引き戻し','二段照準・死角抜き']},
+  {id:'orbit-bifurcator',name:'バイフォーク',rank:'機体',mobility:'双胴分岐・回頭',
+   origin:'旋回場所の狭い貨物庫で荷を運ぶ双胴機。左右の胴を離し、片方を回してから再結合する。',
+   colors:['#d1bbc9','#554565','#e8ffa5'],service:'fork',
+   weapons:['分岐双射','双胴旋回避け','軸交換交差射']},
+  {id:'orbit-spanner',name:'スパナ・ランタン',rank:'機体',mobility:'鉤腕・反動移送',
+   origin:'中継灯の架台を保守する機体。二本の鉤腕で架台を押し、噴射を使わず次の足場へ移る。',
+   colors:['#d7bf96','#53523f','#b9fbe7'],service:'hooks',
+   weapons:['鉤口短射','両鉤締め','架台押し出し']},
+  {id:'orbit-baffle',name:'バッフル・スキマー',rank:'機体',mobility:'可動整流板・横滑り',
+   origin:'排気の乱れを測る点検艇。整流板を交互に倒し、高温の流れの外まで滑る。',
+   colors:['#aabce5','#414f6a','#ffcf94'],service:'baffle',
+   weapons:['整流板パルス','反流遮蔽','多板偏流射']},
 ];
 
 function servicePanel(unit,x,y,w,h,angle=0) {
@@ -148,13 +164,70 @@ function serviceSpring(unit,mode,t,p,c) {
   if(mode===4&&p>.39)for(let i=0;i<3;i++)servicePanel(unit,56+p*111-i*19,31+i*12,15+i*4,11,p*2);
 }
 
+function serviceTower(unit,mode,t,p,c) {
+  const drift=Math.sin(t*(mode===1?4:2));
+  ctx.translate(mode===1?Math.sin(t*2)*54:0,drift*6);
+  servicePanel(unit,-24,17,67,28);
+  const joint=[-3, -18-c*25];
+  const end=[37+c*35, joint[1]+drift*5];
+  serviceLine(unit,[[-24,12],joint,end],5);
+  servicePanel(unit,...joint,24,13,1.14);
+  servicePanel(unit,...end,27,12,drift*.19);
+  if(mode===2&&p>.35)servicePanel(unit,end[0]+p*126,end[1],14,6);
+  if(mode===3)serviceLine(unit,[end,[96,end[1]],[159-c*49,21]],2.5);
+  if(mode===4&&p>.35)for(const y of [-24,16])serviceLine(unit,[end,[100,end[1]],[132+p*74,y]],3);
+}
+
+function serviceFork(unit,mode,t,p,c) {
+  const roll=Math.sin(t*(mode===1?4.4:2));
+  ctx.translate(mode===1?Math.sin(t*2)*45:mode===3?-c*51:0,roll*6);
+  const ends=[];
+  for(const side of [-1,1]){
+    const x=side*27+roll*8;
+    const y=side*(23+c*(mode===3?27:13));
+    servicePanel(unit,x,y,65,19,side*(roll*.29+c*.65));
+    ends.push([x+26,y]);
+    if(mode===2&&p>.36)servicePanel(unit,x+34+p*132,y,14,5);
+    if(mode===4&&p>.35)serviceLine(unit,[[x+26,y],[108,-y],[154+p*52,0]],3);
+  }
+  if(mode===3)serviceLine(unit,[ends[0],[76+c*35,0],ends[1]],2);
+}
+
+function serviceHooks(unit,mode,t,p,c) {
+  const swing=Math.sin(t*(mode===1?5.6:2));
+  ctx.translate(mode===1?Math.sin(t*2)*48:mode===4?c*36:0,swing*4);
+  servicePanel(unit,-13,0,65,33);
+  for(const side of [-1,1]){
+    const joint=[21+swing*9,side*29];
+    const end=[56+c*34,side*(29-(mode===3?c*23:0))];
+    serviceLine(unit,[[3,side*9],joint,end,[end[0]+10,end[1]-side*10]],5);
+    servicePanel(unit,...joint,18,12,side*.37);
+    if(mode===3)serviceLine(unit,[end,[154-c*53,4]],2);
+    if(mode===4&&p>.35)serviceLine(unit,[end,[104+p*80,end[1]*1.7]],4);
+  }
+  if(mode===2&&p>.39)servicePanel(unit,60+p*120,0,17,5);
+}
+
+function serviceBaffle(unit,mode,t,p,c) {
+  const sway=Math.sin(t*(mode===1?4.7:2.1));
+  ctx.translate(mode===1?Math.sin(t*2)*58:0,sway*(mode===1?16:6));
+  servicePanel(unit,0,0,89,23,.06*sway);
+  for(const [i,x] of [-32,-11,11,32].entries()){
+    const y=(i%2?1:-1)*(22+c*12);
+    servicePanel(unit,x,y,29,8,sway*.32+(mode===3?c*1.06:c*.25));
+    if(mode===4&&p>.36)serviceLine(unit,[[x,y],[88+i*10,y],[152+p*60,y*.62]],2.6);
+  }
+  if(mode===2&&p>.37)servicePanel(unit,51+p*140,3,16,5);
+  if(mode===3)servicePanel(unit,63,0,11,27+c*51,sway*.15);
+}
+
 function drawOrbitService(unit,mode,t) {
   ctx.save();
   ctx.translate(233,154);
   ctx.scale(1.55,1.55);
   const p=t%2.3/2.3;
   const charge=mode>=2?Math.sin(Math.PI*p)**2:0;
-  const render={gyro:serviceGyro,sail:serviceSail,magnet:serviceMagnet,tumble:serviceTumble,docking:serviceDocking,spring:serviceSpring};
+  const render={gyro:serviceGyro,sail:serviceSail,magnet:serviceMagnet,tumble:serviceTumble,docking:serviceDocking,spring:serviceSpring,tower:serviceTower,fork:serviceFork,hooks:serviceHooks,baffle:serviceBaffle};
   render[unit.service](unit,mode,t,p,charge);
   ctx.restore();
 }
