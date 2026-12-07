@@ -16,6 +16,15 @@ const nullService=[
   {id:'null-cursor', name:'カーソル・フォーク', rank:'機体', mobility:'レールと伸縮叉',
    origin:'誤接続を物理的に切り離す叉状端末。後部レールを固定し、二本の腕を別々に伸ばして区画を選ぶ。',
    colors:['#b6cba1','#3d5047','#fbead4'], route:'fork', weapons:['叉先短射','端子引き抜き','全区画切分け']},
+  {id:'null-fold',name:'フォールド・レジスター',rank:'機体',mobility:'三枚の折り畳み板',
+   origin:'曲がった配線路を通る記録端末。板を順に折って角を抜け、開き直して三つの座標を重ねる。',
+   colors:['#c4b6df','#48415e','#ffe5ac'],route:'fold',weapons:['板端短射','折板防壁','三板座標重ね']},
+  {id:'null-waymark',name:'ウェイマーク',rank:'機体',mobility:'地標・間欠跳躍',
+   origin:'孤立した区画に道標を残す端末。機体より先に二つの標識を送り、返答が来た座標へ跳ぶ。',
+   colors:['#a9c7bb','#394e50','#f8cfac'],route:'marker',weapons:['地標パルス','前標跳び','三標分断線']},
+  {id:'null-capstan',name:'キャプスタン・キー',rank:'機体',mobility:'伸縮軸・固定端',
+   origin:'切替器の奥に残った認証子を回収する端末。後端を固定し、前端だけを伸ばして対象を抜き取る。',
+   colors:['#aebfe0','#424e68','#f7d982'],route:'capstan',weapons:['軸端短射','認証子引き戻し','全長切断']},
 ];
 
 function serviceNullIndex(unit,mode,t,p,c) {
@@ -100,12 +109,57 @@ function serviceNullFork(unit,mode,t,p,c) {
   }
 }
 
+function serviceNullFold(unit,mode,t,p,c) {
+  const wave=Math.sin(t*(mode===1?5:2));
+  ctx.translate(mode===1?Math.sin(t*2)*50:0,wave*5);
+  let x=-48,y=0;
+  for(let i=0;i<3;i++){
+    const angle=(i-1)*(wave*.42+c*(mode===3?1.1:.38));
+    const end=[x+36*Math.cos(angle),y+36*Math.sin(angle)];
+    nullSlab((x+end[0])/2,(y+end[1])/2,36,17,angle,unit);
+    if(mode===4&&p>.35)nullLine([end,[93+i*11,25-i*25],[155+p*51,0]],unit.colors[2],3);
+    [x,y]=end;
+  }
+  if(mode===2&&p>.38)nullLine([[x+18+p*129,y],[x+33+p*129,y]],unit.colors[2],2.8);
+  if(mode===3)nullBracket(x+26,y,15,22+c*18,unit);
+}
+
+function serviceNullMarker(unit,mode,t,p,c) {
+  const tick=Math.floor(t*(mode===1?4.2:1.8))%3;
+  const jump=mode===1?tick*42-42:mode===3?Math.floor(p*3)*27:0;
+  const y=[-9,10,2][tick];
+  ctx.translate(jump,y);
+  nullSlab(0,0,55,20,0,unit);
+  for(const side of [-1,1]) {
+    const mark=side*(37+c*31);
+    nullBracket(mark,side*24,11,14,unit,.8);
+    if(mode===4&&p>.36)nullLine([[mark,side*24],[104,side*42],[153+p*54,side*14]],unit.colors[2],2.8);
+  }
+  if(mode===2&&p>.37)nullLine([[49+p*132,0],[64+p*132,0]],unit.colors[2],2.8);
+  if(mode===3)nullBracket(-jump-27,-y,23,24,unit,.65);
+}
+
+function serviceNullCapstan(unit,mode,t,p,c) {
+  const stroke=Math.sin(t*(mode===1?4.8:2.1));
+  ctx.translate(mode===1?Math.sin(t*2)*43:0,stroke*4);
+  nullSlab(-38,0,35,34,.04,unit);
+  for(const side of [-1,1]) {
+    const x=17+stroke*9+c*43;
+    const y=side*(13+c*6);
+    nullLine([[-31,side*7],[x,y]],unit.colors[0],4);
+    nullSlab(x,y,25,10,side*.22,unit);
+    if(mode===4&&p>.36)nullLine([[x,y],[86,side*28],[151+p*56,0]],unit.colors[2],3);
+  }
+  if(mode===2&&p>.36)nullLine([[49+p*139,0],[63+p*139,0]],unit.colors[2],2.5);
+  if(mode===3)nullLine([[54,4],[143-c*48,6]],unit.colors[2],3.4);
+}
+
 function drawNullService(unit,mode,t){
   ctx.save();
   ctx.translate(233,154);
   ctx.scale(1.55,1.55);
   const p=t%2.3/2.3, c=mode>=2?Math.sin(p*Math.PI)**2:0;
-  const render={index:serviceNullIndex,patch:serviceNullPatch,shutter:serviceNullShutter,echo:serviceNullEcho,fork:serviceNullFork};
+  const render={index:serviceNullIndex,patch:serviceNullPatch,shutter:serviceNullShutter,echo:serviceNullEcho,fork:serviceNullFork,fold:serviceNullFold,marker:serviceNullMarker,capstan:serviceNullCapstan};
   render[unit.route](unit,mode,t,p,c);
   ctx.restore();
 }
