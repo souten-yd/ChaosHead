@@ -25,6 +25,15 @@ const nullService=[
   {id:'null-capstan',name:'キャプスタン・キー',rank:'機体',mobility:'伸縮軸・固定端',
    origin:'切替器の奥に残った認証子を回収する端末。後端を固定し、前端だけを伸ばして対象を抜き取る。',
    colors:['#aebfe0','#424e68','#f7d982'],route:'capstan',weapons:['軸端短射','認証子引き戻し','全長切断']},
+  {id:'null-gimbal',name:'ジンバル・サンプラー',rank:'機体',mobility:'偏心ジンバル・横滑り',
+   origin:'傾いた中継塔で信号の方向を測った端末。外側の枠を傾けるたびに側面の浮揚器が進行方向を切り替える。',
+   colors:['#9eb4e7','#303e5c','#f2b39c'],route:'gimbal',weapons:['測定窓短射','逆傾斜滑走','偏心周回射']},
+  {id:'null-ratchet',name:'ラチェット・リーダー',rank:'機体',mobility:'片爪保持・尺取り歩行',
+   origin:'垂直な記録棚を読む索引端末。前爪が棚に掛かってから後爪を放し、伸びた胴を引き寄せる。',
+   colors:['#dfb590','#51404d','#aef5d5'],route:'ratchet',weapons:['読取針射','棚越え突進','逆爪連撃']},
+  {id:'null-prune',name:'プルーン・メンダー',rank:'機体',mobility:'三段剪断枝・側転',
+   origin:'重なって固まった導波路を切り分ける補修機。三段の剪断枝を順に開き、閉じた枝へ荷重を渡して側転する。',
+   colors:['#c6df9a','#3d4c4f','#f5c5e7'],route:'prune',weapons:['剪枝片射','枝先巻き込み','三段切除']},
 ];
 
 function serviceNullIndex(unit,mode,t,p,c) {
@@ -154,12 +163,65 @@ function serviceNullCapstan(unit,mode,t,p,c) {
   if(mode===3)nullLine([[54,4],[143-c*48,6]],unit.colors[2],3.4);
 }
 
+function serviceNullGimbal(unit,mode,t,p,c) {
+  const pitch=Math.sin(t*(mode===1?5:1.8));
+  ctx.translate(mode===1?pitch*45:mode===3?-c*53:0,-14+pitch*5);
+  ctx.save();
+  ctx.rotate(pitch*.39+c*.67);
+  for(const side of [-1,1]){
+    nullSlab(0,side*27,50,9,0,unit);
+    nullSlab(side*26,0,10,43,0,unit);
+    if(mode===4&&p>.37)nullLine([[26,side*27],[83+p*65,side*43],[123+p*62,side*9]],unit.colors[2],2.8);
+  }
+  ctx.restore();
+  nullSlab(0,0,25,17,-pitch*.24,unit);
+  if(mode===2&&p>.38)nullLine([[28+p*123,-2],[46+p*123,-2]],unit.colors[2],2.5);
+  if(mode===3)nullLine([[-36,27],[15,28],[54+c*51,12]],unit.colors[2],2);
+}
+
+function serviceNullRatchet(unit,mode,t,p,c) {
+  const gait=(1+Math.sin(t*(mode===1?6:2)))/2;
+  const stretch=(mode===1?gait*23:gait*5)+c*(mode===3?27:8);
+  ctx.translate(mode===1?Math.sin(t*2)*45:mode===3?c*58:0,12);
+  nullSlab(0,-10,55+stretch,18,0,unit);
+  for(const side of [-1,1]){
+    const x=side*(25+stretch);
+    const y=25-(side===1?gait:1-gait)*(mode===1?20:7);
+    nullLine([[side*14,-9],[x,y-16],[x+12,y]],unit.colors[0],4);
+    nullSlab(x+11,y,19,11,side*(gait-.5)*.8,unit);
+    if(mode===4&&p>.37)nullLine([[x+12,y],[96+p*63,y-26],[118+p*61,y+2]],unit.colors[2],3);
+  }
+  if(mode===2&&p>.37)nullLine([[37+p*127,-10],[53+p*127,-10]],unit.colors[2],2.6);
+  if(mode===3)nullLine([[28+stretch,15],[71+c*35,22]],unit.colors[2],4);
+}
+
+function serviceNullPrune(unit,mode,t,p,c) {
+  ctx.translate(mode===1?Math.sin(t*2)*42:0,7);
+  const spin=t*(mode===1?3.9:.56);
+  nullBracket(0,0,13,12,unit);
+  for(let i=0;i<3;i++){
+    ctx.save();
+    ctx.rotate(spin+i*tau/3);
+    nullSlab(15,0,28,12,0,unit);
+    ctx.translate(28,0);
+    ctx.rotate(Math.sin(t*4-i)*.28+c*(mode===3?1.9:.48));
+    nullSlab(13,0,26,8,.08,unit);
+    ctx.restore();
+    if(mode===4&&p>.34+i*.095){
+      const x=79+p*98-i*17;
+      nullLine([[x,36],[x+14,0],[x+6,-43]],unit.colors[2],3);
+    }
+  }
+  if(mode===2&&p>.38)nullLine([[37+p*127,0],[53+p*127,-4]],unit.colors[2],2.5);
+  if(mode===3)nullBracket(92-c*33,0,15,25+c*13,unit);
+}
+
 function drawNullService(unit,mode,t){
   ctx.save();
   ctx.translate(233,154);
   ctx.scale(1.55,1.55);
   const p=t%2.3/2.3, c=mode>=2?Math.sin(p*Math.PI)**2:0;
-  const render={index:serviceNullIndex,patch:serviceNullPatch,shutter:serviceNullShutter,echo:serviceNullEcho,fork:serviceNullFork,fold:serviceNullFold,marker:serviceNullMarker,capstan:serviceNullCapstan};
+  const render={index:serviceNullIndex,patch:serviceNullPatch,shutter:serviceNullShutter,echo:serviceNullEcho,fork:serviceNullFork,fold:serviceNullFold,marker:serviceNullMarker,capstan:serviceNullCapstan,gimbal:serviceNullGimbal,ratchet:serviceNullRatchet,prune:serviceNullPrune};
   render[unit.route](unit,mode,t,p,c);
   ctx.restore();
 }
