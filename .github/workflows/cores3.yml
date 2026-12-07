@@ -68,6 +68,8 @@ jobs:
           python story/build_story.py
           python tools/build_wasm.py --compiler clang++-18 --linker /usr/bin/wasm-ld-18
           python tools/build_combat_preview.py
+          python tools/build_pose_viewer.py
+          python tools/build_audio_preview.py
           python story/build_story.py
           python story/verify.py --allow-incomplete
           python story/check_release.py --sources --quiet
@@ -94,6 +96,7 @@ jobs:
           .runtime/browser/node_modules/.bin/playwright install --with-deps chromium
           export NODE_PATH="$PWD/.runtime/browser/node_modules"
           node tools/verify_combat_preview.cjs
+          node tools/verify_rig_lab.cjs
           node tools/verify_sound_lab.cjs
           node tools/verify_browser_game.cjs
           node tools/verify_story.cjs
