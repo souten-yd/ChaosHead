@@ -1,0 +1,83 @@
+"""読み（かな）の道具。台詞と書き起こしを両方かなに直して比べ、読みの違う語を抜き出す。
+- かなは OpenJTalk（pyopenjtalk）の read（ヨウヘイダン の形）から作る。表記ゆれ（漢字・数字・かな）では誤判定しない。
+- 書き下し: 漢字を含む語を、その読みのひらがなに置き換える（カタカナ語・かなはそのまま）。
+- 書き起こし: ControlDeck の ASR Haas-ja（sherpa-onnx・CPU）。本番のファイルは読むだけ。1 本ずつ。
+pyopenjtalk の入った Python（例: GPTSoVITS の venv）で動かす。"""
+import difflib
+import json
+import re
+import subprocess
+import tempfile
+import pathlib
+
+import pyopenjtalk
+
+HAAS_PY = "/data1tb/ControlDeck/data/runtimes/asr-haas/v1/venv/bin/python"
+HAAS_WORKER = "/data1tb/ControlDeck/app-strata/backend/app/workflows/asr_sherpa_worker.py"
+HAAS_MODEL = "/data1tb/ControlDeck/data/runtimes/asr-haas/v1/model"
+KANJI = re.compile(r"[一-龠々〆ヵヶ]")
+PUNCT = re.compile(r"[\s、。！？!?…・「」『』《》〈〉（）()「」,.ー―\-~〜♪]")
+
+
+def hira(s):
+    return "".join(chr(ord(c) - 0x60) if "ァ" <= c <= "ヶ" else c for c in s)
+
+
+def tokens(text):
+    out = []
+    for n in pyopenjtalk.run_frontend(text):
+        surf, read = n["string"], n.get("read") or n.get("pron") or n["string"]
+        if read == "、" or not read.strip("’"):
+            read = surf
+        out.append((surf, hira(read.replace("’", ""))))
+    return out
+
+
+def kana(text):
+    """比べる用のかな（ひらがな・記号と長音を除く）"""
+    return PUNCT.sub("", "".join(r for _, r in tokens(text)))
+
+
+def write_down(text):
+    """漢字を含む語を読みのひらがなに書き下す"""
+    return "".join(r if KANJI.search(s) else s for s, r in tokens(text))
+
+
+def compare(ref, heard):
+    """(誤り率, 長さの比, 違う語の一覧)。誤り率はかなの編集距離 / 元のかなの長さ"""
+    rt = [(s, PUNCT.sub("", r)) for s, r in tokens(ref)]
+    rk = "".join(r for _, r in rt)
+    hk = kana(heard or "")
+    sm = difflib.SequenceMatcher(None, rk, hk, autojunk=False)
+    edits = 0
+    spans = []
+    for op, i1, i2, j1, j2 in sm.get_opcodes():
+        if op == "equal":
+            continue
+        edits += max(i2 - i1, j2 - j1)
+        spans.append((i1, i2, hk[j1:j2]))
+    # かなの位置から元の語へ戻す
+    bounds, pos = [], 0
+    for s, r in rt:
+        bounds.append((pos, pos + len(r), s, r)); pos += len(r)
+    words = []
+    for i1, i2, heard_part in spans:
+        hit = [b for b in bounds if b[0] < max(i2, i1 + 1) and b[1] > i1 and b[3]]
+        if not hit:
+            continue
+        surf = "".join(b[2] for b in hit)
+        words.append({"surface": surf, "expected": "".join(b[3] for b in hit), "heard": heard_part})
+    return round(edits / max(1, len(rk)), 3), round(len(hk) / max(1, len(rk)), 2), words
+
+
+def haas(wav_path):
+    """16kHz・モノラル・16bit にして Haas-ja で書き起こす"""
+    with tempfile.TemporaryDirectory() as td:
+        w = pathlib.Path(td) / "a.wav"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav_path), "-ar", "16000", "-ac", "1", "-sample_fmt", "s16", str(w)], check=True)
+        req = {"audio": str(w), "threads": 4, "model": {"encoder": f"{HAAS_MODEL}/encoder.quantized.onnx", "decoder": f"{HAAS_MODEL}/decoder.onnx",
+                                                       "joiner": f"{HAAS_MODEL}/joiner.onnx", "tokens": f"{HAAS_MODEL}/tokens.txt", "feature_dim": 128},
+               "route": None, "vad": None, "denoise": None, "min_level_db": -120}
+        p = subprocess.run([HAAS_PY, "-I", HAAS_WORKER], input=json.dumps(req), capture_output=True, text=True, timeout=300)
+        last = [l for l in p.stdout.splitlines() if l.strip().startswith("{")]
+        return json.loads(last[-1]).get("text", "") if last else ""

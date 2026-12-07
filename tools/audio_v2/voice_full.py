@@ -7,28 +7,35 @@
   〈コッ……コッ〉などオトツノの打音は声にしない（打音だけの行は sfx として記録し飛ばす）。
 - 配役: tools/audio_v2/voice_cast_all.json（expansion の人物は exp_<id> を先に引く）＋ cast_additions.json。
   試聴の見本で作った声（voices.json）はそのまま使う。新しく作る声は見本の文を短い「はい。わかりました。」にして混入を防ぐ。
-- 関門: 書き起こしの長さの比 >1.12 か近さ <0.6 なら句読点を変えて最大 3 回。通らない行は rejected として残す（採らない）。
-  近さ <0.8 は needsReview（読みを耳で確かめる）。
+- 読ませ方（--mode）: raw＝原文 / dict＝変換辞書 / kana＝辞書の後に漢字の語をひらがなに書き下す。
+- 書き起こしは Haas-ja（CPU）。元の文（辞書を当てた正しい読み）と書き起こしを両方かなに直して比べ、読みの違う語（misread）を記録する。
+- 関門: かなの長さの比 >1.12（混入・暴走）か誤り率 >0.4 なら句読点を変えて最大 3 回。通らない行は rejected として残す（採らない）。
 - GPU: 1 行ごとに card0 の空きが MIN_FREE_GIB 以上か確かめてから投げる（導入班の評価と分け合う）。radiance は起こさない。
 - ログは 1 行 1 件の JSON（log.jsonl）に足していく。途中で止めても続きから再開できる。STOP ファイルで止まる。
 """
+import wave
 import json
 import os
+import queue
+import threading
 import pathlib
 import re
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import zlib
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from voice_gen import BASE, post, wait, score  # noqa: E402
+from voice_gen import BASE, post, wait  # noqa: E402
+import reading as R  # noqa: E402  pyopenjtalk の入った Python で動かす
 
 MIN_FREE_GIB = float(os.environ.get("MIN_FREE_GIB", "4"))
 SAFE_SAMPLE = "はい。わかりました。"
+SEC_PER_CHAR = 0.3  # 実測（2026-12-07）: GPU を独り占めのとき、かなに書き下した文で 1 字あたり約 0.15 秒。暴走した合成は約 500 秒続く
 KNOCK = re.compile(r"〈[コッ…ッ\s、。]*〉")
 
 
@@ -87,14 +94,29 @@ def walk(o, path):
             yield from walk(v, path + [k])
 
 
-def tts_text(text, readings):
+def clean(text):
+    """記号の決まり（STORY_TTS_READINGS.md）。返り値は (読ませる文, 無線か)"""
     radio = text.strip().startswith("《") and text.strip().endswith("》")  # 行ごと《》で包んだ行だけが無線。語の《》は名前の印
     t = KNOCK.sub("", text)
     t = t.replace("〈……〉", "。……。").replace("――", "…").replace("《", "").replace("》", "").replace("『", "").replace("』", "")
+    return re.sub(r"^[\s。、…]+", "", t).strip(), radio
+
+
+def apply_dict(t, readings):
     for term, reading in readings:
         t = t.replace(term.replace("《", "").replace("》", ""), reading)
-    t = re.sub(r"^[\s。、…]+", "", t).strip()
-    return t, radio
+    return t
+
+
+def make_text(text, readings, mode):
+    """mode: raw＝原文のまま / dict＝変換辞書だけ / kana＝辞書の後、漢字の語を読みのひらがなに書き下す"""
+    t, radio = clean(text)
+    ref = apply_dict(t, readings)  # 比べる基準の読み（辞書が正しい読みを決める）
+    if mode == "raw":
+        return t, ref, radio
+    if mode == "dict":
+        return ref, ref, radio
+    return R.write_down(ref), ref, radio
 
 
 def cast_for(sid, cast, adds):
@@ -117,17 +139,43 @@ ADD_DESC = {  # cast_additions.json に声の注文文が無いので、話し�
 }
 
 
+def variant(t, i):
+    """言葉を変えずに句読点だけ変えて別の結果を引く（同じ文・同じ声なら毎回同じ音が返るため）。"""
+    body = t.rstrip("。！？…")
+    vs = [t, "……" + t, t.replace("、", "。"), body + "……", body + "！", "……" + t.replace("、", "。")]
+    vs = list(dict.fromkeys(vs))  # 「、」の無い文などで同じになる案は除く
+    return vs[i % len(vs)]
+
+
 def main():
-    root, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
-    only = set(sys.argv[3:])
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("root", help="story/rewrite のある根")
+    ap.add_argument("out")
+    ap.add_argument("--mode", default="dict", choices=["raw", "dict", "kana"])
+    ap.add_argument("--readings", help="変換辞書（既定は <root>/story/rewrite/tts_readings.json）")
+    ap.add_argument("--keys", help="この key だけ作る（1 行 1 key のファイル）")
+    ap.add_argument("--redo", action="store_true", help="--keys の行は済んでいても作り直す（辞書を直した後の確かめ）")
+    ap.add_argument("--variant-start", type=int, default=0, help="句読点の変え方の何番目から始めるか（前に 0〜2 を試して落ちた行の作り直しは 3）")
+    ap.add_argument("--attempts", type=int, default=3, help="作り直しの最大回数（読ませ方を比べる時は 1 にして公平にする）")
+    ap.add_argument("--parallel", type=int, default=1, help="SonicForge へ同時に投げる本数")
+    ap.add_argument("--limit-factor", type=float, default=3.0, help="打ち切り: 期待の時間（字数 × SEC_PER_CHAR）の何倍で切るか（0 で切らない）")
+    ap.add_argument("--serial", action="store_true", help="書き起こしを合成と重ねない（比べる用）")
+    ap.add_argument("--min-limit", type=float, default=60.0, help="打ち切りの下限（秒）")
+    ap.add_argument("speakers", nargs="*")
+    a = ap.parse_args()
+    root, out = pathlib.Path(a.root), pathlib.Path(a.out)
+    only = set(a.speakers)
+    want = set(pathlib.Path(a.keys).read_text().split()) if a.keys else None
     rw = root / "story/rewrite"
     out.mkdir(parents=True, exist_ok=True)
-    readings = sorted(((r["term"], r["reading"]) for r in json.loads((rw / "tts_readings.json").read_text())["readings"]), key=lambda x: -len(x[0]))
+    rpath = pathlib.Path(a.readings) if a.readings else rw / "tts_readings.json"
+    readings = sorted(((r["term"], r["reading"]) for r in json.loads(rpath.read_text())["readings"]), key=lambda x: -len(x[0]))
     cast = {c["id"]: c for c in json.loads((HERE / "voice_cast_all.json").read_text())["cast"]}
     adds = {}
-    for a in json.loads((rw / "cast_additions.json").read_text())["characters"]:
-        desc, postk = ADD_DESC.get(a["id"], ("A Japanese speaker, natural voice.", "none"))
-        adds[a["id"]] = {**a, "description": desc, "post": postk}
+    for c in json.loads((rw / "cast_additions.json").read_text())["characters"]:
+        desc, postk = ADD_DESC.get(c["id"], ("A Japanese speaker, natural voice.", "none"))
+        adds[c["id"]] = {**c, "description": desc, "post": postk}
     sample = {c["id"]: c for c in json.loads((HERE / "voices.json").read_text())["cast"]}
     lines = collect(rw)
     logp = out / "log.jsonl"
@@ -137,20 +185,27 @@ def main():
             r = json.loads(l)
             if r.get("status") in ("ok", "rejected", "sfx", "skipped"):
                 done.add(r["key"])
+    if a.redo and want:
+        done -= want
     (out / "lines.json").write_text(json.dumps([{"key": k, "speaker": s, "text": t} for k, s, t in lines], ensure_ascii=False, indent=0))
     existing = {v.get("name"): v for v in post("/addon/v1/agent/voice/list", {}).get("voices", [])}
     vids = {}
     log = logp.open("a")
-    n_ok = n_rej = 0
-    t_start = time.time()
-    for idx, (key, sid, text) in enumerate(lines):
-        if key in done or (only and sid not in only):
+    lock = threading.Lock()
+    stats = {"ok": 0, "rejected": 0, "timeout": 0, "gens": 0, "t0": time.time()}
+
+    def write(rec):
+        with lock:
+            log.write(json.dumps(rec, ensure_ascii=False) + "\n"); log.flush()
+
+    # 1) 声の用意（作る前に全部そろえる。声の作成は 1 本ずつ）
+    todo = []
+    for key, sid, text in lines:
+        if key in done or (only and sid not in only) or (want is not None and key not in want):
             continue
-        if (out / "STOP").exists():
-            print("STOP file found", flush=True); return
-        tt, radio = tts_text(text, readings)
+        tt, ref, radio = make_text(text, readings, a.mode)
         if not re.search(r"[ぁ-んァ-ヶ一-龠A-Za-z0-9]", tt):
-            log.write(json.dumps({"key": key, "speaker": sid, "text": text, "status": "sfx", "note": "沈黙（〈……〉）か打音だけの行。声にしない"}, ensure_ascii=False) + "\n"); log.flush(); continue
+            write({"key": key, "speaker": sid, "text": text, "status": "sfx", "note": "沈黙（〈……〉）か打音だけの行。声にしない"}); continue
         if sid not in vids:
             s = sample.get(sid)
             if s:  # 試聴の見本で作った声をそのまま使う
@@ -159,57 +214,192 @@ def main():
             else:
                 c = cast_for(sid, cast, adds)
                 if not c:
-                    log.write(json.dumps({"key": key, "speaker": sid, "text": text, "status": "skipped", "note": "配役表に無い話者"}, ensure_ascii=False) + "\n"); log.flush(); continue
+                    write({"key": key, "speaker": sid, "text": text, "status": "skipped", "note": "配役表に無い話者"}); continue
                 c["sample_text"] = SAFE_SAMPLE
                 vname = f"ChaosHead full {sid} {c['name']}"
             v = existing.get(vname)
             if not v:
                 wait_free()
-                v = wait(post("/addon/v1/agent/voice/create", {"name": vname, "method": "design", "languages": ["ja"], "description": c["description"],
-                                                               "seed": c["seed"], "emotions": ["neutral", "anger"], "sample_text": c["sample_text"]}))
+                body = {"name": vname, "method": "design", "languages": ["ja"], "description": c["description"], "seed": c["seed"], "emotions": ["neutral", "anger"]}
+                if c.get("sample_text"):
+                    body["sample_text"] = c["sample_text"]
+                v = wait(post("/addon/v1/agent/voice/create", body))
                 v = v.get("result") if isinstance(v.get("result"), dict) and v["result"].get("voice_id") else v
                 print(sid, c["name"], "voice", v.get("voice_id"), flush=True)
             if not v.get("voice_id"):
-                log.write(json.dumps({"key": key, "speaker": sid, "text": text, "status": "error", "error": str(v)[:300]}, ensure_ascii=False) + "\n"); log.flush(); continue
+                write({"key": key, "speaker": sid, "text": text, "status": "error", "error": str(v)[:300]}); continue
             vids[sid] = (v["voice_id"], c)
-        vid, c = vids[sid]
-        best = None
-        for attempt in range(3):
-            t = [tt, "……" + tt, tt.replace("、", "。")][attempt]
+        if sid in vids:
+            todo.append({"key": key, "sid": sid, "text": text, "tts": tt, "ref": ref, "radio": radio, "attempt": 0, "best": None})
+
+    # 2) 合成（GPU・a.parallel 本を同時に投げる）と書き起こし（CPU・別のスレッド）を重ねる
+    genq, asrq = queue.Queue(), queue.Queue()
+    for job in todo:
+        genq.put(job)
+    pending = [len(todo)]
+
+    def limit_sec(n):
+        return float("inf") if a.limit_factor <= 0 else max(a.min_limit, a.limit_factor * SEC_PER_CHAR * n)
+
+    def cancel_running(text):
+        """打ち切った合成の job を、要約（読ませた文の頭）で探して取り消す"""
+        try:
+            with urllib.request.urlopen(f"{BASE}/addon/v1/jobs?limit=20", timeout=30) as r:
+                jobs = json.load(r)["jobs"]
+            for j in jobs:
+                if j["state"] in ("queued", "running") and (j.get("summary") or "")[:20] == text[:20]:
+                    urllib.request.urlopen(urllib.request.Request(f"{BASE}/addon/v1/jobs/{urllib.parse.quote(j['id'], safe='')}", method="DELETE"), timeout=30).read()
+        except Exception as e:  # noqa: BLE001
+            print("cancel failed", str(e)[:120], flush=True)
+
+    def gen_worker():
+        while True:
+            job = genq.get()
+            if job is None:
+                return
+            try:
+                gen_one(job)
+            except Exception as e:  # noqa: BLE001  1 行の思わぬ失敗でスレッドごと止まらないように
+                print("gen error", job["key"], repr(e)[:200], flush=True)
+                job["errors"] = job.get("errors", 0) + 1
+                if job["errors"] < 3:
+                    time.sleep(30); genq.put(job)
+                else:
+                    job["best"] = job["best"] or {"status": "error", "error": repr(e)[:300]}
+                    finish(job)
+
+    def gen_one(job):
+        if True:
+            if (out / "STOP").exists():
+                finish(job, stop=True); return
+            vid, c = vids[job["sid"]]
+            t = variant(job["tts"], job["attempt"] + a.variant_start)
+            # seed は記録用。SonicForge 0.7.0／0.9.0 とも clone では要求の seed を使わず声の seed を使う
+            # （2026-12-07 司令塔の実測: seed を変えても md5 が同じ）。別の結果は句読点の違いで引く。
+            seed = (zlib.crc32(job["key"].encode()) + 7919 * job["attempt"]) % 2147483647
             wait_free()
             t0 = time.time()
-            res = wait(post("/addon/v1/agent/generate", {"task": "speech.tts.synthesize", "content_language": "ja", "quality": "quality",
-                                                         "input": {"text": t, "voice_id": vid, "emotion": "neutral"}}))
+            lim, timed_out = limit_sec(len(t)), False
+            body = {"task": "speech.tts.synthesize", "content_language": "ja", "quality": "quality", "seed": seed,
+                    "input": {"text": t, "voice_id": vid, "emotion": "neutral"}}
+            try:
+                # /agent/generate は終わるまで返らないので、HTTP の待ち時間を上限にする（暴走の打ち切り）
+                req = urllib.request.Request(BASE + "/addon/v1/agent/generate", json.dumps(body).encode(), {"content-type": "application/json"})
+                with urllib.request.urlopen(req, timeout=None if lim == float("inf") else lim) as r:
+                    res = json.load(r)
+                while res.get("state") in ("queued", "running", "pending"):
+                    if time.time() - t0 > lim:
+                        raise TimeoutError
+                    time.sleep(1)
+                    with urllib.request.urlopen(f"{BASE}/addon/v1/jobs/{urllib.parse.quote(res['job_id'], safe='')}", timeout=60) as r:
+                        res = json.load(r)
+            except urllib.error.HTTPError as e:
+                res = {"state": "http_error", "error": {"message": e.read().decode()[:600]}}
+            except TimeoutError:  # socket.timeout も TimeoutError
+                timed_out = True
+                cancel_running(t)
+            except OSError as e:  # SonicForge の再起動などでつながらない: 待ってから同じ試し（seed も同じ）を投げ直す
+                print("connection error, retry in 30s:", str(e)[:120], flush=True)
+                time.sleep(30)
+                genq.put(job)
+                return
+            gen_sec = round(time.time() - t0, 1)
+            with lock:
+                stats["gens"] += 1
+            if timed_out:
+                with lock:
+                    stats["timeout"] += 1
+                cand = {"tts_text": t, "seed": seed, "attempt": job["attempt"] + 1, "elapsed": gen_sec, "status": "rejected", "reason": f"打ち切り（{lim:.0f} 秒を超えた・暴走）", "kanaErrorRate": 9}
+                settle(job, cand, retry_ok=True); return
             if not res.get("asset_id"):
-                best = {"status": "error", "error": str(res.get("error"))[:300], "tts_text": t}
-                break
+                settle(job, {"tts_text": t, "seed": seed, "status": "error", "error": str(res.get("error"))[:300]}, retry_ok=False); return
             with urllib.request.urlopen(f"{BASE}/addon/v1/assets/{urllib.parse.quote(res['asset_id'], safe='')}/download", timeout=120) as r:
                 data = r.read()
-            asr = wait(post("/addon/v1/agent/transcribe", {"task": "speech.asr.transcribe", "content_language": "ja", "input": {"asset_id": res["asset_id"]}}))
-            asr_t = (asr.get("result") or {}).get("text") or asr.get("text") or asr.get("result")
-            sim, ratio = score(t, asr_t)
-            rec = {"tts_text": t, "asr": asr_t, "asrSimilarity": sim, "asrLengthRatio": ratio, "attempt": attempt + 1, "elapsed": round(time.time() - t0, 1), "data": data}
-            ok = ratio <= 1.12 and sim >= 0.6
-            if best is None or (ok and best.get("status") != "ok") or (not ok and best.get("status") != "ok" and sim > best.get("asrSimilarity", 0)):
-                best = {**rec, "status": "ok" if ok else "rejected"}
-            if ok:
-                break
-        data = best.pop("data", None)
-        rec = {"key": key, "speaker": sid, "name": c["name"], "voice_id": vid, "post": c.get("post"), "radio": radio, "text": text, **best}
-        if best["status"] == "ok":
-            p = out / "wav" / (key.replace("/", "__") + ".wav")
+            item = (job, {"tts_text": t, "seed": seed, "attempt": job["attempt"] + 1, "elapsed": gen_sec, "data": data})
+            if a.serial:
+                check(*item)  # 重ねない（比べる用）: 書き起こしが済むまで次を投げない
+            else:
+                asrq.put(item)
+
+    def asr_worker():
+        while True:
+            item = asrq.get()
+            if item is None:
+                return
+            check(*item)
+
+    def check(job, cand):
+        if True:
+            tmp = out / f"tmp-{threading.get_ident()}.wav"
+            tmp.write_bytes(cand["data"])
+            asr_t = R.haas(tmp)
+            cer, ratio, words = R.compare(job["ref"], asr_t)
+            with wave.open(str(tmp)) as w:
+                dur = w.getnframes() / w.getframerate()
+            spc = round(dur / max(1, len(R.kana(job["ref"]))), 3)
+            # 関門: 長さの比 >1.12 は混入・暴走。誤り率 >0.4 は別の文。
+            # 1 かなあたり 0.7 秒超は止まらずに上限まで喋った行（後ろの小声は書き起こしに出ない。
+            # 実測 2026-12-07 の SonicForge 0.9.0: 1 字 1 秒の上限ちょうどの長さで返った。普通は 0.15〜0.3 秒）
+            ok = ratio <= 1.12 and cer <= 0.4 and spc <= 0.7
+            cand.update({"ref_text": job["ref"], "asr": asr_t, "kanaErrorRate": cer, "kanaLengthRatio": ratio, "secPerKana": spc, "misread": words, "status": "ok" if ok else "rejected"})
+            if not ok:
+                cand["reason"] = ("混入・暴走（書き起こしが元の文より長い）" if ratio > 1.12 else
+                                  "書き起こしが元の文と離れている（誤り率 > 0.4）" if cer > 0.4 else
+                                  f"止まらない（1 かな {spc} 秒・上限まで喋り続けた）")
+            settle(job, cand, retry_ok=not (ok and cer <= 0.1))
+
+    def settle(job, cand, retry_ok):
+        b = job["best"]
+        if b is None or (cand["status"] == "ok" and b["status"] != "ok") or (cand["status"] == b["status"] and cand.get("kanaErrorRate", 9) < b.get("kanaErrorRate", 9)):
+            job["best"] = cand
+        job["attempt"] += 1
+        if retry_ok and job["attempt"] < a.attempts:
+            genq.put(job)
+        else:
+            finish(job)
+
+    def finish(job, stop=False):
+        b = job["best"] or {"status": "stopped"}
+        data = b.pop("data", None)
+        vid, c = vids[job["sid"]]
+        rec = {"key": job["key"], "speaker": job["sid"], "name": c["name"], "voice_id": vid, "post": c.get("post"), "radio": job["radio"], "mode": a.mode, "text": job["text"], **b, "doneAt": round(time.time(), 1), "parallel": a.parallel}
+        if stop and not data:
+            rec["status"] = "stopped"
+        if rec["status"] == "ok":
+            p = out / "wav" / (job["key"].replace("/", "__") + ".wav")
             p.parent.mkdir(exist_ok=True)
             p.write_bytes(data)
             rec["wav"] = str(p.relative_to(out))
-            rec["needsReview"] = rec["asrSimilarity"] < 0.8
-            n_ok += 1
-        elif best["status"] == "rejected":
-            rec["reason"] = "混入・暴走（書き起こしが元の文より長い）" if rec.get("asrLengthRatio", 0) > 1.12 else "書き起こしが元の文と離れている"
-            n_rej += 1
-        log.write(json.dumps(rec, ensure_ascii=False) + "\n"); log.flush()
-        if (n_ok + n_rej) % 25 == 0:
-            print(f"{time.strftime('%H:%M')} {idx + 1}/{len(lines)} ok {n_ok} rejected {n_rej} {round((time.time() - t_start) / max(1, n_ok + n_rej), 1)}s/行", flush=True)
-    print("done ok", n_ok, "rejected", n_rej, flush=True)
+            rec["needsReview"] = bool(rec.get("misread")) and rec["kanaErrorRate"] > 0.05
+        if rec["status"] != "stopped":
+            write(rec)
+        with lock:
+            if rec["status"] in ("ok", "rejected"):
+                stats[rec["status"]] += 1
+            pending[0] -= 1
+            n = stats["ok"] + stats["rejected"]
+            if n and n % 25 == 0 and rec["status"] in ("ok", "rejected"):
+                el = time.time() - stats["t0"]
+                print(f"{time.strftime('%H:%M')} 済み {n}/{len(todo)} ok {stats['ok']} 不採用 {stats['rejected']} 打ち切り {stats['timeout']} {round(3600 * n / el)} 行/時", flush=True)
+            if pending[0] == 0:
+                for _ in range(a.parallel):
+                    genq.put(None)
+                asrq.put(None)
+
+    if not todo:
+        print("nothing to do", flush=True); return
+    ths = [threading.Thread(target=gen_worker, daemon=True) for _ in range(a.parallel)] + [threading.Thread(target=asr_worker, daemon=True)]
+    for th in ths:
+        th.start()
+    for th in ths:
+        th.join()
+    el = time.time() - stats["t0"]
+    n = stats["ok"] + stats["rejected"]
+    summary = {"mode": a.mode, "parallel": a.parallel, "lines": n, "ok": stats["ok"], "rejected": stats["rejected"], "timeouts": stats["timeout"],
+               "generations": stats["gens"], "start": round(stats["t0"], 1), "end": round(time.time(), 1), "seconds": round(el), "linesPerHour": round(3600 * n / max(1, el), 1)}
+    print("done", json.dumps(summary, ensure_ascii=False), flush=True)
+    with (out / "runs.jsonl").open("a") as f:
+        f.write(json.dumps({**summary, "finished": time.strftime("%Y-%m-%d %H:%M")}, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":
