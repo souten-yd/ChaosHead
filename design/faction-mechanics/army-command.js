@@ -21,9 +21,9 @@ const armyCommand=[
    colors:['#abbdd4','#3f4b5f','#ffba94'],blockade:'redoubt',weapons:['三座順射','砲座引込防壁','封鎖線・三段掃射']},
 ];
 
-function blockadeDoors(unit,mode,t,p,c) {
+function blockadeDoors(unit,mode,t,p,c,battle=false) {
   const step=Math.sin(t*(mode===1?5.4:2));
-  ctx.translate(mode===1?Math.sin(t*2)*43:0,step*4+(mode===3?c*10:0));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*43):0,step*4+(mode===3?c*10:0));
   for(const [i,x] of [-42,-16,16,42].entries()){
     const gait=step*(i%2?1:-1);
     const foot=[x+gait*(mode===1?16:6),47-Math.max(0,gait)*(mode===1?13:3)];
@@ -40,9 +40,9 @@ function blockadeDoors(unit,mode,t,p,c) {
   if(mode===2&&p>.37)humanBurst(unit,62+p*129,0,18,4);
 }
 
-function blockadeColumn(unit,mode,t,p,c) {
+function blockadeColumn(unit,mode,t,p,c,battle=false) {
   const turn=Math.sin(t*(mode===1?4.7:2));
-  ctx.translate(mode===1?Math.sin(t*2)*42:0,turn*4);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*42):0,turn*4);
   for(let i=-1;i<=1;i++){
     const x=i*52,y=i*(turn*13+c*(mode===4?23:10));
     ctx.save();
@@ -57,9 +57,9 @@ function blockadeColumn(unit,mode,t,p,c) {
   if(mode===3)humanRod(unit,58,7,175-c*65,27,4);
 }
 
-function blockadeAnchors(unit,mode,t,p,c) {
+function blockadeAnchors(unit,mode,t,p,c,battle=false) {
   const walk=t*(mode===1?5.8:2.2);
-  ctx.translate(mode===1?Math.sin(t*2)*43:0,Math.sin(walk)*4);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*43):0,Math.sin(walk)*4);
   for(let i=0;i<6;i++){
     const x=i*16-40;
     const stride=Math.sin(walk+i*Math.PI)*(mode===1?15:5);
@@ -76,9 +76,9 @@ function blockadeAnchors(unit,mode,t,p,c) {
   if(mode===2&&p>.37)humanBurst(unit,54+p*136,3,18,4);
 }
 
-function blockadeCitadel(unit,mode,t,p,c) {
+function blockadeCitadel(unit,mode,t,p,c,battle=false) {
   const roll=t*(mode===1?2.5:1.3);
-  ctx.translate(mode===1?Math.sin(t*1.8)*39:0,Math.sin(roll)*5);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*1.8)*39):0,Math.sin(roll)*5);
   for(let i=0;i<8;i++){
     const a=i*tau/8+roll*.35;
     const r=54+(mode===3?-c*22:mode===4?c*17:0);
@@ -91,9 +91,9 @@ function blockadeCitadel(unit,mode,t,p,c) {
   if(mode===3)humanPanel(unit,76,0,13,35+c*47,c*.16);
 }
 
-function blockadePincer(unit,mode,t,p,c) {
+function blockadePincer(unit,mode,t,p,c,battle=false) {
   const gait=t*(mode===1?5.9:2.1);
-  ctx.translate(mode===1?Math.sin(t*2)*41:0,Math.sin(gait)*4);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*41):0,Math.sin(gait)*4);
   for(const [i,x] of [-40,-15,15,40].entries()){
     const step=Math.sin(gait+i*Math.PI)*(mode===1?16:5);
     const foot=[x+step,46-Math.max(0,step)*.58];
@@ -112,9 +112,9 @@ function blockadePincer(unit,mode,t,p,c) {
   if(mode===3)humanPanel(unit,68,0,12,24+c*43);
 }
 
-function blockadeRedoubt(unit,mode,t,p,c) {
+function blockadeRedoubt(unit,mode,t,p,c,battle=false) {
   const drive=t*(mode===1?5.1:1.9);
-  ctx.translate(mode===1?Math.sin(t*2)*33:0,Math.sin(drive)*4);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*33):0,Math.sin(drive)*4);
   for(const side of [-1,1]){
     const x=side*38+Math.sin(drive+side*Math.PI*.5)*(mode===1?14:4);
     ironTrack(x,29,55,t*(mode===1?45:6)+side,unit);

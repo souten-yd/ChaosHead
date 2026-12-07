@@ -58,18 +58,20 @@ function ironPiston(x,y,dx,dy,unit) {
   return [x+dx,y+dy];
 }
 
+let ironEffects=true;
 function ironFlash(x,y,length,width,unit) {
+  if(!ironEffects)return;
   const [,frame,heat]=unit.colors;
   plate([[x,y],[x+15,y-width],[x+length,y],[x+15,y+width]],heat,frame);
 }
 
-function drawCrawler(unit,mode,t,cycle) {
+function drawCrawler(unit,mode,t,cycle,_pose,battle=false) {
   const [edge,frame,heat]=unit.colors;
   const moving=mode===1;
   const pivot=mode===3 ? Math.sin(Math.PI*cycle) : 0;
   const p=Math.max(0,(cycle-.39)/.61);
   const kick=mode===4 ? Math.max(0,1-p*7)*(cycle>.39 ? 13 : 0) : 0;
-  ctx.translate(moving ? Math.sin(t*2.5)*51 : pivot*17,0);
+  ctx.translate(moving ? (battle?0:Math.sin(t*2.5)*51) : pivot*17,0);
   ctx.rotate(pivot*1.25);
   ironTrack(-6,-16,96,t*35*(moving||pivot ? 1 : .1),unit);
   ironTrack(-4,16,96,t*35*(moving ? 1 : .1)+(pivot ? (1-cycle)*54 : 0),unit);
@@ -86,11 +88,11 @@ function drawCrawler(unit,mode,t,cycle) {
   if (p>0 && mode===4) ironFlash(62+p*136,-5,29,7,unit);
 }
 
-function drawReclaimer(unit,mode,t,cycle) {
+function drawReclaimer(unit,mode,t,cycle,_pose,battle=false) {
   const [edge,frame,heat]=unit.colors;
   const gait=t*(mode===1 ? 5.4 : 1.4);
   const strike=mode>=2 ? Math.sin(cycle*Math.PI) : 0;
-  ctx.translate(mode===1 ? Math.sin(t*2)*39 : 0,Math.sin(gait)*3);
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*39) : 0,Math.sin(gait)*3);
   for(const [i,x] of [-39,-23,18,38].entries()){
     const lift=Math.max(0,Math.sin(gait+i*Math.PI));
     const footY=44-(mode===1 ? lift*21 : lift*3);
@@ -121,14 +123,14 @@ function drawReclaimer(unit,mode,t,cycle) {
   }
 }
 
-function drawFoundry(unit,mode,t,cycle) {
+function drawFoundry(unit,mode,t,cycle,_pose,battle=false) {
   const [edge,frame,heat]=unit.colors;
   const moving=mode===1||mode===3;
   const cross = mode===3 ? Math.sin(cycle*Math.PI)**2 : 0;
-  ctx.translate(mode===3 ? cross*84 : moving ? Math.sin(t*2.3)*28 : 0,Math.sin(t*1.8)*2);
+  ctx.translate(mode===3 ? cross*84 : moving ? (battle?0:Math.sin(t*2.3)*28) : 0,Math.sin(t*1.8)*2);
   const open=mode===4 ? Math.sin(cycle*Math.PI)**2 : 0;
   for(let i=-1;i<=1;i++){
-    const x=i*63, y=moving ? Math.sin(t*3+i)*14 : 0;
+    const x=i*63, y=moving ? (battle?0:Math.sin(t*3+i)*14) : 0;
     ctx.save();
     ctx.translate(x,y);
     if(moving)ctx.rotate(Math.sin(t*3+i)*.17);

@@ -6,6 +6,8 @@ Deploy with the ten cards or keys 1–9/0. AUTO handles deployment. Q/W/E/R/T us
 
 Save data is stored locally as the shared CRC-protected save structure. Invalid/unknown data is backed up before reset; device NVS is separate. The game intentionally has no account or network backend.
 
+Settings (`settings.js`, dialog `#settings`): music and effect volume, story, text speed, auto-advance, load readout (FPS), title intro length, swapping the kept progress back, reset by pressing twice. Open it from the title or the header's 設定. The item rules and the stored bytes are `runtime/Settings.h` (same as CoreS3); they are stored in localStorage `chaoshead.settings` when the dialog closes. Brightness, tilt and the launcher exist only on CoreS3.
+
 `core.cpp` exports the portable kernel; `app.js` implements input, presentation and audio. `tools/build_browser_game.py` embeds current data and renderer code into the portable HTML. Source images are retained in the repository. Automatic joint rigs need per-character artistic review; this is a playable prototype, not full balance or hardware acceptance.
 
 ## 遊びの手触り（runtime/Play.h・ブラウザと CoreS3 共通）
@@ -60,3 +62,37 @@ rotating housings.
 
 Null rig coverage extends through stages 21, 28, 35 and 42, including the
 Parity Seesaw, Key Cascade, Root Vault and Quarantine Dome boss assignments.
+
+All 30 existing Null entries now use distinct articulated rigs. Silent
+Citadel opens five isolation shells in sequence when it appears as the
+boss in stages 84, 91 and 98. The browser pose test covers every Null stage.
+
+Iron has nineteen campaign rigs covering all enemy types and bosses in
+stages 3, 10, 17, 24 and 31. These include the Foundry's linked carts,
+the Bogie Hammer's turning tool and the Rollingmill Fort's three rollers.
+
+All 30 Iron campaign slots now have distinct articulated rigs. Late stages
+include the twin-body Roller Coupler and the Blast Keep, which opens its
+layered armor to extend the furnace cannon in stages 80, 87 and 94.
+
+Crystal has twenty campaign rigs, covering all enemies and bosses in
+stages 4, 11, 18, 25 and 32. These include the Stratum's shifting layers,
+the Moirage's floating reflector array and the Mantle Ledger's jointed legs.
+
+All 30 Crystal campaign slots now have distinct articulated rigs. Late
+encounters include Lamella Veil's folding crystal fan and Caustic Crown,
+whose seven faceted shells open around its core in stages 81, 88 and 95.
+
+Abyss has nineteen articulated campaign rigs covering all enemies and
+bosses in stages 5, 12, 19, 26 and 33. The Vent Cathedral flexes six
+compliant arms. The Trench Lancer moves on jointed legs, and the
+Thermocline shifts its flotation chambers.
+
+All 30 Abyss campaign slots now have distinct articulated rigs. Hadal
+Heart, the boss in stages 82, 89 and 96, contracts six pressure chambers
+in sequence around a central valve.
+
+Seventeen Human Army entries use articulated campaign rigs. These cover
+the complete enemy rosters of stages 1 and 8 and stage 15's Redoubt Column.
+The first stage boss Lockdown braces on three legs, and the stage 8 boss
+Perimeter Citadel unfolds its shielding.

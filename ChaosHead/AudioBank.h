@@ -47,6 +47,11 @@ if(httpMode()){
 public:
  bool muted=false; // 出力の音量だけ 0 にする。再生処理・SD 読み込み・バッファ供給は通常どおり（計測の条件を変えない）
  void setMuted(bool m){muted=m;M5.Speaker.setVolume(m?0:128);}
+ // 設定の音量（0..10。6 が従来の固定の音量: BGM 80・効果音 150）。チャンネルごとの音量だけを変える（再生処理・SD 読み込みは同じ）
+ uint8_t bgmLevel=6,sfxLevel=6;
+ uint8_t bgmVolume(int base)const{int v=base*bgmLevel/6;return uint8_t(v>255?255:v);}
+ uint8_t sfxVolume()const{int v=150*sfxLevel/6;return uint8_t(v>255?255:v);}
+ void setLevels(uint8_t bgm,uint8_t sfx){bgmLevel=bgm>10?10:bgm;sfxLevel=sfx>10?10:sfx;M5.Speaker.setChannelVolume(0,bgmVolume(80));for(int i=1;i<4;i++)M5.Speaker.setChannelVolume(i,sfxVolume());}
  uint32_t queueGaps=0,readErrors=0;size_t loadedSounds=0;
  AudioBank(Storage&s):storage(s),sounds(s,2*1024*1024,psramAllocate,free){}
  size_t memory()const{return sounds.used();}
@@ -90,7 +95,7 @@ if(httpMode()){
    }
 }
   }
-  M5.Speaker.setBufferReleaseCallback(this,release);M5.Speaker.begin();M5.Speaker.setVolume(muted?0:128);M5.Speaker.setChannelVolume(0,80);for(int i=1;i<4;i++)M5.Speaker.setChannelVolume(i,150);
+  M5.Speaker.setBufferReleaseCallback(this,release);M5.Speaker.begin();M5.Speaker.setVolume(muted?0:128);M5.Speaker.setChannelVolume(0,bgmVolume(80));for(int i=1;i<4;i++)M5.Speaker.setChannelVolume(i,sfxVolume());
   sounds.lock(true);if(tracks[0].valid)openTrack(tracks[0].id);
  }
  void select(int id){
@@ -110,11 +115,11 @@ if(httpMode()){
   int id=chaos::soundId(name);auto*a=id<0?nullptr:sounds.get(chaos::AssetKind::Sfx,id);chaos::WavInfo info;
   if(!a||!chaos::parseWav((const uint8_t*)a->data,a->bytes,a->bytes,info)){if(important)M5.Speaker.tone(330,35,1);return;}
   int channel=important?1:!M5.Speaker.isPlaying(2)?2:!M5.Speaker.isPlaying(3)?3:-1;if(channel<0)return;
-  if(important){duckUntil=millis()+info.bytes/32;M5.Speaker.setChannelVolume(0,38);}
+  if(important){duckUntil=millis()+info.bytes/32;M5.Speaker.setChannelVolume(0,bgmVolume(38));}
   const int16_t*pcm=(const int16_t*)((const uint8_t*)a->data+info.offset);M5.Speaker.playRaw(pcm,info.bytes/2,info.sampleRate,false,1,channel,important);
  }
  void update(){
-  M5.Speaker.setChannelVolume(0,millis()<duckUntil?38:80);if(!running)return;if(pending==current)pending=-1;
+  M5.Speaker.setChannelVolume(0,bgmVolume(millis()<duckUntil?38:80));if(!running)return;if(pending==current)pending=-1;
   if(pending>=0&&pending!=current){bool held=false;for(auto&b:busy)held|=b.load(std::memory_order_acquire);if(!M5.Speaker.isPlaying(0)&&!held){int id=pending;pending=-1;if(!openTrack(id)){running=false;readErrors++;}}else return;}
  for(int fill=0;fill<3;fill++){
   if(M5.Speaker.isPlaying(0)>=2)return;

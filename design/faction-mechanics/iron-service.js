@@ -53,9 +53,9 @@ function serviceIronCog(unit,x,y,r,turn) {
   ctx.restore();
 }
 
-function ironRack(unit,mode,t,p,c) {
+function ironRack(unit,mode,t,p,c,battle=false) {
   const phase=t*(mode===1?5:2), sway=Math.sin(phase);
-  ctx.translate(mode===1?31*Math.sin(t*2):0,sway*(mode===1?34:6));
+  ctx.translate(mode===1 ? (battle?0:31*Math.sin(t*2)):0,sway*(mode===1?34:6));
   serviceIronBlock(unit,-28,0,15,118);
   for(let i=-4;i<=4;i++)serviceIronBlock(unit,-18,i*12,9,7);
   serviceIronCog(unit,0,sway*12,21,phase);
@@ -69,9 +69,9 @@ function ironRack(unit,mode,t,p,c) {
   if(mode===4&&p>.36)for(let i=0;i<4;i++)serviceIronCog(unit,51+(p-.36)*177-i*19,i*9-15,9+i*3,phase*2);
 }
 
-function ironCutter(unit,mode,t,p,c) {
+function ironCutter(unit,mode,t,p,c,battle=false) {
   const swing=Math.sin(t*(mode===1?4.2:2));
-  ctx.translate(mode===1?Math.sin(t*2)*47:mode===3?c*53:0,swing*3);
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*47):mode===3?c*53:0,swing*3);
   ironTrack(0,24,99,t*(mode===1?48:9),unit);
   serviceIronBlock(unit,-17,4,75,24);
   const joint=ironPiston(-4,1,31+c*21,-22+swing*(mode===3?17:7),unit);
@@ -82,9 +82,9 @@ function ironCutter(unit,mode,t,p,c) {
   if(mode===4&&p>.37)for(let i=0;i<4;i++)ironFlash(tip[0]+19+i*11,tip[1]+i*9,13+c*24,4,unit);
 }
 
-function ironBalance(unit,mode,t,p,c) {
+function ironBalance(unit,mode,t,p,c,battle=false) {
   const tilt=Math.sin(t*(mode===1?4:1.9));
-  ctx.translate(mode===1?Math.sin(t*2)*43:mode===3?c*46:0,tilt*3);
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*43):mode===3?c*46:0,tilt*3);
   ctx.rotate(tilt*.12+(mode===3?c*.39:0));
   for(const [i,x] of [-42,0,38].entries()) {
     const shift=i===1?tilt*19+c*8:0;
@@ -98,9 +98,9 @@ function ironBalance(unit,mode,t,p,c) {
   if(mode===4&&p>.39)serviceIronBlock(unit,61+(p-.39)*195,25,30,24,t*2.7);
 }
 
-function ironMaglev(unit,mode,t,p,c) {
+function ironMaglev(unit,mode,t,p,c,battle=false) {
   const hover=Math.sin(t*(mode===1?5:2.3));
-  ctx.translate(mode===1?Math.sin(t*2)*63:mode===3?-c*65:0,hover*9);
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*63):mode===3?-c*65:0,hover*9);
   serviceIronBlock(unit,0,-8,116,29);
   serviceIronBlock(unit,-15,-29,45,11);
   for(const side of [-1,1]) {
@@ -113,9 +113,9 @@ function ironMaglev(unit,mode,t,p,c) {
   if(mode===4&&p>.38)for(const side of [-1,1])ironFlash(75+(p-.38)*144,side*(12+c*16),26+c*21,6,unit);
 }
 
-function ironPress(unit,mode,t,p,c) {
+function ironPress(unit,mode,t,p,c,battle=false) {
   const stride=Math.sin(t*(mode===1?5.5:2));
-  ctx.translate(mode===1?Math.sin(t*2)*35:0,stride*3);
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*35):0,stride*3);
   for(const side of [-1,1]) {
     const x=side*36+side*stride*(mode===1?13:4);
     ironPiston(side*25,10,x-side*25,36,unit);
@@ -131,9 +131,9 @@ function ironPress(unit,mode,t,p,c) {
   if(mode===4&&p>.4)for(let i=0;i<4;i++)ironFlash(54+(p-.4)*169-i*13,46-i*8,22,5,unit);
 }
 
-function ironRiveter(unit,mode,t,p,c) {
+function ironRiveter(unit,mode,t,p,c,battle=false) {
   const walk=Math.sin(t*(mode===1?5.9:2));
-  ctx.translate(mode===1?Math.sin(t*2)*43:mode===3?c*52:0,walk*3);
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*43):mode===3?c*52:0,walk*3);
   serviceIronBlock(unit,-21,0,72,31);
   for(const side of [-1,1]) {
     const x=side*31+side*walk*(mode===1?12:4);
@@ -148,9 +148,9 @@ function ironRiveter(unit,mode,t,p,c) {
   if(mode===3)ironFlash(-46-c*25,42,17,4,unit);
 }
 
-function ironSlag(unit,mode,t,p,c) {
+function ironSlag(unit,mode,t,p,c,battle=false) {
   const tilt=Math.sin(t*(mode===1?4.7:2.1));
-  ctx.translate(mode===1?Math.sin(t*2)*48:mode===3?-c*46:0,tilt*4);
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*48):mode===3?-c*46:0,tilt*4);
   for(const x of [-42,37])serviceIronCog(unit,x,29,14,t*(mode===1?5.6:1.6));
   serviceIronBlock(unit,-4,11,109,16);
   ctx.save();
@@ -167,9 +167,9 @@ function ironSlag(unit,mode,t,p,c) {
   }
 }
 
-function ironTension(unit,mode,t,p,c) {
+function ironTension(unit,mode,t,p,c,battle=false) {
   const sway=Math.sin(t*(mode===1?5:2));
-  ctx.translate(mode===1?Math.sin(t*2)*43:0,sway*4);
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*43):0,sway*4);
   ironTrack(-17,26,84,t*(mode===1?44:6),unit);
   serviceIronBlock(unit,-17,4,74,24);
   ironPiston(-25,11,-18,27+c*9,unit);

@@ -54,7 +54,9 @@ function humanWheel(unit,x,y,t) {
   ctx.restore();
 }
 
+let humanEffects=true;
 function humanBurst(unit,x,y,length,rise) {
+  if(!humanEffects)return;
   plate([[x,y],[x+10,y-rise],[x+length,y],[x+10,y+rise]],unit.colors[2],unit.colors[0]);
 }
 
@@ -112,9 +114,9 @@ function drawBridge(unit,mode,t,p,c) {
   if(mode===4&&p>.42)for(let i=0;i<3;i++)humanBurst(unit,89+(p-.42)*143-i*14,13+i*11,22,7);
 }
 
-function drawShield(unit,mode,t,p,c) {
+function drawShield(unit,mode,t,p,c,battle=false) {
   const march=Math.sin(t*(mode===1?7:2));
-  ctx.translate(mode===1?Math.sin(t*2)*48:mode===3?c*54:0,march*3);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*48):mode===3?c*54:0,march*3);
   for(const side of [-1,1]){
     const ankle=side*19+side*march*(mode===1?18:5);
     humanRod(unit,side*14,14,ankle,48,13);
@@ -128,9 +130,9 @@ function drawShield(unit,mode,t,p,c) {
   if(mode===4&&p>.36)for (const side of [-1,1])humanRod(unit,35,side*14,118+p*42,side*(1-c)*32,3.5);
 }
 
-function drawRail(unit,mode,t,p,c) {
+function drawRail(unit,mode,t,p,c,battle=false) {
   const sway=Math.sin(t*2.7);
-  ctx.translate(mode===1?Math.sin(t*2)*61:0,Math.sin(t*2)*2);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*61):0,Math.sin(t*2)*2);
   humanPanel(unit,0,37,115,9);
   for(const x of [-38,-12,14,40])humanWheel(unit,x,26,t*(mode===1?8:1));
   humanPanel(unit,-6,12,101,20);
@@ -142,9 +144,9 @@ function drawRail(unit,mode,t,p,c) {
   if(mode===4&&p>.37)for(let i=0;i<3;i++)humanRod(unit,60,-14+68*Math.sin(angle),193+i*11,angle*95+(i-1)*17,4);
 }
 
-function drawTripod(unit,mode,t,p,c) {
+function drawTripod(unit,mode,t,p,c,battle=false) {
   const stride=Math.sin(t*(mode===1?5:1.8));
-  ctx.translate(mode===1?Math.sin(t*2)*39:0,stride*2);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*39):0,stride*2);
   for(const [i,x] of [-54,0,54].entries()){
     const foot=x+stride*(i===1?-1:1)*(mode===1?17:5);
     const y=59-(mode===1 ? Math.max(0,stride*(i===1?-1:1))*12 : 0);
