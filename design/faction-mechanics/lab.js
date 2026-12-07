@@ -168,4 +168,4 @@ function draw(now) {
   else renderMachine(units[select.selectedIndex], mode, Math.max(0,(now-started)/1000));
   requestAnimationFrame(draw);
 }
-requestAnimationFrame(draw);
+abyssArtReady.then(() => requestAnimationFrame(draw));

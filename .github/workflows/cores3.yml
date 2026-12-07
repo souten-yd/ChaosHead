@@ -96,6 +96,7 @@ jobs:
           .runtime/browser/node_modules/.bin/playwright install --with-deps chromium
           export NODE_PATH="$PWD/.runtime/browser/node_modules"
           node tools/verify_combat_preview.cjs
+          node tools/verify_faction_parts.cjs
           node tools/verify_rig_lab.cjs
           node tools/verify_sound_lab.cjs
           node tools/verify_browser_game.cjs

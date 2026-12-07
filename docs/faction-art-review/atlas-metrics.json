@@ -1,0 +1,38 @@
+{
+  "enemy-abyss-00": {
+    "before": {
+      "bytes": 282240,
+      "opaquePixels": 14724,
+      "runs": 15818
+    },
+    "after": {
+      "bytes": 282240,
+      "opaquePixels": 12560,
+      "runs": 14466
+    }
+  },
+  "enemy-abyss-01": {
+    "before": {
+      "bytes": 282240,
+      "opaquePixels": 17547,
+      "runs": 13631
+    },
+    "after": {
+      "bytes": 282240,
+      "opaquePixels": 15227,
+      "runs": 15377
+    }
+  },
+  "enemy-abyss-18": {
+    "before": {
+      "bytes": 282240,
+      "opaquePixels": 11063,
+      "runs": 11110
+    },
+    "after": {
+      "bytes": 282240,
+      "opaquePixels": 9827,
+      "runs": 11205
+    }
+  }
+}

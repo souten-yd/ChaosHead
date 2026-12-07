@@ -1,0 +1,83 @@
+const assert = require('node:assert/strict');
+const {createHash} = require('node:crypto');
+const fs = require('node:fs');
+const path = require('node:path');
+const {pathToFileURL} = require('node:url');
+const {crc32} = require('node:zlib');
+const {chromium} = require('playwright');
+
+const root = path.resolve(__dirname, '..');
+const read = file => fs.readFileSync(path.join(root, file));
+const lab = 'design/faction-mechanics';
+const bundle = read(lab + '/abyss-parts.generated.js').toString();
+const catalog = JSON.parse(read('runtime/catalog.json'));
+const atlasManifest = JSON.parse(read(lab + '/cores3/manifest.json'));
+const idPairs = {
+  'abyss-vent': 'enemy-abyss-00',
+  'abyss-siphon': 'enemy-abyss-01',
+  'abyss-bathy': 'enemy-abyss-18',
+};
+const parts = JSON.parse(bundle.split('const abyssPartSources = ')[1].trim().slice(0, -1));
+
+function verifyAssets() {
+  assert.deepEqual(Object.keys(parts), Object.keys(idPairs));
+  for (const [id, key] of Object.entries(idPairs)) {
+    for (const [role, uri] of Object.entries(parts[id])) {
+      const source = read(lab + '/art/abyss/' + id.slice(6) + '-' + role + '.png');
+      assert.equal(uri, 'data:image/png;base64,' + source.toString('base64'));
+    }
+    const unit = catalog.units.find(unit => unit.key === key);
+    const record = atlasManifest.records.find(record => record.id === unit.runtimeKey);
+    assert.equal(record.path, key + '.rgb');
+    assert.deepEqual([record.width, record.height, record.frames], [72, 56, 35]);
+    const raw = read(lab + '/cores3/' + record.path);
+    assert.equal(raw.length, 282240);
+    assert.equal(createHash('sha256').update(raw).digest('hex'), record.sha256);
+    assert.equal(crc32(raw), record.crc32);
+    const header = read('runtime/FactionArt.h').toString();
+    assert.ok(header.includes('{' + unit.runtimeKey + ',"/ChaosHead/story/variants/' + record.path + '",' + record.crc32 + 'u}'));
+  }
+  for (const file of ['game/index.html', 'preview/index.html']) {
+    assert.ok(read(file).toString().includes(bundle), file + ' has stale faction parts');
+  }
+}
+
+async function verifyBrowser(browser) {
+  const page = await browser.newPage();
+  const url = pathToFileURL(path.join(root, 'game/index.html')).href;
+  await page.goto(url);
+  const selection = await page.evaluate(async keys => {
+    await drawFactionRig.ready;
+    return {missing: drawFactionRig.missingArt(), present: keys.map(key => drawFactionRig.hasAuthoredArt(key))};
+  }, Object.values(idPairs));
+  assert.deepEqual(selection, {missing: [], present: [true, true, true]});
+  await page.close();
+
+  const failed = await browser.newPage();
+  await failed.addInitScript(uri => {
+    const decode = Image.prototype.decode;
+    Image.prototype.decode = function() {
+      return this.src === uri ? Promise.reject(new Error('Injected decode failure')) : decode.call(this);
+    };
+  }, parts['abyss-vent'].hull);
+  await failed.goto(url);
+  assert.deepEqual(await failed.evaluate(async () => {
+    await drawFactionRig.ready;
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    return {
+      missing: drawFactionRig.missingArt(),
+      drew: drawFactionRig(ctx, {key:'enemy-abyss-00'}, {state:0, side:1}, 80, 80, 0, 1.25, 0),
+      visible: ctx.getImageData(0, 0, 160, 100).data.some((value, index) => index % 4 === 3 && value > 0),
+    };
+  }), {missing: ['abyss-vent'], drew: true, visible: true});
+  await failed.close();
+}
+
+(async () => {
+  verifyAssets();
+  const browser = await chromium.launch();
+  try { await verifyBrowser(browser); }
+  finally { await browser.close(); }
+  console.log('Faction part sources, IDs, RGB565 sizes/CRC, offline embedding and decode fallback verified');
+})().catch(error => {console.error(error);process.exitCode = 1;});

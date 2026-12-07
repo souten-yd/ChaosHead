@@ -1,0 +1,666 @@
+﻿区分,stable unit ID,lab unit ID,勢力,名称,分類,移動,攻撃または役割,描画経路,元画像,関節数,ブラウザ本編,CoreS3本編,品質記録,改善要否
+本編,ally-00,,human-ally,A-00 偵察機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/00.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-01,,human-ally,A-01 偵察機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/01.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-02,,human-ally,A-02 偵察機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/02.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-03,,human-ally,A-03 偵察機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/03.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-04,,human-ally,A-04 偵察機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/04.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-05,,human-ally,A-05 偵察機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/05.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-06,,human-ally,A-06 偵察機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/06.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-07,,human-ally,A-07 偵察機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/07.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-08,,human-ally,A-08 偵察機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/08.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-09,,human-ally,A-09 偵察機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/09.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-10,,human-ally,A-10 防衛機,machine,biped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/10.png,1,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-11,,human-ally,A-11 防衛機,machine,biped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/11.png,1,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-12,,human-ally,A-12 防衛機,machine,biped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/12.png,1,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-13,,human-ally,A-13 防衛機,machine,biped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/13.png,1,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-14,,human-ally,A-14 防衛機,machine,biped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/14.png,1,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-15,,human-ally,A-15 防衛機,machine,biped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/15.png,1,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-16,,human-ally,A-16 防衛機,machine,biped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/16.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-17,,human-ally,A-17 防衛機,machine,biped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/17.png,1,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-18,,human-ally,A-18 防衛機,machine,biped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/18.png,1,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-19,,human-ally,A-19 防衛機,machine,biped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/19.png,1,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-20,,human-ally,A-20 射撃機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/20.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-21,,human-ally,A-21 射撃機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/21.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-22,,human-ally,A-22 射撃機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/22.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-23,,human-ally,A-23 射撃機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/23.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-24,,human-ally,A-24 射撃機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/24.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-25,,human-ally,A-25 射撃機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/25.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-26,,human-ally,A-26 射撃機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/26.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-27,,human-ally,A-27 射撃機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/27.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-28,,human-ally,A-28 射撃機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/28.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-29,,human-ally,A-29 射撃機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/29.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-30,,human-ally,A-30 近接機,machine,biped,sword / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/30.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-31,,human-ally,A-31 近接機,machine,biped,sword / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/31.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-32,,human-ally,A-32 近接機,machine,biped,sword / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/32.png,2,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-33,,human-ally,A-33 近接機,machine,biped,sword / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/33.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-34,,human-ally,A-34 近接機,machine,biped,sword / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/34.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-35,,human-ally,A-35 近接機,machine,biped,sword / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/35.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-36,,human-ally,A-36 近接機,machine,biped,sword / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/36.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-37,,human-ally,A-37 近接機,machine,biped,sword / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/37.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-38,,human-ally,A-38 近接機,machine,biped,sword / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/38.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-39,,human-ally,A-39 近接機,machine,biped,sword / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/39.png,2,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-40,,human-ally,A-40 戦車,machine,tracks,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/40.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-41,,human-ally,A-41 戦車,machine,tracks,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/41.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-42,,human-ally,A-42 戦車,machine,tracks,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/42.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-43,,human-ally,A-43 戦車,machine,tracks,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/43.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-44,,human-ally,A-44 戦車,machine,tracks,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/44.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-45,,human-ally,A-45 戦車,machine,tracks,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/45.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-46,,human-ally,A-46 戦車,machine,tracks,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/46.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-47,,human-ally,A-47 戦車,machine,tracks,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/47.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-48,,human-ally,A-48 戦車,machine,tracks,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/48.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-49,,human-ally,A-49 戦車,machine,tracks,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/49.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-50,,human-ally,A-50 飛行機,machine,hover,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/50.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-51,,human-ally,A-51 飛行機,machine,hover,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/51.png,2,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-52,,human-ally,A-52 飛行機,machine,hover,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/52.png,1,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-53,,human-ally,A-53 飛行機,machine,hover,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/53.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-54,,human-ally,A-54 飛行機,machine,hover,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/54.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-55,,human-ally,A-55 飛行機,machine,hover,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/55.png,1,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-56,,human-ally,A-56 飛行機,machine,hover,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/56.png,2,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-57,,human-ally,A-57 飛行機,machine,hover,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/57.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-58,,human-ally,A-58 飛行機,machine,hover,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/58.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-59,,human-ally,A-59 飛行機,machine,hover,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/59.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-60,,human-ally,A-60 砲撃機,machine,quadruped,special / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/60.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-61,,human-ally,A-61 砲撃機,machine,quadruped,special / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/61.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-62,,human-ally,A-62 砲撃機,machine,quadruped,special / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/62.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-63,,human-ally,A-63 砲撃機,machine,quadruped,special / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/63.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-64,,human-ally,A-64 砲撃機,machine,quadruped,special / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/64.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-65,,human-ally,A-65 砲撃機,machine,quadruped,special / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/65.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-66,,human-ally,A-66 砲撃機,machine,quadruped,special / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/66.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-67,,human-ally,A-67 砲撃機,machine,quadruped,special / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/67.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-68,,human-ally,A-68 砲撃機,machine,quadruped,special / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/68.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-69,,human-ally,A-69 砲撃機,machine,quadruped,special / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/69.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-70,,human-ally,A-70 重装機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/70.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-71,,human-ally,A-71 重装機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/71.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-72,,human-ally,A-72 重装機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/72.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-73,,human-ally,A-73 重装機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/73.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-74,,human-ally,A-74 重装機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/74.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-75,,human-ally,A-75 重装機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/75.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-76,,human-ally,A-76 重装機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/76.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-77,,human-ally,A-77 重装機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/77.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-78,,human-ally,A-78 重装機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/78.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-79,,human-ally,A-79 重装機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/79.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-80,,human-ally,A-80 多脚機,machine,quadruped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/80.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-81,,human-ally,A-81 多脚機,machine,quadruped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/81.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-82,,human-ally,A-82 多脚機,machine,quadruped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/82.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-83,,human-ally,A-83 多脚機,machine,quadruped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/83.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-84,,human-ally,A-84 多脚機,machine,quadruped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/84.png,2,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-85,,human-ally,A-85 多脚機,machine,quadruped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/85.png,2,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-86,,human-ally,A-86 多脚機,machine,quadruped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/86.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-87,,human-ally,A-87 多脚機,machine,quadruped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/87.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-88,,human-ally,A-88 多脚機,machine,quadruped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/88.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-89,,human-ally,A-89 多脚機,machine,quadruped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/89.png,8,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-90,,human-ally,A-90 指揮機,machine,biped,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/90.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-91,,human-ally,A-91 指揮機,machine,biped,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/91.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-92,,human-ally,A-92 指揮機,machine,biped,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/92.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-93,,human-ally,A-93 指揮機,machine,biped,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/93.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-94,,human-ally,A-94 指揮機,machine,biped,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/94.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-95,,human-ally,A-95 指揮機,machine,biped,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/95.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-96,,human-ally,A-96 指揮機,machine,biped,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/96.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-97,,human-ally,A-97 指揮機,machine,biped,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/97.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-98,,human-ally,A-98 指揮機,machine,biped,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/98.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-99,,human-ally,A-99 指揮機,machine,biped,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/ally/99.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-00,,human-enemy,E-00 偵察機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/00.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-01,,human-enemy,E-01 偵察機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/01.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-02,,human-enemy,E-02 偵察機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/02.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-03,,human-enemy,E-03 偵察機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/03.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-04,,human-enemy,E-04 偵察機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/04.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-05,,human-enemy,E-05 偵察機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/05.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-06,,human-enemy,E-06 偵察機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/06.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-07,army-checkpoint,human-enemy,E-07 偵察機,machine,二足・前面遮蔽,監視窓射 / 盾面踏込 / 検問閉鎖,Faction Rig,assets/chaoshead-sprites/sprites/enemy/07.png,未計数（描画関数内）,登録済,FactionArt: enemy-07.rgb,簡易描画,要改善
+本編,enemy-08,army-arcwheel,human-enemy,E-08 偵察機,machine,弧形車輪・横移動,遮蔽窓短射 / 偏芯急転 / 弧輪突撃,Faction Rig,assets/chaoshead-sprites/sprites/enemy/08.png,未計数（描画関数内）,登録済,FactionArt: enemy-08.rgb,簡易描画,要改善
+本編,enemy-09,army-bollard,human-enemy,E-09 偵察機,machine,短脚・遮蔽柱,柱間短射 / 遮蔽柱固定 / 車線閉鎖撃,Faction Rig,assets/chaoshead-sprites/sprites/enemy/09.png,未計数（描画関数内）,登録済,FactionArt: enemy-09.rgb,簡易描画,要改善
+本編,enemy-10,,human-enemy,E-10 防衛機,machine,biped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/10.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-11,,human-enemy,E-11 防衛機,machine,biped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/11.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-12,army-lockdown,human-enemy,E-12 防衛機,machine,三脚・係留展開,三方封鎖射 / 係留扉展開 / 全区画一斉閉鎖,Faction Rig,assets/chaoshead-sprites/sprites/enemy/12.png,未計数（描画関数内）,登録済,FactionArt: enemy-12.rgb,簡易描画,要改善
+本編,enemy-13,army-fencepost,human-enemy,E-13 防衛機,machine,四輪・折畳み柵,柵端短射 / 側柵防壁 / 折柵挟撃,Faction Rig,assets/chaoshead-sprites/sprites/enemy/13.png,未計数（描画関数内）,登録済,FactionArt: enemy-13.rgb,簡易描画,要改善
+本編,enemy-14,army-bulkhead,human-enemy,E-14 防衛機,machine,四脚・遮断扉,扉間短射 / 遮断扉閉鎖 / 四脚・区画圧縮,Faction Rig,assets/chaoshead-sprites/sprites/enemy/14.png,未計数（描画関数内）,登録済,FactionArt: enemy-14.rgb,簡易描画,要改善
+本編,enemy-15,army-overwatch,human-enemy,E-15 防衛機,machine,偏向浮上・旋回監視,監視線短射 / 斜後退射 / 三角監視掃射,Faction Rig,assets/chaoshead-sprites/sprites/enemy/15.png,未計数（描画関数内）,登録済,FactionArt: enemy-15.rgb,簡易描画,要改善
+本編,enemy-16,,human-enemy,E-16 防衛機,machine,biped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/16.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-17,,human-enemy,E-17 防衛機,machine,biped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/17.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-18,army-shunt,human-enemy,E-18 防衛機,machine,単軌条・砲架旋回,短砲身射 / 連続偏向 / 軌条全線掃射,Faction Rig,assets/chaoshead-sprites/sprites/enemy/18.png,未計数（描画関数内）,登録済,FactionArt: enemy-18.rgb,簡易描画,要改善
+本編,enemy-19,army-visor,human-enemy,E-19 防衛機,machine,遮蔽面開閉・短脚,窓間短射 / 二面閉鎖 / 遮蔽脇交差射,Faction Rig,assets/chaoshead-sprites/sprites/enemy/19.png,未計数（描画関数内）,登録済,FactionArt: enemy-19.rgb,簡易描画,要改善
+本編,enemy-20,army-coupler,human-enemy,E-20 射撃機,machine,二連履帯・旋回連結器,連結車短射 / 護送索引き / 二車体突き回し,Faction Rig,assets/chaoshead-sprites/sprites/enemy/20.png,未計数（描画関数内）,登録済,FactionArt: enemy-20.rgb,簡易描画,要改善
+本編,enemy-21,,human-enemy,E-21 射撃機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/21.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-22,,human-enemy,E-22 射撃機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/22.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-23,army-citadel,human-enemy,E-23 射撃機,machine,装甲環・分割移動,装甲環順射 / 環壁閉止 / 全周封鎖・隔壁一斉射,Faction Rig,assets/chaoshead-sprites/sprites/enemy/23.png,未計数（描画関数内）,登録済,FactionArt: enemy-23.rgb,簡易描画,要改善
+本編,enemy-24,army-echelon,human-enemy,E-24 射撃機,machine,三連履帯・斜行,先頭車短射 / 後車牽引 / 三列斜交射,Faction Rig,assets/chaoshead-sprites/sprites/enemy/24.png,未計数（描画関数内）,登録済 / Codex stg 8,FactionArt: enemy-24.rgb,簡易描画,要改善
+本編,enemy-25,army-traverse,human-enemy,E-25 射撃機,machine,回転架台・側方浮上,架台短射 / 逆回転退避 / 連続走査射,Faction Rig,assets/chaoshead-sprites/sprites/enemy/25.png,未計数（描画関数内）,登録済,FactionArt: enemy-25.rgb,簡易描画,要改善
+本編,enemy-26,army-buttress,human-enemy,E-26 射撃機,machine,三点支柱・短距離踏込,支柱側短射 / 支点送り / 三点固定反動撃,Faction Rig,assets/chaoshead-sprites/sprites/enemy/26.png,未計数（描画関数内）,登録済,FactionArt: enemy-26.rgb,簡易描画,要改善
+本編,enemy-27,,human-enemy,E-27 射撃機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/27.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-28,army-redoubt,human-enemy,E-28 射撃機,machine,伸縮砲座・分割履帯,三座順射 / 砲座引込防壁 / 封鎖線・三段掃射,Faction Rig,assets/chaoshead-sprites/sprites/enemy/28.png,未計数（描画関数内）,登録済,FactionArt: enemy-28.rgb,簡易描画,要改善
+本編,enemy-29,,human-enemy,E-29 射撃機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/29.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-30,army-anchor,human-enemy,E-30 近接機,machine,多脚・独立係留,係留口短射 / 双索引き戻し / 六脚締め返し,Faction Rig,assets/chaoshead-sprites/sprites/enemy/30.png,未計数（描画関数内）,登録済,FactionArt: enemy-30.rgb,簡易描画,要改善
+本編,enemy-31,army-pincer,human-enemy,E-31 近接機,machine,四脚・対向盾,盾間短射 / 対向盾閉鎖 / 両翼挟撃,Faction Rig,assets/chaoshead-sprites/sprites/enemy/31.png,未計数（描画関数内）,登録済,FactionArt: enemy-31.rgb,簡易描画,要改善
+本編,enemy-32,,human-enemy,E-32 近接機,machine,biped,sword / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/32.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-33,,human-enemy,E-33 近接機,machine,biped,sword / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/33.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-34,,human-enemy,E-34 近接機,machine,biped,sword / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/34.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-35,,human-enemy,E-35 近接機,machine,biped,sword / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/35.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-36,,human-enemy,E-36 近接機,machine,biped,sword / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/36.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-37,,human-enemy,E-37 近接機,machine,biped,sword / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/37.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-38,,human-enemy,E-38 近接機,machine,biped,sword / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/38.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-39,,human-enemy,E-39 近接機,machine,biped,sword / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/39.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-40,,human-enemy,E-40 戦車,machine,tracks,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/40.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-41,,human-enemy,E-41 戦車,machine,tracks,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/41.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-42,,human-enemy,E-42 戦車,machine,tracks,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/42.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-43,,human-enemy,E-43 戦車,machine,tracks,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/43.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-44,,human-enemy,E-44 戦車,machine,tracks,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/44.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-45,,human-enemy,E-45 戦車,machine,tracks,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/45.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-46,,human-enemy,E-46 戦車,machine,tracks,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/46.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-47,,human-enemy,E-47 戦車,machine,tracks,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/47.png,4,登録済 / Codex stg 64,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-48,,human-enemy,E-48 戦車,machine,tracks,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/48.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-49,,human-enemy,E-49 戦車,machine,tracks,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/49.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-50,,human-enemy,E-50 飛行機,machine,hover,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/50.png,1,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-51,,human-enemy,E-51 飛行機,machine,hover,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/51.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-52,,human-enemy,E-52 飛行機,machine,hover,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/52.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-53,,human-enemy,E-53 飛行機,machine,hover,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/53.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-54,,human-enemy,E-54 飛行機,machine,hover,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/54.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-55,,human-enemy,E-55 飛行機,machine,hover,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/55.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-56,,human-enemy,E-56 飛行機,machine,hover,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/56.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-57,,human-enemy,E-57 飛行機,machine,hover,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/57.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-58,,human-enemy,E-58 飛行機,machine,hover,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/58.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-59,,human-enemy,E-59 飛行機,machine,hover,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/59.png,4,登録済 / Codex stg 50,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-60,,human-enemy,E-60 砲撃機,machine,quadruped,special / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/60.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-61,,human-enemy,E-61 砲撃機,machine,quadruped,special / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/61.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-62,,human-enemy,E-62 砲撃機,machine,quadruped,special / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/62.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-63,,human-enemy,E-63 砲撃機,machine,quadruped,special / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/63.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-64,,human-enemy,E-64 砲撃機,machine,quadruped,special / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/64.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-65,,human-enemy,E-65 砲撃機,machine,quadruped,special / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/65.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-66,,human-enemy,E-66 砲撃機,machine,quadruped,special / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/66.png,6,登録済 / Codex stg 50,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-67,,human-enemy,E-67 砲撃機,machine,quadruped,special / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/67.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-68,,human-enemy,E-68 砲撃機,machine,quadruped,special / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/68.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-69,,human-enemy,E-69 砲撃機,machine,quadruped,special / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/69.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-70,,human-enemy,E-70 重装機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/70.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-71,,human-enemy,E-71 重装機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/71.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-72,,human-enemy,E-72 重装機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/72.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-73,,human-enemy,E-73 重装機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/73.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-74,,human-enemy,E-74 重装機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/74.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-75,,human-enemy,E-75 重装機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/75.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-76,,human-enemy,E-76 重装機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/76.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-77,,human-enemy,E-77 重装機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/77.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-78,,human-enemy,E-78 重装機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/78.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-79,,human-enemy,E-79 重装機,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/79.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-80,,human-enemy,E-80 多脚機,machine,quadruped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/80.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-81,,human-enemy,E-81 多脚機,machine,quadruped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/81.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-82,,human-enemy,E-82 多脚機,machine,quadruped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/82.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-83,,human-enemy,E-83 多脚機,machine,quadruped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/83.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-84,,human-enemy,E-84 多脚機,machine,quadruped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/84.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-85,,human-enemy,E-85 多脚機,machine,quadruped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/85.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-86,,human-enemy,E-86 多脚機,machine,quadruped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/86.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-87,,human-enemy,E-87 多脚機,machine,quadruped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/87.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-88,,human-enemy,E-88 多脚機,machine,quadruped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/88.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-89,,human-enemy,E-89 多脚機,machine,quadruped,ram / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/89.png,7,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-90,,human-enemy,E-90 指揮機,machine,biped,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/90.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-91,,human-enemy,E-91 指揮機,machine,biped,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/91.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-92,,human-enemy,E-92 指揮機,machine,biped,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/92.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-93,,human-enemy,E-93 指揮機,machine,biped,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/93.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-94,,human-enemy,E-94 指揮機,machine,biped,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/94.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-95,,human-enemy,E-95 指揮機,machine,biped,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/95.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-96,,human-enemy,E-96 指揮機,machine,biped,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/96.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-97,,human-enemy,E-97 指揮機,machine,biped,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/97.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-98,,human-enemy,E-98 指揮機,machine,biped,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/98.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-99,,human-enemy,E-99 指揮機,machine,biped,beam / special / strongest / finisher,Joint Rig,assets/chaoshead-sprites/sprites/enemy/99.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-00,wildlife-ridge-mantis,wildlife,原生生物 00,organic,六脚・前肢ばね跳躍,前鎌払い / 腱跳び掛かり / 交差鎌,Faction Rig,assets/expansion/wildlife/sprites/00.png,未計数（描画関数内）,登録済,FactionArt: ridge-mantis.rgb,簡易描画,要改善
+本編,wildlife-01,,wildlife,原生生物 01,organic,biped,sword / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/01.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-02,wildlife-scree,wildlife,原生生物 02,organic,四肢吸着・壁登り,指爪払い / 尾で引き倒す / 崖返し,Faction Rig,assets/expansion/wildlife/sprites/02.png,未計数（描画関数内）,登録済,FactionArt: wildlife-02.rgb,簡易描画,要改善
+本編,wildlife-03,wildlife-tidecup,wildlife,原生生物 03,organic,前後吸盤・伸縮移動,吸盤短打 / 吸着引き込み / 全長絞り波,Faction Rig,assets/expansion/wildlife/sprites/03.png,未計数（描画関数内）,登録済,FactionArt: wildlife-03.rgb,簡易描画,要改善
+本編,wildlife-04,wildlife-flintback,wildlife,原生生物 04,organic,六脚・甲殻巻き,前肢払い / 甲殻巻き / 岩棚転落撃,Faction Rig,assets/expansion/wildlife/sprites/04.png,未計数（描画関数内）,登録済,FactionArt: wildlife-04.rgb,簡易描画,要改善
+本編,wildlife-05,wildlife-mudhorn,wildlife,原生生物 05,organic,趾広げ・湿地歩行,泥角突き / 泥幕 / 四趾踏鳴らし,Faction Rig,assets/expansion/wildlife/sprites/05.png,未計数（描画関数内）,登録済,FactionArt: wildlife-05.rgb,簡易描画,要改善
+本編,wildlife-06,wildlife-shingle,wildlife,原生生物 06,organic,甲殻転動・六脚,前脚打ち / 殻の踏込み / 礫巻き転撃,Faction Rig,assets/expansion/wildlife/sprites/06.png,未計数（描画関数内）,登録済,FactionArt: wildlife-06.rgb,簡易描画,要改善
+本編,wildlife-07,wildlife-reed,wildlife,原生生物 07,organic,跳水・膜ひれ滑空,跳水弾 / 巻き波旋回 / 飛沫三連,Faction Rig,assets/expansion/wildlife/sprites/07.png,未計数（描画関数内）,登録済,FactionArt: wildlife-07.rgb,簡易描画,要改善
+本編,wildlife-08,wildlife-cragcrab,wildlife,原生生物 08,organic,八脚・横歩き,鋏の横払い / 殻を伏せる / 両鋏すくい上げ,Faction Rig,assets/expansion/wildlife/sprites/08.png,未計数（描画関数内）,登録済 / Codex stg 9,FactionArt: wildlife-08.rgb,簡易描画,要改善
+本編,wildlife-09,,wildlife,原生生物 09,organic,quadruped,ram / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/09.png,9,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-10,wildlife-salt-hare,wildlife,原生生物 10,organic,四肢跳躍・尾の制動,後脚払い / 裂け目跳び / 三段跳び蹴り,Faction Rig,assets/expansion/wildlife/sprites/10.png,未計数（描画関数内）,登録済,FactionArt: wildlife-10.rgb,簡易描画,要改善
+本編,wildlife-11,,wildlife,原生生物 11,organic,quadruped,ram / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/11.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-12,,wildlife,原生生物 12,organic,quadruped,ram / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/12.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-13,,wildlife,原生生物 13,organic,quadruped,ram / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/13.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-14,,wildlife,原生生物 14,organic,quadruped,ram / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/14.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-15,wildlife-thermal-kite,wildlife,原生生物 15,organic,羽膜・上昇滑空,翼膜はたき / 巻翼急降下 / 気流叩き落とし,Faction Rig,assets/expansion/wildlife/sprites/15.png,未計数（描画関数内）,登録済,FactionArt: wildlife-15.rgb,簡易描画,要改善
+本編,wildlife-16,wildlife-bladder-ray,wildlife,原生生物 16,organic,波打つ胸鰭・噴嚢加速,硫泡噴き / 片鰭横滑り / 扇状泡流,Faction Rig,assets/expansion/wildlife/sprites/16.png,未計数（描画関数内）,登録済,FactionArt: wildlife-16.rgb,簡易描画,要改善
+本編,wildlife-17,,wildlife,原生生物 17,organic,fly,beam / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/17.png,4,登録済 / Codex stg 16,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-18,,wildlife,原生生物 18,organic,fly,beam / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/18.png,2,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-19,,wildlife,原生生物 19,organic,fly,beam / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/19.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-20,,wildlife,原生生物 20,organic,serpent,ram / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/20.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-21,,wildlife,原生生物 21,organic,serpent,ram / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/21.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-22,,wildlife,原生生物 22,organic,serpent,ram / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/22.png,3,登録済 / Codex stg 37,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-23,,wildlife,原生生物 23,organic,serpent,ram / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/23.png,3,登録済 / Codex stg 51,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-24,,wildlife,原生生物 24,organic,serpent,ram / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/24.png,3,登録済 / Codex stg 58,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-25,wildlife-longjaw,wildlife,原生生物 25,organic,長胴・四肢と腹節,大顎衝突 / 尾の反向薙ぎ / 腹節送り・地響き,Faction Rig,assets/expansion/wildlife/sprites/25.png,未計数（描画関数内）,登録済,FactionArt: wildlife-25.rgb,簡易描画,要改善
+本編,wildlife-26,,wildlife,原生生物 26,organic,quadruped,ram / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/26.png,6,登録済 / Codex stg 23,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-27,,wildlife,原生生物 27,organic,quadruped,ram / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/27.png,8,登録済 / Codex stg 23,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-28,,wildlife,原生生物 28,organic,quadruped,ram / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/28.png,8,登録済 / Codex stg 44,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-29,,wildlife,原生生物 29,organic,quadruped,ram / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/29.png,7,登録済 / Codex stg 51,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-30,,wildlife,原生生物 30,organic,quadruped,special / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/30.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-31,wildlife-gorge-colony,wildlife,原生生物 31,organic,六本の根脚・枝冠の荷重移動,根端打ち / 根堤展開 / 樹冠落とし・六根破砕,Faction Rig,assets/expansion/wildlife/sprites/31.png,未計数（描画関数内）,登録済,FactionArt: wildlife-31.rgb,簡易描画,要改善
+本編,wildlife-32,,wildlife,原生生物 32,organic,quadruped,special / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/32.png,4,"登録済 / Codex stg 44,51",Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-33,,wildlife,原生生物 33,organic,quadruped,special / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/33.png,7,登録済 / Codex stg 58,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-34,,wildlife,原生生物 34,organic,quadruped,special / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/34.png,7,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-35,,wildlife,原生生物 35,organic,quadruped,special / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/35.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-36,,wildlife,原生生物 36,organic,quadruped,special / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/36.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-37,,wildlife,原生生物 37,organic,quadruped,special / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/37.png,8,登録済 / Codex stg 72,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-38,,wildlife,原生生物 38,organic,quadruped,special / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/38.png,5,登録済 / Codex stg 58,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-39,,wildlife,原生生物 39,organic,quadruped,special / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/39.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-40,wildlife-sail-polyp,wildlife,原生生物 40,organic,浮嚢・触手操舵,胞子散布 / 浮嚢退避 / 熱胞子雲,Faction Rig,assets/expansion/wildlife/sprites/40.png,未計数（描画関数内）,登録済,FactionArt: wildlife-40.rgb,簡易描画,要改善
+本編,wildlife-41,,wildlife,原生生物 41,organic,serpent,machinegun / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/41.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-42,,wildlife,原生生物 42,organic,serpent,machinegun / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/42.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-43,,wildlife,原生生物 43,organic,serpent,machinegun / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/43.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-44,,wildlife,原生生物 44,organic,serpent,machinegun / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/44.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-45,,wildlife,原生生物 45,organic,quadruped,strongest / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/45.png,8,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-46,,wildlife,原生生物 46,organic,quadruped,strongest / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/46.png,8,登録済 / Codex stg 86,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-47,,wildlife,原生生物 47,organic,quadruped,strongest / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/47.png,8,登録済 / Codex stg 86,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,wildlife-48,wildlife-cloudmanta,wildlife,原生生物 48,organic,二重膜翼・反転滑空,膜翼順打ち / 裏風反転 / 二重膜・谷風返し,Faction Rig,assets/expansion/wildlife/sprites/48.png,未計数（描画関数内）,登録済 / Codex stg 86,FactionArt: wildlife-48.rgb,簡易描画,要改善
+本編,wildlife-49,,wildlife,原生生物 49,organic,quadruped,strongest / special / strongest / finisher,Joint Rig,assets/expansion/wildlife/sprites/49.png,8,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-prism-00,,ally-prism,友好文明・光晶 00,machine,hover,beam / special / strongest / finisher,Arc Index（beam） / Joint Rig,assets/expansion/ally-prism/sprites/00.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-prism-01,,ally-prism,友好文明・光晶 01,machine,hover,machinegun / special / strongest / finisher,Joint Rig,assets/expansion/ally-prism/sprites/01.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-prism-02,,ally-prism,友好文明・光晶 02,machine,hover,sword / special / strongest / finisher,Joint Rig,assets/expansion/ally-prism/sprites/02.png,1,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-prism-03,,ally-prism,友好文明・光晶 03,machine,hover,ram / special / strongest / finisher,Joint Rig,assets/expansion/ally-prism/sprites/03.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-prism-04,,ally-prism,友好文明・光晶 04,machine,hover,special / special / strongest / finisher,Joint Rig,assets/expansion/ally-prism/sprites/04.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-prism-05,,ally-prism,友好文明・光晶 05,machine,biped,beam / special / strongest / finisher,Joint Rig,assets/expansion/ally-prism/sprites/05.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-prism-06,,ally-prism,友好文明・光晶 06,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/expansion/ally-prism/sprites/06.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-prism-07,,ally-prism,友好文明・光晶 07,machine,biped,sword / special / strongest / finisher,Joint Rig,assets/expansion/ally-prism/sprites/07.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-prism-08,,ally-prism,友好文明・光晶 08,machine,biped,ram / special / strongest / finisher,Joint Rig,assets/expansion/ally-prism/sprites/08.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-prism-09,,ally-prism,友好文明・光晶 09,machine,biped,special / special / strongest / finisher,Joint Rig,assets/expansion/ally-prism/sprites/09.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-prism-10,,ally-prism,友好文明・光晶 10,machine,hover,beam / special / strongest / finisher,Joint Rig,assets/expansion/ally-prism/sprites/10.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-prism-11,,ally-prism,友好文明・光晶 11,machine,hover,machinegun / special / strongest / finisher,Joint Rig,assets/expansion/ally-prism/sprites/11.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-prism-12,,ally-prism,友好文明・光晶 12,machine,hover,sword / special / strongest / finisher,Joint Rig,assets/expansion/ally-prism/sprites/12.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-prism-13,,ally-prism,友好文明・光晶 13,machine,hover,ram / special / strongest / finisher,Joint Rig,assets/expansion/ally-prism/sprites/13.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-prism-14,,ally-prism,友好文明・光晶 14,machine,hover,special / special / strongest / finisher,Joint Rig,assets/expansion/ally-prism/sprites/14.png,2,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-prism-15,,ally-prism,友好文明・光晶 15,machine,hover,beam / special / strongest / finisher,Joint Rig,assets/expansion/ally-prism/sprites/15.png,7,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-prism-16,,ally-prism,友好文明・光晶 16,machine,hover,machinegun / special / strongest / finisher,Joint Rig,assets/expansion/ally-prism/sprites/16.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-prism-17,,ally-prism,友好文明・光晶 17,machine,hover,sword / special / strongest / finisher,Joint Rig,assets/expansion/ally-prism/sprites/17.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-prism-18,,ally-prism,友好文明・光晶 18,machine,hover,ram / special / strongest / finisher,Joint Rig,assets/expansion/ally-prism/sprites/18.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-prism-19,,ally-prism,友好文明・光晶 19,machine,hover,special / special / strongest / finisher,Joint Rig,assets/expansion/ally-prism/sprites/19.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-orbit-00,,ally-orbit,友好文明・環星 00,machine,hover,beam / special / strongest / finisher,Joint Rig,assets/expansion/ally-orbit/sprites/00.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-orbit-01,,ally-orbit,友好文明・環星 01,machine,hover,machinegun / special / strongest / finisher,Joint Rig,assets/expansion/ally-orbit/sprites/01.png,1,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-orbit-02,,ally-orbit,友好文明・環星 02,machine,hover,sword / special / strongest / finisher,Joint Rig,assets/expansion/ally-orbit/sprites/02.png,1,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-orbit-03,,ally-orbit,友好文明・環星 03,machine,hover,ram / special / strongest / finisher,Joint Rig,assets/expansion/ally-orbit/sprites/03.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-orbit-04,,ally-orbit,友好文明・環星 04,machine,hover,special / special / strongest / finisher,Joint Rig,assets/expansion/ally-orbit/sprites/04.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-orbit-05,,ally-orbit,友好文明・環星 05,machine,biped,beam / special / strongest / finisher,Joint Rig,assets/expansion/ally-orbit/sprites/05.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-orbit-06,,ally-orbit,友好文明・環星 06,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/expansion/ally-orbit/sprites/06.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-orbit-07,,ally-orbit,友好文明・環星 07,machine,biped,sword / special / strongest / finisher,Joint Rig,assets/expansion/ally-orbit/sprites/07.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-orbit-08,,ally-orbit,友好文明・環星 08,machine,biped,ram / special / strongest / finisher,Joint Rig,assets/expansion/ally-orbit/sprites/08.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-orbit-09,,ally-orbit,友好文明・環星 09,machine,biped,special / special / strongest / finisher,Joint Rig,assets/expansion/ally-orbit/sprites/09.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-orbit-10,,ally-orbit,友好文明・環星 10,machine,hover,beam / special / strongest / finisher,Joint Rig,assets/expansion/ally-orbit/sprites/10.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-orbit-11,,ally-orbit,友好文明・環星 11,machine,hover,machinegun / special / strongest / finisher,Joint Rig,assets/expansion/ally-orbit/sprites/11.png,1,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-orbit-12,,ally-orbit,友好文明・環星 12,machine,hover,sword / special / strongest / finisher,Joint Rig,assets/expansion/ally-orbit/sprites/12.png,1,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-orbit-13,,ally-orbit,友好文明・環星 13,machine,hover,ram / special / strongest / finisher,Joint Rig,assets/expansion/ally-orbit/sprites/13.png,2,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-orbit-14,,ally-orbit,友好文明・環星 14,machine,hover,special / special / strongest / finisher,Joint Rig,assets/expansion/ally-orbit/sprites/14.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-orbit-15,,ally-orbit,友好文明・環星 15,machine,hover,beam / special / strongest / finisher,Joint Rig,assets/expansion/ally-orbit/sprites/15.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-orbit-16,,ally-orbit,友好文明・環星 16,machine,hover,machinegun / special / strongest / finisher,Joint Rig,assets/expansion/ally-orbit/sprites/16.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-orbit-17,,ally-orbit,友好文明・環星 17,machine,hover,sword / special / strongest / finisher,Joint Rig,assets/expansion/ally-orbit/sprites/17.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-orbit-18,,ally-orbit,友好文明・環星 18,machine,hover,ram / special / strongest / finisher,Joint Rig,assets/expansion/ally-orbit/sprites/18.png,1,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-orbit-19,,ally-orbit,友好文明・環星 19,machine,hover,special / special / strongest / finisher,Joint Rig,assets/expansion/ally-orbit/sprites/19.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-verdant-00,,ally-verdant,友好文明・翠脈 00,machine,quadruped,beam / special / strongest / finisher,Joint Rig,assets/expansion/ally-verdant/sprites/00.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-verdant-01,,ally-verdant,友好文明・翠脈 01,machine,hover,machinegun / special / strongest / finisher,Joint Rig,assets/expansion/ally-verdant/sprites/01.png,2,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-verdant-02,,ally-verdant,友好文明・翠脈 02,machine,hover,sword / special / strongest / finisher,Joint Rig,assets/expansion/ally-verdant/sprites/02.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-verdant-03,,ally-verdant,友好文明・翠脈 03,machine,hover,ram / special / strongest / finisher,Joint Rig,assets/expansion/ally-verdant/sprites/03.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-verdant-04,,ally-verdant,友好文明・翠脈 04,machine,hover,special / special / strongest / finisher,Joint Rig,assets/expansion/ally-verdant/sprites/04.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-verdant-05,,ally-verdant,友好文明・翠脈 05,machine,biped,beam / special / strongest / finisher,Joint Rig,assets/expansion/ally-verdant/sprites/05.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-verdant-06,,ally-verdant,友好文明・翠脈 06,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/expansion/ally-verdant/sprites/06.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-verdant-07,,ally-verdant,友好文明・翠脈 07,machine,biped,sword / special / strongest / finisher,Joint Rig,assets/expansion/ally-verdant/sprites/07.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-verdant-08,,ally-verdant,友好文明・翠脈 08,machine,biped,ram / special / strongest / finisher,Joint Rig,assets/expansion/ally-verdant/sprites/08.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-verdant-09,,ally-verdant,友好文明・翠脈 09,machine,biped,special / special / strongest / finisher,Joint Rig,assets/expansion/ally-verdant/sprites/09.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-verdant-10,,ally-verdant,友好文明・翠脈 10,machine,hover,beam / special / strongest / finisher,Joint Rig,assets/expansion/ally-verdant/sprites/10.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-verdant-11,,ally-verdant,友好文明・翠脈 11,machine,hover,machinegun / special / strongest / finisher,Joint Rig,assets/expansion/ally-verdant/sprites/11.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-verdant-12,,ally-verdant,友好文明・翠脈 12,machine,hover,sword / special / strongest / finisher,Joint Rig,assets/expansion/ally-verdant/sprites/12.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-verdant-13,,ally-verdant,友好文明・翠脈 13,machine,hover,ram / special / strongest / finisher,Joint Rig,assets/expansion/ally-verdant/sprites/13.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-verdant-14,,ally-verdant,友好文明・翠脈 14,machine,hover,special / special / strongest / finisher,Joint Rig,assets/expansion/ally-verdant/sprites/14.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-verdant-15,,ally-verdant,友好文明・翠脈 15,machine,quadruped,beam / special / strongest / finisher,Joint Rig,assets/expansion/ally-verdant/sprites/15.png,8,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-verdant-16,,ally-verdant,友好文明・翠脈 16,machine,quadruped,machinegun / special / strongest / finisher,Joint Rig,assets/expansion/ally-verdant/sprites/16.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-verdant-17,,ally-verdant,友好文明・翠脈 17,machine,hover,sword / special / strongest / finisher,Joint Rig,assets/expansion/ally-verdant/sprites/17.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-verdant-18,,ally-verdant,友好文明・翠脈 18,machine,quadruped,ram / special / strongest / finisher,Joint Rig,assets/expansion/ally-verdant/sprites/18.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,ally-verdant-19,,ally-verdant,友好文明・翠脈 19,machine,hover,special / special / strongest / finisher,Joint Rig,assets/expansion/ally-verdant/sprites/19.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-00,,hybrid,交流技術融合機 00,machine,biped,beam / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/00.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-01,,hybrid,交流技術融合機 01,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/01.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-02,,hybrid,交流技術融合機 02,machine,biped,sword / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/02.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-03,,hybrid,交流技術融合機 03,machine,biped,ram / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/03.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-04,,hybrid,交流技術融合機 04,machine,biped,special / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/04.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-05,,hybrid,交流技術融合機 05,machine,biped,beam / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/05.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-06,,hybrid,交流技術融合機 06,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/06.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-07,,hybrid,交流技術融合機 07,machine,biped,sword / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/07.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-08,,hybrid,交流技術融合機 08,machine,biped,ram / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/08.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-09,,hybrid,交流技術融合機 09,machine,biped,special / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/09.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-10,,hybrid,交流技術融合機 10,machine,biped,beam / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/10.png,7,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-11,,hybrid,交流技術融合機 11,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/11.png,7,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-12,,hybrid,交流技術融合機 12,machine,biped,sword / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/12.png,7,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-13,,hybrid,交流技術融合機 13,machine,biped,ram / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/13.png,7,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-14,,hybrid,交流技術融合機 14,machine,biped,special / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/14.png,7,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-15,,hybrid,交流技術融合機 15,machine,biped,beam / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/15.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-16,,hybrid,交流技術融合機 16,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/16.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-17,,hybrid,交流技術融合機 17,machine,biped,sword / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/17.png,7,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-18,,hybrid,交流技術融合機 18,machine,biped,ram / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/18.png,7,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-19,,hybrid,交流技術融合機 19,machine,biped,special / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/19.png,8,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-20,,hybrid,交流技術融合機 20,machine,biped,beam / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/20.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-21,,hybrid,交流技術融合機 21,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/21.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-22,,hybrid,交流技術融合機 22,machine,biped,sword / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/22.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-23,,hybrid,交流技術融合機 23,machine,biped,ram / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/23.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-24,,hybrid,交流技術融合機 24,machine,biped,special / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/24.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-25,,hybrid,交流技術融合機 25,machine,biped,beam / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/25.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-26,,hybrid,交流技術融合機 26,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/26.png,3,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-27,,hybrid,交流技術融合機 27,machine,biped,sword / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/27.png,6,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-28,,hybrid,交流技術融合機 28,machine,biped,ram / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/28.png,7,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-29,,hybrid,交流技術融合機 29,machine,biped,special / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/29.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-30,,hybrid,交流技術融合機 30,machine,biped,beam / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/30.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-31,,hybrid,交流技術融合機 31,machine,biped,machinegun / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/31.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-32,,hybrid,交流技術融合機 32,machine,biped,sword / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/32.png,7,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-33,,hybrid,交流技術融合機 33,machine,biped,ram / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/33.png,7,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-34,,hybrid,交流技術融合機 34,machine,biped,special / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/34.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-35,,hybrid,交流技術融合機 35,machine,tracks,beam / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/35.png,4,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-36,,hybrid,交流技術融合機 36,machine,tracks,machinegun / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/36.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-37,,hybrid,交流技術融合機 37,machine,tracks,sword / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/37.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-38,,hybrid,交流技術融合機 38,machine,tracks,ram / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/38.png,5,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,hybrid-39,,hybrid,交流技術融合機 39,machine,tracks,special / special / strongest / finisher,Joint Rig,assets/expansion/hybrid/sprites/39.png,2,登録済,Joint Rig / Original,Original 目視評価未確定,要目視監査
+本編,enemy-iron-00,iron-foundry,enemy-iron,敵対文明・鉄骸 00,machine,連結台車・固定支柱,炉頂三連砲 / 台車横断 / 炉心開放・鋳流砲,Faction Rig,assets/expansion/enemy-iron/sprites/00.png,未計数（描画関数内）,登録済,FactionArt: enemy-iron-00.rgb,簡易描画,要改善
+本編,enemy-iron-01,iron-gauge,enemy-iron,敵対文明・鉄骸 01,machine,左右独立履帯,測線連射 / 片履帯ピボット / 坑口打抜き,Faction Rig,assets/expansion/enemy-iron/sprites/01.png,未計数（描画関数内）,登録済,FactionArt: enemy-iron-01.rgb,簡易描画,要改善
+本編,enemy-iron-02,iron-cutter,enemy-iron,敵対文明・鉄骸 02,machine,掘削腕・旋回履帯,刃先突き / 支点旋回 / 掘削面破断,Faction Rig,assets/expansion/enemy-iron/sprites/02.png,未計数（描画関数内）,登録済,FactionArt: enemy-iron-02.rgb,簡易描画,要改善
+本編,enemy-iron-03,iron-castor,enemy-iron,敵対文明・鉄骸 03,machine,独立三輪・荷重移動,台車短射 / 偏荷重急旋回 / 鋳塊転動,Faction Rig,assets/expansion/enemy-iron/sprites/03.png,未計数（描画関数内）,登録済,FactionArt: enemy-iron-03.rgb,簡易描画,要改善
+本編,enemy-iron-04,iron-truss,enemy-iron,敵対文明・鉄骸 04,machine,伸縮ブーム・支持脚,ブーム短射 / 鋼桁引き戻し / 三段押出し,Faction Rig,assets/expansion/enemy-iron/sprites/04.png,未計数（描画関数内）,登録済,FactionArt: enemy-iron-04.rgb,簡易描画,要改善
+本編,enemy-iron-05,iron-rack,enemy-iron,敵対文明・鉄骸 05,machine,歯条昇降,歯条短射 / 顎固定 / 登攀歯輪撃,Faction Rig,assets/expansion/enemy-iron/sprites/05.png,未計数（描画関数内）,登録済,FactionArt: enemy-iron-05.rgb,簡易描画,要改善
+本編,enemy-iron-06,iron-riveter,enemy-iron,敵対文明・鉄骸 06,machine,歩行台・交互打頭,単頭打ち / 反動踏込み / 双頭連打,Faction Rig,assets/expansion/enemy-iron/sprites/06.png,未計数（描画関数内）,登録済,FactionArt: enemy-iron-06.rgb,簡易描画,要改善
+本編,enemy-iron-07,iron-tension,enemy-iron,敵対文明・鉄骸 07,machine,片側履帯・張力アーム,張力針 / 引戻し腕 / 二段締切り,Faction Rig,assets/expansion/enemy-iron/sprites/07.png,未計数（描画関数内）,登録済,FactionArt: enemy-iron-07.rgb,簡易描画,要改善
+本編,enemy-iron-08,iron-slag,enemy-iron,敵対文明・鉄骸 08,machine,双輪・傾転容器,容器端射 / 逆傾転退避 / 鉱滓一斉投下,Faction Rig,assets/expansion/enemy-iron/sprites/08.png,未計数（描画関数内）,登録済,FactionArt: enemy-iron-08.rgb,簡易描画,要改善
+本編,enemy-iron-09,iron-shear,enemy-iron,敵対文明・鉄骸 09,machine,双腕・分割履帯,上刃振り下ろし / 双刃はさみ / 逆刃解体,Faction Rig,assets/expansion/enemy-iron/sprites/09.png,未計数（描画関数内）,登録済,FactionArt: enemy-iron-09.rgb,簡易描画,要改善
+本編,enemy-iron-10,iron-keelrail,enemy-iron,敵対文明・鉄骸 10,machine,磁気軌条・浮上,磁靴短射 / 軌条反転 / 両端加速波,Faction Rig,assets/expansion/enemy-iron/sprites/10.png,未計数（描画関数内）,登録済 / Codex stg 17,FactionArt: enemy-iron-10.rgb,簡易描画,要改善
+本編,enemy-iron-11,iron-bogie,enemy-iron,敵対文明・鉄骸 11,machine,六輪・旋回打撃,槌面払い / 前輪沈み込み / 反動三連打,Faction Rig,assets/expansion/enemy-iron/sprites/11.png,未計数（描画関数内）,登録済,FactionArt: enemy-iron-11.rgb,簡易描画,要改善
+本編,enemy-iron-12,iron-punch,enemy-iron,敵対文明・鉄骸 12,machine,二脚・垂直プレス,押し頭打ち / 落下締め / 全行程プレス,Faction Rig,assets/expansion/enemy-iron/sprites/12.png,未計数（描画関数内）,登録済,FactionArt: enemy-iron-12.rgb,簡易描画,要改善
+本編,enemy-iron-13,iron-reclaimer,enemy-iron,敵対文明・鉄骸 13,machine,四脚・油圧伸縮,破砕顎 / 引き寄せ索 / 両腕・解体締め,Faction Rig,assets/expansion/enemy-iron/sprites/13.png,未計数（描画関数内）,登録済,FactionArt: enemy-iron-13.rgb,簡易描画,要改善
+本編,enemy-iron-14,iron-rollingmill,enemy-iron,敵対文明・鉄骸 14,machine,三連圧延台・荷重送り,圧延口順射 / 逆転巻き込み / 三連圧延・押出し波,Faction Rig,assets/expansion/enemy-iron/sprites/14.png,未計数（描画関数内）,登録済,FactionArt: enemy-iron-14.rgb,簡易描画,要改善
+本編,enemy-iron-15,iron-converter,enemy-iron,敵対文明・鉄骸 15,machine,固定脚・傾動炉,炉口順射 / 四脚固定防壁 / 傾動炉・全量放出,Faction Rig,assets/expansion/enemy-iron/sprites/15.png,未計数（描画関数内）,登録済 / Codex stg 45,FactionArt: enemy-iron-15.rgb,簡易描画,要改善
+本編,enemy-iron-16,iron-crank,enemy-iron,敵対文明・鉄骸 16,machine,偏心クランク・交互脚,軸端短射 / 偏心踏み込み / 全軸圧砕,Faction Rig,assets/expansion/enemy-iron/sprites/16.png,未計数（描画関数内）,登録済,FactionArt: enemy-iron-16.rgb,簡易描画,要改善
+本編,enemy-iron-17,iron-ratchetjaw,enemy-iron,敵対文明・鉄骸 17,machine,逆止顎・履帯前進,顎端短射 / 逆止締め / 鋼塊切断,Faction Rig,assets/expansion/enemy-iron/sprites/17.png,未計数（描画関数内）,登録済,FactionArt: enemy-iron-17.rgb,簡易描画,要改善
+本編,enemy-iron-18,iron-hopper,enemy-iron,敵対文明・鉄骸 18,machine,ばね脚・跳躍,脚端短射 / ばね跳び / 跳躍踏圧,Faction Rig,assets/expansion/enemy-iron/sprites/18.png,未計数（描画関数内）,登録済,FactionArt: enemy-iron-18.rgb,簡易描画,要改善
+本編,enemy-iron-19,iron-ladle,enemy-iron,敵対文明・鉄骸 19,machine,熱槽・二段傾転,槽縁短射 / 熱槽流し / 全槽放流,Faction Rig,assets/expansion/enemy-iron/sprites/19.png,未計数（描画関数内）,登録済,FactionArt: enemy-iron-19.rgb,簡易描画,要改善
+本編,enemy-iron-20,iron-gantry,enemy-iron,敵対文明・鉄骸 20,machine,門型台車・横行吊り腕,吊り腕短射 / 横行吊り戻し / 門桁・落とし打ち,Faction Rig,assets/expansion/enemy-iron/sprites/20.png,未計数（描画関数内）,登録済,FactionArt: enemy-iron-20.rgb,簡易描画,要改善
+本編,enemy-iron-21,iron-indexer,enemy-iron,敵対文明・鉄骸 21,machine,旋回整備台・二列独立履帯,工具口短射 / 回転台踏込み / 三工具順打ち,Faction Rig,assets/expansion/enemy-iron/sprites/21.png,未計数（描画関数内）,登録済 / Codex stg 31,FactionArt: enemy-iron-21.rgb,簡易描画,要改善
+本編,enemy-iron-22,iron-straddle,enemy-iron,敵対文明・鉄骸 22,machine,四輪式門脚・昇降桁,門脚順射 / 昇降桁防壁 / 重量桁・四点落とし,Faction Rig,assets/expansion/enemy-iron/sprites/22.png,未計数（描画関数内）,登録済,FactionArt: enemy-iron-22.rgb,簡易描画,要改善
+本編,enemy-iron-23,iron-rollercouple,enemy-iron,敵対文明・鉄骸 23,machine,双胴・関節転走,連結端射 / 双胴横転撃 / 二胴圧進,Faction Rig,assets/expansion/enemy-iron/sprites/23.png,未計数（描画関数内）,登録済,FactionArt: enemy-iron-23.rgb,簡易描画,要改善
+本編,enemy-iron-24,iron-screwjack,enemy-iron,敵対文明・鉄骸 24,machine,四点支柱・ねじ昇降,ねじ端射 / 片側持上げ / 四点締め落とし,Faction Rig,assets/expansion/enemy-iron/sprites/24.png,未計数（描画関数内）,登録済,FactionArt: enemy-iron-24.rgb,簡易描画,要改善
+本編,enemy-iron-25,iron-sinter,enemy-iron,敵対文明・鉄骸 25,machine,多孔装甲・吸気弁,弁口走査 / 吸気逆回し / 熱床一斉排気,Faction Rig,assets/expansion/enemy-iron/sprites/25.png,未計数（描画関数内）,登録済,FactionArt: enemy-iron-25.rgb,簡易描画,要改善
+本編,enemy-iron-26,iron-shunt,enemy-iron,敵対文明・鉄骸 26,machine,二軸吊り腕・旋回台,吊り端射 / 交代巻上げ / 二軸振り抜き,Faction Rig,assets/expansion/enemy-iron/sprites/26.png,未計数（描画関数内）,登録済,FactionArt: enemy-iron-26.rgb,簡易描画,要改善
+本編,enemy-iron-27,iron-scissor,enemy-iron,敵対文明・鉄骸 27,machine,交差桁・伸縮歩行,梯端射 / 交差桁押切り / 全伸展剪断,Faction Rig,assets/expansion/enemy-iron/sprites/27.png,未計数（描画関数内）,登録済,FactionArt: enemy-iron-27.rgb,簡易描画,要改善
+本編,enemy-iron-28,iron-forgepress,enemy-iron,敵対文明・鉄骸 28,machine,門型脚・双頭加圧,打頭端射 / 片打頭突進 / 二段成形圧,Faction Rig,assets/expansion/enemy-iron/sprites/28.png,未計数（描画関数内）,登録済,FactionArt: enemy-iron-28.rgb,簡易描画,要改善
+本編,enemy-iron-29,iron-blastkeep,enemy-iron,敵対文明・鉄骸 29,machine,多層開閉装甲・伸縮炉砲,炉口順射 / 装甲開放 / 炉心装填・鋳流砲,Faction Rig,assets/expansion/enemy-iron/sprites/29.png,未計数（描画関数内）,登録済,FactionArt: enemy-iron-29.rgb,簡易描画,要改善
+本編,enemy-crystal-00,crystal-stratum,enemy-crystal,敵対文明・紫晶 00,machine,層状組替・支柱式,層間弾 / 褶曲閉鎖 / 基盤露出・柱列崩落,Faction Rig,assets/expansion/enemy-crystal/sprites/00.png,未計数（描画関数内）,登録済,FactionArt: enemy-crystal-00.rgb,簡易描画,要改善
+本編,enemy-crystal-01,crystal-palimpsest,enemy-crystal,敵対文明・紫晶 01,machine,結晶脚・交互歩行,稜線片射 / 断面杭 / 連晶踏破,Faction Rig,assets/expansion/enemy-crystal/sprites/01.png,未計数（描画関数内）,登録済,FactionArt: enemy-crystal-01.rgb,簡易描画,要改善
+本編,enemy-crystal-02,crystal-cleaver,enemy-crystal,敵対文明・紫晶 02,machine,二脚・刃先伸縮,刃先短射 / 断面跳び / 脈理連断,Faction Rig,assets/expansion/enemy-crystal/sprites/02.png,未計数（描画関数内）,登録済,FactionArt: enemy-crystal-02.rgb,簡易描画,要改善
+本編,enemy-crystal-03,crystal-rosette,enemy-crystal,敵対文明・紫晶 03,machine,放射殻・転動,稜角弾 / 軸替え転撃 / 花晶放散,Faction Rig,assets/expansion/enemy-crystal/sprites/03.png,未計数（描画関数内）,登録済,FactionArt: enemy-crystal-03.rgb,簡易描画,要改善
+本編,enemy-crystal-04,crystal-ravelin,enemy-crystal,敵対文明・紫晶 04,machine,放射防壁・偏心転動,稜角排出 / くさび防陣 / 放射壁崩し,Faction Rig,assets/expansion/enemy-crystal/sprites/04.png,未計数（描画関数内）,登録済,FactionArt: enemy-crystal-04.rgb,簡易描画,要改善
+本編,enemy-crystal-05,crystal-catenary,enemy-crystal,敵対文明・紫晶 05,machine,浮遊節・分節追従,節先導弾 / 分節交差 / 連晶反響,Faction Rig,assets/expansion/enemy-crystal/sprites/05.png,未計数（描画関数内）,登録済,FactionArt: enemy-crystal-05.rgb,簡易描画,要改善
+本編,enemy-crystal-06,crystal-louver,enemy-crystal,敵対文明・紫晶 06,machine,横歩き・板晶旋回,透過短射 / 遮光板 / 五面透過掃射,Faction Rig,assets/expansion/enemy-crystal/sprites/06.png,未計数（描画関数内）,登録済,FactionArt: enemy-crystal-06.rgb,簡易描画,要改善
+本編,enemy-crystal-07,crystal-arch,enemy-crystal,敵対文明・紫晶 07,machine,弓状張力・跳躍,支点片射 / 梁反動跳び / 両端解放,Faction Rig,assets/expansion/enemy-crystal/sprites/07.png,未計数（描画関数内）,登録済,FactionArt: enemy-crystal-07.rgb,簡易描画,要改善
+本編,enemy-crystal-08,crystal-moirage,enemy-crystal,敵対文明・紫晶 08,machine,分離式浮遊,屈折射 / 観測面転置 / 三面多重像,Faction Rig,assets/expansion/enemy-crystal/sprites/08.png,未計数（描画関数内）,登録済,FactionArt: enemy-crystal-08.rgb,簡易描画,要改善
+本編,enemy-crystal-09,crystal-spindle,enemy-crystal,敵対文明・紫晶 09,machine,自転浮遊・可動稜,紡錘片射 / 逆相逃避 / 三段螺旋照射,Faction Rig,assets/expansion/enemy-crystal/sprites/09.png,未計数（描画関数内）,登録済,FactionArt: enemy-crystal-09.rgb,簡易描画,要改善
+本編,enemy-crystal-10,crystal-keystone,enemy-crystal,敵対文明・紫晶 10,machine,三脚・くさび固定,くさび片射 / 三点踏ん張り / 橋脚順打ち,Faction Rig,assets/expansion/enemy-crystal/sprites/10.png,未計数（描画関数内）,登録済,FactionArt: enemy-crystal-10.rgb,簡易描画,要改善
+本編,enemy-crystal-11,crystal-archive,enemy-crystal,敵対文明・紫晶 11,machine,記録片分離・立方移動,記録片照射 / 隔離分割 / 四片同時反響,Faction Rig,assets/expansion/enemy-crystal/sprites/11.png,未計数（描画関数内）,登録済,FactionArt: enemy-crystal-11.rgb,簡易描画,要改善
+本編,enemy-crystal-12,crystal-gaugefork,enemy-crystal,敵対文明・紫晶 12,machine,測定叉・連節歩行,叉端打ち / 二叉引き寄せ / 測線多重反響,Faction Rig,assets/expansion/enemy-crystal/sprites/12.png,未計数（描画関数内）,登録済,FactionArt: enemy-crystal-12.rgb,簡易描画,要改善
+本編,enemy-crystal-13,crystal-sill,enemy-crystal,敵対文明・紫晶 13,machine,板晶二枚・横滑り,板縁双射 / 戸枠すり抜け / 二面斜交射,Faction Rig,assets/expansion/enemy-crystal/sprites/13.png,未計数（描画関数内）,登録済,FactionArt: enemy-crystal-13.rgb,簡易描画,要改善
+本編,enemy-crystal-14,crystal-geode,enemy-crystal,敵対文明・紫晶 14,machine,殻の開閉・短脚歩行,裂口短射 / 殻縁挟撃 / 内晶熱流,Faction Rig,assets/expansion/enemy-crystal/sprites/14.png,未計数（描画関数内）,登録済 / Codex stg 46,FactionArt: enemy-crystal-14.rgb,簡易描画,要改善
+本編,enemy-crystal-15,crystal-mantle,enemy-crystal,敵対文明・紫晶 15,machine,分節基礎・支点送り,六支点順射 / 断層ずらし / 地殻台帳・全柱転位,Faction Rig,assets/expansion/enemy-crystal/sprites/15.png,未計数（描画関数内）,登録済,FactionArt: enemy-crystal-15.rgb,簡易描画,要改善
+本編,enemy-crystal-16,crystal-anticline,enemy-crystal,敵対文明・紫晶 16,machine,褶曲梁・五節歩行,梁端順射 / 中央節引寄せ / 五節連結・褶曲反響,Faction Rig,assets/expansion/enemy-crystal/sprites/16.png,未計数（描画関数内）,登録済,FactionArt: enemy-crystal-16.rgb,簡易描画,要改善
+本編,enemy-crystal-17,crystal-terrace,enemy-crystal,敵対文明・紫晶 17,machine,段状結晶・足場組替,段端短射 / 築段防壁 / 三段せり出し,Faction Rig,assets/expansion/enemy-crystal/sprites/17.png,未計数（描画関数内）,登録済,FactionArt: enemy-crystal-17.rgb,簡易描画,要改善
+本編,enemy-crystal-18,crystal-dovetail,enemy-crystal,敵対文明・紫晶 18,machine,蟻継ぎ装甲・多脚,継手短射 / 蟻継ぎ防壁 / 三板押し出し,Faction Rig,assets/expansion/enemy-crystal/sprites/18.png,未計数（描画関数内）,登録済,FactionArt: enemy-crystal-18.rgb,簡易描画,要改善
+本編,enemy-crystal-19,crystal-caryatid,enemy-crystal,敵対文明・紫晶 19,machine,双塔歩行・連動支柱,双塔順射 / 梁送り牽引 / 双塔連動・回廊転位,Faction Rig,assets/expansion/enemy-crystal/sprites/19.png,未計数（描画関数内）,登録済,FactionArt: enemy-crystal-19.rgb,簡易描画,要改善
+本編,enemy-crystal-20,crystal-isocline,enemy-crystal,敵対文明・紫晶 20,machine,斜層滑走・板晶折り,斜層短射 / 三層折り / 同軸偏向,Faction Rig,assets/expansion/enemy-crystal/sprites/20.png,未計数（描画関数内）,登録済,FactionArt: enemy-crystal-20.rgb,簡易描画,要改善
+本編,enemy-crystal-21,crystal-bipyramid,enemy-crystal,敵対文明・紫晶 21,machine,双錐分離・磁気滑走,錐端散射 / 逆転浮滑 / 双錐反射,Faction Rig,assets/expansion/enemy-crystal/sprites/21.png,未計数（描画関数内）,登録済,FactionArt: enemy-crystal-21.rgb,簡易描画,要改善
+本編,enemy-crystal-22,crystal-lamella,enemy-crystal,敵対文明・紫晶 22,machine,扇状六板・交互開閉,板縁斉射 / 扇晶防壁 / 全葉散光,Faction Rig,assets/expansion/enemy-crystal/sprites/22.png,未計数（描画関数内）,登録済,FactionArt: enemy-crystal-22.rgb,簡易描画,要改善
+本編,enemy-crystal-23,crystal-twinhinge,enemy-crystal,敵対文明・紫晶 23,machine,双肘伸縮・壁面歩行,肘晶払い / 逆肘引き / 両肘挟撃,Faction Rig,assets/expansion/enemy-crystal/sprites/23.png,未計数（描画関数内）,登録済,FactionArt: enemy-crystal-23.rgb,簡易描画,要改善
+本編,enemy-crystal-24,crystal-cleavage,enemy-crystal,敵対文明・紫晶 24,machine,三節背骨・分割反り,背節走査 / 分節反転 / 三節震光,Faction Rig,assets/expansion/enemy-crystal/sprites/24.png,未計数（描画関数内）,登録済,FactionArt: enemy-crystal-24.rgb,簡易描画,要改善
+本編,enemy-crystal-25,crystal-facetweave,enemy-crystal,敵対文明・紫晶 25,machine,五面格子・横ずれ,面端短射 / 五面組替え / 格子集光,Faction Rig,assets/expansion/enemy-crystal/sprites/25.png,未計数（描画関数内）,登録済,FactionArt: enemy-crystal-25.rgb,簡易描画,要改善
+本編,enemy-crystal-26,crystal-outrigger,enemy-crystal,敵対文明・紫晶 26,machine,片脚支持・長桁転回,長桁端射 / 片脚転回 / 全桁振り抜き,Faction Rig,assets/expansion/enemy-crystal/sprites/26.png,未計数（描画関数内）,登録済,FactionArt: enemy-crystal-26.rgb,簡易描画,要改善
+本編,enemy-crystal-27,crystal-mosaicroot,enemy-crystal,敵対文明・紫晶 27,machine,四根伸展・歩幅切替,根端短射 / 根節引掛け / 四根圧締,Faction Rig,assets/expansion/enemy-crystal/sprites/27.png,未計数（描画関数内）,登録済,FactionArt: enemy-crystal-27.rgb,簡易描画,要改善
+本編,enemy-crystal-28,crystal-petalwheel,enemy-crystal,敵対文明・紫晶 28,machine,八花弁・輪転,外縁順射 / 花弁踏込み / 全輪増幅,Faction Rig,assets/expansion/enemy-crystal/sprites/28.png,未計数（描画関数内）,登録済,FactionArt: enemy-crystal-28.rgb,簡易描画,要改善
+本編,enemy-crystal-29,crystal-caustic,enemy-crystal,敵対文明・紫晶 29,machine,七面環・段階開核,殻面順射 / 七面開核 / 焦面・共鳴収束,Faction Rig,assets/expansion/enemy-crystal/sprites/29.png,未計数（描画関数内）,登録済,FactionArt: enemy-crystal-29.rgb,簡易描画,要改善
+本編,enemy-abyss-00,abyss-vent,enemy-abyss,敵対文明・深淵 00,machine,多腕・反動浮上,六弁斉射 / 取水圏陥没 / 熱層反転,Faction Rig,assets/expansion/enemy-abyss/sprites/00.png,48,登録済,FactionArt: enemy-abyss-00.rgb,アビス比較試作,審査待ち
+本編,enemy-abyss-01,abyss-siphon,enemy-abyss,敵対文明・深淵 01,machine,屈曲遊泳,弁口パルス / 逆流ターン / 深層水槌,Faction Rig,assets/expansion/enemy-abyss/sprites/01.png,12,登録済,FactionArt: enemy-abyss-01.rgb,アビス比較試作,審査待ち
+本編,enemy-abyss-02,abyss-tether,enemy-abyss,敵対文明・深淵 02,machine,伸縮索・牽引,索端打ち / 交差牽引 / 二索同時引き,Faction Rig,assets/expansion/enemy-abyss/sprites/02.png,未計数（描画関数内）,登録済,FactionArt: enemy-abyss-02.rgb,簡易描画,要改善
+本編,enemy-abyss-03,abyss-urchin,enemy-abyss,敵対文明・深淵 03,machine,球殻・反動回転,外殻短射 / 逆回転噴射 / 環状泡槌,Faction Rig,assets/expansion/enemy-abyss/sprites/03.png,未計数（描画関数内）,登録済,FactionArt: enemy-abyss-03.rgb,簡易描画,要改善
+本編,enemy-abyss-04,abyss-limpet,enemy-abyss,敵対文明・深淵 04,machine,吸着脚・支点移動,杭口射 / 三点吸着 / 岩盤衝撃列,Faction Rig,assets/expansion/enemy-abyss/sprites/04.png,未計数（描画関数内）,登録済,FactionArt: enemy-abyss-04.rgb,簡易描画,要改善
+本編,enemy-abyss-05,abyss-plummet,enemy-abyss,敵対文明・深淵 05,machine,浮力室・垂直昇降,測深短射 / 急沈制動 / 浮力室逆噴射,Faction Rig,assets/expansion/enemy-abyss/sprites/05.png,未計数（描画関数内）,登録済,FactionArt: enemy-abyss-05.rgb,簡易描画,要改善
+本編,enemy-abyss-06,abyss-ray,enemy-abyss,敵対文明・深淵 06,machine,折り畳み鰭・滑空,縁鰭パルス / 片鰭回避 / 折鰭・反転水圧,Faction Rig,assets/expansion/enemy-abyss/sprites/06.png,未計数（描画関数内）,登録済,FactionArt: enemy-abyss-06.rgb,簡易描画,要改善
+本編,enemy-abyss-07,abyss-silt,enemy-abyss,敵対文明・深淵 07,machine,腹膜・泥上滑走,沈泥短射 / 腹膜折り返し / 泥面せん断波,Faction Rig,assets/expansion/enemy-abyss/sprites/07.png,未計数（描画関数内）,登録済,FactionArt: enemy-abyss-07.rgb,簡易描画,要改善
+本編,enemy-abyss-08,abyss-crawler,enemy-abyss,敵対文明・深淵 08,machine,海底歩行・伸縮槍,測線槍 / 跳底突入 / 深度杭連撃,Faction Rig,assets/expansion/enemy-abyss/sprites/08.png,未計数（描画関数内）,登録済,FactionArt: enemy-abyss-08.rgb,簡易描画,要改善
+本編,enemy-abyss-09,abyss-loop,enemy-abyss,敵対文明・深淵 09,machine,中空胴・収縮推進,内輪パルス / 留具締結 / 輪圧放出,Faction Rig,assets/expansion/enemy-abyss/sprites/09.png,未計数（描画関数内）,登録済,FactionArt: enemy-abyss-09.rgb,簡易描画,要改善
+本編,enemy-abyss-10,abyss-valve,enemy-abyss,敵対文明・深淵 10,machine,四弁・直交噴射,差圧短射 / 直交弁開放 / 四弁圧差噴流,Faction Rig,assets/expansion/enemy-abyss/sprites/10.png,未計数（描画関数内）,登録済,FactionArt: enemy-abyss-10.rgb,簡易描画,要改善
+本編,enemy-abyss-11,abyss-bellows,enemy-abyss,敵対文明・深淵 11,machine,蛇腹筒・間欠噴射,絞筒射 / 反送パルス / 三連水槌,Faction Rig,assets/expansion/enemy-abyss/sprites/11.png,未計数（描画関数内）,登録済,FactionArt: enemy-abyss-11.rgb,簡易描画,要改善
+本編,enemy-abyss-12,abyss-brine,enemy-abyss,敵対文明・深淵 12,machine,同軸二重ねじ・潜航,採水管パルス / 逆ねじ後退 / 二重螺旋水撃,Faction Rig,assets/expansion/enemy-abyss/sprites/12.png,未計数（描画関数内）,登録済,FactionArt: enemy-abyss-12.rgb,簡易描画,要改善
+本編,enemy-abyss-13,abyss-seastilt,enemy-abyss,敵対文明・深淵 13,machine,三支点・海底歩行,支脚端射 / 踏み替え突き / 三点底打ち,Faction Rig,assets/expansion/enemy-abyss/sprites/13.png,未計数（描画関数内）,登録済,FactionArt: enemy-abyss-13.rgb,簡易描画,要改善
+本編,enemy-abyss-14,abyss-capstan,enemy-abyss,敵対文明・深淵 14,machine,吸着脚・双巻胴,索端短射 / 二索巻戻し / 海底二点締め,Faction Rig,assets/expansion/enemy-abyss/sprites/14.png,未計数（描画関数内）,登録済 / Codex stg 40,FactionArt: enemy-abyss-14.rgb,簡易描画,要改善
+本編,enemy-abyss-15,abyss-thermocline,enemy-abyss,敵対文明・深淵 15,machine,浮力槽分離・緩降下,槽位順射 / 四槽分離 / 温躍層・圧差崩壊,Faction Rig,assets/expansion/enemy-abyss/sprites/15.png,未計数（描画関数内）,登録済,FactionArt: enemy-abyss-15.rgb,簡易描画,要改善
+本編,enemy-abyss-16,abyss-lock,enemy-abyss,敵対文明・深淵 16,machine,多段圧力槽・昇降,槽側順射 / 圧力隔壁 / 三段・圧差解放,Faction Rig,assets/expansion/enemy-abyss/sprites/16.png,未計数（描画関数内）,登録済,FactionArt: enemy-abyss-16.rgb,簡易描画,要改善
+本編,enemy-abyss-17,abyss-keel,enemy-abyss,敵対文明・深淵 17,machine,左右浮力翼・横傾斜,翼端射 / 片翼潜り / 両翼水槌,Faction Rig,assets/expansion/enemy-abyss/sprites/17.png,未計数（描画関数内）,登録済 / Codex stg 61,FactionArt: enemy-abyss-17.rgb,簡易描画,要改善
+本編,enemy-abyss-18,abyss-bathy,enemy-abyss,敵対文明・深淵 18,machine,膜推進,膜縁射 / 熱水ベール / 両膜圧壊,Faction Rig,assets/expansion/enemy-abyss/sprites/18.png,18,登録済,FactionArt: enemy-abyss-18.rgb,アビス比較試作,審査待ち
+本編,enemy-abyss-19,abyss-blister,enemy-abyss,敵対文明・深淵 19,machine,球嚢・四節吸着,嚢口短射 / 四節保持 / 嚢圧一斉放出,Faction Rig,assets/expansion/enemy-abyss/sprites/19.png,未計数（描画関数内）,登録済 / Codex stg 61,FactionArt: enemy-abyss-19.rgb,簡易描画,要改善
+本編,enemy-abyss-20,abyss-auger,enemy-abyss,敵対文明・深淵 20,machine,多環回転・らせん遊泳,環端射 / 逆流潜り / 全環渦柱,Faction Rig,assets/expansion/enemy-abyss/sprites/20.png,未計数（描画関数内）,登録済,FactionArt: enemy-abyss-20.rgb,簡易描画,要改善
+本編,enemy-abyss-21,abyss-peristaltic,enemy-abyss,敵対文明・深淵 21,machine,環節収縮・反動浮上,環口順射 / 排水反動退避 / 五環うねり・深海奔流,Faction Rig,assets/expansion/enemy-abyss/sprites/21.png,未計数（描画関数内）,登録済,FactionArt: enemy-abyss-21.rgb,簡易描画,要改善
+本編,enemy-abyss-22,abyss-tubeworm,enemy-abyss,敵対文明・深淵 22,machine,殻節伸縮・腹脚,採口払い / 節延ばし / 長節引抜き,Faction Rig,assets/expansion/enemy-abyss/sprites/22.png,未計数（描画関数内）,登録済,FactionArt: enemy-abyss-22.rgb,簡易描画,要改善
+本編,enemy-abyss-23,abyss-ballast,enemy-abyss,敵対文明・深淵 23,machine,双嚢振り子・側転,浮嚢端射 / 双嚢転撃 / 荷重落とし,Faction Rig,assets/expansion/enemy-abyss/sprites/23.png,未計数（描画関数内）,登録済,FactionArt: enemy-abyss-23.rgb,簡易描画,要改善
+本編,enemy-abyss-24,abyss-clamshell,enemy-abyss,敵対文明・深淵 24,machine,二枚殻・段階閉鎖,殻端短射 / 二殻保持 / 完全閉殻圧,Faction Rig,assets/expansion/enemy-abyss/sprites/24.png,未計数（描画関数内）,登録済,FactionArt: enemy-abyss-24.rgb,簡易描画,要改善
+本編,enemy-abyss-25,abyss-membranefan,enemy-abyss,敵対文明・深淵 25,machine,六膜収縮・旋回遊泳,膜端圧射 / 膜折り旋回 / 六膜旋流,Faction Rig,assets/expansion/enemy-abyss/sprites/25.png,未計数（描画関数内）,登録済,FactionArt: enemy-abyss-25.rgb,簡易描画,要改善
+本編,enemy-abyss-26,abyss-ventricle,enemy-abyss,敵対文明・深淵 26,machine,二室交互拍動・浮遊,弁間短射 / 交互逆送 / 双室脈圧,Faction Rig,assets/expansion/enemy-abyss/sprites/26.png,未計数（描画関数内）,登録済,FactionArt: enemy-abyss-26.rgb,簡易描画,要改善
+本編,enemy-abyss-27,abyss-limbnet,enemy-abyss,敵対文明・深淵 27,machine,四腕たわみ・吸盤歩行,吸盤打ち / 対腕拘束 / 四腕締め,Faction Rig,assets/expansion/enemy-abyss/sprites/27.png,未計数（描画関数内）,登録済 / Codex stg 61,FactionArt: enemy-abyss-27.rgb,簡易描画,要改善
+本編,enemy-abyss-28,abyss-pumpingheel,enemy-abyss,敵対文明・深淵 28,machine,後脚加圧・前脚滑走,圧口短射 / 踵噴進 / 全圧体当たり,Faction Rig,assets/expansion/enemy-abyss/sprites/28.png,未計数（描画関数内）,登録済,FactionArt: enemy-abyss-28.rgb,簡易描画,要改善
+本編,enemy-abyss-29,abyss-hadalheart,enemy-abyss,敵対文明・深淵 29,machine,多重圧力袋・求心拍動,分室順射 / 外嚢偏圧 / 心室・深層圧壊,Faction Rig,assets/expansion/enemy-abyss/sprites/29.png,未計数（描画関数内）,登録済,FactionArt: enemy-abyss-29.rgb,簡易描画,要改善
+本編,enemy-swarm-00,swarm-meridian,enemy-swarm,敵対文明・群針 00,machine,二重編隊・同期転回,外冠連射 / 双冠すり抜け / 子午線・双冠干渉,Faction Rig,assets/expansion/enemy-swarm/sprites/00.png,未計数（描画関数内）,登録済,FactionArt: enemy-swarm-00.rgb,簡易描画,要改善
+本編,enemy-swarm-01,swarm-stitch,enemy-swarm,敵対文明・群針 01,machine,三機編隊・狭所飛行,継ぎ目短射 / 交差縫い / 貫通縫合,Faction Rig,assets/expansion/enemy-swarm/sprites/01.png,未計数（描画関数内）,登録済,FactionArt: enemy-swarm-01.rgb,簡易描画,要改善
+本編,enemy-swarm-02,swarm-spool,enemy-swarm,敵対文明・群針 02,machine,二機分離・索巻き,索端弾 / 回線引戻し / 双巻胴締め,Faction Rig,assets/expansion/enemy-swarm/sprites/02.png,未計数（描画関数内）,登録済,FactionArt: enemy-swarm-02.rgb,簡易描画,要改善
+本編,enemy-swarm-03,swarm-delta,enemy-swarm,敵対文明・群針 03,machine,三機・跳躍交替,三角弾 / 支点跳び / 三点同時踏破,Faction Rig,assets/expansion/enemy-swarm/sprites/03.png,未計数（描画関数内）,登録済,FactionArt: enemy-swarm-03.rgb,簡易描画,要改善
+本編,enemy-swarm-04,swarm-portcullis,enemy-swarm,敵対文明・群針 04,machine,十機・折り重ね列,柱端射 / 門枠閉じ / 十点荷重落とし,Faction Rig,assets/expansion/enemy-swarm/sprites/04.png,未計数（描画関数内）,登録済,FactionArt: enemy-swarm-04.rgb,簡易描画,要改善
+本編,enemy-swarm-05,swarm-skiff,enemy-swarm,敵対文明・群針 05,machine,五機・側方ホバー,扇端短射 / 側滑り牽制 / 水路横断圧,Faction Rig,assets/expansion/enemy-swarm/sprites/05.png,未計数（描画関数内）,登録済,FactionArt: enemy-swarm-05.rgb,簡易描画,要改善
+本編,enemy-swarm-06,swarm-chevron,enemy-swarm,敵対文明・群針 06,machine,七機・先導交替,先導短射 / 矢尻交替 / 斜列交差射,Faction Rig,assets/expansion/enemy-swarm/sprites/06.png,未計数（描画関数内）,登録済,FactionArt: enemy-swarm-06.rgb,簡易描画,要改善
+本編,enemy-swarm-07,swarm-latch,enemy-swarm,敵対文明・群針 07,machine,四機連結・分割走行,角板短射 / 荷台連結 / 四隅圧締,Faction Rig,assets/expansion/enemy-swarm/sprites/07.png,未計数（描画関数内）,登録済 / Codex stg 13,FactionArt: enemy-swarm-07.rgb,簡易描画,要改善
+本編,enemy-swarm-08,swarm-caisson,enemy-swarm,敵対文明・群針 08,machine,八機・分割多脚,脚座斉射 / 基礎引き込み / 交互圧締,Faction Rig,assets/expansion/enemy-swarm/sprites/08.png,未計数（描画関数内）,登録済 / Codex stg 20,FactionArt: enemy-swarm-08.rgb,簡易描画,要改善
+本編,enemy-swarm-09,swarm-bellows,enemy-swarm,敵対文明・群針 09,machine,十二機・蛇腹屈伸,排気弁短射 / 蛇腹前進 / 十二節・圧縮噴流,Faction Rig,assets/expansion/enemy-swarm/sprites/09.png,未計数（描画関数内）,登録済,FactionArt: enemy-swarm-09.rgb,簡易描画,要改善
+本編,enemy-swarm-10,swarm-shuttle,enemy-swarm,敵対文明・群針 10,machine,五機・左右交差,交差短射 / シャトル退避 / 五機横断織り,Faction Rig,assets/expansion/enemy-swarm/sprites/10.png,未計数（描画関数内）,登録済,FactionArt: enemy-swarm-10.rgb,簡易描画,要改善
+本編,enemy-swarm-11,swarm-sieve,enemy-swarm,敵対文明・群針 11,machine,多列滑空,八点リレー / 濾過壁 / 格子圧縮,Faction Rig,assets/expansion/enemy-swarm/sprites/11.png,未計数（描画関数内）,登録済,FactionArt: enemy-swarm-11.rgb,簡易描画,要改善
+本編,enemy-swarm-12,swarm-crib,enemy-swarm,敵対文明・群針 12,machine,五機・交互多脚,支脚連射 / 枠組み固定 / 前列押し上げ,Faction Rig,assets/expansion/enemy-swarm/sprites/12.png,未計数（描画関数内）,登録済,FactionArt: enemy-swarm-12.rgb,簡易描画,要改善
+本編,enemy-swarm-13,swarm-stepwell,enemy-swarm,敵対文明・群針 13,machine,六機・段差送り,段端短射 / 下段先行 / 三段追い上げ,Faction Rig,assets/expansion/enemy-swarm/sprites/13.png,未計数（描画関数内）,登録済,FactionArt: enemy-swarm-13.rgb,簡易描画,要改善
+本編,enemy-swarm-14,swarm-bastion,enemy-swarm,敵対文明・群針 14,machine,十機・二列展開,列端順射 / 交替壁 / 二列閉塞,Faction Rig,assets/expansion/enemy-swarm/sprites/14.png,未計数（描画関数内）,登録済,FactionArt: enemy-swarm-14.rgb,簡易描画,要改善
+本編,enemy-swarm-15,swarm-kestrel,enemy-swarm,敵対文明・群針 15,machine,四機・交互着地,滑降短射 / 折翼急落 / 連続着地撃,Faction Rig,assets/expansion/enemy-swarm/sprites/15.png,未計数（描画関数内）,登録済,FactionArt: enemy-swarm-15.rgb,簡易描画,要改善
+本編,enemy-swarm-16,swarm-raft,enemy-swarm,敵対文明・群針 16,machine,四機・接地支点交替,隅板短射 / 支点固定 / 四隅締め戻し,Faction Rig,assets/expansion/enemy-swarm/sprites/16.png,未計数（描画関数内）,登録済,FactionArt: enemy-swarm-16.rgb,簡易描画,要改善
+本編,enemy-swarm-17,swarm-caliper,enemy-swarm,敵対文明・群針 17,machine,八機・左右挟み込み,測脚短射 / 二列挟撃 / 測幅切断,Faction Rig,assets/expansion/enemy-swarm/sprites/17.png,未計数（描画関数内）,登録済,FactionArt: enemy-swarm-17.rgb,簡易描画,要改善
+本編,enemy-swarm-18,swarm-roller-bridge,enemy-swarm,敵対文明・群針 18,machine,六機・前転架橋,車輪端短射 / 前転踏み込み / 架橋押し渡し,Faction Rig,assets/expansion/enemy-swarm/sprites/18.png,未計数（描画関数内）,登録済,FactionArt: enemy-swarm-18.rgb,簡易描画,要改善
+本編,enemy-swarm-19,swarm-ferry,enemy-swarm,敵対文明・群針 19,machine,六機・上下受け渡し,搬送端射 / 列交差防壁 / 双列排気圧,Faction Rig,assets/expansion/enemy-swarm/sprites/19.png,未計数（描画関数内）,登録済,FactionArt: enemy-swarm-19.rgb,簡易描画,要改善
+本編,enemy-swarm-20,swarm-lantern,enemy-swarm,敵対文明・群針 20,machine,着地と浮遊の交替,走査杭 / 四点網 / 灯列掃射,Faction Rig,assets/expansion/enemy-swarm/sprites/20.png,未計数（描画関数内）,登録済,FactionArt: enemy-swarm-20.rgb,簡易描画,要改善
+本編,enemy-swarm-21,swarm-palisade,enemy-swarm,敵対文明・群針 21,machine,六機・地表包囲,柵際斉射 / 片開き襲撃 / 封鎖交点,Faction Rig,assets/expansion/enemy-swarm/sprites/21.png,未計数（描画関数内）,登録済,FactionArt: enemy-swarm-21.rgb,簡易描画,要改善
+本編,enemy-swarm-22,swarm-asterism,enemy-swarm,敵対文明・群針 22,machine,十八機・小隊分離,小隊順射 / 分隊退避 / 三小隊・星図連鎖,Faction Rig,assets/expansion/enemy-swarm/sprites/22.png,未計数（描画関数内）,登録済,FactionArt: enemy-swarm-22.rgb,簡易描画,要改善
+本編,enemy-swarm-23,swarm-trebuchet,enemy-swarm,敵対文明・群針 23,machine,九機・転がり振り子,索端斉射 / 振り子突撃 / 九点投擲,Faction Rig,assets/expansion/enemy-swarm/sprites/23.png,未計数（描画関数内）,登録済,FactionArt: enemy-swarm-23.rgb,簡易描画,要改善
+本編,enemy-swarm-24,swarm-loom,enemy-swarm,敵対文明・群針 24,machine,十六機・二重螺旋,螺旋順射 / 二列追越し / 全節・干渉織り,Faction Rig,assets/expansion/enemy-swarm/sprites/24.png,未計数（描画関数内）,登録済,FactionArt: enemy-swarm-24.rgb,簡易描画,要改善
+本編,enemy-swarm-25,swarm-plumb,enemy-swarm,敵対文明・群針 25,machine,六機・吊り下げ測量,落差照射 / 対端末退避 / 三段過電流,Faction Rig,assets/expansion/enemy-swarm/sprites/25.png,未計数（描画関数内）,登録済,FactionArt: enemy-swarm-25.rgb,簡易描画,要改善
+本編,enemy-swarm-26,swarm-honeycomb,enemy-swarm,敵対文明・群針 26,machine,十二機・鱗状列波,鱗端順射 / 鱗列交替 / 全列反射波,Faction Rig,assets/expansion/enemy-swarm/sprites/26.png,未計数（描画関数内）,登録済,FactionArt: enemy-swarm-26.rgb,簡易描画,要改善
+本編,enemy-swarm-27,swarm-outrigger,enemy-swarm,敵対文明・群針 27,machine,十機・片舷支持,帆端射 / 支持列回し / 両舷交差刃,Faction Rig,assets/expansion/enemy-swarm/sprites/27.png,未計数（描画関数内）,登録済,FactionArt: enemy-swarm-27.rgb,簡易描画,要改善
+本編,enemy-swarm-28,swarm-tumbler,enemy-swarm,敵対文明・群針 28,machine,十五機・三連弓転回,弓端射 / 三連突進 / 三弓落とし,Faction Rig,assets/expansion/enemy-swarm/sprites/28.png,未計数（描画関数内）,登録済,FactionArt: enemy-swarm-28.rgb,簡易描画,要改善
+本編,enemy-swarm-29,swarm-weir,enemy-swarm,敵対文明・群針 29,machine,二十機・四堰分流,堰口水撃 / 分流引き込み / 四堰・越流収束,Faction Rig,assets/expansion/enemy-swarm/sprites/29.png,未計数（描画関数内）,登録済,FactionArt: enemy-swarm-29.rgb,簡易描画,要改善
+本編,enemy-null-00,null-address,enemy-null,敵対文明・虚環 00,machine,分割・空間再接続,区画順送り / 欠番回廊 / 全域・経路再割当,Faction Rig,assets/expansion/enemy-null/sprites/00.png,未計数（描画関数内）,登録済,FactionArt: enemy-null-00.rgb,簡易描画,要改善
+本編,enemy-null-01,null-indexer,enemy-null,敵対文明・虚環 01,machine,索引点・間欠移動,索引短射 / 欠番を飛ばす / 照合線断ち,Faction Rig,assets/expansion/enemy-null/sprites/01.png,未計数（描画関数内）,登録済,FactionArt: enemy-null-01.rgb,簡易描画,要改善
+本編,enemy-null-02,null-switchframe,enemy-null,敵対文明・虚環 02,machine,関節枠・交互開閉,開口端射 / 片枠防壁 / 交互開口射,Faction Rig,assets/expansion/enemy-null/sprites/02.png,未計数（描画関数内）,登録済,FactionArt: enemy-null-02.rgb,簡易描画,要改善
+本編,enemy-null-03,null-shutter,enemy-null,敵対文明・虚環 03,machine,回転枠・短距離転動,窓口一点射 / 回転枠転撃 / 遮断輪開放,Faction Rig,assets/expansion/enemy-null/sprites/03.png,未計数（描画関数内）,登録済,FactionArt: enemy-null-03.rgb,簡易描画,要改善
+本編,enemy-null-04,null-patch,enemy-null,敵対文明・虚環 04,machine,補修板・直交移動,パッチ短射 / 仮経路再配置 / 四面封緘,Faction Rig,assets/expansion/enemy-null/sprites/04.png,未計数（描画関数内）,登録済,FactionArt: enemy-null-04.rgb,簡易描画,要改善
+本編,enemy-null-05,null-cipher,enemy-null,敵対文明・虚環 05,machine,分割枠・軸交換,中軸双射 / 交換回避 / 交差鍵断ち,Faction Rig,assets/expansion/enemy-null/sprites/05.png,未計数（描画関数内）,登録済,FactionArt: enemy-null-05.rgb,簡易描画,要改善
+本編,enemy-null-06,null-echo,enemy-null,敵対文明・虚環 06,machine,二重像・交互同期,同期双射 / 一時遅延 / 二重経路折返し,Faction Rig,assets/expansion/enemy-null/sprites/06.png,未計数（描画関数内）,登録済,FactionArt: enemy-null-06.rgb,簡易描画,要改善
+本編,enemy-null-07,null-cursor,enemy-null,敵対文明・虚環 07,machine,レールと伸縮叉,叉先短射 / 端子引き抜き / 全区画切分け,Faction Rig,assets/expansion/enemy-null/sprites/07.png,未計数（描画関数内）,登録済,FactionArt: enemy-null-07.rgb,簡易描画,要改善
+本編,enemy-null-08,null-parity,enemy-null,敵対文明・虚環 08,machine,反転梁・交互接地,端点照射 / 先端跳び込み / 反転鋏,Faction Rig,assets/expansion/enemy-null/sprites/08.png,未計数（描画関数内）,登録済,FactionArt: enemy-null-08.rgb,簡易描画,要改善
+本編,enemy-null-09,null-router,enemy-null,敵対文明・虚環 09,machine,中継板・縦横スライド,分岐順射 / 経路折畳み / 全線迂回照射,Faction Rig,assets/expansion/enemy-null/sprites/09.png,未計数（描画関数内）,登録済,FactionArt: enemy-null-09.rgb,簡易描画,要改善
+本編,enemy-null-10,null-gimbal,enemy-null,敵対文明・虚環 10,machine,偏心ジンバル・横滑り,測定窓短射 / 逆傾斜滑走 / 偏心周回射,Faction Rig,assets/expansion/enemy-null/sprites/10.png,未計数（描画関数内）,登録済,FactionArt: enemy-null-10.rgb,簡易描画,要改善
+本編,enemy-null-11,null-keychain,enemy-null,敵対文明・虚環 11,machine,五連認証枠・順次転位,鍵枠順射 / 接続点退避 / 五枠・連鎖切断,Faction Rig,assets/expansion/enemy-null/sprites/11.png,未計数（描画関数内）,登録済,FactionArt: enemy-null-11.rgb,簡易描画,要改善
+本編,enemy-null-12,null-prune,enemy-null,敵対文明・虚環 12,machine,三段剪断枝・側転,剪枝片射 / 枝先巻き込み / 三段切除,Faction Rig,assets/expansion/enemy-null/sprites/12.png,未計数（描画関数内）,登録済,FactionArt: enemy-null-12.rgb,簡易描画,要改善
+本編,enemy-null-13,null-ratchet,enemy-null,敵対文明・虚環 13,machine,片爪保持・尺取り歩行,読取針射 / 棚越え突進 / 逆爪連撃,Faction Rig,assets/expansion/enemy-null/sprites/13.png,未計数（描画関数内）,登録済,FactionArt: enemy-null-13.rgb,簡易描画,要改善
+本編,enemy-null-14,null-fold,enemy-null,敵対文明・虚環 14,machine,三枚の折り畳み板,板端短射 / 折板防壁 / 三板座標重ね,Faction Rig,assets/expansion/enemy-null/sprites/14.png,未計数（描画関数内）,登録済,FactionArt: enemy-null-14.rgb,簡易描画,要改善
+本編,enemy-null-15,null-rootvault,enemy-null,敵対文明・虚環 15,machine,多層遮断枠・段階転位,枠別順送 / 鍵室移送 / 六枠・全経路切断,Faction Rig,assets/expansion/enemy-null/sprites/15.png,未計数（描画関数内）,登録済,FactionArt: enemy-null-15.rgb,簡易描画,要改善
+本編,enemy-null-16,null-quarantine,enemy-null,敵対文明・虚環 16,machine,可動隔離半殻・間欠転位,弁口順射 / 半殻遮蔽 / 隔離区画・閉環照射,Faction Rig,assets/expansion/enemy-null/sprites/16.png,未計数（描画関数内）,登録済,FactionArt: enemy-null-16.rgb,簡易描画,要改善
+本編,enemy-null-17,null-waymark,enemy-null,敵対文明・虚環 17,machine,地標・間欠跳躍,地標パルス / 前標跳び / 三標分断線,Faction Rig,assets/expansion/enemy-null/sprites/17.png,未計数（描画関数内）,登録済,FactionArt: enemy-null-17.rgb,簡易描画,要改善
+本編,enemy-null-18,null-checksum,enemy-null,敵対文明・虚環 18,machine,三脚・区画跳躍,照合脚端射 / 空欄飛越 / 三点更新撃,Faction Rig,assets/expansion/enemy-null/sprites/18.png,未計数（描画関数内）,登録済 / Codex stg 42,FactionArt: enemy-null-18.rgb,簡易描画,要改善
+本編,enemy-null-19,null-capstan,enemy-null,敵対文明・虚環 19,machine,伸縮軸・固定端,軸端短射 / 認証子引き戻し / 全長切断,Faction Rig,assets/expansion/enemy-null/sprites/19.png,未計数（描画関数内）,登録済,FactionArt: enemy-null-19.rgb,簡易描画,要改善
+本編,enemy-null-20,null-offset,enemy-null,敵対文明・虚環 20,machine,座標跳躍,短周期パルス / 残像転送 / 座標差分切断,Faction Rig,assets/expansion/enemy-null/sprites/20.png,未計数（描画関数内）,登録済,FactionArt: enemy-null-20.rgb,簡易描画,要改善
+本編,enemy-null-21,null-sluice,enemy-null,敵対文明・虚環 21,machine,隔壁式スライド,開口照射 / 対向隔離 / 断路面掃引,Faction Rig,assets/expansion/enemy-null/sprites/21.png,未計数（描画関数内）,登録済,FactionArt: enemy-null-21.rgb,簡易描画,要改善
+本編,enemy-null-22,null-dovetail,enemy-null,敵対文明・虚環 22,machine,逆向き二叉・交差滑走,叉先短射 / 逆叉引き抜き / 交差剪断,Faction Rig,assets/expansion/enemy-null/sprites/22.png,未計数（描画関数内）,登録済,FactionArt: enemy-null-22.rgb,簡易描画,要改善
+本編,enemy-null-23,null-keystone,enemy-null,敵対文明・虚環 23,machine,楔輪・重心歩行,楔端射 / 重心踏込み / 楔輪反転,Faction Rig,assets/expansion/enemy-null/sprites/23.png,未計数（描画関数内）,登録済,FactionArt: enemy-null-23.rgb,簡易描画,要改善
+本編,enemy-null-24,null-louver,enemy-null,敵対文明・虚環 24,machine,五連遮蔽板・波状展開,透過帯走査 / 帯域遮蔽 / 五連透過圧,Faction Rig,assets/expansion/enemy-null/sprites/24.png,未計数（描画関数内）,登録済,FactionArt: enemy-null-24.rgb,簡易描画,要改善
+本編,enemy-null-25,null-platen,enemy-null,敵対文明・虚環 25,machine,架台走行・垂直圧板,刻印短射 / 圧板押し出し / 全面圧着,Faction Rig,assets/expansion/enemy-null/sprites/25.png,未計数（描画関数内）,登録済,FactionArt: enemy-null-25.rgb,簡易描画,要改善
+本編,enemy-null-26,null-ferrule,enemy-null,敵対文明・虚環 26,machine,束管・蛇腹伸縮,継手順射 / 束管逆送 / 多管同時閉塞,Faction Rig,assets/expansion/enemy-null/sprites/26.png,未計数（描画関数内）,登録済,FactionArt: enemy-null-26.rgb,簡易描画,要改善
+本編,enemy-null-27,null-pantograph,enemy-null,敵対文明・虚環 27,machine,菱形伸縮・脚端交替,脚端短射 / 菱形伸展 / 対角切断,Faction Rig,assets/expansion/enemy-null/sprites/27.png,未計数（描画関数内）,登録済,FactionArt: enemy-null-27.rgb,簡易描画,要改善
+本編,enemy-null-28,null-escapement,enemy-null,敵対文明・虚環 28,machine,間欠歯列・振り子駆動,歯端射 / 振り子突撃 / 周期解除撃,Faction Rig,assets/expansion/enemy-null/sprites/28.png,未計数（描画関数内）,登録済,FactionArt: enemy-null-28.rgb,簡易描画,要改善
+本編,enemy-null-29,null-citadel,enemy-null,敵対文明・虚環 29,machine,五環隔離殻・順次開環,環口連射 / 五環遮断 / 静寂領域・全層閉鎖,Faction Rig,assets/expansion/enemy-null/sprites/29.png,未計数（描画関数内）,登録済,FactionArt: enemy-null-29.rgb,簡易描画,要改善
+試験場専用,,orbit-keel,ally-orbit,キール・スレッド,machine,浮遊,翼端三点射 / 継ぎ目反転 / 極軸収束,試験場,,6,未登録,未登録,簡易描画,要改善
+試験場専用,,orbit-switchyard,ally-orbit,スイッチヤード,machine,四脚,隅桁パルス / 空荷引き込み / 駅軸スイング,試験場,,8,未登録,未登録,簡易描画,要改善
+試験場専用,,orbit-periapsis,ally-orbit,ペリアプシス,machine,分節浮遊,帆縁交差射 / 潮汐折り返し / 二重環・近点収束,試験場,,15,未登録,未登録,簡易描画,要改善
+試験場専用,,orbit-gimbal,ally-orbit,ジンバル・テンダー,machine,逆回転フライホイール,軸受短射 / 横滑り反転 / 逆転慣性撃,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,orbit-sundial,ally-orbit,サンダイアル,machine,展開帆・軌道滑走,帆桁片射 / 反照幕 / 四面帆放射,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,orbit-mooring,ally-orbit,ムアリング・ビー,machine,係留脚・吸着移動,係留針 / 機首牽引 / 三点係留締め,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,orbit-tumbler,ally-orbit,タンブラー,machine,胴体反転・多軸噴射,端部交互射 / 胴返し突進 / 多軸反動波,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,orbit-docking,ally-orbit,ドッキング・クレスト,machine,分離ポッド・再接続,誘導双射 / 分離回避 / 再接続交差射,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,orbit-ballast,ally-orbit,バラスト・ホッパー,machine,ばね脚・反動跳躍,置錘投射 / 空錘跳越 / 逆荷重大跳撃,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,orbit-telescout,ally-orbit,テレスカウト,machine,伸縮塔・浮遊,測距端射 / 塔端引き戻し / 二段照準・死角抜き,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,orbit-bifurcator,ally-orbit,バイフォーク,machine,双胴分岐・回頭,分岐双射 / 双胴旋回避け / 軸交換交差射,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,orbit-spanner,ally-orbit,スパナ・ランタン,machine,鉤腕・反動移送,鉤口短射 / 両鉤締め / 架台押し出し,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,orbit-baffle,ally-orbit,バッフル・スキマー,machine,可動整流板・横滑り,整流板パルス / 反流遮蔽 / 多板偏流射,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,orbit-quarantine,ally-orbit,クアランティン,machine,双環・姿勢反転,環内短射 / 検疫閉鎖 / 二軸隔離,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,orbit-winch,ally-orbit,ドラグライン,machine,独立巻胴・横行,張力針 / 交差曳航 / 巻胴総引き,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,orbit-thermal,ally-orbit,ラジエント・キール,machine,放熱翼・噴射制動,熱交換短射 / 翼閉塞ブレーキ / 熱容量放出,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,orbit-eclipse,ally-orbit,エクリプス・リレー,machine,分割鏡面・三軸転回,縁鏡順射 / 影面遷移 / 三鏡・日照再配分,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,orbit-drydock,ally-orbit,ドライドック・グランド,machine,四係留腕・胴体送り,係留口順射 / 四腕固定 / 船渠開口・十字射,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,orbit-turntable,ally-orbit,ターンテーブル・ポート,machine,旋回荷台・三支点,台端短射 / 荷台巻き戻し / 三支点掃射,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,orbit-counterweight,ally-orbit,カウンターウェイト・アーク,machine,回転梁・対向錘,梁端交互射 / 偏荷重引戻し / 対向錘・弧状掃射,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,orbit-vectorbank,ally-orbit,ベクトル・バンク,machine,三基独立推進・急制動,推進口短射 / 逆推力退避 / 三軸偏向射,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,verdant-samara,ally-verdant,サマラ,hybrid,種翼滑空,種殻弾 / 横風切替 / 散布弧,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,verdant-stolon,ally-verdant,ストロン,hybrid,匍匐・伸縮,節間射 / 匍匐索 / 連節突入,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,verdant-buttress,ally-verdant,バットレス,hybrid,板根・交互歩行,根端打ち / 板根挟撃 / 地脈持ち上げ,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,verdant-crown,ally-verdant,カノピー・アーカ,hybrid,歩行樹冠・展葉,落種連射 / 枝冠の振り払い / 三層開花・種子嵐,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,verdant-tendril,ally-verdant,テンドリル・ライン,hybrid,伸縮蔓・懸垂,蔓端払い / 懸垂牽引 / 双蔓束ね,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,verdant-bract,ally-verdant,ブラクト・シェル,hybrid,葉殻・転動,葉縁射 / 葉殻防御 / 回転散葉,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,verdant-pod,ally-verdant,ポッド・バウンサー,hybrid,莢ばね・跳躍,莢口散弾 / 莢ばね突進 / 五莢飛散,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,verdant-cistern,ally-verdant,シスターン・リーフ,hybrid,浮葉・流体推進,弁口短射 / 水面反転 / 水路一斉排流,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,verdant-pruner,ally-verdant,エスパリエ,hybrid,四脚・剪定腕,枝刃払い / 剪定挟み / 支柱外し,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,verdant-spore,ally-verdant,スポア・リフター,hybrid,散布傘・上昇気流,傘下短射 / 急降下絞り / 六葉胞子雨,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,verdant-rhizome,ally-verdant,ライゾーム・リレー,hybrid,根節送り・地表匍匐,節端弾 / 伸根牽引 / 四節連突,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,verdant-lily,ally-verdant,リリー・ポンツーン,hybrid,浮葉三枚・水面旋回,浮葉短射 / 立葉水盾 / 三葉水散し,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,verdant-awn,ally-verdant,オーン・スプリンガー,hybrid,弾性芒・反動跳躍,芒先突き / 反発跳越 / 交互芒連打,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,verdant-palisade,ally-verdant,ルート・パリセード,hybrid,根杭・交互固定,根杭短射 / 交互根盾 / 杭列隆起,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,verdant-calyx,ally-verdant,カリクス・セントリー,hybrid,花殻・蹴り出し,殻縁弾 / 花殻閉止 / 五殻連開,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,verdant-graftwing,ally-verdant,グラフトウィング,hybrid,接ぎ枝翼・短距離滑空,枝端双射 / 片枝巻き込み / 接ぎ枝曲射,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,verdant-avenue,ally-verdant,アヴェニュー・グローヴ,hybrid,三樹列・連結歩行,枝列順射 / 編み枝防風壁 / 三樹連結・根冠包囲,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,verdant-mangrove,ally-verdant,タイド・マングローブ,hybrid,気根・水底歩行,気根端射 / 根渡し牽引 / 六根せり上がり,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,verdant-umbrella,ally-verdant,アンブレラ・オーチャード,hybrid,四脚・放射傘枝,枝先順射 / 重ね葉防壁 / 三段展葉・冠下の嵐,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,prism-heliograph,ally-prism,ヘリオグラフ,machine,反射翼飛行,翼端パルス / 反射角急転 / 日照一点収束,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,prism-collimator,ally-prism,コリメーター,machine,旋回鏡筒・単輪,平行短射 / 斜行測線 / 軸線全開,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,prism-diopter,ally-prism,ディオプター,machine,鏡筒旋回・浮上,絞り短射 / 視野走査 / 逆相焦点,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,prism-dome,ally-prism,アペックス・ドーム,machine,多鏡筒・架台歩行,三筒順射 / 天頂扇掃 / 焦点合成・全鏡迎撃,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,prism-sextant,ally-prism,セクスタント,machine,測距脚・二点固定,測距パルス / 二点拘束線 / 角距離収束,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,prism-periscope,ally-prism,ペリスコープ,machine,伸縮鏡筒・低床走行,筒端短射 / 折れ線測光 / 高低切替照射,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,prism-lamella,ally-prism,ラメラ・グライド,machine,羽根板・光圧滑走,羽根端射 / 羽根列遮光 / 五枚光条,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,prism-stereo,ally-prism,ステレオ・トレース,machine,双眼連結・側方移動,双眼短射 / 基線引き直し / 左右像重畳,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,prism-diffuser,ally-prism,ディフューザー,machine,展開傘・緩降下,拡散板短射 / 傘面防光 / 四面散光,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,prism-scanline,ally-prism,スキャンライン,machine,光学そり・横滑り,走査端パルス / 走査帯引き戻し / 全面ラスタ掃射,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,prism-trombone,ally-prism,トロンボーン・レンズ,machine,伸縮鏡筒・軸方向滑走,内筒短射 / 伸長踏込み / 遠近焦点切替,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,prism-pentamirror,ally-prism,ペンタミラー,machine,五面回転・浮遊,面別順射 / 回転遮光 / 五面反射列,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,prism-cantilever,ally-prism,カンチレバー・アイ,machine,二支点歩行・片持ち光学腕,腕端短射 / 反射点引き戻し / 二軸屈折射,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,prism-interferometer,ally-prism,インターフェロメーター,machine,二腕差動・同相移動,二腕差動射 / 位相反転 / 干渉縞圧縮,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,prism-mirrorwalk,ally-prism,ミラー・コリドー,machine,三脚・鏡列移設,三鏡順送 / 反射壁組立 / 回廊三折射,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,prism-polaris,ally-prism,ポラリス・ペタル,machine,偏光桁・浮遊,偏光短射 / 偏光遮蔽 / 三偏光交差,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,prism-caustic,ally-prism,コースティック・アレイ,machine,六鏡浮遊・分離架台,六基浮鏡射 / 焦点退避 / 曲面合成・焦線奔流,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,prism-periscope-arch,ally-prism,ペリスコープ・アーチ,machine,屈曲光学腕・交互歩行,腕鏡短射 / 折り鏡遮蔽 / 両腕折返し,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,prism-focal-ring,ally-prism,フォーカル・コロナ,machine,三群鏡・分離浮遊,三鏡順射 / 焦点分離退避 / 三群・焦点合流,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,hybrid-tendon,hybrid,テンドン,hybrid,弾性跳躍,踵返し / 屈腱跳襲 / 弾性核破裂,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,hybrid-plume,hybrid,プルーム,hybrid,膜翼滑空,圧嚢短射 / 反転滑空 / 双膜放圧,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,hybrid-clamp,hybrid,ラチェット・クロウ,hybrid,多関節・拘束,外鉤打ち / 体節牽引 / 二重鉤・断層締め,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,hybrid-graft,hybrid,グラフト・シタデル,hybrid,四脚・胸郭展開,肋環パルス / 胸郭挟撃 / 拍動炉・広域放圧,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,hybrid-myomer,hybrid,マイオマー・ランナー,hybrid,逆関節・人工筋走行,膝先打ち / 腱反発踏込 / 連続逆関節蹴り,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,hybrid-septum,hybrid,セプタム,hybrid,収縮隔膜・匍匐,隔膜パルス / 短節締め / 三隔膜圧搾,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,hybrid-alar,hybrid,アラー・ベクター,hybrid,二対翼・羽ばたき飛行,翼軸短射 / 前翼反転 / 四翼放圧,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,hybrid-capsule,hybrid,パルス・カプセル,hybrid,関節車輪・脈動懸架,側弁短射 / 脈動急停止 / 全弁開放波,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,hybrid-spiracle,hybrid,スパイラクル・スレッド,hybrid,分節・側面牽引,気門連射 / 湾曲牽引 / 六節締上げ,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,hybrid-cilia,hybrid,シリア・スケーター,hybrid,繊毛列・側方滑走,繊毛パルス / 横流れ退避 / 八列排流波,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,hybrid-cartilage,hybrid,カーティリッジ・フレーム,hybrid,軟骨枠・四脚,枠端押し / 軟骨防壁 / 荷重反発撃,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,hybrid-ligament,hybrid,リガメント・ギャフ,hybrid,二足・伸縮腱索,腕端短打 / 腱索引寄せ / 反動二段打ち,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,hybrid-sternum,hybrid,スターナム,hybrid,逆関節・胸板展開,胸板打ち / 閉鎖胸盾 / 筋束反転撃,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,hybrid-mantid,hybrid,マンティス・アーム,hybrid,多脚・腱駆動鉤,前鉤短打 / 腱索引き寄せ / 双鉤交差刈り,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,hybrid-ventricle,hybrid,ヴェントリクル,hybrid,三拍ポンプ・反動浮遊,脈圧短射 / 逆流退避 / 三拍切替波,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,hybrid-ossuary,hybrid,オッサリウム・ウォード,hybrid,分節脊柱・六脚,背弁順射 / 六脚固定・隔膜盾 / 連節肋圧崩し,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,hybrid-tarsus,hybrid,ターサス・キャリア,hybrid,六脚・可変腱索,前脚短打 / 腱索引き戻し / 六脚反動突き,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,hybrid-diaphragm,hybrid,ダイアフラム・ハルク,hybrid,三連隔膜・反動浮上,隔膜順射 / 背膜圧力盾 / 三拍・全膜放圧,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,wildlife-driftbell,wildlife,漂鐘クラゲ,organic,気嚢浮遊・噴気,触腕刺し / 気嚢反跳 / 風穴一斉排気,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,wildlife-landwhale,wildlife,渡り背の陸鯨,organic,胸ひれ歩行・体節駆動,胸ひれ打ち / 尾節の横薙ぎ / 腹節奔流,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,wildlife-sandworm,wildlife,砂紐イモリ,organic,波状匍匐・潜砂,顎先短打 / 潜砂引込み / 砂柱せり上げ,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,wildlife-tidemaw,wildlife,潮口エイ,organic,水膜遊泳・反転,潮膜短打 / 逆潮返し / 胸びれ潮圧,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,wildlife-ridge,wildlife,稜甲ムカデ,organic,多脚・尾巻き,大顎払い / 尾巻き拘束 / 連節打ち,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,wildlife-saltback,wildlife,塩棚オオトカゲ,organic,四肢・尾の支点移動,爪先払い / 尾掛け引き / 塩棚崩し,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,wildlife-bell-snail,wildlife,鐘殻マイマイ,organic,吸着腹足・振り子殻,触角鞭 / 吸着引き寄せ / 鐘殻振り下ろし,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,ally-mule,human-ally,フェリーミュール,machine,車輪・伸縮脚,誘導短射 / 橋脚スキップ / 連結曳航,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,ally-courier,human-ally,スカイクーリエ,machine,傾転ローター・空中停止,双翼短射 / 傾転横跳び / 救援路掃射,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,ally-lifeline,human-ally,ライフライン,machine,分割台車・架橋,橋端援護射 / 起立防壁 / 橋床転倒撃,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,ally-liftjack,human-ally,リフトジャック,machine,四脚・昇降台,台端短射 / 昇降台防壁 / 四脚押上げ,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,ally-floatline,human-ally,フロートライン,machine,浮き舟・傾転推進,船縁援護射 / 同軸曳航 / 両舷制動波,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,ally-archprobe,human-ally,アーチプローブ,machine,片軸転動・測距腕,測距短射 / アーチ跳越 / 橋桁探査列,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,ally-kitfox,human-ally,キットフォックス,machine,四輪・連結車体,工具台短射 / 車体折返し / 連結脇抜け,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,ally-cablekite,human-ally,ケーブルカイト,machine,索支持・滑空,索端援護弾 / 張索引寄せ / 対岸二線射,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,ally-basket,human-ally,バスケット・ホイスト,machine,浮揚艇・救難かご,艇首援護射 / かご索引寄せ / 巻胴交差射,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,ally-rubble,human-ally,ラブル・ステップ,machine,四脚・踏板交替,踏板短打 / 踏板防御 / 四脚押し分け,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,ally-sling,human-ally,スリング・ランナー,machine,連節車・傾動吊り枠,車端短射 / 吊り枠すり抜け / 両軸傾動撃,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,ally-breakwater,human-ally,ブレイクウォーター,machine,独立輪・防壁展開,壁間援護射 / 二枚防壁 / 堤防押し出し,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,ally-span,human-ally,スパン・ランナー,machine,伸縮橋脚・三段架橋,橋端援護射 / 橋脚先行 / 三段跳ね橋,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,ally-pulley,human-ally,ハーバー・プーリー,machine,巻胴・旋回曳航,曳航線短射 / 二索引き戻し / 巻胴交差締め,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,ally-airbridge,human-ally,エアブリッジ・アーク,machine,四基傾転・搬送台分離,四基援護射 / 分離台防壁 / 空路展開・全翼掃射,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,ally-quayside,human-ally,キーサイド・レスキュー,machine,交互接地・双吊り腕,吊り腕援護射 / 救難索引き寄せ / 双腕救出反動撃,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+試験場専用,,ally-harbor,human-ally,ハーバー・アセンブラー,machine,三連浮台・桟橋展開,浮台順射 / 防波桟橋 / 三連展開・水路掃射,試験場,,未計数（描画関数内）,未登録,未登録,簡易描画,要改善
+Codex,iron-talusrigger,,enemy-iron,タルス・リガー,machine,車輪巡航、脚を開く段差越え、支持脚を固定して回収腕を展開,回収・障害物処理,Codex,design/redesign/roster/sprites/iron-talusrigger.png,静止画,配置 45,専用機体として未登録,既存専用作画,保護
+Codex,orbit-mantascout,,ally-orbit,マンタ・スカウト,machine,脚を畳んで離陸、翼を開いて高速巡航、翼を立てて制動後に着地,空中測量・前方偵察,Codex,design/redesign/roster/sprites/orbit-mantascout.png,静止画,配置 50,専用機体として未登録,既存専用作画,保護
+Codex,prism-arcindex,,ally-prism,アーク・インデックス,machine,結晶片の位相をずらす浮遊移動、測定前の収束、妨害を受けた際の分散と復帰,観測・信号中継,Codex,design/redesign/roster/sprites/prism-arcindex.png,静止画,未配置,専用機体として未登録,既存専用作画,保護
+Codex,wildlife-stoneshovel,,wildlife,イワスキ,organic,前脚を踏ん張って頭部を下げる砂掘り、甲殻を傾けて仲間を守る姿勢,乾燥地の群れを先導する掘削生物,Codex,design/redesign/roster/sprites/wildlife-stoneshovel.png,静止画,配置 16,専用機体として未登録,既存専用作画,保護
+Codex,wildlife-reedstrider,,wildlife,アシバネ,organic,踵を沈めてから跳ぶ、尾で姿勢を戻す、着地の一拍だけ背を下げる,湿地の高速遊撃生物,Codex,design/redesign/roster/sprites/wildlife-reedstrider.png,静止画,配置 9,専用機体として未登録,既存専用作画,保護
+Codex,wildlife-ribbonray,,wildlife,アカヒラ,organic,翼膜の波を前から後へ伝える滑空、片翼をすぼめて横滑り、谷へ急降下,渓谷の気流を渡る飛行生物,Codex,design/redesign/roster/sprites/wildlife-ribbonray.png,静止画,配置 72,専用機体として未登録,既存専用作画,保護
+Codex,iron-foundryark,,enemy-iron,ファウンドリー・アーク,machine,履帯の左右差で旋回、砲撃姿勢で車体を沈め、停車後に甲板の作業台をせり出す,地上工廠を兼ねる移動要塞,Codex,design/redesign/roster/sprites/iron-foundryark.png,静止画,配置 45,専用機体として未登録,既存専用作画,保護
+Codex,crystal-veilcathedral,,enemy-crystal,ヴェイル・カテドラル,machine,短い歩幅で晶塔の揺れを抑える、停車時に脚を広げ結晶壁を展開,結晶群の避難輸送・拠点防衛,Codex,design/redesign/roster/sprites/crystal-veilcathedral.png,静止画,配置 74,専用機体として未登録,既存専用作画,保護
+Codex,abyss-gyrobastion,,enemy-abyss,ジャイロ・バスティオン,machine,両端の鼓輪で進む、斜面で耐圧胴を水平に保ち、着底時に外環で機体を支える,深層圏の移動圧力拠点,Codex,design/redesign/roster/sprites/abyss-gyrobastion.png,静止画,配置 40,専用機体として未登録,既存専用作画,保護
+Codex,hybrid-spinecourier,,hybrid,スパイン・クーリエ,hybrid,通常時は有機脚で歩く、荷重が増すと外付け支柱が追従、停車時に胴を下げ荷を降ろす,不整地の医療荷役・補給,Codex,design/redesign/roster/sprites/hybrid-spinecourier.png,静止画,配置 58,専用機体として未登録,既存専用作画,保護
+Codex,abyss-tidemantle,,enemy-abyss,タイド・マントル,machine,浮袋の収縮で深度を変え、機械環を反らして旋回、後端の軟膜を波打たせる,圧力勾配の監視・水中迎撃,Codex,design/redesign/roster/sprites/abyss-tidemantle.png,静止画,配置 40,専用機体として未登録,既存専用作画,保護
+Codex,swarm-gyromantis,,enemy-swarm,ジャイロ・マンティス,machine,逆関節で跳躍後に翅を展開、胸の環で姿勢を揃え、着地と同時に前肢を開く,分断された群れの伝令・近距離防衛,Codex,design/redesign/roster/sprites/swarm-gyromantis.png,静止画,配置 20,専用機体として未登録,既存専用作画,保護
+Codex,iron-anvilwarden,,enemy-iron,アンヴィル・ウォーデン,machine,防盾を伏せて接近、脚を上げて予告、片脚ずつ打ち下ろした後に振動で姿勢を崩す,工廠外郭の封鎖機,Codex,design/redesign/roster/sprites/iron-anvilwarden.png,静止画,配置 45,専用機体として未登録,既存専用作画,保護
+Codex,swarm-scarletarbiter,,enemy-swarm,スカーレット・アービター,machine,低く歩く、感覚器を広げる間だけ群れに指令を送り、畳んでから突進,群れの通信中継と迎撃,Codex,design/redesign/roster/sprites/swarm-scarletarbiter.png,静止画,配置 20,専用機体として未登録,既存専用作画,保護
+Codex,null-deadletter,,enemy-null,デッドレター,machine,支持脚を展開して転送を予告、装甲環をずらして回避、転送失敗後は支柱が開いて露出,旧中央の記録保管庫を守る重型機,Codex,design/redesign/roster/sprites/null-deadletter.png,静止画,配置 70,専用機体として未登録,既存専用作画,保護
+Codex,human-reedrunner,,human-enemy,リード・ランナー,machine,マストを倒して高速走行、停止後にマストを伸ばして観測、路面の高低に合わせ車輪が上下,救難路の先行偵察,Codex,design/redesign/roster/sprites/human-reedrunner.png,静止画,"配置 8,64",専用機体として未登録,既存専用作画,保護
+Codex,null-parallax,,enemy-null,パララックス,machine,偏心した安定翼を開いて側方移動、中央の空間を透過させたまま反転、観測時に静止,分散回線の空中中継,Codex,design/redesign/roster/sprites/null-parallax.png,静止画,配置 42,専用機体として未登録,既存専用作画,保護
+Codex,verdant-rootgrip,,ally-verdant,ルートグリップ,hybrid,二脚を交互に掛け替えて登る、片方を固定して作業腕を展開、下降時に胴を地面へ寄せる,高所の苗床点検・修理,Codex,design/redesign/roster/sprites/verdant-rootgrip.png,静止画,未配置,専用機体として未登録,既存専用作画,保護
+Codex,human-milegate,,human-enemy,マイルゲート,machine,連結部を曲げて段差を越える、停車して前車を切り離し搬入口を開く,街道上の移動検問・救護,Codex,design/redesign/roster/sprites/human-milegate.png,静止画,配置 8,専用機体として未登録,既存専用作画,保護
+Codex,swarm-nestcaravan,,enemy-swarm,ネスト・キャラバン,machine,左右で脚の着地をずらして移動、外殻を閉じて輸送槽を保護、背の扇を開いて通信,群体の幼生輸送・防衛,Codex,design/redesign/roster/sprites/swarm-nestcaravan.png,静止画,配置 13,専用機体として未登録,既存専用作画,保護
+Codex,null-silentbridge,,enemy-null,サイレント・ブリッジ,machine,二つの浮上艇が独立して地表を追従、停留時に梁を伸ばし中継器を展開,途絶した回線をつなぐ移動中継拠点,Codex,design/redesign/roster/sprites/null-silentbridge.png,静止画,配置 42,専用機体として未登録,既存専用作画,保護
+Codex,swarm-wingchoir,,enemy-swarm,ウィング・クワイア,machine,羽ばたきを止めた短い滑空の直後に急降下、腹部を跳ね上げて制動し再浮上,大ボス・空中で群れを指揮する集合個体,Codex,design/redesign/roster/sprites/swarm-wingchoir.png,静止画,配置 55,専用機体として未登録,既存専用作画,保護
+Codex,abyss-pressurebell,,enemy-abyss,プレッシャー・ベル,machine,傘が縮む動きで前進、圧力嚢が順に膨らむ予兆から波を放ち、その後に腕を引き戻す,大ボス・深層の圧力境界を渡る巨大生物,Codex,design/redesign/roster/sprites/abyss-pressurebell.png,静止画,配置 65,専用機体として未登録,既存専用作画,保護
+Codex,crystal-tripillar,,enemy-crystal,トライピラー,machine,前側の脚を固定して晶柱を順に傾ける、照射の反動を後ろ脚で受けて向きを変える,大ボス・晶洞の地表を守る多脚個体,Codex,design/redesign/roster/sprites/crystal-tripillar.png,静止画,配置 60,専用機体として未登録,既存専用作画,保護
+Codex,wildlife-duneplow,,wildlife,デューン・プラウ,organic,前脚で掘って頭から潜り、砂の盛り上がりで移動を予告し、地上へ戻って尾を広げて制動,中ボス・砂丘の縄張りを守る掘削生物,Codex,design/redesign/roster/sprites/wildlife-duneplow.png,静止画,配置 86,専用機体として未登録,既存専用作画,保護
+Codex,hybrid-spanstalker,,hybrid,スパン・ストーカー,hybrid,脚を縮めて被弾面を小さくし、左右の伸長量を変えて段差を越える。体重が移ってから首を伸ばす,中ボス・断崖を越える伸縮脚の巡察個体,Codex,design/redesign/roster/sprites/hybrid-spanstalker.png,静止画,配置 58,専用機体として未登録,既存専用作画,保護
+Codex,null-shardledger,,enemy-null,シャード・レジャー,machine,装甲片を寄せて防御、順に離して照射方向を示す、照射後は片側に開口が残る,中ボス・外部記録の回収機,Codex,design/redesign/roster/sprites/null-shardledger.png,静止画,配置 35,専用機体として未登録,既存専用作画,保護
+Codex,wildlife-cliffpad,,wildlife,クリフパッド,organic,斜面に沿って胴を伏せる、吸着趾を順に外して横へ移る、尾を巻いて向きを変える,断崖を伝う夜行性の原生生物,Codex,design/redesign/roster/sprites/wildlife-cliffpad.png,静止画,配置 23,専用機体として未登録,既存専用作画,保護
+Codex,wildlife-marshstilt,,wildlife,マーシュ・スティルト,organic,水面を触角で探る、脚を交互に抜いて歩く、危険時に胴を沈めて脚を畳む,浅瀬を移動する水辺の節足生物,Codex,design/redesign/roster/sprites/wildlife-marshstilt.png,静止画,配置 44,専用機体として未登録,既存専用作画,保護
+Codex,wildlife-wheelcoil,,wildlife,ホイールコイル,organic,地面を押して巻き込み、体の節ごと回転して移動、減速時は頭を先に出して体を開く,礫地を転がって渡る装甲生物,Codex,design/redesign/roster/sprites/wildlife-wheelcoil.png,静止画,配置 86,専用機体として未登録,既存専用作画,保護
+Codex,hybrid-burrowtender,,hybrid,バロウ・テンダー,hybrid,腹で滑りつつ前肢で地盤を調べる、頭を下げて土を押す、後ろの節を曲げて方向転換,崩落坑道の掘削・救助,Codex,design/redesign/roster/sprites/hybrid-burrowtender.png,静止画,配置 51,専用機体として未登録,既存専用作画,保護
+Codex,verdant-canopyhinge,,ally-verdant,キャノピー・ヒンジ,hybrid,片腕を支点に胴を持ち上げ、反対の鉤を掛け直す。停止時に共生根が足場を補助する,樹冠付近の採取・保全,Codex,design/redesign/roster/sprites/verdant-canopyhinge.png,静止画,配置 23,専用機体として未登録,既存専用作画,保護
+Codex,abyss-coilwisp,,enemy-abyss,コイル・ウィスプ,machine,外周の安定翼を別々に傾けて旋回、触手を流れに合わせ、浮力を切り替えて急降下,浅層から深層へ観測器を運ぶ偵察生物,Codex,design/redesign/roster/sprites/abyss-coilwisp.png,静止画,配置 61,専用機体として未登録,既存専用作画,保護
+Codex,human-switchspan,,human-ally,スイッチスパン,machine,運搬中は甲板を畳み、停止後に支脚を出して左右の梁を揃えて伸ばす,地上班の渡橋支援,Codex,design/redesign/roster/sprites/human-switchspan.png,静止画,未配置,専用機体として未登録,既存専用作画,保護
+Codex,crystal-plumbtriad,,enemy-crystal,プラム・トライアド,machine,三脚で荷重を移し、測定時はレンズを上下させる。斜面では片脚だけ伸ばす,断層と地表圧の測量,Codex,design/redesign/roster/sprites/crystal-plumbtriad.png,静止画,配置 46,専用機体として未登録,既存専用作画,保護
+Codex,orbit-hoistkite,,ally-orbit,ホイスト・カイト,machine,推進筒を傾けて前進、停留時に下の架台を下ろし、荷が揺れた方向と逆に姿勢を戻す,小口貨物の揚陸,Codex,design/redesign/roster/sprites/orbit-hoistkite.png,静止画,未配置,専用機体として未登録,既存専用作画,保護
+Codex,abyss-skateguard,,enemy-abyss,スケート・ガード,machine,そりを伏せて外套の波で横移動、向きを変える際に片側の膜を畳む,中ボス・浅海の圧力管路防衛,Codex,design/redesign/roster/sprites/abyss-skateguard.png,静止画,配置 5,専用機体として未登録,既存専用作画,保護
+Codex,crystal-crescentkeeper,,enemy-crystal,クレセント・キーパー,machine,前脚を踏ん張り半月板を傾けて防御。板を戻してから首を持ち上げる,中ボス・坑道の外縁防衛,Codex,design/redesign/roster/sprites/crystal-crescentkeeper.png,静止画,配置 25,専用機体として未登録,既存専用作画,保護
+Codex,human-wheelbailiff,,human-enemy,ホイール・ベイリフ,machine,単輪を切り返し短距離を加速、把持腕を伸ばす前に補助脚を出して反動を受ける,中ボス・装甲輸送の隊列護衛,Codex,design/redesign/roster/sprites/human-wheelbailiff.png,静止画,配置 15,専用機体として未登録,既存専用作画,保護
+Codex,orbit-lifeline,,ally-orbit,ライフライン,machine,連結角を変えて低空で地形に沿い、停泊時に後部を下げて格納庫への通路を開く,降下拠点からの大規模退避輸送,Codex,design/redesign/roster/sprites/orbit-lifeline.png,静止画,未配置,専用機体として未登録,既存専用作画,保護
+Codex,verdant-seedvault,,ally-verdant,シードヴォルト,hybrid,対角の二脚で地面を押し、苗床の振動を抑える。停泊後は床の支柱を地面へ下ろす,複数の生息圏を巡る苗床と診療拠点,Codex,design/redesign/roster/sprites/verdant-seedvault.png,静止画,未配置,専用機体として未登録,既存専用作画,保護
+Codex,prism-glassharbor,,ally-prism,グラス・ハーバー,machine,左右の浮体を別々に傾けて旋回。受け入れ時は浮体を広げ、中央に受け渡し床を展開する,観測記録の保管と現地班の受け入れ,Codex,design/redesign/roster/sprites/prism-glassharbor.png,静止画,配置 31,専用機体として未登録,既存専用作画,保護
+Codex,iron-kilncolossus,,enemy-iron,キルン・コロッサス,machine,炉体が沈んでから回転胴を傾ける。作動中は側脚で踏ん張り、停止時に排熱板が開く,大ボス・旧製鋼区画を封鎖する大型工廠機,Codex,design/redesign/roster/sprites/iron-kilncolossus.png,静止画,配置 80,専用機体として未登録,既存専用作画,保護
+Codex,human-meridianring,,human-enemy,メリディアン・リング,machine,制動してから内環が回り始める。環を傾けて構え、試験動作後は補助駆動へ切り替えて後退,大ボス・地上重力試験の移動実験機,Codex,design/redesign/roster/sprites/human-meridianring.png,静止画,配置 50,専用機体として未登録,既存専用作画,保護
+Codex,hybrid-bonecage,,hybrid,ボーン・ケージ,hybrid,脚ごとに高さを変えて地面をまたぐ。胴を下げ、器官の周りに外側の支持材を閉じて守る,大ボス・旧培養区の外殻守備体,Codex,design/redesign/roster/sprites/hybrid-bonecage.png,静止画,配置 57,専用機体として未登録,既存専用作画,保護
+Codex,wildlife-dunekeel,,wildlife,デューンキール,organic,後足を左右交互に大きく開き、胴を砂の上で滑らせる。停止時に腹を砂へ沈める,砂地を横切る原生生物,Codex,design/redesign/roster/sprites/wildlife-dunekeel.png,静止画,配置 86,専用機体として未登録,既存専用作画,保護
+Codex,wildlife-reedpouch,,wildlife,リードパウチ,organic,着地後に喉の気嚢を膨らませる。水が深い時は脚を畳み短い跳躍で渡る,浅瀬の水位に合わせて呼び鳴く生物,Codex,design/redesign/roster/sprites/wildlife-reedpouch.png,静止画,配置 44,専用機体として未登録,既存専用作画,保護
+Codex,wildlife-echoweaver,,wildlife,エコーウィーバー,organic,体の波を頭側から伝えて滑る。ひだを狭めて低い裂け目を抜け、耳を左右別に動かす,洞窟の反響をたどる細身の生物,Codex,design/redesign/roster/sprites/wildlife-echoweaver.png,静止画,配置 37,専用機体として未登録,既存専用作画,保護
+Codex,hybrid-seamserpent,,hybrid,シーム・サーペント,hybrid,蛇行に沿って背の支持節が追従し、支点をずらしながら曲がるときに腹びれを開く,空間の狭い坑道の救助・保線,Codex,design/redesign/roster/sprites/hybrid-seamserpent.png,静止画,配置 58,専用機体として未登録,既存専用作画,保護
+Codex,hybrid-archesporter,,hybrid,アーチ・ポーター,hybrid,脚を一本ずつ上げながら荷台を水平に保つ。停留時は脚を折って荷台を下げる,長い脚で浅い水路をまたぐ荷役,Codex,design/redesign/roster/sprites/hybrid-archesporter.png,静止画,配置 51,専用機体として未登録,既存専用作画,保護
+Codex,abyss-ambernettle,,enemy-abyss,アンバー・ネトル,machine,ひれを前後に波打たせて移動し、小さい補助翼を別々に傾けて流れに逆らう,濁水での観測を続ける漂泳生物,Codex,design/redesign/roster/sprites/abyss-ambernettle.png,静止画,配置 61,専用機体として未登録,既存専用作画,保護
+Codex,human-snowrelay,,human-ally,スノー・リレー,machine,前部のスキーを傾けて斜面を渡り、停止して探照灯を展開する,雪原での偵察と帰路の誘導,Codex,design/redesign/roster/sprites/human-snowrelay.png,静止画,未配置,専用機体として未登録,既存専用作画,保護
+Codex,iron-hingebulwark,,enemy-iron,ヒンジ・ブルワーク,machine,盾を伏せて走行、停止から盾を起こし、傾けた盾の下を味方が通る,地上の輸送列を防護する装甲車,Codex,design/redesign/roster/sprites/iron-hingebulwark.png,静止画,配置 17,専用機体として未登録,既存専用作画,保護
+Codex,orbit-needleescort,,ally-orbit,ニードル・エスコート,machine,旋回で翼を傾け、減速時に推進環の向きを変えて機首を戻す,輸送艇に随伴する高速機,Codex,design/redesign/roster/sprites/orbit-needleescort.png,静止画,未配置,専用機体として未登録,既存専用作画,保護
+Codex,verdant-clampthicket,,ally-verdant,クランプ・シケット,hybrid,歩行時は殻を上げ、停止して根を地面に広げる。根を収めてから脚を掛け替える,中ボス・樹冠下の通行管理,Codex,design/redesign/roster/sprites/verdant-clampthicket.png,静止画,配置 30,専用機体として未登録,既存専用作画,保護
+Codex,orbit-ringcordon,,ally-orbit,リング・コードン,machine,輪を傾けて浮上方向を切り替え、通路に横を向けて盾を広げる,中ボス・航路を遮断する哨戒機,Codex,design/redesign/roster/sprites/orbit-ringcordon.png,静止画,配置 50,専用機体として未登録,既存専用作画,保護
+Codex,prism-forksentinel,,ally-prism,フォーク・センチネル,machine,核と台座の間隔を変えて車高を制御し、上の二股部品を別々に回して姿勢を保つ,中ボス・照合施設の防衛機,Codex,design/redesign/roster/sprites/prism-forksentinel.png,静止画,配置 31,専用機体として未登録,既存専用作画,保護
+Codex,hybrid-siltpiston,,hybrid,シルト・ピストン,hybrid,水かきを広げて接地。脚を曲げて跳躍を予告し、着地で空気ばねが縮む,泥地の短距離搬送,Codex,design/redesign/roster/sprites/hybrid-siltpiston.png,静止画,配置 51,専用機体として未登録,既存専用作画,保護
+Codex,swarm-liftmason,,enemy-swarm,リフト・メイソン,machine,長脚で足場を探しながら荷を水平保持。着地後に背の吊り腕を回して荷を下ろす,段差をまたぐ巣材の搬送,Codex,design/redesign/roster/sprites/swarm-liftmason.png,静止画,配置 13,専用機体として未登録,既存専用作画,保護
+Codex,abyss-tailshunt,,enemy-abyss,テール・シャント,machine,首の環を固定して胴だけ蛇行させる。広い水路に出ると尾びれを開き急加速,狭い深層水路の先行観測,Codex,design/redesign/roster/sprites/abyss-tailshunt.png,静止画,配置 61,専用機体として未登録,既存専用作画,保護
+Codex,iron-scissorspan,,enemy-iron,シザー・スパン,machine,走行中は梁を低く畳む。停車後に地面へ支持材を下ろし、昇降梁を段階的にせり出す,工廠の部材を運び、段差に橋を架ける移動要塞,Codex,design/redesign/roster/sprites/iron-scissorspan.png,静止画,配置 17,専用機体として未登録,既存専用作画,保護
+Codex,crystal-ribcarrier,,enemy-crystal,リブ・キャリア,machine,脚の歩幅を別々に変えて車体を保ち、停止時は空洞側面の桟橋を下ろす,坑道の地上班を運ぶ移動避難拠点,Codex,design/redesign/roster/sprites/crystal-ribcarrier.png,静止画,配置 81,専用機体として未登録,既存専用作画,保護
+Codex,human-duneferry,,human-enemy,デューン・フェリー,machine,車輪を上下させながら砂地を渡る。乗降時は胴を地面近くへ沈める,砂地を横断する地上輸送要塞,Codex,design/redesign/roster/sprites/human-duneferry.png,静止画,配置 64,専用機体として未登録,既存専用作画,保護
+物語ボス,story-boss:charon,,human-enemy,CHARON,machine,専用移動,専用ビーム,専用8コマ,story/boss/charon.png,画像フレーム（関節なし）,物語の専用配置,専用 RGB565,既存専用作画,保護

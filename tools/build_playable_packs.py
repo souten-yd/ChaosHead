@@ -3,7 +3,7 @@ No device is flashed. Factory images are excluded to avoid overwriting NVS.
 dist/ is not committed: tools/publish_release.py uploads these files to the GitHub Release `dev`.
 """
 from pathlib import Path
-import hashlib,json,zipfile
+import hashlib,json,subprocess,sys,zipfile
 ROOT=Path(__file__).resolve().parents[1];dist=ROOT/'dist';dist.mkdir(exist_ok=True)
 # GitHub Release の添付は 1 ファイル 2 GiB まで。余裕を見て 1.9 GB で止める
 MAX_ASSET=1_900_000_000
@@ -21,10 +21,15 @@ web += [ROOT/'story/cg_manifest.json',ROOT/'story/cg_refs.json']
 web += list((ROOT/'story/cg/added').glob('*.png')) + [p for p in (ROOT/'story/cg_added.json',ROOT/'story/cg_assign.json') if p.exists()]
 web += [ROOT/'story/navigation'/name for name in ('index.html','ui.js','galaxy.json','manifest.json','transit.json')]
 web += list((ROOT/'story/navigation/sprites').glob('*.png'))
+lab = ROOT/'design/faction-mechanics'
+web += [ROOT/'preview/poses.html', lab/'index.html', *lab.glob('*.js')]
+sd=ROOT/'.runtime/sd'
+# Stage-based FactionArt is shipped with the story RGB565 files. Refresh and
+# validate it before zipping, even when the indexed runtime SD tree already exists.
+subprocess.run([sys.executable,str(ROOT/'story/install_sd.py'),str(sd)],check=True)
 with zipfile.ZipFile(dist/'chaoshead-browser-game.zip','w',zipfile.ZIP_DEFLATED) as z:
  for p in sorted(web):z.write(p,p.relative_to(ROOT))
  z.writestr('PLAY.txt','Extract this archive and open game/index.html. Keep the folders together. The game runs offline. The browser bundle includes the default (v2) OGG audio; the old v1 music is not in this archive; CoreS3 WAV/RGB assets are in the separate SD pack.\n')
-sd=ROOT/'.runtime/sd'
 with zipfile.ZipFile(dist/'chaoshead-cores3-sd.zip','w',zipfile.ZIP_DEFLATED) as z:
  for p in sorted(sd.rglob('*')):
   if p.is_file():z.write(p,p.relative_to(sd))
@@ -43,7 +48,6 @@ for name in ('chaoshead-browser-game.zip','chaoshead-cores3-sd.zip'):
 
 # A review/development art pack retains actual source art and only produced states.
 # Files git ignores (e.g. the full screenshot set tools/verify_story_campaign.cjs leaves in story/evidence/campaign) stay out of the pack.
-import subprocess
 def ignored(paths):
  r=subprocess.run(['git','check-ignore','--stdin'],cwd=ROOT,input='\n'.join(str(p.relative_to(ROOT)) for p in paths),capture_output=True,text=True)
  return {ROOT/line for line in r.stdout.splitlines()}

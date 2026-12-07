@@ -208,7 +208,8 @@ window.LabVisible=new Set(['stage','gallery','baseStage','baseCompare','baseGall
  const seen=new IntersectionObserver(items=>{for(const item of items){if(item.target===dom.blStage){stageVisible=item.isIntersecting;continue}const key=map.get(item.target.id);if(item.isIntersecting)window.LabVisible.add(key);else window.LabVisible.delete(key)}});
  for(const id of map.keys())seen.observe(document.getElementById(id));seen.observe(dom.blStage)}
 
-function start(){
+async function start(){
+ await B.drawFactionRig.ready;
  const count=kind=>entries.filter(e=>e.kind===kind).length;
  chips(dom.blFactions,[['all','全勢力'],...[...factionNames].map(([key,name])=>[key,name])],v=>{factionFilter=v});
  chips(dom.blKinds,Object.entries(KIND_LABEL).map(([key,label])=>[key,key==='all'?label:`${label} ${count(key)}`]),v=>{kindFilter=v});

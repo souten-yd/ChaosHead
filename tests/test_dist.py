@@ -11,7 +11,8 @@ def sha(b): return hashlib.sha256(b).hexdigest()
 class DistConsistency(unittest.TestCase):
     def test_browser_zip_matches_repository(self):
         with zipfile.ZipFile(DIST / 'chaoshead-browser-game.zip') as z:
-            for name in ('game/index.html', 'game/core.wasm'):
+            for name in ('game/index.html', 'game/core.wasm', 'preview/index.html', 'preview/poses.html',
+                         'design/faction-mechanics/index.html', 'design/faction-mechanics/abyss-parts.generated.js'):
                 self.assertEqual(sha(z.read(name)), sha((ROOT / name).read_bytes()), f'{name} in the ZIP is stale: run tools/build_playable_packs.py')
     def test_sd_zip_manifest_matches_catalog(self):
         crc = json.loads((ROOT / 'runtime/catalog.json').read_text())['catalogCrc']
@@ -50,6 +51,16 @@ class StoryDistConsistency(unittest.TestCase):
         self.assertEqual(sha(payload), manifest['sha256'])
         self.assertEqual(len(payload), manifest['frames'] * manifest['width'] * manifest['height'] * 2)
         self.assertEqual(payload, (rig / manifest['path']).read_bytes())
+
+    def test_faction_sd_sprites_match_variant_manifest(self):
+        folder = ROOT / 'design/faction-mechanics/cores3'
+        records = json.loads((folder / 'manifest.json').read_text())['records']
+        with zipfile.ZipFile(DIST / 'chaoshead-cores3-sd.zip') as sd:
+            for record in records:
+                name = record['path']
+                payload = sd.read('ChaosHead/story/variants/' + name)
+                self.assertEqual(len(payload), 282240, name)
+                self.assertEqual(sha(payload), record['sha256'], name)
 
     def test_expansion_pack_matches_only_registered_exports(self):
         prefix = 'story/expansion/'
