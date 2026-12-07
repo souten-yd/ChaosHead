@@ -43,5 +43,14 @@
     "role": "三機分隊・狭路の開通",
     "silhouette": "幅広の支持機、細身の切削機、左右に曲がる三日月形の中継機",
     "motionPlan": "ずれた間隔で飛び、攻撃前に寄せ、迎撃時は上下へ離れて再合流する"
+  },
+  {
+    "id": "verdant-rootlantern",
+    "name": "ルートランタン",
+    "category": "hybrid",
+    "faction": "ally-verdant",
+    "role": "発光種子の運搬・根脚による防衛",
+    "silhouette": "琥珀色の種殻を抱く低い胴、葉状装甲、三本の根脚",
+    "motionPlan": "根脚を順に踏み替え、葉状装甲を開いて種殻を露出する"
   }
 ]

@@ -1,0 +1,111 @@
+{
+  "unit": "verdant-rootlantern",
+  "source": "../../sprites/verdant-rootlantern.png",
+  "sourceSha256": "085a60152247625d251c80d0dd6036f272ed9a40144ac132aa8990fef950b9fb",
+  "drawOrder": [
+    "hind_root",
+    "middle_root",
+    "fore_root",
+    "chassis",
+    "middle_leaf",
+    "forward_leaf"
+  ],
+  "parts": {
+    "hind_root": {
+      "path": "hind_root.png",
+      "origin": [
+        8,
+        94
+      ],
+      "pivot": [
+        46,
+        6
+      ],
+      "size": [
+        58,
+        61
+      ],
+      "sha256": "700088c1a036265784c728369d6ff3b665eb9a8258fd67ea4f9839a8e11557aa"
+    },
+    "middle_root": {
+      "path": "middle_root.png",
+      "origin": [
+        83,
+        94
+      ],
+      "pivot": [
+        35,
+        6
+      ],
+      "size": [
+        60,
+        61
+      ],
+      "sha256": "2ae5c4b4367f07039d1d6e293c778aa069e295600995d2cec859b8576060b1da"
+    },
+    "fore_root": {
+      "path": "fore_root.png",
+      "origin": [
+        165,
+        96
+      ],
+      "pivot": [
+        14,
+        3
+      ],
+      "size": [
+        58,
+        59
+      ],
+      "sha256": "416edff6617027ba81fccfcfef8920da174fb706f833908cd73453e8e20bb105"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        13,
+        33
+      ],
+      "pivot": [
+        115,
+        121
+      ],
+      "size": [
+        227,
+        84
+      ],
+      "sha256": "99e6e2ccacb5e3b5dbf7cdbba42acaae8816f80193ec80c8cdb91d7be9de9019"
+    },
+    "middle_leaf": {
+      "path": "middle_leaf.png",
+      "origin": [
+        130,
+        24
+      ],
+      "pivot": [
+        10,
+        27
+      ],
+      "size": [
+        47,
+        36
+      ],
+      "sha256": "3799d4b2de7bf9a71d5cd8b2a7eacb77af7d9daa25408cf88ece508918defec4"
+    },
+    "forward_leaf": {
+      "path": "forward_leaf.png",
+      "origin": [
+        169,
+        24
+      ],
+      "pivot": [
+        13,
+        30
+      ],
+      "size": [
+        79,
+        39
+      ],
+      "sha256": "722a09d38aa34e9bfc2dc3c64389d9cbb59e1ff54635e5b00958bde264fcbb15"
+    }
+  }
+}

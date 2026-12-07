@@ -52,3 +52,7 @@ visual, and the preview shows separate reverse-thrust and finisher poses.
 Deadletter uses `enemy-null-04` in the existing Null roster. It opens both
 signal shutters on the catalog Special attack. The preview also shows
 the inverse shutter motion of its Finisher pose.
+
+Root Lantern uses `ally-verdant-00`. The illustrated rig has three
+independent root legs and two leaf shutters. Its stock beam, Special and
+Finisher selections use distinct poses.

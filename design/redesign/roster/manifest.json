@@ -5,7 +5,7 @@
     "machines": 6,
     "wildlife": 4,
     "fortress": 3,
-    "hybrid": 4,
+    "hybrid": 5,
     "midboss": 2,
     "boss": 1
   },
@@ -427,6 +427,27 @@
         0,
         2172,
         724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "verdant-rootlantern",
+      "name": "ルートランタン",
+      "category": "hybrid",
+      "faction": "ally-verdant",
+      "role": "発光種子の運搬・根脚による防衛",
+      "silhouette": "琥珀色の種殻を抱く低い胴、葉状装甲、三本の根脚",
+      "motionPlan": "根脚を順に踏み替え、葉状装甲を開いて種殻を露出する",
+      "path": "sprites/verdant-rootlantern.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "085a60152247625d251c80d0dd6036f272ed9a40144ac132aa8990fef950b9fb",
+      "source": "source/verdant-rootlantern.png",
+      "sourceRect": [
+        0,
+        0,
+        1470,
+        1070
       ],
       "status": "static-prototype"
     }

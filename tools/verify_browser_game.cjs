@@ -22,7 +22,7 @@ const illustratedPoses=await page.evaluate(async()=>{
  await Promise.all([...illustratedRigs.values()].map(rig=>rig.ready));
  return [...illustratedRigs.keys()].map(key=>[key,[0,1,2,3,4].map(state=>{
   ctx.clearRect(0,0,300,150);
-  const rendered=drawIllustratedRig(ctx,{key},{side:key.startsWith('ally-')?0:1,state,attack:key==='ally-orbit-00'?0:3},120,130,.48,1,550,75);
+  const rendered=drawIllustratedRig(ctx,{key},{side:key.startsWith('ally-')?0:1,state,attack:illustratedRigs.get(key).stock??3},120,130,.48,1,550,75);
   let checksum=0;
   for(const value of ctx.getImageData(72,65,96,69).data)checksum=(checksum*31+value)>>>0;
   return rendered?checksum:0;

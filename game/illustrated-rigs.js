@@ -1,6 +1,7 @@
 // Catalog IDs stay stable across saves and both versions of the battle engine.
 const illustratedRigs = new Map([
-  ['ally-orbit-00', {ready:periapsisReady, draw:drawPeriapsis, size:.30, stock:0, alternate:{4:'special',6:'finisher'}}],
+  ['ally-orbit-00', {ready:periapsisReady, draw:drawPeriapsis, size:.30, beamColor:'#95e9f4', stock:0, alternate:{4:'special',6:'finisher'}}],
+  ['ally-verdant-00', {ready:rootlanternReady, draw:drawRootlantern, size:.27, beamColor:'#ffca73', stock:0, alternate:{4:'special',6:'finisher'}}],
   ['hybrid-38', {ready:annelidReady, draw:drawAnnelid, size:.27, stock:3}],
   ['enemy-swarm-02', {ready:shearstitchReady, draw:drawShearstitch, size:.28, altitude:7, alternate:{4:'special',6:'finisher'}}],
   ['enemy-iron-03', {ready:talusReady, draw:drawTalus, size:.27, alternate:{4:'special',6:'finisher'}}],
@@ -47,8 +48,8 @@ function drawIllustratedRig(ctx,unit,fighter,x,ground,phase,scale,time,targetX) 
     R.ring(ctx,center,ground-18,3+travel*8,'#9fbfff',1.4);
     ctx.restore();
   }
-  if(unit.key==='ally-orbit-00'&&fighter.state===2&&Number.isFinite(targetX)&&phase>.49&&phase<.74&&fighter.attack!==4){
-    R.glowLine(ctx,x+116*size,ground-23*size,targetX,ground-21,'#95e9f4',alternate?4:2);
+  if(rig.beamColor&&fighter.state===2&&Number.isFinite(targetX)&&phase>.49&&phase<.74&&fighter.attack!==4){
+    R.glowLine(ctx,x+116*size,ground-23*size,targetX,ground-21,rig.beamColor,alternate?4:2);
   }
   return true;
 }
