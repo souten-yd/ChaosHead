@@ -153,3 +153,8 @@ Hinge Bulwark articulates the stage 17 story skin on `enemy-iron-10`.
 The linkage follows the blast shield as it tilts for a shot or braces
 against impact. The finisher swings the shield forward while the tracks
 and chassis counter the recoil.
+
+Shard Ledger articulates the stage 35 boss placement on `enemy-null-15`.
+Three plates drift independently around the core. They open for the
+beam, gather during the special and separate before closing again in
+the finisher. The combat simulation still uses the original boss slot.
