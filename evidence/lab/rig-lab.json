@@ -12,14 +12,14 @@
   "rigMotions": 1415,
   "placedLooks": 45,
   "paths": {
-    "core": 1902,
     "rig": 2184,
-    "arc": 6,
     "lab": 505,
-    "codex": 242
+    "codex": 242,
+    "arc": 6,
+    "core": 1902
   },
   "liveThumbnails": 30,
   "mobileFits": true,
   "browserErrors": [],
-  "bytes": 4677992
+  "bytes": 4678278
 }
