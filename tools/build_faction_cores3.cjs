@@ -35,9 +35,11 @@ function crc32(bytes){
    canvas.width=width; canvas.height=height;
    const ctx=canvas.getContext('2d',{willReadFrequently:true});
    const poses=clips.flatMap(([state,count,fps])=>Array.from({length:count},(_,i)=>({state,phase:i/count,time:1000*i/fps})));
-   return sources.filter(({key})=>illustratedRigs.has(key)).map(({key,attack,side})=>({key,alternates:Object.keys(illustratedRigs.get(key).alternate||{}).map(Number),
-    frames:[...poses,...Object.keys(illustratedRigs.get(key).alternate||{}).flatMap(alt=>
-      poses.filter(pose=>pose.state===2).map(pose=>({...pose,attack:Number(alt)})))].map(pose=>{
+   return sources.filter(({key})=>illustratedRigs.has(key)).map(({key,attack,side})=>{
+    const alternates=Object.keys(illustratedRigs.get(key).alternate||{}).map(Number).filter(alt=>alt!==attack);
+    const attackPoses=poses.filter(pose=>pose.state===2);
+    return {key,alternates,frames:[...poses,...alternates.flatMap(alt=>
+      attackPoses.map(pose=>({...pose,attack:alt})))].map(pose=>{
     const {state,phase,time}=pose;
     ctx.clearRect(0,0,width,height);
     if(!drawIllustratedRig(ctx,{key},{state,side,attack:pose.attack??attack},width/2,height-4,phase,.85,time))throw new Error('Missing campaign rig: '+key);
@@ -52,7 +54,8 @@ function crc32(bytes){
      pixels.push(color&255,color>>8);
     }
     return btoa(String.fromCharCode(...pixels));
-   })}));
+    })};
+   });
   },{width,height,clips,sources});
  }finally{await browser.close();}
  const out=path.join(root,'design/redesign/roster/cores3');

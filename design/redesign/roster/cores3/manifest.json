@@ -112,6 +112,20 @@
       "bytes": 411264,
       "sha256": "ee4a91a4829abb38afb94e0d030b826e6353253a99800ad3e5ebcca3c0cc2763",
       "crc32": 360271953
+    },
+    {
+      "id": 2820,
+      "alternates": [
+        6
+      ],
+      "path": "illustrated-enemy-null-04.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 43,
+      "bytes": 346752,
+      "sha256": "959048f8391f24ea37fbe7a0acc947c917391e20885dc4553174c7fb18f0f684",
+      "crc32": 1366655062
     }
   ]
 }

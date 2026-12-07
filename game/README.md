@@ -48,3 +48,7 @@ encounter uses the catalog ram attack.
 Tide Mantle uses `enemy-abyss-05`. Its membrane undulates independently of
 the pressure hoops. The browser campaign beam has a pressure-wave
 visual, and the preview shows separate reverse-thrust and finisher poses.
+
+Deadletter uses `enemy-null-04` in the existing Null roster. It opens both
+signal shutters on the catalog Special attack. The preview also shows
+the inverse shutter motion of its Finisher pose.

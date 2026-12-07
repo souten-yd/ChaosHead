@@ -1,0 +1,94 @@
+{
+  "unit": "null-deadletter",
+  "source": "../../sprites/null-deadletter.png",
+  "sourceSha256": "766d73cbfebcd27890756b29fa9d5457ad56b71b40c2a94ef62e0607889a2ae6",
+  "drawOrder": [
+    "left_legs",
+    "right_legs",
+    "left_shutter",
+    "right_shutter",
+    "chassis"
+  ],
+  "parts": {
+    "left_legs": {
+      "path": "left_legs.png",
+      "origin": [
+        50,
+        114
+      ],
+      "pivot": [
+        50,
+        10
+      ],
+      "size": [
+        73,
+        41
+      ],
+      "sha256": "b45e8c4f85e8190b5761c07ca43d47c3754718c6880ae3eba39f9a712bc94862"
+    },
+    "right_legs": {
+      "path": "right_legs.png",
+      "origin": [
+        134,
+        114
+      ],
+      "pivot": [
+        20,
+        10
+      ],
+      "size": [
+        72,
+        41
+      ],
+      "sha256": "ddb33588355011e71094792fa2ffd3998b5e3a1d785c12c8c21e406488185364"
+    },
+    "left_shutter": {
+      "path": "left_shutter.png",
+      "origin": [
+        83,
+        13
+      ],
+      "pivot": [
+        31,
+        77
+      ],
+      "size": [
+        40,
+        102
+      ],
+      "sha256": "efde001dbdfb0a4c16b49da66a67a62d526d0d6342f64cd93e1a65c84a527935"
+    },
+    "right_shutter": {
+      "path": "right_shutter.png",
+      "origin": [
+        133,
+        13
+      ],
+      "pivot": [
+        8,
+        77
+      ],
+      "size": [
+        41,
+        102
+      ],
+      "sha256": "15641d7c7d187d791fe36ab7f573d76a7bf260b75d6a7c5d39beac5ce2fd93e3"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        82,
+        3
+      ],
+      "pivot": [
+        46,
+        151
+      ],
+      "size": [
+        93,
+        142
+      ],
+      "sha256": "0bd3fa0e92c725d8c8920e1422b7eed11988d132f7c579f4a92a9a89a6e31054"
+    }
+  }
+}
