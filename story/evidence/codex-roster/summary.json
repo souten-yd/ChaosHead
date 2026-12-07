@@ -1,0 +1,572 @@
+{
+ "5": {
+  "boss": "abyss-skateguard",
+  "result": {
+   "boss": {
+    "x": 1050.7760009765625,
+    "index": 410
+   },
+   "seen": [],
+   "want": [],
+   "front": null,
+   "done": 0,
+   "time": 18816
+  },
+  "drawn": {
+   "stage": 5,
+   "hasBase": false,
+   "images": 27
+  }
+ },
+ "8": {
+  "base": "human-milegate",
+  "skins": {
+   "enemy-24": "human-reedrunner"
+  },
+  "result": {
+   "boss": null,
+   "seen": [
+    124
+   ],
+   "want": [
+    124
+   ],
+   "front": 1051.6080322265625,
+   "done": 0,
+   "time": 9536
+  },
+  "drawn": {
+   "stage": 8,
+   "hasBase": true,
+   "images": 2
+  }
+ },
+ "13": {
+  "base": "swarm-nestcaravan",
+  "skins": {
+   "enemy-swarm-07": "swarm-liftmason"
+  },
+  "result": {
+   "boss": null,
+   "seen": [
+    447
+   ],
+   "want": [
+    447
+   ],
+   "front": 1051.6080322265625,
+   "done": 0,
+   "time": 5568
+  },
+  "drawn": {
+   "stage": 13,
+   "hasBase": true,
+   "images": 4
+  }
+ },
+ "15": {
+  "boss": "human-wheelbailiff",
+  "result": {
+   "boss": {
+    "x": 1051.6080322265625,
+    "index": 128
+   },
+   "seen": [],
+   "want": [],
+   "front": null,
+   "done": 0,
+   "time": 17664
+  },
+  "drawn": {
+   "stage": 15,
+   "hasBase": false,
+   "images": 28
+  }
+ },
+ "17": {
+  "base": "iron-scissorspan",
+  "skins": {
+   "enemy-iron-10": "iron-hingebulwark"
+  },
+  "result": {
+   "boss": null,
+   "seen": [
+    360
+   ],
+   "want": [
+    360
+   ],
+   "front": 1051.35205078125,
+   "done": 0,
+   "time": 2880
+  },
+  "drawn": {
+   "stage": 17,
+   "hasBase": true,
+   "images": 6
+  }
+ },
+ "23": {
+  "skins": {
+   "wildlife-26": "wildlife-cliffpad",
+   "wildlife-27": "verdant-canopyhinge"
+  },
+  "result": {
+   "boss": null,
+   "seen": [
+    227,
+    226
+   ],
+   "want": [
+    226,
+    227
+   ],
+   "front": 1051.6080322265625,
+   "done": 0,
+   "time": 27968
+  },
+  "drawn": {
+   "stage": 23,
+   "hasBase": false,
+   "images": 7
+  }
+ },
+ "25": {
+  "boss": "crystal-crescentkeeper",
+  "result": {
+   "boss": {
+    "x": 1055,
+    "index": 391
+   },
+   "seen": [],
+   "want": [],
+   "front": null,
+   "done": 0,
+   "time": 23744
+  },
+  "drawn": {
+   "stage": 25,
+   "hasBase": false,
+   "images": 29
+  }
+ },
+ "30": {
+  "boss": "verdant-clampthicket",
+  "result": {
+   "boss": {
+    "x": 1051.864013671875,
+    "index": 221
+   },
+   "seen": [],
+   "want": [],
+   "front": null,
+   "done": 0,
+   "time": 23168
+  },
+  "drawn": {
+   "stage": 30,
+   "hasBase": false,
+   "images": 30
+  }
+ },
+ "31": {
+  "base": "prism-glassharbor",
+  "skins": {
+   "enemy-iron-21": "prism-forksentinel"
+  },
+  "result": {
+   "boss": null,
+   "seen": [
+    371
+   ],
+   "want": [
+    371
+   ],
+   "front": 1051.5439453125,
+   "done": 0,
+   "time": 6848
+  },
+  "drawn": {
+   "stage": 31,
+   "hasBase": true,
+   "images": 9
+  }
+ },
+ "35": {
+  "boss": "null-shardledger",
+  "result": {
+   "boss": {
+    "x": 1055,
+    "index": 485
+   },
+   "seen": [],
+   "want": [],
+   "front": null,
+   "done": 0,
+   "time": 23936
+  },
+  "drawn": {
+   "stage": 35,
+   "hasBase": false,
+   "images": 31
+  }
+ },
+ "37": {
+  "skins": {
+   "wildlife-22": "wildlife-echoweaver"
+  },
+  "result": {
+   "boss": null,
+   "seen": [
+    222
+   ],
+   "want": [
+    222
+   ],
+   "front": 1051.864013671875,
+   "done": 0,
+   "time": 11520
+  },
+  "drawn": {
+   "stage": 37,
+   "hasBase": false,
+   "images": 10
+  }
+ },
+ "42": {
+  "base": "null-silentbridge",
+  "skins": {
+   "enemy-null-18": "null-parallax"
+  },
+  "result": {
+   "boss": null,
+   "seen": [
+    488
+   ],
+   "want": [
+    488
+   ],
+   "front": 1051.35205078125,
+   "done": 0,
+   "time": 2240
+  },
+  "drawn": {
+   "stage": 42,
+   "hasBase": true,
+   "images": 12
+  }
+ },
+ "44": {
+  "skins": {
+   "wildlife-28": "wildlife-reedpouch",
+   "wildlife-32": "wildlife-marshstilt"
+  },
+  "result": {
+   "boss": null,
+   "seen": [
+    232,
+    228
+   ],
+   "want": [
+    228,
+    232
+   ],
+   "front": 1051.2879638671875,
+   "done": 0,
+   "time": 27776
+  },
+  "drawn": {
+   "stage": 44,
+   "hasBase": false,
+   "images": 13
+  }
+ },
+ "46": {
+  "skins": {
+   "enemy-crystal-14": "crystal-plumbtriad"
+  },
+  "result": {
+   "boss": null,
+   "seen": [
+    394
+   ],
+   "want": [
+    394
+   ],
+   "front": 1051.1600341796875,
+   "done": 0,
+   "time": 6144
+  },
+  "drawn": {
+   "stage": 46,
+   "hasBase": false,
+   "images": 14
+  }
+ },
+ "50": {
+  "boss": "human-meridianring",
+  "skins": {
+   "enemy-59": "orbit-ringcordon"
+  },
+  "result": {
+   "boss": {
+    "x": 1055,
+    "index": 146
+   },
+   "seen": [
+    159
+   ],
+   "want": [
+    159
+   ],
+   "front": 857.2960205078125,
+   "done": 0,
+   "time": 26368
+  },
+  "drawn": {
+   "stage": 50,
+   "hasBase": false,
+   "images": 32
+  }
+ },
+ "51": {
+  "skins": {
+   "wildlife-29": "hybrid-archesporter",
+   "wildlife-32": "hybrid-siltpiston",
+   "wildlife-23": "hybrid-burrowtender"
+  },
+  "result": {
+   "boss": null,
+   "seen": [
+    232,
+    223,
+    229
+   ],
+   "want": [
+    223,
+    229,
+    232
+   ],
+   "front": 1050.968017578125,
+   "done": 0,
+   "time": 14848
+  },
+  "drawn": {
+   "stage": 51,
+   "hasBase": false,
+   "images": 17
+  }
+ },
+ "55": {
+  "boss": "swarm-wingchoir",
+  "result": {
+   "boss": {
+    "x": 1055,
+    "index": 463
+   },
+   "seen": [],
+   "want": [],
+   "front": null,
+   "done": 0,
+   "time": 69696
+  },
+  "drawn": {
+   "stage": 55,
+   "hasBase": false,
+   "images": 33
+  }
+ },
+ "57": {
+  "base": "hybrid-bonecage",
+  "result": {
+   "boss": null,
+   "seen": [],
+   "want": [],
+   "front": null,
+   "done": 0,
+   "time": 768
+  },
+  "drawn": {
+   "stage": 57,
+   "hasBase": true,
+   "images": 18
+  }
+ },
+ "58": {
+  "skins": {
+   "wildlife-24": "hybrid-seamserpent",
+   "wildlife-38": "hybrid-spanstalker"
+  },
+  "result": {
+   "boss": null,
+   "seen": [
+    224,
+    238
+   ],
+   "want": [
+    224,
+    238
+   ],
+   "front": 1051.2879638671875,
+   "done": 0,
+   "time": 47168
+  },
+  "drawn": {
+   "stage": 58,
+   "hasBase": false,
+   "images": 20
+  }
+ },
+ "60": {
+  "boss": "crystal-tripillar",
+  "result": {
+   "boss": {
+    "x": 1055,
+    "index": 405
+   },
+   "seen": [],
+   "want": [],
+   "front": null,
+   "done": 0,
+   "time": 42752
+  },
+  "drawn": {
+   "stage": 60,
+   "hasBase": false,
+   "images": 34
+  }
+ },
+ "61": {
+  "skins": {
+   "enemy-abyss-17": "abyss-coilwisp",
+   "enemy-abyss-19": "abyss-ambernettle",
+   "enemy-abyss-27": "abyss-tailshunt"
+  },
+  "result": {
+   "boss": null,
+   "seen": [
+    437,
+    429,
+    427
+   ],
+   "want": [
+    427,
+    429,
+    437
+   ],
+   "front": 1050.904052734375,
+   "done": 0,
+   "time": 44928
+  },
+  "drawn": {
+   "stage": 61,
+   "hasBase": false,
+   "images": 22
+  }
+ },
+ "64": {
+  "base": "human-duneferry",
+  "skins": {
+   "enemy-47": "human-reedrunner"
+  },
+  "result": {
+   "boss": null,
+   "seen": [
+    147
+   ],
+   "want": [
+    147
+   ],
+   "front": 1052.1199951171875,
+   "done": 0,
+   "time": 33280
+  },
+  "drawn": {
+   "stage": 64,
+   "hasBase": true,
+   "images": 23
+  }
+ },
+ "65": {
+  "boss": "abyss-pressurebell",
+  "result": {
+   "boss": {
+    "x": 1055,
+    "index": 240
+   },
+   "seen": [],
+   "want": [],
+   "front": null,
+   "done": 0,
+   "time": 33536
+  },
+  "drawn": {
+   "stage": 65,
+   "hasBase": false,
+   "images": 35
+  }
+ },
+ "80": {
+  "boss": "iron-kilncolossus",
+  "result": {
+   "boss": {
+    "x": 1055,
+    "index": 379
+   },
+   "seen": [],
+   "want": [],
+   "front": null,
+   "done": 0,
+   "time": 40896
+  },
+  "drawn": {
+   "stage": 80,
+   "hasBase": false,
+   "images": 36
+  }
+ },
+ "81": {
+  "base": "crystal-ribcarrier",
+  "result": {
+   "boss": null,
+   "seen": [],
+   "want": [],
+   "front": null,
+   "done": 0,
+   "time": 768
+  },
+  "drawn": {
+   "stage": 81,
+   "hasBase": true,
+   "images": 24
+  }
+ },
+ "86": {
+  "skins": {
+   "wildlife-46": "wildlife-dunekeel",
+   "wildlife-47": "wildlife-wheelcoil",
+   "wildlife-48": "wildlife-duneplow"
+  },
+  "result": {
+   "boss": null,
+   "seen": [
+    246,
+    247,
+    248
+   ],
+   "want": [
+    246,
+    247,
+    248
+   ],
+   "front": 1050.968017578125,
+   "done": 0,
+   "time": 68736
+  },
+  "drawn": {
+   "stage": 86,
+   "hasBase": false,
+   "images": 26
+  }
+ }
+}

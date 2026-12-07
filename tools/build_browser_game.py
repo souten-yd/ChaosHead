@@ -9,6 +9,9 @@ catalog=json.loads((root/'runtime/catalog.json').read_text());data['stages']=cat
 import unit_stats
 rank=unit_stats.rank_in_role(data['units'])
 for u in data['units']:u['stats']=unit_stats.stats(u,rank,catalog['factions'],u['locomotion'])
+# Codex's roster paintings placed on some stages (look only; story/roster_placement.json, tools/codex_roster.py).
+import codex_roster
+data['codexRoster']=codex_roster.build(root)
 sys.path.insert(0,str(root/'story'))
 import release
 # Which chapters the game plays with story (story/release.py derives it from chapterNN.json).

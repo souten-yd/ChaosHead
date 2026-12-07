@@ -3,11 +3,6 @@
 namespace chaos { namespace story {
 struct AudioCue {uint16_t scene; int16_t track; const char* effect;};
 inline constexpr AudioCue audioCues[]={
-{18,7,nullptr},
-{162,10,nullptr},
-{235,28,nullptr},
-{316,19,nullptr},
-{432,32,nullptr},
 {539,47,nullptr},
 {675,58,nullptr},
 {796,4,nullptr},

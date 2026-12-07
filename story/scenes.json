@@ -12961,6 +12961,7 @@
         "expression": "neutral",
         "pose": "normal",
         "cg": "cg/added/205.png",
+        "bgm": "enemy-abyss/assault",
         "position": "left"
       },
       {
@@ -16136,6 +16137,7 @@
         "expression": "neutral",
         "pose": "normal",
         "cg": "cg/added/205.png",
+        "bgm": "enemy-null/boss",
         "position": "left"
       },
       {
@@ -19196,6 +19198,7 @@
         "text": "カロンの偽の答え……街の本物の答えに、押し返されている。ヘッドが、偽の方を聞いていない。",
         "expression": "neutral",
         "pose": "normal",
+        "bgm": "human-ally/awakening",
         "position": "left"
       },
       {
@@ -19298,6 +19301,7 @@
         "expression": "neutral",
         "pose": "normal",
         "cg": "cg/005.png",
+        "bgm": "human-ally/frontier",
         "position": "left"
       },
       {
@@ -19468,6 +19472,8 @@
         "text": "こちら残存周波数七、灰の傭兵団。通信士のミラ・フェインです。聞こえている人のために、今日もはじめから話します。",
         "pose": "comms",
         "cg": "cg/000.png",
+        "bgm": "human-ally/frontier",
+        "sfx": "base_engine",
         "position": "left"
       },
       {
@@ -19587,6 +19593,8 @@
         "speaker": "f0_6",
         "text": "《アステリア、網を離れます。……航法標識、ゼロ。重力の道しるべが、全部、消えました》",
         "cg": "cg/027.png",
+        "bgm": "ally-verdant/frontier",
+        "sfx": "base_engine",
         "position": "left"
       },
       {
@@ -19656,6 +19664,8 @@
         "speaker": "f5_10",
         "text": "窓の外、星が後ろへ流れてく……！　根の母に話したら、きっと一年は根が揺れます。",
         "cg": "cg/027.png",
+        "bgm": "ally-prism/frontier",
+        "sfx": "base_engine",
         "position": "left"
       },
       {
@@ -19701,6 +19711,8 @@
         "text": "晶洞の外縁守備官、ウルグだ。結晶の写しは、光晶と晶洞の両方の名で預けた。……これは警告ではない。返事が欲しい話だ。……また来るか。",
         "pose": "comms",
         "cg": "cg/027.png",
+        "bgm": "ally-orbit/frontier",
+        "sfx": "base_engine",
         "position": "left"
       },
       {
@@ -19750,6 +19762,8 @@
         "speaker": "f4_4",
         "text": "酸素計を見る癖が抜けない。……この船の空気、タダなんだって？　怖いくらいだ。",
         "cg": "cg/035.png",
+        "bgm": "hybrid/frontier",
+        "sfx": "base_engine",
         "position": "left"
       },
       {
@@ -19799,6 +19813,8 @@
         "speaker": "f6_10",
         "text": "……兄弟の書き置き、まだ持ってる。『取り返してくる。今度は、先に言った』。",
         "cg": "cg/035.png",
+        "bgm": "enemy-abyss/frontier",
+        "sfx": "base_engine",
         "position": "left"
       },
       {
@@ -19843,6 +19859,8 @@
         "speaker": "f9_6",
         "text": "浮上したら、空を見ると決めていた。……これが、空？　黒い。星が、多い。",
         "cg": "cg/035.png",
+        "bgm": "enemy-swarm/frontier",
+        "sfx": "base_engine",
         "position": "left"
       },
       {
@@ -19887,6 +19905,8 @@
         "speaker": "f10_10",
         "text": "……私、一人で、船に、乗ってる。……さみしいは、これか。",
         "cg": "cg/044.png",
+        "bgm": "enemy-null/frontier",
+        "sfx": "base_engine",
         "position": "left"
       },
       {
@@ -19936,6 +19956,8 @@
         "speaker": "f11_5",
         "text": "ヌル５です。受信できた部分から、読み上げます。……ヘッドは、私たちが地球へ向かうのを、聞いています。",
         "cg": "cg/046.png",
+        "bgm": "human-ally/frontier",
+        "sfx": "base_engine",
         "position": "left"
       },
       {
