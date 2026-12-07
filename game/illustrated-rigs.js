@@ -1,5 +1,6 @@
 // Catalog IDs stay stable across saves and both versions of the battle engine.
 const illustratedRigs = new Map([
+  ['enemy-46@50', {ready:meridianRingReady, draw:drawMeridianRing, size:.23, altitude:6, stock:0, alternate:{4:'special',6:'finisher'}, placement:'human-meridianring'}],
   ['enemy-iron-29@80', {ready:kilnColossusReady, draw:drawKilnColossus, size:.24, altitude:6, stock:4, alternate:{6:'finisher'}, placement:'iron-kilncolossus'}],
   ['wildlife-46', {ready:duneKeelReady, draw:drawDuneKeel, size:.24, altitude:5, stock:5, alternate:{6:'finisher'}, placement:'wildlife-dunekeel'}],
   ['wildlife-48', {ready:dunePlowReady, draw:drawDunePlow, size:.24, altitude:5, stock:5, alternate:{6:'finisher'}, placement:'wildlife-duneplow'}],

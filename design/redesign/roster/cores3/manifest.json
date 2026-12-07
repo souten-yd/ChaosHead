@@ -43,6 +43,22 @@
       "crc32": 382934444
     },
     {
+      "id": 302,
+      "stage": 50,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-enemy-46-stage-50.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "d86620db68f15d7e6f1edf189a2fc7e7d472cc63d04bf36a7045276295f7b94f",
+      "crc32": 2908462703
+    },
+    {
       "id": 518,
       "alternates": [
         6

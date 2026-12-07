@@ -1,0 +1,77 @@
+{
+  "unit": "human-meridianring",
+  "source": "../../sprites/human-meridianring.png",
+  "sourceSha256": "498e52b809823d37677d236c514bec36df122734fb49f1a519d6134b4895aaff",
+  "drawOrder": [
+    "treads",
+    "chassis",
+    "ring",
+    "rotor"
+  ],
+  "parts": {
+    "treads": {
+      "path": "treads.png",
+      "origin": [
+        42,
+        123
+      ],
+      "pivot": [
+        86,
+        18
+      ],
+      "size": [
+        172,
+        32
+      ],
+      "sha256": "1d1865869804bc31dc942e5b7a4203a0bef18daceea43b2f61dea619a76af988"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        54,
+        8
+      ],
+      "pivot": [
+        74,
+        146
+      ],
+      "size": [
+        159,
+        118
+      ],
+      "sha256": "937f677616878b42b8955932f12fab8461dd765f93578312a8b1ddb4bc6a397c"
+    },
+    "ring": {
+      "path": "ring.png",
+      "origin": [
+        66,
+        3
+      ],
+      "pivot": [
+        60,
+        121
+      ],
+      "size": [
+        123,
+        133
+      ],
+      "sha256": "b4302e7959e4f10c0638e154bfa2f0eeb8b003a63b61ea817810e85533a0b434"
+    },
+    "rotor": {
+      "path": "rotor.png",
+      "origin": [
+        99,
+        19
+      ],
+      "pivot": [
+        34,
+        48
+      ],
+      "size": [
+        76,
+        97
+      ],
+      "sha256": "884bd51efada70fac84031373fa4b7fa5dc67b2a95d0383df3a6aade254fb7f4"
+    }
+  }
+}

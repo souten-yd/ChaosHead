@@ -178,3 +178,8 @@ It walks on alternating crawler legs and raises its mill wheel before
 driving it down. The same catalog key still uses Anvil Warden in stages
 87 and 94 and for regular enemies. CoreS3 preloads the stage variant
 within the existing illustrated cache budget.
+
+Meridian Ring is the stage 50 boss variant of `enemy-46`. The inner
+rotor spins inside a separately tilting ring, and the crawler base
+braces as the ring snaps forward on the finisher. Regular units with
+the same key continue to use their standard art.
