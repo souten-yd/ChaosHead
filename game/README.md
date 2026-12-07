@@ -158,3 +158,8 @@ Shard Ledger articulates the stage 35 boss placement on `enemy-null-15`.
 Three plates drift independently around the core. They open for the
 beam, gather during the special and separate before closing again in
 the finisher. The combat simulation still uses the original boss slot.
+
+Wheelcoil articulates the stage 86 story skin on `wildlife-47`. Its
+shell rolls through a continuous cycle, then the head and tail hinge
+away from the shell seam during the attack. The finisher pulls back
+and releases into a forward surge.
