@@ -174,6 +174,20 @@
       "crc32": 2075358848
     },
     {
+      "id": 1284,
+      "alternates": [
+        6
+      ],
+      "path": "illustrated-ally-verdant-04.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 43,
+      "bytes": 346752,
+      "sha256": "7d95cf7203451709c3e2fdcbb97e8b338d741546543c2852b36344c5e1e489b9",
+      "crc32": 3019403152
+    },
+    {
       "id": 1574,
       "alternates": [],
       "path": "illustrated-hybrid-38.rgb",

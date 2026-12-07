@@ -144,3 +144,7 @@ Fork Sentinel uses allied Prism slot `ally-prism-05`. The floating
 core rises separately from its plinth, while the forks rotate around
 their own pivots. Beam aiming, the special focus and the finisher
 discharge use separate poses.
+
+Clamp Thicket uses allied Verdant slot `ally-verdant-04`. Its roots
+alternate during movement and brace as the canopy opens. The finisher
+first opens the two leaves and then snaps them shut during the lunge.
