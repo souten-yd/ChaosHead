@@ -62,12 +62,12 @@ function fighterOf(spec,target){return {state:spec.state,attack:spec.attack,side
 function paint(g,spec,x,target,phase,fx){
  const unit=spec.unit,fighter=fighterOf(spec,target),scale=spec.boss?1.25:1,type=ATTACKS[spec.attack]||unit.primary;
  B.setStage(spec.stage||0);
- const codex=B.codexLook(fighter);
+ const codex=B.codexLook(fighter,unit);
  if(codex){B.drawCodexUnit(g,fighter,x,codex,unit,fx,phase,type);return 'codex'}
  if(B.drawIllustratedRig(g,unit,fighter,x,GROUND,phase,scale,fx,target))return 'rig';
  if(B.drawArcIndex(g,unit,fighter,x,phase,scale,fx))return 'arc';
  drawCore(g,unit,fighter,x,phase,scale,type);return 'core'}
-function expectedPath(spec){if(placement(spec.stage,spec.index,spec.boss))return 'codex';if(rigTable.has(spec.unit.key))return 'rig';
+function expectedPath(spec){const rig=rigTable.get(spec.unit.key),st=CODEX.stages[spec.stage];const id=spec.boss?st?.boss:st?.skins?.[spec.index];if(placement(spec.stage,spec.index,spec.boss)&&rig?.placement!==id)return 'codex';if(rig)return 'rig';
  if(spec.unit.key==='ally-prism-00'&&spec.attack===0)return 'arc';return 'core'}
 
 /* ---- 選択と動き ---- */

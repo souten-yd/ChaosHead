@@ -118,3 +118,9 @@ remain available.
 Skate Guard uses `enemy-abyss-18` in the stage 40 boss slot. The two
 mantle flaps undulate with a phase offset. The ram lowers the sled
 runner, while the boss finisher pulls back and surges forward.
+
+Wheel Bailiff articulates the stage 15 boss `enemy-28` using the
+same painting as its story placement. The support leg braces the
+single-wheel chassis and the claw follows the shoulder as the arm
+reaches in the finisher. The story painting remains the browser
+fallback while the articulated layers load.

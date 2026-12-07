@@ -28,6 +28,21 @@
       "crc32": 3164063972
     },
     {
+      "id": 284,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-enemy-28.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "2c7325d9a7e51905cd349e2eab745a85974ea5a4c7f23d5bc64df4ba2931e8c3",
+      "crc32": 382934444
+    },
+    {
       "id": 518,
       "alternates": [
         6
