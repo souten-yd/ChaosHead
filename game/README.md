@@ -183,3 +183,9 @@ Meridian Ring is the stage 50 boss variant of `enemy-46`. The inner
 rotor spins inside a separately tilting ring, and the crawler base
 braces as the ring snaps forward on the finisher. Regular units with
 the same key continue to use their standard art.
+
+Ring Cordon is the regular enemy variant of `enemy-59` at stage 50.
+Its orbital frame banks separately from the two thruster banks. The
+thrusters tilt to brake, then counter-rotate during the finisher pose.
+Both runtime renderers can now select a stage-specific regular enemy
+variant independently of the boss variant.

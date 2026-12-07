@@ -1,0 +1,77 @@
+{
+  "unit": "orbit-ringcordon",
+  "source": "../../sprites/orbit-ringcordon.png",
+  "sourceSha256": "79774af3ca9a3967f2242803837b9f501936650de0f453e39ca720c11dc030c3",
+  "drawOrder": [
+    "rear_thrusters",
+    "front_thrusters",
+    "chassis",
+    "frame"
+  ],
+  "parts": {
+    "rear_thrusters": {
+      "path": "rear_thrusters.png",
+      "origin": [
+        20,
+        103
+      ],
+      "pivot": [
+        46,
+        12
+      ],
+      "size": [
+        67,
+        52
+      ],
+      "sha256": "bb10aa6a1f8c99a5cbdf8ecfc892a1ba744c55273958eca64b629320043d4f32"
+    },
+    "front_thrusters": {
+      "path": "front_thrusters.png",
+      "origin": [
+        96,
+        109
+      ],
+      "pivot": [
+        16,
+        9
+      ],
+      "size": [
+        63,
+        46
+      ],
+      "sha256": "a2b1801b1f7f9189e386502b1a5bcf90f64ca0253e607c7fe7e096c0fa58b56e"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        52,
+        70
+      ],
+      "pivot": [
+        76,
+        84
+      ],
+      "size": [
+        176,
+        80
+      ],
+      "sha256": "d94b9cea42f129c598ef82a1196976f720a415259d466dc4035a5adb55a91112"
+    },
+    "frame": {
+      "path": "frame.png",
+      "origin": [
+        41,
+        3
+      ],
+      "pivot": [
+        80,
+        75
+      ],
+      "size": [
+        195,
+        126
+      ],
+      "sha256": "9d764c979d90b41f3bd77ed39e53296417483a838341ddf3f1620ea5b0b185a2"
+    }
+  }
+}

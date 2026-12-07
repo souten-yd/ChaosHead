@@ -1,5 +1,6 @@
 // Catalog IDs stay stable across saves and both versions of the battle engine.
 const illustratedRigs = new Map([
+  ['enemy-59@50', {ready:ringCordonReady, draw:drawRingCordon, size:.24, altitude:7, stock:0, alternate:{4:'special',6:'finisher'}, placement:'orbit-ringcordon', regular:true}],
   ['enemy-46@50', {ready:meridianRingReady, draw:drawMeridianRing, size:.23, altitude:6, stock:0, alternate:{4:'special',6:'finisher'}, placement:'human-meridianring'}],
   ['enemy-iron-29@80', {ready:kilnColossusReady, draw:drawKilnColossus, size:.24, altitude:6, stock:4, alternate:{6:'finisher'}, placement:'iron-kilncolossus'}],
   ['wildlife-46', {ready:duneKeelReady, draw:drawDuneKeel, size:.24, altitude:5, stock:5, alternate:{6:'finisher'}, placement:'wildlife-dunekeel'}],
@@ -42,7 +43,9 @@ for (const rig of illustratedRigs.values()) {
 }
 
 function illustratedRigFor(key,stage,boss) {
-  return (boss && illustratedRigs.get(key+'@'+stage)) || illustratedRigs.get(key);
+  const variant=illustratedRigs.get(key+'@'+stage);
+  if(variant && Boolean(variant.regular)!==Boolean(boss))return variant;
+  return illustratedRigs.get(key);
 }
 
 function drawIllustratedRig(ctx,unit,fighter,x,ground,phase,scale,time,targetX,stage) {
