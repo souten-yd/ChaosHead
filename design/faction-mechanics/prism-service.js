@@ -19,6 +19,15 @@ const prismService=[
   {id:'prism-scanline',name:'スキャンライン',rank:'機体',mobility:'光学そり・横滑り',
    origin:'氷の割れ目を探す走査機。側面の走査バーを伸ばし、そりを斜めに滑らせながら広い帯を読む。',
    colors:['#97bfdb','#365464','#ffea96'], lightWork:'scan',weapons:['走査端パルス','走査帯引き戻し','全面ラスタ掃射']},
+  {id:'prism-trombone',name:'トロンボーン・レンズ',rank:'機体',mobility:'伸縮鏡筒・軸方向滑走',
+   origin:'長い坑道で空気の揺らぎを測る調査機。外筒を姿勢の基準にし、内筒を滑らせて焦点を追う。',
+   colors:['#b5d6ec','#3d536d','#ffde9f'],lightWork:'trombone',weapons:['内筒短射','伸長踏込み','遠近焦点切替']},
+  {id:'prism-pentamirror',name:'ペンタミラー',rank:'機体',mobility:'五面回転・浮遊',
+   origin:'円形の観測室を点検する浮遊機。五枚の鏡を順に回し、光が戻った方向へ移動する。',
+   colors:['#c5b4e2','#514367','#c6f6da'],lightWork:'pentamirror',weapons:['面別順射','回転遮光','五面反射列']},
+  {id:'prism-cantilever',name:'カンチレバー・アイ',rank:'機体',mobility:'二支点歩行・片持ち光学腕',
+   origin:'張り出した床の下を測る点検機。脚を交互に固定し、片持ち腕の先を低い測定点へ送る。',
+   colors:['#afd0b9','#486255','#f9deab'],lightWork:'lever',weapons:['腕端短射','反射点引き戻し','二軸屈折射']},
 ];
 
 function serviceSextant(unit,mode,t,p,c) {
@@ -109,12 +118,53 @@ function serviceScan(unit,mode,t,p,c) {
   }
 }
 
+function serviceTrombone(unit,mode,t,p,c) {
+  const drift=Math.sin(t*(mode===1?4.7:2));
+  ctx.translate(mode===1?Math.sin(t*2)*47:mode===3?c*47:0,drift*5);
+  prismLens(-23,0,22,unit);
+  const pivot=prismTube(-23,0,44+drift*5,.06*drift,unit);
+  const tip=prismTube(...pivot,22+c*43,-c*.24,unit);
+  if(mode===2&&p>.36)prismRay([tip,[tip[0]+p*135,tip[1]]],unit.colors[2],3);
+  if(mode===3)prismRay([[-48,29],[23,29],[tip[0]+22,13]],unit.colors[0],2);
+  if(mode===4&&p>.35)for(const y of [-26,19])prismRay([tip,[115,y],[150+p*62,y*.43]],unit.colors[2],3);
+}
+
+function servicePentamirror(unit,mode,t,p,c) {
+  const spin=t*(mode===1?3.8:2);
+  ctx.translate(mode===1?Math.sin(t*2)*51:0,Math.sin(spin)*8);
+  prismLens(0,0,25,unit);
+  for(let i=0;i<5;i++){
+    const a=spin+i*tau/5;
+    const x=Math.cos(a)*(31+c*12),y=Math.sin(a)*(24+c*10);
+    const tip=prismTube(x,y,21,a+c*(mode===3?1.4:.31),unit);
+    if(mode===2&&p>.35+i*.06)prismRay([tip,[89+p*116,tip[1]]],unit.colors[2],2.3);
+    if(mode===4&&p>.35)prismRay([tip,[104+i*11,y*.6],[148+p*61,0]],unit.colors[2],2.5);
+  }
+  if(mode===3)prismRay([[54,-29],[66+c*13,0],[54,29]],unit.colors[0],4);
+}
+
+function serviceCantilever(unit,mode,t,p,c) {
+  const step=Math.sin(t*(mode===1?5.7:2));
+  ctx.translate(mode===1?Math.sin(t*2)*38:0,step*4);
+  prismLens(-24,1,19,unit);
+  for(const side of [-1,1]){
+    const x=side*(28+step*(mode===1?12:5));
+    prismRay([[side*11,7],[x,25],[x+7,48]],unit.colors[0],6);
+    prismLens(x+7,48,6,unit);
+  }
+  const elbow=prismTube(-16,-11,37+c*12,-.53+step*.19,unit);
+  const tip=prismTube(...elbow,39+c*14,.58+c*.27,unit);
+  if(mode===2&&p>.37)prismRay([tip,[94+p*119,tip[1]]],unit.colors[2],2.4);
+  if(mode===3)prismRay([tip,[147-c*52,32]],unit.colors[0],3);
+  if(mode===4&&p>.35)prismRay([elbow,tip,[120,44],[153+p*56,11]],unit.colors[2],3.5);
+}
+
 function drawPrismService(unit,mode,t) {
   ctx.save();
   ctx.translate(233,154);
   ctx.scale(1.55,1.55);
   const p=t%2.3/2.3, c=mode>=2?Math.sin(p*Math.PI)**2:0;
-  const render={sextant:serviceSextant,scope:serviceScope,lamella:serviceLamella,stereo:serviceStereo,diffuser:serviceDiffuser,scan:serviceScan};
+  const render={sextant:serviceSextant,scope:serviceScope,lamella:serviceLamella,stereo:serviceStereo,diffuser:serviceDiffuser,scan:serviceScan,trombone:serviceTrombone,pentamirror:servicePentamirror,lever:serviceCantilever};
   render[unit.lightWork](unit,mode,t,p,c);
   ctx.restore();
 }
