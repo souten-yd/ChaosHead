@@ -91,6 +91,18 @@ const swarm = [
     colors:['#d3b6eb','#4f426b','#fff0a4'], formation:'loom', chassis:'vane', nodes:16, size:8,
     weapons:['螺旋順射','二列追越し','全節・干渉織り'],
   },
+  {id:'swarm-shuttle', name:'シャトル・ウィーヴ', rank:'機体', mobility:'五機・左右交差',
+   origin:'切れた防風索をつなぐ補修群。左右に分かれて交差し、受け渡し役だけを中央へ寄せる。',
+   colors:['#acd6c7','#374f56','#ffe09a'], formation:'shuttle', chassis:'folding', nodes:5, size:10,
+   weapons:['交差短射','シャトル退避','五機横断織り']},
+  {id:'swarm-raft', name:'ラフト・キー', rank:'機体', mobility:'四機・接地支点交替',
+   origin:'水路で荷台を組む機体。四隅のうち一隅だけを固定し、他の機体を回して荷台の向きを変える。',
+   colors:['#d7bd9a','#62534f','#c4f8e8'], formation:'raft', chassis:'latch', nodes:4, size:11,
+   weapons:['隅板短射','支点固定','四隅締め戻し']},
+  {id:'swarm-stepwell', name:'ステップウェル', rank:'機体', mobility:'六機・段差送り',
+   origin:'崩れた斜面を調べる歩行群。低い段で足場を確かめた組が、高い段にいる組へ移動の合図を送る。',
+   colors:['#b6b7df','#494661','#f8d9a1'], formation:'steps', chassis:'crawler', nodes:6, size:10,
+   weapons:['段端短射','下段先行','三段追い上げ']},
 ];
 
 function swarmPosition(unit, i, mode, t, wave) {
@@ -149,6 +161,21 @@ function swarmPosition(unit, i, mode, t, wave) {
       const spin=t*(active?2.6:1.15);
       const helix=slot*.75+spin*side;
       return [(slot-3.5)*(19+wave*5)+side*wave*16,Math.sin(helix)*(32+wave*18)+side*8,Math.cos(helix)*.66];
+    }
+    case 'shuttle': {
+      const lane=i-2;
+      const exchange=Math.sin(t*(active?4.8:2.2)+lane*.8);
+      return [lane*(23+wave*8)+exchange*(active?28:8),exchange*(31-wave*12),exchange*.65];
+    }
+    case 'raft': {
+      const corner=(i+Math.floor(t*(active?2.4:1)))%4;
+      const a=corner*tau/4+wave*.6;
+      return [Math.cos(a)*(42-wave*15),Math.sin(a)*(33-wave*12)+pulse*5,a];
+    }
+    case 'steps': {
+      const step=Math.floor(i/2);
+      const lift=Math.max(0,Math.sin(t*(active?5:2)+step*1.3));
+      return [(step-1)*43+(i%2)*18+pulse*8+wave*step*12,36-step*24-lift*(active?23:9),pulse*.19];
     }
     case 'crowns': {
       const inner=i<7;
@@ -232,6 +259,13 @@ function drawSwarm(unit,mode,t) {
         const shot=Math.max(0,flight*2-i*.11);
         if(shot>0 && shot<1)swarmCircuit([[x+shot*151,y],[x+shot*151+10,y]],light,2.2);
       }
+    } else if(mode===3 && unit.formation==='raft') {
+      const x=107+flight*43;
+      swarmCircuit([[x,-30],[x+11,0],[x,30]],light,5);
+    } else if(mode===3 && unit.formation==='steps') {
+      swarmCircuit([points[1],[88+flight*62,35],[133+flight*34,5]],light,3);
+    } else if(mode===3 && unit.formation==='shuttle') {
+      swarmCircuit([points[4],[112+flight*32,-28],[142+flight*40,22],points[0]],light,2.6);
     } else if(mode===3 && unit.formation==='spool') {
       swarmCircuit([points[0],[148-flight*63,26],points[1]],light,3);
     } else if(mode===3 && unit.formation==='portcullis') {
@@ -253,6 +287,9 @@ function drawSwarm(unit,mode,t) {
       const targetX=163+flight*54;
       for(const [i,p] of points.entries()) {
         let aim=0;
+        if(unit.formation==='shuttle')aim=Math.sin(t*4+i)*32;
+        if(unit.formation==='raft')aim=(i%2?1:-1)*(20-flight*12);
+        if(unit.formation==='steps')aim=40-Math.floor(i/2)*(20+flight*12);
         if(unit.formation==='gate')aim=(i-3.5)*4;
         if(unit.formation==='crowns')aim=(i<7?-1:1)*18;
         if(unit.formation==='loom')aim=(i<8?-1:1)*Math.sin(t*5+i)*36;
