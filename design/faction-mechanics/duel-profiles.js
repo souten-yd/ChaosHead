@@ -203,6 +203,8 @@ const duelProfiles = {
   'wildlife-longjaw':  [55,[193,25],[228,28,'push',66],[347,59]],
   'wildlife-saltback':   [71,[179,23],[247,19,'pull',65],[325,52]],
   'wildlife-cloudmanta': [83,[262,20],[251,18,'retreat',57],[366,54]],
+  'wildlife-bell-snail':  [56,[188,22],[241,17,'pull',64],[316,58]],
+  'wildlife-gorge-colony':[53,[217,23],[213,14,'guard',30],[357,61]],
   'ally-mule':        [75,[254,18],[188,18,'advance',63],[270,43]],
   'ally-courier':     [94,[286,16],[238,15,'retreat',65],[349,45]],
   'ally-lifeline':    [51,[267,18],[202,13,'guard',28],[297,53]],

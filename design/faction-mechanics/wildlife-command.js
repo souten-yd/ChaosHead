@@ -19,6 +19,12 @@ const wildlifeCommand=[
   {id:'wildlife-cloudmanta',name:'雲間の大マンタ',rank:'大ボス',mobility:'二重膜翼・反転滑空',
    origin:'温かい上昇気流が集まる盆地を巡る巨体。内翼を折って降下し、外翼を広げて気流の縁から浮き直す。',
    colors:['#aabdda','#43506c','#d5f8c1'],megafauna:'cloudmanta',weapons:['膜翼順打ち','裏風反転','二重膜・谷風返し']},
+  {id:'wildlife-bell-snail',name:'鐘殻マイマイ',rank:'中ボス',mobility:'吸着腹足・振り子殻',
+   origin:'柱状岩の下面を渡る巨貝。腹足で岩に吸い付き、重い殻を振って体を次の岩へ運ぶ。',
+   colors:['#d0a77a','#604859','#e6f2b6'],megafauna:'bell',weapons:['触角鞭','吸着引き寄せ','鐘殻振り下ろし']},
+  {id:'wildlife-gorge-colony',name:'峡谷を渡る樹冠群体',rank:'大ボス',mobility:'六本の根脚・枝冠の荷重移動',
+   origin:'谷の両岸へ根を張る菌類の群体。根脚を順に抜いて進み、枝冠が揺れるのと逆向きに次の根を下ろす。',
+   colors:['#b4c58a','#45545a','#ffd0c0'],megafauna:'colony',weapons:['根端打ち','根堤展開','樹冠落とし・六根破砕']},
 ];
 
 function wildBossCrab(unit,mode,t,p,c) {
@@ -123,12 +129,56 @@ function wildBossCloudmanta(unit,mode,t,p,c) {
   if(mode===3)wildlifePulse(unit,51+c*28,23,11+c*20,2.7);
 }
 
+function wildBossBell(unit,mode,t,p,c) {
+  const swing=Math.sin(t*(mode===1?4.8:1.8));
+  ctx.translate(mode===1?Math.sin(t*2)*38:0,swing*4);
+  const foot=43+swing*12+c*(mode===3?42:9);
+  wildlifeStroke(unit,[-60,26],[-4,31+swing*8],[foot,22],16);
+  wildlifeOval(unit,foot,20,16,11,-.2);
+  ctx.save();
+  ctx.translate(-18,0);
+  ctx.rotate(swing*(mode===1?.55:.18)+c*(mode===4?1.4:.12));
+  wildlifeOval(unit,-11,-23,33,35,.35);
+  wildlifeOval(unit,-11,-27,18,19,.2);
+  wildlifeOval(unit,-9,-27,8,10,.2);
+  ctx.restore();
+  for(const side of [-1,1]){
+    const tip=[foot+23+c*14,-5+side*11];
+    wildlifeStroke(unit,[foot,17],[foot+5,-1],tip,3);
+    if(mode===2&&p>.37)wildlifeStroke(unit,tip,[96+p*60,side*18],[111+p*74,side*8],2.7);
+  }
+  if(mode===3)wildlifeStroke(unit,[foot,22],[106,32],[156-c*37,31],5);
+  if(mode===4&&p>.44)for(let i=0;i<3;i++)wildlifePulse(unit,51+p*141-i*17,40,9+c*20,3);
+}
+
+function wildBossColony(unit,mode,t,p,c) {
+  const stride=t*(mode===1?4.6:1.5);
+  ctx.translate(mode===1?Math.sin(t*2)*40:0,8);
+  for(let i=0;i<6;i++){
+    const x=(i-2.5)*19;
+    const lift=Math.max(0,Math.sin(stride-i*.95));
+    const foot=[x+lift*19+c*(mode===3?i*12:0),46-lift*(mode===1?24:8)];
+    wildlifeStroke(unit,[x*.55,-12],[x-9,20],foot,7);
+    if(mode===2&&p>.36+i*.045)wildlifePulse(unit,foot[0]+58+p*96,foot[1],10,2.4);
+  }
+  wildlifeOval(unit,-6,-13,32,19,.04);
+  const fall=mode===4?Math.max(0,p-.46)*2:0;
+  for(let i=0;i<4;i++){
+    const fan=(i-1.5)*24;
+    const tip=[fan+Math.sin(stride+i)*8+fall*91,-52+Math.abs(fan)*.26+fall*66];
+    wildlifeStroke(unit,[0,-14],[fan*.6,-30],tip,5);
+    wildlifeOval(unit,...tip,15,11,fan*.01);
+    if(mode===4&&p>.53)wildlifePulse(unit,tip[0]+67+p*73,39,10+fall*18,3);
+  }
+  if(mode===3)wildlifeStroke(unit,[38,39],[77+c*22,21],[122+c*19,40],5);
+}
+
 function drawWildlifeCommand(unit,mode,t){
   ctx.save();
   ctx.translate(233,154);
   ctx.scale(1.55,1.55);
   const p=t%2.3/2.3,c=mode>=2?Math.sin(p*Math.PI)**2:0;
-  const render={crab:wildBossCrab,ray:wildBossRay,ridge:wildBossRidge,dragon:wildBossDragon,saltback:wildBossSaltback,cloudmanta:wildBossCloudmanta};
+  const render={crab:wildBossCrab,ray:wildBossRay,ridge:wildBossRidge,dragon:wildBossDragon,saltback:wildBossSaltback,cloudmanta:wildBossCloudmanta,bell:wildBossBell,colony:wildBossColony};
   render[unit.megafauna](unit,mode,t,p,c);
   ctx.restore();
 }
