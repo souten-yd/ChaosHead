@@ -129,6 +129,8 @@ const duelProfiles = {
   'verdant-calyx':    [72,[268,17],[205,13,'guard',28],[335,48]],
   'verdant-graftwing':[88,[283,17],[254,19,'retreat',56],[354,47]],
   'verdant-avenue':   [53,[287,22],[231,14,'guard',29],[366,54]],
+  'verdant-mangrove': [61,[250,19],[259,19,'pull',67],[323,54]],
+  'verdant-umbrella': [55,[288,21],[229,14,'guard',30],[374,56]],
   'prism-heliograph': [91,[291,15],[249,18,'retreat',44],[378,42]],
   'prism-collimator': [76,[308,16],[229,21,'retreat',31],[350,47]],
   'prism-diopter':    [74,[274,18],[265,23,'push',36],[366,44]],

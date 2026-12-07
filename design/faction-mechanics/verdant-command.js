@@ -13,6 +13,12 @@ const verdantCommand=[
   {id:'verdant-avenue',name:'アヴェニュー・グローヴ',rank:'大ボス',mobility:'三樹列・連結歩行',
    origin:'嵐のたびに集落を囲んだ可動防風林。三つの樹体が別々に根を運び、連結枝を編み直して隙間を塞ぐ。',
    colors:['#b2bdde','#424e65','#e5ffa8'], grove:'avenue',weapons:['枝列順射','編み枝防風壁','三樹連結・根冠包囲']},
+  {id:'verdant-mangrove',name:'タイド・マングローブ',rank:'中ボス',mobility:'気根・水底歩行',
+   origin:'潮に洗われた苗床を支える機体。後方の気根を水底に残したまま前方へ根を伸ばし、支点を渡す。',
+   colors:['#a9c4a3','#456050','#ffdfa5'],grove:'mangrove',weapons:['気根端射','根渡し牽引','六根せり上がり']},
+  {id:'verdant-umbrella',name:'アンブレラ・オーチャード',rank:'大ボス',mobility:'四脚・放射傘枝',
+   origin:'日照が強すぎる日に苗床へ日陰を運んだ移動園。枝を段ごとに広げ、先端の葉を別々に傾ける。',
+   colors:['#c9b5d5','#55475c','#dcf7a8'],grove:'umbrella',weapons:['枝先順射','重ね葉防壁','三段展葉・冠下の嵐']},
 ];
 
 function commandPalisade(unit,mode,t,p,c) {
@@ -89,12 +95,47 @@ function commandAvenue(unit,mode,t,p,c) {
   if(mode===4&&p>.37)verdantLeaf(170+p*31,5,25+c*14,15,-1.45,unit);
 }
 
+function commandMangrove(unit,mode,t,p,c) {
+  const pace=t*(mode===1?5.5:2.1);
+  ctx.translate(mode===1?Math.sin(t*2)*42:0,Math.sin(pace)*3);
+  verdantLeaf(-52,-11,93,26,-.06,unit);
+  for(let i=0;i<6;i++){
+    const x=i*17-42;
+    const gait=Math.sin(pace-i*.82);
+    const foot=[x+gait*(mode===1?17:5)+c*i*5,49-Math.max(0,gait)*(mode===1?13:4)];
+    verdantStem([x*.81,0],[x+gait*9,23],foot,unit,6);
+    if(mode===4&&p>.35+i*.04)verdantLeaf(64+i*23,55,15+c*30,8,-1.47+i*.06,unit);
+  }
+  if(mode===2&&p>.37)verdantLeaf(53+p*139,-6,16,6,-.16,unit);
+  if(mode===3)verdantStem([34,4],[101,51],[165-c*59,29],unit,4.4);
+}
+
+function commandUmbrella(unit,mode,t,p,c) {
+  const pace=t*(mode===1?4.8:1.9);
+  ctx.translate(mode===1?Math.sin(t*2)*36:0,Math.sin(pace)*4);
+  for(const [i,x] of [-48,-18,18,48].entries()){
+    const step=Math.sin(pace+i*Math.PI);
+    const foot=[x+step*(mode===1?16:5),53-Math.max(0,step)*(mode===1?14:3)];
+    verdantStem([x*.43,5],[x,29],foot,unit,7);
+  }
+  verdantStem([0,20],[-18,-11],[0,-51],unit,11);
+  for(let layer=0;layer<3;layer++)for(const side of [-1,1]){
+    const y=-24-layer*13;
+    const tip=[side*(28+layer*9+c*(mode===4?22-layer*5:9)),y+Math.sin(pace+layer)*5];
+    verdantStem([0,y+8],[tip[0]*.63,y-12],tip,unit,4.1);
+    verdantLeaf(...tip,24+c*12,14,side>0?-.35:3.5,unit);
+    if(mode===2&&p>.36+layer*.07&&side>0)verdantLeaf(65+p*137,y,15,6,-.16,unit);
+    if(mode===4&&p>.35+layer*.06)verdantStem(tip,[98,side*(27+layer*9)],[151+p*55,layer*15-14],unit,3.5);
+  }
+  if(mode===3)for(const y of [-28,0,28])verdantLeaf(68+c*15,y,29+c*14,13,-1.37,unit);
+}
+
 function drawVerdantCommand(unit,mode,t) {
   ctx.save();
   ctx.translate(233,154);
   ctx.scale(1.55,1.55);
   const p=t%2.3/2.3, c=mode>=2?Math.sin(p*Math.PI)**2:0;
-  const render={palisade:commandPalisade,calyx:commandCalyx,graftwing:commandGraftwing,avenue:commandAvenue};
+  const render={palisade:commandPalisade,calyx:commandCalyx,graftwing:commandGraftwing,avenue:commandAvenue,mangrove:commandMangrove,umbrella:commandUmbrella};
   render[unit.grove](unit,mode,t,p,c);
   ctx.restore();
 }
