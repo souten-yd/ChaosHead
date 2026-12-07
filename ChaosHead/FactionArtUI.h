@@ -1,0 +1,69 @@
+#pragma once
+#include "Storage.h"
+#include "../runtime/FactionArt.h"
+
+namespace device {
+class FactionArtUI {
+ // A stage can use up to eight roster entries plus one distinct boss.
+ struct Slot { uint16_t key; uint16_t* pixels; };
+ Slot slots_[9]{};
+ size_t loaded_=0;
+
+ void load(uint16_t key){
+  using namespace chaos;
+  if(loaded_==sizeof(slots_)/sizeof(*slots_))return;
+  for(size_t i=0;i<loaded_;i++)if(slots_[i].key==key)return;
+  const FactionArt* art=nullptr;
+  for(const auto&entry:kFactionArt)if(entry.key==key){art=&entry;break;}
+  if(!art)return;
+  auto* pixels=static_cast<uint16_t*>(psramAllocate(kFactionPoseBytes));
+  if(!pixels)return;
+  bool ok=false;
+  {
+   CardLease lease;
+   File file=SD.open(art->path);
+   ok=file&&file.size()==kFactionPoseBytes&&
+      file.read(reinterpret_cast<uint8_t*>(pixels),kFactionPoseBytes)==kFactionPoseBytes;
+  }
+  if(ok&&crc32(pixels,kFactionPoseBytes)==art->crc)slots_[loaded_++]={key,pixels};
+  else free(pixels);
+ }
+
+public:
+ void release(){
+  for(size_t i=0;i<loaded_;i++)free(slots_[i].pixels);
+  loaded_=0;
+ }
+
+ void preload(const chaos::StageConfig& stage,bool mounted){
+  release();
+  if(!mounted)return;
+  load(stage.bossKey);
+  for(size_t i=0;i<stage.enemyCount&&i<8;i++)
+   if(stage.enemyKeys[i]!=stage.bossKey)load(stage.enemyKeys[i]);
+ }
+
+ bool draw(M5Canvas& canvas,const chaos::Fighter& unit,int camera)const{
+  using namespace chaos;
+  if(!loaded_||!unit.used||!unit.side||unit.catalogIndex>=kCatalogCount)return false;
+  const auto key=kUnits[unit.catalogIndex].key;
+  const uint16_t* poses=nullptr;
+  for(size_t i=0;i<loaded_;i++)if(slots_[i].key==key){poses=slots_[i].pixels;break;}
+  if(!poses)return false;
+  const int x=int(unit.x)-camera;
+  if(x<-kFactionPoseWidth||x>320+kFactionPoseWidth)return true;
+  const auto frame=unit.animation.pose();
+  if(frame>=kPoseCount)return false;
+  constexpr int baseline=154;
+  canvas.pushImage(x-kFactionPoseWidth/2,baseline-kFactionPoseHeight+4,
+   kFactionPoseWidth,kFactionPoseHeight,
+   poses+size_t(frame)*kFactionPoseWidth*kFactionPoseHeight,uint16_t(0xf81f));
+  if(unit.animation.state!=AnimState::Death&&unit.maxHp>0&&(unit.boss||unit.hp<unit.maxHp)){
+   const int halfWidth=unit.boss?20:8;
+   canvas.fillRect(x-halfWidth,baseline-50,halfWidth*2,3,0x2104);
+   canvas.fillRect(x-halfWidth,baseline-50,int(halfWidth*2*unit.hp/unit.maxHp),2,0xfda8);
+  }
+  return true;
+ }
+};
+}

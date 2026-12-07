@@ -1,0 +1,115 @@
+// This file is embedded with the shared Wildlife Lab renderers in a closure.
+const unitsById=new Map([...wildlife,...wildlifeRange,...wildlifeCommand,...swarm,...nullMachines,...nullService,...nullCommand].map(unit=>[unit.id,unit]));
+function drawSwarmBattle(unit,mode,t,phase,_pose,_battle,attack,showEffects) {
+  drawSwarm(unit,mode,t,phase,attack,showEffects);
+}
+
+const campaignRigs=new Map([
+  ['wildlife-00',['wildlife-ridge-mantis',rangeMantis]],
+  ['wildlife-02',['wildlife-scree',rangeScree]],
+  ['wildlife-03',['wildlife-tidecup',rangeTidecup]],
+  ['wildlife-04',['wildlife-flintback',flintback]],
+  ['wildlife-05',['wildlife-mudhorn',rangeMud]],
+  ['wildlife-06',['wildlife-shingle',rangeShingle]],
+  ['wildlife-07',['wildlife-reed',rangeReed]],
+  ['wildlife-08',['wildlife-cragcrab',wildBossCrab]],
+  ['wildlife-10',['wildlife-salt-hare',rangeSaltHare]],
+  ['wildlife-15',['wildlife-thermal-kite',rangeKite,12]],
+  ['wildlife-16',['wildlife-bladder-ray',rangeRay,13]],
+  ['wildlife-25',['wildlife-longjaw',wildBossDragon]],
+  ['wildlife-31',['wildlife-gorge-colony',wildBossColony]],
+  ['wildlife-48',['wildlife-cloudmanta',wildBossCloudmanta,16]],
+  ['wildlife-40',['wildlife-sail-polyp',rangePolyp,18]],
+  ['enemy-swarm-00',['swarm-meridian',drawSwarmBattle,9]],
+  ['enemy-swarm-01',['swarm-stitch',drawSwarmBattle,8]],
+  ['enemy-swarm-02',['swarm-spool',drawSwarmBattle]],
+  ['enemy-swarm-03',['swarm-delta',drawSwarmBattle]],
+  ['enemy-swarm-04',['swarm-portcullis',drawSwarmBattle,6]],
+  ['enemy-swarm-05',['swarm-skiff',drawSwarmBattle,8]],
+  ['enemy-swarm-06',['swarm-chevron',drawSwarmBattle,10]],
+  ['enemy-swarm-07',['swarm-latch',drawSwarmBattle]],
+  ['enemy-swarm-08',['swarm-caisson',drawSwarmBattle]],
+  ['enemy-swarm-09',['swarm-bellows',drawSwarmBattle]],
+  ['enemy-swarm-10',['swarm-shuttle',drawSwarmBattle,8]],
+  ['enemy-swarm-11',['swarm-sieve',drawSwarmBattle,7]],
+  ['enemy-swarm-12',['swarm-crib',drawSwarmBattle]],
+  ['enemy-swarm-13',['swarm-stepwell',drawSwarmBattle]],
+  ['enemy-swarm-14',['swarm-bastion',drawSwarmBattle]],
+  ['enemy-swarm-15',['swarm-kestrel',drawSwarmBattle,9]],
+  ['enemy-swarm-16',['swarm-raft',drawSwarmBattle]],
+  ['enemy-swarm-18',['swarm-roller-bridge',drawSwarmBattle]],
+  ['enemy-swarm-20',['swarm-lantern',drawSwarmBattle,6]],
+  ['enemy-swarm-21',['swarm-palisade',drawSwarmBattle]],
+  ['enemy-swarm-22',['swarm-asterism',drawSwarmBattle,12]],
+  ['enemy-swarm-24',['swarm-loom',drawSwarmBattle,9]],
+  ['enemy-swarm-25',['swarm-plumb',drawSwarmBattle,11]],
+  ['enemy-swarm-29',['swarm-weir',drawSwarmBattle,13]],
+  ['enemy-swarm-17',['swarm-caliper',drawSwarmBattle,0]],
+  ['enemy-swarm-19',['swarm-ferry',drawSwarmBattle,8]],
+  ['enemy-swarm-23',['swarm-trebuchet',drawSwarmBattle,0]],
+  ['enemy-swarm-26',['swarm-honeycomb',drawSwarmBattle,7]],
+  ['enemy-swarm-27',['swarm-outrigger',drawSwarmBattle,10]],
+  ['enemy-swarm-28',['swarm-tumbler',drawSwarmBattle,5]],
+  ['enemy-null-00',['null-address',nullAddress,10]],
+  ['enemy-null-01',['null-indexer',serviceNullIndex,8]],
+  ['enemy-null-02',['null-switchframe',nullCommandSwitchframe,4]],
+  ['enemy-null-03',['null-shutter',serviceNullShutter,0]],
+  ['enemy-null-04',['null-patch',serviceNullPatch,4]],
+  ['enemy-null-05',['null-cipher',nullCommandCipher,9]],
+  ['enemy-null-06',['null-echo',serviceNullEcho,9]],
+  ['enemy-null-07',['null-cursor',serviceNullFork,0]],
+  ['enemy-null-08',['null-parity',nullCommandParity,0]],
+  ['enemy-null-09',['null-router',nullCommandRouter,4]],
+  ['enemy-null-10',['null-gimbal',serviceNullGimbal,9]],
+  ['enemy-null-12',['null-prune',serviceNullPrune,0]],
+  ['enemy-null-11',['null-keychain',nullCommandKeychain,9]],
+  ['enemy-null-13',['null-ratchet',serviceNullRatchet,0]],
+  ['enemy-null-14',['null-fold',serviceNullFold,2]],
+  ['enemy-null-15',['null-rootvault',nullCommandVault,11]],
+  ['enemy-null-16',['null-quarantine',nullCommandQuarantine,9]],
+  ['enemy-null-17',['null-waymark',serviceNullMarker,5]],
+  ['enemy-null-18',['null-checksum',nullCommandStilt,0]],
+  ['enemy-null-19',['null-capstan',serviceNullCapstan,0]],
+  ['enemy-null-20',['null-offset',nullOffset,8]],
+  ['enemy-null-21',['null-sluice',nullSluice,6]],
+].map(([key,[id,draw,altitude=0]])=>[key,{unit:unitsById.get(id),draw,altitude}]));
+
+function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX) {
+  const rig=campaignRigs.get(unit.key);
+  if(!rig?.unit)return false;
+  const state=fighter.state;
+  const mode=state===1?1:state===2?fighter.attack===4?3:fighter.attack>=5?4:2:0;
+  const pose=mode>=2?Math.sin(phase*Math.PI)**2:0;
+  const size=.36*scale;
+  const y=ground-20*scale-rig.altitude*(state===4?1-phase:1);
+  ctx=context;
+  ctx.save();
+  try {
+    ctx.translate(x,y+(state===4?phase*14:0));
+    ctx.scale(fighter.side?-size:size,size);
+    if(state===3)ctx.rotate(-Math.sin(phase*Math.PI)*.2);
+    if(state===4){
+      ctx.rotate(phase*1.12);
+      ctx.globalAlpha*=1-phase;
+    }
+    // The shared simulation owns movement across the battlefield.
+    rig.draw(rig.unit,mode,time/1000,phase,pose,true,fighter.attack,Number.isFinite(targetX));
+  } finally {
+    ctx.restore();
+    ctx=null;
+  }
+  if(mode===2&&fighter.attack===0&&rig.altitude&&Number.isFinite(targetX)&&phase>.36&&phase<.7){
+    const reach=Math.min(Math.abs(targetX-x),220);
+    const direction=fighter.side?-1:1;
+    const wave=(phase-.36)/.34;
+    for(let i=0;i<3;i++){
+      const progress=wave-i*.14;
+      if(progress<=0)continue;
+      const center=x+reach*progress*direction;
+      R.ring(context,center,y+(ground-23-y)*progress,2+i*2,rig.unit.colors[2],1.5);
+    }
+  }
+  return true;
+}
+drawFactionRig.has=key=>Boolean(campaignRigs.get(key)?.unit);
+return drawFactionRig;

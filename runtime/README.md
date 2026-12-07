@@ -44,3 +44,20 @@ The asset tools require Pillow; audio synthesis/verification additionally requir
 Compile success and host simulations do not verify an actual CoreS3. Test an SD containing the matching installer output; exercise deck selection, a normal battle, each attack family, damage/death, boss phase, all fortress equipment, victory/defeat, reward and save/reboot. Record DIAG values with audio enabled and disabled, long-run queue gaps and PSRAM free space. Test missing/truncated/CRC-bad files and a missing card. Do not describe the 30FPS target as achieved until these measurements exist. Full-frame transfer remains intentional until measurements justify DMA or dirty-region work.
 
 Primary build/board references: [Arduino-ESP32 3.3.13](https://github.com/espressif/arduino-esp32/releases/tag/3.3.13), [pinned pioarduino release](https://github.com/pioarduino/platform-espressif32/releases/tag/55.03.313), [M5Stack CoreS3](https://docs.m5stack.com/en/core/CoreS3), [M5Unified speaker source](https://github.com/m5stack/M5Unified/blob/0.3.1/src/utility/Speaker_Class.hpp).
+
+### CoreS3 faction artwork
+
+The 15 wildlife, 30 Swarm and 22 Null campaign rigs use shared animation pose
+indices with 35 RGB565 frames per unit baked from the browser battle
+renderer. The firmware draws target-dependent attack effects separately.
+Rebuild the browser bundle with `python3 tools/build_browser_game.py`, then
+run `node tools/build_faction_cores3.cjs` with Playwright and Chromium
+available. `python3 story/install_sd.py /path/to/sd-root` verifies and
+installs the atlas files in `ChaosHead/story/variants/`.
+
+The device preloads only atlases required by the starting stage. The
+stage roster plus its boss bounds the cache to nine atlases (282,240 bytes
+each). Missing media, failed allocation, invalid size or a CRC mismatch
+leave the existing unit renderer available per unit. Rendering uses the
+preloaded pixels throughout battle. Device timing and LCD appearance
+require hardware verification.
