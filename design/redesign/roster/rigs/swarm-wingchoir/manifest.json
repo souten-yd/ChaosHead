@@ -1,0 +1,94 @@
+{
+  "unit": "swarm-wingchoir",
+  "source": "../../sprites/swarm-wingchoir.png",
+  "sourceSha256": "23bce1f13d9d8d26fb844d16d069b36533a81c078244c7bf7ce6612a9d5667ab",
+  "drawOrder": [
+    "upper_wings",
+    "lower_wings",
+    "tail_tip",
+    "abdomen",
+    "chassis"
+  ],
+  "parts": {
+    "upper_wings": {
+      "path": "upper_wings.png",
+      "origin": [
+        48,
+        3
+      ],
+      "pivot": [
+        109,
+        51
+      ],
+      "size": [
+        125,
+        56
+      ],
+      "sha256": "a14986dfff65ff88a604fc7bb3fcaa16e9afe719b8239e3de7c0fe80d3a5d338"
+    },
+    "lower_wings": {
+      "path": "lower_wings.png",
+      "origin": [
+        48,
+        45
+      ],
+      "pivot": [
+        100,
+        15
+      ],
+      "size": [
+        114,
+        31
+      ],
+      "sha256": "55589d98fe58f6c33320871477809c40190d549fa1e3e5313394c33d55e958bd"
+    },
+    "tail_tip": {
+      "path": "tail_tip.png",
+      "origin": [
+        104,
+        104
+      ],
+      "pivot": [
+        21,
+        8
+      ],
+      "size": [
+        40,
+        51
+      ],
+      "sha256": "b42fe86550294e228429e240ffa37147f1c5b2bc34d4cb3c52bc576f014af296"
+    },
+    "abdomen": {
+      "path": "abdomen.png",
+      "origin": [
+        100,
+        65
+      ],
+      "pivot": [
+        43,
+        4
+      ],
+      "size": [
+        55,
+        40
+      ],
+      "sha256": "c9039f801532a97d671cbbebcd3967ce01abab12f5ea0f49e4e15649ca143a26"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        48,
+        29
+      ],
+      "pivot": [
+        80,
+        125
+      ],
+      "size": [
+        159,
+        76
+      ],
+      "sha256": "4efa1f9b5cba01da4bbe1031373a3162d69b8774f2e9be535512a4f42f76f988"
+    }
+  }
+}

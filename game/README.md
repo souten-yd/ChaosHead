@@ -129,3 +129,8 @@ Pressure Bell articulates the stage 65 boss placement on `wildlife-40`.
 The oral arms trail at different phases during movement. Its finisher
 compresses the bell, swells the pressure bladders and releases the arms
 in a quick snap. The stage retains its existing boss damage rules.
+
+Wing Choir articulates the stage 55 boss placement on `enemy-swarm-23`.
+The wing fans flap with a phase offset. The boss finisher folds them
+into a dive, then counterbalances with the abdomen and its hinged tip
+as the wings open for recovery.
