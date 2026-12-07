@@ -13,6 +13,14 @@ const orbitCommand=[
   {id:'orbit-eclipse',name:'エクリプス・リレー',rank:'大ボス',mobility:'分割鏡面・三軸転回',
    origin:'夜側の居住区へ日照を渡した大型鏡艦。船体を分け、三枚の鏡を別々に転回させて光路を組み直す。',
    colors:['#c5c8fb','#394260','#c9fceb'], station:'eclipse',weapons:['縁鏡順射','影面遷移','三鏡・日照再配分']},
+  {id:'orbit-drydock',name:'ドライドック・グランド',rank:'大ボス',mobility:'四係留腕・胴体送り',
+   origin:'居住環から外せる移動船渠。前の二腕を掛け直して胴体を送り、停泊時は四腕を使って荷重を受ける。',
+   colors:['#b5cec4','#3c5260','#ffda93'],station:'drydock',
+   weapons:['係留口順射','四腕固定','船渠開口・十字射']},
+  {id:'orbit-turntable',name:'ターンテーブル・ポート',rank:'中ボス',mobility:'旋回荷台・三支点',
+   origin:'軌道港で貨物を別の桟橋へ渡す移動台。三つの支点の間で上部だけを旋回させる。',
+   colors:['#c9badd','#504968','#cbffe0'],station:'turntable',
+   weapons:['台端短射','荷台巻き戻し','三支点掃射']},
 ];
 
 function orbitRim(unit,x,y,r1,r2,angle,turn) {
@@ -104,13 +112,47 @@ function commandEclipse(unit,mode,t,p,c) {
   if(mode===4&&p>.33)orbitRim(unit,172+p*44,0,12+23*c,4+12*c,.32,p*4);
 }
 
+function commandDrydock(unit,mode,t,p,c) {
+  const pace=t*(mode===1?5.1:2);
+  ctx.translate(mode===1?Math.sin(t*2)*42:0,Math.sin(pace)*4);
+  for(const side of [-1,1]){
+    const opening=24+(mode===4?c*26:0);
+    servicePanel(unit,-10,side*opening,105,18,side*c*.12);
+    for(const [i,x] of [-42,37].entries()){
+      const step=Math.sin(pace+(i+(side>0?1:0))*Math.PI);
+      const foot=[x+step*(mode===1?16:5),side*(49+c*12)];
+      serviceLine(unit,[[x,side*opening],[x-8,side*37],foot],6);
+      servicePanel(unit,...foot,19,11,side*.21);
+      if(mode===4&&p>.36)serviceLine(unit,[foot,[93+i*22,side*29],[149+p*56,0]],3.1);
+    }
+    if(mode===2&&p>.4+side*.05)servicePanel(unit,54+p*129,side*opening,17,6);
+  }
+  servicePanel(unit,-25,0,55,20);
+  if(mode===3)servicePanel(unit,70,0,12,43+c*51);
+}
+
+function commandTurntable(unit,mode,t,p,c) {
+  const turn=t*(mode===1?4.6:2.2);
+  ctx.translate(mode===1?Math.sin(t*2)*44:0,Math.sin(turn)*5);
+  for(let i=0;i<3;i++){
+    const x=(i-1)*33,y=37+Math.sin(turn+i*tau/3)*6;
+    serviceLine(unit,[[x*.7,1],[x-6,19],[x,y]],5);
+    servicePanel(unit,x,y,23,9);
+    if(mode===4&&p>.36)serviceLine(unit,[[x,y],[105+i*13,14-i*18],[151+p*52,i*16-16]],2.7);
+  }
+  orbitRim(unit,-6,0,39,23,.22,turn);
+  servicePanel(unit,12,0,74,16,Math.sin(turn)*.42-c*.68);
+  if(mode===2&&p>.37)servicePanel(unit,58+p*127,-6,15,5);
+  if(mode===3)serviceLine(unit,[[36,0],[112,28],[155-c*54,12]],3);
+}
+
 function drawOrbitCommand(unit,mode,t) {
   ctx.save();
   ctx.translate(233,154);
   ctx.scale(1.55,1.55);
   const p=t%2.3/2.3;
   const c=mode>=2?Math.sin(Math.PI*p)**2:0;
-  const render={gate:commandGate,winch:commandWinch,radiator:commandRadiator,eclipse:commandEclipse};
+  const render={gate:commandGate,winch:commandWinch,radiator:commandRadiator,eclipse:commandEclipse,drydock:commandDrydock,turntable:commandTurntable};
   render[unit.station](unit,mode,t,p,c);
   ctx.restore();
 }
