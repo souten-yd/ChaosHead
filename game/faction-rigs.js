@@ -1,10 +1,13 @@
 // This file is embedded with the shared Wildlife Lab renderers in a closure.
-const wildlifeById=new Map(wildlifeRange.map(unit=>[unit.id,unit]));
+const wildlifeById=new Map([...wildlife,...wildlifeRange].map(unit=>[unit.id,unit]));
 const campaignRigs=new Map([
   ['wildlife-00',['wildlife-ridge-mantis',rangeMantis]],
   ['wildlife-02',['wildlife-scree',rangeScree]],
+  ['wildlife-03',['wildlife-tidecup',rangeTidecup]],
+  ['wildlife-04',['wildlife-flintback',flintback]],
   ['wildlife-05',['wildlife-mudhorn',rangeMud]],
   ['wildlife-06',['wildlife-shingle',rangeShingle]],
+  ['wildlife-07',['wildlife-reed',rangeReed]],
   ['wildlife-10',['wildlife-salt-hare',rangeSaltHare]],
 ].map(([key,[id,draw]])=>[key,{unit:wildlifeById.get(id),draw}]));
 

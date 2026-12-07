@@ -24,3 +24,7 @@ CoreS3 continues to use its current sprite assets for this entry.
 Stage 2 also uses the rock gecko (`wildlife-02`), mudhorn (`wildlife-05`),
 shingle woodlouse (`wildlife-06`) and salt hare (`wildlife-10`) rigs. Their
 attack poses use claw reach, a horn thrust, a shell roll and a leaping kick.
+
+All stage 2 enemy types now use these rigs, including the tidecup leech
+(`wildlife-03`), flintback (`wildlife-04`) and reed flying fish
+(`wildlife-07`).

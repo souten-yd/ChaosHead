@@ -54,10 +54,10 @@ function rangeScree(unit,mode,t,p,c,battle=false) {
   if(mode===4&&p>.36)wildlifePulse(unit,65+(p-.36)*143,19,12+c*29,3);
 }
 
-function rangeReed(unit,mode,t,p,c) {
+function rangeReed(unit,mode,t,p,c,battle=false) {
   const tail=Math.sin(t*(mode===1?5.1:2.1));
-  const leap=mode===1?Math.max(0,tail):mode===3?c:0;
-  ctx.translate(mode===1?Math.sin(t*2)*49:0,-leap*43+tail*6);
+  const leap=mode===1?Math.max(0,tail):mode===3||battle&&mode===2?c:0;
+  ctx.translate(mode===1&&!battle?Math.sin(t*2)*49:0,-leap*43+tail*6);
   wildlifeOval(unit,0,0,43,12,tail*.11);
   for(const side of [-1,1]){
     const tip=[-24+tail*13,side*(39+leap*11)];
@@ -66,7 +66,7 @@ function rangeReed(unit,mode,t,p,c) {
     if(mode===4&&p>.36)wildlifePulse(unit,57+(p-.36)*169,side*17,11+c*19,2.6);
   }
   wildlifeStroke(unit,[-38,0],[-57,tail*20],[-74,tail*27],6);
-  if(mode===2&&p>.37)wildlifePulse(unit,49+p*133,5,10,2);
+  if(mode===2&&p>.37&&!battle)wildlifePulse(unit,49+p*133,5,10,2);
   if(mode===3)wildlifePulse(unit,32+c*42,43,9+c*24,2.8);
 }
 
@@ -148,14 +148,14 @@ function rangeSaltHare(unit,mode,t,p,c,battle=false) {
   if(mode===4&&p>.36)for(let i=0;i<3;i++)wildlifePulse(unit,57+(p-.36)*165-i*15,22+i*10,12+c*16,2.8);
 }
 
-function rangeTidecup(unit,mode,t,p,c) {
+function rangeTidecup(unit,mode,t,p,c,battle=false) {
   const reach=Math.sin(t*(mode===1?5.7:2.1));
-  ctx.translate(mode===1?Math.sin(t*2)*40:0,Math.sin(t*2)*4);
+  ctx.translate(mode===1&&!battle?Math.sin(t*2)*40:0,Math.sin(t*2)*4);
   const front=[42+reach*11+c*43,-8+c*5];
   wildlifeStroke(unit,[-47,11],[-9,26-reach*12],front,14);
   wildlifeOval(unit,-48+reach*7,13,13,9,.19);
   wildlifeOval(unit,...front,14,10,-.31);
-  if(mode===2&&p>.36)wildlifePulse(unit,front[0]+p*128,2,11,2.5);
+  if(mode===2&&p>.36&&!battle)wildlifePulse(unit,front[0]+p*128,2,11,2.5);
   if(mode===3)wildlifeStroke(unit,front,[104,28],[153-c*48,15],4);
   if(mode===4&&p>.35)for(const y of [-16,12,33])wildlifePulse(unit,58+(p-.35)*158,y,11+c*17,2.6);
 }

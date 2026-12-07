@@ -49,10 +49,10 @@ function wildlifePulse(unit,x,y,r,width) {
   ctx.stroke();
 }
 
-function flintback(unit,mode,t,phase) {
+function flintback(unit,mode,t,phase,charge,battle=false) {
   const curl=mode===3 || mode===4 ? Math.sin(phase*Math.PI)**2 : 0;
   const gait=t*(mode===1?7:1.9);
-  ctx.translate(mode===1?Math.sin(t*2)*50:curl*(mode===4?92:31),-curl*16+Math.sin(gait)*2);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*50):curl*(mode===4?92:31),-curl*16+Math.sin(gait)*2);
   ctx.rotate(curl*(mode===4?2.5:1));
   for(let i=0;i<6;i++){
     const x=i*14-35;

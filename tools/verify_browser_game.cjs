@@ -17,10 +17,11 @@ const credits=await page.evaluate(()=>ChaosGame.setting(1));await page.reload();
 await page.uncheck('#storyMode');await page.selectOption('#stage','2');await page.locator('#start').click();
 // The actor uses the shared lab rig at battle scale and restores the canvas
 // state, while adjacent catalog IDs still use the existing sprite renderer.
-const wildlifeRigs=await page.evaluate(()=>{
+const stageEnemies=JSON.parse(fs.readFileSync(root+'/runtime/stages.json','utf8')).stages.find(stage=>stage.id===2).enemyKeys;
+const wildlifeRigs=await page.evaluate(stageEnemies=>{
  const canvas=document.createElement('canvas');
  const ctx=canvas.getContext('2d');
- const keys=['wildlife-00','wildlife-02','wildlife-05','wildlife-06','wildlife-10'];
+ const keys=stageEnemies;
  const rigs=keys.map(key=>[key,[0,1,2,3,4].map(state=>{
   ctx.clearRect(0,0,canvas.width,canvas.height);
   const rendered=drawFactionRig(ctx,{key},{state,side:1},120,150,.55,1,450);
@@ -29,8 +30,8 @@ const wildlifeRigs=await page.evaluate(()=>{
   for(let i=0;i<pixels.length;i++)checksum=(checksum*31+pixels[i])>>>0;
   return {rendered,checksum,restored:ctx.getTransform().isIdentity&&ctx.globalAlpha===1};
  })]);
- return {rigs,fallback:drawFactionRig(ctx,{key:'wildlife-03'},{state:0},120,150,0,1,450)};
-});
+ return {rigs,fallback:drawFactionRig(ctx,{key:'wildlife-08'},{state:0},120,150,0,1,450)};
+},stageEnemies);
 for(const [key,poses] of wildlifeRigs.rigs){
  assert(poses.every(p=>p.rendered&&p.restored&&p.checksum),key);
  assert.equal(new Set(poses.map(p=>p.checksum)).size,5,key);
