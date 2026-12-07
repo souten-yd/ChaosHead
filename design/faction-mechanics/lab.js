@@ -6,7 +6,13 @@ const tau = Math.PI * 2;
 let mode = 0;
 let started = 0;
 
-for (const unit of orbit) select.add(new Option(`${unit.rank} · ${unit.name}`, unit.id));
+const units = [...orbit, ...abyss];
+for (const [label, faction] of [['オービット', orbit], ['アビス', abyss]]) {
+  const group = document.createElement('optgroup');
+  group.label = label;
+  for (const unit of faction) group.append(new Option(`${unit.rank} · ${unit.name}`, unit.id));
+  select.append(group);
+}
 
 function chooseMode(index) {
   mode = index;
@@ -15,7 +21,7 @@ function chooseMode(index) {
 }
 
 function selectUnit() {
-  const unit = orbit[select.selectedIndex];
+  const unit = units[select.selectedIndex];
   document.querySelector('#origin').textContent = `${unit.mobility} — ${unit.origin}`;
   const labels = ['待機', '移動', ...unit.weapons];
   controls.replaceChildren(...labels.map((label, index) => {
@@ -110,13 +116,18 @@ function fire(unit, muzzles, phase, accent) {
 }
 
 function draw(now) {
-  const unit = orbit[select.selectedIndex];
+  const unit = units[select.selectedIndex];
   const [accent, frame, light] = unit.colors;
   const t = Math.max(0, (now - started) / 1000);
   const phase = t % 2.3 / 2.3;
   const motion = t * (mode === 1 ? 7 : 2);
   const charge = mode >= 2 ? Math.sin(phase * Math.PI) : 0;
   ctx.clearRect(0,0,640,320);
+  if (unit.arms) {
+    drawAbyss(ctx, unit, mode, t);
+    requestAnimationFrame(draw);
+    return;
+  }
   ctx.save();
   ctx.translate(265 + (mode === 1 ? Math.sin(t*2) * 65 : 0), 160 + Math.sin(motion) * (unit.body === 'cradle' ? 2 : 7));
   ctx.scale(1.65,1.65);

@@ -2,18 +2,20 @@
 <html lang="ja">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>オービット機体試験場 | ChaosHead</title>
+<title>派閥機体試験場 | ChaosHead</title>
 <style>
 body{color:#e2edf3;background:#142029;font:1rem system-ui;margin:0 auto;padding:1.5rem;max-width:850px}
 canvas{display:block;background:#0c151d;width:100%;height:auto}
 button,select{font:inherit;color:inherit;background:#213542;border:1px solid #86adbd;padding:.55rem;margin:0 .35rem .35rem 0}
 button[aria-pressed=true]{background:#007568}p{line-height:1.6}
 </style>
-<h1>オービット機体試験場</h1>
+<h1>派閥機体試験場</h1>
 <label>機体 <select id="unit"></select></label>
 <p id="origin"></p>
 <canvas width="640" height="320" aria-label="機体の関節と攻撃の動作"></canvas>
 <p id="moves"></p>
 <script src="orbit.js"></script>
+<script src="abyss.js"></script>
+<script src="soft-body.js"></script>
 <script src="lab.js"></script>
 </html>
