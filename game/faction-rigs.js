@@ -1,5 +1,5 @@
 // This file is embedded with the shared Wildlife Lab renderers in a closure.
-const unitsById=new Map([...wildlife,...wildlifeRange,...wildlifeCommand,...swarm,...nullMachines,...nullService,...nullCommand,...nullFrontier,...iron,...ironService,...ironCommand].map(unit=>[unit.id,unit]));
+const unitsById=new Map([...wildlife,...wildlifeRange,...wildlifeCommand,...swarm,...nullMachines,...nullService,...nullCommand,...nullFrontier,...iron,...ironService,...ironCommand,...ironForge].map(unit=>[unit.id,unit]));
 function drawSwarmBattle(unit,mode,t,phase,_pose,_battle,attack,showEffects) {
   drawSwarm(unit,mode,t,phase,attack,showEffects);
 }
@@ -99,6 +99,17 @@ const campaignRigs=new Map([
   ['enemy-iron-20',['iron-gantry',commandGantry,0]],
   ['enemy-iron-21',['iron-indexer',commandIndexer,0]],
   ['enemy-iron-22',['iron-straddle',commandStraddle,0]],
+  ['enemy-iron-16',['iron-crank',ironForgePose]],
+  ['enemy-iron-17',['iron-ratchetjaw',ironForgePose]],
+  ['enemy-iron-18',['iron-hopper',ironForgePose]],
+  ['enemy-iron-19',['iron-ladle',ironForgePose]],
+  ['enemy-iron-23',['iron-rollercouple',ironForgePose]],
+  ['enemy-iron-24',['iron-screwjack',ironForgePose]],
+  ['enemy-iron-25',['iron-sinter',ironForgePose]],
+  ['enemy-iron-26',['iron-shunt',ironForgePose]],
+  ['enemy-iron-27',['iron-scissor',ironForgePose]],
+  ['enemy-iron-28',['iron-forgepress',ironForgePose]],
+  ['enemy-iron-29',['iron-blastkeep',ironForgePose]],
 ].map(([key,[id,draw,altitude=0]])=>[key,{unit:unitsById.get(id),draw,altitude}]));
 
 function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX) {

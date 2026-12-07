@@ -342,6 +342,50 @@
       "crc32": 2351888324
     },
     {
+      "id": 1808,
+      "path": "enemy-iron-16.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "afefc4f01331870fb8ebd0387716bd0cf6f8137da5384363218422aef8ad4438",
+      "crc32": 380956066
+    },
+    {
+      "id": 1809,
+      "path": "enemy-iron-17.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "86b3f82c9fd102e4c012fe9bd6f47e39a387423419f04eed1d0888086289573e",
+      "crc32": 1218410395
+    },
+    {
+      "id": 1810,
+      "path": "enemy-iron-18.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "06cb0379827d8993f6680d95d210bb49e1391690c3284787456cd46714a30964",
+      "crc32": 2076268714
+    },
+    {
+      "id": 1811,
+      "path": "enemy-iron-19.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "d50a50da17f3e9177f9015bd763070700284c358da6fa21461f5840e1ebb73c8",
+      "crc32": 75820197
+    },
+    {
       "id": 1812,
       "path": "enemy-iron-20.rgb",
       "format": "rgb565le-frames",
@@ -373,6 +417,83 @@
       "bytes": 282240,
       "sha256": "5d2431e32549fef2a5e879d6a3987cc5bf311feb750c25282525b7de399f35f1",
       "crc32": 607747179
+    },
+    {
+      "id": 1815,
+      "path": "enemy-iron-23.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "3d8f5451896bbe54d3444e498ffab165c433ee6ccfddfe725ca9dd4bd5033ed5",
+      "crc32": 4194424791
+    },
+    {
+      "id": 1816,
+      "path": "enemy-iron-24.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "5d9e3eb8000b7f6b99a22fb266bf24f68536c40085c4f78c3ad32660780a5b56",
+      "crc32": 3117734801
+    },
+    {
+      "id": 1817,
+      "path": "enemy-iron-25.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "4b2c5ba9f31b503882e30e7b2d2043cf51c2822423a27d59d9d4f6cddbff1009",
+      "crc32": 143011876
+    },
+    {
+      "id": 1818,
+      "path": "enemy-iron-26.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "a86f5043c0406edbf276803ed5bbfba21741ee89a1993990c4bee11a139f515a",
+      "crc32": 92975531
+    },
+    {
+      "id": 1819,
+      "path": "enemy-iron-27.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "4d39aed5c832e7dcfe4a2ea0d4979945f9e75c3b3b8eb26f38d584130c6311e5",
+      "crc32": 1707740012
+    },
+    {
+      "id": 1820,
+      "path": "enemy-iron-28.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "353815fa0f2a9632ca473f41b9774ed0ec2dadbf7744a5c8ec86fc769b6a57a7",
+      "crc32": 1216799786
+    },
+    {
+      "id": 1821,
+      "path": "enemy-iron-29.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "ced9c2a490e6f91f21ff3974cf0347f2ad5f95002242b8a019cb5d6b0a7e63e4",
+      "crc32": 1509911730
     },
     {
       "id": 2560,
