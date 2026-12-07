@@ -5,6 +5,7 @@ struct FactionArt { uint16_t key, stage; const char* path; uint32_t crc; uint8_t
 inline constexpr uint8_t kFactionPoseWidth=72, kFactionPoseHeight=56;
 inline constexpr FactionArt kIllustratedArt[]={
  {50,0,"/ChaosHead/story/variants/illustrated-ally-50.rgb",2260479521u,51,80,false},
+ {54,0,"/ChaosHead/story/variants/illustrated-ally-54.rgb",1167111426u,51,80,false},
  {283,0,"/ChaosHead/story/variants/illustrated-enemy-27.rgb",3164063972u,35,0,false},
  {284,0,"/ChaosHead/story/variants/illustrated-enemy-28.rgb",382934444u,51,80,false},
  {302,50,"/ChaosHead/story/variants/illustrated-enemy-46-stage-50.rgb",2908462703u,51,80,false},
@@ -21,6 +22,7 @@ inline constexpr FactionArt kIllustratedArt[]={
  {773,0,"/ChaosHead/story/variants/illustrated-ally-prism-05.rgb",1774110391u,51,80,false},
  {1024,0,"/ChaosHead/story/variants/illustrated-ally-orbit-00.rgb",3988818780u,51,80,false},
  {1025,0,"/ChaosHead/story/variants/illustrated-ally-orbit-01.rgb",3045083303u,51,80,false},
+ {1028,0,"/ChaosHead/story/variants/illustrated-ally-orbit-04.rgb",950501731u,43,64,false},
  {1280,0,"/ChaosHead/story/variants/illustrated-ally-verdant-00.rgb",2075358848u,51,80,false},
  {1282,0,"/ChaosHead/story/variants/illustrated-ally-verdant-02.rgb",597431718u,51,80,false},
  {1284,0,"/ChaosHead/story/variants/illustrated-ally-verdant-04.rgb",3019403152u,43,64,false},

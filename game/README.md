@@ -199,3 +199,8 @@ Plumb Triad (`enemy-crystal-14` in stage 46) shifts its load between
 fine legs and lowers the probe during its stock special. Root Grip
 (`ally-verdant-02`) uses two root grapples that alternate during
 climbing and swing independently in sword, special and finisher poses.
+
+Switchspan (`ally-54`) pivots the bridge deck and moves its hydraulic
+strut through a separate brace and a forward slam. Hoist Kite
+(`ally-orbit-04`) counter-tilts its paired nacelles as the cradle
+swings, then lowers the cradle during its stock special.

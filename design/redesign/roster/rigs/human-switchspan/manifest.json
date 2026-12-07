@@ -1,0 +1,77 @@
+{
+  "unit": "human-switchspan",
+  "source": "../../sprites/human-switchspan.png",
+  "sourceSha256": "65c373cf8d063732a17c30e52d58bfd6c1614dac0d3cf7a8428514b03c106e0a",
+  "drawOrder": [
+    "tread",
+    "strut",
+    "chassis",
+    "deck"
+  ],
+  "parts": {
+    "tread": {
+      "path": "tread.png",
+      "origin": [
+        8,
+        130
+      ],
+      "pivot": [
+        79,
+        13
+      ],
+      "size": [
+        139,
+        25
+      ],
+      "sha256": "932831bd0ec06cdf7be40d83ad37618729596b934c73ed740105babfd8181ecb"
+    },
+    "strut": {
+      "path": "strut.png",
+      "origin": [
+        112,
+        114
+      ],
+      "pivot": [
+        7,
+        11
+      ],
+      "size": [
+        75,
+        23
+      ],
+      "sha256": "1699a5eda6da46c238f79eb846437329dbf9dd242156733ef66dda7c0ef5dc39"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        8,
+        59
+      ],
+      "pivot": [
+        120,
+        95
+      ],
+      "size": [
+        239,
+        86
+      ],
+      "sha256": "e154b282c766006d9c22628f07532861d75cc4097c18b014aaba3fd607306602"
+    },
+    "deck": {
+      "path": "deck.png",
+      "origin": [
+        112,
+        96
+      ],
+      "pivot": [
+        11,
+        9
+      ],
+      "size": [
+        136,
+        21
+      ],
+      "sha256": "4ddba80ffba15d40b778f6661bb24c4eb8dc5bdc4bdfb200c21d6255b89dac2a"
+    }
+  }
+}

@@ -16,6 +16,21 @@
       "crc32": 2260479521
     },
     {
+      "id": 54,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-ally-54.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "4627e6bf0ce37477796e92947158c5dabc4bcf3172d0b4fd13df0ad6b008ba33",
+      "crc32": 1167111426
+    },
+    {
       "id": 283,
       "alternates": [],
       "path": "illustrated-enemy-27.rgb",
@@ -249,6 +264,20 @@
       "bytes": 411264,
       "sha256": "7cbab060df58b16242adfcd59e7f881693b2de747b6d3008ea7b9a9b622f2ba9",
       "crc32": 3045083303
+    },
+    {
+      "id": 1028,
+      "alternates": [
+        6
+      ],
+      "path": "illustrated-ally-orbit-04.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 43,
+      "bytes": 346752,
+      "sha256": "48c72619f85340f6d922bf22a5765702781793a55db1bd95c759eeafebf2b92f",
+      "crc32": 950501731
     },
     {
       "id": 1280,
