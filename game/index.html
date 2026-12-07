@@ -4970,6 +4970,9 @@ function drawArmyCommand(unit,mode,t) {
 }
 
 // This file is embedded with the shared Wildlife Lab renderers in a closure.
+// 2026-12-08: Codex's faction rigs are OFF by default (flat single-colour shapes, lower quality than the original 48x48 core art).
+// Everything below is kept; flip this one switch (or call drawFactionRig.setEnabled(true)) to bring them back.
+let factionRigsEnabled=false;
 const unitsById=new Map([...wildlife,...wildlifeRange,...wildlifeCommand,...swarm,...nullMachines,...nullService,...nullCommand,...nullFrontier,...iron,...ironService,...ironCommand,...ironForge,...crystal,...crystalService,...crystalCommand,...crystalFaults,...abyss,...abyssService,...abyssCommand,...abyssHadal,...humanEnemy,...armyService,...armyCommand].map(unit=>[unit.id,unit]));
 function drawSwarmBattle(unit,mode,t,phase,_pose,_battle,attack,showEffects) {
   drawSwarm(unit,mode,t,phase,attack,showEffects);
@@ -5175,6 +5178,7 @@ const campaignRigs=new Map([
 ].map(([key,[id,draw,altitude=0]])=>[key,{unit:unitsById.get(id),draw,altitude}]));
 
 function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX) {
+  if(!factionRigsEnabled)return false;
   const rig=campaignRigs.get(unit.key);
   if(!rig?.unit)return false;
   const state=fighter.state;
@@ -5220,7 +5224,9 @@ function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX) 
   }
   return true;
 }
-drawFactionRig.has=key=>Boolean(campaignRigs.get(key)?.unit);
+drawFactionRig.has=key=>factionRigsEnabled&&Boolean(campaignRigs.get(key)?.unit);
+drawFactionRig.setEnabled=value=>{factionRigsEnabled=Boolean(value)};
+Object.defineProperty(drawFactionRig,'enabled',{get:()=>factionRigsEnabled});
 return drawFactionRig;
 
 })();

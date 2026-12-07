@@ -1,5 +1,5 @@
 """Install actual registered story RGB assets; preserve unrelated SD contents."""
-import argparse,hashlib,json,shutil,tempfile,zlib
+import os, argparse,hashlib,json,shutil,tempfile,zlib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 import sys;sys.path.insert(0,str(ROOT))
@@ -44,8 +44,9 @@ def install(output):
   raw=(arc/'arc-index.rgb').read_bytes()
   if len(raw)!=record['bytes'] or len(raw)!=record['width']*record['height']*record['frames']*2 or hashlib.sha256(raw).hexdigest()!=record['sha256'] or zlib.crc32(raw)!=record['crc32']:raise ValueError('Arc Index integrity failure')
   records.append((dict(record,path='variants/arc-index.rgb'),raw))
+ # 勢力の関節つきの機体（Codex の faction rig）の焼き込みは既定で入れない（2026-12-08・従来の機体の絵で描く）。戻すときは CHAOS_FACTION_RIGS=1 で入れ、ファームも -DCHAOS_FACTION_RIGS=1 で作る
  faction=ROOT.parent/'design/faction-mechanics/cores3'
- for record in json.loads((faction/'manifest.json').read_text())['records']:
+ for record in (json.loads((faction/'manifest.json').read_text())['records'] if os.environ.get('CHAOS_FACTION_RIGS')=='1' else []):
   source=(faction/record['path']).resolve()
   if source.parent!=faction.resolve() or not source.is_file():raise ValueError('Unsafe or missing faction pose path')
   raw=source.read_bytes()

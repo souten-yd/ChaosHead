@@ -5,6 +5,11 @@ namespace chaos {
 struct FactionArt { uint16_t key; const char* path; uint32_t crc; };
 inline constexpr uint8_t kFactionPoseWidth=72, kFactionPoseHeight=56;
 inline constexpr uint32_t kFactionPoseBytes=282240;
+// Faction rigs are off (2026-12-08): the units draw with their core art. Build with -DCHAOS_FACTION_RIGS=1 (and install the atlases) to bring them back.
+#ifndef CHAOS_FACTION_RIGS
+#define CHAOS_FACTION_RIGS 0
+#endif
+inline constexpr bool kFactionRigsEnabled=CHAOS_FACTION_RIGS!=0;
 inline constexpr FactionArt kFactionArt[]={
  {263,"/ChaosHead/story/variants/enemy-07.rgb",1126923058u},
  {264,"/ChaosHead/story/variants/enemy-08.rgb",2518802410u},

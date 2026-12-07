@@ -34,6 +34,7 @@ function crc32(bytes){
    canvas.width=width; canvas.height=height;
    const ctx=canvas.getContext('2d',{willReadFrequently:true});
    const poses=clips.flatMap(([state,count,fps])=>Array.from({length:count},(_,i)=>({state,phase:i/count,time:1000*i/fps})));
+   drawFactionRig.setEnabled(true); // rigs are off by default in the game (2026-12-08); the baking tool needs them
    function render(g,key,attack,pose,x,ground){
     const {state,phase,time}=pose;
     if(!drawFactionRig(g,{key},{state,side:1,attack},x,ground,phase,1.25,time))throw new Error('Missing campaign rig: '+key);
@@ -101,6 +102,11 @@ namespace chaos {
 struct FactionArt { uint16_t key; const char* path; uint32_t crc; };
 inline constexpr uint8_t kFactionPoseWidth=${width}, kFactionPoseHeight=${height};
 inline constexpr uint32_t kFactionPoseBytes=${records[0].bytes};
+// Faction rigs are off (2026-12-08): the units draw with their core art. Build with -DCHAOS_FACTION_RIGS=1 (and install the atlases) to bring them back.
+#ifndef CHAOS_FACTION_RIGS
+#define CHAOS_FACTION_RIGS 0
+#endif
+inline constexpr bool kFactionRigsEnabled=CHAOS_FACTION_RIGS!=0;
 inline constexpr FactionArt kFactionArt[]={
 ${records.map(record=>` {${record.id},"/ChaosHead/story/variants/${record.path}",${record.crc32}u},`).join('\n')}
 };

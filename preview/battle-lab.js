@@ -16,7 +16,9 @@ const SPRITE_FACTION={human:'human-enemy',null:'enemy-null',swarm:'enemy-swarm',
 const ENV=DATA.environments.map(e=>e.key);
 const factionNames=new Map(DATA.units.map(u=>[u.faction,u.factionName]));
 const indexOfRuntime=new Map(LAB.runtimeKeys.map((k,i)=>[k,i]));
-const rigTable=B.drawFactionRig.rigs;
+// 勢力の関節つきの機体（Codex の faction rig）は既定で off（game/faction-rigs.js の 1 つの切り替え）。off の間は、戦闘と同じく芯で出し、試験場のみの機体は一覧に出さない
+const rigsOn=B.drawFactionRig.enabled;
+const rigTable=rigsOn?B.drawFactionRig.rigs:new Map();
 
 /* ---- どの作戦に出るか（runtime/catalog.json の stages）と、物語の配置（story/roster_placement.json） ---- */
 const appear=DATA.units.map(()=>[]);
@@ -34,7 +36,7 @@ DATA.units.forEach((unit,index)=>{const rig=rigTable.get(unit.key),has=rig&&rig.
  add({id:'u:'+unit.key,type:'unit',unit,index,faction:unit.faction,kind:has?'rig':arc?'arc':'core',rig:has?rig:null,
   name:has?rig.unit.name:unit.name,sub:unit.key,search:[unit.name,unit.key,has?rig.unit.name+' '+rig.unit.id:''].join(' ').toLowerCase()})});
 const used=new Set([...rigTable.values()].filter(r=>r.unit).map(r=>r.unit.id));let rigTotal=0;
-for(const [label,units] of B.factions)for(const rigUnit of units){rigTotal++;if(used.has(rigUnit.id))continue;
+if(rigsOn)for(const [label,units] of B.factions)for(const rigUnit of units){rigTotal++;if(used.has(rigUnit.id))continue;
  add({id:'r:'+rigUnit.id,type:'lab',rigUnit,faction:RIG_FACTION[label]||label,kind:'lab',name:rigUnit.name,sub:rigUnit.id,search:(rigUnit.name+' '+rigUnit.id+' '+label).toLowerCase()})}
 {const seen=new Map(),use=(sprite,role,stage,index)=>{const id='c:'+sprite+'/'+role;let e=seen.get(id);
   if(!e){const s=role==='base'?CODEX.sprites[sprite+'/base']:placement(stage,index,role==='boss');if(!s)return;
@@ -120,7 +122,7 @@ function info(){const e=sel.entry,r=e.type==='base'?null:rigUnitOf(),box=dom.blI
  kids.push(el('h3',{textContent:path==='codex'?(e.type==='base'?e.sprite.label:placement(sel.stage,sel.index,sel.boss).label):e.name}));
  kids.push(el('div',{className:'key',textContent:[e.type==='lab'?e.sub:e.type==='base'?e.spriteId:sel.unit.key,factionNames.get(e.faction)||e.faction,sel.unit&&e.type!=='lab'?sel.unit.name:null].filter(Boolean).join(' ・ ')}));
  if(e.type==='lab')kids.push(el('div',{className:'bl-order'},el('span',{className:'tag green',textContent:'試験場のみ'}),'Codex の関節つきの機体。戦闘にはまだ出ていない（game/faction-rigs.js に登録が無い）。'));
- else kids.push(el('div',{className:'bl-order'},el('span',{textContent:'戦闘の描き方'}),...ORDER.flatMap(([key,label],i)=>[i?el('span',{textContent:'→'}):null,el('span',{className:'tag'+(key===path?' onpath':''),textContent:label})])));
+ else kids.push(el('div',{className:'bl-order'},el('span',{textContent:'戦闘の描き方'}),...ORDER.filter(([key])=>rigsOn||key!=='rig').flatMap(([key,label],i)=>[i?el('span',{textContent:'→'}):null,el('span',{className:'tag'+(key===path?' onpath':''),textContent:label})])));
  if(path==='codex'){const s=e.type==='base'?e.sprite:placement(sel.stage,sel.index,sel.boss);
   kids.push(el('p',{},el('span',{className:'tag amber',textContent:'Codex の roster の絵'}),` ${s.name}。作戦 ${sel.stage} の${e.type==='base'?'敵の拠点':sel.boss?'大型機':'敵の編成の 1 種類'}として、見た目だけを替える（強さ・当たり・時間は元の機体のまま。CoreS3 は元の絵）。`));
   if(e.type!=='base')kids.push(el('p',{className:'note',textContent:`元の機体: ${sel.unit.name}（${sel.unit.key}）${byId.get('u:'+sel.unit.key).rig?' ・ 配置の無い作戦では関節つきの機体「'+byId.get('u:'+sel.unit.key).rig.unit.name+'」':''}。一枚絵なので、動きは位置・傾き・明滅だけ。`}))}
@@ -211,11 +213,11 @@ window.LabVisible=new Set(['stage','gallery','baseStage','baseCompare','baseGall
 function start(){
  const count=kind=>entries.filter(e=>e.kind===kind).length;
  chips(dom.blFactions,[['all','全勢力'],...[...factionNames].map(([key,name])=>[key,name])],v=>{factionFilter=v});
- chips(dom.blKinds,Object.entries(KIND_LABEL).map(([key,label])=>[key,key==='all'?label:`${label} ${count(key)}`]),v=>{kindFilter=v});
- dom.blCount.textContent=`機体 ${DATA.units.length} ・ 関節つき ${rigTotal}（戦闘 ${count('rig')} ／ 試験場のみ ${count('lab')}）・ 物語の配置 ${count('codex')}`;
- const total=document.getElementById('rigCount');if(total)total.textContent=rigTotal;
+ chips(dom.blKinds,Object.entries(KIND_LABEL).filter(([key])=>rigsOn||(key!=='rig'&&key!=='lab')).map(([key,label])=>[key,key==='all'?label:`${label} ${count(key)}`]),v=>{kindFilter=v});
+ dom.blCount.textContent=rigsOn?`機体 ${DATA.units.length} ・ 関節つき ${rigTotal}（戦闘 ${count('rig')} ／ 試験場のみ ${count('lab')}）・ 物語の配置 ${count('codex')}`:`機体 ${DATA.units.length} ・ 物語の配置 ${count('codex')}`;
+ const total=document.getElementById('rigCount');if(total)total.textContent=rigsOn?rigTotal:'0（勢力の関節つきの機体は無効）';
  buildGrid();applyFilter();resize();new ResizeObserver(resize).observe(dom.blStage.parentElement);
- select((entries.find(e=>e.kind==='rig')||entries[0]).id);requestAnimationFrame(loop)}
+ select((entries.find(e=>e.kind==='rig')||entries.find(e=>e.kind==='codex')||entries[0]).id);requestAnimationFrame(loop)}
 if(window.CombatLabReady)start();else window.addEventListener('combatlab-ready',start,{once:true});
 
 window.BattleLab={entries,appear,select,setMotion,setStage,setView,pause,expectedPath,
