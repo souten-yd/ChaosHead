@@ -73,6 +73,14 @@ inline constexpr FactionArt kFactionArt[]={
  {2835,"/ChaosHead/story/variants/enemy-null-19.rgb",3146235453u},
  {2836,"/ChaosHead/story/variants/enemy-null-20.rgb",3599530158u},
  {2837,"/ChaosHead/story/variants/enemy-null-21.rgb",3141071740u},
+ {2838,"/ChaosHead/story/variants/enemy-null-22.rgb",3759762728u},
+ {2839,"/ChaosHead/story/variants/enemy-null-23.rgb",368564911u},
+ {2840,"/ChaosHead/story/variants/enemy-null-24.rgb",4000599756u},
+ {2841,"/ChaosHead/story/variants/enemy-null-25.rgb",2582004189u},
+ {2842,"/ChaosHead/story/variants/enemy-null-26.rgb",2692556309u},
+ {2843,"/ChaosHead/story/variants/enemy-null-27.rgb",1248717567u},
+ {2844,"/ChaosHead/story/variants/enemy-null-28.rgb",1202142851u},
+ {2845,"/ChaosHead/story/variants/enemy-null-29.rgb",1179604807u},
 };
 static_assert(kFactionPoseBytes==kFactionPoseWidth*kFactionPoseHeight*kPoseCount*2,"Faction pose size");
 }

@@ -60,3 +60,7 @@ rotating housings.
 
 Null rig coverage extends through stages 21, 28, 35 and 42, including the
 Parity Seesaw, Key Cascade, Root Vault and Quarantine Dome boss assignments.
+
+All 30 existing Null entries now use distinct articulated rigs. Silent
+Citadel opens five isolation shells in sequence when it appears as the
+boss in stages 84, 91 and 98. The browser pose test covers every Null stage.

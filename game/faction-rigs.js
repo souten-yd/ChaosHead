@@ -1,5 +1,5 @@
 // This file is embedded with the shared Wildlife Lab renderers in a closure.
-const unitsById=new Map([...wildlife,...wildlifeRange,...wildlifeCommand,...swarm,...nullMachines,...nullService,...nullCommand].map(unit=>[unit.id,unit]));
+const unitsById=new Map([...wildlife,...wildlifeRange,...wildlifeCommand,...swarm,...nullMachines,...nullService,...nullCommand,...nullFrontier].map(unit=>[unit.id,unit]));
 function drawSwarmBattle(unit,mode,t,phase,_pose,_battle,attack,showEffects) {
   drawSwarm(unit,mode,t,phase,attack,showEffects);
 }
@@ -72,6 +72,14 @@ const campaignRigs=new Map([
   ['enemy-null-19',['null-capstan',serviceNullCapstan,0]],
   ['enemy-null-20',['null-offset',nullOffset,8]],
   ['enemy-null-21',['null-sluice',nullSluice,6]],
+  ['enemy-null-22',['null-dovetail',nullFrontierPose,0]],
+  ['enemy-null-23',['null-keystone',nullFrontierPose,0]],
+  ['enemy-null-24',['null-louver',nullFrontierPose,7]],
+  ['enemy-null-25',['null-platen',nullFrontierPose,0]],
+  ['enemy-null-26',['null-ferrule',nullFrontierPose,7]],
+  ['enemy-null-27',['null-pantograph',nullFrontierPose,0]],
+  ['enemy-null-28',['null-escapement',nullFrontierPose,0]],
+  ['enemy-null-29',['null-citadel',nullFrontierPose,11]],
 ].map(([key,[id,draw,altitude=0]])=>[key,{unit:unitsById.get(id),draw,altitude}]));
 
 function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX) {

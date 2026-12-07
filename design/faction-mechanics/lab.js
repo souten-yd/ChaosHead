@@ -6,7 +6,7 @@ const tau = Math.PI * 2;
 let mode = 0;
 let started = 0;
 
-const factions = [['オービット', [...orbit, ...orbitService, ...orbitCommand]], ['アビス', [...abyss, ...abyssService, ...abyssCommand]], ['クリスタル', [...crystal, ...crystalService, ...crystalCommand]], ['アイアン', [...iron, ...ironService, ...ironCommand]], ['スウォーム', swarm], ['ヌル', [...nullMachines, ...nullService, ...nullCommand]], ['ヴァーダント', [...verdant, ...verdantService, ...verdantCommand]], ['プリズム', [...prism, ...prismService, ...prismCommand]], ['ハイブリッド', [...hybrid, ...hybridService, ...hybridCommand]], ['原生生物', [...wildlife, ...wildlifeRange, ...wildlifeCommand]], ['人類連合', [...humanAlly, ...coalitionService, ...coalitionCommand]], ['敵対人類軍', [...humanEnemy, ...armyService, ...armyCommand]]];
+const factions = [['オービット', [...orbit, ...orbitService, ...orbitCommand]], ['アビス', [...abyss, ...abyssService, ...abyssCommand]], ['クリスタル', [...crystal, ...crystalService, ...crystalCommand]], ['アイアン', [...iron, ...ironService, ...ironCommand]], ['スウォーム', swarm], ['ヌル', [...nullMachines, ...nullService, ...nullCommand, ...nullFrontier]], ['ヴァーダント', [...verdant, ...verdantService, ...verdantCommand]], ['プリズム', [...prism, ...prismService, ...prismCommand]], ['ハイブリッド', [...hybrid, ...hybridService, ...hybridCommand]], ['原生生物', [...wildlife, ...wildlifeRange, ...wildlifeCommand]], ['人類連合', [...humanAlly, ...coalitionService, ...coalitionCommand]], ['敵対人類軍', [...humanEnemy, ...armyService, ...armyCommand]]];
 const units = factions.flatMap(([, units]) => units);
 for (const [label, faction] of factions) {
   const group = document.createElement('optgroup');
@@ -131,6 +131,7 @@ function renderMachine(unit, mode, t) {
   if (unit.grove) return drawVerdantCommand(unit, mode, t);
   if (unit.nursery) return drawVerdantService(unit, mode, t);
   if (unit.architecture) return drawVerdant(unit, mode, t);
+  if (unit.frontier) return drawNullFrontier(unit, mode, t);
   if (unit.command) return drawNullCommand(unit, mode, t);
   if (unit.route) return drawNullService(unit, mode, t);
   if (unit.pattern) return drawNullMachine(unit, mode, t);
