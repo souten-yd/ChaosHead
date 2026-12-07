@@ -108,3 +108,9 @@ Parallax uses the Null relay slot `enemy-null-05`. Its aerial angles
 into a beam shot while the two vector vanes stabilize the hollow frame.
 The special clip spreads the vanes and the finisher shifts the frame
 forward as the vanes fold.
+
+Crescent Keeper uses `enemy-crystal-29` for the stage 95 boss. Its two
+leg groups brace as the articulated shield tilts forward. The boss
+finisher swings the shield sideways, with the neck counterbalancing.
+The existing chapter-specific boss placements in stages 25 and 60
+remain available.
