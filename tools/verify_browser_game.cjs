@@ -18,7 +18,7 @@ await page.uncheck('#storyMode');await page.selectOption('#stage','2');await pag
 // The actor uses the shared lab rig at battle scale and restores the canvas
 // state, while adjacent catalog IDs still use the existing sprite renderer.
 const stageDefinitions=JSON.parse(fs.readFileSync(root+'/runtime/stages.json','utf8')).stages;
-const coveredStages=new Set([2,3,10,17,24,31]);
+const coveredStages=new Set([2,4,11,18,25,32]);
 const stageEnemies=stageDefinitions.filter(stage=>coveredStages.has(stage.id)||/^(enemy-swarm|enemy-null|enemy-iron)-/.test(stage.bossKey))
  .flatMap(stage=>[...stage.enemyKeys,stage.bossKey]);
 const primaryAttacks=Object.fromEntries(JSON.parse(fs.readFileSync(root+'/runtime/catalog.json','utf8')).units.map(unit=>[unit.key,unit.primary]));

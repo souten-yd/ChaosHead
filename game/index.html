@@ -3016,10 +3016,536 @@ function drawIronForge(unit,mode,t) {
   ctx.restore();
 }
 
+'use strict';
+
+const crystal = [
+  {
+    id: 'crystal-palimpsest', name: 'パリンプセスト', rank: '機体', mobility: '結晶脚・交互歩行',
+    origin: '鉱床のひび割れを封じて巡回する保線機。脚先の結晶を伸ばして固定し、割れ目をまたいで次の足場へ移る。',
+    colors: ['#80e5d9', '#295d6a', '#f0ffcc'], form: 'walker',
+    weapons: ['稜線片射', '断面杭', '連晶踏破'],
+  },
+  {
+    id: 'crystal-moirage', name: 'モアラージュ', rank: '中ボス', mobility: '分離式浮遊',
+    origin: '結晶都市の観測器が姿勢制御を分担する群機へ発展。核と三枚の反射板が離れて移動し、別々の断面から標的を照らす。',
+    colors: ['#d4acff', '#54466c', '#f8dfff'], form: 'mirrors',
+    weapons: ['屈折射', '観測面転置', '三面多重像'],
+  },
+  {
+    id: 'crystal-stratum', name: 'ストラタム', rank: '大ボス', mobility: '層状組替・支柱式',
+    origin: '地層の荷重を分散する旧結晶都市の基礎。自重を支柱へ預け、装甲層が水平に滑って別の砲口を露出する。',
+    colors: ['#e6b968', '#775840', '#fff0b2'], form: 'strata',
+    weapons: ['層間弾', '褶曲閉鎖', '基盤露出・柱列崩落'],
+  },
+];
+
+function crystalShard(x, y, length, width, angle, unit) {
+  const [edge, mineral, glare] = unit.colors;
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.rotate(angle);
+  plate([[length,0],[length*.26,-width],[-length*.55,-width*.62],[-length*.67,width*.46],[0,width]],mineral,edge);
+  plate([[length,0],[length*.26,-width],[-length*.45,0],[0,width*.26]],edge,glare);
+  ctx.restore();
+}
+
+let crystalEffects=true;
+function crystalRay(points, color, width=2) {
+  if(!crystalEffects&&points.some(([x])=>x>116))return;
+  ctx.beginPath();
+  points.forEach(([x,y],i)=>i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.stroke();
+}
+
+function crystalWalker(unit, mode, cycle, t, battle=false) {
+  const glare = unit.colors[2];
+  const step = t * (mode === 1 ? 5 : 1.4);
+  const brace = mode >= 2 ? Math.sin(cycle * Math.PI) : 0;
+  ctx.translate(mode === 1 ? (battle?0:Math.sin(t*2)*48) : 0, Math.sin(step)*3);
+  for (const [i, hip] of [-40,-13,14,41].entries()) {
+    const stride = Math.sin(step + i * Math.PI);
+    const x = hip + stride * 20 * (mode === 1 ? 1 : .23);
+    const plant = mode === 1 ? Math.max(0,stride)*15 : 0;
+    const y = 61 - plant + brace * 10;
+    const angle = Math.atan2(y-13,x-hip);
+    crystalShard(hip,13,Math.hypot(x-hip,y-13)*.81,7,angle,unit);
+    crystalShard(x,y,15 + brace*12,6,mode === 3 ? -.23 : .18,unit);
+  }
+  crystalShard(-12,0,56,22,-.08,unit);
+  crystalShard(31,-8,28,12,-.31,unit);
+  if (mode < 2 || cycle < .36) return;
+  const p = (cycle - .36) / .64;
+  if (mode === 2) {
+    crystalShard(68+p*162,-15-p*7,15,4,-.08,unit);
+  } else if (mode === 3) {
+    const rise = Math.sin(p*Math.PI);
+    crystalShard(103,63,5+rise*55,11,-1.5,unit);
+  } else {
+    for (let i=0;i<6;i++) {
+      const rise = Math.sin(Math.PI*Math.max(0,Math.min(1,p*2-i*.17)));
+      if (rise > 0) crystalShard(69+i*24,64,10+rise*37,6,-1.18,unit);
+    }
+    crystalRay([[13,69],[80,69],[100+p*120,61]],glare);
+  }
+}
+
+function crystalMirrors(unit, mode, cycle, t, battle=false) {
+  const moving = mode === 1;
+  const charge = mode >= 2 ? Math.sin(cycle*Math.PI) : 0;
+  const teleport = mode === 3 ? 64*Math.floor(cycle*3)/2 : 0;
+  ctx.translate(teleport + (moving ? (battle?0:45*Math.sin(t*2.6)) : 0), Math.sin(t*2)*11);
+  const nodes = [[-52,-37],[43,-46],[37,46]].map(([x,y],i) => {
+    const spread = 1 + charge*.4 + (moving ? Math.sin(t*3+i)*.29 : 0);
+    return [x*spread,y*spread];
+  });
+  crystalShard(0,0,27,22,-.4+t*.45,unit);
+  for (const [i,[x,y]] of nodes.entries()) crystalShard(x,y,25,10,t*.73+i+charge,unit);
+  if (!crystalEffects || mode < 2 || cycle < .32) return;
+  const p = (cycle - .32) / .68;
+  if (mode === 2) crystalRay([[0,0],nodes[1],[104+p*95,-9]],unit.colors[2]);
+  if (mode === 3) {
+    const alpha=ctx.globalAlpha;
+    ctx.globalAlpha*=.7*(1-p);
+    crystalRay([[-teleport,0],nodes[0],nodes[2],[-teleport,0]],unit.colors[0],4);
+    ctx.globalAlpha=alpha;
+  }
+  if (mode === 4) {
+    for (const [i,node] of nodes.entries()) {
+      crystalRay([[0,0],node,[154+p*75, (i-1)*15]],unit.colors[2],2.5);
+      crystalShard(154+p*75,(i-1)*15,12,5,t+i,unit);
+    }
+  }
+}
+
+function crystalStrata(unit, mode, cycle, t, battle=false) {
+  const step = t*3.3;
+  const charge = mode >= 2 ? Math.sin(cycle*Math.PI) : 0;
+  ctx.translate(mode === 1 ? (battle?0:30*Math.sin(t*2)) : 0, 3);
+  for (const [i,x] of [-49,-17,17,49].entries()) {
+    const y = mode === 1 ? 58 - Math.max(0,Math.sin(step+i*1.6))*18 : 62;
+    const s = mode === 1 ? 13*Math.cos(step+i*1.6) : 0;
+    crystalShard(x,22,36+s*.2,11,1.57+s*.025,unit);
+    crystalShard(x+s,y,16,7,.12,unit);
+  }
+  crystalShard(10,-1,50,21,-.03,unit);
+  for (const i of [-1,0,1]) {
+    const slide = mode === 1 ? Math.sin(step+i) * 12 : i * charge * (mode === 4 ? 41 : 19) + Math.sin(t * 1.8 + i) * 2.2;
+    crystalShard(-12+slide,i*19,61,10,i*-.12,unit);
+  }
+  if (mode < 2 || cycle < .33) return;
+  const p = (cycle - .33)/.67;
+  if (mode === 2) {
+    for (const i of [-1,0,1]) crystalShard(63+p*145-i*16,i*18,12,5,0,unit);
+  } else if (mode === 3) {
+    for (const side of [-1,1]) crystalShard(119+18*p,side*(62-48*p),32,11,-side*1.08,unit);
+  } else {
+    crystalRay([[24,0],[208,0]],unit.colors[2],3);
+    for (let i=0;i<5;i++) {
+      const height = Math.sin(Math.PI*Math.max(0,Math.min(1,p*2-i*.15)))*64;
+      if (height > 0) {
+        const length = 10 + height;
+        crystalShard(78+i*31,66-length*.67,length,10,-1.52,unit);
+      }
+    }
+  }
+}
+
+function drawCrystal(unit, mode, t) {
+  ctx.save();
+  ctx.translate(244,156);
+  ctx.scale(1.45,1.45);
+  const cycle = t % 2.3 / 2.3;
+  const render = { walker: crystalWalker, mirrors: crystalMirrors, strata: crystalStrata };
+  render[unit.form](unit,mode,cycle,t);
+  ctx.restore();
+}
+
+'use strict';
+
+const crystalService=[
+  {id:'crystal-cleaver',name:'カットライン',rank:'機体',mobility:'二脚・刃先伸縮',
+   origin:'結晶鉱床の継ぎ目を切り出す作業機。刃先の結晶を伸ばして岩肌に噛ませ、後脚を引き上げる。',
+   colors:['#aed5bd','#3b685d','#fcf4bb'], lattice:'blade',weapons:['刃先短射','断面跳び','脈理連断']},
+  {id:'crystal-rosette',name:'ロゼッタ',rank:'機体',mobility:'放射殻・転動',
+   origin:'崩れた晶洞を転がって通る探査機。外周の六枚の結晶が順に荷重を受け、途中で回転軸を変える。',
+   colors:['#d3abd4','#644669','#ffe3a3'], lattice:'rosette',weapons:['稜角弾','軸替え転撃','花晶放散']},
+  {id:'crystal-catenary',name:'カテナリー',rank:'機体',mobility:'浮遊節・分節追従',
+   origin:'反響を測る標柱の列が、地盤の崩落から自律避難するために動き出した。先頭の進路を後続が時間差でなぞる。',
+   colors:['#92b8cf','#365367','#dcffe9'], lattice:'train',weapons:['節先導弾','分節交差','連晶反響']},
+  {id:'crystal-louver',name:'ルーバー',rank:'機体',mobility:'横歩き・板晶旋回',
+   origin:'晶洞へ入る外光を制御する仕切り機。五枚の板晶をよろい戸のように倒し、片側の光だけを通す。',
+   colors:['#d3be8a','#61533c','#c8fada'], lattice:'shutters',weapons:['透過短射','遮光板','五面透過掃射']},
+  {id:'crystal-arch',name:'アークスパー',rank:'機体',mobility:'弓状張力・跳躍',
+   origin:'割れ目に向かい合う支点を打つ調査機。湾曲した結晶梁に力をため、しなりを戻して対岸へ着地する。',
+   colors:['#a4c4f2','#46516d','#ffdeb4'], lattice:'arch',weapons:['支点片射','梁反動跳び','両端解放']},
+  {id:'crystal-spindle',name:'スピンドル',rank:'機体',mobility:'自転浮遊・可動稜',
+   origin:'狭い縦穴の鉱物分布を測る浮遊機。中心軸と三段の稜を違う速度で回し、光を断続的に反射させる。',
+   colors:['#c2e6a8','#466452','#ffd1c7'], lattice:'spindle',weapons:['紡錘片射','逆相逃避','三段螺旋照射']},
+  {id:'crystal-keystone',name:'キーストーン',rank:'機体',mobility:'三脚・くさび固定',
+   origin:'結晶橋の接合部を直す三脚機。中央のくさびを入れて荷重を受け、外脚から順に次の支点へ移す。',
+   colors:['#d8b7a0','#68594f','#fff2be'],lattice:'keystone',weapons:['くさび片射','三点踏ん張り','橋脚順打ち']},
+  {id:'crystal-sill',name:'シル・グライダー',rank:'機体',mobility:'板晶二枚・横滑り',
+   origin:'晶洞の戸枠を運んだ浮遊機。上下の板晶を互い違いに滑らせ、狭い通路で姿勢を変える。',
+   colors:['#aac9e8','#3c5874','#f4d5a8'],lattice:'sill',weapons:['板縁双射','戸枠すり抜け','二面斜交射']},
+  {id:'crystal-gaugefork',name:'ゲージフォーク',rank:'機体',mobility:'測定叉・連節歩行',
+   origin:'橋桁の微振動を測る保線機。前方の二本の叉を開き、後方の脚を曲げながら異なる高さの桁を読む。',
+   colors:['#a9d6b5','#466052','#ffd2bb'],lattice:'gaugefork',weapons:['叉端打ち','二叉引き寄せ','測線多重反響']},
+];
+
+function serviceCrystalBlade(unit,mode,t,p,c,battle=false) {
+  const swing=Math.sin(t*(mode===1?6:2));
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*43):mode===3?c*62:0,swing*3-(mode===3?c*26:0));
+  for(const side of [-1,1]) {
+    const step=swing*side*(mode===1?16:5);
+    crystalShard(side*24,11,27+c*10,9,1.57+step*.036,unit);
+    crystalShard(side*24-step*.55,43-step*.18,17,6,-.13,unit);
+  }
+  crystalShard(-13,-4,45,19,-.22,unit);
+  crystalShard(21,-14,36+c*39,7,-.26-c*.09,unit);
+  if(crystalEffects&&mode===2&&p>.39)crystalShard(52+p*150,-17,18,4,-.08,unit);
+  if(mode===3)crystalRay([[24,38],[35+c*59,48]],unit.colors[2]);
+  if(crystalEffects&&mode===4&&p>.35)for(let i=0;i<4;i++)crystalShard(59+(p-.35)*185-i*17,-15+i*12,14,5,-.28,unit);
+}
+
+function serviceCrystalRosette(unit,mode,t,p,c,battle=false) {
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*55):mode===3?c*67:0,Math.sin(t*2.2)*4);
+  ctx.save();
+  ctx.rotate(t*(mode===1?4:mode===3?-5:1.14));
+  crystalShard(0,0,26,25,.12,unit);
+  for(let i=0;i<6;i++){
+    const angle=i*tau/6;
+    const extent=mode===4?19*c:0;
+    crystalShard(Math.cos(angle)*(24+extent),Math.sin(angle)*(24+extent),19,10,angle,unit);
+  }
+  ctx.restore();
+  if(crystalEffects&&mode===2&&p>.37)crystalShard(45+p*149,-5,15,6,t,unit);
+  if(mode===3)crystalRay([[-35,37],[22,38],[44+c*56,43]],unit.colors[2],2.8);
+  if(crystalEffects&&mode===4&&p>.35)for(let i=0;i<6;i++)crystalShard(68+(p-.35)*169,(i-2.5)*(9+p*9),13,5,p*3+i,unit);
+}
+
+function serviceCrystalTrain(unit,mode,t,p,c,battle=false) {
+  const wave=t*(mode===1?5.1:2);
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*48):0,0);
+  const points=[];
+  for(let i=0;i<5;i++){
+    const x=48-i*(23+11*c);
+    const y=Math.sin(wave-i*.7)*(mode===1?23:8)+(mode===3?(i%2?1:-1)*c*25:0);
+    points.push([x,y]);
+    crystalShard(x,y,18-i,10-i*.9,Math.cos(wave-i*.7)*.38,unit);
+    if(crystalEffects&&mode===4&&p>.36)crystalRay([[x,y],[112+i*7,Math.sin(i)*29],[149+p*63,0]],unit.colors[2],1.9);
+  }
+  if(crystalEffects&&mode===2&&p>.38)crystalShard(61+p*136,5,16,5,.08,unit);
+  if(mode===3)crystalRay([...points,[48,0]],unit.colors[2],2);
+}
+
+function serviceCrystalShutters(unit,mode,t,p,c,battle=false) {
+  const stride=Math.sin(t*(mode===1?6:1.8));
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*44):0,stride*4);
+  crystalShard(0,10,61,16,.07,unit);
+  for(const i of [-2,-1,0,1,2]){
+    const x=i*19;
+    crystalShard(x,20,20,6,1.57+stride*(mode===1?.7:.16),unit);
+    const face=-1.57 + stride*.15 + (mode===3 ? c*i*.38 : c*.36);
+    crystalShard(x,-7,35,5+c*4,face,unit);
+    if(crystalEffects&&mode===4&&p>.34)crystalRay([[x,-18],[86+i*8,-35+i*15],[172+p*42,i*14]],unit.colors[2],2.3);
+  }
+  if(crystalEffects&&mode===2&&p>.38)crystalRay([[22,-16],[65+p*143,-16]],unit.colors[2],2.3);
+  if(mode===3)crystalShard(68,-7,15,13+c*23,-1.62,unit);
+}
+
+function serviceCrystalArch(unit,mode,t,p,c,battle=false) {
+  const hop=mode===1?Math.max(0,Math.sin(t*5.6)):mode===3?c:0;
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*41):mode===3?c*61:0,-hop*39+Math.sin(t*2)*3);
+  const ends=[[-45,34-hop*11],[47,34-hop*11]];
+  for(const [i,[x,y]] of ends.entries()){
+    const side=i?1:-1;
+    crystalShard(x,y,19,8,side*.2,unit);
+    crystalShard(x*.66,5,34,7,side*-2.18-c*.24,unit);
+    if(crystalEffects&&mode===4&&p>.38)crystalRay([[x,y],[84,side*44],[132+p*65,0]],unit.colors[2],3.1);
+  }
+  crystalShard(2,-25-hop*13,40,9,.09,unit);
+  crystalRay([ends[0],[0,-33-hop*24],ends[1]],unit.colors[0],4);
+  if(crystalEffects&&mode===2&&p>.37)crystalShard(47+p*148,24,14,5,-.17,unit);
+  if(mode===3)crystalRay([ends[0],[-64-c*20,55],[-18,53]],unit.colors[2],2);
+}
+
+function serviceCrystalSpindle(unit,mode,t,p,c,battle=false) {
+  const turn=t*(mode===1?5.4:mode===3?-6:2.5);
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*61):mode===3?-c*56:0,Math.sin(t*2.2)*8);
+  crystalShard(0,3,51,17,-1.48,unit);
+  for(const [i,y] of [-28,-4,20].entries()){
+    const a=turn*(1+i*.23)+i;
+    const x=Math.cos(a)*(35+c*13);
+    crystalShard(x,y,18,7,a,unit);
+    if(crystalEffects&&mode===4&&p>.34)crystalRay([[x,y],[69+i*17,y+Math.sin(a)*18],[170+p*37,(i-1)*19]],unit.colors[2],2.7);
+  }
+  if(crystalEffects&&mode===2&&p>.37)crystalShard(46+p*139,-4,12,6,t*4,unit);
+  if(mode===3)crystalRay([[-16,8],[52+c*23,-31],[112,8]],unit.colors[2],2.3);
+}
+
+function serviceCrystalKeystone(unit,mode,t,p,c,battle=false) {
+  const beat=t*(mode===1?5.6:2.1);
+  ctx.translate(mode===1 ? (battle?0:43*Math.sin(t*2)):0,Math.sin(beat)*4);
+  for(const [i,x] of [-38,0,38].entries()){
+    const step=Math.sin(beat+i*tau/3);
+    const length=30+step*(mode===1?10:3)+c*9;
+    crystalShard(x,14,length,9,1.57+step*.22,unit);
+    crystalShard(x-step*7,48,15,6,step*.16,unit);
+  }
+  crystalShard(-13,-6,49,20,-.13,unit);
+  if(crystalEffects&&mode===2&&p>.38)crystalShard(49+p*151,8,16,5,.12,unit);
+  if(mode===3)crystalShard(58,24,23+c*27,10,-1.41,unit);
+  if(crystalEffects&&mode===4&&p>.34)for(let i=0;i<4;i++){
+    const rise=Math.max(0,Math.sin((p-.34)*Math.PI-i*.44));
+    if(rise>0)crystalShard(68+i*36,46-rise*14,11+rise*27,7,-1.47,unit);
+  }
+}
+
+function serviceCrystalSill(unit,mode,t,p,c,battle=false) {
+  const slide=Math.sin(t*(mode===1?4.3:1.9));
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*54):mode===3?-c*52:0,slide*7);
+  crystalShard(0,0,26,17,.12,unit);
+  for(const side of [-1,1]){
+    const shift=side*(slide*(mode===1?24:7)+c*23);
+    const y=side*(24+c*9);
+    crystalShard(shift,y,54,9,side*(.12+c*.23),unit);
+    if(crystalEffects&&mode===2&&p>.37)crystalShard(57+p*143,y,13,5,0,unit);
+    if(mode===3)crystalRay([[shift,y],[74+c*32,side*33]],unit.colors[0],2);
+    if(crystalEffects&&mode===4&&p>.34)crystalRay([[shift+41,y],[104,-y],[151+p*60,y*.45]],unit.colors[2],3);
+  }
+}
+
+function serviceCrystalGaugefork(unit,mode,t,p,c,battle=false) {
+  const gait=Math.sin(t*(mode===1?6:2.1));
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*41):0,gait*4);
+  crystalShard(-15,3,46,18,.21,unit);
+  for(const side of [-1,1]){
+    crystalShard(-27+side*11,14,31,7,1.6+side*gait*.43,unit);
+    const tip=[46+c*20,side*(24+(mode===3?-c*17:c*14))];
+    crystalRay([[9,side*7],[28,tip[1]],tip],unit.colors[0],4);
+    crystalShard(...tip,24,8,-side*.29,unit);
+    if(crystalEffects&&mode===2&&p>.37)crystalShard(tip[0]+p*130,tip[1],14,5,0,unit);
+    if(mode===3)crystalRay([tip,[149-c*62,0]],unit.colors[2],2);
+    if(crystalEffects&&mode===4&&p>.34)crystalRay([tip,[107,side*34],[145+p*55,0]],unit.colors[2],3);
+  }
+}
+
+function drawCrystalService(unit,mode,t) {
+  ctx.save();
+  ctx.translate(233,154);
+  ctx.scale(1.55,1.55);
+  const p=t%2.3/2.3;
+  const c=mode>=2?Math.sin(Math.PI*p)**2:0;
+  const render={blade:serviceCrystalBlade,rosette:serviceCrystalRosette,train:serviceCrystalTrain,shutters:serviceCrystalShutters,arch:serviceCrystalArch,spindle:serviceCrystalSpindle,keystone:serviceCrystalKeystone,sill:serviceCrystalSill,gaugefork:serviceCrystalGaugefork};
+  render[unit.lattice](unit,mode,t,p,c);
+  ctx.restore();
+}
+
+'use strict';
+
+const crystalCommand=[
+  {id:'crystal-ravelin',name:'ラヴリン',rank:'中ボス',mobility:'放射防壁・偏心転動',
+   origin:'地震で街路が割れるたび、破断面へ向きを合わせた自律防壁。くさびを順に接地して壁ごと転がる。',
+   colors:['#a3d7c9','#346166','#ffe3b2'], crystalWorks:'ravelin',
+   weapons:['稜角排出','くさび防陣','放射壁崩し']},
+  {id:'crystal-archive',name:'テセラ・アーカイブ',rank:'中ボス',mobility:'記録片分離・立方移動',
+   origin:'震動から記録結晶を守る浮遊庫。外枠を四分割して積み直し、傷んだ記録から順に隔離する。',
+   colors:['#cbb1e9','#5a436d','#ccfff5'], crystalWorks:'archive',
+   weapons:['記録片照射','隔離分割','四片同時反響']},
+  {id:'crystal-geode',name:'ジオード・ランプ',rank:'中ボス',mobility:'殻の開閉・短脚歩行',
+   origin:'地下の育成床を寒気から守った晶洞炉。殻を閉じて移動し、定位置で割れ目を開いて内側の熱を放つ。',
+   colors:['#dda879','#6a494a','#fff198'], crystalWorks:'geode',
+   weapons:['裂口短射','殻縁挟撃','内晶熱流']},
+  {id:'crystal-mantle',name:'マントル・レジャー',rank:'大ボス',mobility:'分節基礎・支点送り',
+   origin:'都市の地下に並んで地盤のずれを記録していた六つの支柱。地表から離れた後も、支点を順に送って一つの構造として移動する。',
+   colors:['#98b5ed','#3d4c7c','#ffd6a8'], crystalWorks:'mantle',
+   weapons:['六支点順射','断層ずらし','地殻台帳・全柱転位']},
+  {id:'crystal-terrace',name:'テラス・メイソン',rank:'中ボス',mobility:'段状結晶・足場組替',
+   origin:'晶洞の崩れた階段を直す三段の築台機。先の段を下ろして荷重を確かめ、残りの二段を順に送る。',
+   colors:['#bacec5','#425b60','#ffe0a6'],crystalWorks:'terrace',weapons:['段端短射','築段防壁','三段せり出し']},
+  {id:'crystal-caryatid',name:'カリアティード・スパン',rank:'大ボス',mobility:'双塔歩行・連動支柱',
+   origin:'結晶都市の大回廊を支えてきた二つの塔。互いに梁を渡し、一方の支柱を浮かせて次の場所に据える。',
+   colors:['#bfb5e6','#4b476e','#ddffa9'],crystalWorks:'caryatid',weapons:['双塔順射','梁送り牽引','双塔連動・回廊転位']},
+  {id:'crystal-dovetail',name:'ダブテイル・キーパー',rank:'中ボス',mobility:'蟻継ぎ装甲・多脚',
+   origin:'坑壁の板晶を組み継ぐ補修機。左右の継ぎ手を交互に外し、短脚で一枚ずつ前へ移す。',
+   colors:['#b6c9a7','#4a604f','#f8db9a'],crystalWorks:'dovetail',weapons:['継手短射','蟻継ぎ防壁','三板押し出し']},
+  {id:'crystal-anticline',name:'アンチクライン・ヴォールト',rank:'大ボス',mobility:'褶曲梁・五節歩行',
+   origin:'崩れかけた大空洞の天井を支えた梁。五つの節を一つずつ浮かせて移動し、全節を揃えると反響を遠くへ送れる。',
+   colors:['#b4bdea','#48476c','#ffe0a6'],crystalWorks:'anticline',weapons:['梁端順射','中央節引寄せ','五節連結・褶曲反響']},
+];
+
+function ravelin(unit,mode,t,p,c,battle=false) {
+  const roll=mode===1?t*2.5:Math.sin(t*2)*.18;
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*1.9)*52):0,Math.sin(roll*3)*5);
+  ctx.save();
+  ctx.rotate(roll);
+  for(let i=0;i<3;i++){
+    const a=i*tau/3;
+    const r=mode===3?24+c*18:24;
+    crystalShard(Math.cos(a)*r,Math.sin(a)*r,39+c*8,14,a,unit);
+  }
+  crystalShard(0,0,27,21,-.4,unit);
+  ctx.restore();
+  if(crystalEffects&&mode===2&&p>.39)crystalShard(56+p*137,-4,22,7,p*.3,unit);
+  if(mode===3)crystalShard(58+c*24,2,16+c*23,14,-1.54,unit);
+  if(crystalEffects&&mode===4&&p>.36)for (const y of [-32,0,32])crystalShard(60+(p-.36)*158,y*(p+.5),20,7,y*.014,unit);
+}
+
+function tessera(unit,mode,t,p,c,battle=false) {
+  const phase=t*(mode===1?3.5:1.6);
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*46):0,Math.sin(phase)*8);
+  const shards=[];
+  for(const [i,[sx,sy]] of [[-1,-1],[1,-1],[1,1],[-1,1]].entries()){
+    const offset=(mode===1?Math.sin(phase+i)*12:0)+c*(mode===3?39:12);
+    const x=sx*(24+offset);
+    const y=sy*(21+offset*.51);
+    shards.push([x,y]);
+    crystalShard(x,y,30,10,sx*.54+sy*.23+(mode===3?c*sy*.9:0),unit);
+    if(crystalEffects&&mode===2&&p>.37+i*.08)crystalRay([[x,y],[78+p*131-i*13,y]],unit.colors[2],2.1);
+    if(crystalEffects&&mode===4&&p>.36)crystalRay([[x,y],[96+i*13,y*.8],[159+p*43,0]],unit.colors[2],2.6);
+  }
+  crystalShard(0,0,19,13,phase*.2,unit);
+  if(mode===3)crystalRay([...shards,shards[0]],unit.colors[0],2.6);
+}
+
+function geode(unit,mode,t,p,c,battle=false) {
+  const step=Math.sin(t*(mode===1?5.3:2));
+  const shell=mode>=2?c*18:0;
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*41):0,step*3);
+  for(const side of [-1,1]){
+    const foot=side*25+side*step*(mode===1?17:6);
+    crystalShard(foot,23,22,8,1.57+side*.19,unit);
+    crystalShard(foot,44,14,6,-.29,unit);
+  }
+  crystalShard(0,0,31,22,.11,unit);
+  for(const side of [-1,1]){
+    const angle=side*(.65+shell*.02);
+    crystalShard(-11,side*(14+shell),51,19,angle,unit);
+    if(mode===3)crystalRay([[33,side*24],[96+c*39,side*(43-28*c)]],unit.colors[2],2.2);
+  }
+  if(crystalEffects&&mode===2&&p>.34)crystalShard(48+(p-.34)*178,-3,15,7,.04,unit);
+  if(crystalEffects&&mode===4&&p>.34)for(const y of [-12,0,12])crystalRay([[14,0],[80,y],[110+p*93,y*1.45]],unit.colors[2],3);
+}
+
+function mantle(unit,mode,t,p,c,battle=false) {
+  const step=t*(mode===1?5.8:1.9);
+  const shifts=[];
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*33):0,Math.sin(step)*3);
+  for(let i=0;i<6;i++){
+    const x=i*23-68;
+    const inclination=Math.sin(step+i*1.16)*(mode===1?.27:.11);
+    const offset=mode===3 ? c*(i%2?17:-17) : 0;
+    const baseY=51-(mode===1?11*Math.max(0,Math.sin(step+i)):0);
+    crystalShard(x+offset,baseY,15,7,.14,unit);
+    crystalShard(x+offset,baseY-11,44+i*.8,9,-1.57+inclination,unit);
+    const head=[x+offset+inclination*15,baseY-45-(mode===4?c*i*7:0)];
+    shifts.push(head);
+    crystalShard(...head,19,8,-.41,unit);
+    if(crystalEffects&&mode===2&&p>.36+i*.055)crystalShard(58+p*145-i*13,head[1],14,5,.04,unit);
+    if(crystalEffects&&mode===4&&p>.33)crystalRay([head,[86+i*9,head[1]*.75],[152+p*66,2]],unit.colors[2],2);
+  }
+  crystalRay(shifts,unit.colors[0],4);
+  if(mode===3)crystalRay([[49,43],[91,-18],[139+c*37,42]],unit.colors[2],3.1);
+  if(crystalEffects&&mode===4&&p>.38)crystalShard(152+p*66,2,16+c*16,10,-Math.PI*.5,unit);
+}
+
+function terrace(unit,mode,t,p,c,battle=false) {
+  const gait=t*(mode===1?5.8:2);
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*42):0,Math.sin(gait)*3);
+  for(let i=0;i<3;i++){
+    const x=i*35-36, y=11-i*18;
+    const lift=Math.sin(gait-i*1.6)*(mode===1?14:4);
+    crystalShard(x+lift,y,36,12,-.09,unit);
+    crystalShard(x,y+12,25+i*7,8,1.55+lift*.016,unit);
+    if(crystalEffects&&mode===2&&p>.37+i*.06)crystalShard(59+p*136-i*12,y,16,5,.1,unit);
+    if(mode===3)crystalShard(56+i*16,34-c*14,19+c*25,9,-1.55,unit);
+    if(crystalEffects&&mode===4&&p>.36)crystalShard(72+(p-.36)*154-i*17,y+c*9,24,8,-.25,unit);
+  }
+}
+
+function caryatid(unit,mode,t,p,c,battle=false) {
+  const pace=t*(mode===1?4.8:1.9);
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*37):0,Math.sin(pace)*3);
+  const crowns=[];
+  for(const side of [-1,1]){
+    const phase=Math.sin(pace+side*Math.PI*.5);
+    const x=side*(43+c*13)+phase*7;
+    const y=-36+(mode===1?phase*12:phase*4);
+    const knee=[x+phase*11,17];
+    crystalShard(...knee,47,11,-1.57+phase*.11,unit);
+    crystalShard(x,47,22,9,phase*.16,unit);
+    crystalShard(x,y,29,14,side*.31,unit);
+    crowns.push([x,y]);
+    if(crystalEffects&&mode===2&&p>.41+side*.05)crystalShard(62+p*137,y,17,6,.07,unit);
+    if(crystalEffects&&mode===4&&p>.36)crystalRay([[x,y],[95,side*27],[151+p*57,0]],unit.colors[2],3.2);
+  }
+  crystalRay(crowns,unit.colors[0],5);
+  if(mode===3)crystalRay([crowns[1],[102,27],[153-c*54,13]],unit.colors[2],3.1);
+  if(crystalEffects&&mode===4&&p>.36)crystalShard(151+p*57,0,17+c*17,11,-1.3,unit);
+}
+
+function dovetail(unit,mode,t,p,c,battle=false) {
+  const gait=t*(mode===1?5.5:2);
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*42):0,Math.sin(gait)*4);
+  for(let i=0;i<3;i++){
+    const x=i*32-36;
+    const step=Math.sin(gait+i*Math.PI);
+    const y=(i-1)*9+step*4;
+    crystalShard(x+step*9,y,33,14,step*.09+c*.14,unit);
+    crystalShard(x,16,29+step*5,7,1.56+step*.17,unit);
+    if(crystalEffects&&mode===4&&p>.36+i*.063)crystalShard(67+(p-.36)*163-i*17,y,21,8,-.16,unit);
+  }
+  if(crystalEffects&&mode===2&&p>.37)crystalShard(58+p*137,-4,16,6,-.08,unit);
+  if(mode===3)for(const y of [-19,10,39])crystalShard(62+c*12,y,19+c*14,10,-1.52,unit);
+}
+
+function anticline(unit,mode,t,p,c,battle=false) {
+  const pace=t*(mode===1?5:1.9);
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*36):0,Math.sin(pace)*4);
+  const knots=[];
+  for(let i=0;i<5;i++){
+    const step=Math.sin(pace-i*1.1);
+    const x=(i-2)*(25+c*9)+step*(mode===1?11:4);
+    const y=-37+Math.abs(i-2)*16+step*6;
+    const footY=45-Math.max(0,step)*(mode===1?15:5);
+    crystalShard(x,footY,14,7,.07,unit);
+    crystalShard(x,footY-9,footY-y,9,-1.53+step*.12,unit);
+    crystalShard(x,y,26,12,(i-2)*.27,unit);
+    knots.push([x,y]);
+    if(crystalEffects&&mode===2&&p>.35+i*.05)crystalShard(66+p*132-i*13,y,15,6,.06,unit);
+    if(crystalEffects&&mode===4&&p>.35+i*.052)crystalRay([[x,y],[96+i*9,y*.69],[152+p*57,0]],unit.colors[2],2.8);
+  }
+  crystalRay(knots,unit.colors[0],4);
+  if(mode===3)crystalRay([knots[2],[111,18],[156-c*59,10]],unit.colors[2],3);
+}
+
+function drawCrystalCommand(unit,mode,t) {
+  ctx.save();
+  ctx.translate(233,154);
+  ctx.scale(1.55,1.55);
+  const p=t%2.3/2.3;
+  const c=mode>=2?Math.sin(p*Math.PI)**2:0;
+  const render={ravelin,archive:tessera,geode,mantle,terrace,caryatid,dovetail,anticline};
+  render[unit.crystalWorks](unit,mode,t,p,c);
+  ctx.restore();
+}
+
 // This file is embedded with the shared Wildlife Lab renderers in a closure.
-const unitsById=new Map([...wildlife,...wildlifeRange,...wildlifeCommand,...swarm,...nullMachines,...nullService,...nullCommand,...nullFrontier,...iron,...ironService,...ironCommand,...ironForge].map(unit=>[unit.id,unit]));
+const unitsById=new Map([...wildlife,...wildlifeRange,...wildlifeCommand,...swarm,...nullMachines,...nullService,...nullCommand,...nullFrontier,...iron,...ironService,...ironCommand,...ironForge,...crystal,...crystalService,...crystalCommand].map(unit=>[unit.id,unit]));
 function drawSwarmBattle(unit,mode,t,phase,_pose,_battle,attack,showEffects) {
   drawSwarm(unit,mode,t,phase,attack,showEffects);
+}
+
+function crystalWalkerBattle(unit,mode,t,phase,_pose,battle) {
+  crystalWalker(unit,mode,phase,t,battle);
+}
+function crystalMirrorsBattle(unit,mode,t,phase,_pose,battle) {
+  crystalMirrors(unit,mode,phase,t,battle);
+}
+function crystalStrataBattle(unit,mode,t,phase,_pose,battle) {
+  crystalStrata(unit,mode,phase,t,battle);
 }
 
 const campaignRigs=new Map([
@@ -3128,6 +3654,26 @@ const campaignRigs=new Map([
   ['enemy-iron-27',['iron-scissor',ironForgePose]],
   ['enemy-iron-28',['iron-forgepress',ironForgePose]],
   ['enemy-iron-29',['iron-blastkeep',ironForgePose]],
+  ['enemy-crystal-00',['crystal-stratum',crystalStrataBattle,0]],
+  ['enemy-crystal-01',['crystal-palimpsest',crystalWalkerBattle,0]],
+  ['enemy-crystal-02',['crystal-cleaver',serviceCrystalBlade,0]],
+  ['enemy-crystal-03',['crystal-rosette',serviceCrystalRosette,0]],
+  ['enemy-crystal-04',['crystal-ravelin',ravelin,2]],
+  ['enemy-crystal-05',['crystal-catenary',serviceCrystalTrain,9]],
+  ['enemy-crystal-06',['crystal-louver',serviceCrystalShutters,0]],
+  ['enemy-crystal-07',['crystal-arch',serviceCrystalArch,2]],
+  ['enemy-crystal-08',['crystal-moirage',crystalMirrorsBattle,11]],
+  ['enemy-crystal-09',['crystal-spindle',serviceCrystalSpindle,12]],
+  ['enemy-crystal-10',['crystal-keystone',serviceCrystalKeystone,0]],
+  ['enemy-crystal-11',['crystal-archive',tessera,10]],
+  ['enemy-crystal-12',['crystal-gaugefork',serviceCrystalGaugefork,0]],
+  ['enemy-crystal-13',['crystal-sill',serviceCrystalSill,7]],
+  ['enemy-crystal-14',['crystal-geode',geode,0]],
+  ['enemy-crystal-15',['crystal-mantle',mantle,0]],
+  ['enemy-crystal-16',['crystal-anticline',anticline,0]],
+  ['enemy-crystal-17',['crystal-terrace',terrace,0]],
+  ['enemy-crystal-18',['crystal-dovetail',dovetail,0]],
+  ['enemy-crystal-19',['crystal-caryatid',caryatid,0]],
 ].map(([key,[id,draw,altitude=0]])=>[key,{unit:unitsById.get(id),draw,altitude}]));
 
 function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX) {
@@ -3139,7 +3685,8 @@ function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX) 
   const size=.36*scale;
   const y=ground-20*scale-rig.altitude*(state===4?1-phase:1);
   const previousIronEffects=ironEffects;
-  ironEffects=Number.isFinite(targetX);
+  const previousCrystalEffects=crystalEffects;
+  ironEffects=crystalEffects=Number.isFinite(targetX);
   ctx=context;
   ctx.save();
   try {
@@ -3156,6 +3703,7 @@ function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX) 
     ctx.restore();
     ctx=null;
     ironEffects=previousIronEffects;
+    crystalEffects=previousCrystalEffects;
   }
   if(mode===2&&fighter.attack===0&&rig.altitude&&Number.isFinite(targetX)&&phase>.36&&phase<.7){
     const reach=Math.min(Math.abs(targetX-x),220);

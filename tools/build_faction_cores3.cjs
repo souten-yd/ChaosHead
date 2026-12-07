@@ -38,7 +38,7 @@ function crc32(bytes){
     const {state,phase,time}=pose;
     if(!drawFactionRig(g,{key},{state,side:1,attack},x,ground,phase,1.25,time))throw new Error('Missing campaign rig: '+key);
    }
-   function ironBounds(key,attack){
+   function poseBounds(key,attack){
     const scratch=document.createElement('canvas');
     scratch.width=320; scratch.height=180;
     const g=scratch.getContext('2d',{willReadFrequently:true});
@@ -57,7 +57,7 @@ function crc32(bytes){
     return {scale,x:width/2-(left+right)*scale/2,y:height-3-bottom*scale};
    }
    return sources.filter(({key})=>drawFactionRig.has(key)).map(({key,attack})=>{
-    const fit=key.startsWith('enemy-iron-')?ironBounds(key,attack):null;
+    const fit=/^enemy-(iron|crystal)-/.test(key)?poseBounds(key,attack):null;
     return {key,frames:poses.map(pose=>{
     ctx.setTransform(1,0,0,1,0,0);
     ctx.clearRect(0,0,width,height);

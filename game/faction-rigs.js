@@ -1,7 +1,17 @@
 // This file is embedded with the shared Wildlife Lab renderers in a closure.
-const unitsById=new Map([...wildlife,...wildlifeRange,...wildlifeCommand,...swarm,...nullMachines,...nullService,...nullCommand,...nullFrontier,...iron,...ironService,...ironCommand,...ironForge].map(unit=>[unit.id,unit]));
+const unitsById=new Map([...wildlife,...wildlifeRange,...wildlifeCommand,...swarm,...nullMachines,...nullService,...nullCommand,...nullFrontier,...iron,...ironService,...ironCommand,...ironForge,...crystal,...crystalService,...crystalCommand].map(unit=>[unit.id,unit]));
 function drawSwarmBattle(unit,mode,t,phase,_pose,_battle,attack,showEffects) {
   drawSwarm(unit,mode,t,phase,attack,showEffects);
+}
+
+function crystalWalkerBattle(unit,mode,t,phase,_pose,battle) {
+  crystalWalker(unit,mode,phase,t,battle);
+}
+function crystalMirrorsBattle(unit,mode,t,phase,_pose,battle) {
+  crystalMirrors(unit,mode,phase,t,battle);
+}
+function crystalStrataBattle(unit,mode,t,phase,_pose,battle) {
+  crystalStrata(unit,mode,phase,t,battle);
 }
 
 const campaignRigs=new Map([
@@ -110,6 +120,26 @@ const campaignRigs=new Map([
   ['enemy-iron-27',['iron-scissor',ironForgePose]],
   ['enemy-iron-28',['iron-forgepress',ironForgePose]],
   ['enemy-iron-29',['iron-blastkeep',ironForgePose]],
+  ['enemy-crystal-00',['crystal-stratum',crystalStrataBattle,0]],
+  ['enemy-crystal-01',['crystal-palimpsest',crystalWalkerBattle,0]],
+  ['enemy-crystal-02',['crystal-cleaver',serviceCrystalBlade,0]],
+  ['enemy-crystal-03',['crystal-rosette',serviceCrystalRosette,0]],
+  ['enemy-crystal-04',['crystal-ravelin',ravelin,2]],
+  ['enemy-crystal-05',['crystal-catenary',serviceCrystalTrain,9]],
+  ['enemy-crystal-06',['crystal-louver',serviceCrystalShutters,0]],
+  ['enemy-crystal-07',['crystal-arch',serviceCrystalArch,2]],
+  ['enemy-crystal-08',['crystal-moirage',crystalMirrorsBattle,11]],
+  ['enemy-crystal-09',['crystal-spindle',serviceCrystalSpindle,12]],
+  ['enemy-crystal-10',['crystal-keystone',serviceCrystalKeystone,0]],
+  ['enemy-crystal-11',['crystal-archive',tessera,10]],
+  ['enemy-crystal-12',['crystal-gaugefork',serviceCrystalGaugefork,0]],
+  ['enemy-crystal-13',['crystal-sill',serviceCrystalSill,7]],
+  ['enemy-crystal-14',['crystal-geode',geode,0]],
+  ['enemy-crystal-15',['crystal-mantle',mantle,0]],
+  ['enemy-crystal-16',['crystal-anticline',anticline,0]],
+  ['enemy-crystal-17',['crystal-terrace',terrace,0]],
+  ['enemy-crystal-18',['crystal-dovetail',dovetail,0]],
+  ['enemy-crystal-19',['crystal-caryatid',caryatid,0]],
 ].map(([key,[id,draw,altitude=0]])=>[key,{unit:unitsById.get(id),draw,altitude}]));
 
 function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX) {
@@ -121,7 +151,8 @@ function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX) 
   const size=.36*scale;
   const y=ground-20*scale-rig.altitude*(state===4?1-phase:1);
   const previousIronEffects=ironEffects;
-  ironEffects=Number.isFinite(targetX);
+  const previousCrystalEffects=crystalEffects;
+  ironEffects=crystalEffects=Number.isFinite(targetX);
   ctx=context;
   ctx.save();
   try {
@@ -138,6 +169,7 @@ function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX) 
     ctx.restore();
     ctx=null;
     ironEffects=previousIronEffects;
+    crystalEffects=previousCrystalEffects;
   }
   if(mode===2&&fighter.attack===0&&rig.altitude&&Number.isFinite(targetX)&&phase>.36&&phase<.7){
     const reach=Math.min(Math.abs(targetX-x),220);
