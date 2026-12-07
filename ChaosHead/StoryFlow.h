@@ -56,7 +56,7 @@ public:
  // 出発の拠点に今の要塞を記録してから旅程を組む（ブラウザの navChooseBase → navBegin と同じ）
  bool start(uint16_t target,uint16_t unlocked,uint8_t fortress){if(open_)return false;uint8_t origin=chaos::nav::planetOf(save_.currentStage);if(chaos::nav::baseAllowed(origin,fortress)){save_.bases[origin]=fortress;chaos::nav::seal(save_);}if(!journey_.begin(save_,target,unlocked))return false;open_=true;return true;}
  // 乗り物の絵（2 枚・計 52KB）を PSRAM へ。航行の間だけ持つ。無くても航行は進む（絵を省いて描く）
- void loadArt(){uint32_t t=micros();for(int i=0;i<2;i++){const auto&a=chaos::nav::art[i];if(art_[i]||!a.path)continue;auto*p=(uint16_t*)psramAllocate(a.bytes);if(!p){loadFailures++;continue;}CardLease lease;File f=SD.open(a.path);bool ok=f&&f.size()==a.bytes&&f.read((uint8_t*)p,a.bytes)==a.bytes;f.close();if(!ok||chaos::crc32(p,a.bytes)!=a.crc){free(p);loadFailures++;continue;}art_[i]=p;}loadMicros=micros()-t;}
+ void loadArt(){uint32_t t=micros();for(int i=0;i<2;i++){const auto&a=chaos::nav::art[i];if(art_[i]||!a.path)continue;auto*p=(uint16_t*)psramAllocate(a.bytes);if(!p){loadFailures++;continue;}bool ok=fileRead(a.path,p,a.bytes);if(!ok||chaos::crc32(p,a.bytes)!=a.crc){free(p);loadFailures++;continue;}art_[i]=p;}loadMicros=micros()-t;}
  void freeArt(){for(auto&p:art_){free(p);p=nullptr;}}
  void update(uint32_t dt){if(open_)journey_.update(dt);}
  void skip(){journey_.skip();}

@@ -9,12 +9,32 @@
 #include <M5Unified.h>
 #include <string.h>
 #include "Perf.h"
+#ifdef CHAOS_STOPWATCH
+#include "RoundUi.h"
+#endif
 namespace device {
 enum class PresentMode : uint8_t { Full, Diff, Dma, Dbuf, DbufDiff };
 class Presenter {
  M5Canvas& canvas; PresentMode mode_ = PresentMode::Full; uint8_t* prev = nullptr; uint8_t* shadow = nullptr; M5Canvas shadowCanvas; bool prevValid = false, dmaOpen = false, shadowValid = false;
  static constexpr int W = 320, H = 240, TW = 32, TH = 16, TX = W / TW, TY = H / TH, kStride = W * 2;
 public:
+ int ox_ = 0, oy_ = 0; // 画面の中で 320x240 を置く位置（StopWatch の丸い画面は中央）
+ int bandY_ = 0, bandH_ = 0; // 0 = 全面。StopWatch の戦闘は canvas の行 bandY_ から bandH_ 行（戦場の帯）だけを送る。Full の転送にだけ効く（他の方式は帯を使わない）
+ public:
+ // 読み込み画面などで、モードによらず今の canvas をそのまま全面送る
+ void pushNow() { settle(); blit(); invalidate(); }
+ void setOrigin(int x, int y) { ox_ = x; oy_ = y; prevValid = false; shadowValid = false; }
+ void setBand(int y, int h) { bandY_ = y; bandH_ = h; prevValid = false; shadowValid = false; }
+ // 丸い画面（StopWatch）: canvas を 1.25 倍して画面の中心へ、円の内側だけ送る（RoundUi.h の blit54）。帯があれば帯だけ
+ bool roundZoom_ = true; // false = 等倍で送る（実機で速さを比べるためだけ）
+ int roundR_ = 0, roundX_ = 0, roundY_ = 0, roundDy_ = 0; // roundDy_ = 写す先の中心を上下へずらす量
+ void setRound(int cx, int cy, int r) { roundX_ = cx; roundY_ = cy; roundR_ = r; }
+ size_t blit() {
+#ifdef CHAOS_STOPWATCH
+  if (roundR_ && !roundZoom_) { const int sy = bandH_ ? bandY_ : 0, sh = bandH_ ? bandH_ : H, oy = roundY_ + roundDy_ - sh / 2 - sy; M5.Display.setClipRect(roundX_ - 160, oy + sy, W, sh); canvas.pushSprite(roundX_ - 160, oy); M5.Display.clearClipRect(); return size_t(W) * sh * 2; }
+  if (roundR_) { const int sy = bandH_ ? bandY_ : 0, sh = bandH_ ? bandH_ : H; M5.Display.startWrite(); size_t px = blit54(&M5.Display, (const uint16_t*)canvas.getBuffer(), 0, sy, W, sh, roundX_ - 200, roundY_ + roundDy_ - sh * 5 / 8, roundX_, roundY_, roundR_); M5.Display.endWrite(); return px * 2; }
+#endif
+  if (!bandH_) { canvas.pushSprite(ox_, oy_); return size_t(W) * H * 2; } M5.Display.setClipRect(ox_, oy_ + bandY_, W, bandH_); canvas.pushSprite(ox_, oy_); M5.Display.clearClipRect(); return size_t(W) * bandH_ * 2; }
  uint32_t frames = 0, dirtyTiles = 0, pushedBytes = 0, fullFallbacks = 0;
  explicit Presenter(M5Canvas& c) : canvas(c), shadowCanvas(&M5.Display) {}
  // 描画の前に転送を待たなくてよい方式（転送元が canvas ではない）
@@ -41,12 +61,12 @@ public:
    settle();
    if (shadowValid && pushDiffDbuf()) return;
    if (shadowValid) fullFallbacks++;
-   memcpy(shadow, canvas.getBuffer(), W * H * 2); M5.Display.startWrite(); shadowCanvas.pushSprite(0, 0); dmaOpen = true; pushedBytes += W * H * 2; shadowValid = true; return;
+   memcpy(shadow, canvas.getBuffer(), W * H * 2); M5.Display.startWrite(); shadowCanvas.pushSprite(ox_, oy_); dmaOpen = true; pushedBytes += W * H * 2; shadowValid = true; return;
   }
-  if (mode_ == PresentMode::Dbuf && shadow) { settle(); memcpy(shadow, canvas.getBuffer(), W * H * 2); M5.Display.startWrite(); shadowCanvas.pushSprite(0, 0); dmaOpen = true; pushedBytes += W * H * 2; return; }
-  if (mode_ == PresentMode::Dma) { settle(); M5.Display.startWrite(); canvas.pushSprite(0, 0); dmaOpen = true; pushedBytes += W * H * 2; return; }
+  if (mode_ == PresentMode::Dbuf && shadow) { settle(); memcpy(shadow, canvas.getBuffer(), W * H * 2); M5.Display.startWrite(); shadowCanvas.pushSprite(ox_, oy_); dmaOpen = true; pushedBytes += W * H * 2; return; }
+  if (mode_ == PresentMode::Dma) { settle(); M5.Display.startWrite(); canvas.pushSprite(ox_, oy_); dmaOpen = true; pushedBytes += W * H * 2; return; }
   if (mode_ == PresentMode::Diff && prev && prevValid) { if (pushDiff()) return; fullFallbacks++; }
-  canvas.pushSprite(0, 0); pushedBytes += W * H * 2;
+  pushedBytes += blit();
   if (prev) { memcpy(prev, canvas.getBuffer(), W * H * 2); prevValid = true; }
  }
 private:
@@ -73,7 +93,7 @@ private:
   }
   for (int i = 0; i < nr; i++) for (int r = rects[i][1]; r < rects[i][1] + rects[i][3]; r++) memcpy(shadow + size_t(r) * kStride + rects[i][0] * 2, cur + size_t(r) * kStride + rects[i][0] * 2, rects[i][2] * 2);
   M5.Display.startWrite();
-  for (int i = 0; i < nr; i++) { M5.Display.setClipRect(rects[i][0], rects[i][1], rects[i][2], rects[i][3]); shadowCanvas.pushSprite(0, 0); pushedBytes += rects[i][2] * rects[i][3] * 2; }
+  for (int i = 0; i < nr; i++) { M5.Display.setClipRect(rects[i][0] + ox_, rects[i][1] + oy_, rects[i][2], rects[i][3]); shadowCanvas.pushSprite(ox_, oy_); pushedBytes += rects[i][2] * rects[i][3] * 2; }
   M5.Display.clearClipRect(); dmaOpen = true; return true;
  }
  bool pushDiff() {
@@ -95,7 +115,7 @@ private:
    if (first[ty] < 0) { ty++; continue; }
    int y1 = ty; while (y1 + 1 < TY && first[y1 + 1] == first[ty] && last[y1 + 1] == last[ty]) y1++;  // 同じ幅の連続した行は 1 つの矩形にまとめる
    int x = first[ty] * TW, w = (last[ty] - first[ty] + 1) * TW, y = ty * TH, h = (y1 - ty + 1) * TH;
-   M5.Display.setClipRect(x, y, w, h); canvas.pushSprite(0, 0); M5.Display.clearClipRect(); pushedBytes += w * h * 2;
+   M5.Display.setClipRect(x + ox_, y + oy_, w, h); canvas.pushSprite(ox_, oy_); M5.Display.clearClipRect(); pushedBytes += w * h * 2;
    for (int r = y; r < y + h; r++) memcpy(prev + size_t(r) * kStride + x * 2, cur + size_t(r) * kStride + x * 2, w * 2);
    ty = y1 + 1;
   }
