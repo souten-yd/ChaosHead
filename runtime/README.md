@@ -47,7 +47,7 @@ Primary build/board references: [Arduino-ESP32 3.3.13](https://github.com/espres
 
 ### CoreS3 faction artwork
 
-The 15 wildlife, 30 Swarm, 30 Null, 30 Iron and 20 Crystal campaign rigs use shared animation pose
+The 15 wildlife, 30 Swarm, 30 Null, 30 Iron and 30 Crystal campaign rigs use shared animation pose
 indices with 35 RGB565 frames per unit baked from the browser battle
 renderer. The firmware draws target-dependent attack effects separately.
 Rebuild the browser bundle with `python3 tools/build_browser_game.py`, then

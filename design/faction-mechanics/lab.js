@@ -6,7 +6,7 @@ const tau = Math.PI * 2;
 let mode = 0;
 let started = 0;
 
-const factions = [['オービット', [...orbit, ...orbitService, ...orbitCommand]], ['アビス', [...abyss, ...abyssService, ...abyssCommand]], ['クリスタル', [...crystal, ...crystalService, ...crystalCommand]], ['アイアン', [...iron, ...ironService, ...ironCommand, ...ironForge]], ['スウォーム', swarm], ['ヌル', [...nullMachines, ...nullService, ...nullCommand, ...nullFrontier]], ['ヴァーダント', [...verdant, ...verdantService, ...verdantCommand]], ['プリズム', [...prism, ...prismService, ...prismCommand]], ['ハイブリッド', [...hybrid, ...hybridService, ...hybridCommand]], ['原生生物', [...wildlife, ...wildlifeRange, ...wildlifeCommand]], ['人類連合', [...humanAlly, ...coalitionService, ...coalitionCommand]], ['敵対人類軍', [...humanEnemy, ...armyService, ...armyCommand]]];
+const factions = [['オービット', [...orbit, ...orbitService, ...orbitCommand]], ['アビス', [...abyss, ...abyssService, ...abyssCommand]], ['クリスタル', [...crystal, ...crystalService, ...crystalCommand, ...crystalFaults]], ['アイアン', [...iron, ...ironService, ...ironCommand, ...ironForge]], ['スウォーム', swarm], ['ヌル', [...nullMachines, ...nullService, ...nullCommand, ...nullFrontier]], ['ヴァーダント', [...verdant, ...verdantService, ...verdantCommand]], ['プリズム', [...prism, ...prismService, ...prismCommand]], ['ハイブリッド', [...hybrid, ...hybridService, ...hybridCommand]], ['原生生物', [...wildlife, ...wildlifeRange, ...wildlifeCommand]], ['人類連合', [...humanAlly, ...coalitionService, ...coalitionCommand]], ['敵対人類軍', [...humanEnemy, ...armyService, ...armyCommand]]];
 const units = factions.flatMap(([, units]) => units);
 for (const [label, faction] of factions) {
   const group = document.createElement('optgroup');
@@ -109,6 +109,7 @@ function renderMachine(unit, mode, t) {
   if (unit.forge) return drawIronForge(unit, mode, t);
   if (unit.mill) return drawIronCommand(unit, mode, t);
   if (unit.works) return drawIronService(unit, mode, t);
+  if (unit.fault) return drawCrystalFault(unit, mode, t);
   if (unit.crystalWorks) return drawCrystalCommand(unit, mode, t);
   if (unit.lattice) return drawCrystalService(unit, mode, t);
   if (unit.pressureRig) return drawAbyssCommand(unit, mode, t);

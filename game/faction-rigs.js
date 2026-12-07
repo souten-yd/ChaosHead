@@ -1,5 +1,5 @@
 // This file is embedded with the shared Wildlife Lab renderers in a closure.
-const unitsById=new Map([...wildlife,...wildlifeRange,...wildlifeCommand,...swarm,...nullMachines,...nullService,...nullCommand,...nullFrontier,...iron,...ironService,...ironCommand,...ironForge,...crystal,...crystalService,...crystalCommand].map(unit=>[unit.id,unit]));
+const unitsById=new Map([...wildlife,...wildlifeRange,...wildlifeCommand,...swarm,...nullMachines,...nullService,...nullCommand,...nullFrontier,...iron,...ironService,...ironCommand,...ironForge,...crystal,...crystalService,...crystalCommand,...crystalFaults].map(unit=>[unit.id,unit]));
 function drawSwarmBattle(unit,mode,t,phase,_pose,_battle,attack,showEffects) {
   drawSwarm(unit,mode,t,phase,attack,showEffects);
 }
@@ -140,6 +140,16 @@ const campaignRigs=new Map([
   ['enemy-crystal-17',['crystal-terrace',terrace,0]],
   ['enemy-crystal-18',['crystal-dovetail',dovetail,0]],
   ['enemy-crystal-19',['crystal-caryatid',caryatid,0]],
+  ['enemy-crystal-20',['crystal-isocline',crystalFaultPose,0]],
+  ['enemy-crystal-21',['crystal-bipyramid',crystalFaultPose,12]],
+  ['enemy-crystal-22',['crystal-lamella',crystalFaultPose,6]],
+  ['enemy-crystal-23',['crystal-twinhinge',crystalFaultPose,0]],
+  ['enemy-crystal-24',['crystal-cleavage',crystalFaultPose,0]],
+  ['enemy-crystal-25',['crystal-facetweave',crystalFaultPose,8]],
+  ['enemy-crystal-26',['crystal-outrigger',crystalFaultPose,0]],
+  ['enemy-crystal-27',['crystal-mosaicroot',crystalFaultPose,0]],
+  ['enemy-crystal-28',['crystal-petalwheel',crystalFaultPose,0]],
+  ['enemy-crystal-29',['crystal-caustic',crystalFaultPose,13]],
 ].map(([key,[id,draw,altitude=0]])=>[key,{unit:unitsById.get(id),draw,altitude}]));
 
 function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX) {

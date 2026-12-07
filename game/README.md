@@ -76,3 +76,7 @@ layered armor to extend the furnace cannon in stages 80, 87 and 94.
 Crystal has twenty campaign rigs, covering all enemies and bosses in
 stages 4, 11, 18, 25 and 32. These include the Stratum's shifting layers,
 the Moirage's floating reflector array and the Mantle Ledger's jointed legs.
+
+All 30 Crystal campaign slots now have distinct articulated rigs. Late
+encounters include Lamella Veil's folding crystal fan and Caustic Crown,
+whose seven faceted shells open around its core in stages 81, 88 and 95.
