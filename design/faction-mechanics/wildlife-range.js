@@ -16,6 +16,15 @@ const wildlifeRange=[
   {id:'wildlife-sandworm',name:'砂紐イモリ',rank:'原生種',mobility:'波状匍匐・潜砂',
    origin:'乾いた流砂に住む長胴種。背を左右にしならせ、前節を砂に潜らせて後節を引き寄せる。',
    colors:['#d6c196','#665c43','#f5d2b9'], biome:'sand',weapons:['顎先短打','潜砂引込み','砂柱せり上げ']},
+  {id:'wildlife-shingle',name:'礫背ダンゴ',rank:'原生種',mobility:'甲殻転動・六脚',
+   origin:'砂利浜で波を避ける甲殻種。危険を感じると脚を収納し、背の板で転がって潮だまりへ戻る。',
+   colors:['#d4b798','#645344','#ffdcae'],biome:'shingle',weapons:['前脚打ち','殻の踏込み','礫巻き転撃']},
+  {id:'wildlife-salt-hare',name:'塩原トビウサギ',rank:'原生種',mobility:'四肢跳躍・尾の制動',
+   origin:'塩の地表を跳び越える小型種。後脚で蹴り出し、平たい尾を下げて着地時の姿勢を整える。',
+   colors:['#c8c5a5','#636150','#fbe1af'],biome:'hare',weapons:['後脚払い','裂け目跳び','三段跳び蹴り']},
+  {id:'wildlife-tidecup',name:'潮吸いヒル',rank:'原生種',mobility:'前後吸盤・伸縮移動',
+   origin:'干潮の水路で岩を渡る軟体種。前の吸盤を付けて胴を縮め、後ろの吸盤を次の岩へ寄せる。',
+   colors:['#a6c9b9','#405951','#f2d9a9'],biome:'sucker',weapons:['吸盤短打','吸着引き込み','全長絞り波']},
 ];
 
 function rangeScree(unit,mode,t,p,c) {
@@ -95,12 +104,58 @@ function rangeSand(unit,mode,t,p,c) {
   if(mode===3)wildlifeStroke(unit,[38,36],[93,41],[145-c*43,29],2.8);
 }
 
+function rangeShingle(unit,mode,t,p,c) {
+  const stride=Math.sin(t*(mode===1?6.2:2));
+  const roll=mode>=3?c:0;
+  ctx.translate(mode===1?Math.sin(t*2)*46:roll*(mode===4?68:49),stride*3);
+  ctx.save();
+  ctx.rotate(roll*(mode===4?2.35:1.3));
+  for(let i=0;i<6;i++){
+    const x=(i-2.5)*(16-9*roll);
+    wildlifeStroke(unit,[x,5],[x+stride*11,19],[x+stride*15,35-roll*22],4);
+    wildlifeOval(unit,x,-9+Math.abs(i-2.5)*3,15,16+roll*8,i*.15-.36);
+  }
+  ctx.restore();
+  if(mode===2&&p>.37)wildlifePulse(unit,55+p*127,18,11,2.6);
+  if(mode===3)wildlifePulse(unit,49,38,9+c*23,2.3);
+  if(mode===4&&p>.36)for(let i=0;i<3;i++)wildlifePulse(unit,67+(p-.36)*147-i*17,28+i*8,11+c*13,2.6);
+}
+
+function rangeSaltHare(unit,mode,t,p,c) {
+  const jump=mode===1?Math.max(0,Math.sin(t*6.4)):mode===3?c:0;
+  const flex=Math.sin(t*2.7);
+  ctx.translate(mode===1?Math.sin(t*2)*44:mode===3?c*65:0,flex*4-jump*48);
+  wildlifeOval(unit,-8,1,39,20,-jump*.31);
+  wildlifeOval(unit,27,-15,15,13,-.27);
+  wildlifeOval(unit,21,-30,6,12,-.43-flex*.16);
+  wildlifeStroke(unit,[-40,9],[-58,18],[-72,14+jump*22],8);
+  for(const side of [-1,1]) {
+    const foot=[side*23+flex*6+c*14,45-jump*16];
+    wildlifeStroke(unit,[side*15,10],[side*31,24],foot,6);
+  }
+  if(mode===2&&p>.38)wildlifePulse(unit,43+p*121,22,12,2.5);
+  if(mode===3)wildlifePulse(unit,59,47,8+jump*23,2.5);
+  if(mode===4&&p>.36)for(let i=0;i<3;i++)wildlifePulse(unit,57+(p-.36)*165-i*15,22+i*10,12+c*16,2.8);
+}
+
+function rangeTidecup(unit,mode,t,p,c) {
+  const reach=Math.sin(t*(mode===1?5.7:2.1));
+  ctx.translate(mode===1?Math.sin(t*2)*40:0,Math.sin(t*2)*4);
+  const front=[42+reach*11+c*43,-8+c*5];
+  wildlifeStroke(unit,[-47,11],[-9,26-reach*12],front,14);
+  wildlifeOval(unit,-48+reach*7,13,13,9,.19);
+  wildlifeOval(unit,...front,14,10,-.31);
+  if(mode===2&&p>.36)wildlifePulse(unit,front[0]+p*128,2,11,2.5);
+  if(mode===3)wildlifeStroke(unit,front,[104,28],[153-c*48,15],4);
+  if(mode===4&&p>.35)for(const y of [-16,12,33])wildlifePulse(unit,58+(p-.35)*158,y,11+c*17,2.6);
+}
+
 function drawWildlifeRange(unit,mode,t) {
   ctx.save();
   ctx.translate(233,154);
   ctx.scale(1.55,1.55);
   const p=t%2.3/2.3,c=mode>=2?Math.sin(p*Math.PI)**2:0;
-  const render={scree:rangeScree,reed:rangeReed,mud:rangeMud,kite:rangeKite,sand:rangeSand};
+  const render={scree:rangeScree,reed:rangeReed,mud:rangeMud,kite:rangeKite,sand:rangeSand,shingle:rangeShingle,hare:rangeSaltHare,sucker:rangeTidecup};
   render[unit.biome](unit,mode,t,p,c);
   ctx.restore();
 }
