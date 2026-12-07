@@ -26,3 +26,7 @@ production artwork and the raster rig process are documented in
 
 Stage 9 lists the Grazer in its regular roster and has boss spawning disabled.
 The separate finisher animation is available in the roster rig preview.
+
+Periapsis Sled uses `ally-orbit-00`. The illustrated rig supports the
+stock beam and the special and finisher weapon selections, with separate
+gimbal and drive poses. Upgraded equipment uses the catalog renderer.

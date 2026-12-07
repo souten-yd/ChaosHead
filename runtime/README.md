@@ -57,3 +57,7 @@ A failed preload falls back to the existing unit artwork.
 Basalt Bell Grazer has eight additional attack frames for its boss
 finisher. The atlas preloads them alongside its standard 35 frames, and
 the CoreS3 draws the ground wave toward the live combat target.
+
+Periapsis Sled (`ally-orbit-00`) has 51 frames, including separate eight-frame
+clips for Special and Finisher. The indexed attack mask in the generated
+manifest header selects these clips without changing the shared battle rules.

@@ -18,21 +18,22 @@ function drawPeriapsisPart(ctx,name,angle,shiftX=0) {
   ctx.restore();
 }
 
-function drawPeriapsis(ctx,x,y,scale,mode,seconds) {
+function drawPeriapsis(ctx,x,y,scale,mode,seconds,localEffects=true) {
   const phase=seconds%2.4/2.4;
   const wave=Math.sin(seconds*3);
   const charge=Math.sin(phase*Math.PI)**2;
-  const thrust={rest:0,move:.13+wave*.04,attack:.06*charge,special:-.25*charge,finisher:.16*charge}[mode];
-  const ring={rest:0,move:wave*.068,attack:charge*.12,special:-charge*.16,finisher:charge*.24}[mode];
+  const thrust={rest:0,move:.13+wave*.04,attack:.06*charge,special:-.25*charge,finisher:.16*charge,hit:-.18*charge,death:-.2*phase,victory:.11*charge}[mode];
+  const ring={rest:0,move:wave*.068,attack:charge*.12,special:-charge*.16,finisher:charge*.24,hit:-.13*charge,death:.22*phase,victory:.14*charge}[mode];
   const drift=mode==='special'?-11*charge:0;
   const hover=mode==='rest'?0:-3+wave*1.5-(mode==='special'?charge*5:0);
   ctx.save();
   ctx.translate(x+scale*drift,y+scale*hover);
   ctx.scale(scale,scale);
+  if(mode==='death')ctx.globalAlpha*=1-phase;
   drawPeriapsisPart(ctx,'drive',thrust,2*Math.abs(thrust));
   drawPeriapsisPart(ctx,'ring',ring,-3*Math.abs(ring));
   drawPeriapsisPart(ctx,'chassis',0);
-  if((mode==='attack'||mode==='finisher')&&phase>.49&&phase<.87){
+  if(localEffects&&(mode==='attack'||mode==='finisher')&&phase>.49&&phase<.87){
     const flash=Math.sin((phase-.49)/.38*Math.PI);
     ctx.save();
     ctx.globalAlpha*=flash;

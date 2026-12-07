@@ -1,8 +1,9 @@
 // Catalog IDs stay stable across saves and both versions of the battle engine.
 const illustratedRigs = new Map([
-  ['hybrid-38', {ready:annelidReady, draw:drawAnnelid, size:.27}],
+  ['ally-orbit-00', {ready:periapsisReady, draw:drawPeriapsis, size:.30, stock:0, alternate:{4:'special',6:'finisher'}}],
+  ['hybrid-38', {ready:annelidReady, draw:drawAnnelid, size:.27, stock:3}],
   ['enemy-27', {ready:telltaleReady, draw:drawTelltale, size:.31}],
-  ['wildlife-08', {ready:basaltbellReady, draw:drawBasaltbell, size:.31, finisher:true}],
+  ['wildlife-08', {ready:basaltbellReady, draw:drawBasaltbell, size:.31, alternate:{6:'finisher'}}],
 ]);
 const illustratedModes=['rest','move','attack','hit','death','victory','hit'];
 for (const rig of illustratedRigs.values()) {
@@ -11,20 +12,20 @@ for (const rig of illustratedRigs.values()) {
 
 function drawIllustratedRig(ctx,unit,fighter,x,ground,phase,scale,time,targetX) {
   const rig=illustratedRigs.get(unit.key);
-  const finisher=rig?.finisher&&fighter.state===2&&fighter.attack===6;
-  const mode=finisher?'finisher':illustratedModes[fighter.state];
+  const alternate=fighter.state===2?rig?.alternate?.[fighter.attack]:null;
+  const mode=alternate||illustratedModes[fighter.state];
   if(!rig?.loaded||!mode)return false;
-  if(unit.key==='hybrid-38'&&(fighter.attack!==3||fighter.armor||fighter.frame||fighter.weaponLevel))return false;
+  if(rig.stock!==undefined&&((fighter.attack!==rig.stock&&!rig.alternate?.[fighter.attack])||fighter.armor||fighter.frame||fighter.weaponLevel))return false;
   const size=rig.size*scale;
   const seconds=mode==='move'?time/1000:phase*2.4;
   ctx.save();
   ctx.translate(x,ground);
   // The originals face right. The shared kernel advances enemies to the left.
   ctx.scale(fighter.side?-1:1,1);
-  rig.draw(ctx,-128*size,-154*size,size,mode,seconds);
+  rig.draw(ctx,-128*size,-154*size,size,mode,seconds,false);
   ctx.restore();
 
-  if (finisher && Number.isFinite(targetX) && phase>.50 && phase<.86) {
+  if (unit.key==='wildlife-08' && alternate && Number.isFinite(targetX) && phase>.50 && phase<.86) {
     const travel=(phase-.50)/.36;
     const cx=x+(targetX-x)*travel;
     ctx.save();
@@ -32,6 +33,9 @@ function drawIllustratedRig(ctx,unit,fighter,x,ground,phase,scale,time,targetX) 
     R.ring(ctx,cx,ground-7,4+travel*9,'#fac48a',1.5);
     R.ring(ctx,cx,ground-6,2+travel*5,'#9c5f43',1);
     ctx.restore();
+  }
+  if(unit.key==='ally-orbit-00'&&fighter.state===2&&Number.isFinite(targetX)&&phase>.49&&phase<.74&&fighter.attack!==4){
+    R.glowLine(ctx,x+116*size,ground-23*size,targetX,ground-21,'#95e9f4',alternate?4:2);
   }
   return true;
 }

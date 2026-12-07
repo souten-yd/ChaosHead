@@ -2,6 +2,7 @@
   "records": [
     {
       "id": 283,
+      "alternates": [],
       "path": "illustrated-enemy-27.rgb",
       "format": "rgb565le-frames",
       "width": 72,
@@ -13,6 +14,9 @@
     },
     {
       "id": 520,
+      "alternates": [
+        6
+      ],
       "path": "illustrated-wildlife-08.rgb",
       "format": "rgb565le-frames",
       "width": 72,
@@ -23,7 +27,23 @@
       "crc32": 557834762
     },
     {
+      "id": 1024,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-ally-orbit-00.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "4e6a7f17b9dbfeba5496ba173940f0a0018026afb6a615ab8ad18ce33a0f1a60",
+      "crc32": 3988818780
+    },
+    {
       "id": 1574,
+      "alternates": [],
       "path": "illustrated-hybrid-38.rgb",
       "format": "rgb565le-frames",
       "width": 72,

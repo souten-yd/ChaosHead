@@ -5,7 +5,7 @@
 namespace device {
 class FactionArtUI {
  // A stage can use up to eight roster entries plus one distinct boss.
- struct Slot { uint16_t key; uint16_t* pixels; uint8_t frames; };
+ struct Slot { uint16_t key; uint16_t* pixels; uint8_t frames, alternateMask; };
  Slot slots_[9]{};
  size_t loaded_=0;
 
@@ -26,7 +26,7 @@ class FactionArtUI {
    ok=file&&file.size()==bytes&&
       file.read(reinterpret_cast<uint8_t*>(pixels),bytes)==bytes;
   }
-  if(ok&&crc32(pixels,bytes)==art->crc)slots_[loaded_++]={key,pixels,art->frames};
+  if(ok&&crc32(pixels,bytes)==art->crc)slots_[loaded_++]={key,pixels,art->frames,art->alternateMask};
   else free(pixels);
  }
 
@@ -49,15 +49,23 @@ public:
   using namespace chaos;
   if(!loaded_||!unit.used||unit.catalogIndex>=kCatalogCount)return false;
   const auto key=kUnits[unit.catalogIndex].key;
-  if(!unit.side&&(unit.attack!=uint8_t(Attack::Ram)||unit.armor||unit.frame||unit.weaponLevel))return false;
+
   const Slot* slot=nullptr;
   for(size_t i=0;i<loaded_;i++)if(slots_[i].key==key){slot=&slots_[i];break;}
   if(!slot)return false;
+  const bool alternate=(slot->alternateMask&(1u<<unit.attack))!=0;
+  if(!unit.side&&((unit.attack!=kUnits[unit.catalogIndex].attack&&!alternate)||unit.armor||unit.frame||unit.weaponLevel))return false;
   const int x=int(unit.x)-camera;
   if(x<-kFactionPoseWidth||x>320+kFactionPoseWidth)return true;
-  const bool finisher=slot->frames>kPoseCount&&unit.animation.state==AnimState::Attack&&unit.attack==uint8_t(Attack::Finisher);
+  const bool alternatePose=alternate&&unit.animation.state==AnimState::Attack;
+  const bool finisher=alternatePose&&kUnits[unit.catalogIndex].organic;
   customAttack=finisher;
-  const auto frame=finisher?kPoseCount+unit.animation.localFrame():unit.animation.pose();
+  unsigned frame=unit.animation.pose();
+  if(alternatePose){
+   unsigned clip=kPoseCount;
+   for(unsigned attack=0;attack<unit.attack;attack++)if(slot->alternateMask&(1u<<attack))clip+=kClips[2].count;
+   frame=clip+unit.animation.localFrame();
+  }
   if(frame>=slot->frames)return false;
   constexpr int baseline=154;
   canvas.pushImage(x-kFactionPoseWidth/2,baseline-kFactionPoseHeight+4,
