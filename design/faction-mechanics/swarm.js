@@ -31,6 +31,42 @@ const swarm = [
     colors:['#bdcee9','#253951','#8ef7cd'], formation:'crowns', nodes:14, size:8,
     weapons:['外冠連射','双冠すり抜け','子午線・双冠干渉'],
   },
+  {
+    id:'swarm-crib', name:'クリブ・クロウ', rank:'機体', mobility:'五機・交互多脚',
+    origin:'倒れた家屋の下を探る五機。前列が脚を揃えて隙間を読み、後列が支持点を引き継ぐ。',
+    colors:['#b6c998','#40554b','#ffd78f'], formation:'crib', chassis:'crawler', nodes:5, size:11,
+    weapons:['支脚連射','枠組み固定','前列押し上げ'],
+  },
+  {
+    id:'swarm-kestrel', name:'ケストレル・ドロップ', rank:'機体', mobility:'四機・交互着地',
+    origin:'高所から物資を降ろす四機。二機が展翼して留まり、残りは翼を折って次の地点に着地する。',
+    colors:['#a5bdd9','#334650','#ffe4a5'], formation:'drops', chassis:'folding', nodes:4, size:10,
+    weapons:['滑降短射','折翼急落','連続着地撃'],
+  },
+  {
+    id:'swarm-spool', name:'リール・ハンド', rank:'機体', mobility:'二機分離・索巻き',
+    origin:'地下経路へ索を通す一組。先に進む側と巻き戻す側を一定間隔で交替し、曲がり角で索が絡まないようにする。',
+    colors:['#ddae8d','#654859','#d8fff3'], formation:'spool', chassis:'reel', nodes:2, size:13,
+    weapons:['索端弾','回線引戻し','双巻胴締め'],
+  },
+  {
+    id:'swarm-delta', name:'デルタ・ステップ', rank:'機体', mobility:'三機・跳躍交替',
+    origin:'斜面で崩れた足場を計る三機。二点を残し、一機ずつ跳んで三角形を組み直す。',
+    colors:['#d4bcdf','#4e4265','#f2ffaf'], formation:'delta', chassis:'spring', nodes:3, size:12,
+    weapons:['三角弾','支点跳び','三点同時踏破'],
+  },
+  {
+    id:'swarm-skiff', name:'スキフ・ファン', rank:'機体', mobility:'五機・側方ホバー',
+    origin:'水路の漂流物を岸へ寄せる扇隊。左右のベーンを逆向きに倒し、隊列を保ったまま横へ滑る。',
+    colors:['#9de7da','#355861','#ffc7ad'], formation:'fan', chassis:'vane', nodes:5, size:10,
+    weapons:['扇端短射','側滑り牽制','水路横断圧'],
+  },
+  {
+    id:'swarm-latch', name:'ラッチ・モザイク', rank:'機体', mobility:'四機連結・分割走行',
+    origin:'運べない大きさの荷物を四隅から持ち上げる機体。走行時は前後の連結を外し、停止時に四枚が荷台へ閉じる。',
+    colors:['#e0c784','#574f39','#c6e8ed'], formation:'mosaic', chassis:'latch', nodes:4, size:11,
+    weapons:['角板短射','荷台連結','四隅圧締'],
+  },
 ];
 
 function swarmPosition(unit, i, mode, t, wave) {
@@ -48,6 +84,24 @@ function swarmPosition(unit, i, mode, t, wave) {
       return [(i%4-1.5)*(28+wave*12) + (i<4 ? -1:1)*pulse*(active?14:4), (i<4 ? -1:1)*(36-wave*24) + pulse*7, (i<4 ? -1:1)*wave*.52];
     case 'fence':
       return [Math.cos(a)*73 + (i===0 ? wave*58 : 0), Math.sin(a)*37 + pulse*(active?21:4), a + wave*.37];
+    case 'crib':
+      return [(i-2)*25+pulse*(active?10:4), 18+(i%2)*18-Math.max(0,pulse)*9-wave*(i===2?21:0),pulse*.16];
+    case 'drops': {
+      const landing=(1+Math.cos(t*(active?4.6:2.6)+i*Math.PI))*.5;
+      return [(i-1.5)*34+wave*(i%2?12:-12),-30+landing*(active?74:47)+wave*20,i%2?landing*.48:-landing*.48];
+    }
+    case 'spool':
+      return [(i?1:-1)*(43+wave*28)+pulse*(active?26:9),pulse*24,i*Math.PI+pulse*.19];
+    case 'delta': {
+      const jump=Math.max(0,Math.sin(t*(active?5.2:2.7)+i*tau/3));
+      return [Math.cos(a)*(50+wave*25),Math.sin(a)*28-jump*(active?34:16),a+jump*.27];
+    }
+    case 'fan':
+      return [(i-2)*(25+wave*9),Math.abs(i-2)*16-22+pulse*(active?13:5),i*.25-.5+pulse*.17];
+    case 'mosaic': {
+      const shift=active?12+pulse*8:8-wave*7;
+      return [((i%2)*2-1)*(19+shift), (i<2?-1:1)*(16+shift)+pulse*4, (i%2?1:-1)*wave*.33];
+    }
     case 'crowns': {
       const inner=i<7;
       const turn=(i%7)*Math.PI*2/7+(inner ? -t:t)*(active ? 1.35:.58);
@@ -63,11 +117,32 @@ function swarmPod(unit,x,y,angle,pulse) {
   ctx.save();
   ctx.translate(x,y);
   ctx.rotate(angle);
+  if(unit.chassis==='crawler'||unit.chassis==='spring') {
+    const legs=unit.chassis==='crawler'?[-.6,0,.6]:[-.48,.48];
+    for(const side of [-1,1])for(const leg of legs){
+      const knee=[leg*s+pulse*side*4,side*s*.82];
+      swarmCircuit([[leg*s,0],knee,[knee[0]+4,side*s*1.12]],edge,2.3);
+    }
+  }
+  if(unit.chassis==='reel'){
+    ctx.beginPath();
+    ctx.arc(0,0,s*.91,0,tau);
+    ctx.strokeStyle=edge;
+    ctx.lineWidth=2;
+    ctx.stroke();
+  }
+  if(unit.chassis==='latch'){
+    const spread=pulse*2.3;
+    plate([[-s,-s*.8],[s*.65,-s*.8-spread],[s,s*.65],[-s*.6,s*.88]],shell,edge);
+    swarmCircuit([[-s*.45,s*.53],[s*.73,s*.53]],light,2);
+    ctx.restore();
+    return;
+  }
   plate([[-s,-s*.48],[-s*.1,-s*.73],[s,s*.05],[-s*.1,s*.73],[-s,s*.48]],shell,edge);
   for (const sign of [-1,1]) {
     ctx.save();
     ctx.translate(-s*.25,sign*s*.25);
-    ctx.rotate(sign * pulse*.52);
+    ctx.rotate(sign * pulse*(unit.chassis==='folding'?1.12:unit.chassis==='vane'?.81:.52));
     plate([[-s*.5,0],[s*.24,0],[0,sign*s*.94],[-s*.48,sign*s*.59]],edge,shell);
     ctx.restore();
   }
@@ -92,12 +167,12 @@ function drawSwarm(unit,mode,t) {
   ctx.save();
   ctx.translate(222+(mode===1?Math.sin(t*2)*54:0),155);
   ctx.scale(1.6,1.6);
-  if(mode===3 || mode===4) {
+  if(mode===3 || mode===4 || unit.formation==='spool') {
     ctx.globalAlpha=.3+.48*transform;
     if(unit.formation==='crowns'){
       for(const offset of [0,7])swarmCircuit([...points.slice(offset,offset+7),points[offset]],edge,1.8);
     }else{
-      swarmCircuit(unit.formation==='chain'?points:[...points,points[0]],edge,2);
+      swarmCircuit(['chain','spool'].includes(unit.formation)?points:[...points,points[0]],edge,2);
     }
     ctx.globalAlpha=1;
   }
@@ -109,6 +184,10 @@ function drawSwarm(unit,mode,t) {
         const shot=Math.max(0,flight*2-i*.11);
         if(shot>0 && shot<1)swarmCircuit([[x+shot*151,y],[x+shot*151+10,y]],light,2.2);
       }
+    } else if(mode===3 && unit.formation==='spool') {
+      swarmCircuit([points[0],[148-flight*63,26],points[1]],light,3);
+    } else if(mode===3 && ['crib','mosaic'].includes(unit.formation)) {
+      swarmCircuit(points.map(([,y],i)=>[103+Math.sin(i+flight)*19,y]),light,4);
     } else if(mode===3) {
       const boundary=118+flight*64;
       for(const [i,p] of points.entries()) {
