@@ -122,6 +122,8 @@ const duelProfiles = {
   'null-rootvault':  [65,[295,20],[268,15,'guard',27],[376,54]],
   'null-switchframe': [69,[270,19],[225,14,'guard',28],[341,53]],
   'null-keychain':    [77,[297,21],[264,18,'retreat',55],[378,55]],
+  'null-parity':     [72,[248,19],[189,20,'advance',61],[323,53]],
+  'null-quarantine': [64,[275,20],[223,15,'guard',31],[369,58]],
   'verdant-samara':   [92,[262,16],[210,17,'retreat',61],[336,43]],
   'verdant-stolon':   [66,[236,17],[246,20,'pull',63],[250,54]],
   'verdant-buttress': [52,[150,23],[219,22,'pull',50],[300,51]],

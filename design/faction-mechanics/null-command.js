@@ -19,6 +19,12 @@ const nullCommand = [
   {id:'null-keychain',name:'キー・カスケード',rank:'大ボス',mobility:'五連認証枠・順次転位',
    origin:'旧中央の照合鍵を離れた五区画で保管する移動庫。一枠ずつ移送し、残る四枠が経路を保持する。',
    colors:['#c4b7db','#4b415e','#f9d29c'],command:'keychain',weapons:['鍵枠順射','接続点退避','五枠・連鎖切断']},
+  {id:'null-parity',name:'パリティ・シーソー',rank:'中ボス',mobility:'反転梁・交互接地',
+   origin:'崩れた記録路で断片を照合する機体。中央軸を支えに片側ずつ着地し、反対側の探針を障害物の向こうへ送る。',
+   colors:['#dda4a8','#493951','#c9f3ba'],command:'parity',weapons:['端点照射','先端跳び込み','反転鋏']},
+  {id:'null-quarantine',name:'クォランティン・ドーム',rank:'大ボス',mobility:'可動隔離半殻・間欠転位',
+   origin:'通信網に残る汚染記録を閉じ込める移動隔離庫。庫内を外へさらさないよう、半殻を交互に回して接続口だけを移す。',
+   colors:['#9aa8dd','#2d304b','#f7ae75'],command:'quarantine',weapons:['弁口順射','半殻遮蔽','隔離区画・閉環照射']},
 ];
 
 function nullCommandRouter(unit,mode,t,p,c) {
@@ -131,12 +137,55 @@ function nullCommandKeychain(unit,mode,t,p,c) {
   if(mode===3)nullBracket(79+c*42,0,20,34,unit);
 }
 
+function nullCommandParity(unit,mode,t,p,c) {
+  const swing=Math.sin(t*(mode===1?6:2))*(mode===1?.53:.16);
+  ctx.translate(mode===1?Math.sin(t*2)*43:mode===3?c*56:0,8);
+  nullSlab(0,29,25,39,.1,unit);
+  nullBracket(0,0,15,13,unit);
+  for(const side of [-1,1]){
+    ctx.save();
+    ctx.rotate(swing+side*c*(mode===4?.68:-.24));
+    nullSlab(side*28,0,56,11,0,unit);
+    ctx.translate(side*57,0);
+    ctx.rotate(side*(swing*.8+c*.76));
+    nullSlab(0,11,13,29,0,unit);
+    if(mode===2&&p>.4)nullLine([[5,12],[66+p*38,12]],unit.colors[2],2.5);
+    if(mode===3)nullBracket(0,29,10,9,unit);
+    ctx.restore();
+  }
+  if(mode===4&&p>.42){
+    for(const side of [-1,1])nullLine([[54,side*32],[110+p*70,side*(1-p)*38],[125+p*70,0]],unit.colors[2],3);
+  }
+}
+
+function nullCommandQuarantine(unit,mode,t,p,c) {
+  const transit=mode===1?Math.floor(t*2.8)%4*26-39:0;
+  ctx.translate(transit,Math.sin(t*2)*5);
+  nullBracket(0,0,21,24,unit);
+  for(const side of [-1,1]){
+    ctx.save();
+    ctx.translate(side*(21+c*(mode===3?-16:14)),0);
+    ctx.rotate(side*(Math.sin(t*(mode===1?4.7:1.7)+side)*.45+c*.64));
+    for(let i=-1;i<=1;i++){
+      const x=side*(36-Math.abs(i)*13), y=i*(28+c*10);
+      nullSlab(x,y,34,13,side*i*.8,unit);
+      if(mode===2&&p>.48+i*.08)nullLine([[x,y],[x+64+p*44,y]],unit.colors[2],2.2);
+    }
+    ctx.restore();
+  }
+  if(mode===3)nullBracket(40+c*32,0,21,41,unit);
+  if(mode===4&&p>.39){
+    for(const side of [-1,1])nullLine([[15,side*31],[91,side*47],[145+p*55,side*28],[159+p*55,0]],unit.colors[2],3.1);
+    nullBracket(159+p*55,0,12,13,unit);
+  }
+}
+
 function drawNullCommand(unit,mode,t) {
   ctx.save();
   ctx.translate(233,154);
   ctx.scale(1.55,1.55);
   const p=t%2.3/2.3, c=mode>=2?Math.sin(p*Math.PI)**2:0;
-  const render={router:nullCommandRouter,stilt:nullCommandStilt,cipher:nullCommandCipher,vault:nullCommandVault,switchframe:nullCommandSwitchframe,keychain:nullCommandKeychain};
+  const render={router:nullCommandRouter,stilt:nullCommandStilt,cipher:nullCommandCipher,vault:nullCommandVault,switchframe:nullCommandSwitchframe,keychain:nullCommandKeychain,parity:nullCommandParity,quarantine:nullCommandQuarantine};
   render[unit.command](unit,mode,t,p,c);
   ctx.restore();
 }
