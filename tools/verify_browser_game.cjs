@@ -18,7 +18,7 @@ await page.uncheck('#storyMode');await page.selectOption('#stage','2');await pag
 // The actor uses the shared lab rig at battle scale and restores the canvas
 // state, while adjacent catalog IDs still use the existing sprite renderer.
 const stageDefinitions=JSON.parse(fs.readFileSync(root+'/runtime/stages.json','utf8')).stages;
-const coveredStages=new Set([2,6,13,20,27,34]);
+const coveredStages=new Set([2,6,13,20,27,34,41,48]);
 const stageEnemies=stageDefinitions.filter(stage=>coveredStages.has(stage.id))
  .flatMap(stage=>[...stage.enemyKeys,stage.bossKey]);
 const primaryAttacks=Object.fromEntries(JSON.parse(fs.readFileSync(root+'/runtime/catalog.json','utf8')).units.map(unit=>[unit.key,unit.primary]));
@@ -26,7 +26,7 @@ const campaignRigPoses=await page.evaluate(({stageEnemies,primaryAttacks})=>{
  const canvas=document.createElement('canvas');
  const ctx=canvas.getContext('2d');
  const keys=new Map([...stageEnemies.map(key=>[key,ATTACKS.indexOf(primaryAttacks[key])]),['wildlife-15',0],['wildlife-16',0],
-  ['wildlife-08',3],['wildlife-25',3],['wildlife-31',4],['wildlife-40',1],['wildlife-48',5]]);
+  ['wildlife-08',3],['wildlife-25',3],['wildlife-31',4],['wildlife-40',1],['wildlife-48',5],['enemy-swarm-29',4]]);
  const rigs=[...keys].map(([key,attack])=>[key,[0,1,2,3,4].map(state=>{
   ctx.clearRect(0,0,canvas.width,canvas.height);
   const rendered=drawFactionRig(ctx,{key},{state,side:1,attack},120,150,.55,1,450,55);

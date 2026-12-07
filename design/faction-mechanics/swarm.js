@@ -119,6 +119,14 @@ const swarm = [
    origin:'低地都市の洪水を四方へ逃がした浮遊堰群。五機ずつで樋を組み、隣接する堰が詰まれば流れを引き受ける。',
    colors:['#7ed9c5','#343951','#f9bbdb'],formation:'weir',chassis:'sluice',nodes:20,size:7,
    weapons:['堰口水撃','分流引き込み','四堰・越流収束']},
+  {id:'swarm-roller-bridge',name:'ローラー・ブリッジ',rank:'機体',mobility:'六機・前転架橋',
+   origin:'瓦礫の切れ目に橋を渡す補修群。後方の三機が荷重を支える間に、前方の三機が回転して次の橋脚を作る。',
+   colors:['#e4bc94','#4a4158','#c3f5b0'],formation:'bridge',chassis:'reel',nodes:6,size:11,
+   weapons:['車輪端短射','前転踏み込み','架橋押し渡し']},
+  {id:'swarm-plumb',name:'プラム・ライン',rank:'機体',mobility:'六機・吊り下げ測量',
+   origin:'崩落箇所の深さを測る六機組。測量台を支える上段が軸となり、三対の端末が縦に離れて落差を測る。',
+   colors:['#9abbf0','#394b46','#fbceae'],formation:'plumb',chassis:'hinge',nodes:6,size:10,
+   weapons:['落差照射','対端末退避','三段過電流']},
 ];
 
 function swarmPosition(unit, i, mode, t, wave) {
@@ -219,6 +227,19 @@ function swarmPosition(unit, i, mode, t, wave) {
       const radius=49+Math.sin(t*3+gate)*7+wave*20;
       return [Math.cos(heading)*radius-Math.sin(heading)*slot*12,
         Math.sin(heading)*radius*.65+Math.cos(heading)*slot*10,heading+slot*.16];
+    }
+    case 'bridge': {
+      const block=Math.floor(i/3);
+      const step=t*(active?4.4:1.4)+block*Math.PI;
+      const roll=Math.max(0,Math.sin(step));
+      return [block*59-29+(i%3-1)*15+roll*(active?16:5)+wave*17,
+        32-(i%3)*13-roll*24,roll*1.8+wave*.85];
+    }
+    case 'plumb': {
+      const pair=Math.floor(i/2);
+      const side=i%2===0?-1:1;
+      const sway=Math.sin(t*(active?4.2:1.8)-pair*.82);
+      return [side*(17+pair*9)+sway*(active?23:7), (pair-1)*(29+wave*14),side*(sway*.54+wave*.42)];
     }
     case 'crowns': {
       const inner=i<7;

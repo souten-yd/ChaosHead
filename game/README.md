@@ -44,3 +44,7 @@ advance the formation, while beam types track the kernel's target.
 Swarm rig coverage also includes every enemy and boss in stages 13, 20, 27
 and 34. The new mappings include a two-block walking caisson, alternating
 rows of the Bastion Relay and the Helical Loom's counter-rotating columns.
+
+The browser also covers all enemy entries in Swarm stages 41 and 48.
+Stage 48's Asterism Fleet flies as three independent squads. The Tidal Weir
+uses four gates when encountered as the boss in stages 83, 90 and 97.

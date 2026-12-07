@@ -105,6 +105,8 @@ const duelProfiles = {
   'swarm-asterism':  [79,[299,20],[269,19,'retreat',57],[378,55]],
   'swarm-bellows':   [68,[232,20],[179,18,'advance',68],[318,56]],
   'swarm-weir':      [74,[280,21],[251,17,'pull',71],[369,59]],
+  'swarm-roller-bridge':[70,[206,20],[184,23,'advance',62],[292,53]],
+  'swarm-plumb':        [86,[287,17],[241,17,'retreat',56],[364,47]],
   'null-offset':      [101,[247,15],[250,17,'retreat',76],[325,44]],
   'null-sluice':      [65,[296,17],[190,13,'guard',26],[312,48]],
   'null-address':     [83,[282,19],[241,20,'retreat',55],[372,46]],
