@@ -23,6 +23,8 @@ const duelProfiles = {
   'orbit-baffle':     [83,[279,17],[218,13,'guard',25],[345,47]],
   'orbit-drydock':    [54,[283,22],[231,14,'guard',30],[377,57]],
   'orbit-turntable':  [69,[267,18],[247,20,'pull',59],[332,51]],
+  'orbit-counterweight':[62,[288,21],[258,19,'pull',63],[371,56]],
+  'orbit-vectorbank':  [92,[278,17],[250,18,'retreat',63],[352,50]],
   'abyss-siphon':     [82,[252,16],[215,18,'retreat',66],[329,48]],
   'abyss-bathy':      [69,[270,15],[244,13,'guard',16],[296,52]],
   'abyss-vent':       [60,[280,22],[257,19,'pull',56],[319,48]],

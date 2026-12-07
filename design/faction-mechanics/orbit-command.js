@@ -21,6 +21,12 @@ const orbitCommand=[
    origin:'軌道港で貨物を別の桟橋へ渡す移動台。三つの支点の間で上部だけを旋回させる。',
    colors:['#c9badd','#504968','#cbffe0'],station:'turntable',
    weapons:['台端短射','荷台巻き戻し','三支点掃射']},
+  {id:'orbit-counterweight',name:'カウンターウェイト・アーク',rank:'大ボス',mobility:'回転梁・対向錘',
+   origin:'居住環へ資材を渡す回転架台。伸縮梁の両端で錘を逆方向に送り、架台の回転を急に止めずに貨物を降ろす。',
+   colors:['#a5bddc','#3d4b65','#ffdf9f'],station:'counterweight',weapons:['梁端交互射','偏荷重引戻し','対向錘・弧状掃射']},
+  {id:'orbit-vectorbank',name:'ベクトル・バンク',rank:'中ボス',mobility:'三基独立推進・急制動',
+   origin:'大型コンテナの進路を調整する港湾艇。三基の推進器を別々に回し、船体を横向きに保ったまま制動する。',
+   colors:['#bed3c1','#425753','#fbc797'],station:'vectorbank',weapons:['推進口短射','逆推力退避','三軸偏向射']},
 ];
 
 function orbitRim(unit,x,y,r1,r2,angle,turn) {
@@ -146,13 +152,45 @@ function commandTurntable(unit,mode,t,p,c) {
   if(mode===3)serviceLine(unit,[[36,0],[112,28],[155-c*54,12]],3);
 }
 
+function commandCounterweight(unit,mode,t,p,c) {
+  const spin=t*(mode===1?3.4:1.7);
+  const turn=mode===1?spin:Math.sin(spin)*.38+c*.72;
+  ctx.translate(mode===1?Math.sin(t*2)*39:0,Math.sin(spin)*5);
+  servicePanel(unit,0,0,65,24);
+  for(const side of [-1,1]){
+    const length=52+side*Math.sin(spin)*12+c*(mode===4?24:10);
+    const x=side*Math.cos(turn)*length,y=side*Math.sin(turn)*length;
+    serviceLine(unit,[[0,0],[x*.55,y*.55+side*9],[x,y]],6);
+    servicePanel(unit,x,y,35,19,turn+side*.28);
+    if(mode===2&&p>.39+side*.05)servicePanel(unit,x+40+p*129,y,16,6);
+    if(mode===3)serviceLine(unit,[[x,y],[115,side*33],[163-c*58,0]],2.7);
+    if(mode===4&&p>.35)serviceLine(unit,[[x,y],[112,side*(40+c*18)],[159+p*54,side*16]],3.7);
+  }
+}
+
+function commandVectorbank(unit,mode,t,p,c) {
+  const yaw=Math.sin(t*(mode===1?4.8:2.1));
+  ctx.translate(mode===1?Math.sin(t*2)*52:mode===3?-c*57:0,yaw*8);
+  servicePanel(unit,-12,0,85,29,yaw*.1);
+  for(let i=0;i<3;i++){
+    const y=(i-1)*(26+c*9),x=24+Math.sin(t*3+i)*8;
+    const angle=(i-1)*(.2+c*.81)+yaw*.19;
+    serviceLine(unit,[[-6,y*.42],[x,y]],5);
+    servicePanel(unit,x,y,34,12,angle);
+    const tip=[x+17*Math.cos(angle),y+17*Math.sin(angle)];
+    if(mode===2&&p>.35+i*.065)servicePanel(unit,tip[0]+p*134,tip[1],15,5);
+    if(mode===3)serviceLine(unit,[tip,[81+c*32,y*1.35]],2.7);
+    if(mode===4&&p>.35)serviceLine(unit,[tip,[110+i*9,y*1.6],[153+p*57,(i-1)*20]],3.1);
+  }
+}
+
 function drawOrbitCommand(unit,mode,t) {
   ctx.save();
   ctx.translate(233,154);
   ctx.scale(1.55,1.55);
   const p=t%2.3/2.3;
   const c=mode>=2?Math.sin(Math.PI*p)**2:0;
-  const render={gate:commandGate,winch:commandWinch,radiator:commandRadiator,eclipse:commandEclipse,drydock:commandDrydock,turntable:commandTurntable};
+  const render={gate:commandGate,winch:commandWinch,radiator:commandRadiator,eclipse:commandEclipse,drydock:commandDrydock,turntable:commandTurntable,counterweight:commandCounterweight,vectorbank:commandVectorbank};
   render[unit.station](unit,mode,t,p,c);
   ctx.restore();
 }
