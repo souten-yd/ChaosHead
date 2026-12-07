@@ -1,0 +1,25 @@
+{
+  "entries": 656,
+  "rigTotal": 283,
+  "rig": 182,
+  "lab": 101,
+  "codex": 55,
+  "arc": 1,
+  "core": 317,
+  "unresolved": [],
+  "draws": 20176,
+  "motions": 4839,
+  "rigMotions": 1415,
+  "placedLooks": 45,
+  "paths": {
+    "core": 1902,
+    "rig": 2184,
+    "arc": 6,
+    "lab": 505,
+    "codex": 242
+  },
+  "liveThumbnails": 30,
+  "mobileFits": true,
+  "browserErrors": [],
+  "bytes": 4677992
+}
