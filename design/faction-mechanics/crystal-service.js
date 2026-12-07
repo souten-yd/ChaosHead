@@ -19,6 +19,15 @@ const crystalService=[
   {id:'crystal-spindle',name:'スピンドル',rank:'機体',mobility:'自転浮遊・可動稜',
    origin:'狭い縦穴の鉱物分布を測る浮遊機。中心軸と三段の稜を違う速度で回し、光を断続的に反射させる。',
    colors:['#c2e6a8','#466452','#ffd1c7'], lattice:'spindle',weapons:['紡錘片射','逆相逃避','三段螺旋照射']},
+  {id:'crystal-keystone',name:'キーストーン',rank:'機体',mobility:'三脚・くさび固定',
+   origin:'結晶橋の接合部を直す三脚機。中央のくさびを入れて荷重を受け、外脚から順に次の支点へ移す。',
+   colors:['#d8b7a0','#68594f','#fff2be'],lattice:'keystone',weapons:['くさび片射','三点踏ん張り','橋脚順打ち']},
+  {id:'crystal-sill',name:'シル・グライダー',rank:'機体',mobility:'板晶二枚・横滑り',
+   origin:'晶洞の戸枠を運んだ浮遊機。上下の板晶を互い違いに滑らせ、狭い通路で姿勢を変える。',
+   colors:['#aac9e8','#3c5874','#f4d5a8'],lattice:'sill',weapons:['板縁双射','戸枠すり抜け','二面斜交射']},
+  {id:'crystal-gaugefork',name:'ゲージフォーク',rank:'機体',mobility:'測定叉・連節歩行',
+   origin:'橋桁の微振動を測る保線機。前方の二本の叉を開き、後方の脚を曲げながら異なる高さの桁を読む。',
+   colors:['#a9d6b5','#466052','#ffd2bb'],lattice:'gaugefork',weapons:['叉端打ち','二叉引き寄せ','測線多重反響']},
 ];
 
 function serviceCrystalBlade(unit,mode,t,p,c) {
@@ -112,13 +121,60 @@ function serviceCrystalSpindle(unit,mode,t,p,c) {
   if(mode===3)crystalRay([[-16,8],[52+c*23,-31],[112,8]],unit.colors[2],2.3);
 }
 
+function serviceCrystalKeystone(unit,mode,t,p,c) {
+  const beat=t*(mode===1?5.6:2.1);
+  ctx.translate(mode===1?43*Math.sin(t*2):0,Math.sin(beat)*4);
+  for(const [i,x] of [-38,0,38].entries()){
+    const step=Math.sin(beat+i*tau/3);
+    const length=30+step*(mode===1?10:3)+c*9;
+    crystalShard(x,14,length,9,1.57+step*.22,unit);
+    crystalShard(x-step*7,48,15,6,step*.16,unit);
+  }
+  crystalShard(-13,-6,49,20,-.13,unit);
+  if(mode===2&&p>.38)crystalShard(49+p*151,8,16,5,.12,unit);
+  if(mode===3)crystalShard(58,24,23+c*27,10,-1.41,unit);
+  if(mode===4&&p>.34)for(let i=0;i<4;i++){
+    const rise=Math.max(0,Math.sin((p-.34)*Math.PI-i*.44));
+    if(rise>0)crystalShard(68+i*36,46-rise*14,11+rise*27,7,-1.47,unit);
+  }
+}
+
+function serviceCrystalSill(unit,mode,t,p,c) {
+  const slide=Math.sin(t*(mode===1?4.3:1.9));
+  ctx.translate(mode===1?Math.sin(t*2)*54:mode===3?-c*52:0,slide*7);
+  crystalShard(0,0,26,17,.12,unit);
+  for(const side of [-1,1]){
+    const shift=side*(slide*(mode===1?24:7)+c*23);
+    const y=side*(24+c*9);
+    crystalShard(shift,y,54,9,side*(.12+c*.23),unit);
+    if(mode===2&&p>.37)crystalShard(57+p*143,y,13,5,0,unit);
+    if(mode===3)crystalRay([[shift,y],[74+c*32,side*33]],unit.colors[0],2);
+    if(mode===4&&p>.34)crystalRay([[shift+41,y],[104,-y],[151+p*60,y*.45]],unit.colors[2],3);
+  }
+}
+
+function serviceCrystalGaugefork(unit,mode,t,p,c) {
+  const gait=Math.sin(t*(mode===1?6:2.1));
+  ctx.translate(mode===1?Math.sin(t*2)*41:0,gait*4);
+  crystalShard(-15,3,46,18,.21,unit);
+  for(const side of [-1,1]){
+    crystalShard(-27+side*11,14,31,7,1.6+side*gait*.43,unit);
+    const tip=[46+c*20,side*(24+(mode===3?-c*17:c*14))];
+    crystalRay([[9,side*7],[28,tip[1]],tip],unit.colors[0],4);
+    crystalShard(...tip,24,8,-side*.29,unit);
+    if(mode===2&&p>.37)crystalShard(tip[0]+p*130,tip[1],14,5,0,unit);
+    if(mode===3)crystalRay([tip,[149-c*62,0]],unit.colors[2],2);
+    if(mode===4&&p>.34)crystalRay([tip,[107,side*34],[145+p*55,0]],unit.colors[2],3);
+  }
+}
+
 function drawCrystalService(unit,mode,t) {
   ctx.save();
   ctx.translate(233,154);
   ctx.scale(1.55,1.55);
   const p=t%2.3/2.3;
   const c=mode>=2?Math.sin(Math.PI*p)**2:0;
-  const render={blade:serviceCrystalBlade,rosette:serviceCrystalRosette,train:serviceCrystalTrain,shutters:serviceCrystalShutters,arch:serviceCrystalArch,spindle:serviceCrystalSpindle};
+  const render={blade:serviceCrystalBlade,rosette:serviceCrystalRosette,train:serviceCrystalTrain,shutters:serviceCrystalShutters,arch:serviceCrystalArch,spindle:serviceCrystalSpindle,keystone:serviceCrystalKeystone,sill:serviceCrystalSill,gaugefork:serviceCrystalGaugefork};
   render[unit.lattice](unit,mode,t,p,c);
   ctx.restore();
 }
