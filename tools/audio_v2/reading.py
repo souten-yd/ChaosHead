@@ -5,6 +5,7 @@
 pyopenjtalk の入った Python（例: GPTSoVITS の venv）で動かす。"""
 import difflib
 import json
+import os
 import re
 import subprocess
 import tempfile
@@ -12,9 +13,11 @@ import pathlib
 
 import pyopenjtalk
 
-HAAS_PY = "/data1tb/ControlDeck/data/runtimes/asr-haas/v1/venv/bin/python"
-HAAS_WORKER = "/data1tb/ControlDeck/app-strata/backend/app/workflows/asr_sherpa_worker.py"
-HAAS_MODEL = "/data1tb/ControlDeck/data/runtimes/asr-haas/v1/model"
+# 置き場所は機械ごとに違うので環境変数で渡す（リポジトリに手元のパスを書かない）
+#   CHAOSHEAD_HAAS_PY: Haas-ja の venv の python / CHAOSHEAD_HAAS_WORKER: asr_sherpa_worker.py / CHAOSHEAD_HAAS_MODEL: モデルのフォルダ
+HAAS_PY = os.environ.get("CHAOSHEAD_HAAS_PY", "")
+HAAS_WORKER = os.environ.get("CHAOSHEAD_HAAS_WORKER", "")
+HAAS_MODEL = os.environ.get("CHAOSHEAD_HAAS_MODEL", "")
 KANJI = re.compile(r"[一-龠々〆ヵヶ]")
 PUNCT = re.compile(r"[\s、。！？!?…・「」『』《》〈〉（）()「」,.ー―\-~〜♪]")
 
@@ -72,6 +75,8 @@ def compare(ref, heard):
 
 def haas(wav_path):
     """16kHz・モノラル・16bit にして Haas-ja で書き起こす"""
+    if not (HAAS_PY and HAAS_WORKER and HAAS_MODEL):
+        raise RuntimeError("CHAOSHEAD_HAAS_PY・CHAOSHEAD_HAAS_WORKER・CHAOSHEAD_HAAS_MODEL を設定してください")
     with tempfile.TemporaryDirectory() as td:
         w = pathlib.Path(td) / "a.wav"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav_path), "-ar", "16000", "-ac", "1", "-sample_fmt", "s16", str(w)], check=True)
