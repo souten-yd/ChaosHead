@@ -33,9 +33,38 @@ function crc32(bytes){
    const canvas=document.createElement('canvas');
    canvas.width=width; canvas.height=height;
    const ctx=canvas.getContext('2d',{willReadFrequently:true});
-   return sources.filter(({key})=>drawFactionRig.has(key)).map(({key,attack})=>({key,frames:clips.flatMap(([state,count,fps])=>Array.from({length:count},(_,i)=>{
+   const poses=clips.flatMap(([state,count,fps])=>Array.from({length:count},(_,i)=>({state,phase:i/count,time:1000*i/fps})));
+   function render(g,key,attack,pose,x,ground){
+    const {state,phase,time}=pose;
+    if(!drawFactionRig(g,{key},{state,side:1,attack},x,ground,phase,1.25,time))throw new Error('Missing campaign rig: '+key);
+   }
+   function poseBounds(key,attack){
+    const scratch=document.createElement('canvas');
+    scratch.width=320; scratch.height=180;
+    const g=scratch.getContext('2d',{willReadFrequently:true});
+    let left=320,right=0,top=180,bottom=0;
+    for(const pose of poses){
+     g.clearRect(0,0,320,180);
+     render(g,key,attack,pose,160,116);
+     const pixels=g.getImageData(0,0,320,180).data;
+     for(let y=0;y<180;y++)for(let x=0;x<320;x++){
+      if(pixels[(y*320+x)*4+3]<24)continue;
+      left=Math.min(left,x);right=Math.max(right,x);
+      top=Math.min(top,y);bottom=Math.max(bottom,y);
+     }
+    }
+    const scale=Math.min(1,(width-4)/(right-left+1),(height-4)/(bottom-top+1));
+    return {scale,x:width/2-(left+right)*scale/2,y:height-3-bottom*scale};
+   }
+   return sources.filter(({key})=>drawFactionRig.has(key)).map(({key,attack})=>{
+    const fit=/^enemy-(?:iron-|crystal-|abyss-|[0-9])/.test(key)?poseBounds(key,attack):null;
+    return {key,frames:poses.map(pose=>{
+    ctx.setTransform(1,0,0,1,0,0);
     ctx.clearRect(0,0,width,height);
-    if(!drawFactionRig(ctx,{key},{state,side:1,attack},width/2,height-4,i/count,1.25,1000*i/fps))throw new Error('Missing campaign rig: '+key);
+    if(fit){
+     ctx.setTransform(fit.scale,0,0,fit.scale,fit.x,fit.y);
+     render(ctx,key,attack,pose,160,116);
+    }else render(ctx,key,attack,pose,width/2,height-4);
     const rgba=ctx.getImageData(0,0,width,height).data;
     const pixels=[];
     for(let j=0;j<rgba.length;j+=4){
@@ -47,7 +76,8 @@ function crc32(bytes){
      pixels.push(color&255,color>>8);
     }
     return btoa(String.fromCharCode(...pixels));
-   }))}));
+   })};
+   });
   },{width,height,clips,sources});
  }finally{await browser.close();}
  const out=path.join(root,'design/faction-mechanics/cores3');

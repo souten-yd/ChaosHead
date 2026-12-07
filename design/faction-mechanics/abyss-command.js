@@ -36,10 +36,10 @@ function depthTendon(unit,from,via,to,width) {
   ctx.stroke();
 }
 
-function commandLimpet(unit,mode,t,p,c) {
+function commandLimpet(unit,mode,t,p,c,battle=false) {
   const stride=Math.sin(t*(mode===1?5.8:2.1));
   const sit=mode===3 ? c*12 : 0;
-  ctx.translate(mode===1 ? Math.sin(t*2)*41 : 0,stride*3+sit);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*41) : 0,stride*3+sit);
   for(const [i,x] of [-43,0,43].entries()){
     const foot=[x+(i===1?-1:1)*stride*(mode===1?17:7),49-sit*.7];
     depthTendon(unit,[x*.55,-2],[x+stride*8,17],foot,5);
@@ -57,9 +57,9 @@ function commandLimpet(unit,mode,t,p,c) {
   }
 }
 
-function commandBellows(unit,mode,t,p,c) {
+function commandBellows(unit,mode,t,p,c,battle=false) {
   const beat=t*(mode===1?5.7:2.3);
-  ctx.translate(mode===1?Math.sin(t*2)*47:mode===3?-c*39:0,Math.sin(beat)*8);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*47):mode===3?-c*39:0,Math.sin(beat)*8);
   ctx.rotate(mode===3?c*.64:Math.sin(t*2)*.13);
   const [edge,shell,light]=unit.colors;
   for(let i=-1;i<=1;i++){
@@ -80,10 +80,10 @@ function commandBellows(unit,mode,t,p,c) {
   if(mode===2&&p>.34)depthJet(unit,58+(p-.34)*174,0,11);
 }
 
-function commandCrawler(unit,mode,t,p,c) {
+function commandCrawler(unit,mode,t,p,c,battle=false) {
   const step=t*(mode===1?6:2.5);
   const lunge=mode===3?c:0;
-  ctx.translate(mode===1?Math.sin(t*2)*46:lunge*56,Math.sin(step)*3-lunge*15);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*46):lunge*56,Math.sin(step)*3-lunge*15);
   for(const [i,x] of [-51,-27,18,43].entries()){
     const wave=Math.sin(step+i*Math.PI);
     const knee=[x+wave*8,22];
@@ -101,10 +101,10 @@ function commandCrawler(unit,mode,t,p,c) {
   if(mode===4&&p>.33)for(let i=0;i<4;i++)depthJet(unit,tip+(p-.33)*88-i*9,-13+i*15,12+c*14);
 }
 
-function commandStratified(unit,mode,t,p,c) {
+function commandStratified(unit,mode,t,p,c,battle=false) {
   const bob=Math.sin(t*(mode===1?3.3:1.8));
   const spread=mode===1?(.5+bob*.5):mode>=3?c:0;
-  ctx.translate(mode===1?Math.sin(t*1.7)*38:0,bob*(mode===1?19:6)+spread*17);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*1.7)*38):0,bob*(mode===1?19:6)+spread*17);
   depthHull(unit,-19,0,58,24,-bob*.09);
   for(let i=0;i<4;i++){
     const sign=i<2?-1:1;
@@ -121,9 +121,9 @@ function commandStratified(unit,mode,t,p,c) {
   if(mode===4&&p>.34)depthJet(unit,147+(p-.34)*97,0,15+28*c,Math.PI);
 }
 
-function commandCapstan(unit,mode,t,p,c) {
+function commandCapstan(unit,mode,t,p,c,battle=false) {
   const stride=t*(mode===1?5.5:2);
-  ctx.translate(mode===1?Math.sin(t*2)*39:0,Math.sin(stride)*4);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*39):0,Math.sin(stride)*4);
   for(const [i,x] of [-42,-13,17,42].entries()){
     const move=Math.sin(stride+i*Math.PI)*(mode===1?17:6);
     const end=[x+move,49-Math.max(0,move)*.52];
@@ -143,9 +143,9 @@ function commandCapstan(unit,mode,t,p,c) {
   if(mode===2&&p>.37)depthJet(unit,54+p*139,5,10);
 }
 
-function commandPressureLock(unit,mode,t,p,c) {
+function commandPressureLock(unit,mode,t,p,c,battle=false) {
   const lift=Math.sin(t*(mode===1?3.9:1.9));
-  ctx.translate(mode===1?Math.sin(t*2)*33:0,lift*(mode===1?26:6));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*33):0,lift*(mode===1?26:6));
   depthHull(unit,-34,0,22,58,.06);
   for(let i=0;i<3;i++){
     const y=(i-1)*36, shift=Math.sin(t*3-i)*6+c*(mode===4?i*17:8);
@@ -157,9 +157,9 @@ function commandPressureLock(unit,mode,t,p,c) {
   }
 }
 
-function commandSeaStilt(unit,mode,t,p,c) {
+function commandSeaStilt(unit,mode,t,p,c,battle=false) {
   const pace=t*(mode===1?5.6:2.1);
-  ctx.translate(mode===1?Math.sin(t*2)*42:mode===3?c*56:0,Math.sin(pace)*4);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*42):mode===3?c*56:0,Math.sin(pace)*4);
   depthHull(unit,-13,-4,53,23,-.09);
   for(let i=0;i<3;i++){
     const x=i*40-40;
@@ -173,9 +173,9 @@ function commandSeaStilt(unit,mode,t,p,c) {
   if(mode===3)depthTendon(unit,[32,11],[76,38],[94+c*39,49],6.3);
 }
 
-function commandPeristaltic(unit,mode,t,p,c) {
+function commandPeristaltic(unit,mode,t,p,c,battle=false) {
   const wave=t*(mode===1?5.6:2.4);
-  ctx.translate(mode===1?Math.sin(t*2)*36:mode===3?-c*57:0,Math.sin(wave)*(mode===1?21:6));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*36):mode===3?-c*57:0,Math.sin(wave)*(mode===1?21:6));
   let joint=[-75,0];
   for(let i=0;i<5;i++){
     const beat=Math.sin(wave-i*.97);

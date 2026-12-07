@@ -31,7 +31,9 @@ function crystalShard(x, y, length, width, angle, unit) {
   ctx.restore();
 }
 
+let crystalEffects=true;
 function crystalRay(points, color, width=2) {
+  if(!crystalEffects&&points.some(([x])=>x>116))return;
   ctx.beginPath();
   points.forEach(([x,y],i)=>i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
   ctx.strokeStyle = color;
@@ -39,11 +41,11 @@ function crystalRay(points, color, width=2) {
   ctx.stroke();
 }
 
-function crystalWalker(unit, mode, cycle, t) {
+function crystalWalker(unit, mode, cycle, t, battle=false) {
   const glare = unit.colors[2];
   const step = t * (mode === 1 ? 5 : 1.4);
   const brace = mode >= 2 ? Math.sin(cycle * Math.PI) : 0;
-  ctx.translate(mode === 1 ? Math.sin(t*2)*48 : 0, Math.sin(step)*3);
+  ctx.translate(mode === 1 ? (battle?0:Math.sin(t*2)*48) : 0, Math.sin(step)*3);
   for (const [i, hip] of [-40,-13,14,41].entries()) {
     const stride = Math.sin(step + i * Math.PI);
     const x = hip + stride * 20 * (mode === 1 ? 1 : .23);
@@ -71,24 +73,25 @@ function crystalWalker(unit, mode, cycle, t) {
   }
 }
 
-function crystalMirrors(unit, mode, cycle, t) {
+function crystalMirrors(unit, mode, cycle, t, battle=false) {
   const moving = mode === 1;
   const charge = mode >= 2 ? Math.sin(cycle*Math.PI) : 0;
   const teleport = mode === 3 ? 64*Math.floor(cycle*3)/2 : 0;
-  ctx.translate(teleport + (moving ? 45*Math.sin(t*2.6) : 0), Math.sin(t*2)*11);
+  ctx.translate(teleport + (moving ? (battle?0:45*Math.sin(t*2.6)) : 0), Math.sin(t*2)*11);
   const nodes = [[-52,-37],[43,-46],[37,46]].map(([x,y],i) => {
     const spread = 1 + charge*.4 + (moving ? Math.sin(t*3+i)*.29 : 0);
     return [x*spread,y*spread];
   });
   crystalShard(0,0,27,22,-.4+t*.45,unit);
   for (const [i,[x,y]] of nodes.entries()) crystalShard(x,y,25,10,t*.73+i+charge,unit);
-  if (mode < 2 || cycle < .32) return;
+  if (!crystalEffects || mode < 2 || cycle < .32) return;
   const p = (cycle - .32) / .68;
   if (mode === 2) crystalRay([[0,0],nodes[1],[104+p*95,-9]],unit.colors[2]);
   if (mode === 3) {
-    ctx.globalAlpha = .7*(1-p);
+    const alpha=ctx.globalAlpha;
+    ctx.globalAlpha*=.7*(1-p);
     crystalRay([[-teleport,0],nodes[0],nodes[2],[-teleport,0]],unit.colors[0],4);
-    ctx.globalAlpha = 1;
+    ctx.globalAlpha=alpha;
   }
   if (mode === 4) {
     for (const [i,node] of nodes.entries()) {
@@ -98,10 +101,10 @@ function crystalMirrors(unit, mode, cycle, t) {
   }
 }
 
-function crystalStrata(unit, mode, cycle, t) {
+function crystalStrata(unit, mode, cycle, t, battle=false) {
   const step = t*3.3;
   const charge = mode >= 2 ? Math.sin(cycle*Math.PI) : 0;
-  ctx.translate(mode === 1 ? 30*Math.sin(t*2) : 0, 3);
+  ctx.translate(mode === 1 ? (battle?0:30*Math.sin(t*2)) : 0, 3);
   for (const [i,x] of [-49,-17,17,49].entries()) {
     const y = mode === 1 ? 58 - Math.max(0,Math.sin(step+i*1.6))*18 : 62;
     const s = mode === 1 ? 13*Math.cos(step+i*1.6) : 0;
