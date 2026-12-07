@@ -44,3 +44,7 @@ Veil Cathedral uses `enemy-crystal-08` in the existing Crystal roster.
 Its four legs move independently, with separate shutter and tower poses
 for the ram, crystal-wall deployment and resonance finisher. The standard
 encounter uses the catalog ram attack.
+
+Tide Mantle uses `enemy-abyss-05`. Its membrane undulates independently of
+the pressure hoops. The browser campaign beam has a pressure-wave
+visual, and the preview shows separate reverse-thrust and finisher poses.

@@ -84,6 +84,21 @@
       "crc32": 2383514675
     },
     {
+      "id": 2309,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-enemy-abyss-05.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "0bb2f63ee72a800a42d3b55eea66f3a17b9d1d70c28123b96515a1378c1725e6",
+      "crc32": 839397878
+    },
+    {
       "id": 2562,
       "alternates": [
         4,

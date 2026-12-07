@@ -1,0 +1,77 @@
+{
+  "unit": "abyss-tidemantle",
+  "source": "../../sprites/abyss-tidemantle.png",
+  "sourceSha256": "c0e915d572468d9f328ab2d9f35dca36b6a5a903c60a9801609f6013fed5fcde",
+  "drawOrder": [
+    "mantle",
+    "rear_hoops",
+    "front_hoop",
+    "chassis"
+  ],
+  "parts": {
+    "mantle": {
+      "path": "mantle.png",
+      "origin": [
+        43,
+        72
+      ],
+      "pivot": [
+        57,
+        25
+      ],
+      "size": [
+        67,
+        83
+      ],
+      "sha256": "9b0b7258466c21d2bbdaec81f9012d18bb081774bc294c872028eacefc9b9324"
+    },
+    "rear_hoops": {
+      "path": "rear_hoops.png",
+      "origin": [
+        52,
+        12
+      ],
+      "pivot": [
+        44,
+        45
+      ],
+      "size": [
+        79,
+        49
+      ],
+      "sha256": "04f722c16afa808d9ec11ee2d1d9fb8a10f2c53c7205ad56c6273b9b4ca5cd43"
+    },
+    "front_hoop": {
+      "path": "front_hoop.png",
+      "origin": [
+        120,
+        3
+      ],
+      "pivot": [
+        21,
+        46
+      ],
+      "size": [
+        93,
+        58
+      ],
+      "sha256": "5226543f367be9c4f5211cd5430a445c54e6b2386f2345b514b29a654dea6b45"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        70,
+        10
+      ],
+      "pivot": [
+        58,
+        144
+      ],
+      "size": [
+        143,
+        136
+      ],
+      "sha256": "5f5c59832217b3e4a06f4f86b5431600e78f0de6f8ccacb2ae20784d875380f8"
+    }
+  }
+}

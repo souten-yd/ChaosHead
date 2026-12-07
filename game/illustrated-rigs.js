@@ -5,6 +5,7 @@ const illustratedRigs = new Map([
   ['enemy-swarm-02', {ready:shearstitchReady, draw:drawShearstitch, size:.28, altitude:7, alternate:{4:'special',6:'finisher'}}],
   ['enemy-iron-03', {ready:talusReady, draw:drawTalus, size:.27, alternate:{4:'special',6:'finisher'}}],
   ['enemy-crystal-08', {ready:cathedralReady, draw:drawCathedral, size:.30, alternate:{4:'special',6:'finisher'}}],
+  ['enemy-abyss-05', {ready:tidemantleReady, draw:drawTidemantle, size:.29, altitude:5, alternate:{4:'special',6:'finisher'}}],
   ['enemy-27', {ready:telltaleReady, draw:drawTelltale, size:.31}],
   ['wildlife-08', {ready:basaltbellReady, draw:drawBasaltbell, size:.31, alternate:{6:'finisher'}}],
 ]);
@@ -35,6 +36,14 @@ function drawIllustratedRig(ctx,unit,fighter,x,ground,phase,scale,time,targetX) 
     ctx.globalAlpha*=1-travel;
     R.ring(ctx,cx,ground-7,4+travel*9,'#fac48a',1.5);
     R.ring(ctx,cx,ground-6,2+travel*5,'#9c5f43',1);
+    ctx.restore();
+  }
+  if(unit.key==='enemy-abyss-05'&&fighter.state===2&&Number.isFinite(targetX)&&phase>.45&&phase<.8){
+    const travel=(phase-.45)/.35;
+    const center=x+(targetX-x)*travel;
+    ctx.save();
+    ctx.globalAlpha*=1-travel;
+    R.ring(ctx,center,ground-18,3+travel*8,'#9fbfff',1.4);
     ctx.restore();
   }
   if(unit.key==='ally-orbit-00'&&fighter.state===2&&Number.isFinite(targetX)&&phase>.49&&phase<.74&&fighter.attack!==4){
