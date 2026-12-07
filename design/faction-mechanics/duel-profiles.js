@@ -62,6 +62,8 @@ const duelProfiles = {
   'crystal-mantle':    [50,[308,21],[243,25,'push',64],[375,54]],
   'crystal-terrace':  [58,[254,20],[205,14,'guard',28],[326,53]],
   'crystal-caryatid': [61,[286,22],[263,19,'pull',65],[373,56]],
+  'crystal-dovetail': [62,[253,19],[217,14,'guard',27],[324,54]],
+  'crystal-anticline':[56,[291,22],[255,19,'pull',64],[375,57]],
   'iron-gauge':       [72,[278,18],[191,17,'advance',60],[326,49]],
   'iron-reclaimer':   [57,[132,23],[265,18,'pull',74],[218,60]],
   'iron-foundry':     [51,[270,23],[160,29,'advance',69],[360,53]],

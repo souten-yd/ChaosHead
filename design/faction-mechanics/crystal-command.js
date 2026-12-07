@@ -23,6 +23,12 @@ const crystalCommand=[
   {id:'crystal-caryatid',name:'カリアティード・スパン',rank:'大ボス',mobility:'双塔歩行・連動支柱',
    origin:'結晶都市の大回廊を支えてきた二つの塔。互いに梁を渡し、一方の支柱を浮かせて次の場所に据える。',
    colors:['#bfb5e6','#4b476e','#ddffa9'],crystalWorks:'caryatid',weapons:['双塔順射','梁送り牽引','双塔連動・回廊転位']},
+  {id:'crystal-dovetail',name:'ダブテイル・キーパー',rank:'中ボス',mobility:'蟻継ぎ装甲・多脚',
+   origin:'坑壁の板晶を組み継ぐ補修機。左右の継ぎ手を交互に外し、短脚で一枚ずつ前へ移す。',
+   colors:['#b6c9a7','#4a604f','#f8db9a'],crystalWorks:'dovetail',weapons:['継手短射','蟻継ぎ防壁','三板押し出し']},
+  {id:'crystal-anticline',name:'アンチクライン・ヴォールト',rank:'大ボス',mobility:'褶曲梁・五節歩行',
+   origin:'崩れかけた大空洞の天井を支えた梁。五つの節を一つずつ浮かせて移動し、全節を揃えると反響を遠くへ送れる。',
+   colors:['#b4bdea','#48476c','#ffe0a6'],crystalWorks:'anticline',weapons:['梁端順射','中央節引寄せ','五節連結・褶曲反響']},
 ];
 
 function ravelin(unit,mode,t,p,c) {
@@ -135,13 +141,48 @@ function caryatid(unit,mode,t,p,c) {
   if(mode===4&&p>.36)crystalShard(151+p*57,0,17+c*17,11,-1.3,unit);
 }
 
+function dovetail(unit,mode,t,p,c) {
+  const gait=t*(mode===1?5.5:2);
+  ctx.translate(mode===1?Math.sin(t*2)*42:0,Math.sin(gait)*4);
+  for(let i=0;i<3;i++){
+    const x=i*32-36;
+    const step=Math.sin(gait+i*Math.PI);
+    const y=(i-1)*9+step*4;
+    crystalShard(x+step*9,y,33,14,step*.09+c*.14,unit);
+    crystalShard(x,16,29+step*5,7,1.56+step*.17,unit);
+    if(mode===4&&p>.36+i*.063)crystalShard(67+(p-.36)*163-i*17,y,21,8,-.16,unit);
+  }
+  if(mode===2&&p>.37)crystalShard(58+p*137,-4,16,6,-.08,unit);
+  if(mode===3)for(const y of [-19,10,39])crystalShard(62+c*12,y,19+c*14,10,-1.52,unit);
+}
+
+function anticline(unit,mode,t,p,c) {
+  const pace=t*(mode===1?5:1.9);
+  ctx.translate(mode===1?Math.sin(t*2)*36:0,Math.sin(pace)*4);
+  const knots=[];
+  for(let i=0;i<5;i++){
+    const step=Math.sin(pace-i*1.1);
+    const x=(i-2)*(25+c*9)+step*(mode===1?11:4);
+    const y=-37+Math.abs(i-2)*16+step*6;
+    const footY=45-Math.max(0,step)*(mode===1?15:5);
+    crystalShard(x,footY,14,7,.07,unit);
+    crystalShard(x,footY-9,footY-y,9,-1.53+step*.12,unit);
+    crystalShard(x,y,26,12,(i-2)*.27,unit);
+    knots.push([x,y]);
+    if(mode===2&&p>.35+i*.05)crystalShard(66+p*132-i*13,y,15,6,.06,unit);
+    if(mode===4&&p>.35+i*.052)crystalRay([[x,y],[96+i*9,y*.69],[152+p*57,0]],unit.colors[2],2.8);
+  }
+  crystalRay(knots,unit.colors[0],4);
+  if(mode===3)crystalRay([knots[2],[111,18],[156-c*59,10]],unit.colors[2],3);
+}
+
 function drawCrystalCommand(unit,mode,t) {
   ctx.save();
   ctx.translate(233,154);
   ctx.scale(1.55,1.55);
   const p=t%2.3/2.3;
   const c=mode>=2?Math.sin(p*Math.PI)**2:0;
-  const render={ravelin,archive:tessera,geode,mantle,terrace,caryatid};
+  const render={ravelin,archive:tessera,geode,mantle,terrace,caryatid,dovetail,anticline};
   render[unit.crystalWorks](unit,mode,t,p,c);
   ctx.restore();
 }
