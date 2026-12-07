@@ -6,7 +6,7 @@ const tau = Math.PI * 2;
 let mode = 0;
 let started = 0;
 
-const factions = [['オービット', [...orbit, ...orbitService, ...orbitCommand]], ['アビス', [...abyss, ...abyssService, ...abyssCommand]], ['クリスタル', [...crystal, ...crystalService, ...crystalCommand]], ['アイアン', [...iron, ...ironService, ...ironCommand]], ['スウォーム', swarm], ['ヌル', nullMachines], ['ヴァーダント', verdant], ['プリズム', prism], ['ハイブリッド', hybrid], ['原生生物', wildlife], ['人類連合', humanAlly], ['敵対人類軍', humanEnemy]];
+const factions = [['オービット', [...orbit, ...orbitService, ...orbitCommand]], ['アビス', [...abyss, ...abyssService, ...abyssCommand]], ['クリスタル', [...crystal, ...crystalService, ...crystalCommand]], ['アイアン', [...iron, ...ironService, ...ironCommand]], ['スウォーム', swarm], ['ヌル', [...nullMachines, ...nullService]], ['ヴァーダント', verdant], ['プリズム', prism], ['ハイブリッド', hybrid], ['原生生物', wildlife], ['人類連合', humanAlly], ['敵対人類軍', humanEnemy]];
 const units = factions.flatMap(([, units]) => units);
 for (const [label, faction] of factions) {
   const group = document.createElement('optgroup');
@@ -130,6 +130,7 @@ function renderMachine(unit, mode, t) {
   if (unit.symbiosis) return drawHybrid(unit, mode, t);
   if (unit.optics) return drawPrism(unit, mode, t);
   if (unit.architecture) return drawVerdant(unit, mode, t);
+  if (unit.route) return drawNullService(unit, mode, t);
   if (unit.pattern) return drawNullMachine(unit, mode, t);
   if (unit.formation) return drawSwarm(unit, mode, t);
   if (unit.machine) return drawIron(unit, mode, t);

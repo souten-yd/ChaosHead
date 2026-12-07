@@ -1,0 +1,111 @@
+'use strict';
+
+const nullService=[
+  {id:'null-indexer', name:'インデクサー', rank:'機体', mobility:'索引点・間欠移動',
+   origin:'旧認証網の索引を照合する端末。欠けた座標を避け、有効な索引点だけを踏んで前へ進む。',
+   colors:['#a9d5d2','#324747','#ffd495'], route:'index', weapons:['索引短射','欠番を飛ばす','照合線断ち']},
+  {id:'null-patch', name:'パッチ・ケージ', rank:'機体', mobility:'補修板・直交移動',
+   origin:'分断された経路を仮接続する補修機。四枚の板が縦横に滑り、機体の中心を次の経路へ渡す。',
+   colors:['#c3b4db','#494166','#d1ffeb'], route:'patch', weapons:['パッチ短射','仮経路再配置','四面封緘']},
+  {id:'null-shutter', name:'シャッター・キー', rank:'機体', mobility:'回転枠・短距離転動',
+   origin:'区画を閉じる回転栓。外枠だけを先に転がし、中央の認証器は常に同じ向きを保つ。',
+   colors:['#aebed5','#394764','#ffc6a3'], route:'shutter', weapons:['窓口一点射','回転枠転撃','遮断輪開放']},
+  {id:'null-echo', name:'エコー・クライアント', rank:'機体', mobility:'二重像・交互同期',
+   origin:'途切れた端末を追跡する対の中継機。一方だけが先に座標を更新し、もう一方が追いついて通信を確かめる。',
+   colors:['#ddadbe','#504051','#c8fde0'], route:'echo', weapons:['同期双射','一時遅延','二重経路折返し']},
+  {id:'null-cursor', name:'カーソル・フォーク', rank:'機体', mobility:'レールと伸縮叉',
+   origin:'誤接続を物理的に切り離す叉状端末。後部レールを固定し、二本の腕を別々に伸ばして区画を選ぶ。',
+   colors:['#b6cba1','#3d5047','#fbead4'], route:'fork', weapons:['叉先短射','端子引き抜き','全区画切分け']},
+];
+
+function serviceNullIndex(unit,mode,t,p,c) {
+  const step=Math.floor(t*(mode===1?4:1.4))%4;
+  const x=mode===1?[-57,-18,21,63][step]:mode===3?Math.floor(p*3)*32:0;
+  const y=[-5,9,1,-12][step];
+  ctx.translate(x,y);
+  nullSlab(0,0,57,18,.03,unit);
+  for(let i=0;i<3;i++)nullSlab(-22+i*21,-19+c*(i-1)*10,14,11,0,unit);
+  if(mode===1||mode===3)nullBracket(-x-22,-y,31,19,unit,.55);
+  if(mode===2&&p>.37)nullLine([[41+p*132,-3],[57+p*132,-3]],unit.colors[2],3);
+  if(mode===3)nullLine([[-x-24,15],[-x,15],[1,-11],[20,-11]],unit.colors[2]);
+  if(mode===4&&p>.35)for(let i=0;i<3;i++){
+    const cut=75+(p-.35)*158-i*14;
+    nullLine([[cut,-35+i*13],[cut-13,33-i*8]],unit.colors[2],2.8);
+  }
+}
+
+function serviceNullPatch(unit,mode,t,p,c) {
+  const pulse=Math.sin(t*(mode===1?5:2.3));
+  ctx.translate(mode===1?Math.sin(t*1.9)*49:0,pulse*5);
+  nullSlab(0,0,36,22,0,unit);
+  for(let i=0;i<4;i++){
+    const side=i%2?1:-1;
+    const shift=pulse*(mode===1?17:5);
+    const horizontal=i<2;
+    const x=horizontal?side*(26+c*26):shift;
+    const y=horizontal?-shift:side*(24+c*28);
+    nullSlab(x,y,31,12,horizontal?Math.PI*.5:0,unit);
+    if(mode===4&&p>.36)nullLine([[x,y],[101+i*10,y],[162+p*39,y*.4]],unit.colors[2],2.1);
+  }
+  if(mode===2&&p>.36)nullLine([[35+p*153,0],[50+p*153,0]],unit.colors[2],3.2);
+  if(mode===3)nullBracket(65+c*15,0,18+c*18,21+c*14,unit);
+}
+
+function serviceNullShutter(unit,mode,t,p,c) {
+  const spin=t*(mode===1?4.8:mode===3?-6:1.8);
+  ctx.translate(mode===1?Math.sin(t*2.4)*51:mode===3?c*63:0,Math.sin(t*2)*4);
+  ctx.save();
+  ctx.rotate(spin);
+  for(const side of [-1,1]){
+    nullSlab(0,side*(28+c*9),58,10,0,unit);
+    nullSlab(side*(28+c*9),0,11,53,0,unit);
+  }
+  ctx.restore();
+  nullSlab(0,0,34,19,0,unit);
+  if(mode===2&&p>.37)nullLine([[46+p*137,0],[67+p*137,0]],unit.colors[2],3);
+  if(mode===3)nullLine([[-35,39],[23+c*38,39],[52+c*43,20]],unit.colors[2],2.2);
+  if(mode===4&&p>.35){
+    nullBracket(96+(p-.35)*126,0,27+c*9,33+c*8,unit);
+    nullLine([[22,0],[100+(p-.35)*134,0]],unit.colors[2],4);
+  }
+}
+
+function serviceNullEcho(unit,mode,t,p,c) {
+  const step=Math.floor(t*(mode===1?4.7:1.6));
+  const offsets=[[-42+step%3*13,-21],[16+Math.max(0,step-1)%3*13,20]];
+  ctx.translate(mode===1?Math.sin(t*2)*42:0,Math.sin(t*2)*3);
+  for(const [i,[base,y]] of offsets.entries()){
+    const x=base+(i===0?1:-1)*(mode===3?c*55:0);
+    ctx.globalAlpha=i?.83:1;
+    nullSlab(x,y,56,17,i*.05,unit);
+    ctx.globalAlpha=1;
+    if(mode===2&&p>.36)nullLine([[x+34+p*104,y],[x+52+p*104,y]],unit.colors[2],3);
+    if(mode===3)nullLine([[x,y],[x+25,y],[77+c*31,y*.3]],unit.colors[2],1.8);
+    if(mode===4&&p>.35)nullLine([[x+15,y],[96+17*i,-y],[153+p*57,0]],unit.colors[2],3.1);
+  }
+}
+
+function serviceNullFork(unit,mode,t,p,c) {
+  const shift=Math.sin(t*(mode===1?5.2:2));
+  ctx.translate(mode===1?Math.sin(t*2)*48:0,shift*4);
+  nullSlab(-28,0,43,27,0,unit);
+  for(const side of [-1,1]) {
+    const x=23+(mode===3?side*c*33:shift*8*side)+c*16;
+    const y=side*(17+c*8);
+    nullLine([[-21,side*7],[x-12,y],[x,y]],unit.colors[0],3);
+    nullSlab(x,y,35+c*14,10,side*.09,unit);
+    if(mode===2&&p>.38)nullLine([[x+32+p*112,y],[x+49+p*112,y]],unit.colors[2],2.1);
+    if(mode===3)nullLine([[x,y],[101-c*21,y],[112-c*18,0]],unit.colors[2],2.4);
+    if(mode===4&&p>.36)nullLine([[x,y],[103,y],[154+p*55,side*40]],unit.colors[2],3.5);
+  }
+}
+
+function drawNullService(unit,mode,t){
+  ctx.save();
+  ctx.translate(233,154);
+  ctx.scale(1.55,1.55);
+  const p=t%2.3/2.3, c=mode>=2?Math.sin(p*Math.PI)**2:0;
+  const render={index:serviceNullIndex,patch:serviceNullPatch,shutter:serviceNullShutter,echo:serviceNullEcho,fork:serviceNullFork};
+  render[unit.route](unit,mode,t,p,c);
+  ctx.restore();
+}
