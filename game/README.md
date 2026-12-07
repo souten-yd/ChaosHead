@@ -91,3 +91,8 @@ diving poses. Other loadouts retain the existing equipment renderer.
 Stoneshovel uses `wildlife-09` in stages 9 and 16. The foot groups
 alternate during movement and brace on attack. The shell and shovel
 jaw drop together during the alternate digging attack.
+
+Reedstrider uses `wildlife-06` in stage 2. Its hock joints follow the
+thighs during running and takeoff, with the tail counterbalancing both
+legs. The normal charge uses a leap, and the alternate finisher adds an
+extended kick.
