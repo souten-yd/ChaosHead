@@ -1,11 +1,14 @@
 """Package offline browser play and the matching indexed CoreS3 SD layout.
 No device is flashed. Factory images are excluded to avoid overwriting NVS.
+dist/ is not committed: tools/publish_release.py uploads these files to the GitHub Release `dev`.
 """
 from pathlib import Path
 import hashlib,json,zipfile
 ROOT=Path(__file__).resolve().parents[1];dist=ROOT/'dist';dist.mkdir(exist_ok=True)
+# GitHub Release の添付は 1 ファイル 2 GiB まで。余裕を見て 1.9 GB で止める
+MAX_ASSET=1_900_000_000
 web=[ROOT/'game/index.html',ROOT/'game/core.wasm',ROOT/'game/README.md',ROOT/'preview/index.html',ROOT/'preview/audio.html',ROOT/'preview/audio/audio-engine.js',ROOT/'assets/audio/manifest.json',ROOT/'assets/audio/README.md']
-# 音: 既定の v2 を全部（効果音は key ごとの選択 sfx_pick.json で sfx/ と sfx_sa/ の両方を使う）と v1 の効果音・cue。v1 の BGM（約 15 MB）は ZIP の上限（95 MB）のため入れない。
+# 音: 既定の v2 を全部（効果音は key ごとの選択 sfx_pick.json で sfx/ と sfx_sa/ の両方を使う）と v1 の効果音・cue。v1 の BGM（約 15 MB）は入れない（v2 が既定。ZIP をリポジトリに置いていた頃の 95 MB の上限の名残で、Release では上限は 2 GB）。
 # ZIP の中で ?audio=v1 にすると BGM は鳴らない（効果音は鳴る）。旧の BGM はリポジトリと試聴の頁で聞ける。
 web+=[p for p in (ROOT/'assets/audio').rglob('*.ogg') if not p.relative_to(ROOT/'assets/audio').parts[0]=='bgm']
 web+=[ROOT/'assets/audio/v2/manifest.json',ROOT/'assets/audio/v2/README.md',ROOT/'assets/audio/v2/sfx_pick.json']
@@ -35,7 +38,7 @@ with zipfile.ZipFile(dist/'chaoshead-cores3-sd.zip','w',zipfile.ZIP_DEFLATED) as
 for name in ('chaoshead-browser-game.zip','chaoshead-cores3-sd.zip'):
  p=dist/name
  with zipfile.ZipFile(p) as z:assert z.testzip() is None
- assert p.stat().st_size<95_000_000
+ assert p.stat().st_size<MAX_ASSET
  print(name,format(p.stat().st_size,','),'bytes; CRC verified')
 
 # A review/development art pack retains actual source art and only produced states.
@@ -72,7 +75,7 @@ checks={}
 for name in ('chaoshead-browser-game.zip','chaoshead-cores3-sd.zip','chaoshead-story-portraits.zip','chaoshead-story-expansion.zip','chaoshead-story-cg.zip'):
  p=dist/name
  with zipfile.ZipFile(p) as z:assert z.testzip() is None
- assert p.stat().st_size<95_000_000
+ assert p.stat().st_size<MAX_ASSET
  checks[name]={'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
 (dist/'story-distribution.json').write_text(json.dumps({'firmwareVersion':version,'storyVersion':'0.1.0-dev.1','productionComplete':False,'hardwareStoryTested':True,'portraitsAnimated':False,'files':checks},indent=2)+'\n')
 print('Review distributions packaged with explicit incomplete-production flags')

@@ -4,3 +4,5 @@ __pycache__/
 .runtime/
 # tools/verify_codex_roster.cjs の撮影（各作戦の全画面）。summary.json と contact-sheet.webp だけ残す
 story/evidence/codex-roster/stage-*.png
+# 配布の ZIP は GitHub Release `dev` に置く（tools/publish_release.py）。リポジトリには入れない
+dist/
