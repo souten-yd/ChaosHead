@@ -183,6 +183,8 @@ const duelProfiles = {
   'wildlife-tidemaw':  [89,[256,18],[249,18,'retreat',60],[347,49]],
   'wildlife-ridge':    [68,[173,23],[249,20,'pull',66],[326,54]],
   'wildlife-longjaw':  [55,[193,25],[228,28,'push',66],[347,59]],
+  'wildlife-saltback':   [71,[179,23],[247,19,'pull',65],[325,52]],
+  'wildlife-cloudmanta': [83,[262,20],[251,18,'retreat',57],[366,54]],
   'ally-mule':        [75,[254,18],[188,18,'advance',63],[270,43]],
   'ally-courier':     [94,[286,16],[238,15,'retreat',65],[349,45]],
   'ally-lifeline':    [51,[267,18],[202,13,'guard',28],[297,53]],

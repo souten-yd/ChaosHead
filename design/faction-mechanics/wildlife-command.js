@@ -13,6 +13,12 @@ const wildlifeCommand=[
   {id:'wildlife-longjaw',name:'地鳴りの大竜',rank:'大ボス',mobility:'長胴・四肢と腹節',
    origin:'雨季の岩盤を移動する長胴種。前肢で体を固定してから腹節を送り、尾が地面を打つと振動が前方へ抜ける。',
    colors:['#b7b2cc','#4f485b','#ffe2a6'], megafauna:'dragon',weapons:['大顎衝突','尾の反向薙ぎ','腹節送り・地響き']},
+  {id:'wildlife-saltback',name:'塩棚オオトカゲ',rank:'中ボス',mobility:'四肢・尾の支点移動',
+   origin:'風で削れた塩棚に住む大型種。尾を裂け目へ差し込み、前肢を伸ばして隣の棚へ渡る。',
+   colors:['#c7b790','#60564b','#f6ce9c'],megafauna:'saltback',weapons:['爪先払い','尾掛け引き','塩棚崩し']},
+  {id:'wildlife-cloudmanta',name:'雲間の大マンタ',rank:'大ボス',mobility:'二重膜翼・反転滑空',
+   origin:'温かい上昇気流が集まる盆地を巡る巨体。内翼を折って降下し、外翼を広げて気流の縁から浮き直す。',
+   colors:['#aabdda','#43506c','#d5f8c1'],megafauna:'cloudmanta',weapons:['膜翼順打ち','裏風反転','二重膜・谷風返し']},
 ];
 
 function wildBossCrab(unit,mode,t,p,c) {
@@ -84,12 +90,45 @@ function wildBossDragon(unit,mode,t,p,c) {
   if(mode===3)wildlifeStroke(unit,[-88,3],[-33,c*73],[72+c*32,26],7);
 }
 
+function wildBossSaltback(unit,mode,t,p,c) {
+  const gait=t*(mode===1?6.1:2);
+  ctx.translate(mode===1?Math.sin(t*2)*42:0,Math.sin(gait)*4);
+  for(const [i,x] of [-39,-18,24,43].entries()){
+    const stride=Math.sin(gait+i*Math.PI)*(mode===1?19:6);
+    wildlifeStroke(unit,[x,1],[x+stride-8,25],[x+stride,49-Math.max(0,stride)*.52],7);
+  }
+  wildlifeOval(unit,-6,0,53,20,.07);
+  wildlifeOval(unit,49,-4,19,13,-.16);
+  wildlifeStroke(unit,[-52,8],[-81,15+c*29],[-102+c*28,11],9);
+  if(mode===2&&p>.37)wildlifePulse(unit,64+p*138,6,10,2.6);
+  if(mode===3)wildlifeStroke(unit,[-65,11],[-7,59],[151-c*56,28],5);
+  if(mode===4&&p>.36)for(let i=0;i<4;i++)wildlifeOval(unit,62+(p-.36)*171-i*14,40-i*7,7+i,6,p*3+i);
+}
+
+function wildBossCloudmanta(unit,mode,t,p,c) {
+  const flap=Math.sin(t*(mode===1?4.6:2.1));
+  ctx.translate(mode===1?Math.sin(t*2)*43:mode===3?-c*52:0,flap*(mode===1?22:6)+(mode===3?c*14:0));
+  ctx.rotate(flap*.09+(mode===3?c*.49:0));
+  for(const side of [-1,1]){
+    const root=[12,side*5];
+    const elbow=[-14,side*(36+flap*8-c*12)];
+    const tip=[-66+c*16,side*(58+flap*7)];
+    plate([root,elbow,tip,[-52,side*13]],unit.colors[1],unit.colors[0]);
+    wildlifeStroke(unit,root,elbow,tip,3.4);
+    wildlifeStroke(unit,[-22,side*8],[-42,side*31],[-57,side*(43+flap*5)],2.2);
+    if(mode===2&&p>.4+side*.06)wildlifePulse(unit,54+p*143,side*26,10,2.5);
+    if(mode===4&&p>.37)wildlifePulse(unit,60+(p-.37)*167,side*22,15+c*24,3.4);
+  }
+  wildlifeOval(unit,2,0,50,16,.02);
+  if(mode===3)wildlifePulse(unit,51+c*28,23,11+c*20,2.7);
+}
+
 function drawWildlifeCommand(unit,mode,t){
   ctx.save();
   ctx.translate(233,154);
   ctx.scale(1.55,1.55);
   const p=t%2.3/2.3,c=mode>=2?Math.sin(p*Math.PI)**2:0;
-  const render={crab:wildBossCrab,ray:wildBossRay,ridge:wildBossRidge,dragon:wildBossDragon};
+  const render={crab:wildBossCrab,ray:wildBossRay,ridge:wildBossRidge,dragon:wildBossDragon,saltback:wildBossSaltback,cloudmanta:wildBossCloudmanta};
   render[unit.megafauna](unit,mode,t,p,c);
   ctx.restore();
 }
