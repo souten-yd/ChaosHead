@@ -629,6 +629,1695 @@ window.ArcIndexRenderer = class {
     }
 };
 
+const drawFactionRig=(()=>{let ctx;const tau=Math.PI*2;
+'use strict';
+
+function plate(points, fill, edge) {
+  ctx.beginPath();
+  points.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.fill();
+  ctx.strokeStyle = edge;
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+}
+
+'use strict';
+
+const wildlife = [
+  {
+    id:'wildlife-flintback', name:'火打ち背', rank:'原生種', mobility:'六脚・甲殻巻き',
+    origin:'古い溶岩洞で育つ節足類。腹を地面に付けず狭い岩棚を進み、追い詰められると甲殻を閉じて転がる。',
+    colors:['#dfac7b','#654438','#ffdfb7'], anatomy:'shell',
+    weapons:['前肢払い','甲殻巻き','岩棚転落撃'],
+  },
+  {
+    id:'wildlife-driftbell', name:'漂鐘クラゲ', rank:'中ボス', mobility:'気嚢浮遊・噴気',
+    origin:'温かい裂け目の上昇気流をたどる原生種。五本の触腕で気流を測り、気嚢を縮めて風向きに逆らう。',
+    colors:['#b2d5f2','#495775','#c6ffe2'], anatomy:'bell',
+    weapons:['触腕刺し','気嚢反跳','風穴一斉排気'],
+  },
+  {
+    id:'wildlife-landwhale', name:'渡り背の陸鯨', rank:'大ボス', mobility:'胸ひれ歩行・体節駆動',
+    origin:'氷原が後退した跡を季節ごとに移動する大型種。胸ひれで上半身を持ち上げ、腹の節を送って柔らかい地盤を渡る。',
+    colors:['#a2bd9e','#475950','#f0cf96'], anatomy:'whale',
+    weapons:['胸ひれ打ち','尾節の横薙ぎ','腹節奔流'],
+  },
+];
+
+function wildlifeStroke(unit,start,bend,end,width) {
+  ctx.lineCap='round';
+  ctx.lineWidth=width;
+  ctx.strokeStyle=unit.colors[0];
+  ctx.beginPath();
+  ctx.moveTo(...start);
+  ctx.quadraticCurveTo(...bend,...end);
+  ctx.stroke();
+}
+
+function wildlifeOval(unit,x,y,w,h,rotation) {
+  ctx.beginPath();
+  ctx.ellipse(x,y,w,h,rotation,0,Math.PI*2);
+  ctx.fillStyle=unit.colors[1];
+  ctx.strokeStyle=unit.colors[0];
+  ctx.lineWidth=2;
+  ctx.fill();
+  ctx.stroke();
+}
+
+function wildlifePulse(unit,x,y,r,width) {
+  ctx.beginPath();
+  ctx.ellipse(x,y,r*.72,r,0,-1,1);
+  ctx.strokeStyle=unit.colors[2];
+  ctx.lineWidth=width;
+  ctx.stroke();
+}
+
+function flintback(unit,mode,t,phase,charge,battle=false) {
+  const curl=mode===3 || mode===4 ? Math.sin(phase*Math.PI)**2 : 0;
+  const gait=t*(mode===1?7:1.9);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*50):curl*(mode===4?92:31),-curl*16+Math.sin(gait)*2);
+  ctx.rotate(curl*(mode===4?2.5:1));
+  for(let i=0;i<6;i++){
+    const x=i*14-35;
+    const step=Math.sin(gait+i*Math.PI)*(mode===1?17:5);
+    wildlifeStroke(unit,[x,0],[x+step*1.5,19],[x+step,42-13*curl-Math.max(0,step)*.3],5);
+  }
+  for(let i=0;i<5;i++){
+    const x=(i-2)*(20-11*curl);
+    wildlifeOval(unit,x,-8+Math.abs(i-2)*4,19,19+(2-Math.abs(i-2))*3,.17*(i-2));
+  }
+  wildlifeOval(unit,45-16*curl,1,16,11,.18);
+  const swipe=mode===2?Math.sin(phase*Math.PI):0;
+  wildlifeStroke(unit,[42,10],[58+swipe*24,3],[60+swipe*31,19-swipe*28],6);
+  if(mode===4&&phase>.37)for(let i=0;i<3;i++)wildlifePulse(unit,58+i*13,i*13,7+(phase-.37)*25,2);
+}
+
+function driftbell(unit,mode,t,phase) {
+  const breath=(1+Math.sin(t*3))/2;
+  const squeeze=mode>=2?Math.sin(phase*Math.PI)**2:0;
+  const shift=mode===3?Math.sin(phase*Math.PI)*72:0;
+  ctx.translate((mode===1?Math.sin(t*2)*47:0)-shift,Math.sin(t*2.2)*(mode===1?27:9)+shift*.22);
+  const [edge,shell]=unit.colors;
+  ctx.beginPath();
+  ctx.moveTo(-42,9);
+  ctx.bezierCurveTo(-39,-70+34*squeeze,42,-70+34*squeeze,42,9);
+  ctx.quadraticCurveTo(1,28+breath*8,-42,9);
+  ctx.fillStyle=shell;
+  ctx.strokeStyle=edge;
+  ctx.lineWidth=2;
+  ctx.fill();
+  ctx.stroke();
+  for(let i=0;i<5;i++){
+    const x=(i-2)*16;
+    const wave=Math.sin(t*3-i*.8)*13;
+    const thrust=mode===2 && i===4 ? squeeze*54 : 0;
+    wildlifeStroke(unit,[x,12],[x+wave,37],[x-wave+thrust,64+squeeze*7-thrust*.53],3.7);
+    if(mode===4&&phase>.38)wildlifePulse(unit,x+68+(phase-.38)*129,11+(i-2)*14,6+(phase-.38)*32,2.2);
+  }
+  if(mode===3)wildlifePulse(unit,32+shift,21,5+squeeze*34,2.8);
+}
+
+function landwhale(unit,mode,t,phase) {
+  const wave=Math.sin(t*(mode===1?5.2:1.8));
+  const charge=mode>=2?Math.sin(phase*Math.PI):0;
+  ctx.translate(mode===1?Math.sin(t*2)*37:mode===4?charge*37:0,wave*4-charge*4);
+  const spine=[[-79,5],[-53,-4],[-24,-8],[10,-7],[43,0]];
+  for (const [i,[x,y]] of spine.entries()){
+    const twist=(i<2&&mode===3 ? -charge*32 : 0) + Math.sin(t*2+i)*5;
+    wildlifeOval(unit,x,y+twist,29,17+i*2,-.17+i*.064);
+  }
+  const blow=mode===2 ? 42*charge : 0;
+  wildlifeStroke(unit,[29,13],[31+wave*17,40],[42+wave*29+blow,56-blow*.35],13);
+  wildlifeStroke(unit,[-31,13],[-48-wave*14,34],[-29-wave*14,48],10);
+  wildlifeOval(unit,64,4,23,20,.16);
+  ctx.fillStyle=unit.colors[2];
+  ctx.fillRect(71,-4,5,3);
+  if(mode===3)wildlifeStroke(unit,[-76,8],[-114,-15],[-118-charge*17,-4-charge*42],10);
+  if(mode===4&&phase>.35) for(let i=0;i<5;i++){
+    const travel=(phase-.35)*171-i*19;
+    if(travel>0)wildlifePulse(unit,77+travel,51-i*2,9+travel*.18,3);
+  }
+}
+
+function drawWildlife(unit,mode,t) {
+  ctx.save();
+  ctx.translate(231,154);
+  ctx.scale(1.55,1.55);
+  const render={shell:flintback,bell:driftbell,whale:landwhale};
+  render[unit.anatomy](unit,mode,t,t%2.3/2.3);
+  ctx.restore();
+}
+
+'use strict';
+
+const wildlifeRange=[
+  {id:'wildlife-scree',name:'岩礫ヤモリ',rank:'原生種',mobility:'四肢吸着・壁登り',
+   origin:'乾いた崖の石裏に住む四肢種。指を広げて壁面に吸着し、胴より先に尾を振って重心を移す。',
+   colors:['#bcbd8e','#596452','#ffd8a2'], biome:'scree',weapons:['指爪払い','尾で引き倒す','崖返し']},
+  {id:'wildlife-reed',name:'葦葉トビウオ',rank:'原生種',mobility:'跳水・膜ひれ滑空',
+   origin:'湿地の葦の隙間を飛ぶ魚型種。尾で水面を打って飛び出し、広げた胸ひれで急旋回する。',
+   colors:['#a5c8bb','#446054','#f5dfa7'], biome:'reed',weapons:['跳水弾','巻き波旋回','飛沫三連']},
+  {id:'wildlife-mudhorn',name:'泥角ウシ',rank:'原生種',mobility:'趾広げ・湿地歩行',
+   origin:'泥炭地を渡る四足種。幅広い趾で沈み込みを抑え、泥を角で掻き上げて視界を遮る。',
+   colors:['#c3a58d','#665648','#ffd68f'], biome:'mud',weapons:['泥角突き','泥幕','四趾踏鳴らし']},
+  {id:'wildlife-thermal-kite',name:'熱風トビ',rank:'原生種',mobility:'羽膜・上昇滑空',
+   origin:'崩れた塔の上昇気流に乗る膜翼種。片翼を畳んで低く滑り、残った翼で体を立て直す。',
+   colors:['#c3aac5','#554962','#e3f9b5'], biome:'kite',weapons:['翼膜はたき','巻翼急降下','気流叩き落とし']},
+  {id:'wildlife-sandworm',name:'砂紐イモリ',rank:'原生種',mobility:'波状匍匐・潜砂',
+   origin:'乾いた流砂に住む長胴種。背を左右にしならせ、前節を砂に潜らせて後節を引き寄せる。',
+   colors:['#d6c196','#665c43','#f5d2b9'], biome:'sand',weapons:['顎先短打','潜砂引込み','砂柱せり上げ']},
+  {id:'wildlife-shingle',name:'礫背ダンゴ',rank:'原生種',mobility:'甲殻転動・六脚',
+   origin:'砂利浜で波を避ける甲殻種。危険を感じると脚を収納し、背の板で転がって潮だまりへ戻る。',
+   colors:['#d4b798','#645344','#ffdcae'],biome:'shingle',weapons:['前脚打ち','殻の踏込み','礫巻き転撃']},
+  {id:'wildlife-salt-hare',name:'塩原トビウサギ',rank:'原生種',mobility:'四肢跳躍・尾の制動',
+   origin:'塩の地表を跳び越える小型種。後脚で蹴り出し、平たい尾を下げて着地時の姿勢を整える。',
+   colors:['#c8c5a5','#636150','#fbe1af'],biome:'hare',weapons:['後脚払い','裂け目跳び','三段跳び蹴り']},
+  {id:'wildlife-tidecup',name:'潮吸いヒル',rank:'原生種',mobility:'前後吸盤・伸縮移動',
+   origin:'干潮の水路で岩を渡る軟体種。前の吸盤を付けて胴を縮め、後ろの吸盤を次の岩へ寄せる。',
+   colors:['#a6c9b9','#405951','#f2d9a9'],biome:'sucker',weapons:['吸盤短打','吸着引き込み','全長絞り波']},
+  {id:'wildlife-sail-polyp',name:'火口帆クラゲ',rank:'原生種',mobility:'浮嚢・触手操舵',
+   origin:'火口の風に漂う群体。浮嚢の前後を絞って高度を変え、触手から放った胞子で進路上の獲物を追い込む。',
+   colors:['#e3aeb4','#65506b','#f8e09a'],biome:'polyp',weapons:['胞子散布','浮嚢退避','熱胞子雲']},
+  {id:'wildlife-ridge-mantis',name:'稜線カマキリ',rank:'原生種',mobility:'六脚・前肢ばね跳躍',
+   origin:'尾根の岩肌で待ち伏せる節足種。後脚の腱で飛び出し、前脚の鎌を左右から閉じる。',
+   colors:['#accc88','#455944','#f9be85'],biome:'mantis',weapons:['前鎌払い','腱跳び掛かり','交差鎌']},
+  {id:'wildlife-bladder-ray',name:'硫泡エイ',rank:'原生種',mobility:'波打つ胸鰭・噴嚢加速',
+   origin:'硫黄の浅瀬に棲む平たい魚。胸鰭を波打たせて底を這い、噴嚢を片側ずつ空にして進路を曲げる。',
+   colors:['#a7bbdf','#404d6d','#e9eea2'],biome:'ray',weapons:['硫泡噴き','片鰭横滑り','扇状泡流']},
+];
+
+function rangeScree(unit,mode,t,p,c,battle=false) {
+  const gait=t*(mode===1?6:2.1);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*47):mode===4?c*48:0,Math.sin(gait)*4);
+  const reach=mode===2?c*24:0;
+  for(const side of [-1,1])for(const x of [-32,22]){
+    const step=Math.sin(gait+x*.05+side)*(mode===1?14:6);
+    const foot=[x+step+(x>0?reach:0),side*(28+step*.28)];
+    wildlifeStroke(unit,[x,side*5],[x-10,side*18],foot,4);
+    for(const toe of [-1,0,1])wildlifeStroke(unit,foot,[foot[0]+toe*5,foot[1]+side*3],[foot[0]+toe*8,foot[1]+side*8],1.9);
+  }
+  wildlifeOval(unit,0,0,42,16,0);
+  wildlifeOval(unit,39,-3,15,11,0);
+  wildlifeStroke(unit,[-39,3],[-67,-18+c*31],[-86+c*27,19],6);
+  if(mode===2&&p>.37&&!battle)wildlifePulse(unit,53+p*120,-4,10,2);
+  if(mode===3)wildlifeStroke(unit,[-36,3],[21,51],[124-c*33,11],4);
+  if(mode===4&&p>.36)wildlifePulse(unit,65+(p-.36)*143,19,12+c*29,3);
+}
+
+function rangeReed(unit,mode,t,p,c,battle=false) {
+  const tail=Math.sin(t*(mode===1?5.1:2.1));
+  const leap=mode===1?Math.max(0,tail):mode===3||battle&&mode===2?c:0;
+  ctx.translate(mode===1&&!battle?Math.sin(t*2)*49:0,-leap*43+tail*6);
+  wildlifeOval(unit,0,0,43,12,tail*.11);
+  for(const side of [-1,1]){
+    const tip=[-24+tail*13,side*(39+leap*11)];
+    plate([[12,0],tip,[-35,side*11]],unit.colors[1],unit.colors[0]);
+    wildlifeStroke(unit,[7,side*4],[-9,side*22],tip,2.5);
+    if(mode===4&&p>.36)wildlifePulse(unit,57+(p-.36)*169,side*17,11+c*19,2.6);
+  }
+  wildlifeStroke(unit,[-38,0],[-57,tail*20],[-74,tail*27],6);
+  if(mode===2&&p>.37&&!battle)wildlifePulse(unit,49+p*133,5,10,2);
+  if(mode===3)wildlifePulse(unit,32+c*42,43,9+c*24,2.8);
+}
+
+function rangeMud(unit,mode,t,p,c,battle=false) {
+  const stride=Math.sin(t*(mode===1?5.4:1.8));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*35):mode===2?c*35:0,stride*4);
+  for(const [i,x] of [-46,-22,24,42].entries()){
+    const s=stride*(i%2?1:-1)*(mode===1?17:6);
+    wildlifeStroke(unit,[x,9],[x+s,26],[x+s*.7,49-Math.max(0,s)],9);
+    wildlifeOval(unit,x+s*.7,48-Math.max(0,s),11,5,.05);
+  }
+  wildlifeOval(unit,-7,-5,50,27,-.05);
+  wildlifeOval(unit,49,4,20,19,c*.16);
+  wildlifeStroke(unit,[53,0],[67,-2],[73+c*21,-15],6);
+  if(mode===3)for(let i=0;i<5;i++)wildlifeOval(unit,63+c*79+i*11,25-c*44+i*4,5+i,4,.22*i);
+  if(mode===4&&p>.36)for(let i=0;i<4;i++)wildlifePulse(unit,49+(p-.36)*161-i*16,52,8+c*23,2.8);
+}
+
+function rangeKite(unit,mode,t,p,c,battle=false) {
+  const flap=Math.sin(t*(mode===1?5.6:2.5));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*53):mode===3?c*52:0,flap*13+(mode===3?c*21:0));
+  wildlifeOval(unit,5,0,31,14,-flap*.13);
+  for(const side of [-1,1]){
+    const fold=(mode===3||battle&&mode===2)&&side<0?c:0;
+    const elbow=[-21+fold*18,side*(29+flap*9)];
+    const tip=[-55+fold*43,side*(56+flap*8-fold*26)];
+    plate([[4,0],elbow,tip,[-34,side*13]],unit.colors[1],unit.colors[0]);
+    wildlifeStroke(unit,[4,0],elbow,tip,2.3);
+    if(mode===4&&p>.38)wildlifePulse(unit,54+(p-.38)*163,side*21,13+c*22,3);
+  }
+  if(mode===2&&p>.36&&!battle)wildlifePulse(unit,43+p*148,9,10,2);
+  if(mode===3)wildlifePulse(unit,58+c*21,30,11+c*19,2.6);
+}
+
+function rangeSand(unit,mode,t,p,c) {
+  const pace=t*(mode===1?6:2.1);
+  ctx.translate(mode===1?Math.sin(t*2)*43:0,Math.sin(pace)*2);
+  for(let i=0;i<9;i++){
+    const x=-69+i*16;
+    const y=Math.sin(pace-i*.62)*(mode===1?17:8)+(mode===3?Math.max(0,i-4)*c*7:0);
+    wildlifeOval(unit,x,y,18-i*.51,12-i*.29,.18*Math.cos(pace-i));
+    if(mode===4&&p>.36+i*.035)wildlifePulse(unit,71+p*136-i*11,33,9+c*14,2);
+  }
+  if(mode===2&&p>.38)wildlifePulse(unit,65+p*120,-3,10,3);
+  if(mode===3)wildlifeStroke(unit,[38,36],[93,41],[145-c*43,29],2.8);
+}
+
+function rangeShingle(unit,mode,t,p,c,battle=false) {
+  const stride=Math.sin(t*(mode===1?6.2:2));
+  const roll=mode>=3||battle&&mode===2?c:0;
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*46):roll*(mode===4?68:49),stride*3);
+  ctx.save();
+  ctx.rotate(roll*(mode===4?2.35:1.3));
+  for(let i=0;i<6;i++){
+    const x=(i-2.5)*(16-9*roll);
+    wildlifeStroke(unit,[x,5],[x+stride*11,19],[x+stride*15,35-roll*22],4);
+    wildlifeOval(unit,x,-9+Math.abs(i-2.5)*3,15,16+roll*8,i*.15-.36);
+  }
+  ctx.restore();
+  if(mode===2&&p>.37&&!battle)wildlifePulse(unit,55+p*127,18,11,2.6);
+  if(mode===3)wildlifePulse(unit,49,38,9+c*23,2.3);
+  if(mode===4&&p>.36)for(let i=0;i<3;i++)wildlifePulse(unit,67+(p-.36)*147-i*17,28+i*8,11+c*13,2.6);
+}
+
+function rangeSaltHare(unit,mode,t,p,c,battle=false) {
+  const jump=mode===1?Math.max(0,Math.sin(t*6.4)):mode===3||battle&&mode===2?c:0;
+  const flex=Math.sin(t*2.7);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*44):mode===3?c*65:0,flex*4-jump*48);
+  wildlifeOval(unit,-8,1,39,20,-jump*.31);
+  wildlifeOval(unit,27,-15,15,13,-.27);
+  wildlifeOval(unit,21,-30,6,12,-.43-flex*.16);
+  wildlifeStroke(unit,[-40,9],[-58,18],[-72,14+jump*22],8);
+  for(const side of [-1,1]) {
+    const foot=[side*23+flex*6+c*14,45-jump*16];
+    wildlifeStroke(unit,[side*15,10],[side*31,24],foot,6);
+  }
+  if(mode===2&&p>.38&&!battle)wildlifePulse(unit,43+p*121,22,12,2.5);
+  if(mode===3)wildlifePulse(unit,59,47,8+jump*23,2.5);
+  if(mode===4&&p>.36)for(let i=0;i<3;i++)wildlifePulse(unit,57+(p-.36)*165-i*15,22+i*10,12+c*16,2.8);
+}
+
+function rangeTidecup(unit,mode,t,p,c,battle=false) {
+  const reach=Math.sin(t*(mode===1?5.7:2.1));
+  ctx.translate(mode===1&&!battle?Math.sin(t*2)*40:0,Math.sin(t*2)*4);
+  const front=[42+reach*11+c*43,-8+c*5];
+  wildlifeStroke(unit,[-47,11],[-9,26-reach*12],front,14);
+  wildlifeOval(unit,-48+reach*7,13,13,9,.19);
+  wildlifeOval(unit,...front,14,10,-.31);
+  if(mode===2&&p>.36&&!battle)wildlifePulse(unit,front[0]+p*128,2,11,2.5);
+  if(mode===3)wildlifeStroke(unit,front,[104,28],[153-c*48,15],4);
+  if(mode===4&&p>.35)for(const y of [-16,12,33])wildlifePulse(unit,58+(p-.35)*158,y,11+c*17,2.6);
+}
+
+function rangePolyp(unit,mode,t,p,c,battle=false) {
+  const lift=Math.sin(t*(mode===1?3.8:1.7));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*48):mode===3?-c*55:0,-26+lift*12-c*13);
+  for(let i=0;i<4;i++){
+    const x=(i-1.5)*20;
+    const drift=Math.sin(t*4+i);
+    wildlifeStroke(unit,[x,4],[x+drift*11,26],[x+drift*(14+c*19),53+c*13],4);
+    if(mode===4&&p>.36+i*.055)wildlifeOval(unit,58+p*120-i*16,18+i*12,9+c*11,6+c*7,drift);
+  }
+  wildlifeOval(unit,0,-9,43+c*10,22+lift*4-c*6,.17*lift);
+  wildlifeOval(unit,37,-3,13,10,-.21);
+  if(mode===2&&p>.37)for(const y of [-10,2,11]){
+    wildlifeOval(unit,battle?43+p*17:49+p*(y+124),y,5,4,.3);
+  }
+  if(mode===3)wildlifePulse(unit,30+c*19,39,9+c*14,2);
+}
+
+function rangeMantis(unit,mode,t,p,c,battle=false) {
+  const stride=t*(mode===1?6.5:2);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*44):mode===3?c*64:0,6-(mode===3?c*47:0));
+  for(const [index,x] of [-43,-23,-3].entries()){
+    const kick=Math.sin(stride+index*1.75)*(mode===1?15:6);
+    for(const side of [-1,1])wildlifeStroke(unit,[x,side*6],[x-13+side*kick,side*21],[x-18,side*(32+kick*.4)],4);
+  }
+  wildlifeOval(unit,-23,0,35,13,-.18);
+  wildlifeOval(unit,16,-6,22,9,-.25);
+  for(const side of [-1,1]){
+    const wrist=[34+c*17,side*(24-c*14)];
+    const tip=[wrist[0]+19+c*9,wrist[1]-side*(7+c*12)];
+    wildlifeStroke(unit,[22,-3],wrist,tip,5);
+    if(mode===2&&p>.36&&!battle)wildlifePulse(unit,tip[0]+p*106,tip[1],8,2);
+    if(mode===4&&p>.37)wildlifeStroke(unit,[77,side*36],[105+p*69,side*6],[131+p*62,-side*17],3);
+  }
+  if(mode===3)wildlifePulse(unit,54,29,9+c*16,2);
+}
+
+function rangeRay(unit,mode,t,p,c,battle=false) {
+  const ripple=t*(mode===1?6:2.3);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*53):mode===3?-c*42:0,Math.sin(ripple)*5);
+  for(const side of [-1,1]){
+    const crest=side*(34+Math.sin(ripple+side)*9+(mode===3||battle&&mode===2?side*c*14:0));
+    const tip=[-37+Math.cos(ripple+side)*13,crest];
+    plate([[37,0],[14,crest*.64],tip,[-51,side*7]],unit.colors[1],unit.colors[0]);
+    wildlifeStroke(unit,[16,side*5],[0,crest*.63],tip,2.8);
+    if(mode===4&&p>.36)for(let i=1;i<=3;i++)wildlifePulse(unit,47+p*155-i*11,side*i*(6+p*12),9+i*2,2.4);
+  }
+  wildlifeOval(unit,-3,-1,41,13,.06);
+  wildlifeStroke(unit,[-38,0],[-59,Math.sin(ripple)*12],[-78,Math.sin(ripple-.5)*18],4);
+  if(mode===2&&p>.38&&!battle)wildlifePulse(unit,40+p*137,4,11,2.6);
+  if(mode===3)wildlifePulse(unit,25+c*29,24,11+c*18,2.8);
+}
+
+function drawWildlifeRange(unit,mode,t) {
+  ctx.save();
+  ctx.translate(233,154);
+  ctx.scale(1.55,1.55);
+  const p=t%2.3/2.3,c=mode>=2?Math.sin(p*Math.PI)**2:0;
+  const render={scree:rangeScree,reed:rangeReed,mud:rangeMud,kite:rangeKite,sand:rangeSand,shingle:rangeShingle,hare:rangeSaltHare,sucker:rangeTidecup,polyp:rangePolyp,mantis:rangeMantis,ray:rangeRay};
+  render[unit.biome](unit,mode,t,p,c);
+  ctx.restore();
+}
+
+'use strict';
+
+const wildlifeCommand=[
+  {id:'wildlife-cragcrab',name:'岩棚ガニ',rank:'中ボス',mobility:'八脚・横歩き',
+   origin:'干満で露出する岩棚を渡る大型甲殻種。後脚で岩を挟み、前脚が浮いても甲羅を水平に保つ。',
+   colors:['#d0ab91','#684b48','#ffe3b5'], megafauna:'crab',weapons:['鋏の横払い','殻を伏せる','両鋏すくい上げ']},
+  {id:'wildlife-tidemaw',name:'潮口エイ',rank:'中ボス',mobility:'水膜遊泳・反転',
+   origin:'海峡の潮が反転する境目を回遊する種。胸びれの角度で回頭し、口の下を通る流れを一気に押し返す。',
+   colors:['#9cc9d3','#385365','#d7f9ad'], megafauna:'ray',weapons:['潮膜短打','逆潮返し','胸びれ潮圧']},
+  {id:'wildlife-ridge',name:'稜甲ムカデ',rank:'中ボス',mobility:'多脚・尾巻き',
+   origin:'岩の割れ目を埋めるほど長い節足種。前節と後節で同じ足場を挟み、胴を巻いて障害物の上へ登る。',
+   colors:['#c3b584','#60513e','#f9dca7'], megafauna:'ridge',weapons:['大顎払い','尾巻き拘束','連節打ち']},
+  {id:'wildlife-longjaw',name:'地鳴りの大竜',rank:'大ボス',mobility:'長胴・四肢と腹節',
+   origin:'雨季の岩盤を移動する長胴種。前肢で体を固定してから腹節を送り、尾が地面を打つと振動が前方へ抜ける。',
+   colors:['#b7b2cc','#4f485b','#ffe2a6'], megafauna:'dragon',weapons:['大顎衝突','尾の反向薙ぎ','腹節送り・地響き']},
+  {id:'wildlife-saltback',name:'塩棚オオトカゲ',rank:'中ボス',mobility:'四肢・尾の支点移動',
+   origin:'風で削れた塩棚に住む大型種。尾を裂け目へ差し込み、前肢を伸ばして隣の棚へ渡る。',
+   colors:['#c7b790','#60564b','#f6ce9c'],megafauna:'saltback',weapons:['爪先払い','尾掛け引き','塩棚崩し']},
+  {id:'wildlife-cloudmanta',name:'雲間の大マンタ',rank:'大ボス',mobility:'二重膜翼・反転滑空',
+   origin:'温かい上昇気流が集まる盆地を巡る巨体。内翼を折って降下し、外翼を広げて気流の縁から浮き直す。',
+   colors:['#aabdda','#43506c','#d5f8c1'],megafauna:'cloudmanta',weapons:['膜翼順打ち','裏風反転','二重膜・谷風返し']},
+  {id:'wildlife-bell-snail',name:'鐘殻マイマイ',rank:'中ボス',mobility:'吸着腹足・振り子殻',
+   origin:'柱状岩の下面を渡る巨貝。腹足で岩に吸い付き、重い殻を振って体を次の岩へ運ぶ。',
+   colors:['#d0a77a','#604859','#e6f2b6'],megafauna:'bell',weapons:['触角鞭','吸着引き寄せ','鐘殻振り下ろし']},
+  {id:'wildlife-gorge-colony',name:'峡谷を渡る樹冠群体',rank:'大ボス',mobility:'六本の根脚・枝冠の荷重移動',
+   origin:'谷の両岸へ根を張る菌類の群体。根脚を順に抜いて進み、枝冠が揺れるのと逆向きに次の根を下ろす。',
+   colors:['#b4c58a','#45545a','#ffd0c0'],megafauna:'colony',weapons:['根端打ち','根堤展開','樹冠落とし・六根破砕']},
+];
+
+function wildBossCrab(unit,mode,t,p,c,battle=false) {
+  const gait=t*(mode===1?6.6:2);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*52):0,Math.sin(gait)*3+c*(mode===3?11:0));
+  for(const side of [-1,1])for(let i=0;i<4;i++){
+    const x=-42+i*22;
+    const step=Math.sin(gait+i*1.1+side)*(mode===1?17:5);
+    wildlifeStroke(unit,[x,side*11],[x+step-11,side*30],[x+step,side*(42-c*7)],4.6);
+  }
+  wildlifeOval(unit,-9,0,52,29,0);
+  for(const side of [-1,1]){
+    const elbow=[42+c*10,side*29], tip=[76+c*21,side*(21-c*13)];
+    wildlifeStroke(unit,[23,side*13],elbow,tip,6);
+    wildlifeOval(unit,...tip,16,8,side*.23);
+    if(mode===4&&p>.36)wildlifePulse(unit,tip[0]+37+(p-.36)*102,side*17,10+c*19,3);
+  }
+  if(mode===2&&!battle&&p>.36)wildlifePulse(unit,81+p*110,3,13,2.6);
+  if(mode===3)wildlifeOval(unit,40,0,24,22+c*9,0);
+}
+
+function wildBossRay(unit,mode,t,p,c) {
+  const wave=Math.sin(t*(mode===1?4.7:2.4));
+  ctx.translate(mode===1?Math.sin(t*2)*51:mode===3?-c*53:0,wave*(mode===1?19:7));
+  ctx.rotate(wave*.13+(mode===3?c*.39:0));
+  for(const side of [-1,1]){
+    const tip=[-43+c*15,side*(53+wave*12)];
+    plate([[6,0],[32,side*20],tip,[-49,side*13]],unit.colors[1],unit.colors[0]);
+    wildlifeStroke(unit,[12,side*4],[-9,side*27],tip,2.8);
+    if(mode===4&&p>.36)wildlifePulse(unit,53+(p-.36)*177,side*28,14+c*28,3.4);
+  }
+  wildlifeOval(unit,0,0,44,14,0);
+  wildlifeStroke(unit,[-37,0],[-67,wave*13],[-83,wave*24],5);
+  if(mode===2&&p>.37)wildlifePulse(unit,45+p*154,0,11,2.5);
+  if(mode===3)wildlifePulse(unit,56+c*39,-12,13+c*21,3);
+}
+
+function wildBossRidge(unit,mode,t,p,c) {
+  const phase=t*(mode===1?7.1:2.3);
+  ctx.translate(mode===1?Math.sin(t*2)*39:0,Math.sin(phase)*3);
+  const chain=[];
+  for(let i=0;i<8;i++){
+    const tail=1-i/7;
+    const x=-67+i*18+(mode===3?c*tail*67:0);
+    const y=Math.sin(phase-i*.71)*(mode===1?17:7)+(mode===3?c*tail*tail*47:0);
+    chain.push([x,y]);
+    for(const side of [-1,1]) wildlifeStroke(unit,[x,y],[x-6,y+side*12],[x+6,y+side*(18+3*Math.sin(phase+i))],3);
+    wildlifeOval(unit,x,y,17,10+i*.65,Math.sin(phase-i)*.2);
+    if(mode===4&&p>.36+i*.034)wildlifePulse(unit,61+p*146-i*11,y,10+c*14,2.5);
+  }
+  if(mode===2&&p>.38)wildlifePulse(unit,73+p*113,0,15,2.5);
+  if(mode===3)wildlifeStroke(unit,chain[0],[106,31],[145-c*54,1],5);
+}
+
+function wildBossDragon(unit,mode,t,p,c,battle=false) {
+  const run=t*(mode===1?5.4:1.9);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*33):0,Math.sin(run)*5);
+  for(let i=0;i<7;i++){
+    const x=-98+i*24, y=Math.sin(run-i*.68)*(mode===1?19:8)+(mode===3?(6-i)*c*5:0);
+    wildlifeOval(unit,x,y,28,17+i*1.2,-.13+Math.sin(run-i)*.2);
+    if(i===2||i===5)for(const side of [-1,1]){
+      const lift=Math.sin(run+side*i)*(mode===1?15:5);
+      wildlifeStroke(unit,[x,y+side*7],[x+lift,side*29],[x+lift+side*8,side*43],8);
+    }
+    if(mode===4&&p>.36+i*.037)wildlifePulse(unit,65+p*154-i*13,8+(i-3)*6,13+c*20,3);
+  }
+  wildlifeOval(unit,65+c*(battle?39:14),3,23,16,.06);
+  if(mode===2&&!battle&&p>.38)wildlifePulse(unit,80+p*121,6,16,3);
+  if(mode===3)wildlifeStroke(unit,[-88,3],[-33,c*73],[72+c*32,26],7);
+}
+
+function wildBossSaltback(unit,mode,t,p,c) {
+  const gait=t*(mode===1?6.1:2);
+  ctx.translate(mode===1?Math.sin(t*2)*42:0,Math.sin(gait)*4);
+  for(const [i,x] of [-39,-18,24,43].entries()){
+    const stride=Math.sin(gait+i*Math.PI)*(mode===1?19:6);
+    wildlifeStroke(unit,[x,1],[x+stride-8,25],[x+stride,49-Math.max(0,stride)*.52],7);
+  }
+  wildlifeOval(unit,-6,0,53,20,.07);
+  wildlifeOval(unit,49,-4,19,13,-.16);
+  wildlifeStroke(unit,[-52,8],[-81,15+c*29],[-102+c*28,11],9);
+  if(mode===2&&p>.37)wildlifePulse(unit,64+p*138,6,10,2.6);
+  if(mode===3)wildlifeStroke(unit,[-65,11],[-7,59],[151-c*56,28],5);
+  if(mode===4&&p>.36)for(let i=0;i<4;i++)wildlifeOval(unit,62+(p-.36)*171-i*14,40-i*7,7+i,6,p*3+i);
+}
+
+function wildBossCloudmanta(unit,mode,t,p,c,battle=false) {
+  const flap=Math.sin(t*(mode===1?4.6:2.1));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*43):mode===3?-c*52:0,flap*(mode===1?22:6)+(mode===3?c*14:0));
+  ctx.rotate(flap*.09+(mode===3?c*.49:0));
+  for(const side of [-1,1]){
+    const root=[12,side*5];
+    const elbow=[-14,side*(36+flap*8-c*12)];
+    const tip=[-66+c*16,side*(58+flap*7)];
+    plate([root,elbow,tip,[-52,side*13]],unit.colors[1],unit.colors[0]);
+    wildlifeStroke(unit,root,elbow,tip,3.4);
+    wildlifeStroke(unit,[-22,side*8],[-42,side*31],[-57,side*(43+flap*5)],2.2);
+    if(mode===2&&!battle&&p>.4+side*.06)wildlifePulse(unit,54+p*143,side*26,10,2.5);
+    if(mode===4&&p>.37)wildlifePulse(unit,60+(p-.37)*167,side*22,15+c*24,3.4);
+  }
+  wildlifeOval(unit,2,0,50,16,.02);
+  if(mode===3)wildlifePulse(unit,51+c*28,23,11+c*20,2.7);
+}
+
+function wildBossBell(unit,mode,t,p,c) {
+  const swing=Math.sin(t*(mode===1?4.8:1.8));
+  ctx.translate(mode===1?Math.sin(t*2)*38:0,swing*4);
+  const foot=43+swing*12+c*(mode===3?42:9);
+  wildlifeStroke(unit,[-60,26],[-4,31+swing*8],[foot,22],16);
+  wildlifeOval(unit,foot,20,16,11,-.2);
+  ctx.save();
+  ctx.translate(-18,0);
+  ctx.rotate(swing*(mode===1?.55:.18)+c*(mode===4?1.4:.12));
+  wildlifeOval(unit,-11,-23,33,35,.35);
+  wildlifeOval(unit,-11,-27,18,19,.2);
+  wildlifeOval(unit,-9,-27,8,10,.2);
+  ctx.restore();
+  for(const side of [-1,1]){
+    const tip=[foot+23+c*14,-5+side*11];
+    wildlifeStroke(unit,[foot,17],[foot+5,-1],tip,3);
+    if(mode===2&&p>.37)wildlifeStroke(unit,tip,[96+p*60,side*18],[111+p*74,side*8],2.7);
+  }
+  if(mode===3)wildlifeStroke(unit,[foot,22],[106,32],[156-c*37,31],5);
+  if(mode===4&&p>.44)for(let i=0;i<3;i++)wildlifePulse(unit,51+p*141-i*17,40,9+c*20,3);
+}
+
+function wildBossColony(unit,mode,t,p,c,battle=false) {
+  const stride=t*(mode===1?4.6:1.5);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*40):0,8);
+  for(let i=0;i<6;i++){
+    const x=(i-2.5)*19;
+    const lift=Math.max(0,Math.sin(stride-i*.95));
+    const foot=[x+lift*19+c*(mode===3||battle&&mode===2?i*12:0),46-lift*(mode===1?24:8)];
+    wildlifeStroke(unit,[x*.55,-12],[x-9,20],foot,7);
+    if(mode===2&&!battle&&p>.36+i*.045)wildlifePulse(unit,foot[0]+58+p*96,foot[1],10,2.4);
+  }
+  wildlifeOval(unit,-6,-13,32,19,.04);
+  const fall=mode===4?Math.max(0,p-.46)*2:0;
+  for(let i=0;i<4;i++){
+    const fan=(i-1.5)*24;
+    const tip=[fan+Math.sin(stride+i)*8+fall*91,-52+Math.abs(fan)*.26+fall*66];
+    wildlifeStroke(unit,[0,-14],[fan*.6,-30],tip,5);
+    wildlifeOval(unit,...tip,15,11,fan*.01);
+    if(mode===4&&p>.53)wildlifePulse(unit,tip[0]+67+p*73,39,10+fall*18,3);
+  }
+  if(mode===3)wildlifeStroke(unit,[38,39],[77+c*22,21],[122+c*19,40],5);
+}
+
+function drawWildlifeCommand(unit,mode,t){
+  ctx.save();
+  ctx.translate(233,154);
+  ctx.scale(1.55,1.55);
+  const p=t%2.3/2.3,c=mode>=2?Math.sin(p*Math.PI)**2:0;
+  const render={crab:wildBossCrab,ray:wildBossRay,ridge:wildBossRidge,dragon:wildBossDragon,saltback:wildBossSaltback,cloudmanta:wildBossCloudmanta,bell:wildBossBell,colony:wildBossColony};
+  render[unit.megafauna](unit,mode,t,p,c);
+  ctx.restore();
+}
+
+'use strict';
+
+const swarm = [
+  {
+    id:'swarm-stitch', name:'ステッチ', rank:'機体', mobility:'三機編隊・狭所飛行',
+    origin:'崩れた通気坑を糸状の回線でつないだ補修機。三機が前後に並び、最後尾から順に上昇して障害物を越える。',
+    colors:['#aede82','#3c5845','#fff4ad'], formation:'chain', nodes:3, size:11,
+    weapons:['継ぎ目短射','交差縫い','貫通縫合'],
+  },
+  {
+    id:'swarm-lantern', name:'キャリア・ランタン', rank:'機体', mobility:'着地と浮遊の交替',
+    origin:'集落の誘導灯を運ぶ四機。着地した一機が基準点になり、残りが次の安全地点を探る。',
+    colors:['#83cfdf','#305265','#ffc978'], formation:'relay', nodes:4, size:10,
+    weapons:['走査杭','四点網','灯列掃射'],
+  },
+  {
+    id:'swarm-sieve', name:'シーヴ・ゲート', rank:'中ボス', mobility:'多列滑空',
+    origin:'砂塵の中から救難信号を拾う八機一組の観測隊。列ごとに速度を変え、崩落が来た方向に厚い面を作る。',
+    colors:['#d5c9f2','#544668','#f5da85'], formation:'gate', nodes:8, size:9,
+    weapons:['八点リレー','濾過壁','格子圧縮'],
+  },
+  {
+    id:'swarm-palisade', name:'パリセード', rank:'中ボス', mobility:'六機・地表包囲',
+    origin:'救助区画に立入境界を示す散開機。交互に着地して路面を測り、囲みを一面ずつ開き直す。',
+    colors:['#f1a78b','#533f50','#ffe7a2'], formation:'fence', nodes:6, size:12,
+    weapons:['柵際斉射','片開き襲撃','封鎖交点'],
+  },
+  {
+    id:'swarm-meridian', name:'メリディアン', rank:'大ボス', mobility:'二重編隊・同期転回',
+    origin:'分散都市の気象観測網を再編した二つの飛行冠。内側が計測を受け持ち、外側が襲来方向に展開する。中心に母艦は存在しない。',
+    colors:['#bdcee9','#253951','#8ef7cd'], formation:'crowns', nodes:14, size:8,
+    weapons:['外冠連射','双冠すり抜け','子午線・双冠干渉'],
+  },
+  {
+    id:'swarm-crib', name:'クリブ・クロウ', rank:'機体', mobility:'五機・交互多脚',
+    origin:'倒れた家屋の下を探る五機。前列が脚を揃えて隙間を読み、後列が支持点を引き継ぐ。',
+    colors:['#b6c998','#40554b','#ffd78f'], formation:'crib', chassis:'crawler', nodes:5, size:11,
+    weapons:['支脚連射','枠組み固定','前列押し上げ'],
+  },
+  {
+    id:'swarm-kestrel', name:'ケストレル・ドロップ', rank:'機体', mobility:'四機・交互着地',
+    origin:'高所から物資を降ろす四機。二機が展翼して留まり、残りは翼を折って次の地点に着地する。',
+    colors:['#a5bdd9','#334650','#ffe4a5'], formation:'drops', chassis:'folding', nodes:4, size:10,
+    weapons:['滑降短射','折翼急落','連続着地撃'],
+  },
+  {
+    id:'swarm-spool', name:'リール・ハンド', rank:'機体', mobility:'二機分離・索巻き',
+    origin:'地下経路へ索を通す一組。先に進む側と巻き戻す側を一定間隔で交替し、曲がり角で索が絡まないようにする。',
+    colors:['#ddae8d','#654859','#d8fff3'], formation:'spool', chassis:'reel', nodes:2, size:13,
+    weapons:['索端弾','回線引戻し','双巻胴締め'],
+  },
+  {
+    id:'swarm-delta', name:'デルタ・ステップ', rank:'機体', mobility:'三機・跳躍交替',
+    origin:'斜面で崩れた足場を計る三機。二点を残し、一機ずつ跳んで三角形を組み直す。',
+    colors:['#d4bcdf','#4e4265','#f2ffaf'], formation:'delta', chassis:'spring', nodes:3, size:12,
+    weapons:['三角弾','支点跳び','三点同時踏破'],
+  },
+  {
+    id:'swarm-skiff', name:'スキフ・ファン', rank:'機体', mobility:'五機・側方ホバー',
+    origin:'水路の漂流物を岸へ寄せる扇隊。左右のベーンを逆向きに倒し、隊列を保ったまま横へ滑る。',
+    colors:['#9de7da','#355861','#ffc7ad'], formation:'fan', chassis:'vane', nodes:5, size:10,
+    weapons:['扇端短射','側滑り牽制','水路横断圧'],
+  },
+  {
+    id:'swarm-latch', name:'ラッチ・モザイク', rank:'機体', mobility:'四機連結・分割走行',
+    origin:'運べない大きさの荷物を四隅から持ち上げる機体。走行時は前後の連結を外し、停止時に四枚が荷台へ閉じる。',
+    colors:['#e0c784','#574f39','#c6e8ed'], formation:'mosaic', chassis:'latch', nodes:4, size:11,
+    weapons:['角板短射','荷台連結','四隅圧締'],
+  },
+  {
+    id:'swarm-portcullis', name:'ポートカリス', rank:'中ボス', mobility:'十機・折り重ね列',
+    origin:'崩落時に通路を支える二列の補修群。列ごとに荷重を交替し、門の左右を同時に閉じる。',
+    colors:['#c6d9a4','#485941','#ffe1a6'], formation:'portcullis', chassis:'latch', nodes:10, size:9,
+    weapons:['柱端射','門枠閉じ','十点荷重落とし'],
+  },
+  {
+    id:'swarm-chevron', name:'シェブロン・メッセンジャー', rank:'中ボス', mobility:'七機・先導交替',
+    origin:'前線の通信を受け渡す七機。先導機が信号を渡すと後尾へ下がり、矢尻全体が向きを変える。',
+    colors:['#b0c9ed','#3f5067','#f7c2ac'], formation:'chevron', chassis:'folding', nodes:7, size:10,
+    weapons:['先導短射','矢尻交替','斜列交差射'],
+  },
+  {
+    id:'swarm-caisson', name:'ケーソン・ウォーカー', rank:'中ボス', mobility:'八機・分割多脚',
+    origin:'軟らかい地盤に基礎を運ぶ二組の歩行群。片方が基礎を持ち上げ、もう片方が足場を組み直す。',
+    colors:['#e2b6a0','#5d4650','#cbffe2'], formation:'caisson', chassis:'crawler', nodes:8, size:11,
+    weapons:['脚座斉射','基礎引き込み','交互圧締'],
+  },
+  {
+    id:'swarm-loom', name:'ヘリカル・ルーム', rank:'大ボス', mobility:'十六機・二重螺旋',
+    origin:'分散都市の防災線を空中で織る二重螺旋群。八機ずつが逆に回り、崩れた側の八機を他方が追い越して穴を埋める。',
+    colors:['#d3b6eb','#4f426b','#fff0a4'], formation:'loom', chassis:'vane', nodes:16, size:8,
+    weapons:['螺旋順射','二列追越し','全節・干渉織り'],
+  },
+  {id:'swarm-shuttle', name:'シャトル・ウィーヴ', rank:'機体', mobility:'五機・左右交差',
+   origin:'切れた防風索をつなぐ補修群。左右に分かれて交差し、受け渡し役だけを中央へ寄せる。',
+   colors:['#acd6c7','#374f56','#ffe09a'], formation:'shuttle', chassis:'folding', nodes:5, size:10,
+   weapons:['交差短射','シャトル退避','五機横断織り']},
+  {id:'swarm-raft', name:'ラフト・キー', rank:'機体', mobility:'四機・接地支点交替',
+   origin:'水路で荷台を組む機体。四隅のうち一隅だけを固定し、他の機体を回して荷台の向きを変える。',
+   colors:['#d7bd9a','#62534f','#c4f8e8'], formation:'raft', chassis:'latch', nodes:4, size:11,
+   weapons:['隅板短射','支点固定','四隅締め戻し']},
+  {id:'swarm-stepwell', name:'ステップウェル', rank:'機体', mobility:'六機・段差送り',
+   origin:'崩れた斜面を調べる歩行群。低い段で足場を確かめた組が、高い段にいる組へ移動の合図を送る。',
+   colors:['#b6b7df','#494661','#f8d9a1'], formation:'steps', chassis:'crawler', nodes:6, size:10,
+   weapons:['段端短射','下段先行','三段追い上げ']},
+  {id:'swarm-bastion',name:'バスティオン・リレー',rank:'中ボス',mobility:'十機・二列展開',
+   origin:'壊れた堤防へ補強材を並べた群機。後列が前列の隙間へ入り、交替しながら壁を沿岸へ送る。',
+   colors:['#c6cc9a','#4c5546','#ffdc9a'],formation:'bastion',chassis:'latch',nodes:10,size:10,
+   weapons:['列端順射','交替壁','二列閉塞']},
+  {id:'swarm-asterism',name:'アステリズム・フリート',rank:'大ボス',mobility:'十八機・小隊分離',
+   origin:'離れた集落へ観測点を置く三小隊。各隊が広がって計測し、号令なしで結果を共有して再集結する。',
+   colors:['#b8c8ed','#42486b','#e9fb9c'],formation:'asterism',chassis:'vane',nodes:18,size:8,
+   weapons:['小隊順射','分隊退避','三小隊・星図連鎖']},
+  {id:'swarm-bellows',name:'ベローズ・シェルター',rank:'中ボス',mobility:'十二機・蛇腹屈伸',
+   origin:'坑道火災で避難路へ空気を送った換気群。六組の蝶番機が順に開き、閉鎖区画を地表に沿って押し進める。',
+   colors:['#e6a579','#493b55','#a5f1ef'],formation:'bellows',chassis:'hinge',nodes:12,size:9,
+   weapons:['排気弁短射','蛇腹前進','十二節・圧縮噴流']},
+  {id:'swarm-weir',name:'タイダル・ウィア',rank:'大ボス',mobility:'二十機・四堰分流',
+   origin:'低地都市の洪水を四方へ逃がした浮遊堰群。五機ずつで樋を組み、隣接する堰が詰まれば流れを引き受ける。',
+   colors:['#7ed9c5','#343951','#f9bbdb'],formation:'weir',chassis:'sluice',nodes:20,size:7,
+   weapons:['堰口水撃','分流引き込み','四堰・越流収束']},
+  {id:'swarm-roller-bridge',name:'ローラー・ブリッジ',rank:'機体',mobility:'六機・前転架橋',
+   origin:'瓦礫の切れ目に橋を渡す補修群。後方の三機が荷重を支える間に、前方の三機が回転して次の橋脚を作る。',
+   colors:['#e4bc94','#4a4158','#c3f5b0'],formation:'bridge',chassis:'reel',nodes:6,size:11,
+   weapons:['車輪端短射','前転踏み込み','架橋押し渡し']},
+  {id:'swarm-plumb',name:'プラム・ライン',rank:'機体',mobility:'六機・吊り下げ測量',
+   origin:'崩落箇所の深さを測る六機組。測量台を支える上段が軸となり、三対の端末が縦に離れて落差を測る。',
+   colors:['#9abbf0','#394b46','#fbceae'],formation:'plumb',chassis:'hinge',nodes:6,size:10,
+   weapons:['落差照射','対端末退避','三段過電流']},
+  {id:'swarm-caliper',name:'キャリパー・ラン',rank:'機体',mobility:'八機・左右挟み込み',
+   origin:'氷の割れ目を測る二組の機体。外側の二列が互いに寄りながら交互に先端を送り出す。',
+   colors:['#c7cbf5','#43476d','#ffc08e'],formation:'caliper',chassis:'latch',nodes:8,size:9,
+   weapons:['測脚短射', '二列挟撃', '測幅切断']},
+  {id:'swarm-ferry',name:'フェリー・ベント',rank:'機体',mobility:'六機・上下受け渡し',
+   origin:'地下街の排気路へ交換材を運ぶ群機。昇る列と降りる列が端で入れ替わる。',
+   colors:['#c5ddae','#3d5950','#f0aac3'],formation:'ferry',chassis:'folding',nodes:6,size:11,
+   weapons:['搬送端射', '列交差防壁', '双列排気圧']},
+  {id:'swarm-trebuchet',name:'トレビュシェット',rank:'中ボス',mobility:'九機・転がり振り子',
+   origin:'海岸で大型の救命具を投げた群機。接地側が支点を保ち、先端の三機が大きく振り抜く。',
+   colors:['#e5b28f','#634550','#bcffd7'],formation:'trebuchet',chassis:'reel',nodes:9,size:10,
+   weapons:['索端斉射', '振り子突撃', '九点投擲']},
+  {id:'swarm-honeycomb',name:'ハニカム・サージ',rank:'中ボス',mobility:'十二機・鱗状列波',
+   origin:'微小岩片から観測所を守った鱗列。外列が空けた隙間に内列が入り、波を端へ伝える。',
+   colors:['#dcbd82','#574637','#b3dfef'],formation:'honeycomb',chassis:'latch',nodes:12,size:9,
+   weapons:['鱗端順射', '鱗列交替', '全列反射波']},
+  {id:'swarm-outrigger',name:'アウトリガー・クロス',rank:'中ボス',mobility:'十機・片舷支持',
+   origin:'強風の採掘桟橋を監視した二つの側列。片側が留まり、反対側が先を回る。',
+   colors:['#9ddbcc','#36536a','#f7d3b0'],formation:'outrigger',chassis:'vane',nodes:10,size:9,
+   weapons:['帆端射', '支持列回し', '両舷交差刃']},
+  {id:'swarm-tumbler',name:'タンブラー・アーク',rank:'中ボス',mobility:'十五機・三連弓転回',
+   origin:'崩れる谷を越える三組の弓形群機。最後尾が先に回り込み、残る二組が順に続く。',
+   colors:['#d8a5d4','#4f4165','#f7edb5'],formation:'tumbler',chassis:'spring',nodes:15,size:8,
+   weapons:['弓端射', '三連突進', '三弓落とし']},
+];
+
+function swarmPosition(unit, i, mode, t, wave) {
+  const active = mode === 1;
+  const a = i * Math.PI * 2 / unit.nodes;
+  const pulse = Math.sin(t * (active ? 6 : 2.3) - i*.9);
+  switch(unit.formation) {
+    case 'chain':
+      return [(1-i)*40 + wave*i*12, pulse*(active?29:9) + wave*(i-1)*27, pulse*.45];
+    case 'relay': {
+      const grounded = Math.floor(t*2)%4 === i;
+      return [Math.cos(a)*56 + (grounded?0:pulse*13), grounded ? 45 : Math.sin(a)*34-12 + wave*i*5, a*.28];
+    }
+    case 'gate':
+      return [(i%4-1.5)*(28+wave*12) + (i<4 ? -1:1)*pulse*(active?14:4), (i<4 ? -1:1)*(36-wave*24) + pulse*7, (i<4 ? -1:1)*wave*.52];
+    case 'fence':
+      return [Math.cos(a)*73 + (i===0 ? wave*58 : 0), Math.sin(a)*37 + pulse*(active?21:4), a + wave*.37];
+    case 'crib':
+      return [(i-2)*25+pulse*(active?10:4), 18+(i%2)*18-Math.max(0,pulse)*9-wave*(i===2?21:0),pulse*.16];
+    case 'drops': {
+      const landing=(1+Math.cos(t*(active?4.6:2.6)+i*Math.PI))*.5;
+      return [(i-1.5)*34+wave*(i%2?12:-12),-30+landing*(active?74:47)+wave*20,i%2?landing*.48:-landing*.48];
+    }
+    case 'spool':
+      return [(i?1:-1)*(43+wave*28)+pulse*(active?26:9),pulse*24,i*Math.PI+pulse*.19];
+    case 'delta': {
+      const jump=Math.max(0,Math.sin(t*(active?5.2:2.7)+i*tau/3));
+      return [Math.cos(a)*(50+wave*25),Math.sin(a)*28-jump*(active?34:16),a+jump*.27];
+    }
+    case 'fan':
+      return [(i-2)*(25+wave*9),Math.abs(i-2)*16-22+pulse*(active?13:5),i*.25-.5+pulse*.17];
+    case 'mosaic': {
+      const shift=active?12+pulse*8:8-wave*7;
+      return [((i%2)*2-1)*(19+shift), (i<2?-1:1)*(16+shift)+pulse*4, (i%2?1:-1)*wave*.33];
+    }
+    case 'portcullis': {
+      const side=i<5?-1:1;
+      const col=i%5-2;
+      return [col*(22+wave*7)+side*wave*21,side*(32-wave*20)+pulse*(active?13:5),side*wave*.53];
+    }
+    case 'chevron': {
+      const lead=Math.floor(t*(active?2.7:1.2))%7;
+      const slot=(i+7-lead)%7;
+      const row=Math.ceil(slot/2);
+      return [57-row*32+wave*(slot%2?16:-14), (slot%2?1:-1)*row*(13+wave*5)+pulse*4, pulse*.25+wave*.35];
+    }
+    case 'caisson': {
+      const block=i<4?-1:1;
+      const leg=(i%4)-1.5;
+      const lift=Math.max(0,Math.sin(t*(active?5:2)*1.1+block*Math.PI*.5));
+      return [block*(44+wave*28)+leg*16+pulse*(active?12:4),20+(i%2)*20-lift*18,block*wave*.16];
+    }
+    case 'loom': {
+      const side=i<8?-1:1;
+      const slot=i%8;
+      const spin=t*(active?2.6:1.15);
+      const helix=slot*.75+spin*side;
+      return [(slot-3.5)*(19+wave*5)+side*wave*16,Math.sin(helix)*(32+wave*18)+side*8,Math.cos(helix)*.66];
+    }
+    case 'shuttle': {
+      const lane=i-2;
+      const exchange=Math.sin(t*(active?4.8:2.2)+lane*.8);
+      return [lane*(23+wave*8)+exchange*(active?28:8),exchange*(31-wave*12),exchange*.65];
+    }
+    case 'raft': {
+      const corner=(i+Math.floor(t*(active?2.4:1)))%4;
+      const a=corner*tau/4+wave*.6;
+      return [Math.cos(a)*(42-wave*15),Math.sin(a)*(33-wave*12)+pulse*5,a];
+    }
+    case 'steps': {
+      const step=Math.floor(i/2);
+      const lift=Math.max(0,Math.sin(t*(active?5:2)+step*1.3));
+      return [(step-1)*43+(i%2)*18+pulse*8+wave*step*12,36-step*24-lift*(active?23:9),pulse*.19];
+    }
+    case 'bastion': {
+      const row=i<5?-1:1, col=i%5-2;
+      const travel=t*(active?4.2:1.9);
+      const slide=Math.sin(travel+row*Math.PI*.5);
+      return [col*(22+wave*8)+row*(12+slide*18),row*(27-wave*14)+pulse*5,slide*.23+wave*row*.47];
+    }
+    case 'asterism': {
+      const squad=Math.floor(i/6), index=i%6;
+      const angle=squad*tau/3+t*(active?1.4:.48);
+      const orbit=index*tau/6+t*(squad===1?-1.2:1.2);
+      const split=40+wave*31+(active?Math.sin(t*2+squad)*11:0);
+      return [Math.cos(angle)*split+Math.cos(orbit)*21,Math.sin(angle)*split*.73+Math.sin(orbit)*18,orbit];
+    }
+    case 'bellows': {
+      const pair=Math.floor(i/2);
+      const side=i%2===0?-1:1;
+      const fold=Math.sin(t*(active?6:2.3)-pair*.8);
+      return [(pair-2.5)*(23-wave*8)+fold*8,side*(13+8*fold)+pair*5-10,side*fold*.85];
+    }
+    case 'weir': {
+      const gate=Math.floor(i/5);
+      const slot=i%5-2;
+      const heading=gate*tau/4+t*(active?1.7:.34);
+      const radius=49+Math.sin(t*3+gate)*7+wave*20;
+      return [Math.cos(heading)*radius-Math.sin(heading)*slot*12,
+        Math.sin(heading)*radius*.65+Math.cos(heading)*slot*10,heading+slot*.16];
+    }
+    case 'bridge': {
+      const block=Math.floor(i/3);
+      const step=t*(active?4.4:1.4)+block*Math.PI;
+      const roll=Math.max(0,Math.sin(step));
+      return [block*59-29+(i%3-1)*15+roll*(active?16:5)+wave*17,
+        32-(i%3)*13-roll*24,roll*1.8+wave*.85];
+    }
+    case 'plumb': {
+      const pair=Math.floor(i/2);
+      const side=i%2===0?-1:1;
+      const sway=Math.sin(t*(active?4.2:1.8)-pair*.82);
+      return [side*(17+pair*9)+sway*(active?23:7), (pair-1)*(29+wave*14),side*(sway*.54+wave*.42)];
+    }
+    case 'caliper': {
+      const side=i<4?-1:1;
+      const slot=i%4-1.5;
+      return [slot*27+side*pulse*(active?14:5),side*(31-wave*24+slot*4),side*(.25+wave*.35)];
+    }
+    case 'ferry': {
+      const side=i<3?-1:1;
+      const angle=t*(active?3:.9)+(i%3)*tau/3;
+      return [side*(34+wave*23)+Math.cos(angle)*21,Math.sin(angle)*35+side*wave*14,angle*.65];
+    }
+    case 'trebuchet': {
+      const arm=Math.floor(i/3);
+      const reach=(i%3+1)*17;
+      const angle=arm*.7+Math.sin(t*(active?4:1.8)+arm)*.7+wave*1.4;
+      return [-27+Math.cos(angle)*reach+arm*16,26-Math.sin(angle)*reach,angle];
+    }
+    case 'honeycomb': {
+      const row=Math.floor(i/4);
+      const col=i%4;
+      const ripple=Math.sin(t*(active?6:2)-col*.9-row);
+      return [(col-1.5)*28+row*8+ripple*13,(row-1)*(24+wave*14)+ripple*6,ripple*.36];
+    }
+    case 'outrigger': {
+      const side=i<5?-1:1;
+      const x=(i%5-2)*23;
+      const swing=Math.sin(t*(active?3.5:1.3)+side*.9);
+      return [x*Math.cos(swing*.52)+side*wave*30,side*(26+wave*11)+x*swing*.41,swing*.6];
+    }
+    case 'tumbler': {
+      const group=Math.floor(i/5);
+      const angle=(i%5-2)*.43+t*(active?3.9:.53)+group*.68;
+      return [(group-1)*(43+wave*15)+Math.cos(angle)*22,Math.sin(angle)*37+group*4,angle];
+    }
+    case 'crowns': {
+      const inner=i<7;
+      const turn=(i%7)*Math.PI*2/7+(inner ? -t:t)*(active ? 1.35:.58);
+      const radius=(inner?34:71)+wave*(inner?8:-9);
+      return [Math.cos(turn)*radius + (inner? -1:1)*wave*35,Math.sin(turn)*radius*.76,turn];
+    }
+  }
+}
+
+function swarmPod(unit,x,y,angle,pulse) {
+  const [edge,shell,light]=unit.colors;
+  const s=unit.size;
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.rotate(angle);
+  if(unit.chassis==='crawler'||unit.chassis==='spring') {
+    const legs=unit.chassis==='crawler'?[-.6,0,.6]:[-.48,.48];
+    for(const side of [-1,1])for(const leg of legs){
+      const knee=[leg*s+pulse*side*4,side*s*.82];
+      swarmCircuit([[leg*s,0],knee,[knee[0]+4,side*s*1.12]],edge,2.3);
+    }
+  }
+  if(unit.chassis==='reel'){
+    ctx.beginPath();
+    ctx.arc(0,0,s*.91,0,tau);
+    ctx.strokeStyle=edge;
+    ctx.lineWidth=2;
+    ctx.stroke();
+  }
+  if(unit.chassis==='hinge'||unit.chassis==='sluice'){
+    const hinge=unit.chassis==='hinge';
+    const jaw=hinge?[[0,0],[s,0],[s*.66,s*.5],[0,s*.32]]:
+      [[0,0],[s*.7,0],[s*1.25,s*.66],[s*.14,s*.78]];
+    for(const side of [-1,1]){
+      ctx.save();
+      ctx.scale(1,side);
+      ctx.rotate(.35+pulse*(hinge?.55:.35));
+      plate(jaw,shell,edge);
+      ctx.restore();
+    }
+    ctx.fillStyle=light;
+    ctx.fillRect(-s*.45,-1.5,s*.65,3);
+    ctx.restore();
+    return;
+  }
+  if(unit.chassis==='latch'){
+    const spread=pulse*2.3;
+    plate([[-s,-s*.8],[s*.65,-s*.8-spread],[s,s*.65],[-s*.6,s*.88]],shell,edge);
+    swarmCircuit([[-s*.45,s*.53],[s*.73,s*.53]],light,2);
+    ctx.restore();
+    return;
+  }
+  plate([[-s,-s*.48],[-s*.1,-s*.73],[s,s*.05],[-s*.1,s*.73],[-s,s*.48]],shell,edge);
+  for (const sign of [-1,1]) {
+    ctx.save();
+    ctx.translate(-s*.25,sign*s*.25);
+    ctx.rotate(sign * pulse*(unit.chassis==='folding'?1.12:unit.chassis==='vane'?.81:.52));
+    plate([[-s*.5,0],[s*.24,0],[0,sign*s*.94],[-s*.48,sign*s*.59]],edge,shell);
+    ctx.restore();
+  }
+  ctx.fillStyle=light;
+  ctx.fillRect(0,-1.4,s*.45,2.8);
+  ctx.restore();
+}
+
+function swarmCircuit(points,color,width) {
+  ctx.beginPath();
+  points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+  ctx.strokeStyle=color;
+  ctx.lineWidth=width;
+  ctx.stroke();
+}
+
+function drawSwarm(unit,mode,t,battlePhase,attack,showEffects=true) {
+  const battle=battlePhase!==undefined;
+  const cycle=battle?battlePhase:t%2.3/2.3;
+  const contact=battle&&(attack===2||attack===3);
+  const transform=mode>=3||mode===2&&contact?Math.sin(cycle*Math.PI)**2:0;
+  const [edge,,light]=unit.colors;
+  const points=Array.from({length:unit.nodes},(_,i)=>swarmPosition(unit,i,mode,t,transform));
+  ctx.save();
+  if(!battle){
+    ctx.translate(222+(mode===1?Math.sin(t*2)*54:0),155);
+    ctx.scale(1.6,1.6);
+  }else if(mode===2&&contact){
+    ctx.translate(transform*(attack===3?34:15),0);
+  }
+  if(mode===3 || mode===4 || unit.formation==='spool') {
+    const opacity=ctx.globalAlpha;
+    ctx.globalAlpha*=.3+.48*transform;
+    if(unit.formation==='crowns'){
+      for(const offset of [0,7])swarmCircuit([...points.slice(offset,offset+7),points[offset]],edge,1.8);
+    }else{
+      swarmCircuit(['chain','spool'].includes(unit.formation)?points:[...points,points[0]],edge,2);
+    }
+    ctx.globalAlpha=opacity;
+  }
+  for (const [i,[x,y,angle]] of points.entries()) swarmPod(unit,x,y,angle,Math.sin(t*6-i));
+  if(showEffects && mode>=2 && !contact && !(battle&&attack===0) && cycle>.35 && cycle<.95) {
+    const flight=(cycle-.35)/.6;
+    if(mode===2) {
+      for(const [i,[x,y]] of points.entries()){
+        const shot=Math.max(0,flight*2-i*.11);
+        if(shot>0 && shot<1)swarmCircuit([[x+shot*151,y],[x+shot*151+10,y]],light,2.2);
+      }
+    } else if(unit.formation==='bellows') {
+      const x=82+flight*89;
+      const height=mode===3?26:8+flight*37;
+      for(const side of [-1,1]){
+        swarmCircuit([...points.filter((_,i)=>i%2===(side===1?1:0)),
+          [x-17,side*height],[x,side*height*.26]],light,mode===3?2:4);
+      }
+    } else if(unit.formation==='weir') {
+      for(let i=0;i<points.length;i+=5){
+        const gate=points.slice(i,i+5);
+        const y=(i/5-1.5)*(mode===3?19:31)*(1-flight);
+        const x=mode===3?158-flight*49:109+flight*69;
+        swarmCircuit([...gate,[x-16,y],[x,mode===3?y:0]],light,mode===3?2:3);
+      }
+    } else if(mode===3 && unit.formation==='raft') {
+      const x=107+flight*43;
+      swarmCircuit([[x,-30],[x+11,0],[x,30]],light,5);
+    } else if(mode===3 && unit.formation==='steps') {
+      swarmCircuit([points[1],[88+flight*62,35],[133+flight*34,5]],light,3);
+    } else if(mode===3 && unit.formation==='shuttle') {
+      swarmCircuit([points[4],[112+flight*32,-28],[142+flight*40,22],points[0]],light,2.6);
+    } else if(mode===3 && unit.formation==='bastion') {
+      const x=102+flight*44;
+      swarmCircuit([[x-17,-36],[x,-21],[x,21],[x-17,36]],light,4.7);
+    } else if(mode===3 && unit.formation==='asterism') {
+      for(const offset of [0,6,12]){
+        const squad=points.slice(offset,offset+6);
+        swarmCircuit([...squad,squad[0]],light,2.6);
+      }
+    } else if(mode===3 && unit.formation==='spool') {
+      swarmCircuit([points[0],[148-flight*63,26],points[1]],light,3);
+    } else if(mode===3 && unit.formation==='portcullis') {
+      const tip=147-flight*38;
+      for(const side of [-1,1])swarmCircuit([[58,side*29],[tip,side*(26-21*transform)],[tip,0]],light,3.8);
+    } else if(mode===3 && unit.formation==='caisson') {
+      swarmCircuit([points[2],[142-flight*54,38],points[6]],light,3.4);
+    } else if(mode===3 && unit.formation==='loom') {
+      for(const side of [0,8])swarmCircuit([...points.slice(side,side+8),[110+flight*52,(side?1:-1)*19]],light,2.2);
+    } else if(mode===3 && ['crib','mosaic'].includes(unit.formation)) {
+      swarmCircuit(points.map(([,y],i)=>[103+Math.sin(i+flight)*19,y]),light,4);
+    } else if(mode===3) {
+      const boundary=118+flight*64;
+      for(const [i,p] of points.entries()) {
+        const y=(i-(points.length-1)/2)*8;
+        swarmCircuit([p,[boundary,y],[boundary+12,y+9]],light,1.3);
+      }
+    } else {
+      const targetX=163+flight*54;
+      for(const [i,p] of points.entries()) {
+        let aim=0;
+        if(unit.formation==='shuttle')aim=Math.sin(t*4+i)*32;
+        if(unit.formation==='raft')aim=(i%2?1:-1)*(20-flight*12);
+        if(unit.formation==='steps')aim=40-Math.floor(i/2)*(20+flight*12);
+        if(unit.formation==='bastion')aim=(i<5?-1:1)*(33-flight*27);
+        if(unit.formation==='asterism')aim=(Math.floor(i/6)-1)*(34-flight*16)+Math.sin(t*4+i)*8;
+        if(unit.formation==='gate')aim=(i-3.5)*4;
+        if(unit.formation==='crowns')aim=(i<7?-1:1)*18;
+        if(unit.formation==='loom')aim=(i<8?-1:1)*Math.sin(t*5+i)*36;
+        if(unit.formation==='portcullis')aim=(i<5?-1:1)*(6+flight*21);
+        if(unit.formation==='chevron')aim=(i%2?1:-1)*(i%4)*12;
+        if(unit.formation==='caisson')aim=(i<4?-1:1)*(19-flight*17);
+        swarmCircuit([p,[targetX-18,aim*2],[targetX,aim]],light,2);
+      }
+      ctx.beginPath();
+      ctx.ellipse(targetX,0,7+flight*18,4+flight*25,0,0,Math.PI*2);
+      ctx.strokeStyle=light;
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+'use strict';
+
+const nullMachines = [
+  {
+    id: 'null-offset', name: 'オフセット', rank: '機体', mobility: '座標跳躍',
+    origin: '認証網の死角を調べる無人端末。二枚の測距板で空間を挟み、接続先の座標へ機体を写す。',
+    colors: ['#afebdf', '#223338', '#ff8974'], pattern: 'offset',
+    weapons: ['短周期パルス', '残像転送', '座標差分切断'],
+  },
+  {
+    id: 'null-sluice', name: 'スルース', rank: '中ボス', mobility: '隔壁式スライド',
+    origin: '破損区画を閉じて居住棟への連鎖故障を防いだ門型端末。二枚の障壁と中央の端末が別々の座標へ滑る。',
+    colors: ['#90a9e4', '#273653', '#caefff'], pattern: 'sluice',
+    weapons: ['開口照射', '対向隔離', '断路面掃引'],
+  },
+  {
+    id: 'null-address', name: 'アドレス・ゼロ', rank: '大ボス', mobility: '分割・空間再接続',
+    origin: '認証網の管理塔だった四層の隔離フレーム。下層を残したまま上層を移送し、古い通路を閉じて別の通路を作る。',
+    colors: ['#bdb5cb', '#302b3c', '#fbe19e'], pattern: 'address',
+    weapons: ['区画順送り', '欠番回廊', '全域・経路再割当'],
+  },
+];
+
+function nullLine(points, color, width=2) {
+  ctx.beginPath();
+  points.forEach(([x,y],i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+  ctx.strokeStyle=color;
+  ctx.lineWidth=width;
+  ctx.stroke();
+}
+
+function nullSlab(x,y,width,height,angle,unit) {
+  const [edge,shell,status]=unit.colors;
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.rotate(angle);
+  const w=width/2,h=height/2;
+  plate([[-w,-h+7],[-w+8,-h],[w,-h],[w,h-7],[w-8,h],[-w,h]],shell,edge);
+  nullLine([[-w+4,h-4],[w-8,h-4],[w-4,h-8]],edge,1);
+  ctx.fillStyle=status;
+  for(let i=0;i<3;i++)ctx.fillRect(w-10-i*5,-h+4,2.5,2.5);
+  ctx.restore();
+}
+
+function nullBracket(x,y,width,height,unit,alpha=1) {
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.globalAlpha*=alpha;
+  for(const sign of [-1,1])nullLine([[sign*(width-10),-height],[sign*width,-height],[sign*width,height],[sign*(width-10),height]],unit.colors[0],1.5);
+  ctx.restore();
+}
+
+function nullOffset(unit,mode,t,p,_pose,battle=false) {
+  const node=Math.floor(t*2.7)%3;
+  const jump=mode===1 ? (battle?[0,14,-11]:[0,45,88])[node] : mode===3 ? Math.floor(p*4)*25 : 0;
+  const h=mode===1 ? [10,-23,7][node] : Math.sin(t*2)*6;
+  const charge=mode>=2 ? Math.sin(p*Math.PI) : 0;
+  if(jump) nullBracket(jump-29,h,26,20,unit,.32);
+  ctx.translate(jump,h);
+  nullSlab(0,0,42,19,0,unit);
+  for(const side of [-1,1])nullSlab(-9,side*(20+14*charge),26,11,side*(.26+.3*charge),unit);
+  if(mode===2 && p>.36) {
+    const x=28+(p-.36)*240;
+    nullLine([[x,-4],[x+14,-4],[x+14,4],[x,-4]],unit.colors[2]);
+  } else if(mode===3) {
+    nullBracket(-jump,-h,29,22,unit,.7);
+    nullLine([[-jump,15],[-jump+15,15],[0,-14],[17,-14]],unit.colors[2]);
+  } else if(mode===4 && p>.43) {
+    const x=40+(p-.43)*205;
+    nullBracket(x,0,21,33,unit);
+    nullLine([[21,0],[x-11,0],[x+5,-32]],unit.colors[2],3);
+  }
+}
+
+function nullSluice(unit,mode,t,p,_pose,battle=false) {
+  const charge=mode>=2 ? Math.sin(p*Math.PI)**2 : 0;
+  const travel=mode===1?(battle?0:Math.sin(t*2.4)*55) : 0;
+  const gate=36+(mode===3 ? -charge*25 : charge*13);
+  const skew=mode===1?(battle?0:Math.sin(t*4)*21) : Math.sin(t*2)*4;
+  ctx.translate(travel,Math.sin(t*1.7)*3);
+  for(const side of [-1,1]){
+    nullSlab(side*skew,side*gate,76,14,side*charge*.17,unit);
+    nullSlab(27+side*skew,side*(gate-8),14,18,side*.14,unit);
+  }
+  nullSlab(-8,0,44,17,0,unit);
+  if(p<.34||mode<2)return;
+  const beam=53+(p-.34)*195;
+  if(mode===2)nullLine([[17,0],[beam,0]],unit.colors[2],4);
+  if(mode===3) {
+    for(const side of [-1,1])nullLine([[31,side*gate],[beam,side*gate],[beam,side*(1-charge)*29]],unit.colors[2],3);
+  }
+  if(mode===4) {
+    nullBracket(beam,0,28,gate,unit);
+    nullLine([[29,-gate],[beam,0],[29,gate]],unit.colors[2],4);
+  }
+}
+
+function nullAddress(unit,mode,t,p,_pose,battle=false) {
+  const charge=mode>=2 ? Math.sin(p*Math.PI) : 0;
+  const swap=mode===1 ? 24*Math.floor((t*3)%4) : 0;
+  for(let level=0;level<4;level++){
+    const x=level*13-22+(level%2 ? swap : -swap*.48) + (mode===3 ? (level-1.5)*charge*32 : charge*3);
+    const y=(level-1.5)*(28+charge*12)+Math.sin(t*2+level)*3;
+    nullSlab(x,y,107-level*12,18,mode===4 ? (level-1.5)*charge*.21 : 0,unit);
+    if(mode<2 || p<.39)continue;
+    const offset=level*15;
+    const target=156+(p-.39)*89-offset;
+    if(mode===2 && p>.39+level*.075)nullLine([[x+44,y],[target,y]],unit.colors[2],2);
+    if(mode===3)nullBracket(x+76,y,25,12,unit,.85);
+    if(mode===4){
+      nullLine([[x+29,y],[target-offset,0],[target+20,y*.45]],unit.colors[2],2.6);
+      nullBracket(target,y*.68,16,12,unit);
+    }
+  }
+}
+
+function drawNullMachine(unit,mode,t) {
+  ctx.save();
+  ctx.translate(235,160);
+  ctx.scale(1.55,1.55);
+  const render={offset:nullOffset,sluice:nullSluice,address:nullAddress};
+  render[unit.pattern](unit,mode,t,t%2.3/2.3);
+  ctx.restore();
+}
+
+'use strict';
+
+const nullService=[
+  {id:'null-indexer', name:'インデクサー', rank:'機体', mobility:'索引点・間欠移動',
+   origin:'旧認証網の索引を照合する端末。欠けた座標を避け、有効な索引点だけを踏んで前へ進む。',
+   colors:['#a9d5d2','#324747','#ffd495'], route:'index', weapons:['索引短射','欠番を飛ばす','照合線断ち']},
+  {id:'null-patch', name:'パッチ・ケージ', rank:'機体', mobility:'補修板・直交移動',
+   origin:'分断された経路を仮接続する補修機。四枚の板が縦横に滑り、機体の中心を次の経路へ渡す。',
+   colors:['#c3b4db','#494166','#d1ffeb'], route:'patch', weapons:['パッチ短射','仮経路再配置','四面封緘']},
+  {id:'null-shutter', name:'シャッター・キー', rank:'機体', mobility:'回転枠・短距離転動',
+   origin:'区画を閉じる回転栓。外枠だけを先に転がし、中央の認証器は常に同じ向きを保つ。',
+   colors:['#aebed5','#394764','#ffc6a3'], route:'shutter', weapons:['窓口一点射','回転枠転撃','遮断輪開放']},
+  {id:'null-echo', name:'エコー・クライアント', rank:'機体', mobility:'二重像・交互同期',
+   origin:'途切れた端末を追跡する対の中継機。一方だけが先に座標を更新し、もう一方が追いついて通信を確かめる。',
+   colors:['#ddadbe','#504051','#c8fde0'], route:'echo', weapons:['同期双射','一時遅延','二重経路折返し']},
+  {id:'null-cursor', name:'カーソル・フォーク', rank:'機体', mobility:'レールと伸縮叉',
+   origin:'誤接続を物理的に切り離す叉状端末。後部レールを固定し、二本の腕を別々に伸ばして区画を選ぶ。',
+   colors:['#b6cba1','#3d5047','#fbead4'], route:'fork', weapons:['叉先短射','端子引き抜き','全区画切分け']},
+  {id:'null-fold',name:'フォールド・レジスター',rank:'機体',mobility:'三枚の折り畳み板',
+   origin:'曲がった配線路を通る記録端末。板を順に折って角を抜け、開き直して三つの座標を重ねる。',
+   colors:['#c4b6df','#48415e','#ffe5ac'],route:'fold',weapons:['板端短射','折板防壁','三板座標重ね']},
+  {id:'null-waymark',name:'ウェイマーク',rank:'機体',mobility:'地標・間欠跳躍',
+   origin:'孤立した区画に道標を残す端末。機体より先に二つの標識を送り、返答が来た座標へ跳ぶ。',
+   colors:['#a9c7bb','#394e50','#f8cfac'],route:'marker',weapons:['地標パルス','前標跳び','三標分断線']},
+  {id:'null-capstan',name:'キャプスタン・キー',rank:'機体',mobility:'伸縮軸・固定端',
+   origin:'切替器の奥に残った認証子を回収する端末。後端を固定し、前端だけを伸ばして対象を抜き取る。',
+   colors:['#aebfe0','#424e68','#f7d982'],route:'capstan',weapons:['軸端短射','認証子引き戻し','全長切断']},
+  {id:'null-gimbal',name:'ジンバル・サンプラー',rank:'機体',mobility:'偏心ジンバル・横滑り',
+   origin:'傾いた中継塔で信号の方向を測った端末。外側の枠を傾けるたびに側面の浮揚器が進行方向を切り替える。',
+   colors:['#9eb4e7','#303e5c','#f2b39c'],route:'gimbal',weapons:['測定窓短射','逆傾斜滑走','偏心周回射']},
+  {id:'null-ratchet',name:'ラチェット・リーダー',rank:'機体',mobility:'片爪保持・尺取り歩行',
+   origin:'垂直な記録棚を読む索引端末。前爪が棚に掛かってから後爪を放し、伸びた胴を引き寄せる。',
+   colors:['#dfb590','#51404d','#aef5d5'],route:'ratchet',weapons:['読取針射','棚越え突進','逆爪連撃']},
+  {id:'null-prune',name:'プルーン・メンダー',rank:'機体',mobility:'三段剪断枝・側転',
+   origin:'重なって固まった導波路を切り分ける補修機。三段の剪断枝を順に開き、閉じた枝へ荷重を渡して側転する。',
+   colors:['#c6df9a','#3d4c4f','#f5c5e7'],route:'prune',weapons:['剪枝片射','枝先巻き込み','三段切除']},
+];
+
+function serviceNullIndex(unit,mode,t,p,c,battle=false) {
+  const step=Math.floor(t*(mode===1?4:1.4))%4;
+  const x=mode===1?(battle?0:[-57,-18,21,63][step]):mode===3?Math.floor(p*3)*32:0;
+  const y=[-5,9,1,-12][step];
+  ctx.translate(x,y);
+  nullSlab(0,0,57,18,.03,unit);
+  for(let i=0;i<3;i++)nullSlab(-22+i*21,-19+c*(i-1)*10,14,11,0,unit);
+  if(mode===1||mode===3)nullBracket(-x-22,-y,31,19,unit,.55);
+  if(mode===2&&p>.37)nullLine([[41+p*132,-3],[57+p*132,-3]],unit.colors[2],3);
+  if(mode===3)nullLine([[-x-24,15],[-x,15],[1,-11],[20,-11]],unit.colors[2]);
+  if(mode===4&&p>.35)for(let i=0;i<3;i++){
+    const cut=75+(p-.35)*158-i*14;
+    nullLine([[cut,-35+i*13],[cut-13,33-i*8]],unit.colors[2],2.8);
+  }
+}
+
+function serviceNullPatch(unit,mode,t,p,c,battle=false) {
+  const pulse=Math.sin(t*(mode===1?5:2.3));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*1.9)*49):0,pulse*5);
+  nullSlab(0,0,36,22,0,unit);
+  for(let i=0;i<4;i++){
+    const side=i%2?1:-1;
+    const shift=pulse*(mode===1?17:5);
+    const horizontal=i<2;
+    const x=horizontal?side*(26+c*26):shift;
+    const y=horizontal?-shift:side*(24+c*28);
+    nullSlab(x,y,31,12,horizontal?Math.PI*.5:0,unit);
+    if(mode===4&&p>.36)nullLine([[x,y],[101+i*10,y],[162+p*39,y*.4]],unit.colors[2],2.1);
+  }
+  if(mode===2&&p>.36)nullLine([[35+p*153,0],[50+p*153,0]],unit.colors[2],3.2);
+  if(mode===3)nullBracket(65+c*15,0,18+c*18,21+c*14,unit);
+}
+
+function serviceNullShutter(unit,mode,t,p,c,battle=false) {
+  const spin=t*(mode===1?4.8:mode===3?-6:1.8);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2.4)*51):mode===3?c*63:0,Math.sin(t*2)*4);
+  ctx.save();
+  ctx.rotate(spin);
+  for(const side of [-1,1]){
+    nullSlab(0,side*(28+c*9),58,10,0,unit);
+    nullSlab(side*(28+c*9),0,11,53,0,unit);
+  }
+  ctx.restore();
+  nullSlab(0,0,34,19,0,unit);
+  if(mode===2&&p>.37)nullLine([[46+p*137,0],[67+p*137,0]],unit.colors[2],3);
+  if(mode===3)nullLine([[-35,39],[23+c*38,39],[52+c*43,20]],unit.colors[2],2.2);
+  if(mode===4&&p>.35){
+    nullBracket(96+(p-.35)*126,0,27+c*9,33+c*8,unit);
+    nullLine([[22,0],[100+(p-.35)*134,0]],unit.colors[2],4);
+  }
+}
+
+function serviceNullEcho(unit,mode,t,p,c,battle=false) {
+  const step=Math.floor(t*(mode===1?4.7:1.6));
+  const offsets=[[-42+step%3*13,-21],[16+Math.max(0,step-1)%3*13,20]];
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*42):0,Math.sin(t*2)*3);
+  for(const [i,[base,y]] of offsets.entries()){
+    const x=base+(i===0?1:-1)*(mode===3?c*55:0);
+    ctx.globalAlpha=i?.83:1;
+    nullSlab(x,y,56,17,i*.05,unit);
+    ctx.globalAlpha=1;
+    if(mode===2&&p>.36)nullLine([[x+34+p*104,y],[x+52+p*104,y]],unit.colors[2],3);
+    if(mode===3)nullLine([[x,y],[x+25,y],[77+c*31,y*.3]],unit.colors[2],1.8);
+    if(mode===4&&p>.35)nullLine([[x+15,y],[96+17*i,-y],[153+p*57,0]],unit.colors[2],3.1);
+  }
+}
+
+function serviceNullFork(unit,mode,t,p,c,battle=false) {
+  const shift=Math.sin(t*(mode===1?5.2:2));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*48):0,shift*4);
+  nullSlab(-28,0,43,27,0,unit);
+  for(const side of [-1,1]) {
+    const x=23+(mode===3?side*c*33:shift*8*side)+c*16;
+    const y=side*(17+c*8);
+    nullLine([[-21,side*7],[x-12,y],[x,y]],unit.colors[0],3);
+    nullSlab(x,y,35+c*14,10,side*.09,unit);
+    if(mode===2&&p>.38)nullLine([[x+32+p*112,y],[x+49+p*112,y]],unit.colors[2],2.1);
+    if(mode===3)nullLine([[x,y],[101-c*21,y],[112-c*18,0]],unit.colors[2],2.4);
+    if(mode===4&&p>.36)nullLine([[x,y],[103,y],[154+p*55,side*40]],unit.colors[2],3.5);
+  }
+}
+
+function serviceNullFold(unit,mode,t,p,c,battle=false) {
+  const wave=Math.sin(t*(mode===1?5:2));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*50):0,wave*5);
+  let x=-48,y=0;
+  for(let i=0;i<3;i++){
+    const angle=(i-1)*(wave*.42+c*(mode===3?1.1:.38));
+    const end=[x+36*Math.cos(angle),y+36*Math.sin(angle)];
+    nullSlab((x+end[0])/2,(y+end[1])/2,36,17,angle,unit);
+    if(mode===4&&p>.35)nullLine([end,[93+i*11,25-i*25],[155+p*51,0]],unit.colors[2],3);
+    [x,y]=end;
+  }
+  if(mode===2&&p>.38)nullLine([[x+18+p*129,y],[x+33+p*129,y]],unit.colors[2],2.8);
+  if(mode===3)nullBracket(x+26,y,15,22+c*18,unit);
+}
+
+function serviceNullMarker(unit,mode,t,p,c,battle=false) {
+  const tick=Math.floor(t*(mode===1?4.2:1.8))%3;
+  const jump=mode===1?(tick-1)*(battle?10:42):mode===3?Math.floor(p*3)*27:0;
+  const y=[-9,10,2][tick];
+  ctx.translate(jump,y);
+  nullSlab(0,0,55,20,0,unit);
+  for(const side of [-1,1]) {
+    const mark=side*(37+c*31);
+    nullBracket(mark,side*24,11,14,unit,.8);
+    if(mode===4&&p>.36)nullLine([[mark,side*24],[104,side*42],[153+p*54,side*14]],unit.colors[2],2.8);
+  }
+  if(mode===2&&p>.37)nullLine([[49+p*132,0],[64+p*132,0]],unit.colors[2],2.8);
+  if(mode===3)nullBracket(-jump-27,-y,23,24,unit,.65);
+}
+
+function serviceNullCapstan(unit,mode,t,p,c,battle=false) {
+  const stroke=Math.sin(t*(mode===1?4.8:2.1));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*43):0,stroke*4);
+  nullSlab(-38,0,35,34,.04,unit);
+  for(const side of [-1,1]) {
+    const x=17+stroke*9+c*43;
+    const y=side*(13+c*6);
+    nullLine([[-31,side*7],[x,y]],unit.colors[0],4);
+    nullSlab(x,y,25,10,side*.22,unit);
+    if(mode===4&&p>.36)nullLine([[x,y],[86,side*28],[151+p*56,0]],unit.colors[2],3);
+  }
+  if(mode===2&&p>.36)nullLine([[49+p*139,0],[63+p*139,0]],unit.colors[2],2.5);
+  if(mode===3)nullLine([[54,4],[143-c*48,6]],unit.colors[2],3.4);
+}
+
+function serviceNullGimbal(unit,mode,t,p,c,battle=false) {
+  const pitch=Math.sin(t*(mode===1?5:1.8));
+  ctx.translate(mode===1?(battle?0:pitch*45):mode===3?-c*53:0,-14+pitch*5);
+  ctx.save();
+  ctx.rotate(pitch*.39+c*.67);
+  for(const side of [-1,1]){
+    nullSlab(0,side*27,50,9,0,unit);
+    nullSlab(side*26,0,10,43,0,unit);
+    if(mode===4&&p>.37)nullLine([[26,side*27],[83+p*65,side*43],[123+p*62,side*9]],unit.colors[2],2.8);
+  }
+  ctx.restore();
+  nullSlab(0,0,25,17,-pitch*.24,unit);
+  if(mode===2&&p>.38)nullLine([[28+p*123,-2],[46+p*123,-2]],unit.colors[2],2.5);
+  if(mode===3)nullLine([[-36,27],[15,28],[54+c*51,12]],unit.colors[2],2);
+}
+
+function serviceNullRatchet(unit,mode,t,p,c,battle=false) {
+  const gait=(1+Math.sin(t*(mode===1?6:2)))/2;
+  const stretch=(mode===1?gait*23:gait*5)+c*(mode===3?27:8);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*45):mode===3?c*58:0,12);
+  nullSlab(0,-10,55+stretch,18,0,unit);
+  for(const side of [-1,1]){
+    const x=side*(25+stretch);
+    const y=25-(side===1?gait:1-gait)*(mode===1?20:7);
+    nullLine([[side*14,-9],[x,y-16],[x+12,y]],unit.colors[0],4);
+    nullSlab(x+11,y,19,11,side*(gait-.5)*.8,unit);
+    if(mode===4&&p>.37)nullLine([[x+12,y],[96+p*63,y-26],[118+p*61,y+2]],unit.colors[2],3);
+  }
+  if(mode===2&&p>.37)nullLine([[37+p*127,-10],[53+p*127,-10]],unit.colors[2],2.6);
+  if(mode===3)nullLine([[28+stretch,15],[71+c*35,22]],unit.colors[2],4);
+}
+
+function serviceNullPrune(unit,mode,t,p,c,battle=false) {
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*42):0,7);
+  const spin=t*(mode===1?3.9:.56);
+  nullBracket(0,0,13,12,unit);
+  for(let i=0;i<3;i++){
+    ctx.save();
+    ctx.rotate(spin+i*tau/3);
+    nullSlab(15,0,28,12,0,unit);
+    ctx.translate(28,0);
+    ctx.rotate(Math.sin(t*4-i)*.28+c*(mode===3?1.9:.48));
+    nullSlab(13,0,26,8,.08,unit);
+    ctx.restore();
+    if(mode===4&&p>.34+i*.095){
+      const x=79+p*98-i*17;
+      nullLine([[x,36],[x+14,0],[x+6,-43]],unit.colors[2],3);
+    }
+  }
+  if(mode===2&&p>.38)nullLine([[37+p*127,0],[53+p*127,-4]],unit.colors[2],2.5);
+  if(mode===3)nullBracket(92-c*33,0,15,25+c*13,unit);
+}
+
+function drawNullService(unit,mode,t){
+  ctx.save();
+  ctx.translate(233,154);
+  ctx.scale(1.55,1.55);
+  const p=t%2.3/2.3, c=mode>=2?Math.sin(p*Math.PI)**2:0;
+  const render={index:serviceNullIndex,patch:serviceNullPatch,shutter:serviceNullShutter,echo:serviceNullEcho,fork:serviceNullFork,fold:serviceNullFold,marker:serviceNullMarker,capstan:serviceNullCapstan,gimbal:serviceNullGimbal,ratchet:serviceNullRatchet,prune:serviceNullPrune};
+  render[unit.route](unit,mode,t,p,c);
+  ctx.restore();
+}
+
+'use strict';
+
+const nullCommand = [
+  {id:'null-router', name:'ルーター・ノッチ', rank:'中ボス', mobility:'中継板・縦横スライド',
+   origin:'複数の認証経路を束ねる中継局。道が途切れると中継板を一枚ずつ抜き、縦横を入れ替えて迂回路を敷く。',
+   colors:['#afc6e7','#394c66','#ffdfa0'], command:'router', weapons:['分岐順射','経路折畳み','全線迂回照射']},
+  {id:'null-checksum', name:'チェックサム・スティルト', rank:'中ボス', mobility:'三脚・区画跳躍',
+   origin:'旧中央の照合試験に使われた歩行端末。三つの脚先がそれぞれ有効な床を探し、試験に通った点へ順に移る。',
+   colors:['#b9d7b8','#3b594e','#facba9'], command:'stilt', weapons:['照合脚端射','空欄飛越','三点更新撃']},
+  {id:'null-cipher', name:'サイファー・フロート', rank:'中ボス', mobility:'分割枠・軸交換',
+   origin:'暗号区画の旧型案内機。二つの枠の中心軸を組み替え、片方が進む間ももう片方が区画の向きを記録する。',
+   colors:['#d5b4e5','#594675','#c9fff4'], command:'cipher', weapons:['中軸双射','交換回避','交差鍵断ち']},
+  {id:'null-rootvault', name:'ルート・ヴォールト', rank:'大ボス', mobility:'多層遮断枠・段階転位',
+   origin:'居住環の認証原本を保管した移動隔離庫。原本の周囲に六つの遮断枠を再配置し、必要な通路だけを独立させる。',
+   colors:['#b4b4cd','#403c55','#f8d989'], command:'vault', weapons:['枠別順送','鍵室移送','六枠・全経路切断']},
+  {id:'null-switchframe',name:'スイッチフレーム',rank:'中ボス',mobility:'関節枠・交互開閉',
+   origin:'障害が起きた通路の代替口を作る保守端末。左右の枠を交互に開き、片側を閉じている間にもう片側を前へ送る。',
+   colors:['#a9c7c6','#405958','#ffe1a0'],command:'switchframe',weapons:['開口端射','片枠防壁','交互開口射']},
+  {id:'null-keychain',name:'キー・カスケード',rank:'大ボス',mobility:'五連認証枠・順次転位',
+   origin:'旧中央の照合鍵を離れた五区画で保管する移動庫。一枠ずつ移送し、残る四枠が経路を保持する。',
+   colors:['#c4b7db','#4b415e','#f9d29c'],command:'keychain',weapons:['鍵枠順射','接続点退避','五枠・連鎖切断']},
+  {id:'null-parity',name:'パリティ・シーソー',rank:'中ボス',mobility:'反転梁・交互接地',
+   origin:'崩れた記録路で断片を照合する機体。中央軸を支えに片側ずつ着地し、反対側の探針を障害物の向こうへ送る。',
+   colors:['#dda4a8','#493951','#c9f3ba'],command:'parity',weapons:['端点照射','先端跳び込み','反転鋏']},
+  {id:'null-quarantine',name:'クォランティン・ドーム',rank:'大ボス',mobility:'可動隔離半殻・間欠転位',
+   origin:'通信網に残る汚染記録を閉じ込める移動隔離庫。庫内を外へさらさないよう、半殻を交互に回して接続口だけを移す。',
+   colors:['#9aa8dd','#2d304b','#f7ae75'],command:'quarantine',weapons:['弁口順射','半殻遮蔽','隔離区画・閉環照射']},
+];
+
+function nullCommandRouter(unit,mode,t,p,c,battle=false) {
+  const sway=Math.sin(t*(mode===1?4.7:2));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*49):0,sway*5);
+  nullSlab(-20,0,43,34,.03,unit);
+  for(let i=0;i<4;i++) {
+    const y=(i-1.5)*20;
+    const x=18+sway*(i%2?1:-1)*(mode===1?23:7) + (mode===3?c*i*9:0);
+    const angle=mode===3?c*Math.PI*.46*(i%2?1:-1):c*.13;
+    nullSlab(x,y,50,11,angle,unit);
+    if(mode===2&&p>.34+i*.08)nullLine([[x+25,y],[84+p*130-i*12,y]],unit.colors[2],2.4);
+    if(mode===3)nullLine([[x,y],[x+c*22,y+c*14],[73+c*12,y]],unit.colors[0],1.8);
+    if(mode===4&&p>.36){
+      const turn=83+i*13;
+      nullLine([[x+25,y],[turn,y],[turn,y*.43],[148+p*58,y*.43]],unit.colors[2],2.8);
+    }
+  }
+}
+
+function nullCommandStilt(unit,mode,t,p,c,battle=false) {
+  const phase=t*(mode===1?5:1.8);
+  const x=mode===1?(Math.floor(t*2.6)%3-1)*(battle?7:37):mode===3?Math.floor(p*3)*28:0;
+  ctx.translate(x,Math.sin(phase)*4-(mode===3?c*26:0));
+  nullSlab(-12,-15,57,25,0,unit);
+  for(const [i,hip] of [-38,0,36].entries()) {
+    const step=Math.sin(phase+i*tau/3);
+    const foot=[hip+step*(mode===1?19:6),44-Math.max(0,step)*(mode===1?19:5)];
+    nullLine([[hip*.4,-12],[hip+step*9,17],foot],unit.colors[0],4);
+    nullSlab(...foot,18,8,step*.2,unit);
+    if(mode===2&&p>.39)nullLine([[foot[0]+9,foot[1]],[62+p*133,foot[1]]],unit.colors[2],2.1);
+    if(mode===4&&p>.36)nullBracket(91+i*35,foot[1]-c*18,14+c*5,13+c*10,unit);
+  }
+  if(mode===3)nullBracket(-x,-2,33,31,unit,.6);
+}
+
+function nullCommandCipher(unit,mode,t,p,c,battle=false) {
+  const roll=t*(mode===1?3.5:1.8);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*42):mode===3?-c*49:0,Math.sin(t*2)*6);
+  const centers=[[-29-c*26,-21],[30+c*25,21]];
+  for(const [i,[x,y]] of centers.entries()){
+    const side=i?1:-1;
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.rotate(side*(roll+c*(mode===3?2.2:.5)));
+    nullBracket(0,0,25,19,unit);
+    nullSlab(0,0,27,12,side*.15,unit);
+    ctx.restore();
+    if(mode===2&&p>.37)nullLine([[x+23,y],[81+p*127,y]],unit.colors[2],2.6);
+    if(mode===3)nullLine([[x,y],[0,-y],[77+c*22,y*.39]],unit.colors[0],2.4);
+    if(mode===4&&p>.35)nullLine([[x,y],[112,-y],[156+p*58,0]],unit.colors[2],3.2);
+  }
+}
+
+function nullCommandVault(unit,mode,t,p,c,battle=false) {
+  const pulse=Math.sin(t*(mode===1?3.7:1.8));
+  const hop=mode===1?(Math.floor(t*2.5)%4-1.5)*(battle?8:23):0;
+  ctx.translate(hop,pulse*6);
+  nullSlab(-11,0,68,30,0,unit);
+  for(let i=0;i<6;i++){
+    const row=i<3?-1:1;
+    const x=(i%3-1)*(36+c*11)+(mode===3?c*row*32:0);
+    const y=row*(34+c*21)+Math.sin(t*2+i)*4;
+    nullSlab(x,y,30,15,row*c*.32,unit);
+    nullBracket(x,y,19,13,unit,.75);
+    if(mode===2&&p>.35+i*.045)nullLine([[x+15,y],[80+p*123-i*13,y]],unit.colors[2],2.4);
+    if(mode===3)nullLine([[x,y],[89+i*9,row*28],[95+i*10,row*39]],unit.colors[0],1.9);
+    if(mode===4&&p>.37) {
+      const cut=147+(p-.37)*105+i*5;
+      nullLine([[x,y],[96+i*6,y*.8],[cut,row*21]],unit.colors[2],2.5);
+      nullBracket(cut,row*21,11,16+c*9,unit);
+    }
+  }
+}
+
+function nullCommandSwitchframe(unit,mode,t,p,c,battle=false) {
+  const cycle=t*(mode===1?4.2:2.1);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*44):0,Math.sin(cycle)*4);
+  nullSlab(-18,0,53,27,.08,unit);
+  for(const side of [-1,1]){
+    const turn=Math.sin(cycle+side*Math.PI*.5);
+    const x=19+turn*(mode===1?21:7)+c*21;
+    const y=side*(28+c*(mode===3?-13:8));
+    nullLine([[-11,side*7],[x-18,y], [x,y]],unit.colors[0],4);
+    nullSlab(x,y,39,12,side*(turn*.37+c*.39),unit);
+    nullBracket(x,y,22,13,unit);
+    if(mode===2&&p>.41+side*.05)nullLine([[x+14,y],[81+p*123,y]],unit.colors[2],2.6);
+    if(mode===4&&p>.35)nullLine([[x,y],[98+c*18,y*.42],[144+p*54,-y*.6]],unit.colors[2],3.1);
+  }
+  if(mode===3)nullSlab(69,0,12,26+c*39,.09,unit);
+}
+
+function nullCommandKeychain(unit,mode,t,p,c,battle=false) {
+  const pulse=t*(mode===1?3.8:1.7);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*37):mode===3?-c*47:0,Math.sin(pulse)*6);
+  const active=Math.floor(pulse)%5;
+  const knots=[];
+  for(let i=0;i<5;i++){
+    const side=i%2?1:-1;
+    const hop=mode===1&&i===active?23:0;
+    const x=i*27-55+hop+c*(mode===3?side*21:i*7);
+    const y=side*(29+c*12)+Math.sin(pulse+i)*6;
+    nullSlab(x,y,29,15,side*c*.35,unit);
+    nullBracket(x,y,18,13,unit);
+    knots.push([x,y]);
+    if(mode===2&&p>.35+i*.048)nullLine([[x+14,y],[85+p*127-i*12,y]],unit.colors[2],2.5);
+    if(mode===4&&p>.35+i*.05)nullLine([[x,y],[107+i*7,side*31],[147+p*64,0]],unit.colors[2],3);
+  }
+  nullLine(knots,unit.colors[0],2);
+  if(mode===3)nullBracket(79+c*42,0,20,34,unit);
+}
+
+function nullCommandParity(unit,mode,t,p,c,battle=false) {
+  const swing=Math.sin(t*(mode===1?6:2))*(mode===1?.53:.16);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*43):mode===3?c*56:0,8);
+  nullSlab(0,29,25,39,.1,unit);
+  nullBracket(0,0,15,13,unit);
+  for(const side of [-1,1]){
+    ctx.save();
+    ctx.rotate(swing+side*c*(mode===4?.68:-.24));
+    nullSlab(side*28,0,56,11,0,unit);
+    ctx.translate(side*57,0);
+    ctx.rotate(side*(swing*.8+c*.76));
+    nullSlab(0,11,13,29,0,unit);
+    if(mode===2&&p>.4)nullLine([[5,12],[66+p*38,12]],unit.colors[2],2.5);
+    if(mode===3)nullBracket(0,29,10,9,unit);
+    ctx.restore();
+  }
+  if(mode===4&&p>.42){
+    for(const side of [-1,1])nullLine([[54,side*32],[110+p*70,side*(1-p)*38],[125+p*70,0]],unit.colors[2],3);
+  }
+}
+
+function nullCommandQuarantine(unit,mode,t,p,c,battle=false) {
+  const transit=mode===1?(Math.floor(t*2.8)%4-1.5)*(battle?8:26):0;
+  ctx.translate(transit,Math.sin(t*2)*5);
+  nullBracket(0,0,21,24,unit);
+  for(const side of [-1,1]){
+    ctx.save();
+    ctx.translate(side*(21+c*(mode===3?-16:14)),0);
+    ctx.rotate(side*(Math.sin(t*(mode===1?4.7:1.7)+side)*.45+c*.64));
+    for(let i=-1;i<=1;i++){
+      const x=side*(36-Math.abs(i)*13), y=i*(28+c*10);
+      nullSlab(x,y,34,13,side*i*.8,unit);
+      if(mode===2&&p>.48+i*.08)nullLine([[x,y],[x+64+p*44,y]],unit.colors[2],2.2);
+    }
+    ctx.restore();
+  }
+  if(mode===3)nullBracket(40+c*32,0,21,41,unit);
+  if(mode===4&&p>.39){
+    for(const side of [-1,1])nullLine([[15,side*31],[91,side*47],[145+p*55,side*28],[159+p*55,0]],unit.colors[2],3.1);
+    nullBracket(159+p*55,0,12,13,unit);
+  }
+}
+
+function drawNullCommand(unit,mode,t) {
+  ctx.save();
+  ctx.translate(233,154);
+  ctx.scale(1.55,1.55);
+  const p=t%2.3/2.3, c=mode>=2?Math.sin(p*Math.PI)**2:0;
+  const render={router:nullCommandRouter,stilt:nullCommandStilt,cipher:nullCommandCipher,vault:nullCommandVault,switchframe:nullCommandSwitchframe,keychain:nullCommandKeychain,parity:nullCommandParity,quarantine:nullCommandQuarantine};
+  render[unit.command](unit,mode,t,p,c);
+  ctx.restore();
+}
+
+// This file is embedded with the shared Wildlife Lab renderers in a closure.
+const unitsById=new Map([...wildlife,...wildlifeRange,...wildlifeCommand,...swarm,...nullMachines,...nullService,...nullCommand].map(unit=>[unit.id,unit]));
+function drawSwarmBattle(unit,mode,t,phase,_pose,_battle,attack,showEffects) {
+  drawSwarm(unit,mode,t,phase,attack,showEffects);
+}
+
+const campaignRigs=new Map([
+  ['wildlife-00',['wildlife-ridge-mantis',rangeMantis]],
+  ['wildlife-02',['wildlife-scree',rangeScree]],
+  ['wildlife-03',['wildlife-tidecup',rangeTidecup]],
+  ['wildlife-04',['wildlife-flintback',flintback]],
+  ['wildlife-05',['wildlife-mudhorn',rangeMud]],
+  ['wildlife-06',['wildlife-shingle',rangeShingle]],
+  ['wildlife-07',['wildlife-reed',rangeReed]],
+  ['wildlife-08',['wildlife-cragcrab',wildBossCrab]],
+  ['wildlife-10',['wildlife-salt-hare',rangeSaltHare]],
+  ['wildlife-15',['wildlife-thermal-kite',rangeKite,12]],
+  ['wildlife-16',['wildlife-bladder-ray',rangeRay,13]],
+  ['wildlife-25',['wildlife-longjaw',wildBossDragon]],
+  ['wildlife-31',['wildlife-gorge-colony',wildBossColony]],
+  ['wildlife-48',['wildlife-cloudmanta',wildBossCloudmanta,16]],
+  ['wildlife-40',['wildlife-sail-polyp',rangePolyp,18]],
+  ['enemy-swarm-00',['swarm-meridian',drawSwarmBattle,9]],
+  ['enemy-swarm-01',['swarm-stitch',drawSwarmBattle,8]],
+  ['enemy-swarm-02',['swarm-spool',drawSwarmBattle]],
+  ['enemy-swarm-03',['swarm-delta',drawSwarmBattle]],
+  ['enemy-swarm-04',['swarm-portcullis',drawSwarmBattle,6]],
+  ['enemy-swarm-05',['swarm-skiff',drawSwarmBattle,8]],
+  ['enemy-swarm-06',['swarm-chevron',drawSwarmBattle,10]],
+  ['enemy-swarm-07',['swarm-latch',drawSwarmBattle]],
+  ['enemy-swarm-08',['swarm-caisson',drawSwarmBattle]],
+  ['enemy-swarm-09',['swarm-bellows',drawSwarmBattle]],
+  ['enemy-swarm-10',['swarm-shuttle',drawSwarmBattle,8]],
+  ['enemy-swarm-11',['swarm-sieve',drawSwarmBattle,7]],
+  ['enemy-swarm-12',['swarm-crib',drawSwarmBattle]],
+  ['enemy-swarm-13',['swarm-stepwell',drawSwarmBattle]],
+  ['enemy-swarm-14',['swarm-bastion',drawSwarmBattle]],
+  ['enemy-swarm-15',['swarm-kestrel',drawSwarmBattle,9]],
+  ['enemy-swarm-16',['swarm-raft',drawSwarmBattle]],
+  ['enemy-swarm-18',['swarm-roller-bridge',drawSwarmBattle]],
+  ['enemy-swarm-20',['swarm-lantern',drawSwarmBattle,6]],
+  ['enemy-swarm-21',['swarm-palisade',drawSwarmBattle]],
+  ['enemy-swarm-22',['swarm-asterism',drawSwarmBattle,12]],
+  ['enemy-swarm-24',['swarm-loom',drawSwarmBattle,9]],
+  ['enemy-swarm-25',['swarm-plumb',drawSwarmBattle,11]],
+  ['enemy-swarm-29',['swarm-weir',drawSwarmBattle,13]],
+  ['enemy-swarm-17',['swarm-caliper',drawSwarmBattle,0]],
+  ['enemy-swarm-19',['swarm-ferry',drawSwarmBattle,8]],
+  ['enemy-swarm-23',['swarm-trebuchet',drawSwarmBattle,0]],
+  ['enemy-swarm-26',['swarm-honeycomb',drawSwarmBattle,7]],
+  ['enemy-swarm-27',['swarm-outrigger',drawSwarmBattle,10]],
+  ['enemy-swarm-28',['swarm-tumbler',drawSwarmBattle,5]],
+  ['enemy-null-00',['null-address',nullAddress,10]],
+  ['enemy-null-01',['null-indexer',serviceNullIndex,8]],
+  ['enemy-null-02',['null-switchframe',nullCommandSwitchframe,4]],
+  ['enemy-null-03',['null-shutter',serviceNullShutter,0]],
+  ['enemy-null-04',['null-patch',serviceNullPatch,4]],
+  ['enemy-null-05',['null-cipher',nullCommandCipher,9]],
+  ['enemy-null-06',['null-echo',serviceNullEcho,9]],
+  ['enemy-null-07',['null-cursor',serviceNullFork,0]],
+  ['enemy-null-08',['null-parity',nullCommandParity,0]],
+  ['enemy-null-09',['null-router',nullCommandRouter,4]],
+  ['enemy-null-10',['null-gimbal',serviceNullGimbal,9]],
+  ['enemy-null-12',['null-prune',serviceNullPrune,0]],
+  ['enemy-null-11',['null-keychain',nullCommandKeychain,9]],
+  ['enemy-null-13',['null-ratchet',serviceNullRatchet,0]],
+  ['enemy-null-14',['null-fold',serviceNullFold,2]],
+  ['enemy-null-15',['null-rootvault',nullCommandVault,11]],
+  ['enemy-null-16',['null-quarantine',nullCommandQuarantine,9]],
+  ['enemy-null-17',['null-waymark',serviceNullMarker,5]],
+  ['enemy-null-18',['null-checksum',nullCommandStilt,0]],
+  ['enemy-null-19',['null-capstan',serviceNullCapstan,0]],
+  ['enemy-null-20',['null-offset',nullOffset,8]],
+  ['enemy-null-21',['null-sluice',nullSluice,6]],
+].map(([key,[id,draw,altitude=0]])=>[key,{unit:unitsById.get(id),draw,altitude}]));
+
+function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX) {
+  const rig=campaignRigs.get(unit.key);
+  if(!rig?.unit)return false;
+  const state=fighter.state;
+  const mode=state===1?1:state===2?fighter.attack===4?3:fighter.attack>=5?4:2:0;
+  const pose=mode>=2?Math.sin(phase*Math.PI)**2:0;
+  const size=.36*scale;
+  const y=ground-20*scale-rig.altitude*(state===4?1-phase:1);
+  ctx=context;
+  ctx.save();
+  try {
+    ctx.translate(x,y+(state===4?phase*14:0));
+    ctx.scale(fighter.side?-size:size,size);
+    if(state===3)ctx.rotate(-Math.sin(phase*Math.PI)*.2);
+    if(state===4){
+      ctx.rotate(phase*1.12);
+      ctx.globalAlpha*=1-phase;
+    }
+    // The shared simulation owns movement across the battlefield.
+    rig.draw(rig.unit,mode,time/1000,phase,pose,true,fighter.attack,Number.isFinite(targetX));
+  } finally {
+    ctx.restore();
+    ctx=null;
+  }
+  if(mode===2&&fighter.attack===0&&rig.altitude&&Number.isFinite(targetX)&&phase>.36&&phase<.7){
+    const reach=Math.min(Math.abs(targetX-x),220);
+    const direction=fighter.side?-1:1;
+    const wave=(phase-.36)/.34;
+    for(let i=0;i<3;i++){
+      const progress=wave-i*.14;
+      if(progress<=0)continue;
+      const center=x+reach*progress*direction;
+      R.ring(context,center,y+(ground-23-y)*progress,2+i*2,rig.unit.colors[2],1.5);
+    }
+  }
+  return true;
+}
+drawFactionRig.has=key=>Boolean(campaignRigs.get(key)?.unit);
+return drawFactionRig;
+
+})();
 'use strict';
 /* Presentation, input and audio of the browser game.  Every rule of the battle lives in the
    shared C++ kernel (core.wasm); this file only reads its state and draws it. */
@@ -924,8 +2613,9 @@ function draw(time,blend){const c=$('arena'),g=c.getContext('2d'),W=view.w,live=
  drawBase(g,'enemy',WORLD-camera,metrics[15],metrics[16],t,fx-hurtAt[1]<260?'hit':'idle',fx-hurtAt[1]<260?(fx-hurtAt[1])/260:0,over&&metrics[6]?ruin:0);
  if(metrics[11]){const q=(fx/900)%1,cx=118-camera,cy=GROUND-34;g.strokeStyle='#80e1ee';g.lineWidth=2;g.globalAlpha=.85;g.beginPath();g.ellipse(cx,cy,34,52,0,-Math.PI/2,Math.PI/2);g.stroke();g.lineWidth=1;g.globalAlpha=.35;for(let i=1;i<4;i++){g.beginPath();g.ellipse(cx,cy,34-i*8,52,0,-Math.PI/2,Math.PI/2);g.stroke()}g.globalAlpha=1-q;g.beginPath();g.ellipse(cx,cy,34+q*8,52+q*8,0,-Math.PI/2,Math.PI/2);g.stroke();g.globalAlpha=1}
  const tech=metrics[25]?['prism','orbit','verdant'][metrics[24]]:'native';
+  // 物語の配置（Codex の roster・作戦ごとの人物と大ボス）を先に、無ければ勢力の関節つきの機体（faction-rigs）、Arc Index、共通の芯の順
  for(let pass=0;pass<2;pass++)for(const u of fighters){if(!u.used||(u.state===4)!==(pass===0))continue;const x=u.px+(u.x-u.px)*(live?blend:1)-camera;if(x<-90||x>W+90)continue;if(u.index===500){drawCharon(g,u,x);continue;}const unit=DATA.units[u.index],clip=unit.rig.clips[u.state]||DEFEAT_CLIP,ms=u.animMs+(live?blend*TICK:0),phase=Math.min(.9999,(clip.loop?(ms*clip.fps/1000)%clip.count:Math.min(clip.count-.001,ms*clip.fps/1000))/clip.count),type=ATTACKS[u.attack]||unit.primary,scale=u.boss?1.25:1,codex=codexLook(u);
-  if(codex)drawCodexUnit(g,u,x,codex,unit,fx,phase,type);else{R.setTechnology(u.side?'native':tech);R.setEquipment(u.weaponLevel,Math.max(u.armor,!u.side&&metrics[25]?1:0),u.frame);if(!drawArcIndex(g,unit,u,x,phase,scale,fx))R.drawCore(g,unit,x+(u.side?24:-24)*scale,GROUND-44*scale,scale,phase*DATA.attacks[type].duration,STATE[u.state]||'idle',type,u.weaponLevel,Math.abs(u.target-(x+camera))/scale,phase);}
+  if(codex)drawCodexUnit(g,u,x,codex,unit,fx,phase,type);else{R.setTechnology(u.side?'native':tech);R.setEquipment(u.weaponLevel,Math.max(u.armor,!u.side&&metrics[25]?1:0),u.frame);if(!drawFactionRig(g,unit,u,x,GROUND,phase,scale,fx,u.target-camera)&&!drawArcIndex(g,unit,u,x,phase,scale,fx))R.drawCore(g,unit,x+(u.side?24:-24)*scale,GROUND-44*scale,scale,phase*DATA.attacks[type].duration,STATE[u.state]||'idle',type,u.weaponLevel,Math.abs(u.target-(x+camera))/scale,phase);}
   if(u.state!==4){const top=codex?codexTop(u,codex,unit):GROUND-50*scale-R.jointAltitude(unit);if(u.boss){R.rect(g,x-24,top-8,48,4,'#1a0f12');R.rect(g,x-23,top-7,46*u.hp/u.maxHp,2,'#ffe3a0');g.fillStyle='#de6a5a';g.font='7px monospace';const label=codex?codex.label:'BOSS';g.fillText(label,x-g.measureText(label).width/2,top-10)}else if(u.hp<u.maxHp){R.rect(g,x-8,top,16,2,'#10161c');R.rect(g,x-8,top,16*u.hp/u.maxHp,2,u.side?'#de6a5a':'#7fd3dc')}
    if(u.flash>40){g.globalAlpha=.8;R.star(g,x+(u.side?4:-4),GROUND-20,4,'#fff');g.globalAlpha=1}}}
  const v=data(),address=core.projectileAddress();for(let i=0;i<24;i++){const q=address+i*24,s=shots[i];if(!v.getUint32(q,true)){s.total=0;continue}const remaining=v.getUint32(q+12,true),targetX=v.getFloat32(q+8,true);if(!s.total||remaining>s.total){s.total=remaining;s.x0=v.getFloat32(q+4,true)}

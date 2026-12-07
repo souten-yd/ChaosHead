@@ -13,3 +13,50 @@ Save data is stored locally as the shared CRC-protected save structure. Invalid/
 - 初登場の勢力（kStages から決まる）・連勝（保存しない）・勝った戦いの評価 S/A/B・初回突破・改造できるか・戦闘中の合図（BossSoon / Danger / Finish、閾値は Play.h の定数）を C++ で判定する。ブラウザは `core.play*` の口から読み、CoreS3 は同じヘッダを直接使う。
 - 格納庫では戦場パネルを隠し、出撃で出す。スマホ（CSS 幅 < 600px）は戦場の基準を約 400 ワールド px にして機体を大きく見せる。
 - OS の「視差効果を減らす」（prefers-reduced-motion）では揺れ・閃光・警報の点滅を弱める。
+
+The browser battle renderer uses the Faction Mechanics Lab's ridge mantis rig
+for the existing `wildlife-00` catalog entry (including the stage 2 boss).
+The shared combat kernel supplies position, facing and animation state.
+The battle renderer draws the mantis's melee pose without the lab's sample
+projectile. This entry retains its catalog ID, combat stats and stage placement.
+CoreS3 continues to use its current sprite assets for this entry.
+
+Stage 2 also uses the rock gecko (`wildlife-02`), mudhorn (`wildlife-05`),
+shingle woodlouse (`wildlife-06`) and salt hare (`wildlife-10`) rigs. Their
+attack poses use claw reach, a horn thrust, a shell roll and a leaping kick.
+
+All stage 2 enemy types now use these rigs, including the tidecup leech
+(`wildlife-03`), flintback (`wildlife-04`) and reed flying fish
+(`wildlife-07`).
+
+The heat kite (`wildlife-15`), sulfur ray (`wildlife-16`) and volcanic
+sail polyp (`wildlife-40`) use airborne poses in later battles. The kite
+and ray's pressure waves follow the battle engine's selected target.
+
+The crag crab (`wildlife-08`), ground-tremor dragon (`wildlife-25`),
+gorge colony (`wildlife-31`) and cloud manta (`wildlife-48`) also use lab
+rigs during their campaign encounters, including their appearances as bosses.
+
+Stage 6 uses articulated Swarm formations for all eight enemy entries. The
+boss Meridian flies as two independent rings. Contact attacks compress or
+advance the formation, while beam types track the kernel's target.
+
+Swarm rig coverage also includes every enemy and boss in stages 13, 20, 27
+and 34. The new mappings include a two-block walking caisson, alternating
+rows of the Bastion Relay and the Helical Loom's counter-rotating columns.
+
+The browser also covers all enemy entries in Swarm stages 41 and 48.
+Stage 48's Asterism Fleet flies as three independent squads. The Tidal Weir
+uses four gates when encountered as the boss in stages 83, 90 and 97.
+
+All 30 existing Swarm catalog entries now have distinct articulated browser
+rigs. The browser test reads every Swarm stage's enemy list and boss from
+the shared stage definitions and checks their battle poses.
+
+Stages 7 and 14 also use articulated Null units for every enemy and boss.
+Address Zero moves its isolation layers independently. Switchframe opens
+alternate sides, and the remaining units use individual plates, forks or
+rotating housings.
+
+Null rig coverage extends through stages 21, 28, 35 and 42, including the
+Parity Seesaw, Key Cascade, Root Vault and Quarantine Dome boss assignments.
