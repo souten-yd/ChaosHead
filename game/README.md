@@ -189,3 +189,8 @@ Its orbital frame banks separately from the two thruster banks. The
 thrusters tilt to brake, then counter-rotate during the finisher pose.
 Both runtime renderers can now select a stage-specific regular enemy
 variant independently of the boss variant.
+
+The enemy Manta Scout in stage 50 uses `enemy-66` and the same painted
+rig as the allied scout. The enemy bakes face left and use the stock
+special-attack braking pose. The allied slot retains its machinegun.
+All three story placements in the stage now have illustrated rigs.
