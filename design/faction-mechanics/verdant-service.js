@@ -19,6 +19,15 @@ const verdantService=[
   {id:'verdant-spore',name:'スポア・リフター',rank:'機体',mobility:'散布傘・上昇気流',
    origin:'尾根の風を利用する散布機。傘を絞って降り、上昇気流を拾ったら六枚の葉を開いて浮き直す。',
    colors:['#cfacd4','#543f58','#d9fbad'], nursery:'spore',weapons:['傘下短射','急降下絞り','六葉胞子雨']},
+  {id:'verdant-rhizome',name:'ライゾーム・リレー',rank:'機体',mobility:'根節送り・地表匍匐',
+   origin:'棚田の水路をつなぐ施工機。後端を固定したまま根節を前へ送り、先から荷重を受け直す。',
+   colors:['#b9d392','#455a49','#f5d4a0'],nursery:'rhizome',weapons:['節端弾','伸根牽引','四節連突']},
+  {id:'verdant-lily',name:'リリー・ポンツーン',rank:'機体',mobility:'浮葉三枚・水面旋回',
+   origin:'増水した苗床を見回る浮体。三枚の葉を水面に広げ、一枚だけ立てて向きを変える。',
+   colors:['#a1cbbf','#365454','#fbe3ad'],nursery:'lily',weapons:['浮葉短射','立葉水盾','三葉水散し']},
+  {id:'verdant-awn',name:'オーン・スプリンガー',rank:'機体',mobility:'弾性芒・反動跳躍',
+   origin:'固い地面へ播種する整地機。ねじれた芒を押し縮め、戻る力で車体を前へ送る。',
+   colors:['#d6ac80','#584a4f','#edffad'],nursery:'awn',weapons:['芒先突き','反発跳越','交互芒連打']},
 ];
 
 function serviceTendril(unit,mode,t,p,c) {
@@ -111,12 +120,56 @@ function serviceSpore(unit,mode,t,p,c) {
   if(mode===4&&p>.32)for(let i=0;i<7;i++)verdantLeaf(39+(p-.32)*(108+i*17),-22+i*11+(p-.32)**2*46,12,6,p*5+i,unit);
 }
 
+function serviceRhizome(unit,mode,t,p,c) {
+  const pace=t*(mode===1?5.8:2.1);
+  ctx.translate(mode===1?Math.sin(t*2)*39:0,Math.sin(pace)*4);
+  let previous=[-70,29];
+  for(let i=0;i<4;i++){
+    const stride=Math.sin(pace-i*.97)*(mode===1?14:5);
+    const end=[-57+i*(27+c*10)+stride,14+Math.cos(pace-i)*8];
+    verdantStem(previous,[end[0]-14,38],end,unit,6);
+    verdantLeaf(...end,27,12,-.22+stride*.018,unit);
+    previous=end;
+    if(mode===4&&p>.35+i*.065)verdantLeaf(59+p*141-i*13,i*10,13,6,.12,unit);
+  }
+  if(mode===2&&p>.37)verdantLeaf(55+p*143,4,14,5,-.1,unit);
+  if(mode===3)verdantStem(previous,[111,33],[169-c*61,19],unit,4);
+}
+
+function serviceLily(unit,mode,t,p,c) {
+  const bob=Math.sin(t*(mode===1?4.3:2));
+  ctx.translate(mode===1?Math.sin(t*2)*49:0,bob*8);
+  for(let i=0;i<3;i++){
+    const tilt=(i-1)*.54+bob*.17-(mode===3&&i===2?c*1.32:0);
+    const start=[-28+i*9,(i-1)*14];
+    verdantLeaf(...start,66+c*9,20,tilt,unit);
+    if(mode===4&&p>.35)verdantStem([19,start[1]],[83+i*9,start[1]*2],[142+p*65,(i-1)*36],unit,3);
+  }
+  if(mode===2&&p>.38)verdantLeaf(56+p*132,6,14,6,.07,unit);
+  if(mode===3)verdantLeaf(62,19,26+c*22,18,-1.49,unit);
+}
+
+function serviceAwn(unit,mode,t,p,c) {
+  const bounce=mode===1?Math.max(0,Math.sin(t*5.6)):mode===3?c:0;
+  ctx.translate(mode===1?Math.sin(t*2)*45:mode===3?c*59:0,-bounce*42+Math.sin(t*2)*3);
+  verdantLeaf(-39,0,79,20,-.13,unit);
+  for(const side of [-1,1]){
+    const base=[side*22,10];
+    const tip=[side*(34+c*14),49-bounce*17];
+    verdantStem(base,[side*8,35],tip,unit,5);
+    verdantLeaf(...tip,18,7,side*.32,unit);
+    if(mode===4&&p>.35)verdantStem(tip,[102,side*29],[142+p*61,side*12],unit,3.8);
+  }
+  if(mode===2&&p>.36)verdantLeaf(48+p*136,4,16,6,-.16,unit);
+  if(mode===3)verdantStem([-39,37],[-60,64],[-79,61],unit,2.8);
+}
+
 function drawVerdantService(unit,mode,t) {
   ctx.save();
   ctx.translate(233,154);
   ctx.scale(1.55,1.55);
   const p=t%2.3/2.3, c=mode>=2?Math.sin(p*Math.PI)**2:0;
-  const render={tendril:serviceTendril,bract:serviceBract,pod:servicePod,cistern:serviceCistern,pruner:servicePruner,spore:serviceSpore};
+  const render={tendril:serviceTendril,bract:serviceBract,pod:servicePod,cistern:serviceCistern,pruner:servicePruner,spore:serviceSpore,rhizome:serviceRhizome,lily:serviceLily,awn:serviceAwn};
   render[unit.nursery](unit,mode,t,p,c);
   ctx.restore();
 }
