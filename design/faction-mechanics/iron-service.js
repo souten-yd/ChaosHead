@@ -16,6 +16,15 @@ const ironService = [
   {id:'iron-punch',name:'パンチ・プレス',rank:'機体',mobility:'二脚・垂直プレス',
    origin:'外れた装甲板のかしめ直しを担当した携帯プレス。両脚で荷重を受け、落下する打撃頭を腕で案内する。',
    colors:['#c7b399','#4f4442','#f7db87'], works:'press',weapons:['押し頭打ち','落下締め','全行程プレス']},
+  {id:'iron-riveter',name:'リベット・ハンド',rank:'機体',mobility:'歩行台・交互打頭',
+   origin:'製缶所で継ぎ目をかしめる台車。二本の打頭を交互に引き、片脚を踏ん張らせて反動を受ける。',
+   colors:['#c9ae96','#594447','#ffe191'],works:'rivet',weapons:['単頭打ち','反動踏込み','双頭連打']},
+  {id:'iron-slag',name:'スラグ・スキップ',rank:'機体',mobility:'双輪・傾転容器',
+   origin:'炉床を空ける鉱滓運搬機。双輪の間で容器を傾け、進行方向と反対側へ荷を落とす。',
+   colors:['#bdbe9b','#474f46','#ffb977'],works:'slag',weapons:['容器端射','逆傾転退避','鉱滓一斉投下']},
+  {id:'iron-tension',name:'テンション・レール',rank:'機体',mobility:'片側履帯・張力アーム',
+   origin:'搬送ベルトを張り直す片履帯機。側面の支柱を固定し、二段の張力アームを引いて間隔を調整する。',
+   colors:['#a9c5cf','#3f525f','#f4d598'],works:'tension',weapons:['張力針','引戻し腕','二段締切り']},
 ];
 
 function serviceIronBlock(unit,x,y,w,h,angle=0) {
@@ -122,12 +131,62 @@ function ironPress(unit,mode,t,p,c) {
   if(mode===4&&p>.4)for(let i=0;i<4;i++)ironFlash(54+(p-.4)*169-i*13,46-i*8,22,5,unit);
 }
 
+function ironRiveter(unit,mode,t,p,c) {
+  const walk=Math.sin(t*(mode===1?5.9:2));
+  ctx.translate(mode===1?Math.sin(t*2)*43:mode===3?c*52:0,walk*3);
+  serviceIronBlock(unit,-21,0,72,31);
+  for(const side of [-1,1]) {
+    const x=side*31+side*walk*(mode===1?12:4);
+    ironPiston(side*19,12,x-side*19,32,unit);
+    serviceIronBlock(unit,x,45,24,8);
+    const stroke=mode===4?c*(18+8*Math.sin(p*29+side)):side>0?c*17:0;
+    const tip=ironPiston(14,side*18,39+stroke,side*3,unit);
+    serviceIronBlock(unit,...tip,12,17);
+    if(mode===4&&p>.36)ironFlash(tip[0]+(p-.36)*120,tip[1],20,5,unit);
+  }
+  if(mode===2&&p>.38)ironFlash(66+p*128,19,16,4,unit);
+  if(mode===3)ironFlash(-46-c*25,42,17,4,unit);
+}
+
+function ironSlag(unit,mode,t,p,c) {
+  const tilt=Math.sin(t*(mode===1?4.7:2.1));
+  ctx.translate(mode===1?Math.sin(t*2)*48:mode===3?-c*46:0,tilt*4);
+  for(const x of [-42,37])serviceIronCog(unit,x,29,14,t*(mode===1?5.6:1.6));
+  serviceIronBlock(unit,-4,11,109,16);
+  ctx.save();
+  ctx.translate(-1,-12);
+  ctx.rotate(tilt*.12+c*(mode===4?.7:mode===3?-.51:.2));
+  plate([[-39,-14],[39,-14],[33,13],[-25,16]],unit.colors[1],unit.colors[0]);
+  serviceIronBlock(unit,0,-12,52,6);
+  ctx.restore();
+  if(mode===2&&p>.38)ironFlash(49+p*145,-13,17,4,unit);
+  if(mode===3)ironFlash(-64-c*28,18,20,4,unit);
+  if(mode===4&&p>.34)for(let i=0;i<4;i++){
+    const travel=p-.34;
+    serviceIronBlock(unit,51+travel*(111+i*23),-23+i*11+travel*travel*72,13+i,10,p*4+i);
+  }
+}
+
+function ironTension(unit,mode,t,p,c) {
+  const sway=Math.sin(t*(mode===1?5:2));
+  ctx.translate(mode===1?Math.sin(t*2)*43:0,sway*4);
+  ironTrack(-17,26,84,t*(mode===1?44:6),unit);
+  serviceIronBlock(unit,-17,4,74,24);
+  ironPiston(-25,11,-18,27+c*9,unit);
+  const elbow=ironPiston(6,0,31+c*18,-27+sway*7,unit);
+  const end=ironPiston(...elbow,29+c*21,19,unit);
+  serviceIronCog(unit,...end,11,t*(mode>=2?5:2.1));
+  if(mode===2&&p>.37)ironFlash(end[0]+(p-.37)*156,end[1],18,4,unit);
+  if(mode===3)ironPiston(...end,106-c*52,30-end[1],unit);
+  if(mode===4&&p>.35)for(const y of [-13,13])ironFlash(end[0]+(p-.35)*120,end[1]+y,25,6,unit);
+}
+
 function drawIronService(unit,mode,t) {
   ctx.save();
   ctx.translate(233,154);
   ctx.scale(1.55,1.55);
   const p=t%2.3/2.3, c=mode>=2?Math.sin(p*Math.PI)**2:0;
-  const render={rack:ironRack,cutter:ironCutter,balance:ironBalance,maglev:ironMaglev,press:ironPress};
+  const render={rack:ironRack,cutter:ironCutter,balance:ironBalance,maglev:ironMaglev,press:ironPress,rivet:ironRiveter,slag:ironSlag,tension:ironTension};
   render[unit.works](unit,mode,t,p,c);
   ctx.restore();
 }
