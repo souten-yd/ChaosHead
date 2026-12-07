@@ -6,8 +6,9 @@ const tau = Math.PI * 2;
 let mode = 0;
 let started = 0;
 
-const units = [...orbit, ...abyss];
-for (const [label, faction] of [['オービット', orbit], ['アビス', abyss]]) {
+const factions = [['オービット', orbit], ['アビス', abyss], ['クリスタル', crystal]];
+const units = factions.flatMap(([, units]) => units);
+for (const [label, faction] of factions) {
   const group = document.createElement('optgroup');
   group.label = label;
   for (const unit of faction) group.append(new Option(`${unit.rank} · ${unit.name}`, unit.id));
@@ -123,6 +124,11 @@ function draw(now) {
   const motion = t * (mode === 1 ? 7 : 2);
   const charge = mode >= 2 ? Math.sin(phase * Math.PI) : 0;
   ctx.clearRect(0,0,640,320);
+  if (unit.form) {
+    drawCrystal(unit, mode, t);
+    requestAnimationFrame(draw);
+    return;
+  }
   if (unit.arms) {
     drawAbyss(ctx, unit, mode, t);
     requestAnimationFrame(draw);
