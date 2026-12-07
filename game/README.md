@@ -167,3 +167,8 @@ and releases into a forward surge.
 Dune Plow articulates the stage 86 story skin on `wildlife-48`. Its
 claws alternate while moving, then brace as the snout digs low. The
 finisher loads its forelimbs before the snout lifts in a forward shove.
+
+Dune Keel articulates the third stage 86 story skin on `wildlife-46`.
+The broad hind paddle pushes off as the front paddle folds. The
+finisher compresses the body before an upward surge with the keel
+tilted back.

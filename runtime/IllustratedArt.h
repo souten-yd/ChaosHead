@@ -12,6 +12,7 @@ inline constexpr FactionArt kIllustratedArt[]={
  {520,"/ChaosHead/story/variants/illustrated-wildlife-08.rgb",557834762u,43,64},
  {521,"/ChaosHead/story/variants/illustrated-wildlife-09.rgb",1705577838u,43,64},
  {552,"/ChaosHead/story/variants/illustrated-wildlife-40.rgb",32082058u,51,80},
+ {558,"/ChaosHead/story/variants/illustrated-wildlife-46.rgb",4095034229u,43,64},
  {559,"/ChaosHead/story/variants/illustrated-wildlife-47.rgb",2502825246u,43,64},
  {560,"/ChaosHead/story/variants/illustrated-wildlife-48.rgb",366523035u,43,64},
  {773,"/ChaosHead/story/variants/illustrated-ally-prism-05.rgb",1774110391u,51,80},

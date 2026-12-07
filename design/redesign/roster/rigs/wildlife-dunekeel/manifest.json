@@ -1,0 +1,94 @@
+{
+  "unit": "wildlife-dunekeel",
+  "source": "../../sprites/wildlife-dunekeel.png",
+  "sourceSha256": "ac3ec4c07804f916396c4ea930bf3635b0f8b3ee86060029389667ddd0b513af",
+  "drawOrder": [
+    "front_paddle",
+    "rear_paddle",
+    "chassis",
+    "head",
+    "keel"
+  ],
+  "parts": {
+    "front_paddle": {
+      "path": "front_paddle.png",
+      "origin": [
+        109,
+        94
+      ],
+      "pivot": [
+        24,
+        11
+      ],
+      "size": [
+        89,
+        56
+      ],
+      "sha256": "a3a26ec50dcb17bfc9a9c6333b1525b76b54192c714824e15b8b735af35bb5bc"
+    },
+    "rear_paddle": {
+      "path": "rear_paddle.png",
+      "origin": [
+        21,
+        69
+      ],
+      "pivot": [
+        58,
+        11
+      ],
+      "size": [
+        100,
+        86
+      ],
+      "sha256": "61fc3cf120fc01f2632fc61fc6b0b0d0e15dec47843babb2e7eab61671d12169"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        8,
+        43
+      ],
+      "pivot": [
+        120,
+        111
+      ],
+      "size": [
+        211,
+        104
+      ],
+      "sha256": "d3104aa294fb486610db0ff34d17e7ed03b42094eadcc49a72addd00ad46e204"
+    },
+    "head": {
+      "path": "head.png",
+      "origin": [
+        150,
+        57
+      ],
+      "pivot": [
+        17,
+        25
+      ],
+      "size": [
+        98,
+        58
+      ],
+      "sha256": "37119b1f6f6a6949526bb2ee0d3df59dbce7659d0acb7ef016b4945ce1243899"
+    },
+    "keel": {
+      "path": "keel.png",
+      "origin": [
+        8,
+        22
+      ],
+      "pivot": [
+        96,
+        35
+      ],
+      "size": [
+        192,
+        55
+      ],
+      "sha256": "ed59d10012be1a0fa1fe4f362ccf6c3a24958e4d36dab89ff7a912f091b10a66"
+    }
+  }
+}
