@@ -114,6 +114,21 @@
       "crc32": 32082058
     },
     {
+      "id": 773,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-ally-prism-05.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "c20e96a0ee6c22c2db6ac04d7bf5697d2bfd370953a515869b0d77c018139b90",
+      "crc32": 1774110391
+    },
+    {
       "id": 1024,
       "alternates": [
         4,

@@ -139,3 +139,8 @@ Tripillar articulates the stage 60 boss placement on `enemy-crystal-25`.
 It angles its three crystal columns in sequence during the finisher,
 with the rear legs bracing the final recoil. The regular beam uses a
 separate aiming pose.
+
+Fork Sentinel uses allied Prism slot `ally-prism-05`. The floating
+core rises separately from its plinth, while the forks rotate around
+their own pivots. Beam aiming, the special focus and the finisher
+discharge use separate poses.
