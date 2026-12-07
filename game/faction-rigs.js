@@ -1,5 +1,5 @@
 // This file is embedded with the shared Wildlife Lab renderers in a closure.
-const unitsById=new Map([...wildlife,...wildlifeRange,...wildlifeCommand,...swarm,...nullMachines,...nullService,...nullCommand,...nullFrontier,...iron,...ironService,...ironCommand,...ironForge,...crystal,...crystalService,...crystalCommand,...crystalFaults,...abyss,...abyssService,...abyssCommand].map(unit=>[unit.id,unit]));
+const unitsById=new Map([...wildlife,...wildlifeRange,...wildlifeCommand,...swarm,...nullMachines,...nullService,...nullCommand,...nullFrontier,...iron,...ironService,...ironCommand,...ironForge,...crystal,...crystalService,...crystalCommand,...crystalFaults,...abyss,...abyssService,...abyssCommand,...abyssHadal].map(unit=>[unit.id,unit]));
 function drawSwarmBattle(unit,mode,t,phase,_pose,_battle,attack,showEffects) {
   drawSwarm(unit,mode,t,phase,attack,showEffects);
 }
@@ -173,6 +173,17 @@ const campaignRigs=new Map([
   ['enemy-abyss-16',['abyss-lock',commandPressureLock,10]],
   ['enemy-abyss-18',['abyss-bathy',drawAbyssBattle,11]],
   ['enemy-abyss-21',['abyss-peristaltic',commandPeristaltic,10]],
+  ['enemy-abyss-17',['abyss-keel',abyssHadalPose,7]],
+  ['enemy-abyss-19',['abyss-blister',abyssHadalPose,0]],
+  ['enemy-abyss-20',['abyss-auger',abyssHadalPose,8]],
+  ['enemy-abyss-22',['abyss-tubeworm',abyssHadalPose,0]],
+  ['enemy-abyss-23',['abyss-ballast',abyssHadalPose,9]],
+  ['enemy-abyss-24',['abyss-clamshell',abyssHadalPose,4]],
+  ['enemy-abyss-25',['abyss-membranefan',abyssHadalPose,10]],
+  ['enemy-abyss-26',['abyss-ventricle',abyssHadalPose,9]],
+  ['enemy-abyss-27',['abyss-limbnet',abyssHadalPose,0]],
+  ['enemy-abyss-28',['abyss-pumpingheel',abyssHadalPose,0]],
+  ['enemy-abyss-29',['abyss-hadalheart',abyssHadalPose,10]],
 ].map(([key,[id,draw,altitude=0]])=>[key,{unit:unitsById.get(id),draw,altitude}]));
 
 function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX) {

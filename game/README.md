@@ -85,3 +85,7 @@ Abyss has nineteen articulated campaign rigs covering all enemies and
 bosses in stages 5, 12, 19, 26 and 33. The Vent Cathedral flexes six
 compliant arms. The Trench Lancer moves on jointed legs, and the
 Thermocline shifts its flotation chambers.
+
+All 30 Abyss campaign slots now have distinct articulated rigs. Hadal
+Heart, the boss in stages 82, 89 and 96, contracts six pressure chambers
+in sequence around a central valve.

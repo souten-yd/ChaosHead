@@ -1013,6 +1013,17 @@
       "crc32": 1299422156
     },
     {
+      "id": 2321,
+      "path": "enemy-abyss-17.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "6d509cc20f66ee0d9f2ebbc31eaf2f4406c047e0a6babf69d2b6bb0dcce508d9",
+      "crc32": 838356573
+    },
+    {
       "id": 2322,
       "path": "enemy-abyss-18.rgb",
       "format": "rgb565le-frames",
@@ -1024,6 +1035,28 @@
       "crc32": 1399936048
     },
     {
+      "id": 2323,
+      "path": "enemy-abyss-19.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "259f7d88173d668f4ba8b0296cba8ddc39b95e57f984ccf96ee20d8d2db39f79",
+      "crc32": 2883860413
+    },
+    {
+      "id": 2324,
+      "path": "enemy-abyss-20.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "c3473cf1302ee459abeb02fa04d0b03c563379a5dd0c2cb74a6d1a4be6889833",
+      "crc32": 2537143471
+    },
+    {
       "id": 2325,
       "path": "enemy-abyss-21.rgb",
       "format": "rgb565le-frames",
@@ -1033,6 +1066,94 @@
       "bytes": 282240,
       "sha256": "32a2e7a7bcb2ca3fd3c99342dcbb51167bb728fe47a876583bb30b0179141a4e",
       "crc32": 2572433606
+    },
+    {
+      "id": 2326,
+      "path": "enemy-abyss-22.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "3f702ad310951617bfa1fed2a58252800bb6ed77159d00b361efed444ec0d14a",
+      "crc32": 3193442566
+    },
+    {
+      "id": 2327,
+      "path": "enemy-abyss-23.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "d2df527a1b52501180a75cfa402e5de4a42dd62c7d2f344ee944359321f57cf3",
+      "crc32": 2485676042
+    },
+    {
+      "id": 2328,
+      "path": "enemy-abyss-24.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "918bab51f38abbb56e4879bec561ed4ae74c7bd5252efe51928f7d5ea7637503",
+      "crc32": 4178665934
+    },
+    {
+      "id": 2329,
+      "path": "enemy-abyss-25.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "b19dc5a57d304b999e6cd7dd655b9d6e45c3fbb7f8bcd402e376ff8cf036c3c8",
+      "crc32": 1901707586
+    },
+    {
+      "id": 2330,
+      "path": "enemy-abyss-26.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "1c7541262da4ae91bf6aaeb0dcbd854073ff2e21790ab281e7b3248113bcf0ab",
+      "crc32": 1310097165
+    },
+    {
+      "id": 2331,
+      "path": "enemy-abyss-27.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "6b1ad78aa4a092209d8236ad04c8fea39b1a14ba8288ae37b275115b7bd967f8",
+      "crc32": 1144371512
+    },
+    {
+      "id": 2332,
+      "path": "enemy-abyss-28.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "5059ec107166e1e08bc40db72431e509b8c1da9a50cc6d49e2740d59cc51efbe",
+      "crc32": 2676920700
+    },
+    {
+      "id": 2333,
+      "path": "enemy-abyss-29.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "295dd7014f5e8b0a975a0c6736906ddf9038622bcde89a893876b3af5ce905cf",
+      "crc32": 1782649100
     },
     {
       "id": 2560,
