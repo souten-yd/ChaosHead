@@ -1,0 +1,133 @@
+{
+ "label": "before",
+ "date": "2026-12-07",
+ "runs": 3,
+ "conditions": {
+  "pc": "1440x900",
+  "sp": "390x844 DPR3 + CPU throttle 4"
+ },
+ "scenes": {
+  "pc/title-intro": {
+   "fps": 60,
+   "cpu": 4.6,
+   "p95": 16.8,
+   "max": 16.8,
+   "task": 2.02,
+   "script": 0.54,
+   "layout": 0.11,
+   "style": 0.1
+  },
+  "pc/title": {
+   "fps": 60,
+   "cpu": 4.95,
+   "p95": 16.7,
+   "max": 16.8,
+   "task": 2.03,
+   "script": 0.61,
+   "layout": 0,
+   "style": 0.07
+  },
+  "pc/hangar": {
+   "fps": 60,
+   "cpu": 4.56,
+   "p95": 16.7,
+   "max": 16.8,
+   "task": 0.9,
+   "script": 0.27,
+   "layout": 0,
+   "style": 0
+  },
+  "pc/battle": {
+   "fps": 60,
+   "cpu": 8.56,
+   "p95": 16.8,
+   "max": 16.8,
+   "task": 3.2,
+   "script": 0.53,
+   "layout": 0.09,
+   "style": 0.03,
+   "draw": 0.49
+  },
+  "pc/story": {
+   "fps": 60,
+   "cpu": 5.15,
+   "p95": 16.7,
+   "max": 16.8,
+   "task": 0.95,
+   "script": 0.29,
+   "layout": 0.07,
+   "style": 0.04
+  },
+  "pc/result": {
+   "fps": 60,
+   "cpu": 10.61,
+   "p95": 16.8,
+   "max": 16.8,
+   "task": 5.62,
+   "script": 0.59,
+   "layout": 0.07,
+   "style": 0.01
+  },
+  "sp/title-intro": {
+   "fps": 60,
+   "cpu": 15.5,
+   "p95": 16.7,
+   "max": 16.8,
+   "task": 5.85,
+   "script": 1.38,
+   "layout": 0.44,
+   "style": 0.36
+  },
+  "sp/title": {
+   "fps": 60,
+   "cpu": 15.18,
+   "p95": 16.7,
+   "max": 16.8,
+   "task": 4.89,
+   "script": 1.48,
+   "layout": 0,
+   "style": 0.2
+  },
+  "sp/hangar": {
+   "fps": 60,
+   "cpu": 13.53,
+   "p95": 16.7,
+   "max": 16.8,
+   "task": 2.18,
+   "script": 0.46,
+   "layout": 0,
+   "style": 0
+  },
+  "sp/battle": {
+   "fps": 60,
+   "cpu": 17.09,
+   "p95": 16.7,
+   "max": 16.8,
+   "task": 10.1,
+   "script": 1.02,
+   "layout": 0.26,
+   "style": 0.09,
+   "draw": 0.95
+  },
+  "sp/story": {
+   "fps": 60,
+   "cpu": 13.82,
+   "p95": 16.7,
+   "max": 16.8,
+   "task": 1.89,
+   "script": 0.4,
+   "layout": 0.2,
+   "style": 0.07
+  },
+  "sp/result": {
+   "fps": 41.77,
+   "cpu": 26.51,
+   "p95": 33.4,
+   "max": 33.4,
+   "task": 24.34,
+   "script": 1.58,
+   "layout": 0.32,
+   "style": 0.05
+  }
+ }
+}

@@ -3,11 +3,75 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CHAOS HEAD — Combat Lab</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1018;--panel:#121c28;--line:#29394a;--ink:#e4edf5;--muted:#9eafc3;--cyan:#70e4ef;--red:#fa816e}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 system-ui,sans-serif}main{max-width:1440px;margin:auto;padding:28px}header{display:flex;align-items:start;justify-content:space-between;gap:18px}h1{font-size:28px;letter-spacing:.1em;margin:0}h2{font-size:17px;margin:0 0 14px}p{margin:6px 0;color:var(--muted)}.eyebrow{color:var(--cyan);letter-spacing:.22em;font-size:11px}.badge{border:1px solid var(--line);border-radius:30px;padding:5px 12px;color:var(--cyan);white-space:nowrap}.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;margin:22px 0}.panel{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:20px}.controls{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.controls label{flex:1;min-width:130px}label{display:block;color:var(--muted);font-size:12px;margin-bottom:10px}select,input,button{font:inherit;color:var(--ink);background:#0b131e;border:1px solid #3b4f62;border-radius:7px;padding:8px 10px}select{width:100%;margin-top:5px}button{cursor:pointer}button:hover{border-color:var(--cyan)}button.active{background:#17414e;color:#a8f6ff;border-color:var(--cyan)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}canvas{image-rendering:pixelated;display:block;max-width:100%}#stage{width:100%;border:1px solid #26394b;border-radius:8px;background:#0a121c}#comparison{width:100%;margin:12px 0;background:#0a121c;border-radius:8px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.actions button{font-size:12px}.legend{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted)}.detail{font-size:13px}.detail strong{color:var(--ink)}#parts{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.chip{font-size:11px;border:1px solid #405569;border-radius:4px;padding:3px 7px;color:#c4d9e8}.toggle{display:flex;align-items:center;gap:8px;margin-top:12px}input[type=checkbox]{accent-color:var(--cyan)}input[type=range]{width:100%;accent-color:var(--cyan)}.gallery-head{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}.gallery-tools{display:flex;gap:10px;align-items:center}.gallery-tools select{width:150px}.scroll{max-height:720px;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:14px;background:#0a121c}#gallery{width:100%;cursor:pointer}.note{font-size:12px;color:var(--muted)}details{border-top:1px solid var(--line);margin-top:18px;padding-top:12px}summary{cursor:pointer;color:var(--cyan)}table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;border-bottom:1px solid var(--line);padding:8px}footer{font-size:12px;color:var(--muted);padding:18px 0}#loading{color:var(--cyan)}@media(max-width:900px){main{padding:14px}.layout{grid-template-columns:1fr}.controls label{min-width:100px}h1{font-size:22px}header{flex-wrap:wrap}.panel{padding:14px}}
+/*__LAB_THEME__*/
+/* ---- 戦闘の機体 ---- */
+.bl{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+.bl-view{position:sticky;top:8px;min-width:0}
+.bl-stage{border:1px solid var(--line);background:#04070a}
+#blStage{width:100%;image-rendering:pixelated}
+.bl-status{display:flex;justify-content:space-between;gap:10px;font:11px/1.6 var(--mono);color:var(--muted);margin:6px 0;flex-wrap:wrap}
+#blPhase{color:var(--amber)}
+.bl-motions,.bl-chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.bl-motions button,.bl-chips button{font-size:12px;padding:6px 10px;min-height:34px}
+.bl-chips button{font-size:11px;padding:4px 9px;min-height:30px;color:var(--muted)}.bl-chips button[aria-pressed=true]{color:#d4f4f8}
+.bl-transport{display:grid;grid-template-columns:repeat(4,auto) minmax(90px,1fr);gap:6px;align-items:center}
+.bl-transport button{font-size:12px;padding:6px 10px;min-height:34px;white-space:nowrap}
+.bl-sliders{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin-top:6px}
+.bl-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.bl-info{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.bl-info h3{margin:0 0 2px;font-size:15px;color:var(--ink);letter-spacing:.08em}.bl-info .key{font:11px var(--mono);color:var(--dim)}
+.bl-order{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin:8px 0;font-size:11px;color:var(--dim)}
+.bl-order .tag.onpath{border-color:var(--amber);color:var(--bone);background:#1c1811}
+.bl-stages{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0;max-height:132px;overflow:auto}
+.bl-stages button{font:11px/1 var(--mono);padding:5px 6px;min-width:34px;min-height:28px;color:var(--muted);border-color:var(--line)}
+.bl-stages button.boss{color:var(--red)}.bl-stages button.swap{border-color:#6d5a2c;color:var(--amber)}
+.bl-search{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
+.bl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;max-height:calc(100vh - 250px);min-height:320px;overflow:auto;border:1px solid var(--line);padding:6px;background:#070a0e;align-content:start}
+.bl-card{padding:0;text-align:left;overflow:hidden;border-color:var(--line);background:#0a0f14;min-width:0;display:block}
+.bl-card canvas{width:100%;aspect-ratio:3/2;background:linear-gradient(#111a22,#0a1016);border-bottom:1px solid var(--line)}
+.bl-card b{display:block;font-size:11px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:3px 6px 0;color:var(--ink)}
+.bl-card small{display:block;font:9.5px/1.5 var(--mono);padding:0 6px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--dim)}
+.bl-card small i{font-style:normal}.bl-card .p-rig{color:var(--cyan)}.bl-card .p-codex{color:var(--amber)}.bl-card .p-lab{color:var(--green)}.bl-card .p-arc{color:#cbb5ff}
+.bl-card[aria-pressed=true]{border-color:var(--cyan);background:#0f2329}
+/* ---- 改造・要塞・一覧（従来の Combat Lab） ---- */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px}.layout>.panel{min-width:0}
+.controls{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.controls label{flex:1;min-width:130px;margin-bottom:10px}
+#stage{width:100%;border:1px solid var(--line);background:#0a121c;image-rendering:pixelated}#comparison{width:100%;margin:12px 0;background:#0a121c;image-rendering:pixelated}
+#baseStage,#baseCompare,#baseGallery,#gallery{image-rendering:pixelated;max-width:100%}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.actions button{font-size:12px}
+.legend{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--muted);flex-wrap:wrap}
+.detail{font-size:12px}.detail strong{color:var(--ink)}#parts{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.chip{font-size:11px;border:1px solid var(--line2);padding:2px 7px;color:var(--muted)}
+.toggle{display:flex;align-items:center;gap:8px;margin-top:10px}
+.gallery-head{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}.gallery-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.gallery-tools select{width:150px;margin:0}
+.scroll{max-height:720px;overflow:auto;border:1px solid var(--line);margin-top:12px;background:#0a121c}#gallery{width:100%;cursor:pointer}
+@media(max-width:900px){.bl{grid-template-columns:minmax(0,1fr);gap:0}.bl-view{display:contents}.bl-list{margin-top:12px}.bl-stage{position:sticky;top:0;z-index:4}
+.bl-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-height:none;min-height:0}.layout{grid-template-columns:1fr}.controls label{min-width:100px}
+.bl-transport{grid-template-columns:repeat(4,1fr)}.bl-transport>span{grid-column:1/-1}.bl-motions button,.bl-transport button{min-height:40px}.bl-chips button{min-height:36px}}
 </style>
 <main>
-<header><div><div class="eyebrow">500 UNITS / MODULAR ARMAMENT SYSTEM</div><h1>CHAOS HEAD <span style="color:var(--cyan)">COMBAT LAB</span></h1><p>武装、装甲、推進器。小さな部品の組み合わせで、機体に個性を。</p></div><div><a href="audio.html" style="color:var(--cyan)">BGM・効果音を試聴</a><br><span class="badge">OFFLINE • 30 Hz TARGET</span></div></header>
-<div id="loading" role="status">500体の素材を読み込み中…</div>
+/*__LAB_NAV__*/
+<div class="lead"><div><h1>機体ラボ</h1><p>戦闘に出る機体を、戦闘と同じ描き方で見る。関節つきの機体の動き・物語の配置・改造・移動要塞。</p></div><div id="loading" role="status" class="small">500体の素材を読み込み中…</div></div>
+<section class="panel" id="battleLab"><div class="eyebrow">BATTLE RIGS / STORY PLACEMENT → FACTION RIG → ARC INDEX → CORE</div><h2>戦闘の機体 <span id="blCount" class="small"></span></h2>
+<div class="bl"><div class="bl-view">
+<div class="bl-stage"><canvas id="blStage" width="608" height="304" aria-label="選んだ機体の動き"></canvas></div>
+<div class="bl-status"><span id="blPhase">待機</span><span id="blNote"></span></div>
+<div class="bl-motions" id="blMotions" role="group" aria-label="動き"></div>
+<div class="bl-transport"><button id="blPause">一時停止</button><button id="blBack" aria-label="1 コマ戻す">◀ コマ</button><button id="blStep" aria-label="1 コマ進める">コマ ▶</button><button id="blRestart">先頭から</button><span class="small" id="blFrame"></span></div>
+<div class="bl-sliders"><label>速さ <span id="blSpeedLabel">1.00×</span><input id="blSpeed" type="range" min="0.1" max="2" step="0.05" value="1" aria-label="速さ"></label><label>位置<input id="blSeek" type="range" min="0" max="1000" value="0" aria-label="動きの中の位置"></label></div>
+<div class="bl-opts"><label>表示<select id="blView"><option value="battle">戦闘の大きさと向き</option><option value="zoom">拡大（関節と武装）</option></select></label>
+<label>作戦<select id="blStageSel"></select></label>
+<label id="blWeaponWrap">武装（共通の芯）<select id="blWeapon"></select></label>
+<label>背景<select id="blEnv"><option value="city">廃都</option><option value="desert">砂漠</option><option value="snow">雪原</option><option value="volcano">火山</option></select></label></div>
+<div class="bl-info" id="blInfo"></div>
+</div><div class="bl-list">
+<div class="bl-search"><label>名前・key で探す<input id="blSearch" type="search" placeholder="例: ゲージ / enemy-iron-01 / REED" style="width:100%;margin-top:4px" autocomplete="off"></label><span id="blShown" class="small"></span></div>
+<div class="bl-chips" id="blFactions" role="group" aria-label="勢力"></div>
+<div class="bl-chips" id="blKinds" role="group" aria-label="描き方"></div>
+<div class="bl-grid" id="blGrid"></div>
+<p class="note">一覧は止め絵（見えている札だけ描く）。動くのは選んだ 1 体だけ。</p>
+</div></div></section>
+<h2 style="margin:26px 0 0">改造と交流技術 <span class="small">共通の芯（元の 48px の絵）に武装・装甲・推進器を重ねる</span></h2>
 <div class="layout"><section class="panel"><div class="controls">
 <label>機体<select id="unit" aria-label="機体"></select></label>
 <label>武装<select id="attack"><option value="primary">標準武装（機体ごと）</option><option value="beam">ビーム</option><option value="machinegun">マシンガン</option><option value="sword">ソード</option><option value="ram">体当たり</option><option value="special">特殊兵装</option><option value="strongest">最強武器</option><option value="finisher">必殺技</option></select></label>
@@ -20,7 +84,7 @@
 <label class="toggle"><input type="checkbox" id="sockets">接続点・部品名を表示</label>
 </section>
 <aside class="panel"><div class="eyebrow">UNIT CONFIGURATION</div><h2 id="name"></h2><div class="detail" id="spec"></div><div id="parts"></div><h2 style="margin-top:20px">改造の比較</h2><canvas id="comparison" width="600" height="180" aria-label="標準、武装改修、重装強化、最終改造の比較"></canvas><p class="note">武器は装着口を覆うカラー、追加装甲は肩、推進器は背面に接続。武器だけを反動・展開・旋回させます。</p><details><summary>表現と動作の範囲</summary><p class="note">元の48px機体画像を使用。元の画素を脚・腕・翼・尾・履帯・砲塔の部品に分け、親子関節を回転させています。リグは自動生成のため、機体ごとの継ぎ目や可動域には追加の調整余地があります。武器とエフェクトも独立部品です。これはブラウザーの見た目確認用で、CoreS3ファームウェアへの戦闘ロジック反映・実機負荷測定は含みません。</p></details></aside></div>
-<section class="panel" style="margin-bottom:18px"><div class="eyebrow">MOBILE FORTRESS / TERRAIN & LONG RANGE FIRE</div><h2>移動要塞・環境テスト</h2><div class="controls">
+<section class="panel"><div class="eyebrow">MOBILE FORTRESS / TERRAIN & LONG RANGE FIRE</div><h2>移動要塞・環境テスト</h2><div class="controls">
 <label>環境<select id="environment"><option value="city">廃都・舗装路</option><option value="desert">砂漠・砂丘</option><option value="snow">雪原・凍結路</option><option value="volcano">火山・溶岩地帯</option></select></label>
 <label>要塞の型<select id="baseType"></select></label><label>基地の改造<select id="baseLevel"><option value="0">00 移動司令車</option><option value="1">01 装甲・砲塔増設</option><option value="2">02 迎撃・誘導弾増設</option><option value="3">03 戦略主砲・格納庫増設</option><option value="4">04 最終戦略改造</option></select></label>
 <label>基地の動作<select id="baseAction"><option value="cycle">全動作を巡回</option><option value="move">走行</option><option value="artillery">長距離榴弾砲</option><option value="missile">誘導弾発射</option><option value="main">戦略主砲</option><option value="strongest">最強装備・全砲門斉射</option><option value="charged">必殺・荷電粒子砲</option><option value="blackhole">必殺・ブラックホールキャノン</option><option value="shield">防御シールド</option><option value="deploy">機体発進</option><option value="hit">被弾</option></select></label>
@@ -31,10 +95,16 @@
 <details id="fortressFleet"><summary>10種 × 5段階の改造を一覧で確認</summary><div class="scroll" style="max-height:460px"><canvas id="baseGallery" width="1500" height="1500" style="width:100%;cursor:pointer" aria-label="要塞10種類・改造5段階の一覧。クリックで選択できます"></canvas></div></details><p class="note">10種の車体に、走行系・砲塔・ミサイルポッド・主砲・格納庫を別部品として合成。砲塔は旋回・反動、車輪は回転差分、背景は3層スクロールで表現します。武装の動作は各段階の装備に応じて変わります。</p></section>
 <section class="panel"><div class="gallery-head"><div><div class="eyebrow">FLEET INSPECTION</div><h2>全機体の動作一覧 <span id="count"></span></h2></div><div class="gallery-tools"><select id="faction" aria-label="文明・生物系統"><option value="all">全系統</option></select><select id="side" aria-label="陣営"><option value="all">全500体</option><option value="ally">味方 200体</option><option value="enemy">敵 300体</option></select><label class="toggle"><input id="stress" type="checkbox">画面外も描画</label></div></div><p class="note">機体をクリックすると詳細を表示。一覧にも武装・動作・改造段階を反映します。</p><div class="scroll" id="scroller"><canvas id="gallery" width="1200" height="3120" aria-label="500機体のアニメーション一覧。機体は上の選択欄からも選べます"></canvas></div><div class="legend" style="margin-top:10px"><span id="metrics">計測中</span><span>エフェクトは機体あたり最大8部品 / 発光ぼかしなし</span></div></section>
 <details class="panel"><summary>武装ごとの部品構成・負荷設計</summary><table><thead><tr><th>攻撃</th><th>装備</th><th>動き</th><th>上限</th></tr></thead><tbody id="attackTable"></tbody></table><p>本体・改造装甲・武器形状を起動時にキャッシュ。描画中は画像の重ね合わせと少数の矩形・線分を使用。弾・爆発は時間から位置を計算し、粒子オブジェクトを蓄積しません。画面外は通常描画しません。下の計測値はこのブラウザーでのCPU描画処理時間で、GPU完了時間やCoreS3のFPSではありません。</p></details>
-<footer>CHAOS HEAD / Sprite & combat study • 500 profiles × 7 armaments × 4 upgrade levels / 10 fortresses × 5 levels • HTML単体で開けます。</footer>
+<footer>CHAOS HEAD / 機体ラボ ・ 500 機体 × 7 武装 × 4 改造段階 / 関節つきの機体 <span id="rigCount"></span> 体 / 移動要塞 10 種 × 5 段階 ・ HTML 単体で開けます。</footer>
 </main>
 <script>
 /*__DATA__*/
 /*__RENDERER__*/
+</script>
+<script>
+/*__BATTLE__*/
+</script>
+<script>
+/*__BATTLE_LAB__*/
 </script>
 </html>

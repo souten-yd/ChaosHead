@@ -121,6 +121,22 @@ public:
   for(uint8_t part=0;part<10;part++)if(level>=minLevel[part]){uint16_t id=type*20+side*10+part;const chaos::CachedAsset*a;auto*m=image(chaos::AssetKind::Fortress,id,a);if(m){keyed(x+(side?143:0)-m->pivotX,baseline-74-m->pivotY,m->w,m->h,(const uint16_t*)a->data);any=true;}}
   if(!any){uint16_t c=side?0x7800:0x034f;canvas.fillRoundRect(x+12,baseline-45,116,43,5,c);canvas.fillRect(x+38,baseline-65,48,24,0x9cf3);canvas.fillRect(x+14,baseline-8,112,8,0x4208);}
  }
+ void unitAttackEffect(const chaos::Fighter&u,int camera,int sx,int sy){
+  if(u.animation.state==chaos::AnimState::Attack){const auto&def=chaos::kUnits[u.catalogIndex];float p=u.animation.localFrame()/7.f;int tx=int(u.targetX)-camera;uint16_t color=def.organic?0xafea:def.side?0xf986:0x07ff;
+   uint8_t lf=u.animation.localFrame();bool ranged=u.attack!=uint8_t(chaos::Attack::Sword)&&u.attack!=uint8_t(chaos::Attack::Ram);
+   // 砲口の閃光は発射の 1 コマだけ（3x3 の白 + 陣営色の十字）
+   if(lf==3&&ranged){canvas.fillRect(sx-1,sy-1,3,3,0xffff);canvas.drawFastHLine(sx-3,sy,7,color);canvas.drawFastVLine(sx,sy-3,7,color);}
+   if(p>.3f&&p<.8f){switch(chaos::Attack(u.attack)){
+    case chaos::Attack::Beam:canvas.drawLine(sx,sy,tx,133,color);canvas.drawLine(sx,sy+1,tx,134,0xffff);break;
+    case chaos::Attack::Machinegun:for(int i=0;i<3;i++){int xx=sx+(tx-sx)*((u.animation.localFrame()+i*2)%8)/8;canvas.fillRect(xx,sy,def.organic?2:4,def.organic?2:1,color);}break;
+    case chaos::Attack::Sword:canvas.drawLine(sx,sy-10,tx,141,color);canvas.drawLine(sx,sy-7,tx,144,0xffff);break;
+    case chaos::Attack::Ram:canvas.drawLine(sx-7,sy+5,sx-17,sy+5,color);canvas.fillCircle(tx,140,2,color);break;
+    case chaos::Attack::Special:canvas.fillCircle((sx+tx)/2,sy-6,2,color);break;
+    case chaos::Attack::Strongest:/* レール: 1 コマ目は太い白、以後は細い陣営色の残光 */if(lf==3){canvas.fillRect(sx<tx?sx:tx,sy-1,abs(tx-sx),3,0xffff);canvas.fillRect(tx-2,sy-3,5,7,color);}else canvas.drawFastHLine(sx<tx?sx:tx,sy,abs(tx-sx),color);break;
+    case chaos::Attack::Finisher:canvas.drawLine(sx,sy-8,tx,135,color);canvas.drawLine(sx,sy,tx,135,0xffff);canvas.drawCircle(tx,135,5,color);break;
+   }}
+  }
+ }
  void unit(const chaos::Fighter&u,int camera,uint8_t technology=0,int baseline=154){
   if(!u.used)return;int x=int(u.x)-camera-24,y=baseline-44;if(x<-96||x>350)return;const auto&def=chaos::kUnits[u.catalogIndex];uint8_t pose=u.animation.pose();bool dying=u.animation.state==chaos::AnimState::Death,airborne=def.locomotion==2||def.locomotion==3;
   if(u.animation.state==chaos::AnimState::Death&&u.animation.localFrame()>=6&&(u.animation.elapsed/60)%2)return;
@@ -138,20 +154,7 @@ public:
   }
   uint16_t weapon=(def.faction*7+u.attack)*4+u.weaponLevel;const chaos::CachedAsset*wa;auto*wm=image(chaos::AssetKind::Weapon,weapon,wa);
   if(wm&&!(dying&&u.animation.localFrame()>=2)){uint8_t f=u.animation.state==chaos::AnimState::Death?8+u.animation.localFrame():u.animation.state==chaos::AnimState::Attack?u.animation.localFrame():0;f=f<wm->frames?f:0;keyed(x+mount.x-wm->pivotX,y+mount.y-wm->pivotY,wm->w,wm->h,(const uint16_t*)wa->data+size_t(f)*wm->w*wm->h);}
-  if(u.animation.state==chaos::AnimState::Attack){float p=u.animation.localFrame()/7.f;int sx=x+mount.x,sy=y+mount.y,tx=int(u.targetX)-camera;uint16_t color=def.organic?0xafea:def.side?0xf986:0x07ff;
-   uint8_t lf=u.animation.localFrame();bool ranged=u.attack!=uint8_t(chaos::Attack::Sword)&&u.attack!=uint8_t(chaos::Attack::Ram);
-   // 砲口の閃光は発射の 1 コマだけ（3x3 の白 + 陣営色の十字）
-   if(lf==3&&ranged){canvas.fillRect(sx-1,sy-1,3,3,0xffff);canvas.drawFastHLine(sx-3,sy,7,color);canvas.drawFastVLine(sx,sy-3,7,color);}
-   if(p>.3f&&p<.8f){switch(chaos::Attack(u.attack)){
-    case chaos::Attack::Beam:canvas.drawLine(sx,sy,tx,133,color);canvas.drawLine(sx,sy+1,tx,134,0xffff);break;
-    case chaos::Attack::Machinegun:for(int i=0;i<3;i++){int xx=sx+(tx-sx)*((u.animation.localFrame()+i*2)%8)/8;canvas.fillRect(xx,sy,def.organic?2:4,def.organic?2:1,color);}break;
-    case chaos::Attack::Sword:canvas.drawLine(sx,sy-10,tx,141,color);canvas.drawLine(sx,sy-7,tx,144,0xffff);break;
-    case chaos::Attack::Ram:canvas.drawLine(sx-7,sy+5,sx-17,sy+5,color);canvas.fillCircle(tx,140,2,color);break;
-    case chaos::Attack::Special:canvas.fillCircle((sx+tx)/2,sy-6,2,color);break;
-    case chaos::Attack::Strongest:/* レール: 1 コマ目は太い白、以後は細い陣営色の残光 */if(lf==3){canvas.fillRect(sx<tx?sx:tx,sy-1,abs(tx-sx),3,0xffff);canvas.fillRect(tx-2,sy-3,5,7,color);}else canvas.drawFastHLine(sx<tx?sx:tx,sy,abs(tx-sx),color);break;
-    case chaos::Attack::Finisher:canvas.drawLine(sx,sy-8,tx,135,color);canvas.drawLine(sx,sy,tx,135,0xffff);canvas.drawCircle(tx,135,5,color);break;
-   }}
-  }
+  unitAttackEffect(u,camera,x+mount.x,y+mount.y);
   if(u.flash)canvas.drawFastHLine(x+17,y+15,13,0xffff);
   if(u.boss){canvas.drawRect(x+6,y-5,36,3,0xf800);canvas.fillRect(x+7,y-4,int(34*u.hp/u.maxHp),1,0xffe0);}
  }

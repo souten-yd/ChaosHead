@@ -9,6 +9,7 @@ import sys
 from PIL import Image
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import art_set
+import lab_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / 'assets/chaoshead-sprites'
@@ -59,7 +60,7 @@ for side in ('ally', 'enemy'):
             sockets=dict(weapon=[weapon_x,weapon_y],shoulder=socket(.42,.40),
                          rear=socket(.18,.57),core=socket(.5,.58)),
             bounds=[xmin,ymin,xmax,ymax],
-            sheet='data:image/png;base64,'+base64.b64encode(path.read_bytes()).decode()))
+            sheet=lab_bundle.webp_sheet(path)))
 # Expand the same rig contract to biological units and alien machines.
 for u in units:
     u.update(faction='human-'+u['side'], factionName='人類・'+('味方' if u['side']=='ally' else '敵'), kind='machine', palette=u['side'], technology='native')
@@ -87,7 +88,7 @@ if (expansion/'manifest.json').exists():
             faction=b['key'],factionName=b['name'],kind=b['kind'],palette=b['key'],technology=technology,
             primary=organic_primary[family] if b['kind']=='organic' else ['beam','machinegun','sword','ram','special'][entry['id']%5],special='special',strongest='strongest',finisher='finisher',
             sockets=dict(weapon=socket(.88,.42) if b['kind']=='organic' else socket(.86,.56),shoulder=socket(.42,.40),rear=socket(.18,.57),core=socket(.5,.58)),bounds=[xmin,ymin,xmax,ymax],
-            sheet='data:image/png;base64,'+base64.b64encode(path.read_bytes()).decode()))
+            sheet=lab_bundle.webp_sheet(path)))
 # Units drawn from the parts book carry exact sockets (weapon mount on the arm or turret).
 for u in units:
     spec=art_set.authored(u['key'])
@@ -132,8 +133,14 @@ for u in profiles['units']:
 for b in profiles['fortresses']:
     b['sheet']='../'+art_set.hull_sheet(b['key']).relative_to(ROOT).as_posix()
 (OUT/'combat-profiles.json').write_text(json.dumps(profiles,ensure_ascii=False,indent=2)+'\n')
-html = (OUT/'template.html').read_text().replace('/*__DATA__*/', 'const DATA = '+json.dumps(data,ensure_ascii=False)+';')
+# The battle's own drawing (Codex's rigs, the roster paintings, Arc Index) and where each unit fights: tools/lab_bundle.py.
+lab = lab_bundle.battle_data(ROOT)
+compact = dict(ensure_ascii=False, separators=(',', ':'))
+html = (OUT/'template.html').read_text().replace('/*__LAB_THEME__*/', lab_bundle.theme(ROOT)).replace('/*__LAB_NAV__*/', lab_bundle.nav('index.html'))
+html = html.replace('/*__DATA__*/', 'const DATA = '+json.dumps(data,**compact)+';\nconst LAB = '+json.dumps(lab,**compact)+';')
 html = html.replace('/*__RENDERER__*/',(OUT/'joints.js').read_text()+'\n'+(OUT/'combat.js').read_text()+'\n'+(OUT/'fortress.js').read_text())
+battle = lab_bundle.battle_script(ROOT)
+html = html.replace('/*__BATTLE__*/', battle).replace('/*__BATTLE_LAB__*/', (OUT/'battle-lab.js').read_text())
 (OUT/'index.html').write_text(html)
 assert len(units)==500 and len({u['key'] for u in units})==500
 assert all(u['primary'] in ATTACKS for u in units)

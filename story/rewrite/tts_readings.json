@@ -634,6 +634,176 @@
   {
    "term": "半年",
    "reading": "はんとし"
+  },
+  {
+   "term": "挟み枝",
+   "reading": "はさみえだ",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "錘",
+   "reading": "おもり",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "礫",
+   "reading": "れき",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "蝶番",
+   "reading": "ちょうつがい",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "苗床",
+   "reading": "なえどこ",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "樹冠",
+   "reading": "じゅかん",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "保線",
+   "reading": "ほせん",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "坑道",
+   "reading": "こうどう",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "排熱板",
+   "reading": "はいねつばん",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "海溝",
+   "reading": "かいこう",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "回転胴",
+   "reading": "かいてんどう",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "炉体",
+   "reading": "ろたい",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "側脚",
+   "reading": "そっきゃく",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "継ぎ手",
+   "reading": "つぎて",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "視差",
+   "reading": "しさ",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "揚陸機",
+   "reading": "ようりくき",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "救命索",
+   "reading": "きゅうめいさく",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "器物損壊",
+   "reading": "きぶつそんかい",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "格納部",
+   "reading": "かくのうぶ",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "二又",
+   "reading": "ふたまた",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "浅瀬",
+   "reading": "あさせ",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "旧製鋼区画",
+   "reading": "きゅうせいこうくかく",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "工廠機",
+   "reading": "こうしょうき",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "外殻守備体",
+   "reading": "がいかくしゅびたい",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "旧培養区",
+   "reading": "きゅうばいようく",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "多脚個体",
+   "reading": "たきゃくこたい",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "測量機",
+   "reading": "そくりょうき",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "哨戒機",
+   "reading": "しょうかいき",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "踵",
+   "reading": "かかと",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "耐圧胴",
+   "reading": "たいあつどう",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "支持脚",
+   "reading": "しじきゃく",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "甲殻",
+   "reading": "こうかく",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "前肢",
+   "reading": "ぜんし",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
+  },
+  {
+   "term": "排熱",
+   "reading": "はいねつ",
+   "note": "codex-mechanics: Codex の機体・生物の紹介の台詞"
   }
  ]
 }

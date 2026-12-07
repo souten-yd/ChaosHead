@@ -194,6 +194,19 @@ def norm_peak100(st, target):
     return st, p
 
 
+def norm_peak100_tight(st, target, ceiling=-2.0, passes=10):
+    """norm_peak100 と同じ目標へ。尖った音はリミッタで 100 ms の最大が目標に届かないので、届くまで（最大 10 回）足して締める。
+    Stable Audio の音を手元の合成と混ぜて鳴らすとき、どれかだけ小さく聞こえないようにする（2026-12-07）。"""
+    mono_p = lambda x: 10 * np.log10(max(1e-12, (rms_env(x.mean(0), min(x.shape[1], int(0.1 * SR))) ** 2).max()))
+    p0 = mono_p(st)
+    for _ in range(passes):
+        p = mono_p(st)
+        if abs(p - target) <= 0.5:
+            break
+        st = limit(st * 10 ** ((target - p) / 20), ceiling)
+    return st, p0
+
+
 def tape(st, rate):
     """テープの速さを変える（速さと高さが一緒に変わる。旋律はそのまま）。rate<1 で遅く低く。"""
     up, down = int(round(1000 / rate)), 1000
@@ -400,7 +413,7 @@ def main():
             clip_runs += int(np.sum((ends - starts + 1) >= 2))
         raw_full = int(np.sum(np.abs(raw_st) >= 0.999))
         st = trim_silence(raw_st, 0.01)
-        st, _ = norm_peak100(st, -26.0 if k == "text_advance" else SFX_PEAK100[cat(k)])
+        st, _ = norm_peak100_tight(st, -26.0 if k == "text_advance" else SFX_PEAK100[cat(k)])
         write(dst / "sfx_sa" / f"{k}.ogg", st)
         r = measure.measure(dst / "sfx_sa" / f"{k}.ogg")
         man["sfxAlt"].append({"key": k, "ogg": f"v2/sfx_sa/{k}.ogg", "duration": r["duration"], "peak100ms": r.get("peak100ms"), "truePeak": r["truePeak"],

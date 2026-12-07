@@ -668,7 +668,7 @@
     "frames": 8,
     "sheet": "wildlife/sprites/47.png",
     "rgb": "sd/ChaosHead/units/wildlife/47.rgb",
-    "sha256": "8ef5ff9b77a048c1d7af06c78988630a0b40219224abc8b72ffad61a340217c0",
+    "sha256": "41260840c5d4efce6aa8dc019b004f4fe4b5532ee1ee4b2391a7a49677710234",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -976,7 +976,7 @@
     "frames": 8,
     "sheet": "ally-prism/sprites/19.png",
     "rgb": "sd/ChaosHead/units/ally-prism/19.rgb",
-    "sha256": "e309677c7c2bc3ad6dde363779929482593ffd91a7ac232bb051bd8e9052fee3",
+    "sha256": "b8e781ec5f1349dc1676b543e9c13d529ffa010a207e697958a4e8b6ae07b82a",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -1172,7 +1172,7 @@
     "frames": 8,
     "sheet": "ally-orbit/sprites/13.png",
     "rgb": "sd/ChaosHead/units/ally-orbit/13.rgb",
-    "sha256": "d66e67ee49af45df68bf7c69c1122635f4e71deca51e0d75eba286523eda7b82",
+    "sha256": "20874ef1cd040fc73d46ed174685e4734815be0ec15beabdee1bca95e2dbf9cd",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -1186,7 +1186,7 @@
     "frames": 8,
     "sheet": "ally-orbit/sprites/14.png",
     "rgb": "sd/ChaosHead/units/ally-orbit/14.rgb",
-    "sha256": "874e367741981c6d0b72d995b650a70d5f6519c0e0e1fdbbea47b3885c4c7e41",
+    "sha256": "3dbbdc103ab8b14f3a7e6fdaad1752765c02aa39e31e858db089bfcc645c0858",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -1242,7 +1242,7 @@
     "frames": 8,
     "sheet": "ally-orbit/sprites/18.png",
     "rgb": "sd/ChaosHead/units/ally-orbit/18.rgb",
-    "sha256": "0b99eaafdecfc3ad65889de94a55806084630bc721334c0b5618a8c6b1ef9701",
+    "sha256": "e2bd1fa3729cdce9448ecd98455f37c958032a658eb72bc8d2d848da41405760",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -1256,7 +1256,7 @@
     "frames": 8,
     "sheet": "ally-orbit/sprites/19.png",
     "rgb": "sd/ChaosHead/units/ally-orbit/19.rgb",
-    "sha256": "e96f914d11b2fc0635ba52a12affb833048be26e582523a4555957a581673516",
+    "sha256": "6ce8402cc0d47c10ef216a6323ad9f66786c10354d32ad32b1e2cde72ef17ea9",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -1410,7 +1410,7 @@
     "frames": 8,
     "sheet": "ally-verdant/sprites/10.png",
     "rgb": "sd/ChaosHead/units/ally-verdant/10.rgb",
-    "sha256": "b635a826e1d79bc1620758f1388f5e3a965dfdf5f5ff1425d400cf7471027de6",
+    "sha256": "8e06f7cdf25dec66c0fe5e2e33a5440f1b314397cd82ed57b37fb6c93a36741c",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -1662,7 +1662,7 @@
     "frames": 8,
     "sheet": "hybrid/sprites/08.png",
     "rgb": "sd/ChaosHead/units/hybrid/08.rgb",
-    "sha256": "677d5b06930ce8a77505ec4ecf7d6d002248855355a2b7b61aa64a75519fcceb",
+    "sha256": "6ba225a0bc31e34599cc7e2add6f5f864f9b258e2d2339161831d67c93a35fd2",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -1676,7 +1676,7 @@
     "frames": 8,
     "sheet": "hybrid/sprites/09.png",
     "rgb": "sd/ChaosHead/units/hybrid/09.rgb",
-    "sha256": "36720af8060d8154f3bb4d957e03bd821980a0b3f3838dc37eeb7d088be4413c",
+    "sha256": "8707441f9cf8a24dd6e5004f10625b476d2d377d1e3e25bd0b8e7610e27b8330",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -1802,7 +1802,7 @@
     "frames": 8,
     "sheet": "hybrid/sprites/18.png",
     "rgb": "sd/ChaosHead/units/hybrid/18.rgb",
-    "sha256": "d1e5ba60f30c77ac12a2afc4554268b000a3dad7844311aa14039615354f11a3",
+    "sha256": "7e778f2e3886371b0a175a779b854c02b51251e20b6771f0cbd4561eab45aff5",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -1816,7 +1816,7 @@
     "frames": 8,
     "sheet": "hybrid/sprites/19.png",
     "rgb": "sd/ChaosHead/units/hybrid/19.rgb",
-    "sha256": "824d747493d8a8366a54bd2f9837009fbe298233d40436c43c7922dcd7fd955e",
+    "sha256": "ed27845aa0955de594863e19b0efe739e310a0863434053faf739c5ea2279679",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -1858,7 +1858,7 @@
     "frames": 8,
     "sheet": "hybrid/sprites/22.png",
     "rgb": "sd/ChaosHead/units/hybrid/22.rgb",
-    "sha256": "e1bd9b90cda1a17797bc35823cbfc37dfa9da78de7f41431771e576abe9697fd",
+    "sha256": "fe73995bed3e417669de87b440e7a14a71ba0e08185d2e825541e94fcddc07eb",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -1872,7 +1872,7 @@
     "frames": 8,
     "sheet": "hybrid/sprites/23.png",
     "rgb": "sd/ChaosHead/units/hybrid/23.rgb",
-    "sha256": "3d2a7e8b73dd3898053534f46933f0446786dd899d2ca1900ed1415c9510d802",
+    "sha256": "31742bae36d1b535448c69194f83ee9a99b3d067953ded9e193d3ba48ff83ff3",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -1886,7 +1886,7 @@
     "frames": 8,
     "sheet": "hybrid/sprites/24.png",
     "rgb": "sd/ChaosHead/units/hybrid/24.rgb",
-    "sha256": "718870a932c726fb1df939169343062fbdd52d517d7a0fa921697c84e34de989",
+    "sha256": "30c8bed4159ea6d343b1a77ac5f1ac06ae9005514731e113317c884301a3652a",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -1914,7 +1914,7 @@
     "frames": 8,
     "sheet": "hybrid/sprites/26.png",
     "rgb": "sd/ChaosHead/units/hybrid/26.rgb",
-    "sha256": "a07f870ab48b6e7ef6cce2dd7775d0f070882f7de59a190cb6cdfc59ba0d0f51",
+    "sha256": "f807635a7862e773627b139bf032ce2b48cda62f4a6436ff7907b7c7f9ce3ce3",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -1928,7 +1928,7 @@
     "frames": 8,
     "sheet": "hybrid/sprites/27.png",
     "rgb": "sd/ChaosHead/units/hybrid/27.rgb",
-    "sha256": "f071da2b4d006a5ee0b02e56e5b57b5f8f861a37bf625c5c225e6e137bebe9c9",
+    "sha256": "0e2804cf2c8764ee70146a2bac1d1410ff5273b4f8a46177837e68aca20aa603",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -1942,7 +1942,7 @@
     "frames": 8,
     "sheet": "hybrid/sprites/28.png",
     "rgb": "sd/ChaosHead/units/hybrid/28.rgb",
-    "sha256": "14eedffc8f8ee51ce315caea41b78154271dff67ff9533fe99b210814fafc8a5",
+    "sha256": "bac963264250e2683cc0bad4229303b033559f676d70f6029011f861da27dd6c",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -1956,7 +1956,7 @@
     "frames": 8,
     "sheet": "hybrid/sprites/29.png",
     "rgb": "sd/ChaosHead/units/hybrid/29.rgb",
-    "sha256": "93a2ed19839f08a510e6b6014857093a925a1c4bae5bf70a4f5ca46bbaef7ba0",
+    "sha256": "4f53c3b34eb400b1dc650694fdca060de6a5039412e6e3c552b15688dec167fb",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -1984,7 +1984,7 @@
     "frames": 8,
     "sheet": "hybrid/sprites/31.png",
     "rgb": "sd/ChaosHead/units/hybrid/31.rgb",
-    "sha256": "9ab0a25da0b6506c09ceaa8f1017a960b0ee59b53437ab4cce30e2ff54cc3712",
+    "sha256": "c4231b02a4f79b499580c925ed9891779ea4aa1261ba88546bab360e3347764d",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -1998,7 +1998,7 @@
     "frames": 8,
     "sheet": "hybrid/sprites/32.png",
     "rgb": "sd/ChaosHead/units/hybrid/32.rgb",
-    "sha256": "a6b194f27489d83f8ae5e95d71393b368e7a32ccd1305474ffce927035e1dc2b",
+    "sha256": "23fbbafc1bd3b6fd7cc605542330ce1838c1e51a834a6714fb507581a0bc113d",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -2012,7 +2012,7 @@
     "frames": 8,
     "sheet": "hybrid/sprites/33.png",
     "rgb": "sd/ChaosHead/units/hybrid/33.rgb",
-    "sha256": "6e0553df732db261144290c39df32dbb244587283abad2c9bc9d313d53317de5",
+    "sha256": "ead6217dc048b39718ef31e10f00b446616ac1a12dc5bddc1a522bd77d64a5a4",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -2026,7 +2026,7 @@
     "frames": 8,
     "sheet": "hybrid/sprites/34.png",
     "rgb": "sd/ChaosHead/units/hybrid/34.rgb",
-    "sha256": "24187a6a8646db90fe4b952a64877cfc68e8caf04314b2062a6669772fe71044",
+    "sha256": "7488fb1cb5c592881b69bda8cc3028f08645e8d4a46ef775bb276a15a2590851",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -2040,7 +2040,7 @@
     "frames": 8,
     "sheet": "hybrid/sprites/35.png",
     "rgb": "sd/ChaosHead/units/hybrid/35.rgb",
-    "sha256": "087a41239a803282aa274403a8d00a34dbcaf9d30a55ee3700f67080e531930b",
+    "sha256": "abba621e4bb23c8bead4030dce789e4fa3241ff594ee73147288199f45cc8561",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -2054,7 +2054,7 @@
     "frames": 8,
     "sheet": "hybrid/sprites/36.png",
     "rgb": "sd/ChaosHead/units/hybrid/36.rgb",
-    "sha256": "980a5981c0257eeaea1d92773ae69475601ad1ae8091e239a5db414a801e9e10",
+    "sha256": "34418cb0cce68b8aa4d0956707de32124b811878265a1908f07f61d0f3a33571",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -2068,7 +2068,7 @@
     "frames": 8,
     "sheet": "hybrid/sprites/37.png",
     "rgb": "sd/ChaosHead/units/hybrid/37.rgb",
-    "sha256": "c85e1d523c3acd7620f561b354cace0e422cd3e8627b13f355849f8477233471",
+    "sha256": "71765df29f70b84aebe4b183b18407613b105f4751904e641e0303656b0369ff",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -2082,7 +2082,7 @@
     "frames": 8,
     "sheet": "hybrid/sprites/38.png",
     "rgb": "sd/ChaosHead/units/hybrid/38.rgb",
-    "sha256": "ec110d2294b0dc0d15d0ba0d61ced7927f78df7fc4a7dd3422fcd2623f80727b",
+    "sha256": "2b3d79832403e3d98b8fa17974da4e59e729d2ddf4d429c4c24f14cc0a82771e",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -2096,7 +2096,7 @@
     "frames": 8,
     "sheet": "hybrid/sprites/39.png",
     "rgb": "sd/ChaosHead/units/hybrid/39.rgb",
-    "sha256": "a76cbb9d61ff1f214db29e1605b188224c7de46b9e798ea2907737985b726d0a",
+    "sha256": "5d54d31a1298ccb4d8b770f659c0f0101088fde4b99e98bdd90ada03df4eb771",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -2754,7 +2754,7 @@
     "frames": 8,
     "sheet": "enemy-crystal/sprites/16.png",
     "rgb": "sd/ChaosHead/units/enemy-crystal/16.rgb",
-    "sha256": "0d541d951efa0ccebe79cef6ebe78af8c625dbfd4f9552dfa109de9c94ddbcc3",
+    "sha256": "7c65d47e91c421bc37a856911b8b9112cb7e49dde682a97cc13b7a3b6d1c8108",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -2768,7 +2768,7 @@
     "frames": 8,
     "sheet": "enemy-crystal/sprites/17.png",
     "rgb": "sd/ChaosHead/units/enemy-crystal/17.rgb",
-    "sha256": "b459cef110f987c5772940ad741adff01f4dc773634eaefa2fe9636b9c70d355",
+    "sha256": "35117bb0ef6490dae381b99bd6e93792fb10b391b889651603176edfab4abc97",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -2796,7 +2796,7 @@
     "frames": 8,
     "sheet": "enemy-crystal/sprites/19.png",
     "rgb": "sd/ChaosHead/units/enemy-crystal/19.rgb",
-    "sha256": "d8ba66e918c721c8908bc90e30cbcccccc234f0218fbf6055f6c7f5b325d433a",
+    "sha256": "0454f06a31a9b7cb4e570418e25ff492d401e4885a66caf7f4ac83f4c98f57e6",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -2810,7 +2810,7 @@
     "frames": 8,
     "sheet": "enemy-crystal/sprites/20.png",
     "rgb": "sd/ChaosHead/units/enemy-crystal/20.rgb",
-    "sha256": "ab0d33c4ac5a6d639dbd670d9d7389f095beda1a46c2d2228a97ca0df38ca50f",
+    "sha256": "6d4fb2fb4e744034b8b547a8274ff5237a4815e81615ff27405bb34315e215f3",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -2824,7 +2824,7 @@
     "frames": 8,
     "sheet": "enemy-crystal/sprites/21.png",
     "rgb": "sd/ChaosHead/units/enemy-crystal/21.rgb",
-    "sha256": "0fb8d37a045e667c8a091177f9e49d84ecf2589845d64b1980a9c362510c034b",
+    "sha256": "66f752f03acf4c98511bd84913c5490f0f8981206fe96b54b0a126a7e344e499",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -2838,7 +2838,7 @@
     "frames": 8,
     "sheet": "enemy-crystal/sprites/22.png",
     "rgb": "sd/ChaosHead/units/enemy-crystal/22.rgb",
-    "sha256": "f59249a1c31b6aa57b28f627487ca610e5764d695d81d8fec7816459ebcd1605",
+    "sha256": "e24eee8203bf977b142fb3fc9497225fba2f72b16a0f4d020cb85e6e0147280a",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -2852,7 +2852,7 @@
     "frames": 8,
     "sheet": "enemy-crystal/sprites/23.png",
     "rgb": "sd/ChaosHead/units/enemy-crystal/23.rgb",
-    "sha256": "ed85bce9d093bbbe6407ab6e4b843852b2605b37cc356462c2cfadc35362e9a2",
+    "sha256": "7f04e787ac4389585d3d040e48a3aefa28ffa38a1f72bb5882f43e1af74eab00",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -2866,7 +2866,7 @@
     "frames": 8,
     "sheet": "enemy-crystal/sprites/24.png",
     "rgb": "sd/ChaosHead/units/enemy-crystal/24.rgb",
-    "sha256": "fe9f3bee262c33136f9a99ba592e8a1a883a2b1570a473faf226d06ca6ef8bbb",
+    "sha256": "060cc08fc07a484b1b1e0d1e14196b77877c3a040972c2cab1aa1909b5a87c23",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -2880,7 +2880,7 @@
     "frames": 8,
     "sheet": "enemy-crystal/sprites/25.png",
     "rgb": "sd/ChaosHead/units/enemy-crystal/25.rgb",
-    "sha256": "4c09d376527aa2d07b4be0c862cbd7515979ede0d3d3568b7ad7fdd92fe78544",
+    "sha256": "fa52ce0e05f47624179482e59a9be3b0ee1aa1ed89e015bb1bae078b615921d1",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -2894,7 +2894,7 @@
     "frames": 8,
     "sheet": "enemy-crystal/sprites/26.png",
     "rgb": "sd/ChaosHead/units/enemy-crystal/26.rgb",
-    "sha256": "66bacaec1fcb6b6ccf5d12d3be4e891f18f35a1b3dc943049333c3fb36b1551f",
+    "sha256": "e9deb2d9f37041a46042b392bd47c6da05da1adccde61f05133209b5db063845",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -2908,7 +2908,7 @@
     "frames": 8,
     "sheet": "enemy-crystal/sprites/27.png",
     "rgb": "sd/ChaosHead/units/enemy-crystal/27.rgb",
-    "sha256": "e713664137adf73c0026282fa831ab962f9287930dc4e075ac9383eb590c1c0b",
+    "sha256": "98d245ab877b71682cb28ceeef5a16c81b3bbcd3d40c9138d4b429d5c70f7cf6",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -2922,7 +2922,7 @@
     "frames": 8,
     "sheet": "enemy-crystal/sprites/28.png",
     "rgb": "sd/ChaosHead/units/enemy-crystal/28.rgb",
-    "sha256": "43d0eed7d3c6943bdcc63ad0b3e3e7fd77048e0932d1fdf614407ea62853bb85",
+    "sha256": "14dbd12688fcd835317fe65b7f3d905fb539bcdcc93ea48fee9d1b5ba3e9a5ba",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -2936,7 +2936,7 @@
     "frames": 8,
     "sheet": "enemy-crystal/sprites/29.png",
     "rgb": "sd/ChaosHead/units/enemy-crystal/29.rgb",
-    "sha256": "15710ee33a132e5a50479e7dab8bd185c29416530bf49aea6893caff4be19c8e",
+    "sha256": "d36af91cd807369e23dea96bf71572419420bff2951831507fc5d476088cfb73",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -3230,7 +3230,7 @@
     "frames": 8,
     "sheet": "enemy-abyss/sprites/20.png",
     "rgb": "sd/ChaosHead/units/enemy-abyss/20.rgb",
-    "sha256": "fde3ff37e298c0e938a3f788ab433650bdc8a660cd9959871ac3e78dd30bbe63",
+    "sha256": "40b37c7594b7251cecfb11433f6c09125243e04469a31e6b86650cbe784a3c97",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -3244,7 +3244,7 @@
     "frames": 8,
     "sheet": "enemy-abyss/sprites/21.png",
     "rgb": "sd/ChaosHead/units/enemy-abyss/21.rgb",
-    "sha256": "ef19a1dfdb28bbb1f5c71d0a55da2a33b6849928be5fea2a90ef187c3a42ee26",
+    "sha256": "7edc2373da087f2d5c8bfe22ca3dd64c7122e48b139a915b1b8a9e669f45dcee",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -3258,7 +3258,7 @@
     "frames": 8,
     "sheet": "enemy-abyss/sprites/22.png",
     "rgb": "sd/ChaosHead/units/enemy-abyss/22.rgb",
-    "sha256": "042a8beedd8141eda005d2bfe118000ad4a979decd41d5cf3a6886778b496b4d",
+    "sha256": "e85729f3dd937255f801a684fcced9fc6a9178d3d51997830f2589732a14f696",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -3272,7 +3272,7 @@
     "frames": 8,
     "sheet": "enemy-abyss/sprites/23.png",
     "rgb": "sd/ChaosHead/units/enemy-abyss/23.rgb",
-    "sha256": "7b281567e0deaa022f5d9d50c387d7e7bf56ec74125796390325ad73350959e1",
+    "sha256": "b7f4a9bcba94bec01b30576eafa13bb2236191ef8333fd284f00eafb168cb93b",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -3286,7 +3286,7 @@
     "frames": 8,
     "sheet": "enemy-abyss/sprites/24.png",
     "rgb": "sd/ChaosHead/units/enemy-abyss/24.rgb",
-    "sha256": "ff08de89f17350b84ad38b8b3f38885e422a16c133780fdcf449dfbb3b6180b6",
+    "sha256": "b5a0294889ec6e7ac23922eb8052c8f5d4920d24200433f3905835cd46314682",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -3300,7 +3300,7 @@
     "frames": 8,
     "sheet": "enemy-abyss/sprites/25.png",
     "rgb": "sd/ChaosHead/units/enemy-abyss/25.rgb",
-    "sha256": "0cea9d38ce20956c903c7deca360706e65d36175d428ba97f3ee61f7b8c63bca",
+    "sha256": "de43735fc9755cf9720fc5a531d38a277a3c64aa53adaa497ed255d802f3f851",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -3314,7 +3314,7 @@
     "frames": 8,
     "sheet": "enemy-abyss/sprites/26.png",
     "rgb": "sd/ChaosHead/units/enemy-abyss/26.rgb",
-    "sha256": "b154c792e0cfa7d9465b284b2422a365d3538e1f55071bf3280b2962e538e1c9",
+    "sha256": "e286b924270f459796fb03ac1fcca450c78449cc841b4142c8dd24f5d5ebe703",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -3328,7 +3328,7 @@
     "frames": 8,
     "sheet": "enemy-abyss/sprites/27.png",
     "rgb": "sd/ChaosHead/units/enemy-abyss/27.rgb",
-    "sha256": "5b8a433fc94381b0d2c91c2addbafe3c74477c4f9d27aec0e76b333037b212c4",
+    "sha256": "9159cd62b6a95417ae3a4ec6c1c5a98561a6c71a5dedbeb281a0a0f40f105c0d",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -3342,7 +3342,7 @@
     "frames": 8,
     "sheet": "enemy-abyss/sprites/28.png",
     "rgb": "sd/ChaosHead/units/enemy-abyss/28.rgb",
-    "sha256": "873aaa1e60a5b335b2059447c3c8afafa6f767174241317a401af96e39118e15",
+    "sha256": "f5bd898bef14c011dd742d83cfceb01b11819a6d5aacee53501cb4d52e9d0503",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -3356,7 +3356,7 @@
     "frames": 8,
     "sheet": "enemy-abyss/sprites/29.png",
     "rgb": "sd/ChaosHead/units/enemy-abyss/29.rgb",
-    "sha256": "15b0627dd9284a42dbd536ba9e512207b30babe49d36d3b7af2ac298425346dd",
+    "sha256": "2586b3ea91cc3dec59b9f909cda6d3261c687ce3315ef7740f1b84446589fe59",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -3678,7 +3678,7 @@
     "frames": 8,
     "sheet": "enemy-swarm/sprites/22.png",
     "rgb": "sd/ChaosHead/units/enemy-swarm/22.rgb",
-    "sha256": "512e9ae06872ec55f1ec6ff5d9a36d240500a35c2fca0782d11c753fb02c2a6b",
+    "sha256": "44b81b6ccb11cfc16f3f75646e3638b8197363317a803e8fc6724f71efea29bf",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -3776,7 +3776,7 @@
     "frames": 8,
     "sheet": "enemy-swarm/sprites/29.png",
     "rgb": "sd/ChaosHead/units/enemy-swarm/29.rgb",
-    "sha256": "ae653c0d76f5af250a1b79c173b2a88055fa05cc9aaabc3aa4b35d33591536c5",
+    "sha256": "fa602273b24be2e9c849169afa5e332365458a3c8de20c6fbcb4626fce2c96f3",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -4070,7 +4070,7 @@
     "frames": 8,
     "sheet": "enemy-null/sprites/20.png",
     "rgb": "sd/ChaosHead/units/enemy-null/20.rgb",
-    "sha256": "5d5da9f8c49fc932163c276726e64292308b7601faff24ed92609d4c3b87ae0d",
+    "sha256": "6af1499030e4e5fa5592b82aca6c74e021affc6582c2c0ee99c2f6118e38aff0",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -4084,7 +4084,7 @@
     "frames": 8,
     "sheet": "enemy-null/sprites/21.png",
     "rgb": "sd/ChaosHead/units/enemy-null/21.rgb",
-    "sha256": "7ba51122c11a85c4848f02ee5196fa02f861eb4aafd14c46bdb8b3fc0e137958",
+    "sha256": "45df5460bb5c1d2a1ac349a03543ffc814c3f7cb0bb836ba8b48da46b9dd4c4f",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -4098,7 +4098,7 @@
     "frames": 8,
     "sheet": "enemy-null/sprites/22.png",
     "rgb": "sd/ChaosHead/units/enemy-null/22.rgb",
-    "sha256": "764511fce1afe323db24c5b7b2098b9180948abb114699b350207a929e797bf4",
+    "sha256": "a07253655b5056311431f93dd0245f688eb26bc0f0b92e2cdb4fb2677de949ae",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -4112,7 +4112,7 @@
     "frames": 8,
     "sheet": "enemy-null/sprites/23.png",
     "rgb": "sd/ChaosHead/units/enemy-null/23.rgb",
-    "sha256": "d3f811c7d847bbfd1769dcc0902270d2bab21cd9e72e1b275c5e3fb5db5c295a",
+    "sha256": "7a07acdf89b82ad3ca2bb22a20c2f19c22127ea28394531d1f2b5aa64071714e",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -4126,7 +4126,7 @@
     "frames": 8,
     "sheet": "enemy-null/sprites/24.png",
     "rgb": "sd/ChaosHead/units/enemy-null/24.rgb",
-    "sha256": "0c8fe9479cc59b4c07325e69d4a1a918e12eb13db5eefa5a503794161b13ad21",
+    "sha256": "f311682bb5c8b417e2e35189ec61e4580805c573188a4b12c3f3c49f06a4c9b2",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -4140,7 +4140,7 @@
     "frames": 8,
     "sheet": "enemy-null/sprites/25.png",
     "rgb": "sd/ChaosHead/units/enemy-null/25.rgb",
-    "sha256": "f1d1e6f458d92cfcc7717e8de201e8f8a8ae611060683792f5d881a2338b2582",
+    "sha256": "0988e2f9613dda35bab2d7fd41ec3a01a36e18baeb1ed4126df00e521b7e7429",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -4154,7 +4154,7 @@
     "frames": 8,
     "sheet": "enemy-null/sprites/26.png",
     "rgb": "sd/ChaosHead/units/enemy-null/26.rgb",
-    "sha256": "383f8598ea36e0f3bc10a5f4737331efe485c428acdc848da68b8bc3d99ae75b",
+    "sha256": "0391bcf31bc878da1a0409ab187f27b120813368695fb56a56a30dccd1baa402",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -4168,7 +4168,7 @@
     "frames": 8,
     "sheet": "enemy-null/sprites/27.png",
     "rgb": "sd/ChaosHead/units/enemy-null/27.rgb",
-    "sha256": "88cc1b667a35dafbdae71dc7cc4014a296d522dcf43156bd19ab087e085c972d",
+    "sha256": "55af2ca753efde8eff65db07fd62ad2dfb2a6633bf9fc6acd6f0b5a42bb4d1d6",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -4182,7 +4182,7 @@
     "frames": 8,
     "sheet": "enemy-null/sprites/28.png",
     "rgb": "sd/ChaosHead/units/enemy-null/28.rgb",
-    "sha256": "f459924063bc6fa731b51f11517ebd5bb633f36ba987d03348e0edfb90ec3452",
+    "sha256": "e5742e7549f5ab2f9586c355ce1fa8929bd7250fafd5383b77203d1c795fc121",
     "animation": "whole-sprite translation; articulated gait not included"
   },
   {
@@ -4196,7 +4196,7 @@
     "frames": 8,
     "sheet": "enemy-null/sprites/29.png",
     "rgb": "sd/ChaosHead/units/enemy-null/29.rgb",
-    "sha256": "54fcd00b3557e50e6a6b0a5c98354c14eac595d9751eba1959b87b981d9ac81f",
+    "sha256": "6c7511415bf8755d3c8806602144a490317ea83d27caaedac61bd35a5e427945",
     "animation": "whole-sprite translation; articulated gait not included"
   }
 ]

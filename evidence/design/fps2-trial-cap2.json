@@ -1,0 +1,153 @@
+{
+ "label": "A",
+ "date": "2026-12-07",
+ "runs": 3,
+ "conditions": {
+  "pc": "1440x900",
+  "sp": "390x844 DPR3 + CPU throttle 4"
+ },
+ "scenes": {
+  "pc/title-intro": {
+   "fps": 60,
+   "cpu": 3.03,
+   "p95": 16.8,
+   "max": 16.8,
+   "task": 1.31,
+   "script": 0.29,
+   "layout": 0,
+   "style": 0.03
+  },
+  "pc/title": {
+   "fps": 60,
+   "cpu": 2.82,
+   "p95": 16.8,
+   "max": 16.8,
+   "task": 1.23,
+   "script": 0.27,
+   "layout": 0,
+   "style": 0.02
+  },
+  "pc/hangar": {
+   "fps": 60,
+   "cpu": 1.41,
+   "p95": 16.8,
+   "max": 16.8,
+   "task": 0.53,
+   "script": 0.12,
+   "layout": 0,
+   "style": 0
+  },
+  "pc/battle": {
+   "fps": 60,
+   "cpu": 4.1,
+   "p95": 16.8,
+   "max": 16.8,
+   "task": 2.42,
+   "script": 0.34,
+   "layout": 0.03,
+   "style": 0.04,
+   "draw": 0.35
+  },
+  "pc/story": {
+   "fps": 60,
+   "cpu": 1.47,
+   "p95": 16.7,
+   "max": 16.8,
+   "task": 0.48,
+   "script": 0.12,
+   "layout": 0.05,
+   "style": 0.02
+  },
+  "pc/result": {
+   "fps": 60,
+   "cpu": 2.87,
+   "p95": 16.7,
+   "max": 16.8,
+   "task": 2.19,
+   "script": 0.24,
+   "layout": 0,
+   "style": 0
+  },
+  "pc/travel": {
+   "fps": 60,
+   "cpu": 2.54,
+   "p95": 16.7,
+   "max": 16.8,
+   "task": 0.93,
+   "script": 0.23,
+   "layout": 0,
+   "style": 0
+  },
+  "sp/title-intro": {
+   "fps": 60,
+   "cpu": 14.27,
+   "p95": 16.8,
+   "max": 16.8,
+   "task": 2.69,
+   "script": 0.62,
+   "layout": 0,
+   "style": 0.15
+  },
+  "sp/title": {
+   "fps": 60,
+   "cpu": 14.09,
+   "p95": 16.8,
+   "max": 16.8,
+   "task": 2.62,
+   "script": 0.6,
+   "layout": 0,
+   "style": 0.11
+  },
+  "sp/hangar": {
+   "fps": 60,
+   "cpu": 13.4,
+   "p95": 16.7,
+   "max": 16.8,
+   "task": 1.6,
+   "script": 0.26,
+   "layout": 0,
+   "style": 0
+  },
+  "sp/battle": {
+   "fps": 60,
+   "cpu": 15.4,
+   "p95": 16.7,
+   "max": 16.8,
+   "task": 7.52,
+   "script": 0.49,
+   "layout": 0.1,
+   "style": 0.11,
+   "draw": 0.45
+  },
+  "sp/story": {
+   "fps": 60,
+   "cpu": 13.3,
+   "p95": 16.8,
+   "max": 16.8,
+   "task": 0.7,
+   "script": 0.12,
+   "layout": 0.08,
+   "style": 0.04
+  },
+  "sp/result": {
+   "fps": 60,
+   "cpu": 15.41,
+   "p95": 16.7,
+   "max": 16.8,
+   "task": 9.37,
+   "script": 0.3,
+   "layout": 0.01,
+   "style": 0
+  },
+  "sp/travel": {
+   "fps": 60,
+   "cpu": 13.85,
+   "p95": 16.7,
+   "max": 16.8,
+   "task": 1.55,
+   "script": 0.22,
+   "layout": 0,
+   "style": 0
+  }
+ }
+}

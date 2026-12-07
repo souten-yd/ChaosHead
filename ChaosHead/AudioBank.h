@@ -3,7 +3,7 @@
 #include "Storage.h"
 namespace device {
 class AudioBank {
- Storage&storage;chaos::AssetCache sounds;struct Track{File file;int id=-1;chaos::WavInfo info{};bool valid=false;} tracks[2];
+ Storage&storage;chaos::AssetCache sounds;struct Track{File file;int id=-1;chaos::WavInfo info{};bool valid=false;} tracks[6];
  File stream;chaos::WavInfo streamInfo{};uint32_t remaining=0;int current=-1,pending=-1;uint8_t nextBuffer=0;bool running=false,hasQueued=false,starved=false;uint32_t duckUntil=0;
  static constexpr size_t kBufSamples=4096; // 256 ms/枚。キューは 2 枚までなので最大 512 ms 先まで積め、1 フレームが長くても途切れない（実測 12/06: 1024 サンプルでは戦闘 30 秒に 187 回）
  int16_t(*buffers)[kBufSamples]=nullptr; // PSRAM（内部 RAM を背景キャッシュへ回すため）。prepare で確保
@@ -16,12 +16,17 @@ class AudioBank {
   t.id=id;t.valid=(~crc)==r->crc;if(t.valid){f.seek(t.info.offset);t.file=f;}else f.close();return t.valid;
  }
  bool openTrack(int id){
-  Track*meta=nullptr;for(auto&t:tracks)if(t.id==id&&t.valid)meta=&t;if(!meta)return false;const auto*r=storage.images.record(chaos::AssetKind::Bgm,id);if(!r)return false;
+  Track*meta=nullptr;for(auto&t:tracks)if(t.id==id&&t.valid)meta=&t;if(!meta||!buffers)return false;const auto*r=storage.images.record(chaos::AssetKind::Bgm,id);if(!r)return false;
   CardLease lease;stream=meta->file;if(!stream||stream.size()!=r->bytes||!stream.seek(meta->info.offset)){stream=File();return false;}streamInfo=meta->info;remaining=streamInfo.bytes;current=id;running=true;hasQueued=starved=false;return true;
  }
 public:
  bool muted=false; // 出力の音量だけ 0 にする。再生処理・SD 読み込み・バッファ供給は通常どおり（計測の条件を変えない）
  void setMuted(bool m){muted=m;M5.Speaker.setVolume(m?0:128);}
+ // 設定の音量（0..10。6 が従来の固定の音量: BGM 80・効果音 150）。チャンネルごとの音量だけを変える（再生処理・SD 読み込みは同じ）
+ uint8_t bgmLevel=6,sfxLevel=6;
+ uint8_t bgmVolume(int base)const{int v=base*bgmLevel/6;return uint8_t(v>255?255:v);}
+ uint8_t sfxVolume()const{int v=150*sfxLevel/6;return uint8_t(v>255?255:v);}
+ void setLevels(uint8_t bgm,uint8_t sfx){bgmLevel=bgm>10?10:bgm;sfxLevel=sfx>10?10:sfx;M5.Speaker.setChannelVolume(0,bgmVolume(80));for(int i=1;i<4;i++)M5.Speaker.setChannelVolume(i,sfxVolume());}
  uint32_t queueGaps=0,readErrors=0;size_t loadedSounds=0;
  AudioBank(Storage&s):storage(s),sounds(s,2*1024*1024,psramAllocate,free){}
  size_t memory()const{return sounds.used();}
@@ -29,27 +34,42 @@ public:
   running=false;pending=-1;M5.Speaker.stop();M5.Speaker.end(); // joins playback task before immutable PCM cache is freed
   {CardLease lease;stream=File();for(auto&t:tracks){t.file.close();t=Track{};}}sounds.clear();for(auto&b:busy)b.store(false);current=-1;loadedSounds=0;
  }
- void prepare(uint8_t faction){
+ void prepare(int faction,const int16_t* extra=nullptr,size_t count=0){
   stop();if(!buffers)buffers=(int16_t(*)[kBufSamples])heap_caps_calloc(3,sizeof(int16_t)*kBufSamples,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);sounds.records(storage.records(),storage.count());queueGaps=readErrors=0;
   if(storage.manifestReady){
    for(size_t i=0;i<sizeof(chaos::kSoundNames)/sizeof(chaos::kSoundNames[0]);i++){
+    if(faction<0&&int(i)!=chaos::soundId("base_engine"))continue;
     auto*a=sounds.load(chaos::AssetKind::Sfx,i);chaos::WavInfo info;if(a&&chaos::parseWav((const uint8_t*)a->data,a->bytes,a->bytes,info))loadedSounds++;
    }
-   verifyTrack(tracks[0],faction*5+1);verifyTrack(tracks[1],faction*5+3);
+   if(faction>=0){verifyTrack(tracks[0],faction*5+1);verifyTrack(tracks[1],faction*5+3);}
+   size_t slot=2;
+   for(size_t i=0;i<count&&slot<sizeof(tracks)/sizeof(tracks[0]);i++){
+    bool duplicate=false;
+    for(const auto& track:tracks)duplicate|=track.valid&&track.id==extra[i];
+    if(extra[i]>=0&&!duplicate&&verifyTrack(tracks[slot],extra[i]))slot++;
+   }
   }
-  M5.Speaker.setBufferReleaseCallback(this,release);M5.Speaker.begin();M5.Speaker.setVolume(muted?0:128);M5.Speaker.setChannelVolume(0,80);for(int i=1;i<4;i++)M5.Speaker.setChannelVolume(i,150);
+  M5.Speaker.setBufferReleaseCallback(this,release);M5.Speaker.begin();M5.Speaker.setVolume(muted?0:128);M5.Speaker.setChannelVolume(0,bgmVolume(80));for(int i=1;i<4;i++)M5.Speaker.setChannelVolume(i,sfxVolume());
   sounds.lock(true);if(tracks[0].valid)openTrack(tracks[0].id);
  }
- void boss(){if(tracks[1].valid)pending=tracks[1].id;}
+ void select(int id){
+  if(id<0)return;
+  for(const auto& track:tracks)if(track.valid&&track.id==id){
+   if(running)pending=id;
+   else if(!openTrack(id))readErrors++;
+   return;
+  }
+ }
+ void boss(){select(tracks[1].id);}
  void play(const char*name,bool important=false){
   int id=chaos::soundId(name);auto*a=id<0?nullptr:sounds.get(chaos::AssetKind::Sfx,id);chaos::WavInfo info;
   if(!a||!chaos::parseWav((const uint8_t*)a->data,a->bytes,a->bytes,info)){if(important)M5.Speaker.tone(330,35,1);return;}
   int channel=important?1:!M5.Speaker.isPlaying(2)?2:!M5.Speaker.isPlaying(3)?3:-1;if(channel<0)return;
-  if(important){duckUntil=millis()+info.bytes/32;M5.Speaker.setChannelVolume(0,38);}
+  if(important){duckUntil=millis()+info.bytes/32;M5.Speaker.setChannelVolume(0,bgmVolume(38));}
   const int16_t*pcm=(const int16_t*)((const uint8_t*)a->data+info.offset);M5.Speaker.playRaw(pcm,info.bytes/2,info.sampleRate,false,1,channel,important);
  }
  void update(){
-  M5.Speaker.setChannelVolume(0,millis()<duckUntil?38:80);if(!running)return;if(pending==current)pending=-1;
+  M5.Speaker.setChannelVolume(0,bgmVolume(millis()<duckUntil?38:80));if(!running)return;if(pending==current)pending=-1;
   if(pending>=0&&pending!=current){bool held=false;for(auto&b:busy)held|=b.load(std::memory_order_acquire);if(!M5.Speaker.isPlaying(0)&&!held){int id=pending;pending=-1;if(!openTrack(id)){running=false;readErrors++;}}else return;}
  for(int fill=0;fill<3;fill++){
   if(M5.Speaker.isPlaying(0)>=2)return;

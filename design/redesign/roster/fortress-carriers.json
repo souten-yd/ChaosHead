@@ -1,0 +1,5 @@
+[
+ {"id":"iron-scissorspan","name":"シザー・スパン","faction":"enemy-iron","role":"工廠の部材を運び、段差に橋を架ける移動要塞","silhouette":"大型の二連履帯、平たい鉄甲板、折り畳まれた長い昇降梁","motionPlan":"走行中は梁を低く畳む。停車後に地面へ支持材を下ろし、昇降梁を段階的にせり出す"},
+ {"id":"crystal-ribcarrier","name":"リブ・キャリア","faction":"enemy-crystal","role":"坑道の地上班を運ぶ移動避難拠点","silhouette":"多数の短い柱脚と、背の下に空洞を通す低い紫色の晶礁アーチ","motionPlan":"脚の歩幅を別々に変えて車体を保ち、停止時は空洞側面の桟橋を下ろす"},
+ {"id":"human-duneferry","name":"デューン・フェリー","faction":"human-enemy","role":"砂地を横断する地上輸送要塞","silhouette":"大きく膨らんだ低圧車輪列と、低い流線形の胴、小さな操縦塔","motionPlan":"車輪を上下させながら砂地を渡る。乗降時は胴を地面近くへ沈める"}
+]

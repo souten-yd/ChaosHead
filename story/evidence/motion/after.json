@@ -13,28 +13,25 @@
     "issues": []
    },
    "slow": {
-    "frames": 82,
+    "frames": 3000,
     "phases": [
-     1,
-     11
+     1
     ],
     "summary": {},
     "issues": []
    },
    "jitter": {
-    "frames": 43,
+    "frames": 3000,
     "phases": [
-     1,
-     11
+     1
     ],
     "summary": {},
     "issues": []
    },
    "gap": {
-    "frames": 154,
+    "frames": 3000,
     "phases": [
-     1,
-     11
+     1
     ],
     "summary": {},
     "issues": []
@@ -42,69 +39,33 @@
   },
   "planet-cruise": {
    "steady": {
-    "frames": 653,
+    "frames": 3000,
     "phases": [
-     1,
-     2,
-     3,
-     4,
-     5,
-     7,
-     8,
-     9,
-     10,
-     11
+     1
     ],
     "summary": {},
     "issues": []
    },
    "slow": {
-    "frames": 337,
+    "frames": 3000,
     "phases": [
-     1,
-     2,
-     3,
-     4,
-     5,
-     7,
-     8,
-     9,
-     10,
-     11
+     1
     ],
     "summary": {},
     "issues": []
    },
    "jitter": {
-    "frames": 176,
+    "frames": 3000,
     "phases": [
-     1,
-     2,
-     3,
-     4,
-     5,
-     7,
-     8,
-     9,
-     10,
-     11
+     1
     ],
     "summary": {},
     "issues": []
    },
    "gap": {
-    "frames": 649,
+    "frames": 3000,
     "phases": [
-     1,
-     2,
-     3,
-     4,
-     5,
-     7,
-     8,
-     9,
-     10,
-     11
+     1
     ],
     "summary": {},
     "issues": []
@@ -112,73 +73,33 @@
   },
   "star-jump": {
    "steady": {
-    "frames": 748,
+    "frames": 3000,
     "phases": [
-     1,
-     2,
-     3,
-     4,
-     5,
-     6,
-     7,
-     8,
-     9,
-     10,
-     11
+     1
     ],
     "summary": {},
     "issues": []
    },
    "slow": {
-    "frames": 385,
+    "frames": 3000,
     "phases": [
-     1,
-     2,
-     3,
-     4,
-     5,
-     6,
-     7,
-     8,
-     9,
-     10,
-     11
+     1
     ],
     "summary": {},
     "issues": []
    },
    "jitter": {
-    "frames": 206,
+    "frames": 3000,
     "phases": [
-     1,
-     2,
-     3,
-     4,
-     5,
-     6,
-     7,
-     8,
-     9,
-     10,
-     11
+     1
     ],
     "summary": {},
     "issues": []
    },
    "gap": {
-    "frames": 743,
+    "frames": 3000,
     "phases": [
-     1,
-     2,
-     3,
-     4,
-     5,
-     6,
-     7,
-     8,
-     9,
-     10,
-     11
+     1
     ],
     "summary": {},
     "issues": []
