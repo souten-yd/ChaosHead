@@ -124,3 +124,8 @@ same painting as its story placement. The support leg braces the
 single-wheel chassis and the claw follows the shoulder as the arm
 reaches in the finisher. The story painting remains the browser
 fallback while the articulated layers load.
+
+Pressure Bell articulates the stage 65 boss placement on `wildlife-40`.
+The oral arms trail at different phases during movement. Its finisher
+compresses the bell, swells the pressure bladders and releases the arms
+in a quick snap. The stage retains its existing boss damage rules.

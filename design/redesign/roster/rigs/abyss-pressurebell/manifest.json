@@ -1,0 +1,77 @@
+{
+  "unit": "abyss-pressurebell",
+  "source": "../../sprites/abyss-pressurebell.png",
+  "sourceSha256": "53762a0e2c13a4c6bd0d25a2c4dfbdb9733ed7a7f379d8d86b9403a844125bb4",
+  "drawOrder": [
+    "left_arms",
+    "right_arms",
+    "chassis",
+    "bladders"
+  ],
+  "parts": {
+    "left_arms": {
+      "path": "left_arms.png",
+      "origin": [
+        42,
+        54
+      ],
+      "pivot": [
+        69,
+        14
+      ],
+      "size": [
+        84,
+        101
+      ],
+      "sha256": "f1d1016fa1b7c384cae8f6008e6f792857c9d60fd6e560ce60be5f6249978311"
+    },
+    "right_arms": {
+      "path": "right_arms.png",
+      "origin": [
+        95,
+        49
+      ],
+      "pivot": [
+        65,
+        9
+      ],
+      "size": [
+        104,
+        102
+      ],
+      "sha256": "bd3f7d54292805bc58b4ca2fb4f46b575db3120566d9ba28d45af72743af3ccb"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        68,
+        3
+      ],
+      "pivot": [
+        60,
+        151
+      ],
+      "size": [
+        146,
+        122
+      ],
+      "sha256": "2e227ad679f8a333bb08d06459fcf8690be6bd3d80b80c9a257eb95931947f83"
+    },
+    "bladders": {
+      "path": "bladders.png",
+      "origin": [
+        42,
+        20
+      ],
+      "pivot": [
+        42,
+        17
+      ],
+      "size": [
+        60,
+        41
+      ],
+      "sha256": "5f68668358eb8786a1af289ddcaf4b7a5031acd0b1a2fa9909c32dc7d06d7638"
+    }
+  }
+}
