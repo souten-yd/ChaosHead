@@ -47,9 +47,9 @@ Primary build/board references: [Arduino-ESP32 3.3.13](https://github.com/espres
 
 ### CoreS3 faction artwork
 
-The 15 wildlife, 30 Swarm and 22 Null campaign rigs use shared animation pose
-indices with 35 RGB565 frames per unit baked from the browser battle
-renderer. The firmware draws target-dependent attack effects separately.
+The campaign uses shared animation pose indices with 35 RGB565 frames
+per unit baked from the browser battle renderer. The SD pack includes 165
+wildlife and alien-faction rigs and 17 Human Army rigs. The firmware draws target-dependent attack effects separately.
 Rebuild the browser bundle with `python3 tools/build_browser_game.py`, then
 run `node tools/build_faction_cores3.cjs` with Playwright and Chromium
 available. `python3 story/install_sd.py /path/to/sd-root` verifies and
@@ -61,3 +61,7 @@ each). Missing media, failed allocation, invalid size or a CRC mismatch
 leave the existing unit renderer available per unit. Rendering uses the
 preloaded pixels throughout battle. Device timing and LCD appearance
 require hardware verification.
+
+The Iron, Crystal, Abyss and Human Army exports fit the full animation envelope inside each frame so
+linked carts and long tool arms remain visible. CoreS3 draws the attack's
+targeting effects separately.
