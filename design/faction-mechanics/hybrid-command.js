@@ -13,6 +13,12 @@ const hybridCommand=[
   {id:'hybrid-ossuary',name:'オッサリウム・ウォード',rank:'大ボス',mobility:'分節脊柱・六脚',
    origin:'崩れた病棟を支える六脚型の移動施設。三節の背骨をうねらせ、下ろした脚へ順に荷重を移しながら進む。',
    colors:['#bba5b9','#57465c','#cafaac'], graftRig:'ward',weapons:['背弁順射','六脚固定・隔膜盾','連節肋圧崩し']},
+  {id:'hybrid-tarsus',name:'ターサス・キャリア',rank:'中ボス',mobility:'六脚・可変腱索',
+   origin:'培養槽を段差越しに運んだ荷役機。六脚で荷を支え、先端の腱索で前方の足場を引き寄せる。',
+   colors:['#c7b6a7','#594c57','#d9ffbd'],graftRig:'tarsus',weapons:['前脚短打','腱索引き戻し','六脚反動突き']},
+  {id:'hybrid-diaphragm',name:'ダイアフラム・ハルク',rank:'大ボス',mobility:'三連隔膜・反動浮上',
+   origin:'沈んだ病棟を持ち上げた浮力装置。三枚の隔膜を時間差で収縮させ、中央の骨格を浮かせる。',
+   colors:['#a7bccf','#3b4e64','#ffd5a6'],graftRig:'diaphragm',weapons:['隔膜順射','背膜圧力盾','三拍・全膜放圧']},
 ];
 
 function bossSternum(unit,mode,t,p,c) {
@@ -95,12 +101,46 @@ function bossOssuary(unit,mode,t,p,c) {
   }
 }
 
+function bossTarsus(unit,mode,t,p,c) {
+  const stride=t*(mode===1?6:2.3);
+  ctx.translate(mode===1?Math.sin(t*2)*41:mode===4?c*35:0,Math.sin(stride)*4);
+  hybridSac(-11,-8,52,21,-.12,unit);
+  for(let i=0;i<6;i++){
+    const x=i*16-43;
+    const step=Math.sin(stride+i*Math.PI)*(mode===1?17:5);
+    const knee=[x+step,23], foot=[x+step*.6,48-Math.max(0,step)*.68];
+    hybridJoint([x*.78,4],knee,unit,7);
+    hybridJoint(knee,foot,unit,5);
+  }
+  const elbow=[40+c*18,-16], tip=[69+c*21,7];
+  hybridJoint([11,-5],elbow,unit,9);
+  hybridJoint(elbow,tip,unit,6);
+  if(mode===2&&p>.37)hybridWave(tip[0]+(p-.37)*154,7,12,unit);
+  if(mode===3)hybridJoint(tip,[174-c*56,25],unit,3.2);
+  if(mode===4&&p>.35)for(let i=0;i<3;i++)hybridWave(68+(p-.35)*140-i*14,17+i*12,11+c*16,unit,3);
+}
+
+function bossDiaphragm(unit,mode,t,p,c) {
+  const pulse=t*(mode===1?5.1:2.2);
+  ctx.translate(mode===1?Math.sin(t*2)*39:0,Math.sin(pulse)*(mode===1?23:6));
+  hybridJoint([-43,12],[47,12],unit,9);
+  for(let i=0;i<3;i++){
+    const beat=Math.sin(pulse-i*1.27), x=i*37-37;
+    const y=-14+beat*6, width=23+c*8+beat*3;
+    hybridSac(x,y,width,19-beat*4,.18*beat,unit);
+    hybridJoint([x,y+9],[x+beat*9,33],unit,7);
+    if(mode===2&&p>.35+i*.07)hybridWave(60+p*134-i*13,y,10,unit,2.5);
+    if(mode===4&&p>.35+i*.067)hybridWave(75+(p-.35)*159-i*18,13-i*13,15+c*16,unit,3.1);
+  }
+  if(mode===3)hybridSac(64,0,10+c*4,21+c*16,-.14,unit);
+}
+
 function drawHybridCommand(unit,mode,t) {
   ctx.save();
   ctx.translate(233,154);
   ctx.scale(1.55,1.55);
   const p=t%2.3/2.3,c=mode>=2?Math.sin(p*Math.PI)**2:0;
-  const render={sternum:bossSternum,mantid:bossMantid,pump:bossVentricle,ward:bossOssuary};
+  const render={sternum:bossSternum,mantid:bossMantid,pump:bossVentricle,ward:bossOssuary,tarsus:bossTarsus,diaphragm:bossDiaphragm};
   render[unit.graftRig](unit,mode,t,p,c);
   ctx.restore();
 }

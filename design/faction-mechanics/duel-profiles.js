@@ -166,6 +166,8 @@ const duelProfiles = {
   'hybrid-mantid':    [70,[169,24],[255,20,'pull',70],[283,58]],
   'hybrid-ventricle': [84,[283,18],[252,18,'retreat',57],[351,49]],
   'hybrid-ossuary':   [54,[291,21],[229,14,'guard',30],[370,56]],
+  'hybrid-tarsus':   [68,[173,23],[257,19,'pull',69],[306,55]],
+  'hybrid-diaphragm':[63,[286,20],[231,14,'guard',29],[373,55]],
   'wildlife-flintback':[79,[126,24],[168,19,'advance',68],[253,55]],
   'wildlife-driftbell':[77,[177,21],[225,16,'retreat',70],[309,47]],
   'wildlife-landwhale':[46,[173,24],[198,27,'push',73],[296,55]],
