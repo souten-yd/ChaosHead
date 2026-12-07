@@ -62,3 +62,8 @@ Finisher selections use distinct poses.
 
 Breakwater Liftrunner uses `ally-50`. Both lift fans tilt independently
 while its front ramp has distinct beam, braking and finisher poses.
+
+Gyromantis uses the existing `enemy-swarm-07` sword unit. Five layers
+retain the original illustration at rest. The running legs counter-swing
+and the sickle folds before the sweep. The RGB565 atlas also includes the
+wing flare and finisher poses for the corresponding attack states.

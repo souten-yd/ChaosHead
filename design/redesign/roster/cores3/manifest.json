@@ -144,6 +144,21 @@
       "crc32": 360271953
     },
     {
+      "id": 2567,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-enemy-swarm-07.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "690f70f62eb19f5442133c59f8d9a4bf50aa817abff8e3e56f597adac900eaeb",
+      "crc32": 3830783766
+    },
+    {
       "id": 2820,
       "alternates": [
         6

@@ -1,0 +1,94 @@
+{
+  "unit": "swarm-gyromantis",
+  "source": "../../sprites/swarm-gyromantis.png",
+  "sourceSha256": "094c9d7cfdbd9918e17f48e04ca12d17ed068f8f48dfd61cd05b51384886f6fa",
+  "drawOrder": [
+    "hindlegs",
+    "foreleg",
+    "wing",
+    "chassis",
+    "sickle"
+  ],
+  "parts": {
+    "hindlegs": {
+      "path": "hindlegs.png",
+      "origin": [
+        59,
+        79
+      ],
+      "pivot": [
+        63,
+        8
+      ],
+      "size": [
+        82,
+        76
+      ],
+      "sha256": "b4e0259f2bbd3b8e80b13edec2a835020dbb61dc7b5fd9b9e01c51aa33d63931"
+    },
+    "foreleg": {
+      "path": "foreleg.png",
+      "origin": [
+        141,
+        81
+      ],
+      "pivot": [
+        14,
+        2
+      ],
+      "size": [
+        42,
+        74
+      ],
+      "sha256": "bb130c1f332d78322e9b1bca47e6e38e2e6a1c01b58c2dee023081c816975e85"
+    },
+    "wing": {
+      "path": "wing.png",
+      "origin": [
+        44,
+        23
+      ],
+      "pivot": [
+        101,
+        33
+      ],
+      "size": [
+        106,
+        46
+      ],
+      "sha256": "0380a5cd482aba6025dda78dd00d46df390a58fecfe4d03cdfd17eac45702893"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        48,
+        3
+      ],
+      "pivot": [
+        80,
+        151
+      ],
+      "size": [
+        159,
+        108
+      ],
+      "sha256": "2d362102ea6c5e7fbc46b4a2510669c0033f88e45605cb03638153e79e9027cd"
+    },
+    "sickle": {
+      "path": "sickle.png",
+      "origin": [
+        166,
+        47
+      ],
+      "pivot": [
+        5,
+        16
+      ],
+      "size": [
+        46,
+        75
+      ],
+      "sha256": "bc67dab009a0a3924c51719a5f80e0890632f3ce18500b71887f49b415818286"
+    }
+  }
+}
