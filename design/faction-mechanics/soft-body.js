@@ -1,6 +1,7 @@
 'use strict';
 
 function drawAbyss(ctx, unit, mode, t) {
+  const inverse=ctx.getTransform().inverse();
   const [edge, membrane, light] = unit.colors;
   const phase = t % 2.3 / 2.3;
   const pressure = mode >= 2 ? Math.sin(phase * Math.PI) ** 2 : 0;
@@ -34,7 +35,7 @@ function drawAbyss(ctx, unit, mode, t) {
       y += Math.sin(angle) * unit.spacing;
     }
     const last = spine.at(-1);
-    centers.push(ctx.getTransform().transformPoint(last));
+    centers.push(inverse.transformPoint(ctx.getTransform().transformPoint(last)));
     plate(spine.map(v => v.left).concat(spine.slice().reverse().map(v => v.right)), membrane, edge);
     ctx.strokeStyle = edge;
     ctx.lineWidth = .8;

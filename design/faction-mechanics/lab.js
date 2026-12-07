@@ -82,7 +82,7 @@ function hull(model, accent, frame, light) {
   }
 }
 
-function fire(unit, muzzles, phase, accent) {
+function fire(unit, muzzles, phase, accent, mode) {
   const p = Math.max(0, Math.min(1, (phase - 0.34) * 1.75));
   if (p === 0 || p === 1) return;
   ctx.strokeStyle = accent;
@@ -116,64 +116,22 @@ function fire(unit, muzzles, phase, accent) {
   ctx.globalAlpha = 1;
 }
 
-function draw(now) {
-  const unit = units[select.selectedIndex];
+function renderMachine(unit, mode, t) {
+  if (unit.platform) return drawHuman(unit, mode, t);
+  if (unit.anatomy) return drawWildlife(unit, mode, t);
+  if (unit.symbiosis) return drawHybrid(unit, mode, t);
+  if (unit.optics) return drawPrism(unit, mode, t);
+  if (unit.architecture) return drawVerdant(unit, mode, t);
+  if (unit.pattern) return drawNullMachine(unit, mode, t);
+  if (unit.formation) return drawSwarm(unit, mode, t);
+  if (unit.machine) return drawIron(unit, mode, t);
+  if (unit.form) return drawCrystal(unit, mode, t);
+  if (unit.arms) return drawAbyss(ctx, unit, mode, t);
   const [accent, frame, light] = unit.colors;
-  const t = Math.max(0, (now - started) / 1000);
   const phase = t % 2.3 / 2.3;
   const motion = t * (mode === 1 ? 7 : 2);
   const charge = mode >= 2 ? Math.sin(phase * Math.PI) : 0;
-  ctx.clearRect(0,0,640,320);
-  if (unit.platform) {
-    drawHuman(unit, mode, t);
-    requestAnimationFrame(draw);
-    return;
-  }
-  if (unit.anatomy) {
-    drawWildlife(unit, mode, t);
-    requestAnimationFrame(draw);
-    return;
-  }
-  if (unit.symbiosis) {
-    drawHybrid(unit, mode, t);
-    requestAnimationFrame(draw);
-    return;
-  }
-  if (unit.optics) {
-    drawPrism(unit, mode, t);
-    requestAnimationFrame(draw);
-    return;
-  }
-  if (unit.architecture) {
-    drawVerdant(unit, mode, t);
-    requestAnimationFrame(draw);
-    return;
-  }
-  if (unit.pattern) {
-    drawNullMachine(unit, mode, t);
-    requestAnimationFrame(draw);
-    return;
-  }
-  if (unit.formation) {
-    drawSwarm(unit, mode, t);
-    requestAnimationFrame(draw);
-    return;
-  }
-  if (unit.machine) {
-    drawIron(unit, mode, t);
-    requestAnimationFrame(draw);
-    return;
-  }
-  if (unit.form) {
-    drawCrystal(unit, mode, t);
-    requestAnimationFrame(draw);
-    return;
-  }
-  if (unit.arms) {
-    drawAbyss(ctx, unit, mode, t);
-    requestAnimationFrame(draw);
-    return;
-  }
+  const inverse = ctx.getTransform().inverse();
   ctx.save();
   ctx.translate(265 + (mode === 1 ? Math.sin(t*2) * 65 : 0), 160 + Math.sin(motion) * (unit.body === 'cradle' ? 2 : 7));
   ctx.scale(1.65,1.65);
@@ -186,7 +144,13 @@ function draw(now) {
   });
   hull(unit.body,accent,frame,light);
   ctx.restore();
-  if (mode >= 2) fire(unit,muzzles,phase,light);
+  if (mode >= 2) fire(unit,muzzles.map(point => inverse.transformPoint(point)),phase,light,mode);
+}
+
+function draw(now) {
+  ctx.clearRect(0,0,640,320);
+  if (Duel.active) Duel.draw(now);
+  else renderMachine(units[select.selectedIndex], mode, Math.max(0,(now-started)/1000));
   requestAnimationFrame(draw);
 }
 requestAnimationFrame(draw);

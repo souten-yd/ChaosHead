@@ -42,6 +42,23 @@ async function verify() {
         sequences.set(sequence, label);
       }
     }
+    await page.selectOption('#unit','orbit-keel');
+    await page.locator('#duel-toggle').click();
+    await page.selectOption('#opponent','abyss-siphon');
+    await page.locator('#duel-start').click();
+    const actions=page.locator('#duel-actions button');
+    assert(await actions.nth(4).isDisabled(), 'ultimate requires charge');
+    for(const attack of [0,2,4,2,2,2,2]) {
+      if(await actions.nth(attack).isDisabled())break;
+      await actions.nth(attack).click();
+      await page.evaluate(()=>window.renderFrame(Duel.time+1100));
+    }
+    const result=await page.evaluate(()=>Duel.fighters.map(({hp,energy})=>({hp,energy})));
+    assert(result.every(({hp})=>hp<100), 'both fighters take damage');
+    assert(result.some(({hp})=>hp===0), 'duel ends with a knockout');
+    await page.locator('#duel-start').click();
+    assert(await page.evaluate(()=>Duel.fighters.every(({hp,energy})=>hp===100&&energy===0)));
+    await page.locator('#duel-toggle').click();
     assert.deepEqual(errors, []);
     console.log(`${options.length} machines, ${sequences.size} distinct animated mode sequences`);
   } finally {
