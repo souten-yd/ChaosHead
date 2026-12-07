@@ -1,0 +1,92 @@
+{
+  "records": [
+    {
+      "id": 512,
+      "path": "ridge-mantis.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "92e6a74d11a87007dab36af0539d38d78d81fd719aab62a2d304e6faf65716a8",
+      "crc32": 1952590163
+    },
+    {
+      "id": 514,
+      "path": "wildlife-02.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "735d74c7b67a328ab0f313fa3c6a225f29df04b7b8620a8963b1374f0170a040",
+      "crc32": 3182756040
+    },
+    {
+      "id": 517,
+      "path": "wildlife-05.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "837939e9b891cacb0f8ff59116b3702c3ed07d39547c6048e141315395ecc5b2",
+      "crc32": 2346193654
+    },
+    {
+      "id": 515,
+      "path": "wildlife-03.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "4092d24321cb6ec1668e5edefe9652b3bac39280de69eb37be05079fa06ee4ef",
+      "crc32": 946637582
+    },
+    {
+      "id": 518,
+      "path": "wildlife-06.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "9161c34ae16c52e51a374f92dc8586c2252dac188a89b7bf600e07fdd538faf7",
+      "crc32": 447734644
+    },
+    {
+      "id": 516,
+      "path": "wildlife-04.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "4e77155445fd375e19f5e891b63f149441851962ef70ea4922ac76f8dfb9a1d9",
+      "crc32": 1986311499
+    },
+    {
+      "id": 522,
+      "path": "wildlife-10.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "08e93527ba2970d79442b5e768fac8554e9cae5d181361313b605edbe4655bf6",
+      "crc32": 3891616637
+    },
+    {
+      "id": 519,
+      "path": "wildlife-07.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "f6022f96cf523625d8c5a948bc5db5c8a3248cf763ea9ee6f046c66950a0e93b",
+      "crc32": 4270028654
+    }
+  ]
+}

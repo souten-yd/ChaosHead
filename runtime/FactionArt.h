@@ -2,9 +2,18 @@
 #pragma once
 #include "Animation.h"
 namespace chaos {
-inline constexpr uint16_t kRidgeMantisKey=0x0200;
+struct FactionArt { uint16_t key; const char* path; uint32_t crc; };
 inline constexpr uint8_t kFactionPoseWidth=72, kFactionPoseHeight=56;
-inline constexpr uint32_t kFactionPoseBytes=282240, kRidgeMantisCrc=1952590163u;
-inline constexpr const char* kRidgeMantisPath="/ChaosHead/story/variants/ridge-mantis.rgb";
+inline constexpr uint32_t kFactionPoseBytes=282240;
+inline constexpr FactionArt kFactionArt[]={
+ {512,"/ChaosHead/story/variants/ridge-mantis.rgb",1952590163u},
+ {514,"/ChaosHead/story/variants/wildlife-02.rgb",3182756040u},
+ {517,"/ChaosHead/story/variants/wildlife-05.rgb",2346193654u},
+ {515,"/ChaosHead/story/variants/wildlife-03.rgb",946637582u},
+ {518,"/ChaosHead/story/variants/wildlife-06.rgb",447734644u},
+ {516,"/ChaosHead/story/variants/wildlife-04.rgb",1986311499u},
+ {522,"/ChaosHead/story/variants/wildlife-10.rgb",3891616637u},
+ {519,"/ChaosHead/story/variants/wildlife-07.rgb",4270028654u},
+};
 static_assert(kFactionPoseBytes==kFactionPoseWidth*kFactionPoseHeight*kPoseCount*2,"Faction pose size");
 }

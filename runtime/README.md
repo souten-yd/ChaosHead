@@ -47,15 +47,16 @@ Primary build/board references: [Arduino-ESP32 3.3.13](https://github.com/espres
 
 ### CoreS3 faction artwork
 
-The stage 2 Ridge Mantis (`wildlife-00`) uses the shared animation pose
-indices with 35 RGB565 frames baked from the browser battle renderer.
+The eight wildlife entries in stage 2 use shared animation pose indices
+with 35 RGB565 frames per unit baked from the browser battle renderer.
 Rebuild the browser bundle with `python3 tools/build_browser_game.py`, then
 run `node tools/build_faction_cores3.cjs` with Playwright and Chromium
 available. `python3 story/install_sd.py /path/to/sd-root` verifies and
-installs the atlas to `ChaosHead/story/variants/ridge-mantis.rgb`.
+installs the atlas files in `ChaosHead/story/variants/`.
 
-The device preloads the 282,240-byte atlas into PSRAM only for stages that
-use the unit. Missing media, failed allocation, invalid size or a CRC
-mismatch leave the existing unit renderer available. Rendering uses the
+The device preloads only atlases required by the starting stage. The
+stage roster plus its boss bounds the cache to nine atlases (282,240 bytes
+each). Missing media, failed allocation, invalid size or a CRC mismatch
+leave the existing unit renderer available per unit. Rendering uses the
 preloaded pixels throughout battle. Device timing and LCD appearance
 require hardware verification.
