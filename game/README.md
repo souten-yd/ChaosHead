@@ -99,3 +99,9 @@ The faction mechanics sketches listed above are available for review in the
 lab. Campaign play defaults to the established raster art. Append
 `?art=prototype` to the browser game URL to review the sketches in battle.
 See the [artwork production notes](../design/faction-mechanics/ARTWORK.md).
+
+The browser campaign displays illustrated articulated sprites for Telltale
+(`enemy-27`, stage 15) and Basalt Bell Grazer (`wildlife-08`, the stage 9
+boss). Both are bundled for offline play. Their existing catalog IDs and
+shared combat data drive the animations. CoreS3 currently uses its existing
+sprites for these entries.

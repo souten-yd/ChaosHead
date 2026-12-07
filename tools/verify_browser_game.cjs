@@ -17,6 +17,21 @@ const credits=await page.evaluate(()=>ChaosGame.setting(1));await page.reload();
 await page.uncheck('#storyMode');await page.selectOption('#stage','2');await page.locator('#start').click();
 // The actor uses the shared lab rig at battle scale and restores the canvas
 // state, while adjacent catalog IDs still use the existing sprite renderer.
+const illustratedPoses=await page.evaluate(async()=>{
+ const ctx=document.createElement('canvas').getContext('2d');
+ await Promise.all([...illustratedRigs.values()].map(rig=>rig.ready));
+ return [...illustratedRigs.keys()].map(key=>[key,[0,1,2,3,4].map(state=>{
+  ctx.clearRect(0,0,300,150);
+  const rendered=drawIllustratedRig(ctx,{key},{side:1,state,attack:3},120,130,.48,1,550,75);
+  let checksum=0;
+  for(const value of ctx.getImageData(72,65,96,69).data)checksum=(checksum*31+value)>>>0;
+  return rendered?checksum:0;
+ })]);
+});
+for(const [key,poses] of illustratedPoses){
+ assert(poses.every(Boolean),key);
+ assert.equal(new Set(poses).size,5,key);
+}
 const stageDefinitions=JSON.parse(fs.readFileSync(root+'/runtime/stages.json','utf8')).stages;
 const coveredStages=new Set([1,2,8]);
 const stageEnemies=stageDefinitions.filter(stage=>coveredStages.has(stage.id)||/^(enemy-swarm|enemy-null|enemy-iron|enemy-crystal|enemy-abyss)-/.test(stage.bossKey))
