@@ -69,3 +69,10 @@ targeting effects separately.
 The faction-mechanics atlases in this section are experimental geometry
 studies. Firmware defaults to the established raster artwork. Build with
 `-DCHAOS_EXPERIMENTAL_FACTION_ART` to exercise the prototype atlases on CoreS3.
+
+Telltale and Basalt Bell Grazer are raster artwork variants enabled in the
+standard firmware. The same browser renderer bakes the 35 poses per unit.
+After building the browser game, run
+`node tools/build_faction_cores3.cjs --illustrated` with Playwright and
+Chromium. The SD installer verifies and installs both illustrated atlases.
+A failed preload falls back to the existing unit artwork.

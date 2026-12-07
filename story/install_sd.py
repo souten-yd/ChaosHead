@@ -44,13 +44,14 @@ def install(output):
   raw=(arc/'arc-index.rgb').read_bytes()
   if len(raw)!=record['bytes'] or len(raw)!=record['width']*record['height']*record['frames']*2 or hashlib.sha256(raw).hexdigest()!=record['sha256'] or zlib.crc32(raw)!=record['crc32']:raise ValueError('Arc Index integrity failure')
   records.append((dict(record,path='variants/arc-index.rgb'),raw))
- faction=ROOT.parent/'design/faction-mechanics/cores3'
- for record in json.loads((faction/'manifest.json').read_text())['records']:
-  source=(faction/record['path']).resolve()
-  if source.parent!=faction.resolve() or not source.is_file():raise ValueError('Unsafe or missing faction pose path')
-  raw=source.read_bytes()
-  if len(raw)!=record['bytes'] or len(raw)!=record['width']*record['height']*record['frames']*2 or hashlib.sha256(raw).hexdigest()!=record['sha256'] or zlib.crc32(raw)!=record['crc32']:raise ValueError('Faction pose integrity failure')
-  records.append((dict(record,path='variants/'+source.name),raw))
+ for directory in ('design/faction-mechanics/cores3','design/redesign/roster/cores3'):
+  faction=ROOT.parent/directory
+  for record in json.loads((faction/'manifest.json').read_text())['records']:
+   source=(faction/record['path']).resolve()
+   if source.parent!=faction.resolve() or not source.is_file():raise ValueError('Unsafe or missing faction pose path')
+   raw=source.read_bytes()
+   if len(raw)!=record['bytes'] or len(raw)!=record['width']*record['height']*record['frames']*2 or hashlib.sha256(raw).hexdigest()!=record['sha256'] or zlib.crc32(raw)!=record['crc32']:raise ValueError('Faction pose integrity failure')
+   records.append((dict(record,path='variants/'+source.name),raw))
  for record,raw in records:
   dest=output/'ChaosHead/story'/record['path'];dest.parent.mkdir(parents=True,exist_ok=True)
   with tempfile.NamedTemporaryFile(dir=dest.parent,delete=False) as tmp:tmp.write(raw);path=Path(tmp.name)

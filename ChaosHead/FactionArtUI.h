@@ -1,6 +1,6 @@
 #pragma once
 #include "Storage.h"
-#include "../runtime/FactionArt.h"
+#include "../runtime/IllustratedArt.h"
 
 namespace device {
 class FactionArtUI {
@@ -14,7 +14,10 @@ class FactionArtUI {
   if(loaded_==sizeof(slots_)/sizeof(*slots_))return;
   for(size_t i=0;i<loaded_;i++)if(slots_[i].key==key)return;
   const FactionArt* art=nullptr;
-  for(const auto&entry:kFactionArt)if(entry.key==key){art=&entry;break;}
+  for(const auto&entry:kIllustratedArt)if(entry.key==key){art=&entry;break;}
+#ifdef CHAOS_EXPERIMENTAL_FACTION_ART
+  if(!art)for(const auto&entry:kFactionArt)if(entry.key==key){art=&entry;break;}
+#endif
   if(!art)return;
   auto* pixels=static_cast<uint16_t*>(psramAllocate(kFactionPoseBytes));
   if(!pixels)return;
