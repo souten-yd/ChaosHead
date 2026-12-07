@@ -2,7 +2,7 @@
   "version": 2,
   "targetPerCategory": 50,
   "actualByCategory": {
-    "machines": 4,
+    "machines": 5,
     "wildlife": 4,
     "fortress": 3,
     "hybrid": 4,
@@ -385,6 +385,27 @@
         0,
         2172,
         724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "orbit-periapsis",
+      "name": "ペリアプシス・スレッド",
+      "category": "machines",
+      "faction": "ally-orbit",
+      "role": "軌道施設の側方誘導・反転制動",
+      "silhouette": "細い船首、開口した姿勢制御環、二又の傾転推進器",
+      "motionPlan": "推進器を傾けて滑走と制動を切り替え、輪の軸をそろえて照射する",
+      "path": "sprites/orbit-periapsis.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "72dcbf631da3bc902d06e5c3dc9db0f6c9f9b4fb9eb405444daa34aba02c74e4",
+      "source": "source/orbit-periapsis.png",
+      "sourceRect": [
+        0,
+        0,
+        1942,
+        809
       ],
       "status": "static-prototype"
     }
