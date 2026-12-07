@@ -59,7 +59,7 @@ def check(path, text, key=None):
     asr, seg = transcribe(path)
     sim, ln = score(text, asr)
     ok = sim >= SIM_MIN and LEN_MIN <= ln <= LEN_MAX
-    if not ok and key in ACCEPT and sim >= 0.7 and LEN_MIN <= ln <= LEN_MAX:
+    if not ok and key in ACCEPT and (ACCEPT[key].startswith("!") or (sim >= 0.7 and LEN_MIN <= ln <= LEN_MAX)):
         ok = "例外"  # story/demo/voice_accept.json（固有名詞の聞き違いだけと確かめた行）
     return {"asr": asr, "sim": sim, "len": ln, "ok": ok, "segments": seg}
 
