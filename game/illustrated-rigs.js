@@ -1,5 +1,6 @@
 // Catalog IDs stay stable across saves and both versions of the battle engine.
 const illustratedRigs = new Map([
+  ['ally-50', {ready:breakwaterReady, draw:drawBreakwater, size:.28, altitude:7, beamColor:'#d3e7ff', stock:0, alternate:{4:'special',6:'finisher'}}],
   ['ally-orbit-00', {ready:periapsisReady, draw:drawPeriapsis, size:.30, beamColor:'#95e9f4', stock:0, alternate:{4:'special',6:'finisher'}}],
   ['ally-verdant-00', {ready:rootlanternReady, draw:drawRootlantern, size:.27, beamColor:'#ffca73', stock:0, alternate:{4:'special',6:'finisher'}}],
   ['hybrid-38', {ready:annelidReady, draw:drawAnnelid, size:.27, stock:3}],

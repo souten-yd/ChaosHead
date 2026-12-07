@@ -56,3 +56,6 @@ the inverse shutter motion of its Finisher pose.
 Root Lantern uses `ally-verdant-00`. The illustrated rig has three
 independent root legs and two leaf shutters. Its stock beam, Special and
 Finisher selections use distinct poses.
+
+Breakwater Liftrunner uses `ally-50`. Both lift fans tilt independently
+while its front ramp has distinct beam, braking and finisher poses.

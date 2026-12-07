@@ -1,6 +1,21 @@
 {
   "records": [
     {
+      "id": 50,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-ally-50.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "31279c62c0b7034e9004a8dfca0d5d01a4f1edba699c0430109bc0c19b4d94f3",
+      "crc32": 2260479521
+    },
+    {
       "id": 283,
       "alternates": [],
       "path": "illustrated-enemy-27.rgb",

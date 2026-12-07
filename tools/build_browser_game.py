@@ -22,7 +22,7 @@ arc_rig=root/'design/redesign/roster/rigs/prism-arcindex'
 arc_script='\n'.join((arc_rig/name).read_text() for name in ('parts.js','render.js'))
 painted_rigs=arc_rig.parent
 painted_script='\n'.join((painted_rigs/rig/name).read_text()
-    for rig in ('army-telltale','wildlife-basaltbell','orbit-periapsis','swarm-shearstitch','iron-talusrigger','crystal-veilcathedral','abyss-tidemantle','null-deadletter','verdant-rootlantern') for name in ('parts.js','render.js'))
+    for rig in ('army-telltale','wildlife-basaltbell','orbit-periapsis','swarm-shearstitch','iron-talusrigger','crystal-veilcathedral','abyss-tidemantle','null-deadletter','verdant-rootlantern','ally-breakwater') for name in ('parts.js','render.js'))
 annelid_png=(painted_rigs.parent/'sprites/hybrid-bellows-annelid.png').read_bytes()
 painted_script+='\nconst annelidEmbedded="data:image/png;base64,'+base64.b64encode(annelid_png).decode()+'";\n'
 painted_script+=(painted_rigs/'hybrid-bellows-annelid/render.js').read_text()+'\n'+(out/'illustrated-rigs.js').read_text()

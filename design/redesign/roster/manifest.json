@@ -2,7 +2,7 @@
   "version": 2,
   "targetPerCategory": 50,
   "actualByCategory": {
-    "machines": 6,
+    "machines": 7,
     "wildlife": 4,
     "fortress": 3,
     "hybrid": 5,
@@ -448,6 +448,27 @@
         0,
         1470,
         1070
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "ally-breakwater",
+      "name": "ブレイクウォーター・リフトランナー",
+      "category": "machines",
+      "faction": "human-ally",
+      "role": "救護輸送・障害物排除",
+      "silhouette": "青い低床客室、前のヒンジ式ランプ、後部の双発浮揚器",
+      "motionPlan": "浮揚器を傾けて滑走し、ランプを下ろして救護姿勢、引き上げて前面を保護する",
+      "path": "sprites/ally-breakwater.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "1b2316f6fe330a49fe329f17637e7bef3925b3a8f0f0ebfb451be3241a7b08a1",
+      "source": "source/ally-breakwater.png",
+      "sourceRect": [
+        0,
+        0,
+        1774,
+        887
       ],
       "status": "static-prototype"
     }
