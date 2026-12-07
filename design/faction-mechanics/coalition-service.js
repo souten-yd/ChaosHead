@@ -16,6 +16,15 @@ const coalitionService=[
   {id:'ally-cablekite',name:'ケーブルカイト',rank:'機体',mobility:'索支持・滑空',
    origin:'崩れた対岸へ通信線を張る翼機。巻き出した索を支えに機首を振り、風が落ちても高さを保つ。',
    colors:['#9aced0','#344f61','#f2d7aa'], rescueRig:'cable',weapons:['索端援護弾','張索引寄せ','対岸二線射']},
+  {id:'ally-basket',name:'バスケット・ホイスト',rank:'機体',mobility:'浮揚艇・救難かご',
+   origin:'水没した道の上から人を引き上げる救難艇。巻胴を回してかごを上げ、機首と逆に傾けて揺れを抑える。',
+   colors:['#b0cacc','#3f5c68','#ffcd8d'],rescueRig:'basket',weapons:['艇首援護射','かご索引寄せ','巻胴交差射']},
+  {id:'ally-rubble',name:'ラブル・ステップ',rank:'機体',mobility:'四脚・踏板交替',
+   origin:'瓦礫を踏み崩さずに運ぶ短脚機。一枚ずつ広い踏板を置き、残り三本に荷重を預ける。',
+   colors:['#c7cbb3','#4b6057','#ffd685'],rescueRig:'rubble',weapons:['踏板短打','踏板防御','四脚押し分け']},
+  {id:'ally-sling',name:'スリング・ランナー',rank:'機体',mobility:'連節車・傾動吊り枠',
+   origin:'不整地で担架を水平に保つ連節車。二つの車体を傾け、独立した吊り枠を逆向きに回す。',
+   colors:['#c5bbd9','#484b66','#b8f4e3'],rescueRig:'sling',weapons:['車端短射','吊り枠すり抜け','両軸傾動撃']},
 ];
 
 function coalitionJack(unit,mode,t,p,c) {
@@ -101,12 +110,58 @@ function coalitionCable(unit,mode,t,p,c) {
   if(mode===3)humanRod(unit,34,0,172-c*66,39,3);
 }
 
+function coalitionBasket(unit,mode,t,p,c) {
+  const swing=Math.sin(t*(mode===1?4.7:2.1));
+  ctx.translate(mode===1?Math.sin(t*2)*48:0,swing*(mode===1?17:6));
+  humanPanel(unit,-8,-17,93,21,swing*.11);
+  humanWheel(unit,-20,-7,t*(mode===3?6:2));
+  const x=6+swing*15+(mode===3?c*58:0),y=42-c*22;
+  humanRod(unit,-20,-7,x,y,4);
+  humanPanel(unit,x,y,37,15,-swing*.23);
+  if(mode===2&&p>.36)humanBurst(unit,51+p*139,-17,16,5);
+  if(mode===3)humanRod(unit,x,y,161-c*52,22,3);
+  if(mode===4&&p>.36)for(const side of [-1,1])humanRod(unit,x,y,144+p*53,side*20,3.3);
+}
+
+function coalitionRubble(unit,mode,t,p,c) {
+  const pace=t*(mode===1?6.2:2);
+  ctx.translate(mode===1?Math.sin(t*2)*38:0,Math.sin(pace)*3);
+  for(const [i,x] of [-46,-16,16,46].entries()){
+    const gait=Math.sin(pace-i*tau/4);
+    const y=45-Math.max(0,gait)*(mode===1?18:5);
+    humanRod(unit,x*.72,7,x+gait*9,y,9);
+    humanPanel(unit,x+gait*9,y,26,8,gait*.21);
+  }
+  humanPanel(unit,-4,0,90,28);
+  if(mode===2&&p>.37)humanBurst(unit,54+p*131,39,16,4);
+  if(mode===3)humanPanel(unit,54,21-c*18,32,12,-c*1.33);
+  if(mode===4&&p>.35)for(let i=0;i<4;i++)humanBurst(unit,55+(p-.35)*154-i*12,24+i*7,19,5);
+}
+
+function coalitionSling(unit,mode,t,p,c) {
+  const rock=Math.sin(t*(mode===1?5:2));
+  ctx.translate(mode===1?Math.sin(t*2)*43:mode===3?c*49:0,rock*4);
+  for(const side of [-1,1]){
+    ctx.save();
+    ctx.translate(side*(32+c*8),side*rock*7);
+    ctx.rotate(side*(rock*.17+c*.31));
+    humanPanel(unit,0,11,53,19);
+    humanWheel(unit,side*11,25,t*(mode===1?6:2));
+    ctx.restore();
+    humanRod(unit,side*34,2,side*20,-21,5);
+  }
+  humanPanel(unit,0,-21,60,16,mode===3?-c*.51:rock*.04);
+  if(mode===2&&p>.37)humanBurst(unit,62+p*128,8,18,4);
+  if(mode===3)humanBurst(unit,-52-c*21,29,18,4);
+  if(mode===4&&p>.36)for(const y of [-18,18])humanBurst(unit,61+(p-.36)*168,y,26,6);
+}
+
 function drawCoalitionService(unit,mode,t) {
   ctx.save();
   ctx.translate(233,154);
   ctx.scale(1.55,1.55);
   const p=t%2.3/2.3,c=mode>=2?Math.sin(p*Math.PI)**2:0;
-  const render={jack:coalitionJack,float:coalitionFloat,arch:coalitionArch,kit:coalitionKit,cable:coalitionCable};
+  const render={jack:coalitionJack,float:coalitionFloat,arch:coalitionArch,kit:coalitionKit,cable:coalitionCable,basket:coalitionBasket,rubble:coalitionRubble,sling:coalitionSling};
   render[unit.rescueRig](unit,mode,t,p,c);
   ctx.restore();
 }
