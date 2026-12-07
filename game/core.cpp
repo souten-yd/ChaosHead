@@ -41,6 +41,7 @@ int storyRestore(){if(story::valid(narrative))return 1;narrative=story::initialS
 int storySeen(int id){return id>=0&&story::seen(narrative,id);}
 int storyStart(int id,int replay){return id>=0&&id<816&&dialogue.start(story::find(id),narrative,replay);}
 void storyTick(int dt){if(dt>=0)dialogue.update(dt);}
+void storyVoice(int playing){dialogue.voicePlaying(playing!=0);}
 void storyNext(){dialogue.next();}
 int storySkip(){return dialogue.skip();}
 void storyCancel(){dialogue.cancel();}

@@ -17,6 +17,7 @@ class ChaosAudio{
   const done=()=>{if(this.voiceKey===key)this.voiceKey=null};a.onended=done;a.onerror=()=>{done();this.onStatus('声を開けませんでした: '+key)};
   this.update();a.play().catch(()=>done());return a;
  }
+ voicePlaying(){const v=this.voiceEl;return !!(v&&this.voiceKey&&!v.paused&&!v.ended)} // 台詞の声が鳴っている間はオートで進まない（runtime/Dialogue.h の voicePlaying）
  stopVoice(){this.voiceKey=null;if(this.voiceEl){this.voiceEl.onended=this.voiceEl.onerror=null;this.voiceEl.pause()}}
  async playBgm(faction,role='battle'){
   const track=this.catalog.bgm.find(t=>t.faction===faction&&t.role===role)||this.catalog.bgm.find(t=>t.faction==='human-ally'&&t.role===role);

@@ -137,6 +137,7 @@ void drawBoss(M5Canvas&c,const chaos::Fighter&u,int camera){int x=int(u.x)-camer
  }
  void cancel(){player_.cancel();queueCount_=0;}
  bool nextQueued(){if(active()||!queueCount_)return false;uint8_t trigger=queue_[0];for(int i=1;i<queueCount_;i++)queue_[i-1]=queue_[i];queueCount_--;return play(trigger);}
+ void voicePlaying(bool playing){player_.voicePlaying(playing);} // 声が鳴っている間はオートで進まない（runtime/Dialogue.h）
  void update(uint32_t dt){if(logVisible)return;bool was=active();player_.update(dt);if(was&&!active())finish();}
  void finish(){const auto*s=player_.scene();completedTrigger=s?uint8_t(s->trigger):255;if(!replaying_)persist();}
  void input(int x,int y){if(!active())return;if(y<216)return;if(logVisible){if(x<80&&logCursor_)logCursor_--;else if(x<160&&logCursor_+1<historyCount_)logCursor_++;else if(x>=160)logVisible=false;return;}if(x<80){player_.next();}else if(x<160){save_.autoMode=!save_.autoMode;persist();}else if(x<240){player_.skip();}else{logVisible=true;logCursor_=historyCount_?historyCount_-1:0;}if(!active())finish();}

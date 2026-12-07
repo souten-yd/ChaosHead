@@ -7,7 +7,7 @@ const TRIGGER_LABELS={before:'出撃前',start:'作戦開始',important:'戦況'
 const CHAPTER_DIGITS='〇一二三四五六七八九十';
 function chapterLabel(n){return '第'+(n<=10?CHAPTER_DIGITS[n]:n)+'章'}
 window.ChaosDialogueUI=class {
- constructor(core,data,{onSave=()=>{},onAudio=()=>{},debug=true}={}){
+ constructor(core,data,{onSave=()=>{},onAudio=()=>{},voicePlaying=()=>false,debug=true}={}){this.voicePlaying=voicePlaying;
   this.core=core;this.data=data;this.onSave=onSave;this.onAudio=onAudio;this.debug=debug;this.queue=[];this.log=[];this.scene=null;this.actors=[null,null];this.actorExpressions=['neutral','neutral'];this.lastIndex=-1;this.signature='';this.images=new Map();
   this.node=document.createElement('dialog');this.node.id='storyDialog';this.node.setAttribute('aria-label','ストーリー会話');
   this.node.innerHTML='<header class="story-title"><span class="story-chapter"></span><span class="story-where"></span></header>'
@@ -46,7 +46,7 @@ window.ChaosDialogueUI=class {
   this.setBackdrop(this.backdrop(scene),false);
   if(!this.node.open)this.node.showModal();this.node.focus({preventScroll:true});this.render();}
  setBackdrop(url,event){const b=this.node.querySelector('.story-backdrop');b.style.backgroundImage=url?'url('+url+')':'';this.node.classList.toggle('has-cg',!!event);}
- tick(ms){if(!this.scene)return;this.core.storyTick(Math.max(0,Math.min(1000,Math.round(ms))));this.finishIfNeeded();if(this.scene)this.render();}
+ tick(ms){if(!this.scene)return;if(this.core.storyVoice)this.core.storyVoice(this.voicePlaying()?1:0);this.core.storyTick(Math.max(0,Math.min(1000,Math.round(ms))));this.finishIfNeeded();if(this.scene)this.render();}
  next(){if(!this.scene)return;this.core.storyNext();this.finishIfNeeded();if(this.scene)this.render();}
  finishIfNeeded(){if(!this.scene||this.core.storyMetric(0))return;const task=this.task;this.scene=null;this.onAudio(null);this.onSave();if(this.node.open)this.node.close();task.onDone();if(!this.scene&&this.queue.length)this.begin();}
  cancel(){this.queue=[];this.scene=null;this.onAudio(null);this.core.storyCancel();if(this.node.open)this.node.close();}
