@@ -3,6 +3,7 @@ const illustratedRigs = new Map([
   ['ally-orbit-00', {ready:periapsisReady, draw:drawPeriapsis, size:.30, stock:0, alternate:{4:'special',6:'finisher'}}],
   ['hybrid-38', {ready:annelidReady, draw:drawAnnelid, size:.27, stock:3}],
   ['enemy-swarm-02', {ready:shearstitchReady, draw:drawShearstitch, size:.28, altitude:7, alternate:{4:'special',6:'finisher'}}],
+  ['enemy-iron-03', {ready:talusReady, draw:drawTalus, size:.27, alternate:{4:'special',6:'finisher'}}],
   ['enemy-27', {ready:telltaleReady, draw:drawTelltale, size:.31}],
   ['wildlife-08', {ready:basaltbellReady, draw:drawBasaltbell, size:.31, alternate:{6:'finisher'}}],
 ]);

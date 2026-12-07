@@ -54,6 +54,21 @@
       "crc32": 1657073287
     },
     {
+      "id": 1795,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-enemy-iron-03.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "b38384258f7e74cbf3b3066ee4b64e0662c31efe73a1e0a0018b577ec0cc0ce2",
+      "crc32": 1397861964
+    },
+    {
       "id": 2562,
       "alternates": [
         4,

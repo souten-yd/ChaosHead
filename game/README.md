@@ -34,3 +34,8 @@ gimbal and drive poses. Upgraded equipment uses the catalog renderer.
 Shearstitch uses `enemy-swarm-02` in the existing enemy roster. Its three
 independently illustrated drones advance, split vertically or converge in
 the preview. The standard encounter uses its catalog sword attack.
+
+Talus Rigger uses the existing `enemy-iron-03` slot in stage 3. Its three
+linked joints have distinct ram, pullback and press-down poses. The default
+encounter uses the existing ram attack, while the other poses are available
+in the roster rig preview.

@@ -11,15 +11,23 @@ const talusReady = Promise.all(Object.entries(talusParts).map(async ([name, part
 
 function drawTalus(ctx, x, y, scale, mode, seconds) {
   const wave = Math.sin(seconds * 2.5);
-  const charge = Math.sin(Math.PI * (seconds % 2.4) / 2.4) ** 2;
+  const phase=seconds%2.4/2.4;
+  const charge=Math.sin(Math.PI*phase)**2;
+  const lift=Math.max(0,1-Math.abs(phase-.29)/.29);
+  const slam=Math.max(0,1-Math.abs(phase-.61)/.24);
   const angles = {
     rest: [0, 0, 0],
     move: [wave * .035, wave * -.09, wave * .08],
-    reach: [-charge * .18, charge * .32, -charge * .17],
-    retract: [charge * .045, -charge * .25, charge * .19],
+    attack: [-charge * .18, charge * .32, -charge * .17],
+    special: [charge * .045, -charge * .25, charge * .19],
+    finisher: [-.24*lift+.15*slam,-.13*lift+.22*slam,-.12*slam],
+    hit: [-charge*.09,charge*.12,charge*.14],
+    death: [phase*.19,phase*.17,phase*.1],
+    victory: [-charge*.1,charge*.05,-charge*.08],
   }[mode];
   ctx.save();
-  ctx.translate(x, y + (mode === 'move' ? wave * 1.1 * scale : 0));
+  ctx.translate(x+(mode==='hit'?-charge*5*scale:0),y+(mode==='move'?wave*1.1*scale:0));
+  if(mode==='death')ctx.globalAlpha*=1-phase;
   ctx.scale(scale, scale);
   let previous = [0, 0];
   for (const [index, name] of ['chassis', 'boom', 'forearm', 'claw'].entries()) {
