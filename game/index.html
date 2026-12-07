@@ -122,7 +122,7 @@ dialog h2{font-size:28px;font-weight:500;letter-spacing:.42em;margin:8px 0 10px;
 #travelDialog{max-width:none;width:min(700px,96vw);padding:0;text-align:left}
 #travelDialog .travel-head{padding:12px 18px 10px;border-bottom:1px solid var(--line)}
 #travelDialog .travel-head small{display:block;color:var(--amber);font-size:12px;letter-spacing:.12em}#travelDialog .travel-head strong{font-size:16px;font-weight:600;letter-spacing:.04em;color:var(--ink)}
-#travelDialog canvas{display:block;width:100%;height:auto;image-rendering:pixelated;background:#080f1d}
+#travelDialog canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;image-rendering:auto;background:#080f1d}
 #travelDialog .row{justify-content:flex-end;padding:12px 18px 14px;margin:0;gap:8px}#travelDialog .row button{flex:0 1 auto;padding:10px 22px;white-space:nowrap}
 #chapterCard,#titleCall{max-width:none;border:0;background:#07090c;cursor:pointer;text-align:center}
 #chapterCard::before,#chapterCard::after,#titleCall::before,#titleCall::after{content:"";display:block;width:min(420px,80%);height:1px;margin:0 auto;background:linear-gradient(90deg,transparent,#b08c50 30%,var(--bone) 50%,#b08c50 70%,transparent)}
@@ -707,7 +707,7 @@ function updateHangar(){$('storyEnding').hidden=!core.storySeen(798);const stage
 function rosterList(){return DATA.units.filter(u=>u.side==='ally'&&($('faction').value==='all'||u.faction===$('faction').value))}
 function renderRoster(){const list=rosterList(),pages=Math.ceil(list.length/12);rosterPage=Math.max(0,Math.min(rosterPage,pages-1));$('rosterPage').textContent=`${rosterPage+1} / ${pages} · ${list.length}機`;$('roster').replaceChildren(...list.slice(rosterPage*12,rosterPage*12+12).map(u=>{const b=element('button',{},portrait(u,ATTACKS.indexOf(u.primary)),element('span',{textContent:u.name}),element('small',{textContent:'E '+unitCost(u)}));b.classList.toggle('active',setting(4,selectedSlot)===u.runtimeKey);b.onclick=()=>{if(core.chooseUnit(selectedSlot,u.runtimeKey)){saveLocal();updateHangar();updateDeck();renderRoster();sound.playEffect('unit_select')}else say('この機体は別のデッキ枠に編成済みです。')};return b}))}
 function updateDeck(){$('deployments').replaceChildren(...Array.from({length:10},(_,i)=>{const u=byKey.get(setting(4,i)),b=element('button',{className:'deploy'},element('span',{className:'art'},element('span',{className:'key',textContent:i===9?'0':String(i+1)}),element('span',{className:'cost',textContent:'E'+unitCost(u)}),portrait(u,setting(5,i),setting(6,i),setting(7,i),setting(8,i)),element('span',{className:'wipe'}),element('span',{className:'why'}),element('span',{className:'flash'})),element('span',{className:'need'},element('i')),element('strong',{textContent:u.name}));b.dataset.slot=i;b._wipe=b.querySelector('.wipe');b._need=b.querySelector('.need i');b._why=b.querySelector('.why');b._flash=b.querySelector('.flash');b.title=`${u.name} / E${unitCost(u)}`;b.onclick=()=>deploy(i);return b}))}
-function abilityIcon(i){const c=element('canvas',{width:16,height:16}),g=c.getContext('2d');g.imageSmoothingEnabled=false;const a='#f2c14e',b='#6fe3ee';
+function abilityIcon(i){const c=element('canvas',{width:16,height:16}),g=c.getContext('2d');g.imageSmoothingEnabled=false;const a='#d9ab60',b='#7fd3dc';
  if(i===0){R.rect(g,2,10,7,3,b);R.line(g,6,10,13,4,a,2);R.rect(g,13,2,2,2,'#fff')}
  if(i===1){g.strokeStyle=b;g.lineWidth=2;g.beginPath();g.arc(4,8,8,-1.2,1.2);g.stroke();R.rect(g,2,6,3,4,a)}
  if(i===2){for(let k=0;k<3;k++){R.line(g,2,13-k*4,12,9-k*4,a,1);R.rect(g,12,8-k*4,2,2,'#fff')}}
@@ -764,9 +764,19 @@ function setupTravel(){
  travelUI=new ChaosNavigationUI(core,window.ChaosStoryData,screen);
  travelUI.drawBase=(g,x,t,type)=>R.drawFortress(g,'ally',setting(11,type),x,77,1,t,'move',0,type);
  travelUI.baseName=type=>DATA.fortresses[type]?.name||'現地基地';
+ /* story/navigation/ui.js draws in 320x240 units. The canvas itself is sized to the pixels it covers (device pixel
+    ratio capped at TRAVEL_DPR) and the context is scaled once, so the labels are drawn sharp instead of magnified.
+    Measured only when the dialog opens or the window changes, never per frame. */
+ window.addEventListener('resize',()=>{if(travelDialog.open)fitTravel()});
  skip.onclick=()=>core.navSkip();
  cancel.onclick=()=>{core.navCancel();travelDialog.close();};
  travelDialog.addEventListener('cancel',()=>core.navCancel());
+}
+const TRAVEL_DPR=3;
+function fitTravel(){
+ const c=travelUI.canvas,k=Math.max(1,(c.clientWidth||320)*Math.min(window.devicePixelRatio||1,TRAVEL_DPR)/320),w=Math.round(320*k),h=Math.round(240*k);
+ if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+ travelUI.ctx.setTransform(w/320,0,0,h/240,0,0);travelUI.ctx.imageSmoothingEnabled=false;
 }
 function tickTravel(delta){
  if(!travelDialog?.open||storyUI?.busy)return;
@@ -806,14 +816,15 @@ function start(isTraining,arrival=0,skipCard=false){
   if(!core.navBegin(stage)){say('未解放の作戦です。');return;}
   const row=storyRow(stage),chapter=storyChapter(stage);
   travelHead.replaceChildren(element('small',{textContent:chapterName(chapter.number)+'　'+chapter.name}),element('strong',{textContent:`作戦 ${String(stage).padStart(2,'0')}「${row?.title||''}」へ　`+(core.navMetric(6)===core.navMetric(7)?`${map.planets[core.navMetric(7)]?.name||''}（地上移動）`:`${map.planets[core.navMetric(6)]?.name||''} → ${map.planets[core.navMetric(7)]?.name||''}`)}));
-  travelUI.draw();
   travelDialog.showModal();
+  fitTravel();
+  travelUI.draw();
   return;
  }
  storyUI?.cancel();storyImportant=false;startCredits=setting(1);const newFaction=!isTraining&&core.playFirstAppearance(stage);if(!core.startStage(stage,isTraining)){say('作戦・デッキを確認してください。');return}core.storyBattle(storyOn(stage)&&!isTraining?1:0);training=isTraining;running=true;paused=false;wonSaved=false;camera=0;following=true;accumulator=0;fxClock=0;shake=flash=0;banner=null;baseFlash=-1e9;ended=-1;hurtAt=[-1e9,-1e9];
  for(const p of particles)p.life=0;for(const b of blasts)b.until=0;for(const t of texts)t.until=0;for(const s of shots)s.total=0;for(const f of fighters){f.used=0;f.seen=-1}
  sound.stop();getMetrics();lastHp=[metrics[0],metrics[1]];sound.playBgm(AUDIO.themes[metrics[22]].key,'battle');$('hangar').classList.add('hide');$('battle').classList.remove('hide');document.body.classList.add('in-battle');$('hangarStatus').textContent='';$('alarm').classList.remove('on');$('intro').classList.add('hide');$('follow').classList.add('active');$('pause').textContent='一時停止';resize();$('arena').focus({preventScroll:true});$('battle').scrollIntoView({block:'start'});
- if(newFaction){const fname=factionNames.get(DATA.factionKeys[stageRow(stage)[5]])||'';showBanner('新たな勢力と接触: '+fname,'#f2c14e',2800);sound.playEffect('boss_phase',.5)}else showBanner(isTraining?'演習開始':`作戦 ${String(stage).padStart(2,'0')} 開始`,'#6fe3ee',1600);say(isTraining?'演習開始。要塞の最終兵装を試せます。':'作戦開始。カードで出撃、またはAUTO出撃を使ってください。',5000);refreshUI();if(!isTraining&&storyOn(stage)){const begin=()=>storyPlay('before',()=>storyPlay('start'));if(!core.storySeen(800))storyUI.play(800,{onDone:begin});else begin();}}
+ if(newFaction){const fname=factionNames.get(DATA.factionKeys[stageRow(stage)[5]])||'';showBanner('新たな勢力と接触: '+fname,'#d9ab60',2800);sound.playEffect('boss_phase',.5)}else showBanner(isTraining?'演習開始':`作戦 ${String(stage).padStart(2,'0')} 開始`,'#7fd3dc',1600);say(isTraining?'演習開始。要塞の最終兵装を試せます。':'作戦開始。カードで出撃、またはAUTO出撃を使ってください。',5000);refreshUI();if(!isTraining&&storyOn(stage)){const begin=()=>storyPlay('before',()=>storyPlay('start'));if(!core.storySeen(800))storyUI.play(800,{onDone:begin});else begin();}}
 function returnHangar(){storyUI?.cancel();if(running&&!training&&!metrics[5])core.playAbandon();running=false;$('battle').classList.add('hide');document.body.classList.remove('in-battle');$('alarm').classList.remove('on');paused=false;sound.stop();if(AUDIO_ON2)sound.playScene('hangar');$('hangar').classList.remove('hide');$('intro').classList.remove('hide');if($('result').open)$('result').close();core.startStage(Math.min(setting(0),+$('stage').value||1),0);getMetrics();updateHangar();updateDeck();refreshUI();saveLocal();window.scrollTo(0,0)}
 function togglePause(){if(!running||metrics[5])return;paused=!paused;$('pause').textContent=paused?'再開':'一時停止';if(paused){sound.stop();say('一時停止中',86400000)}else{sound.playBgm(AUDIO.themes[metrics[22]].key,metrics[13]%5===0?'boss':'battle');say('作戦再開')}}
 function deploy(i){if(!running||paused||storyUI?.busy||metrics[5])return;const card=$('deployments').children[i];if(core.deploy(i)){if(!REDUCED)card._flash?.animate?.([{opacity:.55},{opacity:0}],{duration:300,easing:'ease-out'})}else say(DEPLOY_ERRORS[core.deployError?core.deployError():0]||'エネルギー・出撃待ち・同時出撃上限を確認してください。');refreshUI()}
@@ -835,8 +846,8 @@ function events(){const n=core.drainEvents(),base=core.eventAddress(),view8=data
  if(type===3){const big=!!value;boom(x,GROUND-18,big?14:7,organic?'#c8e28b':'#ffb35c');burst(x,GROUND-18,big?18:8,organic?'#b9c77a':'#ffcf8a',big?110:70,2);if(big){boom(x-12,GROUND-30,10,'#ffb35c',140);boom(x+10,GROUND-12,11,'#fff0c0',300);quake(7);flash=REDUCED?.2:.5;flashColor='#fff3d0';sound.playEffect('boss_destroy')}else quake(1.5);sound.playEffect(organic?'organic_destroy':'unit_destroy',.55)}
  if(type===10){sound.playEffect('boss_phase');burst(x,GROUND-22,16,'#e2a6ed',120,2);boom(x,GROUND-22,12,'#e2a6ed');quake(4);showBanner('敵大型機 第二形態','#e2a6ed',1800);say('敵大型機が第二形態へ移行。',4000)}
  if(type===11){storyPlay('retreat');say('カロンが離脱。破損した重力輪の痕跡を記録します。',5000);}
- if(type===4){storyPlay('boss');sound.playBgm(AUDIO.themes[metrics[22]].key,'boss');sound.playEffect('boss_enter');showBanner('WARNING — 大型機接近','#ef6f5e',2600);quake(3);say('敵大型機が出現。前線を維持してください。',5000)}
- if(type===5||type===6){sound.cancelSequence();sound.playEffect(type===5?'victory':'defeat');if(type===5)sound.playBgm('human-ally','awakening');else if(AUDIO_ON2)sound.playScene('defeat');ended=fxClock;const bx=type===5?WORLD-70:70;for(let k=0;k<7;k++)boom(bx+(Math.random()-.5)*110,GROUND-12-Math.random()*50,8+Math.random()*8,k%2?'#ffb35c':'#fff0c0',k*170);quake(8);flash=REDUCED?.2:.6;flashColor=type===5?'#fff3d0':'#ff8a7a';showBanner(type===5?'敵拠点 撃破':'自軍要塞 陥落',type===5?'#6fe3ee':'#ef6f5e',2400)}
+ if(type===4){storyPlay('boss');sound.playBgm(AUDIO.themes[metrics[22]].key,'boss');sound.playEffect('boss_enter');showBanner('WARNING — 大型機接近','#de6a5a',2600);quake(3);say('敵大型機が出現。前線を維持してください。',5000)}
+ if(type===5||type===6){sound.cancelSequence();sound.playEffect(type===5?'victory':'defeat');if(type===5)sound.playBgm('human-ally','awakening');else if(AUDIO_ON2)sound.playScene('defeat');ended=fxClock;const bx=type===5?WORLD-70:70;for(let k=0;k<7;k++)boom(bx+(Math.random()-.5)*110,GROUND-12-Math.random()*50,8+Math.random()*8,k%2?'#ffb35c':'#fff0c0',k*170);quake(8);flash=REDUCED?.2:.6;flashColor=type===5?'#fff3d0':'#ff8a7a';showBanner(type===5?'敵拠点 撃破':'自軍要塞 陥落',type===5?'#7fd3dc':'#de6a5a',2400)}
  if(type>=7&&type<=9){const kind=metrics[8]===4?'blackhole':metrics[8]===3?'particle':'ultimate';
   if(type===7){sound.duck(7,.2);sound.playEffect(kind+'_charge');say(abilityNames[metrics[8]]+' チャージ中',3400)}
   else if(type===8){baseFlash=fxClock;sound.playEffect(metrics[8]===0?'base_artillery':metrics[8]===1?'shield_on':kind+'_fire');const [mx,my]=muzzle();
@@ -857,7 +868,8 @@ function showResult(won,stage){const final=stage===100;resultBadges(won);$('resu
 function resultBadges(won){const box=$('resultBadges'),hint=$('resultHint');box.replaceChildren();let upgrade=false;
   if(!training&&won){const rank=core.playGrade(),streak=core.playStreak();if(core.playFirstClear())box.append(element('span',{className:'first',textContent:'初回突破'}));if(streak>=2)box.append(element('span',{textContent:`連勝 ${streak}`}));if(rank)box.append(element('span',{className:'rank '+String.fromCharCode(rank),textContent:'評価 '+String.fromCharCode(rank)}));upgrade=!!core.playCanUpgrade()}
   hint.classList.toggle('hide',!upgrade);hint.textContent=upgrade?'改造可能 — 格納庫で強化できます':'';
-  $('backHangar').classList.toggle('primary',upgrade);$('nextStage').classList.toggle('primary',!upgrade)}
+  /* the primary button is the one the player will most likely want: back to the hangar after a defeat, a practice run, the last operation, or when an upgrade is affordable */
+  const back=upgrade||!won||training||metrics[13]>=100;$('backHangar').classList.toggle('primary',back);$('nextStage').classList.toggle('primary',!back)}
 function refreshUI(){if(!loaded)return;getMetrics();const active=running&&!paused&&!storyUI?.busy&&!metrics[5],energy=metrics[2],own=core.sideUnits?core.sideUnits(0):metrics[18],cap=core.sideUnits?30:64;
  $('pause').disabled=$('retreat').disabled=!running;$('auto').disabled=!active;put($('auto'),'AUTO 出撃 '+(metrics[19]?'ON':'OFF'));$('auto').classList.toggle('on',!!metrics[19]);$('boost').disabled=!active||energy<100+metrics[3]*60||metrics[3]>=8;put($('boost'),metrics[3]>=8?'収入 MAX':`収入強化 Lv${metrics[3]} / E${100+metrics[3]*60}`);
  for(const b of $('deployments').children){const i=+b.dataset.slot,u=byKey.get(setting(4,i)),cost=unitCost(u),cd=core.deckCooldown(i),state=!active?'idle':cd>0?'wait':own>=cap?'full':energy<cost?'poor':'ready';if(b.dataset.state!==state){b.dataset.state=state;b.className='deploy '+state;b.disabled=state!=='ready'}
@@ -901,34 +913,34 @@ function draw(time,blend){const c=$('arena'),g=c.getContext('2d'),W=view.w,live=
  const tech=metrics[25]?['prism','orbit','verdant'][metrics[24]]:'native';
  for(let pass=0;pass<2;pass++)for(const u of fighters){if(!u.used||(u.state===4)!==(pass===0))continue;const x=u.px+(u.x-u.px)*(live?blend:1)-camera;if(x<-90||x>W+90)continue;if(u.index===500){drawCharon(g,u,x);continue;}const unit=DATA.units[u.index],clip=unit.rig.clips[u.state]||DEFEAT_CLIP,ms=u.animMs+(live?blend*TICK:0),phase=Math.min(.9999,(clip.loop?(ms*clip.fps/1000)%clip.count:Math.min(clip.count-.001,ms*clip.fps/1000))/clip.count),type=ATTACKS[u.attack]||unit.primary,scale=u.boss?1.25:1;
   R.setTechnology(u.side?'native':tech);R.setEquipment(u.weaponLevel,Math.max(u.armor,!u.side&&metrics[25]?1:0),u.frame);if(!drawArcIndex(g,unit,u,x,phase,scale,fx))R.drawCore(g,unit,x+(u.side?24:-24)*scale,GROUND-44*scale,scale,phase*DATA.attacks[type].duration,STATE[u.state]||'idle',type,u.weaponLevel,Math.abs(u.target-(x+camera))/scale,phase);
-  if(u.state!==4){const top=GROUND-50*scale-R.jointAltitude(unit);if(u.boss){R.rect(g,x-24,top-8,48,4,'#1a0f12');R.rect(g,x-23,top-7,46*u.hp/u.maxHp,2,'#ffe3a0');g.fillStyle='#ef6f5e';g.font='7px monospace';g.fillText('BOSS',x-9,top-10)}else if(u.hp<u.maxHp){R.rect(g,x-8,top,16,2,'#10161c');R.rect(g,x-8,top,16*u.hp/u.maxHp,2,u.side?'#ef6f5e':'#6fe3ee')}
+  if(u.state!==4){const top=GROUND-50*scale-R.jointAltitude(unit);if(u.boss){R.rect(g,x-24,top-8,48,4,'#1a0f12');R.rect(g,x-23,top-7,46*u.hp/u.maxHp,2,'#ffe3a0');g.fillStyle='#de6a5a';g.font='7px monospace';g.fillText('BOSS',x-9,top-10)}else if(u.hp<u.maxHp){R.rect(g,x-8,top,16,2,'#10161c');R.rect(g,x-8,top,16*u.hp/u.maxHp,2,u.side?'#de6a5a':'#7fd3dc')}
    if(u.flash>40){g.globalAlpha=.8;R.star(g,x+(u.side?4:-4),GROUND-20,4,'#fff');g.globalAlpha=1}}}
  const v=data(),address=core.projectileAddress();for(let i=0;i<24;i++){const q=address+i*24,s=shots[i];if(!v.getUint32(q,true)){s.total=0;continue}const remaining=v.getUint32(q+12,true),targetX=v.getFloat32(q+8,true);if(!s.total||remaining>s.total){s.total=remaining;s.x0=v.getFloat32(q+4,true)}
-  const k=Math.min(1,1-(remaining-(live?blend*TICK:0))/s.total),x=s.x0+(targetX-s.x0)*k-camera,y=GROUND-26-Math.sin(k*Math.PI)*24,dir=targetX>s.x0?1:-1,slope=-Math.cos(k*Math.PI)*24*Math.PI/Math.max(40,Math.abs(targetX-s.x0));g.save();g.translate(x,y);g.rotate(Math.atan2(slope,1)*dir);g.scale(dir,1);R.rect(g,-4,-1,7,2,'#e8eef2');R.rect(g,3,-1,1,2,'#ef6f5e');R.rect(g,-7,-1,3,2,(fx/40|0)%2?'#ffb35c':'#fff');g.restore();if(live&&Math.random()<.5)spark(x+camera-dir*6,y+1,-dir*8,-6,.4,'#9aa0a6',2,-10)}
+  const k=Math.min(1,1-(remaining-(live?blend*TICK:0))/s.total),x=s.x0+(targetX-s.x0)*k-camera,y=GROUND-26-Math.sin(k*Math.PI)*24,dir=targetX>s.x0?1:-1,slope=-Math.cos(k*Math.PI)*24*Math.PI/Math.max(40,Math.abs(targetX-s.x0));g.save();g.translate(x,y);g.rotate(Math.atan2(slope,1)*dir);g.scale(dir,1);R.rect(g,-4,-1,7,2,'#e8eef2');R.rect(g,3,-1,1,2,'#de6a5a');R.rect(g,-7,-1,3,2,(fx/40|0)%2?'#ffb35c':'#fff');g.restore();if(live&&Math.random()<.5)spark(x+camera-dir*6,y+1,-dir*8,-6,.4,'#9aa0a6',2,-10)}
  if(metrics[7])drawAbility(g,fx/1000);
  for(const b of blasts)if(b.until>fx&&b.start<=fx)R.blast(g,b.x-camera,b.y,(fx-b.start)/(b.until-b.start),b.size,b.color,b.seed);
  for(const q of particles)if(q.life>0){g.globalAlpha=Math.min(1,q.life/q.max*1.6);g.fillStyle=q.color;g.fillRect(Math.round(q.x-camera),Math.round(q.y),q.size,q.size)}g.globalAlpha=1;
  g.font='bold 8px monospace';g.textAlign='center';for(const q of texts)if(q.until>fx){const k=(fx-q.start)/(q.until-q.start);g.globalAlpha=1-k*k;g.fillStyle='#05080c';g.fillText(q.text,q.x-camera+1,q.y-k*14+1);g.fillStyle=q.color;g.fillText(q.text,q.x-camera,q.y-k*14)}g.globalAlpha=1;g.textAlign='start';g.restore();
  /* tactical strip: whole battlefield, camera window and both fronts */
- const mw=Math.min(W-16,300),mx=(W-mw)/2,my=5,scale=mw/WORLD;R.rect(g,mx-1,my-1,mw+2,7,'#05090dcc');R.rect(g,mx,my+5,mw,1,'#2a3948');R.rect(g,mx,my,5,5,'#6fe3ee');R.rect(g,mx+mw-5,my,5,5,'#ef6f5e');for(const u of fighters)if(u.used&&u.state!==4)R.rect(g,mx+u.x*scale-(u.boss?1:0),my+(u.side?3:1)-(u.boss?1:0),u.boss?3:1,u.boss?4:2,u.side?'#ff9d8c':'#b5f3fa');g.strokeStyle='#f2c14e';g.lineWidth=1;g.strokeRect(mx+camera*scale+.5,my-.5,W*scale,6);
+ const mw=Math.min(W-16,300),mx=(W-mw)/2,my=5,scale=mw/WORLD;R.rect(g,mx-1,my-1,mw+2,7,'#05090dcc');R.rect(g,mx,my+5,mw,1,'#222b34');R.rect(g,mx,my,5,5,'#7fd3dc');R.rect(g,mx+mw-5,my,5,5,'#de6a5a');for(const u of fighters)if(u.used&&u.state!==4)R.rect(g,mx+u.x*scale-(u.boss?1:0),my+(u.side?3:1)-(u.boss?1:0),u.boss?3:1,u.boss?4:2,u.side?'#ff9d8c':'#b5f3fa');g.strokeStyle='#d9ab60';g.lineWidth=1;g.strokeRect(mx+camera*scale+.5,my-.5,W*scale,6);
  if(flash>0){g.globalAlpha=Math.min(.6,flash);g.fillStyle=flashColor;g.fillRect(0,0,W,VIEW_H);g.globalAlpha=1}
  if(banner&&banner.until>fx){const k=(fx-banner.start)/(banner.until-banner.start),a=Math.min(1,k*8,(1-k)*5),y=62;g.globalAlpha=a*.85;R.rect(g,0,y-11,W,22,'#05090d');g.globalAlpha=a;R.rect(g,0,y-11,W,1,banner.color);R.rect(g,0,y+10,W,1,banner.color);for(let i=-1;i<W/12+1;i++)R.rect(g,i*12+(fx/30%12),y+12,6,2,banner.color);g.fillStyle=banner.color;g.font='bold 11px monospace';g.textAlign='center';g.fillText(banner.text,W/2+(1-Math.min(1,k*6))*40,y+4);g.textAlign='start';g.globalAlpha=1}
- if(paused){g.fillStyle='#0614219c';g.fillRect(0,0,W,VIEW_H);g.fillStyle='#d6edf6';g.font='bold 14px monospace';g.textAlign='center';g.fillText('PAUSED',W/2,VIEW_H/2);g.textAlign='start'}}
+ if(paused){g.fillStyle='#05070ab0';g.fillRect(0,0,W,VIEW_H);g.fillStyle='#e6e3dc';g.font='bold 14px monospace';g.textAlign='center';g.fillText('PAUSED',W/2,VIEW_H/2);g.textAlign='start'}}
 function drawHangar(time){const t=time/1000,bay=$('bay'),g=bay.getContext('2d');g.imageSmoothingEnabled=false;g.setTransform(1,0,0,1,0,0);R.environment(g,360,130,t,ENVIRONMENTS[stageRow(+$('stage').value||1)[4]]);R.drawFortress(g,'ally',setting(3),100,130-49-74,1,t,'move',0,setting(2));
  const show=$('showcase'),s=show.getContext('2d'),u=byKey.get(setting(4,selectedSlot)),weapon=setting(5,selectedSlot);s.imageSmoothingEnabled=false;s.setTransform(1,0,0,1,0,0);s.fillStyle='#070d13';s.fillRect(0,0,180,150);s.fillStyle='#101a24';for(let i=0;i<9;i++)s.fillRect(i*20+(t*14%20),0,1,150);s.fillStyle='#1b2a38';s.fillRect(0,121,180,29);s.fillStyle='#2a3d50';s.fillRect(0,121,180,1);
- R.setTechnology(techName());R.setEquipment(setting(8,selectedSlot),setting(6,selectedSlot),setting(7,selectedSlot));s.save();s.scale(2,2);R.drawUnit(s,u,6,16,1,t%19.2,'cycle',weapon===255?u.primary:ATTACKS[weapon],setting(8,selectedSlot),70);s.restore();s.fillStyle='#f2c14e';s.font='10px monospace';s.fillText(['待機','移動','攻撃','被弾','撃破','勝利'][Math.floor((t%19.2)/3.2)],6,13)}
+ R.setTechnology(techName());R.setEquipment(setting(8,selectedSlot),setting(6,selectedSlot),setting(7,selectedSlot));s.save();s.scale(2,2);R.drawUnit(s,u,6,16,1,t%19.2,'cycle',weapon===255?u.primary:ATTACKS[weapon],setting(8,selectedSlot),70);s.restore();s.fillStyle='#d9ab60';s.font='10px monospace';s.fillText(['待機','移動','攻撃','被弾','撃破','勝利'][Math.floor((t%19.2)/3.2)],6,13)}
 
 /* ------------------------------------------------------------------ loop */
 function cues(mask){if(!mask)return;
-  if(mask&1){showBanner('大型機の反応 増大','#f2c14e',2400);say('大型機の反応が増大。出現が近い。',4000);quake(1.5);sound.playEffect('boss_phase',.45)}
+  if(mask&1){showBanner('大型機の反応 増大','#d9ab60',2400);say('大型機の反応が増大。出現が近い。',4000);quake(1.5);sound.playEffect('boss_phase',.45)}
   if(mask&2){showBanner('警報 — 自軍要塞 危険域','#ff5a48',2600);say('自軍要塞が危険です。シールドや防衛を。',4500);const a=$('alarm');a.classList.add('on');if(!REDUCED)a.animate?.([{opacity:1},{opacity:.35},{opacity:1},{opacity:.35},{opacity:1},{opacity:0}],{duration:2400,easing:'ease-out'});quake(2);sound.playEffect('shield_on',.5)}
-  if(mask&4){showBanner('敵拠点 崩壊寸前 — 押し切れ','#6fe3ee',2400);say('敵拠点が崩壊寸前。押し切ってください。',4000);quake(1.5)}}
+  if(mask&4){showBanner('敵拠点 崩壊寸前 — 押し切れ','#7fd3dc',2400);say('敵拠点が崩壊寸前。押し切ってください。',4000);quake(1.5)}}
 function advance(dt){if(!running||paused||storyUI?.busy)return;core.tick(dt);fxClock+=dt;getMetrics();events();cues(core.playCues());if(!storyImportant&&metrics[4]>=12000&&!metrics[5]){storyImportant=true;storyPlay('important');}
  for(let side=0;side<2;side++){const hp=metrics[side];if(hp<lastHp[side]-.5){hurtAt[side]=fxClock;const x=side?WORLD-95:95;burst(x+(Math.random()-.5)*30,GROUND-20-Math.random()*34,4,side?'#ffb38a':'#b5e7ff',60);if(!REDUCED)$(side?'enemyGauge':'ownGauge').animate?.([{transform:'translateX(0)',opacity:1},{transform:'translateX(-3px)',opacity:.55,offset:.3},{transform:'translateX(2px)',opacity:1,offset:.6},{transform:'translateX(0)',opacity:1}],250);if(!side)quake(2)}lastHp[side]=hp}
  const k=dt/1000;for(const p of particles)if(p.life>0){p.life-=k;p.x+=p.vx*k;p.y+=p.vy*k;p.vy+=p.gravity*k;if(p.y>GROUND+4&&p.gravity>0){p.y=GROUND+4;p.vy*=-.3;p.vx*=.5}}
  shake=Math.max(0,shake-dt*.02);flash=Math.max(0,flash-dt*.004);if(metrics[5]){if(ended<0)ended=fxClock;/* live play shows the collapse first; an externally fast-forwarded battle reports at once */if(!inFrame||fxClock-ended>=1600)result()}}
 function loop(now){const delta=Math.min(100,now-last||16);last=now;storyUI?.tick(delta);tickTravel(delta);if(!travelDialog?.open&&running&&!paused&&!storyUI?.busy){accumulator+=delta;let count=0;inFrame=true;while(accumulator>=TICK&&count++<4){advance(TICK);accumulator-=TICK}inFrame=false;if(accumulator>TICK)accumulator=TICK}
- if(loaded){const begin=performance.now(),covered=typeof ChaosTitle!=='undefined'&&ChaosTitle.open&&!storyUI?.busy,behind=!!(storyUI?.node.open||$('result').open||travelDialog?.open||$('chapterCard')?.open||$('titleCall')?.open),skip=covered||(behind&&++behindFrame%4!==0);
+ if(loaded){const begin=performance.now(),covered=typeof ChaosTitle!=='undefined'&&ChaosTitle.open&&!storyUI?.busy,behind=!!(storyUI?.node.open||$('result').open||travelDialog?.open||$('chapterCard')?.open||$('titleCall')?.open),skip=covered||(behind&&++behindFrame%2!==0);
   if(!skip){if(running||!$('battle').classList.contains('hide'))draw(now,Math.min(1,accumulator/TICK));if(!running&&!$('hangar').classList.contains('hide'))drawHangar(now)}frameStats.push(performance.now()-begin);if(frameStats.length>240)frameStats.shift();if(now-uiClock>=66){uiClock=now;refreshUI();if(performance.now()>noticeUntil&&($('status').textContent||$('hangarStatus').textContent))$('status').textContent=$('hangarStatus').textContent=''}}
  requestAnimationFrame(loop)}
 const frameStats=[];let stress=0,inFrame=false,behindFrame=0;
