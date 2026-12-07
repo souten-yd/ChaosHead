@@ -42,6 +42,8 @@ const duelProfiles = {
   'abyss-thermocline':  [62,[290,22],[265,19,'retreat',45],[371,53]],
   'abyss-capstan':     [59,[251,20],[261,19,'pull',73],[319,55]],
   'abyss-lock':        [63,[289,21],[233,14,'guard',30],[373,56]],
+  'abyss-seastilt':    [65,[229,21],[185,23,'advance',58],[321,53]],
+  'abyss-peristaltic': [69,[289,20],[259,18,'retreat',60],[372,56]],
   'crystal-palimpsest':[61,[244,18],[198,23,'push',56],[296,49]],
   'crystal-moirage':  [89,[316,13],[260,16,'retreat',52],[370,40]],
   'crystal-stratum':  [49,[263,21],[212,29,'pull',29],[330,54]],

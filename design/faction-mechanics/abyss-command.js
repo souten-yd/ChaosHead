@@ -19,6 +19,12 @@ const abyssCommand = [
   {id:'abyss-lock',name:'バロクライン・ロック',rank:'大ボス',mobility:'多段圧力槽・昇降',
    origin:'深海都市へ向かう昇降路の圧力を段階的に替えた機体。三段の槽を順にずらし、水圧を逃がして浮上する。',
    colors:['#b9b5e1','#48446b','#dcf8b1'],pressureRig:'lock',weapons:['槽側順射','圧力隔壁','三段・圧差解放']},
+  {id:'abyss-seastilt',name:'シースティルト',rank:'中ボス',mobility:'三支点・海底歩行',
+   origin:'海底の傾斜に配管を据える三脚機。前脚を置いてから残る二脚を引き、急な斜面で胴を水平に保つ。',
+   colors:['#bdc6a8','#43605b','#ffdcad'],pressureRig:'seastilt',weapons:['支脚端射','踏み替え突き','三点底打ち']},
+  {id:'abyss-peristaltic',name:'ペリスタルティック・ドレッド',rank:'大ボス',mobility:'環節収縮・反動浮上',
+   origin:'浸水した都市区画から排水する移動管。五つの環節を尾から順に縮め、先端から噴き出す水の反動で浮く。',
+   colors:['#aebfe2','#3d4969','#f4d6a0'],pressureRig:'peristaltic',weapons:['環口順射','排水反動退避','五環うねり・深海奔流']},
 ];
 
 function depthTendon(unit,from,via,to,width) {
@@ -151,13 +157,45 @@ function commandPressureLock(unit,mode,t,p,c) {
   }
 }
 
+function commandSeaStilt(unit,mode,t,p,c) {
+  const pace=t*(mode===1?5.6:2.1);
+  ctx.translate(mode===1?Math.sin(t*2)*42:mode===3?c*56:0,Math.sin(pace)*4);
+  depthHull(unit,-13,-4,53,23,-.09);
+  for(let i=0;i<3;i++){
+    const x=i*40-40;
+    const step=Math.sin(pace+i*tau/3);
+    const tip=[x+step*(mode===1?18:6),49-Math.max(0,step)*(mode===1?16:4)];
+    depthTendon(unit,[x*.62,4],[x+step*9,24],tip,6);
+    depthHull(unit,...tip,15,5,step*.12);
+    if(mode===4&&p>.35+i*.06)depthJet(unit,68+(p-.35)*165-i*15,44-i*11,12+c*16,1.45);
+  }
+  if(mode===2&&p>.37)depthJet(unit,59+p*141,-3,10);
+  if(mode===3)depthTendon(unit,[32,11],[76,38],[94+c*39,49],6.3);
+}
+
+function commandPeristaltic(unit,mode,t,p,c) {
+  const wave=t*(mode===1?5.6:2.4);
+  ctx.translate(mode===1?Math.sin(t*2)*36:mode===3?-c*57:0,Math.sin(wave)*(mode===1?21:6));
+  let joint=[-75,0];
+  for(let i=0;i<5;i++){
+    const beat=Math.sin(wave-i*.97);
+    const x=joint[0]+24+beat*7+c*9, y=beat*12;
+    depthTendon(unit,joint,[(joint[0]+x)*.5,y+14],[x,y],11);
+    depthHull(unit,x,y,15+c*5,19-beat*4,beat*.21);
+    joint=[x,y];
+    if(mode===2&&p>.35+i*.06)depthJet(unit,72+p*124-i*11,y,10);
+    if(mode===4&&p>.34+i*.05)depthJet(unit,88+(p-.34)*156-i*18,y,13+c*19,1.7);
+  }
+  if(mode===3)depthJet(unit,-79-c*19,0,11+c*24,Math.PI);
+}
+
 function drawAbyssCommand(unit,mode,t) {
   ctx.save();
   ctx.translate(233,154);
   ctx.scale(1.55,1.55);
   const p=t%2.3/2.3;
   const c=mode>=2?Math.sin(Math.PI*p)**2:0;
-  const render={limpet:commandLimpet,bellows:commandBellows,crawler:commandCrawler,stratified:commandStratified,capstan:commandCapstan,lock:commandPressureLock};
+  const render={limpet:commandLimpet,bellows:commandBellows,crawler:commandCrawler,stratified:commandStratified,capstan:commandCapstan,lock:commandPressureLock,seastilt:commandSeaStilt,peristaltic:commandPeristaltic};
   render[unit.pressureRig](unit,mode,t,p,c);
   ctx.restore();
 }
