@@ -111,6 +111,14 @@ const swarm = [
    origin:'離れた集落へ観測点を置く三小隊。各隊が広がって計測し、号令なしで結果を共有して再集結する。',
    colors:['#b8c8ed','#42486b','#e9fb9c'],formation:'asterism',chassis:'vane',nodes:18,size:8,
    weapons:['小隊順射','分隊退避','三小隊・星図連鎖']},
+  {id:'swarm-bellows',name:'ベローズ・シェルター',rank:'中ボス',mobility:'十二機・蛇腹屈伸',
+   origin:'坑道火災で避難路へ空気を送った換気群。六組の蝶番機が順に開き、閉鎖区画を地表に沿って押し進める。',
+   colors:['#e6a579','#493b55','#a5f1ef'],formation:'bellows',chassis:'hinge',nodes:12,size:9,
+   weapons:['排気弁短射','蛇腹前進','十二節・圧縮噴流']},
+  {id:'swarm-weir',name:'タイダル・ウィア',rank:'大ボス',mobility:'二十機・四堰分流',
+   origin:'低地都市の洪水を四方へ逃がした浮遊堰群。五機ずつで樋を組み、隣接する堰が詰まれば流れを引き受ける。',
+   colors:['#7ed9c5','#343951','#f9bbdb'],formation:'weir',chassis:'sluice',nodes:20,size:7,
+   weapons:['堰口水撃','分流引き込み','四堰・越流収束']},
 ];
 
 function swarmPosition(unit, i, mode, t, wave) {
@@ -198,6 +206,20 @@ function swarmPosition(unit, i, mode, t, wave) {
       const split=40+wave*31+(active?Math.sin(t*2+squad)*11:0);
       return [Math.cos(angle)*split+Math.cos(orbit)*21,Math.sin(angle)*split*.73+Math.sin(orbit)*18,orbit];
     }
+    case 'bellows': {
+      const pair=Math.floor(i/2);
+      const side=i%2===0?-1:1;
+      const fold=Math.sin(t*(active?6:2.3)-pair*.8);
+      return [(pair-2.5)*(23-wave*8)+fold*8,side*(13+8*fold)+pair*5-10,side*fold*.85];
+    }
+    case 'weir': {
+      const gate=Math.floor(i/5);
+      const slot=i%5-2;
+      const heading=gate*tau/4+t*(active?1.7:.34);
+      const radius=49+Math.sin(t*3+gate)*7+wave*20;
+      return [Math.cos(heading)*radius-Math.sin(heading)*slot*12,
+        Math.sin(heading)*radius*.65+Math.cos(heading)*slot*10,heading+slot*.16];
+    }
     case 'crowns': {
       const inner=i<7;
       const turn=(i%7)*Math.PI*2/7+(inner ? -t:t)*(active ? 1.35:.58);
@@ -226,6 +248,22 @@ function swarmPod(unit,x,y,angle,pulse) {
     ctx.strokeStyle=edge;
     ctx.lineWidth=2;
     ctx.stroke();
+  }
+  if(unit.chassis==='hinge'||unit.chassis==='sluice'){
+    const hinge=unit.chassis==='hinge';
+    const jaw=hinge?[[0,0],[s,0],[s*.66,s*.5],[0,s*.32]]:
+      [[0,0],[s*.7,0],[s*1.25,s*.66],[s*.14,s*.78]];
+    for(const side of [-1,1]){
+      ctx.save();
+      ctx.scale(1,side);
+      ctx.rotate(.35+pulse*(hinge?.55:.35));
+      plate(jaw,shell,edge);
+      ctx.restore();
+    }
+    ctx.fillStyle=light;
+    ctx.fillRect(-s*.45,-1.5,s*.65,3);
+    ctx.restore();
+    return;
   }
   if(unit.chassis==='latch'){
     const spread=pulse*2.3;
@@ -279,6 +317,20 @@ function drawSwarm(unit,mode,t) {
       for(const [i,[x,y]] of points.entries()){
         const shot=Math.max(0,flight*2-i*.11);
         if(shot>0 && shot<1)swarmCircuit([[x+shot*151,y],[x+shot*151+10,y]],light,2.2);
+      }
+    } else if(unit.formation==='bellows') {
+      const x=82+flight*89;
+      const height=mode===3?26:8+flight*37;
+      for(const side of [-1,1]){
+        swarmCircuit([...points.filter((_,i)=>i%2===(side===1?1:0)),
+          [x-17,side*height],[x,side*height*.26]],light,mode===3?2:4);
+      }
+    } else if(unit.formation==='weir') {
+      for(let i=0;i<points.length;i+=5){
+        const gate=points.slice(i,i+5);
+        const y=(i/5-1.5)*(mode===3?19:31)*(1-flight);
+        const x=mode===3?158-flight*49:109+flight*69;
+        swarmCircuit([...gate,[x-16,y],[x,mode===3?y:0]],light,mode===3?2:3);
       }
     } else if(mode===3 && unit.formation==='raft') {
       const x=107+flight*43;
