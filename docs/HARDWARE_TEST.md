@@ -17,8 +17,12 @@
 合格: `mounted:1, manifest:1`、status が `SD ASSETS READY`。再実行で「送る 0」。ステージを開始して `stats` の `blocked_image_reads` が増えない。
 
 ## 3. タッチと IMU
-手順: 実機を指で操作。`C "tap 160 55"`（BATTLE）等でも同じ。`C imu` を静止・傾けて 2 回。DIAG 画面の TILT CAL / SENS / ON-OFF。戦闘中に左右へドラッグしてカメラが動く。
-合格: タップで画面遷移、`imu` の accel が傾きで変わる、CAL 後の静止で `camera_delta`=0、SENS が 5 段で効き、OFF で傾きが効かない。再起動後も設定が残る（`C "tilt status"`）。
+手順: 実機を指で操作。`C "tap 160 55"`（BATTLE）等でも同じ。`C imu` を静止・傾けて 2 回。設定（ハンガーの SETUP・タイトルの「設定」・電源キー 1 回）の「傾き操作・傾きの感度・傾きを合わせる」、または診断の画面（設定 ›「診断の画面」）の TILT CAL / SENS / ON-OFF。戦闘中に左右へドラッグしてカメラが動く。
+合格: タップで画面遷移、`imu` の accel が傾きで変わる、CAL 後の静止で `camera_delta`=0、SENS が 5 段で効き、OFF で傾きが効かない。再起動後も設定が残る（`C "tilt status"`・`C settings`）。
+
+## 3b. 設定の画面
+手順: ハンガーの SETUP（`C "tap 160 208"`）か `C "screen settings"` で開く。下の帯の ▲前（`tap 50 220`）・変える（`tap 160 220`）・▼次（`tap 270 220`）、画面の上（前）・下（次）・中の左半分（下げる）／右半分（上げる）。電源キー 1 回、または帯の左と右の同時押しで閉じる。`C settings` で値、`C shot` で画面。
+合格: 項目が 1 つずつ動く。BGM・効果音の音量と明るさがその場で変わる。「設定を初期値に」は 2 回押すまで戻らない。閉じて再起動しても値が残る（NVS の名前空間 chaoscfg）。開いたままの間は画面を送らない（`C stats` の present_stats の frames が増えない）。「診断の画面」の BACK で設定へ戻る。ランチャー入りでは「ランチャーへ戻る」でランチャーへ戻る。セーブ（クレジット・解放・デッキ）は変わらない。旧い傾きの設定（chaostilt）を持つ機器は、最初の起動で同じ値が出る。
 
 ## 4. 64 体戦闘と最大負荷
 手順: `python tools/device/bench.py P --sec 30 --json bench.json`（上限なし `--cap 0` が既定）。比較は `--matrix`（full/diff/dma × RLE）。
@@ -45,7 +49,7 @@
 合格: いずれもクラッシュ・再起動せず、基本の絵で遊べ、`sdsync` で復旧できる。
 
 ## 付録: コマンド一覧
-`ping` `help` `tap x y` `hold x y ms`（押下のみ）`swipe x1 y1 x2 y2`（戦闘中はカメラ）`screen hangar|deck|equip|battle|diag` `stage N` `battle N [real]` `auto on|off` `stats` `perfreset` `shot` `bench [秒]` `soak 分|stop` `imu` `present full|diff|dma` `rle on [KiB]|off` `cap ms`（0=無制限）`tilt cal|sens 1-5|on|off|reset|status` `sdinfo` `sdls [dir] [-r]` `sdput path size crc32hex` `sdget path` `sdsha path` `sdrm path` `sdinit`。
+`ping` `help` `tap x y` `hold x y ms`（押下のみ）`swipe x1 y1 x2 y2`（戦闘中はカメラ）`screen hangar|title|deck|equip|battle|diag|settings` `settings` `stage N` `battle N [real]` `auto on|off` `stats` `perfreset` `shot` `bench [秒]` `soak 分|stop` `imu` `present full|diff|dma` `rle on [KiB]|off` `cap ms`（0=無制限）`tilt cal|sens 1-5|on|off|reset|status` `sdinfo` `sdls [dir] [-r]` `sdput path size crc32hex` `sdget path` `sdsha path` `sdrm path` `sdinit`。
 返事は `OK ...` / `ERR ...` / JSON 1 行。`shot` は `SHOT 320 240 rgb565le N` + 生バイト + `SHOTEND crc32`。
 
 ## 付録: 2 回目以降の更新（ランチャーの SD 導入）
