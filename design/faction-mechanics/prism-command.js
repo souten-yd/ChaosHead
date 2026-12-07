@@ -13,6 +13,12 @@ const prismCommand=[
   {id:'prism-caustic',name:'コースティック・アレイ',rank:'大ボス',mobility:'六鏡浮遊・分離架台',
    origin:'遠く離れた山腹を日照で暖める浮遊架台。六基の鏡を分離して焦点距離を確保し、照射線を一斉に曲げる。',
    colors:['#b9c4ee','#424a70','#ffd891'], optArray:'caustic',weapons:['六基浮鏡射','焦点退避','曲面合成・焦線奔流']},
+  {id:'prism-periscope-arch',name:'ペリスコープ・アーチ',rank:'中ボス',mobility:'屈曲光学腕・交互歩行',
+   origin:'峡谷へ観測光を送る移動鏡台。腕を折り畳んで移動し、脚を据えると谷の向こうへ反射光を返す。',
+   colors:['#aacdda','#455473','#ffd4a7'],optArray:'arch',weapons:['腕鏡短射','折り鏡遮蔽','両腕折返し']},
+  {id:'prism-focal-ring',name:'フォーカル・コロナ',rank:'大ボス',mobility:'三群鏡・分離浮遊',
+   origin:'日照の乏しい谷へ光を集めた分割観測台。三群の集光鏡を離し、角度を合わせ直して一点へ光を集める。',
+   colors:['#ccbfea','#4d4669','#eaf49e'],optArray:'corona',weapons:['三鏡順射','焦点分離退避','三群・焦点合流']},
 ];
 
 function prismCommandInterference(unit,mode,t,p,c) {
@@ -80,12 +86,45 @@ function prismCommandCaustic(unit,mode,t,p,c) {
   if(mode===4&&p>.35)prismLens(158+p*53,0,7+c*15,unit);
 }
 
+function prismCommandArch(unit,mode,t,p,c) {
+  const gait=t*(mode===1?5.8:2);
+  ctx.translate(mode===1?Math.sin(t*2)*46:0,Math.sin(gait)*4);
+  prismLens(-15,-1,24,unit);
+  for(const side of [-1,1]){
+    const step=Math.sin(gait+side*Math.PI*.5);
+    const foot=[side*35+step*(mode===1?15:5),46-Math.max(0,step)*8];
+    prismRay([[side*17,8],[foot[0]-6,25],foot],unit.colors[0],6);
+    const elbow=prismTube(-10,side*12,33,side*(.73+c*.22)+step*.16,unit);
+    const tip=prismTube(...elbow,27+c*15,side*(mode===3?c*1.2:-.39),unit);
+    if(mode===2&&p>.37)prismRay([tip,[85+p*126,tip[1]]],unit.colors[2],2.6);
+    if(mode===3)prismRay([tip,[76+c*15,side*18],[83+c*14,0]],unit.colors[0],3.3);
+    if(mode===4&&p>.36)prismRay([tip,[105,-side*33],[151+p*57,side*10]],unit.colors[2],3.4);
+  }
+}
+
+function prismCommandCorona(unit,mode,t,p,c) {
+  const turn=t*(mode===1?2.8:1.4);
+  ctx.translate(mode===1?Math.sin(t*2)*42:mode===3?-c*46:0,Math.sin(turn)*9);
+  prismLens(-14,0,26,unit);
+  for(let i=0;i<3;i++){
+    const a=turn+i*tau/3;
+    const radius=45+c*(mode===3?27:17);
+    const x=Math.cos(a)*radius,y=Math.sin(a)*radius*.74;
+    prismLens(x,y,15,unit);
+    const tip=prismTube(x,y,27,Math.sin(a)*.42,unit);
+    if(mode===2&&p>.34+i*.085)prismRay([tip,[87+p*125,tip[1]]],unit.colors[2],2.5);
+    if(mode===3)prismRay([[x,y],[71+c*28,(i-1)*25]],unit.colors[0],2.2);
+    if(mode===4&&p>.34+i*.06)prismRay([tip,[107+i*9,(i-1)*35],[151+p*59,0]],unit.colors[2],3.2);
+  }
+  if(mode===4&&p>.49)prismLens(151+p*59,0,8+c*13,unit);
+}
+
 function drawPrismCommand(unit,mode,t) {
   ctx.save();
   ctx.translate(233,154);
   ctx.scale(1.55,1.55);
   const p=t%2.3/2.3, c=mode>=2?Math.sin(p*Math.PI)**2:0;
-  const render={interference:prismCommandInterference,corridor:prismCommandCorridor,polar:prismCommandPolar,caustic:prismCommandCaustic};
+  const render={interference:prismCommandInterference,corridor:prismCommandCorridor,polar:prismCommandPolar,caustic:prismCommandCaustic,arch:prismCommandArch,corona:prismCommandCorona};
   render[unit.optArray](unit,mode,t,p,c);
   ctx.restore();
 }

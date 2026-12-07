@@ -148,6 +148,8 @@ const duelProfiles = {
   'prism-mirrorwalk':    [62,[288,19],[231,14,'guard',26],[369,51]],
   'prism-polaris':       [80,[297,17],[262,15,'guard',23],[372,48]],
   'prism-caustic':       [70,[317,21],[277,19,'retreat',49],[389,53]],
+  'prism-periscope-arch':[65,[272,19],[223,14,'guard',25],[354,51]],
+  'prism-focal-ring':   [76,[306,21],[261,18,'retreat',56],[383,55]],
   'hybrid-tendon':    [93,[137,24],[169,25,'advance',70],[234,55]],
   'hybrid-plume':     [88,[259,17],[258,15,'retreat',63],[313,45]],
   'hybrid-clamp':     [60,[152,22],[248,22,'pull',68],[227,58]],
