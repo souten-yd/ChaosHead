@@ -6,7 +6,7 @@ const tau = Math.PI * 2;
 let mode = 0;
 let started = 0;
 
-const factions = [['オービット', orbit], ['アビス', abyss], ['クリスタル', crystal], ['アイアン', iron], ['スウォーム', swarm]];
+const factions = [['オービット', orbit], ['アビス', abyss], ['クリスタル', crystal], ['アイアン', iron], ['スウォーム', swarm], ['ヌル', nullMachines]];
 const units = factions.flatMap(([, units]) => units);
 for (const [label, faction] of factions) {
   const group = document.createElement('optgroup');
@@ -124,6 +124,11 @@ function draw(now) {
   const motion = t * (mode === 1 ? 7 : 2);
   const charge = mode >= 2 ? Math.sin(phase * Math.PI) : 0;
   ctx.clearRect(0,0,640,320);
+  if (unit.pattern) {
+    drawNullMachine(unit, mode, t);
+    requestAnimationFrame(draw);
+    return;
+  }
   if (unit.formation) {
     drawSwarm(unit, mode, t);
     requestAnimationFrame(draw);
