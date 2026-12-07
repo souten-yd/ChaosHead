@@ -1,9 +1,10 @@
 'use strict';
 
-function drawAbyss(ctx, unit, mode, t) {
+function drawAbyss(ctx, unit, mode, t, battlePhase) {
+  const battle=battlePhase!==undefined;
   const inverse=ctx.getTransform().inverse();
   const [edge, membrane, light] = unit.colors;
-  const phase = t % 2.3 / 2.3;
+  const phase = battle ? battlePhase : t % 2.3 / 2.3;
   const pressure = mode >= 2 ? Math.sin(phase * Math.PI) ** 2 : 0;
   const moving = mode === 1;
   const pulse = t * unit.cadence * (moving ? 1.6 : 1);
@@ -11,9 +12,9 @@ function drawAbyss(ctx, unit, mode, t) {
 
   const thrust = moving && unit.arms === 6 ? Math.sin(t * 3.4) ** 4 : 0;
   ctx.save();
-  ctx.translate(278 + (moving ? Math.sin(t * 1.9) * 75 : 0),
-    160 + (moving ? Math.sin(t * 2.6) * 31 : Math.sin(pulse) * 7) - 32 * thrust);
-  ctx.scale(1.55,1.55);
+  ctx.translate(battle ? 0 : 278 + (moving ? Math.sin(t * 1.9) * 75 : 0),
+    (battle ? 0 : 160) + (moving ? Math.sin(t * 2.6) * 31 : Math.sin(pulse) * 7) - 32 * thrust);
+  if(!battle)ctx.scale(1.55,1.55);
   ctx.rotate(mode === 3 && unit.arms === 1 ? -pressure * 2.2 : Math.sin(pulse) * .1);
 
   for (let arm = 0; arm < unit.arms; arm++) {
@@ -35,7 +36,7 @@ function drawAbyss(ctx, unit, mode, t) {
       y += Math.sin(angle) * unit.spacing;
     }
     const last = spine.at(-1);
-    centers.push(inverse.transformPoint(ctx.getTransform().transformPoint(last)));
+    if(!battle)centers.push(inverse.transformPoint(ctx.getTransform().transformPoint(last)));
     plate(spine.map(v => v.left).concat(spine.slice().reverse().map(v => v.right)), membrane, edge);
     ctx.strokeStyle = edge;
     ctx.lineWidth = .8;
@@ -74,7 +75,7 @@ function drawAbyss(ctx, unit, mode, t) {
   }
   ctx.restore();
 
-  if (mode < 2 || phase < .38 || phase > .94) return;
+  if (battle || mode < 2 || phase < .38 || phase > .94) return;
   const distance = (phase - .38) / .56;
   ctx.save();
   ctx.strokeStyle = light;

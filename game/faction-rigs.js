@@ -1,5 +1,5 @@
 // This file is embedded with the shared Wildlife Lab renderers in a closure.
-const unitsById=new Map([...wildlife,...wildlifeRange,...wildlifeCommand,...swarm,...nullMachines,...nullService,...nullCommand,...nullFrontier,...iron,...ironService,...ironCommand,...ironForge,...crystal,...crystalService,...crystalCommand,...crystalFaults].map(unit=>[unit.id,unit]));
+const unitsById=new Map([...wildlife,...wildlifeRange,...wildlifeCommand,...swarm,...nullMachines,...nullService,...nullCommand,...nullFrontier,...iron,...ironService,...ironCommand,...ironForge,...crystal,...crystalService,...crystalCommand,...crystalFaults,...abyss,...abyssService,...abyssCommand].map(unit=>[unit.id,unit]));
 function drawSwarmBattle(unit,mode,t,phase,_pose,_battle,attack,showEffects) {
   drawSwarm(unit,mode,t,phase,attack,showEffects);
 }
@@ -12,6 +12,10 @@ function crystalMirrorsBattle(unit,mode,t,phase,_pose,battle) {
 }
 function crystalStrataBattle(unit,mode,t,phase,_pose,battle) {
   crystalStrata(unit,mode,phase,t,battle);
+}
+
+function drawAbyssBattle(unit,mode,t,phase) {
+  drawAbyss(ctx,unit,mode,t,phase);
 }
 
 const campaignRigs=new Map([
@@ -150,6 +154,25 @@ const campaignRigs=new Map([
   ['enemy-crystal-27',['crystal-mosaicroot',crystalFaultPose,0]],
   ['enemy-crystal-28',['crystal-petalwheel',crystalFaultPose,0]],
   ['enemy-crystal-29',['crystal-caustic',crystalFaultPose,13]],
+  ['enemy-abyss-00',['abyss-vent',drawAbyssBattle,11]],
+  ['enemy-abyss-01',['abyss-siphon',drawAbyssBattle,8]],
+  ['enemy-abyss-02',['abyss-tether',depthTether,6]],
+  ['enemy-abyss-03',['abyss-urchin',depthSphere,0]],
+  ['enemy-abyss-04',['abyss-limpet',commandLimpet,0]],
+  ['enemy-abyss-05',['abyss-plummet',depthPlummet,10]],
+  ['enemy-abyss-06',['abyss-ray',depthRay,10]],
+  ['enemy-abyss-07',['abyss-silt',depthSilt,0]],
+  ['enemy-abyss-08',['abyss-crawler',commandCrawler,0]],
+  ['enemy-abyss-09',['abyss-loop',depthLoop,9]],
+  ['enemy-abyss-10',['abyss-valve',depthValve,9]],
+  ['enemy-abyss-11',['abyss-bellows',commandBellows,8]],
+  ['enemy-abyss-12',['abyss-brine',depthBrine,8]],
+  ['enemy-abyss-13',['abyss-seastilt',commandSeaStilt,0]],
+  ['enemy-abyss-14',['abyss-capstan',commandCapstan,0]],
+  ['enemy-abyss-15',['abyss-thermocline',commandStratified,12]],
+  ['enemy-abyss-16',['abyss-lock',commandPressureLock,10]],
+  ['enemy-abyss-18',['abyss-bathy',drawAbyssBattle,11]],
+  ['enemy-abyss-21',['abyss-peristaltic',commandPeristaltic,10]],
 ].map(([key,[id,draw,altitude=0]])=>[key,{unit:unitsById.get(id),draw,altitude}]));
 
 function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX) {
@@ -162,7 +185,8 @@ function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX) 
   const y=ground-20*scale-rig.altitude*(state===4?1-phase:1);
   const previousIronEffects=ironEffects;
   const previousCrystalEffects=crystalEffects;
-  ironEffects=crystalEffects=Number.isFinite(targetX);
+  const previousAbyssEffects=abyssEffects;
+  ironEffects=crystalEffects=abyssEffects=Number.isFinite(targetX);
   ctx=context;
   ctx.save();
   try {
@@ -180,6 +204,7 @@ function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX) 
     ctx=null;
     ironEffects=previousIronEffects;
     crystalEffects=previousCrystalEffects;
+    abyssEffects=previousAbyssEffects;
   }
   if(mode===2&&fighter.attack===0&&rig.altitude&&Number.isFinite(targetX)&&phase>.36&&phase<.7){
     const reach=Math.min(Math.abs(targetX-x),220);

@@ -80,3 +80,8 @@ the Moirage's floating reflector array and the Mantle Ledger's jointed legs.
 All 30 Crystal campaign slots now have distinct articulated rigs. Late
 encounters include Lamella Veil's folding crystal fan and Caustic Crown,
 whose seven faceted shells open around its core in stages 81, 88 and 95.
+
+Abyss has nineteen articulated campaign rigs covering all enemies and
+bosses in stages 5, 12, 19, 26 and 33. The Vent Cathedral flexes six
+compliant arms. The Trench Lancer moves on jointed legs, and the
+Thermocline shifts its flotation chambers.

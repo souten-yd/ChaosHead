@@ -65,7 +65,9 @@ function depthFin(unit,join,tip,bend) {
   ctx.stroke();
 }
 
+let abyssEffects=true;
 function depthJet(unit,x,y,r,arc=1) {
+  if(!abyssEffects&&x>65)return;
   ctx.beginPath();
   ctx.ellipse(x,y,r*.56,r,0,-arc,arc);
   ctx.strokeStyle=unit.colors[2];
@@ -73,9 +75,9 @@ function depthJet(unit,x,y,r,arc=1) {
   ctx.stroke();
 }
 
-function depthRay(unit,mode,t,p,c) {
+function depthRay(unit,mode,t,p,c,battle=false) {
   const wave=Math.sin(t*(mode===1?5:2.2));
-  ctx.translate(mode===1?Math.sin(t*2)*51:0,wave*(mode===1?19:6));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*51):0,wave*(mode===1?19:6));
   for(const side of [-1,1]){
     const fold=mode===3?(side===1?c:0):mode===4?c*.76:0;
     depthFin(unit,[6,side*4],[-57+fold*30,side*(43+wave*8)],side*(15-fold*9));
@@ -86,9 +88,9 @@ function depthRay(unit,mode,t,p,c) {
   if(mode===4&&p>.38)for(let i=0;i<4;i++)depthJet(unit,42+(p-.38)*166-i*19,0,12+i*9+c*7);
 }
 
-function depthPlummet(unit,mode,t,p,c) {
+function depthPlummet(unit,mode,t,p,c,battle=false) {
   const bob=Math.sin(t*(mode===1?3.4:2.1));
-  ctx.translate(mode===1?28*Math.sin(t*2):0,bob*(mode===1?35:7)+(mode===3?42*c:0)-(mode===4?19*c:0));
+  ctx.translate(mode===1?(battle?0:28*Math.sin(t*2)):0,bob*(mode===1?35:7)+(mode===3?42*c:0)-(mode===4?19*c:0));
   depthHull(unit,0,-7,21+5*c,41-11*c,bob*.09);
   for(const side of [-1,1]){
     depthFin(unit,[side*8,13],[side*(31+c*11),35],side*12);
@@ -99,9 +101,9 @@ function depthPlummet(unit,mode,t,p,c) {
   if(mode===3)depthJet(unit,-11,-39-c*19,8+c*14,Math.PI);
 }
 
-function depthTether(unit,mode,t,p,c) {
+function depthTether(unit,mode,t,p,c,battle=false) {
   const flow=Math.sin(t*(mode===1?5:2));
-  ctx.translate(mode===1?Math.sin(t*2)*45:0,flow*6);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*45):0,flow*6);
   depthHull(unit,-11,0,35,18,flow*.12);
   for(const side of [-1,1]){
     const tip=[54+flow*13+(mode>=3?c*91:0),side*(27+flow*5)];
@@ -117,9 +119,9 @@ function depthTether(unit,mode,t,p,c) {
   if(mode===2&&p>.37)depthJet(unit,72+p*123,6,11);
 }
 
-function depthSphere(unit,mode,t,p,c) {
+function depthSphere(unit,mode,t,p,c,battle=false) {
   const speed=mode===1?4:mode===3?-6:1.55;
-  ctx.translate(mode===1?47*Math.sin(t*2):mode===3?-c*61:0,8*Math.sin(t*2.2));
+  ctx.translate(mode===1?(battle?0:47*Math.sin(t*2)):mode===3?-c*61:0,8*Math.sin(t*2.2));
   ctx.save();
   ctx.rotate(t*speed);
   depthHull(unit,0,0,29+c*8,27,0);
@@ -134,9 +136,9 @@ function depthSphere(unit,mode,t,p,c) {
   if(mode===4&&p>.33)for(let i=0;i<4;i++)depthJet(unit,69+(p-.33)*171-i*14,0,17+i*7,2.2);
 }
 
-function depthLoop(unit,mode,t,p,c) {
+function depthLoop(unit,mode,t,p,c,battle=false) {
   const kick=(1+Math.sin(t*(mode===1?5:2)))/2;
-  ctx.translate(mode===1?47*Math.sin(t*2):0,Math.sin(t*2.4)*7);
+  ctx.translate(mode===1?(battle?0:47*Math.sin(t*2)):0,Math.sin(t*2.4)*7);
   ctx.save();
   ctx.scale(1-.25*kick+c*.3,1+.13*kick-c*.1);
   ctx.beginPath();
@@ -157,9 +159,9 @@ function depthLoop(unit,mode,t,p,c) {
   if(mode===4&&p>.34)for(let i=0;i<3;i++)depthJet(unit,56+(p-.34)*174-i*19,0,19+c*13+i*7,1.65);
 }
 
-function depthSilt(unit,mode,t,p,c) {
+function depthSilt(unit,mode,t,p,c,battle=false) {
   const step=t*(mode===1?5.6:2.2);
-  ctx.translate(mode===1?Math.sin(t*2)*45:mode===3?-c*37:0,Math.sin(step)*4);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*45):mode===3?-c*37:0,Math.sin(step)*4);
   depthHull(unit,-6,0,52,14,.07);
   for(const [i,x] of [-39,-11,17,42].entries()) {
     const lift=Math.sin(step+i*1.5)*(mode===1?13:4);
@@ -170,9 +172,9 @@ function depthSilt(unit,mode,t,p,c) {
   if(mode===4&&p>.36)for(let i=0;i<4;i++)depthJet(unit,52+(p-.36)*162-i*16,36-i*3,12+c*19);
 }
 
-function depthValve(unit,mode,t,p,c) {
+function depthValve(unit,mode,t,p,c,battle=false) {
   const phase=t*(mode===1?4.6:1.9);
-  ctx.translate(mode===1?Math.cos(t*2)*50:0,Math.sin(phase)*(mode===1?24:6));
+  ctx.translate(mode===1?(battle?0:Math.cos(t*2)*50):0,Math.sin(phase)*(mode===1?24:6));
   depthHull(unit,0,0,26,25,.36);
   for(let i=0;i<4;i++) {
     const a=i*tau/4;
@@ -185,9 +187,9 @@ function depthValve(unit,mode,t,p,c) {
   if(mode===2&&p>.38)depthJet(unit,52+p*145,0,10);
 }
 
-function depthBrine(unit,mode,t,p,c) {
+function depthBrine(unit,mode,t,p,c,battle=false) {
   const spin=t*(mode===1?7:mode===3?-7:2.6);
-  ctx.translate(mode===1?Math.sin(t*2)*52:mode===3?-c*57:0,Math.sin(t*2)*6);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*52):mode===3?-c*57:0,Math.sin(t*2)*6);
   depthHull(unit,0,0,57,13,.04);
   for(const side of [-1,1])for(let i=0;i<5;i++) {
     const x=i*21-43,y=side*(19+Math.sin(spin*side+i)*11);
