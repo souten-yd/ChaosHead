@@ -174,7 +174,7 @@ function rangePolyp(unit,mode,t,p,c) {
   if(mode===3)wildlifePulse(unit,30+c*19,39,9+c*14,2);
 }
 
-function rangeMantis(unit,mode,t,p,c) {
+function rangeMantis(unit,mode,t,p,c,battle=false) {
   const stride=t*(mode===1?6.5:2);
   ctx.translate(mode===1?Math.sin(t*2)*44:mode===3?c*64:0,6-(mode===3?c*47:0));
   for(const [index,x] of [-43,-23,-3].entries()){
@@ -187,7 +187,7 @@ function rangeMantis(unit,mode,t,p,c) {
     const wrist=[34+c*17,side*(24-c*14)];
     const tip=[wrist[0]+19+c*9,wrist[1]-side*(7+c*12)];
     wildlifeStroke(unit,[22,-3],wrist,tip,5);
-    if(mode===2&&p>.36)wildlifePulse(unit,tip[0]+p*106,tip[1],8,2);
+    if(mode===2&&p>.36&&!battle)wildlifePulse(unit,tip[0]+p*106,tip[1],8,2);
     if(mode===4&&p>.37)wildlifeStroke(unit,[77,side*36],[105+p*69,side*6],[131+p*62,-side*17],3);
   }
   if(mode===3)wildlifePulse(unit,54,29,9+c*16,2);

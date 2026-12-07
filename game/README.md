@@ -13,3 +13,10 @@ Save data is stored locally as the shared CRC-protected save structure. Invalid/
 - 初登場の勢力（kStages から決まる）・連勝（保存しない）・勝った戦いの評価 S/A/B・初回突破・改造できるか・戦闘中の合図（BossSoon / Danger / Finish、閾値は Play.h の定数）を C++ で判定する。ブラウザは `core.play*` の口から読み、CoreS3 は同じヘッダを直接使う。
 - 格納庫では戦場パネルを隠し、出撃で出す。スマホ（CSS 幅 < 600px）は戦場の基準を約 400 ワールド px にして機体を大きく見せる。
 - OS の「視差効果を減らす」（prefers-reduced-motion）では揺れ・閃光・警報の点滅を弱める。
+
+The browser battle renderer uses the Faction Mechanics Lab's ridge mantis rig
+for the existing `wildlife-00` catalog entry (including the stage 2 boss).
+The shared combat kernel supplies position, facing and animation state.
+The battle renderer draws the mantis's melee pose without the lab's sample
+projectile. This entry retains its catalog ID, combat stats and stage placement.
+CoreS3 continues to use its current sprite assets for this entry.
