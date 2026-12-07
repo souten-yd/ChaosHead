@@ -10,6 +10,7 @@ inline constexpr FactionArt kIllustratedArt[]={
  {520,"/ChaosHead/story/variants/illustrated-wildlife-08.rgb",557834762u,43,64},
  {1024,"/ChaosHead/story/variants/illustrated-ally-orbit-00.rgb",3988818780u,51,80},
  {1574,"/ChaosHead/story/variants/illustrated-hybrid-38.rgb",1657073287u,35,0},
+ {2562,"/ChaosHead/story/variants/illustrated-enemy-swarm-02.rgb",360271953u,51,80},
 };
 static_assert(kFactionPoseBytes==kFactionPoseWidth*kFactionPoseHeight*kPoseCount*2,"Illustrated pose size");
 }

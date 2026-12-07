@@ -6,7 +6,7 @@ from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw
 
-def pack(output, unit, source_path, cuts, order, variable):
+def pack(output, unit, source_path, cuts, order, variable, base_name='chassis'):
     source = Image.open(source_path).convert('RGBA')
     alpha = source.getchannel('A')
     remaining = Image.new('L', source.size, 255)
@@ -16,7 +16,7 @@ def pack(output, unit, source_path, cuts, order, variable):
         ImageDraw.Draw(mask).polygon(polygon, fill=255)
         layers[name] = (pivot, ImageChops.multiply(mask, remaining))
         remaining = ImageChops.subtract(remaining, mask)
-    layers['chassis'] = ((128, 154), remaining)
+    layers[base_name] = ((128, 154), remaining)
 
     records = {}
     payload = {}

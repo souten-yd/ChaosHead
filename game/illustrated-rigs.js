@@ -2,6 +2,7 @@
 const illustratedRigs = new Map([
   ['ally-orbit-00', {ready:periapsisReady, draw:drawPeriapsis, size:.30, stock:0, alternate:{4:'special',6:'finisher'}}],
   ['hybrid-38', {ready:annelidReady, draw:drawAnnelid, size:.27, stock:3}],
+  ['enemy-swarm-02', {ready:shearstitchReady, draw:drawShearstitch, size:.28, altitude:7, alternate:{4:'special',6:'finisher'}}],
   ['enemy-27', {ready:telltaleReady, draw:drawTelltale, size:.31}],
   ['wildlife-08', {ready:basaltbellReady, draw:drawBasaltbell, size:.31, alternate:{6:'finisher'}}],
 ]);
@@ -19,7 +20,7 @@ function drawIllustratedRig(ctx,unit,fighter,x,ground,phase,scale,time,targetX) 
   const size=rig.size*scale;
   const seconds=mode==='move'?time/1000:phase*2.4;
   ctx.save();
-  ctx.translate(x,ground);
+  ctx.translate(x,ground-(rig.altitude||0));
   // The originals face right. The shared kernel advances enemies to the left.
   ctx.scale(fighter.side?-1:1,1);
   rig.draw(ctx,-128*size,-154*size,size,mode,seconds,false);

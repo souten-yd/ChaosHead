@@ -1,0 +1,60 @@
+{
+  "unit": "swarm-shearstitch",
+  "source": "../../sprites/swarm-shearstitch.png",
+  "sourceSha256": "656d714af2b16ccbafdf362b1ad6631d5939523ab1b411a4fba6e2cf528358a9",
+  "drawOrder": [
+    "support",
+    "cutter",
+    "relay"
+  ],
+  "parts": {
+    "support": {
+      "path": "support.png",
+      "origin": [
+        8,
+        103
+      ],
+      "pivot": [
+        41,
+        19
+      ],
+      "size": [
+        71,
+        52
+      ],
+      "sha256": "b8cc313d28ac6664a2d7be2f338ff4834e1eec04d07b1721fed90f021418f68a"
+    },
+    "cutter": {
+      "path": "cutter.png",
+      "origin": [
+        96,
+        108
+      ],
+      "pivot": [
+        41,
+        15
+      ],
+      "size": [
+        74,
+        47
+      ],
+      "sha256": "6c335197cac7757b40f711735926270540733fd829d41d3c30e2baf79696ca1d"
+    },
+    "relay": {
+      "path": "relay.png",
+      "origin": [
+        197,
+        100
+      ],
+      "pivot": [
+        -69,
+        54
+      ],
+      "size": [
+        51,
+        55
+      ],
+      "sha256": "02de3bd846e221aaa1fcfa18400ac43b3a95cb8d534d177c6bbfa21cae8934f8"
+    }
+  }
+}

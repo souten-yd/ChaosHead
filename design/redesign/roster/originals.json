@@ -34,5 +34,14 @@
     "role": "軌道施設の側方誘導・反転制動",
     "silhouette": "細い船首、開口した姿勢制御環、二又の傾転推進器",
     "motionPlan": "推進器を傾けて滑走と制動を切り替え、輪の軸をそろえて照射する"
+  },
+  {
+    "id": "swarm-shearstitch",
+    "name": "シアーステッチ",
+    "category": "machines",
+    "faction": "enemy-swarm",
+    "role": "三機分隊・狭路の開通",
+    "silhouette": "幅広の支持機、細身の切削機、左右に曲がる三日月形の中継機",
+    "motionPlan": "ずれた間隔で飛び、攻撃前に寄せ、迎撃時は上下へ離れて再合流する"
   }
 ]

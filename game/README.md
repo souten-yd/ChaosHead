@@ -30,3 +30,7 @@ The separate finisher animation is available in the roster rig preview.
 Periapsis Sled uses `ally-orbit-00`. The illustrated rig supports the
 stock beam and the special and finisher weapon selections, with separate
 gimbal and drive poses. Upgraded equipment uses the catalog renderer.
+
+Shearstitch uses `enemy-swarm-02` in the existing enemy roster. Its three
+independently illustrated drones advance, split vertically or converge in
+the preview. The standard encounter uses its catalog sword attack.

@@ -52,6 +52,21 @@
       "bytes": 282240,
       "sha256": "8710267c7297712dcca62e86b60c498c002d4b92b73f9cab873379cb0cb20374",
       "crc32": 1657073287
+    },
+    {
+      "id": 2562,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-enemy-swarm-02.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "ee4a91a4829abb38afb94e0d030b826e6353253a99800ad3e5ebcca3c0cc2763",
+      "crc32": 360271953
     }
   ]
 }

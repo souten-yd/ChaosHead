@@ -2,7 +2,7 @@
   "version": 2,
   "targetPerCategory": 50,
   "actualByCategory": {
-    "machines": 5,
+    "machines": 6,
     "wildlife": 4,
     "fortress": 3,
     "hybrid": 4,
@@ -406,6 +406,27 @@
         0,
         1942,
         809
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "swarm-shearstitch",
+      "name": "シアーステッチ",
+      "category": "machines",
+      "faction": "enemy-swarm",
+      "role": "三機分隊・狭路の開通",
+      "silhouette": "幅広の支持機、細身の切削機、左右に曲がる三日月形の中継機",
+      "motionPlan": "ずれた間隔で飛び、攻撃前に寄せ、迎撃時は上下へ離れて再合流する",
+      "path": "sprites/swarm-shearstitch.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "656d714af2b16ccbafdf362b1ad6631d5939523ab1b411a4fba6e2cf528358a9",
+      "source": "source/swarm-shearstitch.png",
+      "sourceRect": [
+        0,
+        0,
+        2172,
+        724
       ],
       "status": "static-prototype"
     }
