@@ -8,7 +8,7 @@
     "after": {
       "bytes": 282240,
       "opaquePixels": 12560,
-      "runs": 14466
+      "runs": 14509
     }
   },
   "enemy-abyss-01": {
@@ -20,7 +20,7 @@
     "after": {
       "bytes": 282240,
       "opaquePixels": 15227,
-      "runs": 15377
+      "runs": 15569
     }
   },
   "enemy-abyss-18": {
@@ -32,7 +32,7 @@
     "after": {
       "bytes": 282240,
       "opaquePixels": 9827,
-      "runs": 11205
+      "runs": 11217
     }
   }
 }

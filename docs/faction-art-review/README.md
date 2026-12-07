@@ -36,9 +36,9 @@
 | `enemy-abyss-01` | `abyss-siphon` | 低い積層外殻、圧力弁、尾の露出した配管 |
 | `enemy-abyss-18` | `abyss-bathy` | マゼンタの殻、金色の発光器官、透けた膜の筋 |
 
-完成デザインを画像生成し、母体と柔軟部のPNGに分けました。柔軟部の各断面を既存の背骨に追従させ、末端座標と攻撃モーションを維持しています。CoreS3は同じ描画をRGB565に変換して事前生成します。共通Rigの `preview/poses.html` は元の素材を表示します。
+完成デザインを画像生成し、母体と柔軟部のPNGに分けました。柔軟部の各断面を既存の背骨に追従させ、末端座標と攻撃モーションを維持しています。CoreS3は同じ描画をRGB565に変換して事前生成します。320×240の比較で暗部が沈んだため、アルファとパーツの形状を維持したまま中間調を持ち上げて再生成しました。共通Rigの `preview/poses.html` は元の素材を表示します。
 
-[完成デザイン](abyss-concept.png) · [試験場 Before/After・分解](abyss-comparison.png) · [CoreS3 実寸 Before/After](abyss-cores3-comparison.png) · [CoreS3 35ポーズ](abyss-cores3-poses.png) · [Original 500体のコンタクトシート](original/) · [種族別試験場283体のコンタクトシート](lab/)
+[完成デザイン](abyss-concept.png) · [試験場 Before/After・分解](abyss-comparison.png) · [CoreS3 実寸 Before/After](abyss-cores3-comparison.png) · [Original・Codexとの横並び](abyss-reference-comparison.png) · [CoreS3 35ポーズ](abyss-cores3-poses.png) · [Original 500体のコンタクトシート](original/) · [種族別試験場283体のコンタクトシート](lab/)
 
 [ブラウザ演習の戦闘画面](abyss-browser-training.png)は本編の作戦5で撮影しました。[320×240 比較画面](abyss-cores3-320x240.png)はSD背景と実際のRGB565データを画素等倍で合成したホスト画像です。
 
