@@ -103,6 +103,14 @@ const swarm = [
    origin:'崩れた斜面を調べる歩行群。低い段で足場を確かめた組が、高い段にいる組へ移動の合図を送る。',
    colors:['#b6b7df','#494661','#f8d9a1'], formation:'steps', chassis:'crawler', nodes:6, size:10,
    weapons:['段端短射','下段先行','三段追い上げ']},
+  {id:'swarm-bastion',name:'バスティオン・リレー',rank:'中ボス',mobility:'十機・二列展開',
+   origin:'壊れた堤防へ補強材を並べた群機。後列が前列の隙間へ入り、交替しながら壁を沿岸へ送る。',
+   colors:['#c6cc9a','#4c5546','#ffdc9a'],formation:'bastion',chassis:'latch',nodes:10,size:10,
+   weapons:['列端順射','交替壁','二列閉塞']},
+  {id:'swarm-asterism',name:'アステリズム・フリート',rank:'大ボス',mobility:'十八機・小隊分離',
+   origin:'離れた集落へ観測点を置く三小隊。各隊が広がって計測し、号令なしで結果を共有して再集結する。',
+   colors:['#b8c8ed','#42486b','#e9fb9c'],formation:'asterism',chassis:'vane',nodes:18,size:8,
+   weapons:['小隊順射','分隊退避','三小隊・星図連鎖']},
 ];
 
 function swarmPosition(unit, i, mode, t, wave) {
@@ -176,6 +184,19 @@ function swarmPosition(unit, i, mode, t, wave) {
       const step=Math.floor(i/2);
       const lift=Math.max(0,Math.sin(t*(active?5:2)+step*1.3));
       return [(step-1)*43+(i%2)*18+pulse*8+wave*step*12,36-step*24-lift*(active?23:9),pulse*.19];
+    }
+    case 'bastion': {
+      const row=i<5?-1:1, col=i%5-2;
+      const travel=t*(active?4.2:1.9);
+      const slide=Math.sin(travel+row*Math.PI*.5);
+      return [col*(22+wave*8)+row*(12+slide*18),row*(27-wave*14)+pulse*5,slide*.23+wave*row*.47];
+    }
+    case 'asterism': {
+      const squad=Math.floor(i/6), index=i%6;
+      const angle=squad*tau/3+t*(active?1.4:.48);
+      const orbit=index*tau/6+t*(squad===1?-1.2:1.2);
+      const split=40+wave*31+(active?Math.sin(t*2+squad)*11:0);
+      return [Math.cos(angle)*split+Math.cos(orbit)*21,Math.sin(angle)*split*.73+Math.sin(orbit)*18,orbit];
     }
     case 'crowns': {
       const inner=i<7;
@@ -266,6 +287,14 @@ function drawSwarm(unit,mode,t) {
       swarmCircuit([points[1],[88+flight*62,35],[133+flight*34,5]],light,3);
     } else if(mode===3 && unit.formation==='shuttle') {
       swarmCircuit([points[4],[112+flight*32,-28],[142+flight*40,22],points[0]],light,2.6);
+    } else if(mode===3 && unit.formation==='bastion') {
+      const x=102+flight*44;
+      swarmCircuit([[x-17,-36],[x,-21],[x,21],[x-17,36]],light,4.7);
+    } else if(mode===3 && unit.formation==='asterism') {
+      for(const offset of [0,6,12]){
+        const squad=points.slice(offset,offset+6);
+        swarmCircuit([...squad,squad[0]],light,2.6);
+      }
     } else if(mode===3 && unit.formation==='spool') {
       swarmCircuit([points[0],[148-flight*63,26],points[1]],light,3);
     } else if(mode===3 && unit.formation==='portcullis') {
@@ -290,6 +319,8 @@ function drawSwarm(unit,mode,t) {
         if(unit.formation==='shuttle')aim=Math.sin(t*4+i)*32;
         if(unit.formation==='raft')aim=(i%2?1:-1)*(20-flight*12);
         if(unit.formation==='steps')aim=40-Math.floor(i/2)*(20+flight*12);
+        if(unit.formation==='bastion')aim=(i<5?-1:1)*(33-flight*27);
+        if(unit.formation==='asterism')aim=(Math.floor(i/6)-1)*(34-flight*16)+Math.sin(t*4+i)*8;
         if(unit.formation==='gate')aim=(i-3.5)*4;
         if(unit.formation==='crowns')aim=(i<7?-1:1)*18;
         if(unit.formation==='loom')aim=(i<8?-1:1)*Math.sin(t*5+i)*36;
