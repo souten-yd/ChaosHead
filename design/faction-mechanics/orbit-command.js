@@ -1,0 +1,116 @@
+'use strict';
+
+const orbitCommand=[
+  {id:'orbit-quarantine',name:'クアランティン',rank:'中ボス',mobility:'双環・姿勢反転',
+   origin:'軌道港の検疫門。外環を傾けて進路を選び、内環だけで検査対象を捕捉する。',
+   colors:['#b4e7ee','#354d61','#ffe883'], station:'gate',weapons:['環内短射','検疫閉鎖','二軸隔離']},
+  {id:'orbit-winch',name:'ドラグライン',rank:'中ボス',mobility:'独立巻胴・横行',
+   origin:'漂流貨物を二本の索で曳く船。左右の巻き上げ量を変え、船体に当てずに貨物を回す。',
+   colors:['#fac8a2','#504956','#adf4de'], station:'winch',weapons:['張力針','交差曳航','巻胴総引き']},
+  {id:'orbit-thermal',name:'ラジエント・キール',rank:'中ボス',mobility:'放熱翼・噴射制動',
+   origin:'居住環の昼夜境界で温度差を逃がした冷却艇。放熱翼を折ると急加速ができるが、先に溜めた熱を吐き出す。',
+   colors:['#e6acaa','#573c5b','#fff3b6'], station:'radiator',weapons:['熱交換短射','翼閉塞ブレーキ','熱容量放出']},
+  {id:'orbit-eclipse',name:'エクリプス・リレー',rank:'大ボス',mobility:'分割鏡面・三軸転回',
+   origin:'夜側の居住区へ日照を渡した大型鏡艦。船体を分け、三枚の鏡を別々に転回させて光路を組み直す。',
+   colors:['#c5c8fb','#394260','#c9fceb'], station:'eclipse',weapons:['縁鏡順射','影面遷移','三鏡・日照再配分']},
+];
+
+function orbitRim(unit,x,y,r1,r2,angle,turn) {
+  const [edge,base,light]=unit.colors;
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.rotate(angle);
+  ctx.beginPath();
+  ctx.ellipse(0,0,r1,r2,0,.24,Math.PI*2-.24);
+  ctx.strokeStyle=base;
+  ctx.lineWidth=10;
+  ctx.stroke();
+  ctx.strokeStyle=edge;
+  ctx.lineWidth=2.5;
+  ctx.stroke();
+  for(let i=0;i<4;i++){
+    const a=turn+i*Math.PI/2;
+    const px=Math.cos(a)*r1, py=Math.sin(a)*r2;
+    servicePanel(unit,px,py,16,9,a+Math.PI/2);
+    ctx.fillStyle=light;
+    ctx.fillRect(px-2,py-2,4,4);
+  }
+  ctx.restore();
+}
+
+function commandGate(unit,mode,t,p,c) {
+  const tilt=Math.sin(t*(mode===1?4:2));
+  ctx.translate(mode===1?Math.sin(t*2)*60:0,tilt*9);
+  orbitRim(unit,-14,0,62,34,tilt*.44+c*.42,t*2);
+  orbitRim(unit,11+c*16,0,33,23-c*10,-tilt*.58-c*.31,-t*3);
+  servicePanel(unit,16,0,43,15);
+  if(mode===2&&p>.36)servicePanel(unit,59+p*137,0,19,5);
+  if(mode===3)for(const side of [-1,1]){
+    serviceLine(unit,[[29,side*27],[102+c*51,side*(28-c*20)],[153,0]],2.7);
+  }
+  if(mode===4&&p>.32) {
+    orbitRim(unit,104+p*111,0,17+c*18,33-c*11,p*2.1,t*2);
+    serviceLine(unit,[[17,0],[104+p*111,0]],3.3);
+  }
+}
+
+function commandWinch(unit,mode,t,p,c) {
+  const oscillate=Math.sin(t*(mode===1?5:2.3));
+  ctx.translate(mode===1?Math.sin(t*1.8)*48:0,oscillate*4);
+  servicePanel(unit,-22,0,68,49);
+  for(const side of [-1,1]){
+    const y=side*28;
+    const offset=side*oscillate*(mode===1?15:5);
+    orbitRim(unit,offset,y,15,11,0,side*t*4);
+    servicePanel(unit,20+offset,y,24,12);
+    if(mode>=3) {
+      const hook=[163-c*(mode===4?71:39),side*(mode===4?18:39)];
+      serviceLine(unit,[[12+offset,y],[104,side*(mode===4?42:11)],hook],2.5);
+      servicePanel(unit,...hook,17,12,side*.42);
+    }
+  }
+  if(mode===2&&p>.37)servicePanel(unit,55+p*147,7,23,4);
+}
+
+function commandRadiator(unit,mode,t,p,c) {
+  const swing=Math.sin(t*(mode===1?3.2:1.6));
+  ctx.translate(mode===1?Math.sin(t*2.2)*57:mode===3?-c*58:0,swing*7);
+  servicePanel(unit,0,0,94,21,-.03);
+  for(const side of [-1,1]){
+    const half=side*(27+12*swing-(mode===3?c*23:0));
+    servicePanel(unit,-15,half,62,16,side*(.22+(mode===3?c*.38:0)));
+    servicePanel(unit,-39,half+side*11,42,12,side*.24);
+    for(let i=0;i<4;i++)serviceLine(unit,[[-38+i*10,half-3],[-42+i*10,half+7]],1);
+    if(mode===3)serviceLine(unit,[[-51,half],[-81-c*23,half+side*13]],3.1);
+    if(mode===4&&p>.38)serviceLine(unit,[[26,half],[91,half+side*c*19],[132+p*82,side*c*40]],3.9);
+  }
+  if(mode===2&&p>.39)servicePanel(unit,49+p*154,-4,17,7);
+}
+
+function commandEclipse(unit,mode,t,p,c) {
+  const slow=Math.sin(t*(mode===1?3:1.6));
+  const separation=mode===1?slow*24:mode>=3?c*50:0;
+  ctx.translate(mode===1?Math.sin(t*1.8)*47:0,slow*6);
+  servicePanel(unit,-23,0,79,37);
+  const mirrors=[[-44-separation*.5,-42],[-10,-4],[34+separation,41]];
+  for(const [i,[x,y]] of mirrors.entries()){
+    const tilt=(i-1)*.35+slow*.24+c*(i-1)*.6;
+    servicePanel(unit,x,y,63-i*6,16,tilt);
+    servicePanel(unit,x-17,y+7,25,7,tilt);
+    if(mode===2&&p>.37+i*.07)servicePanel(unit,x+45+p*143,y,16,4);
+    if(mode===3)serviceLine(unit,[[x,y],[x-31-c*36,y+11]],2);
+    if(mode===4&&p>.33)serviceLine(unit,[[x,y],[97+i*13,y*.72],[172+p*44,0]],3);
+  }
+  if(mode===4&&p>.33)orbitRim(unit,172+p*44,0,12+23*c,4+12*c,.32,p*4);
+}
+
+function drawOrbitCommand(unit,mode,t) {
+  ctx.save();
+  ctx.translate(233,154);
+  ctx.scale(1.55,1.55);
+  const p=t%2.3/2.3;
+  const c=mode>=2?Math.sin(Math.PI*p)**2:0;
+  const render={gate:commandGate,winch:commandWinch,radiator:commandRadiator,eclipse:commandEclipse};
+  render[unit.station](unit,mode,t,p,c);
+  ctx.restore();
+}
