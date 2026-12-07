@@ -27,6 +27,11 @@ struct Kit {
  // 絵を暗く見せる 1 行おきの網。半透明の代わり（塗りより軽い）。
  void hatch(int x,int y,int w,int h){for(int r=0;r<h;r+=2)c.drawFastHLine(x,y+r,w,kBg);}
 };
+// 戦闘の前の読み込みの板（航行を経ずに戦闘へ入るとき。航行から着くときは航行の画面のまま進み具合を見せる: StoryFlow.h の Voyage）。
+// 下の細い帯が進み具合。板は 1 回だけ描いて送り、帯は伸びた分だけ画面へ直接塗る（RuntimeApp.cpp の paintLoad）。
+constexpr int kLoadBarX=60,kLoadBarY=134,kLoadBarW=200,kLoadBarH=3;
+inline int loadBarWidth(uint16_t permille){return kLoadBarW*(permille>1000?1000:permille)/1000;}
+inline void loadingPlate(M5Canvas&c,bool http=false){Kit k{c};c.fillScreen(kBg);k.plate(40,92,240,50);k.label(160,106,"LOADING OPERATION",kSand);k.label(160,122,http?"FETCHING ASSETS":"NO IMAGE SD READS IN BATTLE",kDim);c.fillRect(kLoadBarX,kLoadBarY,kLoadBarW,kLoadBarH,kOff);}
 }
 namespace device {
 // 日本語の文字（物語の会話と同じ 12px のゴシック）。描いたら既定の字形へ戻す（他の画面の英字の幅を変えない）。

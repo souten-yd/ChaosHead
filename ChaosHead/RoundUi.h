@@ -69,10 +69,12 @@ public:
  struct StoryView {
   const char* name = ""; const char* text = ""; size_t visible = 0; bool autoOn = false, log = false; uint32_t artSerial = 0; int mouth = 0, lampX = 0, lampY = 0, lampR = 0; bool lamp = false; const uint16_t* art = nullptr;
  };
- struct TravelView { const char* head = ""; const char* title = ""; const char* phase = ""; int progress = 0; };
+ // loading: 航行のあとの戦闘の読み込み中（ボタンを出さず、進み具合 percent と添え書き note を出す。絵は読み込みの進み具合で進む）
+ struct TravelView { const char* head = ""; const char* title = ""; const char* phase = ""; int progress = 0; bool loading = false; int percent = 0; const char* note = ""; };
  struct ResultView { bool won = false; const char* line1 = ""; const char* line2 = ""; };
  struct CardView { const char* head = ""; const char* big = ""; const char* name = ""; const char* line1 = ""; const char* line2 = ""; bool ending = false, warn = false; };
- struct LoadView { const char* phase = ""; unsigned files = 0; uint32_t bytes = 0, total = 0; bool http = false; };
+ // permille < 0: 進み具合を出さない（起動の接続中）
+ struct LoadView { const char* phase = ""; unsigned files = 0; uint32_t bytes = 0; int permille = -1; bool http = false; };
 
 private:
  lgfx::LovyanGFX* d = nullptr; int cx = 233, cy = 233;
@@ -165,12 +167,12 @@ private:
   d->setFont(&lgfx::fonts::Font0); textDrawn_ = visible;
  }
  uint32_t storyArt_ = 0; int storyMouth_ = -1; uint32_t storyChrome_ = 0;
- int travelProgress_ = -1;
+ int travelProgress_ = -1; uint32_t travelLoad_ = 0;
 
 public:
  void begin(lgfx::LovyanGFX* display, int centerX, int centerY) { d = display; cx = centerX; cy = centerY; reset(); }
  // 画面の種類が変わった・全面を消した後: 次の呼び出しで必ず描き直す
- void reset() { sig_ = 0; screen_ = 0; zn_ = 0; textPtr_ = nullptr; textDrawn_ = 0; storyArt_ = 0; storyMouth_ = -1; storyChrome_ = 0; travelProgress_ = -1; }
+ void reset() { sig_ = 0; screen_ = 0; zn_ = 0; textPtr_ = nullptr; textDrawn_ = 0; storyArt_ = 0; storyMouth_ = -1; storyChrome_ = 0; travelProgress_ = -1; travelLoad_ = 0; }
  // 押した場所（中心からの相対）の番号。無ければ -1。後から描いた板が上
  int hit(int dx, int dy) const { for (int i = zn_ - 1; i >= 0; i--) { const Zone& z = z_[i]; if (dx >= z.x && dx < z.x + z.w && dy >= z.y && dy < z.y + z.h) return z.id; } return -1; }
  int zones() const { return zn_; }
@@ -297,12 +299,15 @@ public:
 
  // ---- 航行: 絵（canvas の行 22〜182）は呼ぶ側が毎フレーム送る。ここは上下の文字とボタン ----
  void travel(const TravelView& v) {
-  using namespace ui; Sig s; s.s(v.head).s(v.title).s(v.phase);
-  if (changed(7, s.done(7))) { Tx t(*this); clear(-kR); travelProgress_ = -1;
+  using namespace ui; Sig s; s.s(v.head).s(v.title).s(v.phase).i(v.loading);
+  if (changed(7, s.done(7))) { Tx t(*this); clear(-kR); travelProgress_ = -1; travelLoad_ = 0;
    jp(0, -182, v.head, kSand); d->setClipRect(cx - half(-158) + 4, cy - 170, 2 * half(-158) - 8, 26); jp(0, -157, v.title, kInk); d->clearClipRect();
    jp(0, 84, v.phase, rgb(230, 216, 188));
-   button(kTrStop, -112, 116, 108, 44, "中止"); button(kTrSkip, 4, 116, 108, 44, "スキップ", Tone::Primary); badge(-106, 120, 'B'); badge(106, 120, 'A'); }
+   if (!v.loading) { button(kTrStop, -112, 116, 108, 44, "中止"); button(kTrSkip, 4, 116, 108, 44, "スキップ", Tone::Primary); badge(-106, 120, 'B'); badge(106, 120, 'A'); } }
   int p = v.progress * 280 / 1000; if (p != travelProgress_) { Tx t(*this); rect(-140, 102, 280, 6, rgb(83, 116, 134)); rect(-140, 102, p, 6, rgb(185, 233, 229)); travelProgress_ = p; }
+  // 読み込み中: ボタンの場所に「LOADING nn%」と添え書き（変わったときだけ、その帯だけ描く）
+  if (v.loading) { Sig l; l.i(v.percent).s(v.note); uint32_t key = l.done(7); if (key != travelLoad_) { Tx t(*this); travelLoad_ = key; rect(-120, 116, 240, 44, 0);
+   char b[20]; snprintf(b, sizeof b, "LOADING %d%%", v.percent); en(0, 126, b, rgb(112, 134, 149), 2); if (v.note && *v.note) en(0, 148, v.note, kLine, 2); } }
  }
 
  // ---- 戦闘の結果（戦場の帯の上に重ねる）----
@@ -325,12 +330,12 @@ public:
 
  // ---- 読み込み ----
  void loading(const LoadView& v) {
-  using namespace ui; int w = v.total ? int(uint64_t(v.bytes) * 276 / v.total) : 0; if (w > 276) w = 276; Sig s; s.s(v.phase).i(v.files).i(w).i(long(v.bytes >> 17)).i(v.http);
+  using namespace ui; int w = v.permille > 0 ? v.permille * 276 / 1000 : 0; if (w > 276) w = 276; Sig s; s.s(v.phase).i(v.files).i(w).i(long(v.bytes >> 17)).i(v.http).i(v.permille >= 0);
   const bool first = screen_ != 10; if (!changed(10, s.done(10))) return;
   Tx t(*this); if (first) { d->fillScreen(0); plate(-170, -70, 340, 140); en(0, -44, "LOADING", kSand, 3); }
   rect(-160, -24, 320, 86, kPanel); char b[48];
-  if (v.http) { en(0, -12, v.phase, kDim, 2); frame(-140, 4, 280, 16, kLine); rect(-138, 6, w, 12, kAmber); snprintf(b, sizeof b, "%u FILES  %u.%u MB", v.files, unsigned(v.bytes >> 20), unsigned(((v.bytes & 0xfffff) * 10) >> 20)); en(0, 40, b, kDim, 2); }
-  else en(0, 8, "OPERATION", kDim, 2);
+  en(0, -12, v.phase, kDim, 2); if (v.permille >= 0) { frame(-140, 4, 280, 16, kLine); rect(-138, 6, w, 12, kAmber); }
+  if (v.http) { snprintf(b, sizeof b, "%u FILES  %u.%u MB", v.files, unsigned(v.bytes >> 20), unsigned(((v.bytes & 0xfffff) * 10) >> 20)); en(0, 40, b, kDim, 2); }
  }
 };
 }

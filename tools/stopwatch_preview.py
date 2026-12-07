@@ -65,7 +65,10 @@ def main():
     exe = build(work)
     centers = {'battle': 'story/evidence/cores3/08-op51-battle.png', 'hangar': 'story/evidence/cores3/01-hangar.png',
                'story': 'story/evidence/cores3/s1-scene000.png', 'diag': 'evidence/device/ui/diag.png',
-               'deck': 'evidence/device/ui/deck.png', 'travel': 'story/evidence/cores3/06-travel-3.png'}
+               'deck': 'evidence/device/ui/deck.png', 'travel': 'story/evidence/cores3/06-travel-3.png',
+               # 航行のあとの戦闘の読み込み（canvas は CoreS3 と同じ航行の絵。要塞は読み込みの進み具合で進む: evidence/voyage-loading）
+               'land000': 'evidence/voyage-loading/a-planet-02-loading-000.png', 'land043': 'evidence/voyage-loading/a-planet-04-loading-043.png',
+               'land080': 'evidence/voyage-loading/a-planet-06-loading-080.png'}
     for name, path in centers.items():
         image = Image.open(ROOT / path).convert('RGB')
         if image.size != (320, 240):

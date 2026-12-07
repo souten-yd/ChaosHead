@@ -9,6 +9,7 @@
 #include "Ui.h"
 #include "../runtime/Campaign.h"
 #include "../runtime/Travel.h"
+#include "../runtime/Landing.h"
 #include "../runtime/NavArt.h"
 namespace device {
 // 日本語の文字 jpText は Ui.h（タイトル・設定の画面も使う）。
@@ -39,8 +40,11 @@ public:
 
 // 拠点間の航行（ブラウザの story/navigation/ui.js と同じ絵の組み立て。320x240 はそのまま）。
 // 保存は NVS の chaosnav/data（nav::Save、CRC 付き）。壊れていれば data を raw<crc> へ写してから初期値で始める（捨てない）。
+// 着地（runtime/Landing.h）: 旅の終わりの地上の走りは、時間ではなく戦闘の読み込みの進み具合で進める。
+//   時間で進むのは着地の始まりまで（landingReady）。そこから startBattle が beginLoading → land(‰) → finishLoading を呼ぶ。
+//   読み込みの間は乗り物の絵（art_）を持たない（地上の場面は使わない）。要塞の絵は戦闘でも使う物を Storage の置き場に残して描く。
 class Voyage {
- Preferences prefs_;chaos::nav::Save save_=chaos::nav::initial();chaos::nav::Journey journey_;uint16_t*art_[2]{};bool open_=false,protected_=false;uint16_t arrivedAt_=0;bool hold_=false;
+ Preferences prefs_;chaos::nav::Save save_=chaos::nav::initial();chaos::nav::Journey journey_,shown_;chaos::nav::Landing landing_;uint16_t*art_[2]{};bool open_=false,protected_=false,ready_=false,loading_=false;uint16_t arrivedAt_=0,loadPermille_=0;bool hold_=false;
  void persist(){if(protected_||hold_)return;chaos::nav::seal(save_);prefs_.putBytes("data",&save_,sizeof save_);}
  void sprite(M5Canvas&c,int which,float x,float y,int frame,float scale){const auto&a=chaos::nav::art[which];if(!art_[which])return;c.pushImageRotateZoom(x,y,a.width/2.f,a.height/2.f,0,scale,scale,a.width,a.height,art_[which]+size_t(frame%8)*a.width*a.height,(uint16_t)0xf81f);}
 public:
@@ -54,18 +58,30 @@ public:
  bool active()const{return open_;}const chaos::nav::Journey&journey()const{return journey_;}uint16_t current()const{return save_.currentStage;}
  uint8_t baseAt(uint8_t planet)const{return planet<8?save_.bases[planet]:0;}
  // 出発の拠点に今の要塞を記録してから旅程を組む（ブラウザの navChooseBase → navBegin と同じ）
- bool start(uint16_t target,uint16_t unlocked,uint8_t fortress){if(open_)return false;uint8_t origin=chaos::nav::planetOf(save_.currentStage);if(chaos::nav::baseAllowed(origin,fortress)){save_.bases[origin]=fortress;chaos::nav::seal(save_);}if(!journey_.begin(save_,target,unlocked))return false;open_=true;return true;}
+ bool start(uint16_t target,uint16_t unlocked,uint8_t fortress){if(open_)return false;uint8_t origin=chaos::nav::planetOf(save_.currentStage);if(chaos::nav::baseAllowed(origin,fortress)){save_.bases[origin]=fortress;chaos::nav::seal(save_);}if(!journey_.begin(save_,target,unlocked))return false;landing_=chaos::nav::landingOf(journey_);ready_=loading_=false;loadPermille_=0;open_=true;return true;}
  // 乗り物の絵（2 枚・計 52KB）を PSRAM へ。航行の間だけ持つ。無くても航行は進む（絵を省いて描く）
  void loadArt(){uint32_t t=micros();for(int i=0;i<2;i++){const auto&a=chaos::nav::art[i];if(art_[i]||!a.path)continue;auto*p=(uint16_t*)psramAllocate(a.bytes);if(!p){loadFailures++;continue;}bool ok=fileRead(a.path,p,a.bytes);if(!ok||chaos::crc32(p,a.bytes)!=a.crc){free(p);loadFailures++;continue;}art_[i]=p;}loadMicros=micros()-t;}
  void freeArt(){for(auto&p:art_){free(p);p=nullptr;}}
- void update(uint32_t dt){if(open_)journey_.update(dt);}
- void skip(){journey_.skip();}
- void cancel(){journey_.cancel();open_=false;freeArt();}
+ // 時間で進めるのは着地の始まりまで。SKIP も着地の始まりまで（読み込みは飛ばせないので、着地は読み込みと一緒に見せる）
+ void update(uint32_t dt){if(open_&&!loading_&&chaos::nav::advanceToLanding(journey_,landing_,dt))ready_=true;}
+ void skip(){if(!open_||loading_)return;chaos::nav::skipToLanding(journey_,landing_);ready_=true;}
+ void cancel(){journey_.cancel();open_=ready_=loading_=false;freeArt();}
+ // 着地の始まりに着いた（呼ぶ側は戦闘の読み込みを始める）
+ bool landingReady()const{return open_&&ready_&&!loading_;}uint16_t target()const{return journey_.target();}
+ // 読み込みの始まり: 乗り物の絵を解放し、以後は land() の進み具合で描く
+ void beginLoading(){if(!open_)return;loading_=true;loadPermille_=0;shown_=chaos::nav::landed(journey_,landing_,0);freeArt();}
+ bool loading()const{return loading_;}uint16_t loadPermille()const{return loadPermille_;}
+ // 画面に見せる旅程（読み込みの間は進み具合に見合う時刻の写し）。丸い画面の上下の文字（RuntimeApp の swTravelDraw）もこれを読む
+ const chaos::nav::Journey&shown()const{return loading_?shown_:journey_;}
+ // 読み込みの進み具合（‰）。戻らない
+ void land(uint16_t permille){if(!loading_||permille<=loadPermille_)return;loadPermille_=permille>1000?1000:permille;shown_=chaos::nav::landed(journey_,landing_,loadPermille_);}
+ // 読み込みの終わり = 到着。到着の作戦を保存する（arrived と同じ後始末）
+ bool finishLoading(){if(!open_)return false;journey_.skip();loading_=ready_=false;return arrived();}
  // 到着したら true。到着の作戦は保存済み。乗る現地基地は baseAt(planetOf(target))
  bool arrived(){if(!open_||!journey_.arrived())return false;open_=false;arrivedAt_=journey_.target();persist();freeArt();journey_.cancel();return true;}
  uint16_t arrivedAt()const{return arrivedAt_;}
  void draw(M5Canvas&c,Renderer&r,const chaos::SaveData&game){
-  using chaos::nav::Phase;const Phase phase=journey_.phase();
+  using chaos::nav::Phase;const chaos::nav::Journey&journey_=loading_?shown_:this->journey_;/* 読み込みの間は進み具合に見合う時刻の旅程を描く */const Phase phase=journey_.phase();
   // 位置は Travel.h の Pose（ブラウザと同じ値）。出発からの時間だけで決まるので段の切り替わりで戻らない
   const chaos::nav::Pose pose=journey_.pose();const float along=pose.route/1000.f,craft=pose.craft/1000.f,drive=pose.drive/1000.f,overall=pose.overall/1000.f;const int frame=int(pose.clock/130)%8;
   auto wrap=[](float v,float m){float r=fmodf(v,m);return r<0?r+m:r;};
@@ -84,9 +100,12 @@ public:
    uint8_t type=journey_.legIndex()==0?baseAt(fromPlanet):baseAt(toPlanet);c.setClipRect(0,0,320,182);r.fortress(type,game.fortressLevels[type<10?type:0],0,int(15+70*drive),150);c.clearClipRect();
    if(phase==Phase::Board)sprite(c,1,160,85+45*craft,frame,2);char b[32];snprintf(b,sizeof b,"FORTRESS %02u",unsigned(baseAt(toPlanet)+1));ui::Kit{c}.label(160,170,b,ui::rgb(182,192,188));}
   {char head[80];snprintf(head,sizeof head,"作戦 %02u「%s」へ",unsigned(journey_.target()),chaos::story::stageTitle(journey_.target()));jpText(c,8,10,head,ui::kSand,middle_left);}
-  c.fillRect(0,183,320,57,ui::rgb(12,23,36));jpText(c,10,198,names[uint8_t(phase)<12?uint8_t(phase):0],ui::rgb(230,216,188),middle_left);
+  c.fillRect(0,183,320,57,ui::rgb(12,23,36));jpText(c,10,198,loading_?"作戦地点へ移動中":names[uint8_t(phase)<12?uint8_t(phase):0],ui::rgb(230,216,188),middle_left);
   char route[64];snprintf(route,sizeof route,"%s → %s",chaos::nav::planets[fromPlanet].name,chaos::nav::planets[toPlanet].name);jpText(c,10,220,route,ui::rgb(169,204,212),middle_left);
   c.fillRect(10,231,300,3,ui::rgb(83,116,134));c.fillRect(10,231,int(300*overall),3,ui::rgb(185,233,229));
-  ui::Kit k{c};k.button(196,187,56,22,"STOP");k.button(256,187,58,22,"SKIP",ui::Tone::Primary);}
+  ui::Kit k{c};
+  // 読み込みの間は止める・飛ばすが効かないのでボタンを出さず、進み具合を控えめに添える
+  if(loading_){char b[20];snprintf(b,sizeof b,"LOADING %u%%",unsigned(loadPermille_/10));k.right(310,198,b,ui::rgb(112,134,149));}
+  else{k.button(196,187,56,22,"STOP");k.button(256,187,58,22,"SKIP",ui::Tone::Primary);}}
 };
 }
