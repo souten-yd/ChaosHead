@@ -26,10 +26,12 @@ public:
  void setOrigin(int x, int y) { ox_ = x; oy_ = y; prevValid = false; shadowValid = false; }
  void setBand(int y, int h) { bandY_ = y; bandH_ = h; prevValid = false; shadowValid = false; }
  // 丸い画面（StopWatch）: canvas を 1.25 倍して画面の中心へ、円の内側だけ送る（RoundUi.h の blit54）。帯があれば帯だけ
+ bool roundZoom_ = true; // false = 等倍で送る（実機で速さを比べるためだけ）
  int roundR_ = 0, roundX_ = 0, roundY_ = 0, roundDy_ = 0; // roundDy_ = 写す先の中心を上下へずらす量
  void setRound(int cx, int cy, int r) { roundX_ = cx; roundY_ = cy; roundR_ = r; }
  size_t blit() {
 #ifdef CHAOS_STOPWATCH
+  if (roundR_ && !roundZoom_) { const int sy = bandH_ ? bandY_ : 0, sh = bandH_ ? bandH_ : H, oy = roundY_ + roundDy_ - sh / 2 - sy; M5.Display.setClipRect(roundX_ - 160, oy + sy, W, sh); canvas.pushSprite(roundX_ - 160, oy); M5.Display.clearClipRect(); return size_t(W) * sh * 2; }
   if (roundR_) { const int sy = bandH_ ? bandY_ : 0, sh = bandH_ ? bandH_ : H; M5.Display.startWrite(); size_t px = blit54(&M5.Display, (const uint16_t*)canvas.getBuffer(), 0, sy, W, sh, roundX_ - 200, roundY_ + roundDy_ - sh * 5 / 8, roundX_, roundY_, roundR_); M5.Display.endWrite(); return px * 2; }
 #endif
   if (!bandH_) { canvas.pushSprite(ox_, oy_); return size_t(W) * H * 2; } M5.Display.setClipRect(ox_, oy_ + bandY_, W, bandH_); canvas.pushSprite(ox_, oy_); M5.Display.clearClipRect(); return size_t(W) * bandH_ * 2; }

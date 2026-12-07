@@ -433,7 +433,7 @@ String statsJson(){
  appendf(o,"\"opt\":{\"cull\":%d,\"bgcache\":%d,\"hud2\":%d,\"hot\":%d,\"lod\":%d,\"substep\":%d,\"hot_hits\":%lu,\"hot_misses\":%lu,\"bg_hits\":%lu,\"bg_misses\":%lu},\"mute\":%d,\"tilt\":{\"on\":%d,\"sens\":%u,\"offset\":%.3f},\"test\":{\"mode\":\"%s\",\"elapsed_s\":%lu,\"battles\":%lu,\"stage\":%u,\"lcd_checks\":%lu,\"lcd_bad\":%lu,\"lcd_worst\":%lu}}",device::opt.cull,device::opt.bgcache,device::opt.hud2,device::opt.hot,device::opt.lod,device::opt.substep,(unsigned long)renderer.hotHits,(unsigned long)renderer.hotMisses,(unsigned long)renderer.bgHits,(unsigned long)renderer.bgMisses,audio.muted?1:0,tilt.on?1:0,unsigned(tilt.sens),double(tilt.offset),test.mode==TestMode::Bench?"bench":test.mode==TestMode::Soak?"soak":"none",(unsigned long)(test.mode==TestMode::None?0:(millis()-test.startMs)/1000),(unsigned long)test.battles,unsigned(test.stage),(unsigned long)test.lcdChecks,(unsigned long)test.lcdBad,(unsigned long)test.lcdWorst);
 #ifdef CHAOS_STOPWATCH
  // 輪の描画: 転送の回数と量（1 フレームあたり）。時間は sections_ms の ring
- {const auto&r=ringHud.stats;double f=r.frames?double(r.frames):1.0;o.remove(o.length()-1);appendf(o,",\"ring\":{\"frames\":%lu,\"flushes_per_frame\":%.2f,\"kib_per_frame\":%.2f,\"full_clears\":%lu,\"band\":%d},\"haptic\":%d}",(unsigned long)r.frames,r.flushes/f,r.px*2/1024.0/f,(unsigned long)r.fullClears,ringBand?1:0,haptics.enabled?1:0);}
+ {const auto&r=ringHud.stats;double f=r.frames?double(r.frames):1.0;o.remove(o.length()-1);appendf(o,",\"ring\":{\"frames\":%lu,\"flushes_per_frame\":%.2f,\"kib_per_frame\":%.2f,\"full_clears\":%lu,\"band\":%d},\"round\":{\"view\":%d,\"zoom\":%d,\"draws\":%lu,\"menu\":%d},\"haptic\":%d}",(unsigned long)r.frames,r.flushes/f,r.px*2/1024.0/f,(unsigned long)r.fullClears,ringBand?1:0,int(swView),presenter.roundZoom_?1:0,(unsigned long)roundUi.stats.draws,swMenu?1:0,haptics.enabled?1:0);}
 #endif
  return o;
 }
@@ -555,6 +555,8 @@ void handleCommand(char*line){
 #ifdef CHAOS_STOPWATCH
  // 振動: haptic on|off（保存する）・haptic test N（型 0〜8 を 1 回鳴らす）。ring next|deploy: 弾倉を送る・6 時の枠を出撃（ボタンと同じ）
  else if(is("haptic")){if(n>=3&&!strcmp(arg[1],"test")){haptics.play(Buzz(clampi(int(num(2)),0,int(Buzz::Count)-1)),millis());}else if(n>=2){haptics.enabled=!strcmp(arg[1],"on");saveHaptic(haptics.enabled);if(!haptics.enabled)haptics.stop();}Serial.printf("OK haptic %s\n",haptics.enabled?"on":"off");}
+ // round 1x|zoom: 戦場の帯を等倍（320x140）で送るか 1.25 倍（400x175）で送るか。速さを実機で比べるためだけの切り替え（保存しない・タッチの位置は 1.25 倍のまま）
+ else if(is("round")){if(n>=2){presenter.roundZoom_=strcmp(arg[1],"1x")!=0;swReset=true;}Serial.printf("OK round %s\n",presenter.roundZoom_?"zoom":"1x");}
  else if(is("ring")&&n>=2){if(screen!=Screen::Battle){Serial.println("ERR not in battle");return;}if(!strcmp(arg[1],"next"))ringHud.wheel.step(1);else if(!strcmp(arg[1],"deploy"))ringDeploy();else{Serial.println("ERR ring next|deploy");return;}Serial.printf("OK slot %d\n",ringHud.wheel.sel+1);}
 #endif
  else if(is("sdinit")){if(sdBusy())return;storage.begin();prepareHangar();Serial.printf("OK %s\n",storage.status);}
@@ -664,7 +666,7 @@ void swTouch(bool pressed,int x,int y,uint32_t now){using namespace chaos::ring;
  if(!pressed){
   if(!tp.down)return;tp.down=false;if(swMenu!=(swView==SwView::Menu))return;
   // 指を離した: 物語は「叩いた」。弾倉は、回していなければ叩いた枠を出撃／そこまで回す
-  if(swView==SwView::Story&&!tp.longDone&&!tp.moved){int id=roundUi.hit(tp.sx,tp.sy);if(id>=0){swStoryAct(id);if(!storyPlayer.active())storyPlayer.finish();}}
+  if(swView==SwView::Story&&!tp.longDone&&!tp.moved){int id=roundUi.hit(tp.sx,tp.sy);if(id>=0)swStoryAct(id);}
   else if(swView==SwView::Battle&&tp.drag&&!tp.dragMoved&&!battle.done){int hit=hitChamber(ringHud.wheel,float(tp.sx),float(tp.sy));if(hit>=0){if(hit==ringHud.wheel.sel)ringDeploy();else{int k=Wheel::mod(hit-ringHud.wheel.sel);if(k>kSlots/2)k-=kSlots;ringHud.wheel.step(k);buzz(Buzz::Tick);}}}
   tp.drag=false;return;}
  if(swMenu!=(swView==SwView::Menu))return;   // 切り替えの途中（次のフレームで画面が変わる）
@@ -681,8 +683,8 @@ void swTouch(bool pressed,int x,int y,uint32_t now){using namespace chaos::ring;
    case SwView::Story:break;
    case SwView::Battle:
     if(battle.done){touch(160,136);break;}
-    if(inMagazineZone(float(dx),float(dy))){tp.drag=true;break;}
     if(dy>=-96&&dy<80){touch(160+dx*4/5,95+(dy+8)*4/5);break;}   // 戦場の帯: canvas の位置へ戻して渡す（左右の端 = 視点を送る）
+    if(inMagazineZone(float(dx),float(dy))){tp.drag=true;break;}
     ringTap(device::RingHud::hitBattle(dx,dy));break;
    default:{int tx=160+dx*4/5,ty=120+dy*4/5;if(tx>=0&&tx<320&&ty>=0&&ty<240)touch(tx,ty);}break;}   // 開発用の画面（診断など）は 1.25 倍のまま
   return;}
@@ -757,7 +759,7 @@ void padInput(){
  if(bH){if(swMenu)swMenuClose();else swMenuOpen();return;}
  if(swMenu!=(swView==SwView::Menu))return;
  if(swMenu){swMenuAct(a?RU::kMenuUp:b?RU::kMenuNext:RU::kMenuPrev);return;}   // 設定: A=変える B=次の項目 A長押し=前の項目
- if(storyPlayer.active()){if(storyPlayer.logVisible){swStoryAct(a?RU::kStLogNext:b?RU::kStLogBack:RU::kStLogPrev);return;}swStoryAct(a?RU::kStNext:b?RU::kStAuto:RU::kStSkip);if(!storyPlayer.active())storyPlayer.finish();return;}   // A=次へ B=オート A長押し=スキップ
+ if(storyPlayer.active()){if(storyPlayer.logVisible){swStoryAct(a?RU::kStLogNext:b?RU::kStLogBack:RU::kStLogPrev);return;}swStoryAct(a?RU::kStNext:b?RU::kStAuto:RU::kStSkip);return;}   // A=次へ B=オート A長押し=スキップ
  if(chapterCard.active){touch(160,120);return;}
  switch(screen){
   case Screen::Title:if(titleScreen.menu.confirming){if(a)titleAct(0);else if(b)titleAct(1);}else if(a)titleAct(titleScreen.menu.cursor);else if(b){titleScreen.menu.move(1,save);buzz(Buzz::Tick);}break;   // A=決定 B=次の項目。確認は A=はい B=いいえ
