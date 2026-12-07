@@ -6,6 +6,7 @@
 #include "../runtime/Campaign.h"
 #include "../runtime/Play.h"
 #include "../runtime/Title.h"
+#include "../runtime/Settings.h"
 extern "C" void*memset(void*p,int v,size_t n){auto*q=(volatile unsigned char*)p;for(size_t i=0;i<n;i++)q[i]=v;return p;}
 extern "C" void*memcpy(void*d,const void*s,size_t n){auto*a=(volatile unsigned char*)d;auto*b=(const volatile unsigned char*)s;for(size_t i=0;i<n;i++)a[i]=b[i];return d;}
 extern "C" void*memmove(void*d,const void*s,size_t n){auto*a=(volatile unsigned char*)d;auto*b=(const volatile unsigned char*)s;if(a<b)for(size_t i=0;i<n;i++)a[i]=b[i];else for(size_t i=n;i;i--)a[i-1]=b[i-1];return d;}
@@ -16,6 +17,10 @@ SaveData saved;Combat game;bool practice=false;title::Menu titleMenu;play::Strea
 // 以前は作戦ごとに固定で、自動出撃で負けた作戦は何度出ても同じ負けを繰り返した（作戦 49 の物語の通し試験）。
 uint32_t sorties=0;
 story::Save narrative=story::initialSave();story::Player dialogue;nav::Save navigation=nav::initial();nav::Journey journey;
+// 設定（runtime/Settings.h。CoreS3 と同じ項目・同じ保存の形）。ブラウザは明るさ・傾き・ランチャーを持たない（caps 0）
+settings::Menu config;uint8_t configBytes[settings::kBytes];bool configStoryChanged=false;
+// 文字送り・自動送りは物語の保存（narrative）が正。設定で変えたときだけそちらへ書く
+void configToStory(){uint8_t ms=settings::textSpeedLevel(narrative.textSpeed)!=config.data.textSpeed?settings::kTextSpeedMs[config.data.textSpeed]:narrative.textSpeed;if(ms==narrative.textSpeed&&narrative.autoMode==config.data.autoAdvance)return;narrative.textSpeed=ms;narrative.autoMode=config.data.autoAdvance;story::seal(narrative);configStoryChanged=true;}
 struct ViewUnit{uint32_t used,key,index,side,attack,state,pose,localFrame,elapsed,boss,slot,armor,frame,weaponLevel;float x,hp,maxHp,targetX;uint32_t cooldown,flash;};
 static_assert(sizeof(ViewUnit)==80,"browser unit ABI");ViewUnit view[kUnitCapacity];
 struct ViewEvent{uint32_t type,key,attack,side;float x;int32_t value;};ViewEvent events[64];
@@ -43,6 +48,20 @@ void storyCancel(){dialogue.cancel();}
 int storyReleased(int stage){return story::released(stage);}int storyReleasedThrough(){return story::kReleasedThrough;}int storyOpensChapter(int stage){return story::opensChapter(stage);}int storyClosesChapter(int stage){return story::closesChapter(stage);}int storyContinueStage(int unlocked){return story::continueStage(unlocked);}
 void storyAuto(int enabled){narrative.autoMode=enabled?1:0;story::seal(narrative);}
 int storyMetric(int field){switch(field){case 0:return dialogue.active();case 1:return dialogue.index();case 2:return dialogue.visibleBytes();case 3:return dialogue.mouth();case 4:return dialogue.eye();case 5:return dialogue.completeText();case 6:return narrative.autoMode;case 7:return dialogue.cg();default:return 0;}}
+// 設定。settingsAddress の settingsBytes バイトが保存の受け渡し口（localStorage の中身をここへ写して settingsRestore、settingsStore の後ここから読む）。
+// item は settings::Item の番号、settingsPress の戻り値は settings::Action の番号。
+uint32_t settingsAddress(){return (uintptr_t)configBytes;}uint32_t settingsBytes(){return settings::kBytes;}
+void settingsOpen(){config.mirrorStory(narrative.textSpeed,narrative.autoMode);config.open(0);}
+int settingsRestore(int n){bool ok=settings::decode(configBytes,n<0?0:n>int(settings::kBytes)?settings::kBytes:size_t(n),config.data);config.dirty=false;settingsOpen();return ok;}
+int settingsStore(){settings::encode(config.data,configBytes);config.dirty=false;return settings::kBytes;}
+int settingsValue(int item){return item>=0&&item<int(settings::Item::Count)?config.value(settings::Item(item)):-1;}
+int settingsVisible(int item){return item>=0&&item<int(settings::Item::Count)&&config.visible(settings::Item(item));}
+int settingsSet(int item,int value){if(item<0||item>=int(settings::Item::Count)||!config.set(settings::Item(item),value))return 0;configToStory();return 1;}
+int settingsPress(int item,int dir){if(item<0||item>=int(settings::Item::Count))return 0;settings::Action a=config.press(settings::Item(item),dir);if(a==settings::Action::Changed||a==settings::Action::ResetDone)configToStory();return int(a);}
+int settingsDirty(){return config.dirty;}int settingsResetArm(){return config.resetArm;}void settingsDisarm(){config.resetArm=0;}
+int settingsTextSpeedMs(){return narrative.textSpeed;}
+// 設定が物語の保存を書き換えたか（1 回読むと消える。ブラウザはこのとき物語の保存を localStorage へ書く）
+int settingsStoryChanged(){bool c=configStoryChanged;configStoryChanged=false;return c;}
 void initialize(){saved=defaultSave();game.start(saved,kStages[0],17);}
 // タイトル画面（runtime/Title.h。CoreS3 と同じ判定）。titleSelect などの戻り値は title::Action の番号。
 void titleOpen(){titleMenu.open(saved);}int titleCursor(){return titleMenu.cursor;}int titleConfirming(){return titleMenu.confirming;}
