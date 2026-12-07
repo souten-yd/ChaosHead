@@ -1,7 +1,7 @@
 // This file is embedded with the shared Wildlife Lab renderers in a closure.
 const unitsById=new Map([...wildlife,...wildlifeRange,...wildlifeCommand,...swarm].map(unit=>[unit.id,unit]));
-function drawSwarmBattle(unit,mode,t,phase,_pose,_battle,attack) {
-  drawSwarm(unit,mode,t,phase,attack);
+function drawSwarmBattle(unit,mode,t,phase,_pose,_battle,attack,showEffects) {
+  drawSwarm(unit,mode,t,phase,attack,showEffects);
 }
 
 const campaignRigs=new Map([
@@ -52,7 +52,7 @@ const campaignRigs=new Map([
   ['enemy-swarm-28',['swarm-tumbler',drawSwarmBattle,5]],
 ].map(([key,[id,draw,altitude=0]])=>[key,{unit:unitsById.get(id),draw,altitude}]));
 
-return function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX=x) {
+function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX) {
   const rig=campaignRigs.get(unit.key);
   if(!rig?.unit)return false;
   const state=fighter.state;
@@ -71,12 +71,12 @@ return function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,ta
       ctx.globalAlpha*=1-phase;
     }
     // The shared simulation owns movement across the battlefield.
-    rig.draw(rig.unit,mode,time/1000,phase,pose,true,fighter.attack);
+    rig.draw(rig.unit,mode,time/1000,phase,pose,true,fighter.attack,Number.isFinite(targetX));
   } finally {
     ctx.restore();
     ctx=null;
   }
-  if(mode===2&&fighter.attack===0&&rig.altitude&&phase>.36&&phase<.7){
+  if(mode===2&&fighter.attack===0&&rig.altitude&&Number.isFinite(targetX)&&phase>.36&&phase<.7){
     const reach=Math.min(Math.abs(targetX-x),220);
     const direction=fighter.side?-1:1;
     const wave=(phase-.36)/.34;
@@ -88,4 +88,6 @@ return function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,ta
     }
   }
   return true;
-};
+}
+drawFactionRig.has=key=>Boolean(campaignRigs.get(key)?.unit);
+return drawFactionRig;

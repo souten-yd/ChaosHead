@@ -7,13 +7,11 @@ const {pathToFileURL}=require('node:url');
 const root=path.resolve(__dirname,'..');
 const width=72,height=56;
 const catalog=JSON.parse(fs.readFileSync(path.join(root,'runtime/catalog.json')));
-const stage=JSON.parse(fs.readFileSync(path.join(root,'runtime/stages.json'))).stages.find(stage=>stage.id===2);
 const attacks=['beam','machinegun','sword','ram','special','strongest','finisher'];
-const sources=[...new Set([stage.bossKey,...stage.enemyKeys])].map(key=>{
- const unit=catalog.units.find(unit=>unit.key===key);
- return {key,id:(catalog.factions.indexOf(unit.faction)<<8)|unit.id,attack:attacks.indexOf(unit.primary),
-  asset:key==='wildlife-00'?'ridge-mantis.rgb':key+'.rgb'};
-});
+const sources=catalog.units.filter(unit=>unit.side==='enemy').map(unit=>({
+ key:unit.key,id:(catalog.factions.indexOf(unit.faction)<<8)|unit.id,attack:attacks.indexOf(unit.primary),
+ asset:unit.key==='wildlife-00'?'ridge-mantis.rgb':unit.key+'.rgb'
+}));
 const clips=[[0,4,4],[1,8,12],[2,8,16],[3,3,15],[4,8,12],[5,4,8]];
 
 function crc32(bytes){
@@ -35,7 +33,7 @@ function crc32(bytes){
    const canvas=document.createElement('canvas');
    canvas.width=width; canvas.height=height;
    const ctx=canvas.getContext('2d',{willReadFrequently:true});
-   return sources.map(({key,attack})=>clips.flatMap(([state,count,fps])=>Array.from({length:count},(_,i)=>{
+   return sources.filter(({key})=>drawFactionRig.has(key)).map(({key,attack})=>({key,frames:clips.flatMap(([state,count,fps])=>Array.from({length:count},(_,i)=>{
     ctx.clearRect(0,0,width,height);
     if(!drawFactionRig(ctx,{key},{state,side:1,attack},width/2,height-4,i/count,1.25,1000*i/fps))throw new Error('Missing campaign rig: '+key);
     const rgba=ctx.getImageData(0,0,width,height).data;
@@ -48,18 +46,19 @@ function crc32(bytes){
      }
      pixels.push(color&255,color>>8);
     }
-    return pixels;
-   })));
+    return btoa(String.fromCharCode(...pixels));
+   }))}));
   },{width,height,clips,sources});
  }finally{await browser.close();}
  const out=path.join(root,'design/faction-mechanics/cores3');
  fs.mkdirSync(out,{recursive:true});
- const records=atlases.map((frames,index)=>{
-  const {id,asset}=sources[index];
-  for(const frame of frames){
+ const records=atlases.map(({key,frames})=>{
+  const {id,asset}=sources.find(source=>source.key===key);
+  const buffers=frames.map(frame=>Buffer.from(frame,'base64'));
+  for(const frame of buffers){
    if(!frame.some((value,i)=>value!==(i%2?0xf8:0x1f)))throw new Error('Empty pose in '+asset);
   }
-  const bytes=Buffer.concat(frames.map(frame=>Buffer.from(frame)));
+  const bytes=Buffer.concat(buffers);
   fs.writeFileSync(path.join(out,asset),bytes);
   return {id,path:asset,format:'rgb565le-frames',width,height,frames:frames.length,bytes:bytes.length,
    sha256:createHash('sha256').update(bytes).digest('hex'),crc32:crc32(bytes)};

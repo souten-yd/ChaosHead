@@ -371,7 +371,7 @@ function swarmCircuit(points,color,width) {
   ctx.stroke();
 }
 
-function drawSwarm(unit,mode,t,battlePhase,attack) {
+function drawSwarm(unit,mode,t,battlePhase,attack,showEffects=true) {
   const battle=battlePhase!==undefined;
   const cycle=battle?battlePhase:t%2.3/2.3;
   const contact=battle&&(attack===2||attack===3);
@@ -396,7 +396,7 @@ function drawSwarm(unit,mode,t,battlePhase,attack) {
     ctx.globalAlpha=opacity;
   }
   for (const [i,[x,y,angle]] of points.entries()) swarmPod(unit,x,y,angle,Math.sin(t*6-i));
-  if(mode>=2 && !contact && !(battle&&attack===0) && cycle>.35 && cycle<.95) {
+  if(showEffects && mode>=2 && !contact && !(battle&&attack===0) && cycle>.35 && cycle<.95) {
     const flight=(cycle-.35)/.6;
     if(mode===2) {
       for(const [i,[x,y]] of points.entries()){
