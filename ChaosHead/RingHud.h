@@ -125,7 +125,7 @@ public:
  // ---- 戦闘 ----
  // 上の操作の当たり判定（中心からの相対）
  static Tap hitBattle(int dx,int dy){
-  if(dy>=-170&&dy<-132){if(dx>=-86&&dx<50)return Tap::Fire;if(dx>=52&&dx<94)return Tap::Cycle;}
+  if(dy>=-170&&dy<-132){if(dx>=-102&&dx<46)return Tap::Fire;if(dx>=48&&dx<92)return Tap::Cycle;}
   if(dy>=-130&&dy<-92){if(dx>=-136&&dx<-68)return Tap::Auto;if(dx>=-66&&dx<34)return Tap::Boost;if(dx>=36&&dx<136)return Tap::Retreat;}
   if(dy>=-205&&dy<-174&&dx>=-44&&dx<44)return Tap::Diag;return Tap::None;}
  void battle(const chaos::Combat&b,const BattleExtras&x,uint32_t now){using namespace chaos::ring;using namespace ui;if(mode_!=Mode::Battle)return;stats.frames++;char t[32];
@@ -149,7 +149,7 @@ public:
   // 特技のボタン（押す = 撃つ。A の長押しと同じ）と切り替え
   {Tone tone;if(b.abilityActive){snprintf(t,sizeof t,"%s ...",x.abilityName);tone=Tone::Warn;}else if(b.abilityCooldown){snprintf(t,sizeof t,"%s %us",x.abilityName,unsigned(b.abilityCooldown/1000+1));tone=Tone::Off;}
    else if(b.settings.baseLevel<abilityLevel(x.ability)){snprintf(t,sizeof t,"%s LOCK",x.abilityName);tone=Tone::Off;}else if(b.energy<abilityCost(x.ability)){snprintf(t,sizeof t,"%s E%d",x.abilityName,abilityCost(x.ability));tone=Tone::Off;}else{snprintf(t,sizeof t,"%s READY",x.abilityName);tone=Tone::Primary;}
-   if(strcmp(t,pill_)||uint8_t(tone)!=pillTone_){Tx tx(*this);chip(-84,-168,132,34,t,tone);snprintf(pill_,sizeof pill_,"%s",t);if(pillTone_==kUnknown)chip(54,-168,36,34,">",Tone::Normal);pillTone_=uint8_t(tone);}}
+   if(strcmp(t,pill_)||uint8_t(tone)!=pillTone_){Tx tx(*this);chip(-100,-168,144,34,t,tone);snprintf(pill_,sizeof pill_,"%s",t);if(pillTone_==kUnknown)chip(50,-168,36,34,">",Tone::Normal);pillTone_=uint8_t(tone);}}
   // AUTO・収入強化・帰還
   {const char*s[3];Tone tone[3];char inc[16];int cost=100+b.incomeLevel*60;tone[0]=b.autoMode?Tone::On:Tone::Normal;
    s[0]="AUTO";if(b.incomeLevel>=8)snprintf(inc,sizeof inc,"INC MAX");else snprintf(inc,sizeof inc,"INC+%d",cost);s[1]=inc;tone[1]=b.incomeLevel>=8||b.energy<cost?Tone::Off:Tone::Normal;s[2]=x.retreatArmed?"SURE?":"RETREAT";tone[2]=x.retreatArmed?Tone::Warn:Tone::Normal;
