@@ -436,3 +436,32 @@ v1 と同じ 44 の key を作り直し、ゲームの呼び出しは変えま�
 - 18 語を `tts_readings.json` の先頭に足しました。後ろの語（光晶など）に先に置き換えられないようにするためです。
 - 各語に、見つけた行・直す前と後の書き下しと書き起こしを記録しました。直した 40 行はすべて関門に通りました。
 - 「長を下げろ→おさをさげろ」は文脈からの推定です。書き手の確認を待ちます。
+
+### ゲームへの組み込み（ブラウザ・2026-12-08）
+
+声の包みを展開した場所（ゲームの横の `voice/`）を見て、台詞の行が出たらその行の声を鳴らします。包みが無ければ今まで通り無音で遊べます。CoreS3・StopWatch は別（`voice-device`）。
+
+**流れ**:
+1. `tools/audio_v2/voice_web.py <voice-full の main> <出力>` が、log.jsonl の最後の記録で `status=ok` の行だけを、`master.py` の声の扱い（無音の削り・種族の加工・無線の行は radio_band・LUFS -18 にそろえる・上限 -1.2 dBFS）を通して **Ogg Opus・モノラル・32 kbps（voip）** にします。出力は `.runtime/voice-web/voice/<key の / を __ に>.opus` と `index.json`・`index.js`（`file://` で読める）。何度でも作り直せます（出力が wav より新しく、符号化の設定が同じなら飛ばす。ok でなくなった key の opus は消す）。生成が終わる前（`ALLDONE` が無い）は止まります（途中の確認だけ `--allow-incomplete`）。
+2. 台本の各行の `voice` は `story/build_story.py` が付けます（rewrite の台本のとき）。key の規則は `tools/audio_v2/voice_keys.py` の 1 か所で、`voice_full.py`（作る側）も同じ関数を使います。`tests/test_voice_web.py` が全 2274 行の key・話者の一致を確かめます。
+3. `tools/build_playable_packs.py` が `dist/chaoshead-voice-pack.zip`（`game/voice/*.opus`・`index.json`・`index.js`・`VOICE.txt`）を作ります（声の出力があるときだけ。`CHAOS_VOICE_DIR` で場所を変える）。ブラウザ版の ZIP と同じフォルダへ展開すれば `game/voice/` が `game/index.html` の横に出来ます。1.9 GB の上限を超えたら失敗にします。`tools/publish_release.py` は、ファイルがあれば添付します。
+4. ゲーム: `game/app.js` が `voice/index.js` を読み（`?voice=<フォルダ>` で別の場所）、`ChaosDialogueUI` の `onAudio` が行ごとに `sound.playVoice(line.voice)`、次の行・場面の終わり・中断で `stopVoice()`。`ChaosAudio`（`preview/audio/audio-engine.js`）に声のチャンネル（1 つの `<audio>`）を足しました。声の間は BGM を 0.45 倍へ下げ（ダッキング）、終われば戻します。index に無い・ファイルが無い・読めない行は黙って飛ばし、物語は止まりません。
+5. 設定: 「声の音量」0〜10 と「台詞の声」ON/OFF（声の包みがあるときだけ表示）。値は localStorage `chaoshead.voice`。共通カーネル（`runtime/Settings.h`・CoreS3 と共用）には声の項目が無いので、ブラウザだけの設定にしました（カーネルに足すと CoreS3 の設定画面と保存の形が変わる）。
+
+**符号化の比較**（無作為 40 行＋無線 4 行・仕上げ後の 48 kHz を基準。聞かずに数で）:
+
+| 設定 | 1 本の平均 | 短時間スペクトルの対数距離（100 Hz〜8 kHz） | 4〜8 kHz の残り |
+|---|---|---|---|
+| voip 32k（採用） | 23.0 KB | 6.52 dB | 0.51 |
+| audio 32k | 23.2 KB | 6.50 dB | 0.51 |
+| voip 24k | 17.4 KB | 6.79 dB | 0.52 |
+| voip 16k | 11.7 KB | 7.07 dB | 0.55 |
+| voip 48k | 34.7 KB | 5.88 dB | 0.52 |
+
+voip と audio は数ではほぼ同じです（差は聞いて決める）。32k から下げても数の劣化は小さい。全体は約 2238 本・50 MB 台で、上限の 1.9 GB には遠い。耳での比較は未実施。
+
+**FPS**（`tools/verify_fps.cjs --only pc --runs 2`・前＝HEAD／後＝声なし／後＝声あり）: どれも 60 FPS。物語の再生の主スレッドは 0.62／0.60／0.58 ms/フレーム（声の追加で増えない。戦闘の差は測った時の機械の負荷のゆれ）。
+
+**既知の課題**:
+- 「オート」送りは文字の長さで進むため、声が文字送りより長いと次の行で切れます（声の終わりを待つ形は未実装）。
+- 声の生成が途中の行がある間は、その行は声なしで進みます（作り直し後に包みを作り直せば入る）。

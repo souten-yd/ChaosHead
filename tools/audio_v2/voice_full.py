@@ -67,42 +67,7 @@ def is_call(text):
     return len(toks) >= 2 and len(set(toks)) <= 2 and all(re.fullmatch(r"[ァ-ヶー]{1,3}", x) for x in toks)
 
 
-def collect(rw):
-    lines = []
-    for name in ["prologue"] + [f"chapter{i:02d}" for i in range(1, 11)]:
-        d = json.loads((rw / f"{name}.json").read_text())
-        if name == "prologue":
-            for i, l in enumerate(d["lines"]):
-                lines.append((f"prologue/{i}", l[0], l[1]))
-            continue
-        for st in d["stages"]:
-            for scene, ls in st.get("scenes", {}).items():
-                for i, l in enumerate(ls):
-                    if isinstance(l, list) and len(l) >= 2:
-                        lines.append((f"{name}/{st['stage']:02d}/{scene}/{i}", l[0], l[1]))
-            # scenes 以外に台詞を持つ場合（分岐など）も拾う
-            for k, v in st.items():
-                if k == "scenes":
-                    continue
-                for path, sp, tx in walk(v, [f"{name}/{st['stage']:02d}/{k}"]):
-                    lines.append((path, sp, tx))
-    for t in json.loads((rw / "transit.json").read_text()):
-        for i, l in enumerate(t["lines"]):
-            lines.append((f"transit/{t['id']}/{i}", l["speaker"], l["text"]))
-    return lines
-
-
-def walk(o, path):
-    if isinstance(o, list):
-        if len(o) >= 2 and isinstance(o[0], str) and isinstance(o[1], str) and re.fullmatch(r"f\d+_\d+", o[0]):
-            yield "/".join(path), o[0], o[1]; return
-        for i, x in enumerate(o):
-            yield from walk(x, path + [str(i)])
-    elif isinstance(o, dict):
-        if "speaker" in o and "text" in o:
-            yield "/".join(path), o["speaker"], o["text"]; return
-        for k, v in o.items():
-            yield from walk(v, path + [k])
+from voice_keys import collect, walk  # noqa: E402  key の規則は voice_keys.py に 1 つだけ置く
 
 
 def clean(text):
