@@ -1,0 +1,5 @@
+[
+ {"id":"wildlife-duneplow","name":"デューン・プラウ","faction":"wildlife","role":"中ボス・砂丘の縄張りを守る掘削生物","silhouette":"低い地表姿勢、幅広の顎、鉤爪と巻いた鱗の尾","motionPlan":"前脚で掘って頭から潜り、砂の盛り上がりで移動を予告し、地上へ戻って尾を広げて制動"},
+ {"id":"hybrid-spanstalker","name":"スパン・ストーカー","faction":"hybrid","role":"中ボス・断崖を越える伸縮脚の巡察個体","silhouette":"伸縮機構が露出した長い二脚と、その上に吊った有機器官、横向きに長い首","motionPlan":"脚を縮めて被弾面を小さくし、左右の伸長量を変えて段差を越える。体重が移ってから首を伸ばす"},
+ {"id":"null-shardledger","name":"シャード・レジャー","faction":"enemy-null","role":"中ボス・外部記録の回収機","silhouette":"垂直の装甲核から浮いた黒い三枚の装甲片、脚のない非対称輪郭","motionPlan":"装甲片を寄せて防御、順に離して照射方向を示す、照射後は片側に開口が残る"}
+]

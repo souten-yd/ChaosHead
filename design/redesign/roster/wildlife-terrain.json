@@ -1,0 +1,5 @@
+[
+ {"id":"wildlife-cliffpad","name":"クリフパッド","faction":"wildlife","role":"断崖を伝う夜行性の原生生物","silhouette":"扁平な胴、左右に張った四肢、大きな吸着趾と長い尾","motionPlan":"斜面に沿って胴を伏せる、吸着趾を順に外して横へ移る、尾を巻いて向きを変える"},
+ {"id":"wildlife-marshstilt","name":"マーシュ・スティルト","faction":"wildlife","role":"浅瀬を移動する水辺の節足生物","silhouette":"湾曲した半透明の甲殻を高く支える細長い八脚","motionPlan":"水面を触角で探る、脚を交互に抜いて歩く、危険時に胴を沈めて脚を畳む"},
+ {"id":"wildlife-wheelcoil","name":"ホイールコイル","faction":"wildlife","role":"礫地を転がって渡る装甲生物","silhouette":"厚い節を背に並べ、全身を環に巻く小頭の生物","motionPlan":"地面を押して巻き込み、体の節ごと回転して移動、減速時は頭を先に出して体を開く"}
+]

@@ -1,0 +1,5 @@
+[
+ {"id":"verdant-clampthicket","name":"クランプ・シケット","faction":"ally-verdant","role":"中ボス・樹冠下の通行管理","silhouette":"苔の殻を挟むように開く脚と、下に垂れた根","motionPlan":"歩行時は殻を上げ、停止して根を地面に広げる。根を収めてから脚を掛け替える"},
+ {"id":"orbit-ringcordon","name":"リング・コードン","faction":"ally-orbit","role":"中ボス・航路を遮断する哨戒機","silhouette":"前傾した輪状の盾、薄い機体、下に並ぶ四つの推進器","motionPlan":"輪を傾けて浮上方向を切り替え、通路に横を向けて盾を広げる"},
+ {"id":"prism-forksentinel","name":"フォーク・センチネル","faction":"ally-prism","role":"中ボス・照合施設の防衛機","silhouette":"独立して浮く球形の晶核と、隙間を挟んだ結晶台座、上方の二股部品","motionPlan":"核と台座の間隔を変えて車高を制御し、上の二股部品を別々に回して姿勢を保つ"}
+]

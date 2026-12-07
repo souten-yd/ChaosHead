@@ -1,0 +1,5 @@
+[
+ {"id":"human-switchspan","name":"スイッチスパン","faction":"human-ally","role":"地上班の渡橋支援","silhouette":"低い橙色の履帯車と、前に伸びる折り畳み甲板","motionPlan":"運搬中は甲板を畳み、停止後に支脚を出して左右の梁を揃えて伸ばす"},
+ {"id":"crystal-plumbtriad","name":"プラム・トライアド","faction":"enemy-crystal","role":"断層と地表圧の測量","silhouette":"三本の細い脚で支える細長い結晶筐体と三角の測定レンズ","motionPlan":"三脚で荷重を移し、測定時はレンズを上下させる。斜面では片脚だけ伸ばす"},
+ {"id":"orbit-hoistkite","name":"ホイスト・カイト","faction":"ally-orbit","role":"小口貨物の揚陸","silhouette":"左右の推進筒、短い操縦区画、腹下の吊り荷","motionPlan":"推進筒を傾けて前進、停留時に下の架台を下ろし、荷が揺れた方向と逆に姿勢を戻す"}
+]

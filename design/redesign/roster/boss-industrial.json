@@ -1,0 +1,5 @@
+[
+ {"id":"iron-kilncolossus","name":"キルン・コロッサス","faction":"enemy-iron","role":"大ボス・旧製鋼区画を封鎖する大型工廠機","silhouette":"横に広い炉体、前方に張り出す回転胴、低い分節支持脚","motionPlan":"炉体が沈んでから回転胴を傾ける。作動中は側脚で踏ん張り、停止時に排熱板が開く"},
+ {"id":"human-meridianring","name":"メリディアン・リング","faction":"human-enemy","role":"大ボス・地上重力試験の移動実験機","silhouette":"履帯台の上に直立した大きな中空環と偏った操縦室","motionPlan":"制動してから内環が回り始める。環を傾けて構え、試験動作後は補助駆動へ切り替えて後退"},
+ {"id":"hybrid-bonecage","name":"ボーン・ケージ","faction":"hybrid","role":"大ボス・旧培養区の外殻守備体","silhouette":"逆関節の長い脚が、半透明の器官を抱えた開放フレームを支える","motionPlan":"脚ごとに高さを変えて地面をまたぐ。胴を下げ、器官の周りに外側の支持材を閉じて守る"}
+]

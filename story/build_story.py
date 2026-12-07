@@ -28,6 +28,37 @@ for scene in transit:
  lines=[dict(line) for line in scene['lines']]
  if scene.get('cg'):lines[0]['cg']=scene['cg']
  scenes.append(dict(id=scene['id'],stage=scene['stage'],trigger='transit',lines=lines,status='authored-unreviewed'))
+# Scene ids differ between scripts, so each script keeps its own cue table (codex: story/audio_cues.json,
+# rewrite: story/rewrite/audio_cues.json).
+cue_file=release.script_dir(ROOT)/'audio_cues.json'
+cues={}
+if cue_file.is_file():
+ cues=json.loads(cue_file.read_text())
+ audio=json.loads((ROOT/'assets/audio/manifest.json').read_text())
+ music={track['key'] for track in audio['bgm']}
+ effects={effect['key'] for effect in audio['sfx']+audio['cues']}
+ by_id={str(scene['id']):scene for scene in scenes}
+ for scene_id,cue in cues.items():
+  if scene_id not in by_id or not cue or cue.keys()-{'bgm','sfx'}:
+   raise ValueError(f'Invalid story audio cue for scene {scene_id}')
+  if ('bgm' in cue and cue['bgm'] not in music) or ('sfx' in cue and cue['sfx'] not in effects):
+   raise ValueError(f'Unknown story audio asset for scene {scene_id}')
+  by_id[scene_id]['lines'][0].update(cue)
+factions=json.loads((ROOT/'runtime/factions.json').read_text())
+faction_ids={f['key']:f['id'] for f in factions}
+roles=['frontier','battle','assault','boss','awakening']
+cue_header=['#pragma once','#include <stdint.h>','namespace chaos { namespace story {',
+            'struct AudioCue {uint16_t scene; int16_t track; const char* effect;};',
+            'inline constexpr AudioCue audioCues[]={']
+for scene_id,cue in sorted(cues.items(),key=lambda item:int(item[0])):
+ theme,role=cue['bgm'].split('/') if 'bgm' in cue else (None,None)
+ track=faction_ids[theme]*5+roles.index(role) if theme else -1
+ effect=json.dumps(cue['sfx']) if 'sfx' in cue else 'nullptr'
+ cue_header.append(f'{{{scene_id},{track},{effect}}},')
+cue_header+=['};','inline const AudioCue* audioCue(uint16_t id){',
+             ' for(const auto& cue:audioCues)if(cue.scene==id)return &cue;',
+             ' return nullptr;','}','}}']
+(ROOT/'runtime/StoryAudio.h').write_text('\n'.join(cue_header)+'\n')
 scenes.sort(key=lambda s:s['id'])
 for scene in scenes:
  slots=[None,None];previous=1
@@ -62,6 +93,26 @@ for key in ['interstellar','shuttle']:
  path=S/'navigation/sprites'/f'{key}.png'
  if path.exists():nav_images[key]='data:image/png;base64,'+base64.b64encode(path.read_bytes()).decode()
 data=dict(**({'titleCall':title_call} if title_call else {}),navigation=navigation,navImages=nav_images,charon='data:image/png;base64,'+charon if charon else None,portraitStates=portrait_states,cgs=cgs,wasm=base64.b64encode((ROOT/'game/core.wasm').read_bytes()).decode(),version=1,title='CHAOS HEAD — ASHEN HORIZON',characters=chars,campaign=campaign,scenes=scenes,portraits=art,artworkStatus='Base portraits only; animation layers pending',scriptStatus='All 100 stages authored; editorial review pending' if all(stage.get('scriptStatus')=='authored-unreviewed' for stage in campaign) else 'Mixed authored and templated draft; see each stage status')
+emissions=json.loads((S/'emission_anchors.json').read_text())
+for identity,anchor in emissions.items():
+ radius=anchor['radius']
+ if identity not in ids or not 1<=radius<=8 or any(not radius<=anchor[k]<160-radius for k in ('x','y')):
+  raise ValueError(f'Invalid portrait emission anchor: {identity}')
+ if len(anchor['color'])!=7 or not anchor['color'].startswith('#'):
+  raise ValueError(f'Invalid emission color: {identity}')
+ int(anchor['color'][1:],16)
+emission_header=['#pragma once','#include <stdint.h>','namespace chaos { namespace story {',
+                 'struct SpeechEmission {uint8_t speaker,x,y,radius;uint16_t color;};',
+                 'inline constexpr SpeechEmission speechEmissions[]={']
+for identity,anchor in emissions.items():
+ color=int(anchor['color'][1:],16)
+ rgb565=((color>>19)&31)<<11|((color>>10)&63)<<5|((color>>3)&31)
+ emission_header.append(f'{{{ids[identity]},{anchor["x"]},{anchor["y"]},{anchor["radius"]},{rgb565}}},')
+emission_header+=['};','inline const SpeechEmission* speechEmission(uint8_t id){',
+                  ' for(const auto& anchor:speechEmissions)if(anchor.speaker==id)return &anchor;',
+                  ' return nullptr;','}','}}']
+(ROOT/'runtime/StoryEmission.h').write_text('\n'.join(emission_header)+'\n')
+data['emissionAnchors']=emissions
 expansion=S/'expansion'
 expansion_manifest=expansion/'manifest.json'
 if expansion_manifest.is_file():

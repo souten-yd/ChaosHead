@@ -1,0 +1,5 @@
+[
+ {"id":"hybrid-seamserpent","name":"シーム・サーペント","faction":"hybrid","role":"空間の狭い坑道の救助・保線","silhouette":"鋼の背骨に沿って長く曲がる胴と柔らかい腹びれ","motionPlan":"蛇行に沿って背の支持節が追従し、支点をずらしながら曲がるときに腹びれを開く"},
+ {"id":"hybrid-archesporter","name":"アーチ・ポーター","faction":"hybrid","role":"長い脚で浅い水路をまたぐ荷役","silhouette":"高い中空荷台、細長い四脚、脚の力を補う筒状腱","motionPlan":"脚を一本ずつ上げながら荷台を水平に保つ。停留時は脚を折って荷台を下げる"},
+ {"id":"abyss-ambernettle","name":"アンバー・ネトル","faction":"enemy-abyss","role":"濁水での観測を続ける漂泳生物","silhouette":"白い陶質の弧と琥珀色の分節胴、その後ろに流れる糸状ひれ","motionPlan":"ひれを前後に波打たせて移動し、小さい補助翼を別々に傾けて流れに逆らう"}
+]

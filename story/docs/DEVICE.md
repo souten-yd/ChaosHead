@@ -61,3 +61,13 @@ Arduino-ESP32 3.3.13、QSPI PSRAM、320×240 RGB565。ブラウザと同じ遊�
 - 現地基地への乗り換えが実際のセーブに書かれること（rehearse では書かない）。
 - 敗北の会話、カロンの撤退の会話（作戦 68/85/100 は公開範囲の外）、30 分以上の連続、SD なし・立ち絵の欠損・CRC の破損、電源断。
 - 音の途切れの聞き取り、文字の読みやすさ、口パクの素材（未実装の表示のまま）は人が確かめます。
+
+## エンディングの回想（Codex の追加を取り込み）
+
+最終作戦の後日談を読み終えると、格納庫の左下に「ENDING REPLAY」が表示されます。最終勝利の会話、後日談の順に回想し、そのまま格納庫に戻ります。回想開始時に二場面分だけの素材をロードし、再生終了時に解放します。
+
+## 会話の音と発声の灯（Codex の追加を取り込み）
+
+- 場面ごとの BGM・効果音は台本ごとの表（Codex: `story/audio_cues.json`、rewrite: `story/rewrite/audio_cues.json`）から `runtime/StoryAudio.h` に生成し、CoreS3 は SD の曲を流します。
+- 義体やヌルの話し手は `story/emission_anchors.json` の位置に発声の灯を点けます（`runtime/StoryEmission.h`）。
+- 会話の改行は `runtime/StoryTextLayout.h` が日本語の禁則で折り返します。

@@ -1,0 +1,5 @@
+[
+ {"id":"orbit-lifeline","name":"ライフライン","faction":"ally-orbit","role":"降下拠点からの大規模退避輸送","silhouette":"独立した浮上台を持つ連結式の白い三両、中央に高い格納庫","motionPlan":"連結角を変えて低空で地形に沿い、停泊時に後部を下げて格納庫への通路を開く"},
+ {"id":"verdant-seedvault","name":"シードヴォルト","faction":"ally-verdant","role":"複数の生息圏を巡る苗床と診療拠点","silhouette":"苗床の半透明ドームを支える、根のような四本の歩行脚","motionPlan":"対角の二脚で地面を押し、苗床の振動を抑える。停泊後は床の支柱を地面へ下ろす"},
+ {"id":"prism-glassharbor","name":"グラス・ハーバー","faction":"ally-prism","role":"観測記録の保管と現地班の受け入れ","silhouette":"二つの結晶浮体の間に広い空隙を持つ青い記録庫","motionPlan":"左右の浮体を別々に傾けて旋回。受け入れ時は浮体を広げ、中央に受け渡し床を展開する"}
+]
