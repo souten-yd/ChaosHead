@@ -1,5 +1,5 @@
 // This file is embedded with the shared Wildlife Lab renderers in a closure.
-const unitsById=new Map([...wildlife,...wildlifeRange,...wildlifeCommand,...swarm,...nullMachines,...nullService,...nullCommand,...nullFrontier].map(unit=>[unit.id,unit]));
+const unitsById=new Map([...wildlife,...wildlifeRange,...wildlifeCommand,...swarm,...nullMachines,...nullService,...nullCommand,...nullFrontier,...iron,...ironService,...ironCommand].map(unit=>[unit.id,unit]));
 function drawSwarmBattle(unit,mode,t,phase,_pose,_battle,attack,showEffects) {
   drawSwarm(unit,mode,t,phase,attack,showEffects);
 }
@@ -80,6 +80,25 @@ const campaignRigs=new Map([
   ['enemy-null-27',['null-pantograph',nullFrontierPose,0]],
   ['enemy-null-28',['null-escapement',nullFrontierPose,0]],
   ['enemy-null-29',['null-citadel',nullFrontierPose,11]],
+  ['enemy-iron-00',['iron-foundry',drawFoundry,0]],
+  ['enemy-iron-01',['iron-gauge',drawCrawler,0]],
+  ['enemy-iron-02',['iron-cutter',ironCutter,0]],
+  ['enemy-iron-03',['iron-castor',ironBalance,0]],
+  ['enemy-iron-04',['iron-truss',commandTruss,0]],
+  ['enemy-iron-05',['iron-rack',ironRack,8]],
+  ['enemy-iron-06',['iron-riveter',ironRiveter,0]],
+  ['enemy-iron-07',['iron-tension',ironTension,0]],
+  ['enemy-iron-08',['iron-slag',ironSlag,0]],
+  ['enemy-iron-09',['iron-shear',commandShear,0]],
+  ['enemy-iron-10',['iron-keelrail',ironMaglev,12]],
+  ['enemy-iron-11',['iron-bogie',commandBogie,0]],
+  ['enemy-iron-12',['iron-punch',ironPress,0]],
+  ['enemy-iron-13',['iron-reclaimer',drawReclaimer,0]],
+  ['enemy-iron-14',['iron-rollingmill',commandRollingMill,0]],
+  ['enemy-iron-15',['iron-converter',commandConverter,0]],
+  ['enemy-iron-20',['iron-gantry',commandGantry,0]],
+  ['enemy-iron-21',['iron-indexer',commandIndexer,0]],
+  ['enemy-iron-22',['iron-straddle',commandStraddle,0]],
 ].map(([key,[id,draw,altitude=0]])=>[key,{unit:unitsById.get(id),draw,altitude}]));
 
 function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX) {
@@ -90,6 +109,8 @@ function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX) 
   const pose=mode>=2?Math.sin(phase*Math.PI)**2:0;
   const size=.36*scale;
   const y=ground-20*scale-rig.altitude*(state===4?1-phase:1);
+  const previousIronEffects=ironEffects;
+  ironEffects=Number.isFinite(targetX);
   ctx=context;
   ctx.save();
   try {
@@ -105,6 +126,7 @@ function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX) 
   } finally {
     ctx.restore();
     ctx=null;
+    ironEffects=previousIronEffects;
   }
   if(mode===2&&fighter.attack===0&&rig.altitude&&Number.isFinite(targetX)&&phase>.36&&phase<.7){
     const reach=Math.min(Math.abs(targetX-x),220);

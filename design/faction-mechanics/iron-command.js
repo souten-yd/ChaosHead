@@ -27,9 +27,9 @@ const ironCommand=[
    colors:['#a8bdc8','#415060','#ffc280'],mill:'straddle',weapons:['門脚順射','昇降桁防壁','重量桁・四点落とし']},
 ];
 
-function commandTruss(unit,mode,t,p,c) {
+function commandTruss(unit,mode,t,p,c,battle=false) {
   const stride=Math.sin(t*(mode===1?4.7:1.8));
-  ctx.translate(mode===1?Math.sin(t*2)*42:0,stride*3);
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*42):0,stride*3);
   ironTrack(-12,27,107,t*(mode===1?58:9),unit);
   serviceIronBlock(unit,-19,6,82,26);
   for(const side of [-1,1]){
@@ -52,9 +52,9 @@ function commandTruss(unit,mode,t,p,c) {
   if(mode===4&&p>.36)for(let i=0;i<3;i++)ironFlash(tip[0]+(p-.36)*113-i*13,tip[1]+i*8,18+i*6,5,unit);
 }
 
-function commandShear(unit,mode,t,p,c) {
+function commandShear(unit,mode,t,p,c,battle=false) {
   const sway=Math.sin(t*(mode===1?4.4:2));
-  ctx.translate(mode===1?Math.sin(t*2)*45:0,sway*3);
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*45):0,sway*3);
   ironTrack(-29,27,58,t*(mode===1?47:6),unit);
   ironTrack(31,28,57,t*(mode===1?32:4),unit);
   serviceIronBlock(unit,-13,7,82,28);
@@ -69,9 +69,9 @@ function commandShear(unit,mode,t,p,c) {
   if(mode===2&&p>.41)ironFlash(96+(p-.41)*132,13,16,5,unit);
 }
 
-function commandBogie(unit,mode,t,p,c) {
+function commandBogie(unit,mode,t,p,c,battle=false) {
   const step=Math.sin(t*(mode===1?6:2.2));
-  ctx.translate(mode===1?Math.sin(t*2)*54:mode===3?c*44:0,step*4);
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*54):mode===3?c*44:0,step*4);
   serviceIronBlock(unit,0,9,112,24,step*.08);
   for(const [i,x] of [-36,0,36].entries()) {
     const load=(mode===3&&i===2?c*13:0)+step*(i-1)*5;
@@ -89,9 +89,9 @@ function commandBogie(unit,mode,t,p,c) {
   if(mode===4&&p>.37)for(let i=0;i<3;i++)ironFlash(91+(p-.37)*139-i*19,35+i*11,26,6,unit);
 }
 
-function commandConverter(unit,mode,t,p,c) {
+function commandConverter(unit,mode,t,p,c,battle=false) {
   const stride=Math.sin(t*(mode===1?4.7:1.6));
-  ctx.translate(mode===1?Math.sin(t*2)*34:0,stride*3);
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*34):0,stride*3);
   for(const [i,x] of [-54,-19,18,53].entries()){
     const drive=stride*(i%2?1:-1);
     const y=47+(mode>=3?c*11:mode===1?-Math.max(0,drive)*16:0);
@@ -112,9 +112,9 @@ function commandConverter(unit,mode,t,p,c) {
   if(mode===3)for(const y of [-26,9,39])serviceIronBlock(unit,74+c*16,y,10,30,c*.17);
 }
 
-function commandGantry(unit,mode,t,p,c) {
+function commandGantry(unit,mode,t,p,c,battle=false) {
   const traverse=Math.sin(t*(mode===1?4.8:2.1));
-  ctx.translate(mode===1?Math.sin(t*2)*39:0,traverse*3);
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*39):0,traverse*3);
   for(const side of [-1,1]){
     const foot=side*46+side*traverse*(mode===1?12:4);
     ironTrack(foot,38,40,t*(mode===1?49:7)+side,unit);
@@ -129,9 +129,9 @@ function commandGantry(unit,mode,t,p,c) {
   if(mode===4&&p>.36)for(let i=0;i<3;i++)ironFlash(65+(p-.36)*154-i*12,31+i*9,24,6,unit);
 }
 
-function commandRollingMill(unit,mode,t,p,c) {
+function commandRollingMill(unit,mode,t,p,c,battle=false) {
   const feed=t*(mode===1?5:2);
-  ctx.translate(mode===1?Math.sin(t*2)*34:0,Math.sin(feed)*4);
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*34):0,Math.sin(feed)*4);
   for(let i=0;i<3;i++){
     const offset=Math.sin(feed-i*1.62)*(mode===1?15:5);
     const x=(i-1)*(49+c*12)+offset, y=Math.sin(feed-i)*4;
@@ -146,9 +146,9 @@ function commandRollingMill(unit,mode,t,p,c) {
   if(mode===3)ironPiston(65,12,95-c*57,11,unit);
 }
 
-function commandIndexer(unit,mode,t,p,c) {
+function commandIndexer(unit,mode,t,p,c,battle=false) {
   const swing=Math.sin(t*(mode===1?4.8:2));
-  ctx.translate(mode===1?Math.sin(t*2)*46:mode===3?c*51:0,swing*4);
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*46):mode===3?c*51:0,swing*4);
   ironTrack(-30,29,51,t*(mode===1?46:7),unit);
   ironTrack(29,29,49,t*(mode===1?35:6),unit);
   serviceIronBlock(unit,-7,8,103,24);
@@ -163,9 +163,9 @@ function commandIndexer(unit,mode,t,p,c) {
   if(mode===3)ironFlash(-48-c*24,31,19,4,unit);
 }
 
-function commandStraddle(unit,mode,t,p,c) {
+function commandStraddle(unit,mode,t,p,c,battle=false) {
   const pace=t*(mode===1?5.1:1.9);
-  ctx.translate(mode===1?Math.sin(t*2)*35:0,Math.sin(pace)*4);
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*35):0,Math.sin(pace)*4);
   for(const [i,x] of [-53,-27,26,53].entries()){
     const turn=Math.sin(pace+i*Math.PI*.5);
     const y=37+turn*(mode===1?9:4);

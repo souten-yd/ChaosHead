@@ -64,3 +64,7 @@ Parity Seesaw, Key Cascade, Root Vault and Quarantine Dome boss assignments.
 All 30 existing Null entries now use distinct articulated rigs. Silent
 Citadel opens five isolation shells in sequence when it appears as the
 boss in stages 84, 91 and 98. The browser pose test covers every Null stage.
+
+Iron has nineteen campaign rigs covering all enemy types and bosses in
+stages 3, 10, 17, 24 and 31. These include the Foundry's linked carts,
+the Bogie Hammer's turning tool and the Rollingmill Fort's three rollers.
