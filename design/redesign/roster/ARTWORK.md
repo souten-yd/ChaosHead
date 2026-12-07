@@ -2,17 +2,17 @@
 
 既存機体の制作経路は、元絵の描き込みを保持したままゲーム用のサイズと関節に落とし込む方式。
 初期200機の素材は ImageGen で原画アトラスを制作し、透過スプライトとRGB565へ変換している。
-元プロンプトと変換スクリプトは [chaoshead-sprites](../../assets/chaoshead-sprites/) にある。
+元プロンプトと変換スクリプトは [chaoshead-sprites](../../../assets/chaoshead-sprites/) にある。
 
 既存の関節リグは、元絵のピクセルを胴体・脚・砲塔などのマスクへ分け、同じ素材を
 ブラウザの関節描画とCoreS3の35ポーズに展開する。関節の根元に重なりを持たせ、
 合成時に隙間が出る部分は動きを抑えるか親パーツに戻す。
-実装は [build_joint_rigs.py](../../tools/build_joint_rigs.py) と
-[check_joint_rigs.py](../../tools/check_joint_rigs.py) にある。
+実装は [build_joint_rigs.py](../../../tools/build_joint_rigs.py) と
+[check_joint_rigs.py](../../../tools/check_joint_rigs.py) にある。
 
-新規機体には [タルス・リガー](../redesign/roster/sprites/iron-talusrigger.png) のように、
+新規機体には [タルス・リガー](sprites/iron-talusrigger.png) のように、
 最初に形状、素材と照明を一枚の原画で成立させる。パーツ別の原画と両機種向けの
-変換を一式で置いた例は [アーク・インデックス](../redesign/roster/rigs/prism-arcindex/)。
+変換を一式で置いた例は [アーク・インデックス](rigs/prism-arcindex/)。
 次に採用する機体は、以下を満たしてから本編の素材へ差し替える。
 
 - 原画PNG、機体ID、パーツPNG、支点、合成順を登録する。角度が変わって露出する面も描く。
@@ -20,5 +20,4 @@
 - 静止時の原画との一致、屈曲時の継ぎ目、攻撃前後の姿勢、撃破時の収まりを目視で確認する。
 - ブラウザとCoreS3の実素材を生成し、透過、描画範囲、寸法、参照、チェックサムを検証する。
 
-Faction Mechanics Lab の簡易図形は形状と動きの検討用。本編の既定表示は既存の
-画像素材と画像由来の関節リグを使う。簡易図形は引き続きラボで再生できる。
+本編では従来の画像素材と、上記の工程で制作した画像由来の関節リグを使う。

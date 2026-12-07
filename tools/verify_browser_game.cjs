@@ -1,6 +1,6 @@
 const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),out=root+'/evidence';
-(async()=>{const browser=await chromium.launch({headless:true,args:['--no-sandbox']});try{const page=await browser.newPage({viewport:{width:1440,height:1100}}),errors=[],requests=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()));const open=async()=>{await page.goto('file://'+root+'/game/index.html');await page.waitForFunction(()=>window.ChaosGame)};await open();assert.equal(await page.evaluate(()=>experimentalFactionArt),false);await page.uncheck('#storyMode');assert.equal(await page.locator('#deployments button').count(),10);assert.equal(await page.locator('#fortress option').count(),10);assert.equal(await page.locator('#stage option:enabled').count(),1);
+(async()=>{const browser=await chromium.launch({headless:true,args:['--no-sandbox']});try{const page=await browser.newPage({viewport:{width:1440,height:1100}}),errors=[],requests=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()));const open=async()=>{await page.goto('file://'+root+'/game/index.html');await page.waitForFunction(()=>window.ChaosGame)};await open();await page.uncheck('#storyMode');assert.equal(await page.locator('#deployments button').count(),10);assert.equal(await page.locator('#fortress option').count(),10);assert.equal(await page.locator('#stage option:enabled').count(),1);
 await page.locator('#rosterPanel summary').click();await page.selectOption('#faction','ally-prism');assert.match(await page.locator('#rosterPage').innerText(),/20機/);await page.locator('#roster button').first().click();await page.selectOption('#weapon','2');assert.equal(await page.evaluate(()=>ChaosGame.setting(4,0)),768);assert.equal(await page.evaluate(()=>ChaosGame.setting(5,0)),2);
 await page.selectOption('#fortress','3');await page.screenshot({path:out+'/browser-game-hangar.png',fullPage:true});await page.locator('#practice').click();assert.equal(await page.evaluate(()=>ChaosGame.metrics[12]),4);assert.equal(await page.evaluate(()=>ChaosGame.setting(3)),0);await page.locator('#deployments button').first().click();await page.waitForFunction(()=>ChaosGame.metrics[18]>=1);assert(await page.evaluate(()=>ChaosGame.metrics[2]<9999));await page.waitForFunction(()=>ChaosGame.sound.music?.currentTime>.2);
 await page.keyboard.press('p');assert(await page.evaluate(()=>ChaosGame.paused));const frozen=await page.evaluate(()=>ChaosGame.metrics[4]);await page.waitForTimeout(300);assert.equal(await page.evaluate(()=>ChaosGame.metrics[4]),frozen);await page.keyboard.press('p');assert.equal(await page.evaluate(()=>ChaosGame.paused),false);
@@ -32,31 +32,6 @@ for(const [key,poses] of illustratedPoses){
  assert(poses.every(Boolean),key);
  assert.equal(new Set(poses).size,5,key);
 }
-const stageDefinitions=JSON.parse(fs.readFileSync(root+'/runtime/stages.json','utf8')).stages;
-const coveredStages=new Set([1,2,8]);
-const stageEnemies=stageDefinitions.filter(stage=>coveredStages.has(stage.id)||/^(enemy-swarm|enemy-null|enemy-iron|enemy-crystal|enemy-abyss)-/.test(stage.bossKey))
- .flatMap(stage=>[...stage.enemyKeys,stage.bossKey]);
-const primaryAttacks=Object.fromEntries(JSON.parse(fs.readFileSync(root+'/runtime/catalog.json','utf8')).units.map(unit=>[unit.key,unit.primary]));
-const campaignRigPoses=await page.evaluate(({stageEnemies,primaryAttacks})=>{
- const canvas=document.createElement('canvas');
- const ctx=canvas.getContext('2d');
- const keys=new Map([...stageEnemies.map(key=>[key,ATTACKS.indexOf(primaryAttacks[key])]),['wildlife-15',0],['wildlife-16',0],
-  ['wildlife-08',3],['wildlife-25',3],['wildlife-31',4],['wildlife-40',1],['wildlife-48',5],['enemy-swarm-29',4],['enemy-28',3]]);
- const rigs=[...keys].map(([key,attack])=>[key,[0,1,2,3,4].map(state=>{
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  const rendered=drawFactionRig(ctx,{key},{state,side:1,attack},120,150,.55,1,450,55);
-  const pixels=ctx.getImageData(48,75,116,83).data;
-  let checksum=0;
-  for(let i=0;i<pixels.length;i++)checksum=(checksum*31+pixels[i])>>>0;
-  return {rendered,checksum,restored:ctx.getTransform().isIdentity&&ctx.globalAlpha===1};
- })]);
- return {rigs,fallback:drawFactionRig(ctx,{key:'wildlife-09'},{state:0},120,150,0,1,450)};
-},{stageEnemies,primaryAttacks});
-for(const [key,poses] of campaignRigPoses.rigs){
- assert(poses.every(p=>p.rendered&&p.restored&&p.checksum),key);
- assert.equal(new Set(poses.map(p=>p.checksum)).size,5,key);
-}
-assert.equal(campaignRigPoses.fallback,false);
 await page.evaluate(()=>{ChaosGame.sound.stop();ChaosGame.sound.playEffect=()=>null;ChaosGame.sound.playBgm=async()=>null;for(let i=0;i<16000&&!ChaosGame.metrics[5];i++)ChaosGame.advance(32)});assert(await page.evaluate(()=>ChaosGame.metrics[5]===1&&ChaosGame.metrics[6]===0));assert.equal(await page.evaluate(()=>ChaosGame.setting(0)),2);assert.equal(await page.evaluate(()=>ChaosGame.setting(1)),credits);await page.screenshot({path:out+'/browser-game-defeat.png',fullPage:true});await page.locator('#backHangar').click();
 await page.setViewportSize({width:390,height:844});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.screenshot({path:out+'/browser-game-mobile.png',fullPage:true});
 // A corrupt save is backed up, then rejected by the shared C++ CRC/ID validator.

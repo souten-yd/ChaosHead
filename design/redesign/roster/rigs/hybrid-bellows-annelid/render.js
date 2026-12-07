@@ -1,7 +1,7 @@
 'use strict';
 
 const annelidImage = new Image();
-annelidImage.src='../../sprites/hybrid-bellows-annelid.png';
+annelidImage.src=typeof annelidEmbedded==='string'?annelidEmbedded:'../../sprites/hybrid-bellows-annelid.png';
 const annelidReady=annelidImage.decode();
 
 // The two outer spans hold the hard contact shoes. Only the intervening

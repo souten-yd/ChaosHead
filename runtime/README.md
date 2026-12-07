@@ -45,34 +45,11 @@ Compile success and host simulations do not verify an actual CoreS3. Test an SD 
 
 Primary build/board references: [Arduino-ESP32 3.3.13](https://github.com/espressif/arduino-esp32/releases/tag/3.3.13), [pinned pioarduino release](https://github.com/pioarduino/platform-espressif32/releases/tag/55.03.313), [M5Stack CoreS3](https://docs.m5stack.com/en/core/CoreS3), [M5Unified speaker source](https://github.com/m5stack/M5Unified/blob/0.3.1/src/utility/Speaker_Class.hpp).
 
-### CoreS3 faction artwork
+### Illustrated battle artwork
 
-The campaign uses shared animation pose indices with 35 RGB565 frames
-per unit baked from the browser battle renderer. The SD pack includes 165
-wildlife and alien-faction rigs and 17 Human Army rigs. The firmware draws target-dependent attack effects separately.
-Rebuild the browser bundle with `python3 tools/build_browser_game.py`, then
-run `node tools/build_faction_cores3.cjs` with Playwright and Chromium
-available. `python3 story/install_sd.py /path/to/sd-root` verifies and
-installs the atlas files in `ChaosHead/story/variants/`.
-
-The device preloads only atlases required by the starting stage. The
-stage roster plus its boss bounds the cache to nine atlases (282,240 bytes
-each). Missing media, failed allocation, invalid size or a CRC mismatch
-leave the existing unit renderer available per unit. Rendering uses the
-preloaded pixels throughout battle. Device timing and LCD appearance
-require hardware verification.
-
-The Iron, Crystal, Abyss and Human Army exports fit the full animation envelope inside each frame so
-linked carts and long tool arms remain visible. CoreS3 draws the attack's
-targeting effects separately.
-
-The faction-mechanics atlases in this section are experimental geometry
-studies. Firmware defaults to the established raster artwork. Build with
-`-DCHAOS_EXPERIMENTAL_FACTION_ART` to exercise the prototype atlases on CoreS3.
-
-Telltale and Basalt Bell Grazer are raster artwork variants enabled in the
+Telltale, Basalt Bell Grazer and Bellows Annelid are raster artwork variants enabled in the
 standard firmware. The same browser renderer bakes the 35 poses per unit.
 After building the browser game, run
-`node tools/build_faction_cores3.cjs --illustrated` with Playwright and
-Chromium. The SD installer verifies and installs both illustrated atlases.
+`node tools/build_faction_cores3.cjs` with Playwright and
+Chromium. The SD installer verifies and installs the illustrated atlases.
 A failed preload falls back to the existing unit artwork.

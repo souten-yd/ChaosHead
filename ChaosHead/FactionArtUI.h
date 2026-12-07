@@ -15,9 +15,6 @@ class FactionArtUI {
   for(size_t i=0;i<loaded_;i++)if(slots_[i].key==key)return;
   const FactionArt* art=nullptr;
   for(const auto&entry:kIllustratedArt)if(entry.key==key){art=&entry;break;}
-#ifdef CHAOS_EXPERIMENTAL_FACTION_ART
-  if(!art)for(const auto&entry:kFactionArt)if(entry.key==key){art=&entry;break;}
-#endif
   if(!art)return;
   auto* pixels=static_cast<uint16_t*>(psramAllocate(kFactionPoseBytes));
   if(!pixels)return;
@@ -38,18 +35,20 @@ public:
   loaded_=0;
  }
 
- void preload(const chaos::StageConfig& stage,bool mounted){
+ void preload(const chaos::StageConfig& stage,const chaos::SaveData& save,bool mounted){
   release();
   if(!mounted)return;
   load(stage.bossKey);
   for(size_t i=0;i<stage.enemyCount&&i<8;i++)
    if(stage.enemyKeys[i]!=stage.bossKey)load(stage.enemyKeys[i]);
+  for(size_t i=0;i<chaos::kDeckSize;i++)load(save.deck[i]);
  }
 
  bool draw(M5Canvas& canvas,const chaos::Fighter& unit,int camera)const{
   using namespace chaos;
-  if(!loaded_||!unit.used||!unit.side||unit.catalogIndex>=kCatalogCount)return false;
+  if(!loaded_||!unit.used||unit.catalogIndex>=kCatalogCount)return false;
   const auto key=kUnits[unit.catalogIndex].key;
+  if(!unit.side&&(unit.attack!=uint8_t(Attack::Ram)||unit.armor||unit.frame||unit.weaponLevel))return false;
   const uint16_t* poses=nullptr;
   for(size_t i=0;i<loaded_;i++)if(slots_[i].key==key){poses=slots_[i].pixels;break;}
   if(!poses)return false;

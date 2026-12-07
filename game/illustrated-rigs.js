@@ -1,5 +1,6 @@
 // Catalog IDs stay stable across saves and both versions of the battle engine.
 const illustratedRigs = new Map([
+  ['hybrid-38', {ready:annelidReady, draw:drawAnnelid, size:.27}],
   ['enemy-27', {ready:telltaleReady, draw:drawTelltale, size:.31}],
   ['wildlife-08', {ready:basaltbellReady, draw:drawBasaltbell, size:.31}],
 ]);
@@ -12,6 +13,7 @@ function drawIllustratedRig(ctx,unit,fighter,x,ground,phase,scale,time,targetX) 
   const rig=illustratedRigs.get(unit.key);
   const mode=illustratedModes[fighter.state];
   if(!rig?.loaded||!mode)return false;
+  if(unit.key==='hybrid-38'&&(fighter.attack!==3||fighter.armor||fighter.frame||fighter.weaponLevel))return false;
   const size=rig.size*scale;
   const seconds=mode==='move'?time/1000:phase*2.4;
   ctx.save();
