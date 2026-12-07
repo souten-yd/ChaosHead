@@ -1,0 +1,111 @@
+{
+  "unit": "crystal-tripillar",
+  "source": "../../sprites/crystal-tripillar.png",
+  "sourceSha256": "63e285e7cade0a7dfdb3d4c9052da306ad06ba4732303b25f4f2ec435f6ef4fc",
+  "drawOrder": [
+    "rear_crystal",
+    "front_crystal",
+    "tall",
+    "rear_legs",
+    "front_legs",
+    "chassis"
+  ],
+  "parts": {
+    "rear_crystal": {
+      "path": "rear_crystal.png",
+      "origin": [
+        59,
+        23
+      ],
+      "pivot": [
+        16,
+        55
+      ],
+      "size": [
+        38,
+        55
+      ],
+      "sha256": "dd85c820df1ada1858580e1e9ad1fbc214f7b3d024b3c87b13e97e2c833cb430"
+    },
+    "front_crystal": {
+      "path": "front_crystal.png",
+      "origin": [
+        147,
+        47
+      ],
+      "pivot": [
+        15,
+        27
+      ],
+      "size": [
+        30,
+        33
+      ],
+      "sha256": "02e65b60b5b2981de1c9a4b3a2c007581a34e97e7793ac600c40dcd8c58e8bde"
+    },
+    "tall": {
+      "path": "tall.png",
+      "origin": [
+        96,
+        3
+      ],
+      "pivot": [
+        27,
+        65
+      ],
+      "size": [
+        59,
+        71
+      ],
+      "sha256": "0b32e12e01b26cfc92abcff3e16c4c93ce2d8106aa90f19e13e955be99c9b743"
+    },
+    "rear_legs": {
+      "path": "rear_legs.png",
+      "origin": [
+        31,
+        98
+      ],
+      "pivot": [
+        46,
+        8
+      ],
+      "size": [
+        75,
+        57
+      ],
+      "sha256": "eefbdd3d2ac01162c652166b505eac683abef7cc08a5740a290b2eb9e8ae10bc"
+    },
+    "front_legs": {
+      "path": "front_legs.png",
+      "origin": [
+        108,
+        96
+      ],
+      "pivot": [
+        39,
+        10
+      ],
+      "size": [
+        93,
+        59
+      ],
+      "sha256": "949365572a9f70365c0b7950e3d259bc96c1805407ea83f54cb773fc8b952dba"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        34,
+        3
+      ],
+      "pivot": [
+        94,
+        151
+      ],
+      "size": [
+        191,
+        152
+      ],
+      "sha256": "a92ab6cd2ed5125d788bf1d9caae7d705ce198c8671392769fb3eb4963c2c873"
+    }
+  }
+}

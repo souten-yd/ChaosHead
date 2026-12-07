@@ -134,3 +134,8 @@ Wing Choir articulates the stage 55 boss placement on `enemy-swarm-23`.
 The wing fans flap with a phase offset. The boss finisher folds them
 into a dive, then counterbalances with the abdomen and its hinged tip
 as the wings open for recovery.
+
+Tripillar articulates the stage 60 boss placement on `enemy-crystal-25`.
+It angles its three crystal columns in sequence during the finisher,
+with the rear legs bracing the final recoil. The regular beam uses a
+separate aiming pose.
