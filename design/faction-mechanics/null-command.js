@@ -13,6 +13,12 @@ const nullCommand = [
   {id:'null-rootvault', name:'ルート・ヴォールト', rank:'大ボス', mobility:'多層遮断枠・段階転位',
    origin:'居住環の認証原本を保管した移動隔離庫。原本の周囲に六つの遮断枠を再配置し、必要な通路だけを独立させる。',
    colors:['#b4b4cd','#403c55','#f8d989'], command:'vault', weapons:['枠別順送','鍵室移送','六枠・全経路切断']},
+  {id:'null-switchframe',name:'スイッチフレーム',rank:'中ボス',mobility:'関節枠・交互開閉',
+   origin:'障害が起きた通路の代替口を作る保守端末。左右の枠を交互に開き、片側を閉じている間にもう片側を前へ送る。',
+   colors:['#a9c7c6','#405958','#ffe1a0'],command:'switchframe',weapons:['開口端射','片枠防壁','交互開口射']},
+  {id:'null-keychain',name:'キー・カスケード',rank:'大ボス',mobility:'五連認証枠・順次転位',
+   origin:'旧中央の照合鍵を離れた五区画で保管する移動庫。一枠ずつ移送し、残る四枠が経路を保持する。',
+   colors:['#c4b7db','#4b415e','#f9d29c'],command:'keychain',weapons:['鍵枠順射','接続点退避','五枠・連鎖切断']},
 ];
 
 function nullCommandRouter(unit,mode,t,p,c) {
@@ -88,12 +94,49 @@ function nullCommandVault(unit,mode,t,p,c) {
   }
 }
 
+function nullCommandSwitchframe(unit,mode,t,p,c) {
+  const cycle=t*(mode===1?4.2:2.1);
+  ctx.translate(mode===1?Math.sin(t*2)*44:0,Math.sin(cycle)*4);
+  nullSlab(-18,0,53,27,.08,unit);
+  for(const side of [-1,1]){
+    const turn=Math.sin(cycle+side*Math.PI*.5);
+    const x=19+turn*(mode===1?21:7)+c*21;
+    const y=side*(28+c*(mode===3?-13:8));
+    nullLine([[-11,side*7],[x-18,y], [x,y]],unit.colors[0],4);
+    nullSlab(x,y,39,12,side*(turn*.37+c*.39),unit);
+    nullBracket(x,y,22,13,unit);
+    if(mode===2&&p>.41+side*.05)nullLine([[x+14,y],[81+p*123,y]],unit.colors[2],2.6);
+    if(mode===4&&p>.35)nullLine([[x,y],[98+c*18,y*.42],[144+p*54,-y*.6]],unit.colors[2],3.1);
+  }
+  if(mode===3)nullSlab(69,0,12,26+c*39,.09,unit);
+}
+
+function nullCommandKeychain(unit,mode,t,p,c) {
+  const pulse=t*(mode===1?3.8:1.7);
+  ctx.translate(mode===1?Math.sin(t*2)*37:mode===3?-c*47:0,Math.sin(pulse)*6);
+  const active=Math.floor(pulse)%5;
+  const knots=[];
+  for(let i=0;i<5;i++){
+    const side=i%2?1:-1;
+    const hop=mode===1&&i===active?23:0;
+    const x=i*27-55+hop+c*(mode===3?side*21:i*7);
+    const y=side*(29+c*12)+Math.sin(pulse+i)*6;
+    nullSlab(x,y,29,15,side*c*.35,unit);
+    nullBracket(x,y,18,13,unit);
+    knots.push([x,y]);
+    if(mode===2&&p>.35+i*.048)nullLine([[x+14,y],[85+p*127-i*12,y]],unit.colors[2],2.5);
+    if(mode===4&&p>.35+i*.05)nullLine([[x,y],[107+i*7,side*31],[147+p*64,0]],unit.colors[2],3);
+  }
+  nullLine(knots,unit.colors[0],2);
+  if(mode===3)nullBracket(79+c*42,0,20,34,unit);
+}
+
 function drawNullCommand(unit,mode,t) {
   ctx.save();
   ctx.translate(233,154);
   ctx.scale(1.55,1.55);
   const p=t%2.3/2.3, c=mode>=2?Math.sin(p*Math.PI)**2:0;
-  const render={router:nullCommandRouter,stilt:nullCommandStilt,cipher:nullCommandCipher,vault:nullCommandVault};
+  const render={router:nullCommandRouter,stilt:nullCommandStilt,cipher:nullCommandCipher,vault:nullCommandVault,switchframe:nullCommandSwitchframe,keychain:nullCommandKeychain};
   render[unit.command](unit,mode,t,p,c);
   ctx.restore();
 }

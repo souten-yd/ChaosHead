@@ -110,6 +110,8 @@ const duelProfiles = {
   'null-checksum':   [92,[244,19],[186,24,'advance',64],[319,51]],
   'null-cipher':     [86,[275,17],[251,17,'retreat',60],[349,49]],
   'null-rootvault':  [65,[295,20],[268,15,'guard',27],[376,54]],
+  'null-switchframe': [69,[270,19],[225,14,'guard',28],[341,53]],
+  'null-keychain':    [77,[297,21],[264,18,'retreat',55],[378,55]],
   'verdant-samara':   [92,[262,16],[210,17,'retreat',61],[336,43]],
   'verdant-stolon':   [66,[236,17],[246,20,'pull',63],[250,54]],
   'verdant-buttress': [52,[150,23],[219,22,'pull',50],[300,51]],
