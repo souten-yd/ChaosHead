@@ -48,3 +48,7 @@ rows of the Bastion Relay and the Helical Loom's counter-rotating columns.
 The browser also covers all enemy entries in Swarm stages 41 and 48.
 Stage 48's Asterism Fleet flies as three independent squads. The Tidal Weir
 uses four gates when encountered as the boss in stages 83, 90 and 97.
+
+All 30 existing Swarm catalog entries now have distinct articulated browser
+rigs. The browser test reads every Swarm stage's enemy list and boss from
+the shared stage definitions and checks their battle poses.

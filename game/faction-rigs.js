@@ -44,6 +44,12 @@ const campaignRigs=new Map([
   ['enemy-swarm-24',['swarm-loom',drawSwarmBattle,9]],
   ['enemy-swarm-25',['swarm-plumb',drawSwarmBattle,11]],
   ['enemy-swarm-29',['swarm-weir',drawSwarmBattle,13]],
+  ['enemy-swarm-17',['swarm-caliper',drawSwarmBattle,0]],
+  ['enemy-swarm-19',['swarm-ferry',drawSwarmBattle,8]],
+  ['enemy-swarm-23',['swarm-trebuchet',drawSwarmBattle,0]],
+  ['enemy-swarm-26',['swarm-honeycomb',drawSwarmBattle,7]],
+  ['enemy-swarm-27',['swarm-outrigger',drawSwarmBattle,10]],
+  ['enemy-swarm-28',['swarm-tumbler',drawSwarmBattle,5]],
 ].map(([key,[id,draw,altitude=0]])=>[key,{unit:unitsById.get(id),draw,altitude}]));
 
 return function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX=x) {

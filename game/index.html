@@ -1245,6 +1245,30 @@ const swarm = [
    origin:'崩落箇所の深さを測る六機組。測量台を支える上段が軸となり、三対の端末が縦に離れて落差を測る。',
    colors:['#9abbf0','#394b46','#fbceae'],formation:'plumb',chassis:'hinge',nodes:6,size:10,
    weapons:['落差照射','対端末退避','三段過電流']},
+  {id:'swarm-caliper',name:'キャリパー・ラン',rank:'機体',mobility:'八機・左右挟み込み',
+   origin:'氷の割れ目を測る二組の機体。外側の二列が互いに寄りながら交互に先端を送り出す。',
+   colors:['#c7cbf5','#43476d','#ffc08e'],formation:'caliper',chassis:'latch',nodes:8,size:9,
+   weapons:['測脚短射', '二列挟撃', '測幅切断']},
+  {id:'swarm-ferry',name:'フェリー・ベント',rank:'機体',mobility:'六機・上下受け渡し',
+   origin:'地下街の排気路へ交換材を運ぶ群機。昇る列と降りる列が端で入れ替わる。',
+   colors:['#c5ddae','#3d5950','#f0aac3'],formation:'ferry',chassis:'folding',nodes:6,size:11,
+   weapons:['搬送端射', '列交差防壁', '双列排気圧']},
+  {id:'swarm-trebuchet',name:'トレビュシェット',rank:'中ボス',mobility:'九機・転がり振り子',
+   origin:'海岸で大型の救命具を投げた群機。接地側が支点を保ち、先端の三機が大きく振り抜く。',
+   colors:['#e5b28f','#634550','#bcffd7'],formation:'trebuchet',chassis:'reel',nodes:9,size:10,
+   weapons:['索端斉射', '振り子突撃', '九点投擲']},
+  {id:'swarm-honeycomb',name:'ハニカム・サージ',rank:'中ボス',mobility:'十二機・鱗状列波',
+   origin:'微小岩片から観測所を守った鱗列。外列が空けた隙間に内列が入り、波を端へ伝える。',
+   colors:['#dcbd82','#574637','#b3dfef'],formation:'honeycomb',chassis:'latch',nodes:12,size:9,
+   weapons:['鱗端順射', '鱗列交替', '全列反射波']},
+  {id:'swarm-outrigger',name:'アウトリガー・クロス',rank:'中ボス',mobility:'十機・片舷支持',
+   origin:'強風の採掘桟橋を監視した二つの側列。片側が留まり、反対側が先を回る。',
+   colors:['#9ddbcc','#36536a','#f7d3b0'],formation:'outrigger',chassis:'vane',nodes:10,size:9,
+   weapons:['帆端射', '支持列回し', '両舷交差刃']},
+  {id:'swarm-tumbler',name:'タンブラー・アーク',rank:'中ボス',mobility:'十五機・三連弓転回',
+   origin:'崩れる谷を越える三組の弓形群機。最後尾が先に回り込み、残る二組が順に続く。',
+   colors:['#d8a5d4','#4f4165','#f7edb5'],formation:'tumbler',chassis:'spring',nodes:15,size:8,
+   weapons:['弓端射', '三連突進', '三弓落とし']},
 ];
 
 function swarmPosition(unit, i, mode, t, wave) {
@@ -1358,6 +1382,39 @@ function swarmPosition(unit, i, mode, t, wave) {
       const side=i%2===0?-1:1;
       const sway=Math.sin(t*(active?4.2:1.8)-pair*.82);
       return [side*(17+pair*9)+sway*(active?23:7), (pair-1)*(29+wave*14),side*(sway*.54+wave*.42)];
+    }
+    case 'caliper': {
+      const side=i<4?-1:1;
+      const slot=i%4-1.5;
+      return [slot*27+side*pulse*(active?14:5),side*(31-wave*24+slot*4),side*(.25+wave*.35)];
+    }
+    case 'ferry': {
+      const side=i<3?-1:1;
+      const angle=t*(active?3:.9)+(i%3)*tau/3;
+      return [side*(34+wave*23)+Math.cos(angle)*21,Math.sin(angle)*35+side*wave*14,angle*.65];
+    }
+    case 'trebuchet': {
+      const arm=Math.floor(i/3);
+      const reach=(i%3+1)*17;
+      const angle=arm*.7+Math.sin(t*(active?4:1.8)+arm)*.7+wave*1.4;
+      return [-27+Math.cos(angle)*reach+arm*16,26-Math.sin(angle)*reach,angle];
+    }
+    case 'honeycomb': {
+      const row=Math.floor(i/4);
+      const col=i%4;
+      const ripple=Math.sin(t*(active?6:2)-col*.9-row);
+      return [(col-1.5)*28+row*8+ripple*13,(row-1)*(24+wave*14)+ripple*6,ripple*.36];
+    }
+    case 'outrigger': {
+      const side=i<5?-1:1;
+      const x=(i%5-2)*23;
+      const swing=Math.sin(t*(active?3.5:1.3)+side*.9);
+      return [x*Math.cos(swing*.52)+side*wave*30,side*(26+wave*11)+x*swing*.41,swing*.6];
+    }
+    case 'tumbler': {
+      const group=Math.floor(i/5);
+      const angle=(i%5-2)*.43+t*(active?3.9:.53)+group*.68;
+      return [(group-1)*(43+wave*15)+Math.cos(angle)*22,Math.sin(angle)*37+group*4,angle];
     }
     case 'crowns': {
       const inner=i<7;
@@ -1582,6 +1639,12 @@ const campaignRigs=new Map([
   ['enemy-swarm-24',['swarm-loom',drawSwarmBattle,9]],
   ['enemy-swarm-25',['swarm-plumb',drawSwarmBattle,11]],
   ['enemy-swarm-29',['swarm-weir',drawSwarmBattle,13]],
+  ['enemy-swarm-17',['swarm-caliper',drawSwarmBattle,0]],
+  ['enemy-swarm-19',['swarm-ferry',drawSwarmBattle,8]],
+  ['enemy-swarm-23',['swarm-trebuchet',drawSwarmBattle,0]],
+  ['enemy-swarm-26',['swarm-honeycomb',drawSwarmBattle,7]],
+  ['enemy-swarm-27',['swarm-outrigger',drawSwarmBattle,10]],
+  ['enemy-swarm-28',['swarm-tumbler',drawSwarmBattle,5]],
 ].map(([key,[id,draw,altitude=0]])=>[key,{unit:unitsById.get(id),draw,altitude}]));
 
 return function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX=x) {

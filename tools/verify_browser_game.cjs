@@ -19,7 +19,7 @@ await page.uncheck('#storyMode');await page.selectOption('#stage','2');await pag
 // state, while adjacent catalog IDs still use the existing sprite renderer.
 const stageDefinitions=JSON.parse(fs.readFileSync(root+'/runtime/stages.json','utf8')).stages;
 const coveredStages=new Set([2,6,13,20,27,34,41,48]);
-const stageEnemies=stageDefinitions.filter(stage=>coveredStages.has(stage.id))
+const stageEnemies=stageDefinitions.filter(stage=>coveredStages.has(stage.id)||stage.bossKey.startsWith('enemy-swarm-'))
  .flatMap(stage=>[...stage.enemyKeys,stage.bossKey]);
 const primaryAttacks=Object.fromEntries(JSON.parse(fs.readFileSync(root+'/runtime/catalog.json','utf8')).units.map(unit=>[unit.key,unit.primary]));
 const campaignRigPoses=await page.evaluate(({stageEnemies,primaryAttacks})=>{
