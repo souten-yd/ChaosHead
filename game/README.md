@@ -94,3 +94,8 @@ Seventeen Human Army entries use articulated campaign rigs. These cover
 the complete enemy rosters of stages 1 and 8 and stage 15's Redoubt Column.
 The first stage boss Lockdown braces on three legs, and the stage 8 boss
 Perimeter Citadel unfolds its shielding.
+
+The faction mechanics sketches listed above are available for review in the
+lab. Campaign play defaults to the established raster art. Append
+`?art=prototype` to the browser game URL to review the sketches in battle.
+See the [artwork production notes](../design/faction-mechanics/ARTWORK.md).

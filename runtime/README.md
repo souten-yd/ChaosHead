@@ -65,3 +65,7 @@ require hardware verification.
 The Iron, Crystal, Abyss and Human Army exports fit the full animation envelope inside each frame so
 linked carts and long tool arms remain visible. CoreS3 draws the attack's
 targeting effects separately.
+
+The faction-mechanics atlases in this section are experimental geometry
+studies. Firmware defaults to the established raster artwork. Build with
+`-DCHAOS_EXPERIMENTAL_FACTION_ART` to exercise the prototype atlases on CoreS3.
