@@ -7,18 +7,14 @@ const Duel = {
   time:0,
   over:false,
 
-  // Ranges use the same distance measured on the practice canvas.
   moves(unit) {
-    const contact = ['shell','grapple','hopper','shield','roots'].includes(
-      unit.anatomy || unit.symbiosis || unit.platform || unit.architecture);
-    const pull = ['grapple','crawler','crane','chain'].includes(
-      unit.symbiosis || unit.architecture || unit.machine || unit.formation);
+    const [stride, normal, special, ultimate]=duelProfiles[unit.id];
     return [
-      {label:'接近', shift:72},
-      {label:'後退', shift:-72},
-      {label:unit.weapons[0], range:contact?145:285, damage:18, cost:0, effect:'strike'},
-      {label:unit.weapons[1], range:pull?245:210, damage:24, cost:1, effect:pull?'pull':'push'},
-      {label:unit.weapons[2], range:335, damage:43, cost:2, effect:'burst'},
+      {label:'接近', shift:stride},
+      {label:'後退', shift:-stride},
+      {label:unit.weapons[0], range:normal[0], damage:normal[1], cost:0},
+      {label:unit.weapons[1], range:special[0], damage:special[1], cost:1, effect:special[2], amount:special[3]},
+      {label:unit.weapons[2], range:ultimate[0], damage:ultimate[1], cost:2},
     ];
   },
 
@@ -43,6 +39,7 @@ const Duel = {
     document.querySelector('#duel-actions').replaceChildren(...this.moves(player.unit).map((move,i)=>{
       const button=document.createElement('button');
       button.textContent=move.cost ? `${move.label}（充填${move.cost}）` : move.label;
+      if(move.range)button.title=`射程 ${move.range} ／ 威力 ${move.damage}`;
       button.disabled=busy||player.energy<(move.cost||0);
       button.onclick=()=>this.issue(i,performance.now());
       return button;
@@ -72,14 +69,16 @@ const Duel = {
   resolve(now) {
     const f=this.fighters;
     for(const {side,move} of this.pending) {
-      if(!move.shift)continue;
+      const shift=move.shift ?? (move.effect==='advance'?move.amount:move.effect==='retreat'?-move.amount:0);
+      if(!shift)continue;
       const from=f[side], to=f[1-side];
       const dir=side?-1:1;
-      from.x=Math.max(76,Math.min(564,from.x+dir*move.shift));
+      from.x=Math.max(76,Math.min(564,from.x+dir*shift));
       if((to.x-from.x)*dir<78)from.x=to.x-dir*78;
-      from.energy=Math.min(3,from.energy+1);
+      if(move.shift)from.energy=Math.min(3,from.energy+1);
     }
     const distance=f[1].x-f[0].x;
+    const guards=this.pending.map(({move})=>move.effect==='guard'?move.amount:0);
     const effects=[];
     const texts=[];
     for(const {side,move} of this.pending) {
@@ -90,15 +89,16 @@ const Duel = {
         texts.push(`${move.label}は射程外`);
         continue;
       }
-      to.hp=Math.max(0,to.hp-move.damage);
-      to.hitUntil=now+330;
-      effects.push({side,effect:move.effect});
-      texts.push(`${move.label} ${move.damage}ダメージ`);
+      const damage=Math.max(0,move.damage-guards[1-side]);
+      to.hp=Math.max(0,to.hp-damage);
+      if(damage)to.hitUntil=now+330;
+      effects.push({side,effect:move.effect,amount:move.amount});
+      texts.push(`${move.label} ${damage}ダメージ${guards[1-side]?'（防壁）':''}`);
     }
-    for(const {side,effect} of effects) {
+    for(const {side,effect,amount} of effects) {
       const to=f[1-side];
       if(effect==='push'||effect==='pull') {
-        to.x=Math.max(76,Math.min(564,to.x+(side?-1:1)*(effect==='pull'?-30:38)));
+        to.x=Math.max(76,Math.min(564,to.x+(side?-1:1)*(effect==='pull'?-amount:amount)));
       }
     }
     if(f[1].x-f[0].x<78) {
