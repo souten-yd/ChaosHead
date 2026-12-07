@@ -2201,10 +2201,2774 @@ function drawNullCommand(unit,mode,t) {
   ctx.restore();
 }
 
+'use strict';
+
+const nullFrontier=[
+  {id:'null-dovetail',name:'ダブテール・カッター',rank:'機体',mobility:'逆向き二叉・交差滑走',
+   origin:'閉鎖区画から無傷の記録棚を抜く保守機。噛み合う二本のレールを交互に送り、棚だけを引き抜く。',
+   colors:['#9dc8be','#334653','#ffc3aa'],frontier:'dovetail',weapons:['叉先短射','逆叉引き抜き','交差剪断']},
+  {id:'null-keystone',name:'キーストーン・ランナー',rank:'機体',mobility:'楔輪・重心歩行',
+   origin:'アーチの要石を交換した移動端末。五枚の楔をずらして重心を前に送り、狭い桁を渡る。',
+   colors:['#dcc38d','#484052','#c0f3d8'],frontier:'keystone',weapons:['楔端射','重心踏込み','楔輪反転']},
+  {id:'null-louver',name:'ルーバー・プロキシ',rank:'中ボス',mobility:'五連遮蔽板・波状展開',
+   origin:'記録庫に届く放射線を弁別する防護機。連動板の角度を波のように変え、通過を許す帯域を選別する。',
+   colors:['#c2b2e5','#53465d','#fbd197'],frontier:'louver',weapons:['透過帯走査','帯域遮蔽','五連透過圧']},
+  {id:'null-platen',name:'プラテン・カート',rank:'機体',mobility:'架台走行・垂直圧板',
+   origin:'圧着で認証痕を転写した運搬台。階段に入ると車台から圧板を下げ、次の床を押して胴を持ち上げる。',
+   colors:['#ecad9a','#524248','#bdeadd'],frontier:'platen',weapons:['刻印短射','圧板押し出し','全面圧着']},
+  {id:'null-ferrule',name:'フェルール・オルガン',rank:'中ボス',mobility:'束管・蛇腹伸縮',
+   origin:'流体回路の継手を保管する端末。長短の管を順にたぐり寄せて折れた配管を支える。',
+   colors:['#a7c6ed','#384867','#f1bbdf'],frontier:'ferrule',weapons:['継手順射','束管逆送','多管同時閉塞']},
+  {id:'null-pantograph',name:'パンタグラフ・ノード',rank:'中ボス',mobility:'菱形伸縮・脚端交替',
+   origin:'吹き抜けの信号を拾う菱形機。片方の脚端を固定してから関節を開き、次の壁へ体を伸ばす。',
+   colors:['#b8d990','#47544b','#fecda9'],frontier:'pantograph',weapons:['脚端短射','菱形伸展','対角切断']},
+  {id:'null-escapement',name:'エスケープメント',rank:'中ボス',mobility:'間欠歯列・振り子駆動',
+   origin:'同期回線が失われても時刻を保持した旧式端末。振り子の一往復で一歯ずつ係止を解く。',
+   colors:['#e3b8d0','#5b4567','#f5e6a1'],frontier:'escapement',weapons:['歯端射','振り子突撃','周期解除撃']},
+  {id:'null-citadel',name:'サイレント・シタデル',rank:'大ボス',mobility:'五環隔離殻・順次開環',
+   origin:'全区画が沈黙したときに記録を搬出する隔離塔。五つの殻を順に開いて列を組み直す。',
+   colors:['#a9b9f1','#33344f','#f6bd91'],frontier:'citadel',weapons:['環口連射','五環遮断','静寂領域・全層閉鎖']},
+];
+
+function nullFrontierDovetail(unit,gait,bend) {
+  const ports=[];
+  for(const side of [-1,1]){
+    const shift=side*gait*14+bend*25;
+    nullSlab(shift,side*15,65,12,side*(bend-.18),unit);
+    nullSlab(shift+27,side*(16-bend*12),21,9,-side*bend,unit);
+    ports.push([shift+37,side*11]);
+  }
+  return ports;
+}
+
+function nullFrontierKeystone(unit,gait,bend) {
+  const ports=[];
+  for(let i=0;i<5;i++){
+    const a=i*tau/5+gait+bend*.8;
+    const r=24+bend*13;
+    const x=Math.cos(a)*r,y=Math.sin(a)*r;
+    nullSlab(x,y,27,12,a+Math.PI*.5,unit);
+    ports.push([x,y]);
+  }
+  return ports;
+}
+
+function nullFrontierLouver(unit,gait,bend) {
+  const ports=[];
+  for(let i=-2;i<=2;i++){
+    const tilt=Math.sin(gait*3+i*.8)*.38+bend*(.55+i*.14);
+    const x=i*18+bend*13,y=i*i*5-10;
+    nullSlab(x,y,11,58-i*i*4,tilt,unit);
+    ports.push([x+14,y]);
+  }
+  return ports;
+}
+
+function nullFrontierPlaten(unit,gait,bend) {
+  const height=17+gait*6+bend*21;
+  nullSlab(-13,20,65,15,.09,unit);
+  for(const x of [-32,19])nullLine([[x,20],[x+gait*9,-height]],unit.colors[0],4);
+  nullSlab(gait*9,-height,71,15,bend*.19,unit);
+  return [[31+gait*9,-height],[23,20]];
+}
+
+function nullFrontierFerrule(unit,gait,bend) {
+  const ports=[];
+  for(let i=0;i<6;i++){
+    const y=(i-2.5)*11;
+    const x=13+Math.sin(gait*3+i)*13+bend*(i*4+8);
+    nullSlab(x-17,y,43+i*3,7,0,unit);
+    nullSlab(x+8,y,10,9,0,unit);
+    ports.push([x+12,y]);
+  }
+  return ports;
+}
+
+function nullFrontierPantograph(unit,gait,bend) {
+  const width=39+gait*10+bend*19,height=30-gait*9-bend*9;
+  nullLine([[-width,0],[0,-height],[width,0],[0,height],[-width,0]],unit.colors[0],5);
+  nullLine([[-width,0],[width,0]],unit.colors[1],8);
+  for(const side of [-1,1])nullSlab(side*width,0,19,12,side*gait*.48,unit);
+  return [[width,0],[0,-height],[0,height]];
+}
+
+function nullFrontierEscapement(unit,gait,bend) {
+  const ports=[];
+  const angle=gait*.64+bend*.8;
+  nullLine([[0,-30],[18*Math.sin(angle),-7],[38*Math.sin(angle),23]],unit.colors[0],5);
+  nullSlab(38*Math.sin(angle),23,31,20,angle,unit);
+  for(let i=-2;i<=2;i++){
+    const x=i*15+gait*9,y=-21+Math.abs(i)*6;
+    nullSlab(x,y,12,16,-gait*.3,unit);
+    ports.push([x,y]);
+  }
+  return ports;
+}
+
+function nullFrontierCitadel(unit,gait,bend) {
+  const ports=[];
+  for(let i=0;i<5;i++){
+    const open=Math.sin(gait*2-i*.8)*.37+bend*(i*.17+.2);
+    const x=(i-2)*21,y=Math.sin(gait+i)*6;
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.rotate(open);
+    nullBracket(0,0,26-i*2,30-i,unit);
+    nullSlab(0,0,12,45-i*3,0,unit);
+    ctx.restore();
+    ports.push([x,y]);
+  }
+  return ports;
+}
+
+const nullFrontierForms={
+  dovetail:nullFrontierDovetail,keystone:nullFrontierKeystone,louver:nullFrontierLouver,
+  platen:nullFrontierPlaten,ferrule:nullFrontierFerrule,pantograph:nullFrontierPantograph,
+  escapement:nullFrontierEscapement,citadel:nullFrontierCitadel,
+};
+
+function nullFrontierPose(unit,mode,t,p,c,battle=false,_attack,showEffects=true) {
+  const gait=Math.sin(t*(mode===1?5.6:1.6));
+  ctx.save();
+  if(!battle&&mode===1)ctx.translate(Math.sin(t*2)*47,0);
+  const ports=nullFrontierForms[unit.frontier](unit,gait,c);
+  if(showEffects&&mode>=2&&p>.32){
+    for(const [i,[x,y]] of ports.entries()){
+      const travel=160*(p-.32)-i*6;
+      if(travel<0)continue;
+      const end=x+travel+24;
+      if(mode===2)nullLine([[end-11,y],[end,y]],unit.colors[2],2);
+      if(mode===3)nullLine([[x,y],[end,y+Math.sign(y)*15],[end+10,y*.5]],unit.colors[0],2.2);
+      if(mode===4)nullLine([[x,y],[end+22,y*1.3],[end+49,0]],unit.colors[2],2.7);
+    }
+  }
+  ctx.restore();
+}
+
+function drawNullFrontier(unit,mode,t) {
+  const p=t%2.3/2.3;
+  ctx.save();
+  ctx.translate(233,154);
+  ctx.scale(1.55,1.55);
+  nullFrontierPose(unit,mode,t,p,mode>=2?Math.sin(p*Math.PI)**2:0);
+  ctx.restore();
+}
+
+'use strict';
+
+const iron = [
+  {
+    id: 'iron-gauge', name: 'ゲージランナー', rank: '機体', mobility: '左右独立履帯',
+    origin: '鋳造市の狭軌坑道を巡回していた測量車。片側の履帯だけを逆転し、採掘面に車体を横付けできる。',
+    colors: ['#bdc9ad','#38483d','#ffb750'],
+    machine: 'crawler', weapons: ['測線連射', '片履帯ピボット', '坑口打抜き'],
+  },
+  {
+    id: 'iron-reclaimer', name: 'リクレイマー', rank: '中ボス', mobility: '四脚・油圧伸縮',
+    origin: '瓦礫をまたいで鉄骨を引き上げる回収機。四脚の高さを別々に調節し、右の破砕顎と左の引き寄せ腕を使い分ける。',
+    colors: ['#cea88d','#564046','#ffdf6f'],
+    machine: 'crane', weapons: ['破砕顎', '引き寄せ索', '両腕・解体締め'],
+  },
+  {
+    id: 'iron-foundry', name: 'フォージ・カテナ', rank: '大ボス', mobility: '連結台車・固定支柱',
+    origin: '炉床を載せた三連の鋳造台車。大きく曲がるときは連結器が開き、射撃前には支柱を地面へ降ろして反動を受ける。',
+    colors: ['#98afb7','#384a58','#ff886a'],
+    machine: 'train', weapons: ['炉頂三連砲', '台車横断', '炉心開放・鋳流砲'],
+  },
+];
+
+function ironTrack(x,y,length,phase,unit) {
+  const [edge,frame,heat] = unit.colors;
+  ctx.save();
+  ctx.translate(x,y);
+  const half=length/2;
+  plate([[-half,-5],[-half+7,-12],[half-7,-12],[half,-5],[half,5],[half-7,12],[-half+7,12],[-half,5]],frame,edge);
+  ctx.fillStyle=edge;
+  for (let i=0;i<length-14;i+=8) {
+    const offset=(i+phase)%(length-14);
+    ctx.fillRect(-half+7+offset,7,4,3);
+  }
+  for (const i of [-1,0,1]) {
+    ctx.beginPath();
+    ctx.arc(i*length*.23,0,6,0,Math.PI*2);
+    ctx.strokeStyle=edge;
+    ctx.stroke();
+    ctx.fillStyle=heat;
+    ctx.fillRect(i*length*.23-2,-2,4,4);
+    ctx.fillStyle=edge;
+  }
+  ctx.restore();
+}
+
+function ironPiston(x,y,dx,dy,unit) {
+  const [edge,frame,heat] = unit.colors;
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.rotate(Math.atan2(dy,dx));
+  const length=Math.hypot(dx,dy);
+  plate([[0,-5],[length,-3],[length,3],[0,5]],edge,frame);
+  plate([[0,-7],[length*.55,-7],[length*.55,7],[0,7]],frame,edge);
+  ctx.fillStyle=heat;
+  ctx.fillRect(1,-3,6,6);
+  ctx.restore();
+  return [x+dx,y+dy];
+}
+
+let ironEffects=true;
+function ironFlash(x,y,length,width,unit) {
+  if(!ironEffects)return;
+  const [,frame,heat]=unit.colors;
+  plate([[x,y],[x+15,y-width],[x+length,y],[x+15,y+width]],heat,frame);
+}
+
+function drawCrawler(unit,mode,t,cycle,_pose,battle=false) {
+  const [edge,frame,heat]=unit.colors;
+  const moving=mode===1;
+  const pivot=mode===3 ? Math.sin(Math.PI*cycle) : 0;
+  const p=Math.max(0,(cycle-.39)/.61);
+  const kick=mode===4 ? Math.max(0,1-p*7)*(cycle>.39 ? 13 : 0) : 0;
+  ctx.translate(moving ? (battle?0:Math.sin(t*2.5)*51) : pivot*17,0);
+  ctx.rotate(pivot*1.25);
+  ironTrack(-6,-16,96,t*35*(moving||pivot ? 1 : .1),unit);
+  ironTrack(-4,16,96,t*35*(moving ? 1 : .1)+(pivot ? (1-cycle)*54 : 0),unit);
+  plate([[-53,-12],[-37,-21],[25,-17],[46,-8],[46,8],[25,17],[-37,21],[-53,12]],frame,edge);
+  plate([[-21,-9],[14,-9],[22,-4],[22,4],[14,9],[-21,9]],edge,frame);
+  ctx.fillStyle=heat;
+  ctx.fillRect(-42,-8,14,3);
+  ctx.fillRect(-42,5,14,3);
+  ironPiston(13-kick,-5,39+(mode===4 ? 10 : 0),0,unit);
+  if (p>0 && mode===2) for(let i=0;i<3;i++) {
+    const x=59+(p*186-i*22);
+    if(x>59)ironFlash(x,-5+(i-1)*4,8,2,unit);
+  }
+  if (p>0 && mode===4) ironFlash(62+p*136,-5,29,7,unit);
+}
+
+function drawReclaimer(unit,mode,t,cycle,_pose,battle=false) {
+  const [edge,frame,heat]=unit.colors;
+  const gait=t*(mode===1 ? 5.4 : 1.4);
+  const strike=mode>=2 ? Math.sin(cycle*Math.PI) : 0;
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*39) : 0,Math.sin(gait)*3);
+  for(const [i,x] of [-39,-23,18,38].entries()){
+    const lift=Math.max(0,Math.sin(gait+i*Math.PI));
+    const footY=44-(mode===1 ? lift*21 : lift*3);
+    const knee=ironPiston(x,9,i<2 ? -14 : 14,11-lift*8,unit);
+    const foot=ironPiston(...knee, i<2 ? 8 : -4,footY-knee[1],unit);
+    plate([[foot[0]-8,footY],[foot[0]+13,footY],[foot[0]+13,footY+5],[foot[0]-8,footY+5]],frame,edge);
+  }
+  plate([[-47,-19],[17,-28],[38,-16],[37,16],[15,22],[-47,17]],frame,edge);
+  const boom=ironPiston(17,-17,29+strike*8,-26+strike*9,unit);
+  const claw=ironPiston(...boom,35+strike*25,19+strike*12,unit);
+  const grip=mode===2||mode===4 ? 14-11*strike : 14;
+  for(const side of [-1,1]) plate([
+    [claw[0]-3,claw[1]],[claw[0]+8,claw[1]+side*grip],
+    [claw[0]+23,claw[1]+side*grip*.4],[claw[0]+14,claw[1]+side*3],
+  ],frame,heat);
+  const winch=ironPiston(6,14,43+strike*16,13-strike*10,unit);
+  if ((mode===3||mode===4) && cycle>.28) {
+    const targetX=199-(cycle-.28)*125;
+    ctx.strokeStyle=heat;
+    ctx.lineWidth=2;
+    ctx.beginPath();
+    ctx.moveTo(...winch);
+    ctx.lineTo(targetX,7);
+    if(mode===4)ctx.lineTo(...claw);
+    ctx.stroke();
+    ctx.fillStyle=edge;
+    ctx.fillRect(targetX-5,2,10,10);
+  }
+}
+
+function drawFoundry(unit,mode,t,cycle,_pose,battle=false) {
+  const [edge,frame,heat]=unit.colors;
+  const moving=mode===1||mode===3;
+  const cross = mode===3 ? Math.sin(cycle*Math.PI)**2 : 0;
+  ctx.translate(mode===3 ? cross*84 : moving ? (battle?0:Math.sin(t*2.3)*28) : 0,Math.sin(t*1.8)*2);
+  const open=mode===4 ? Math.sin(cycle*Math.PI)**2 : 0;
+  for(let i=-1;i<=1;i++){
+    const x=i*63, y=moving ? (battle?0:Math.sin(t*3+i)*14) : 0;
+    ctx.save();
+    ctx.translate(x,y);
+    if(moving)ctx.rotate(Math.sin(t*3+i)*.17);
+    if (cross>.25) {
+      for (let spark=0;spark<3;spark++) {
+        const shift=(cycle*160+spark*11)%34;
+        ironFlash(-50-shift,18+spark*3,10,1,unit);
+      }
+    }
+    ironTrack(0,20,56,t*(moving?62:4),unit);
+    plate([[-29,-17],[26,-17],[32,1],[26,13],[-29,13]],frame,edge);
+    if(i<1)ironPiston(24,2,18,0,unit);
+    if(mode>=2 && mode!==3)ironPiston(-17,13,-8,11+Math.sin(cycle*Math.PI)*12,unit);
+    plate([[-19,-18-open*27],[16,-18-open*27],[22,-8],[8,-6],[-19,-8]],frame,edge);
+    ctx.fillStyle=heat;
+    const vents=Math.round(2+open*5);
+    for(let row=0;row<vents;row++)ctx.fillRect(-15,-13-row*4,24,1.4);
+    if (mode===2 && cycle>.46+i*.09) ironFlash(31+(cycle-.46-i*.09)*114,-2+9*i,19,4,unit);
+    if (i===1 && mode===4 && cycle>.46 && cycle<.9) {
+      ironFlash(22,-3,77+cycle*59,13*open,unit);
+      ironFlash(29,-3,81+cycle*48,5*open,unit);
+    }
+    ctx.restore();
+  }
+}
+
+function drawIron(unit,mode,t) {
+  ctx.save();
+  ctx.translate(232,158);
+  ctx.scale(1.58,1.58);
+  const render={crawler:drawCrawler,crane:drawReclaimer,train:drawFoundry};
+  render[unit.machine](unit,mode,t,t%2.3/2.3);
+  ctx.restore();
+}
+
+'use strict';
+
+const ironService = [
+  {id:'iron-rack',name:'ラック・クライマー',rank:'機体',mobility:'歯条昇降',
+   origin:'溶鉱炉の外壁を上る保守機。中央の歯車を歯条へ噛ませ、左右の固定顎を交互に開く。',
+   colors:['#adbc9b','#3b4d44','#ffc66d'], works:'rack',weapons:['歯条短射','顎固定','登攀歯輪撃']},
+  {id:'iron-cutter',name:'ボア・カッター',rank:'機体',mobility:'掘削腕・旋回履帯',
+   origin:'崩れた坑口を開ける低床掘削機。旋回腕を畳んで通過し、先端の刃を展開して岩を抉る。',
+   colors:['#cfa182','#583c40','#fff0b6'], works:'cutter',weapons:['刃先突き','支点旋回','掘削面破断']},
+  {id:'iron-castor',name:'カスト・バランサー',rank:'機体',mobility:'独立三輪・荷重移動',
+   origin:'鋳物を窯から運ぶ三輪台車。荷重を低い側へ逃がすため、中央の輪だけを前後に滑らせる。',
+   colors:['#a4b2cf','#38405c','#ffd28d'], works:'balance',weapons:['台車短射','偏荷重急旋回','鋳塊転動']},
+  {id:'iron-keelrail',name:'ケールレール',rank:'機体',mobility:'磁気軌条・浮上',
+   origin:'工場で溶湯を揺らさず運ぶ磁力台車。二段の磁気靴が交互に荷重を受け、軌条の継ぎ目を跳び越す。',
+   colors:['#9ac7ba','#39595b','#ffc9a7'], works:'maglev',weapons:['磁靴短射','軌条反転','両端加速波']},
+  {id:'iron-punch',name:'パンチ・プレス',rank:'機体',mobility:'二脚・垂直プレス',
+   origin:'外れた装甲板のかしめ直しを担当した携帯プレス。両脚で荷重を受け、落下する打撃頭を腕で案内する。',
+   colors:['#c7b399','#4f4442','#f7db87'], works:'press',weapons:['押し頭打ち','落下締め','全行程プレス']},
+  {id:'iron-riveter',name:'リベット・ハンド',rank:'機体',mobility:'歩行台・交互打頭',
+   origin:'製缶所で継ぎ目をかしめる台車。二本の打頭を交互に引き、片脚を踏ん張らせて反動を受ける。',
+   colors:['#c9ae96','#594447','#ffe191'],works:'rivet',weapons:['単頭打ち','反動踏込み','双頭連打']},
+  {id:'iron-slag',name:'スラグ・スキップ',rank:'機体',mobility:'双輪・傾転容器',
+   origin:'炉床を空ける鉱滓運搬機。双輪の間で容器を傾け、進行方向と反対側へ荷を落とす。',
+   colors:['#bdbe9b','#474f46','#ffb977'],works:'slag',weapons:['容器端射','逆傾転退避','鉱滓一斉投下']},
+  {id:'iron-tension',name:'テンション・レール',rank:'機体',mobility:'片側履帯・張力アーム',
+   origin:'搬送ベルトを張り直す片履帯機。側面の支柱を固定し、二段の張力アームを引いて間隔を調整する。',
+   colors:['#a9c5cf','#3f525f','#f4d598'],works:'tension',weapons:['張力針','引戻し腕','二段締切り']},
+];
+
+function serviceIronBlock(unit,x,y,w,h,angle=0) {
+  const [edge,frame,mark]=unit.colors;
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.rotate(angle);
+  plate([[-w/2,-h/2+3],[-w/2+6,-h/2],[w/2,-h/2],[w/2,h/2-3],[w/2-6,h/2],[-w/2,h/2]],frame,edge);
+  ctx.fillStyle=mark;
+  ctx.fillRect(-w/2+6,-1.5,Math.min(w*.32,19),3);
+  ctx.restore();
+}
+
+function serviceIronCog(unit,x,y,r,turn) {
+  const [edge,frame,mark]=unit.colors;
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.rotate(turn);
+  const teeth=Array.from({length:32},(_,i)=>{
+    const a=i*tau/32, d=i%4<2?r:r*.82;
+    return [Math.cos(a)*d,Math.sin(a)*d];
+  });
+  plate(teeth,frame,edge);
+  ctx.fillStyle=mark;
+  ctx.fillRect(-r*.5,-2,r,4);
+  ctx.restore();
+}
+
+function ironRack(unit,mode,t,p,c,battle=false) {
+  const phase=t*(mode===1?5:2), sway=Math.sin(phase);
+  ctx.translate(mode===1 ? (battle?0:31*Math.sin(t*2)):0,sway*(mode===1?34:6));
+  serviceIronBlock(unit,-28,0,15,118);
+  for(let i=-4;i<=4;i++)serviceIronBlock(unit,-18,i*12,9,7);
+  serviceIronCog(unit,0,sway*12,21,phase);
+  for(const side of [-1,1]) {
+    const close=mode===3?c*9:0;
+    ironPiston(6,side*20,25,-side*(6+close),unit);
+    serviceIronBlock(unit,38,side*(19-close),16,12,side*.2);
+  }
+  if(mode===2&&p>.37)ironFlash(45+p*148,0,16,4,unit);
+  if(mode===3)serviceIronBlock(unit,73,0,13,25+c*50);
+  if(mode===4&&p>.36)for(let i=0;i<4;i++)serviceIronCog(unit,51+(p-.36)*177-i*19,i*9-15,9+i*3,phase*2);
+}
+
+function ironCutter(unit,mode,t,p,c,battle=false) {
+  const swing=Math.sin(t*(mode===1?4.2:2));
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*47):mode===3?c*53:0,swing*3);
+  ironTrack(0,24,99,t*(mode===1?48:9),unit);
+  serviceIronBlock(unit,-17,4,75,24);
+  const joint=ironPiston(-4,1,31+c*21,-22+swing*(mode===3?17:7),unit);
+  const tip=ironPiston(...joint,31+c*23,17,unit);
+  serviceIronCog(unit,...tip,17+c*4,t*(mode>=2?12:3.6));
+  if(mode===2&&p>.37)ironFlash(tip[0]+21,tip[1],24+c*34,5,unit);
+  if(mode===3)serviceIronBlock(unit,-23,37,50,8,c*.31);
+  if(mode===4&&p>.37)for(let i=0;i<4;i++)ironFlash(tip[0]+19+i*11,tip[1]+i*9,13+c*24,4,unit);
+}
+
+function ironBalance(unit,mode,t,p,c,battle=false) {
+  const tilt=Math.sin(t*(mode===1?4:1.9));
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*43):mode===3?c*46:0,tilt*3);
+  ctx.rotate(tilt*.12+(mode===3?c*.39:0));
+  for(const [i,x] of [-42,0,38].entries()) {
+    const shift=i===1?tilt*19+c*8:0;
+    serviceIronCog(unit,x+shift,25,11+i*2,t*(mode===1?6:2));
+    ironPiston(x,6,shift,17,unit);
+  }
+  serviceIronBlock(unit,0,3,100,16);
+  serviceIronBlock(unit,-11,-12,52,20);
+  if(mode===2&&p>.37)ironFlash(54+p*144,-3,19,4,unit);
+  if(mode===3)ironFlash(-63-c*18,23,17,3,unit);
+  if(mode===4&&p>.39)serviceIronBlock(unit,61+(p-.39)*195,25,30,24,t*2.7);
+}
+
+function ironMaglev(unit,mode,t,p,c,battle=false) {
+  const hover=Math.sin(t*(mode===1?5:2.3));
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*63):mode===3?-c*65:0,hover*9);
+  serviceIronBlock(unit,0,-8,116,29);
+  serviceIronBlock(unit,-15,-29,45,11);
+  for(const side of [-1,1]) {
+    const x=side*35+hover*5;
+    ironPiston(x,1,side*c*9,24,unit);
+    serviceIronBlock(unit,x+side*c*9,25,39,10,side*hover*.12);
+    if(mode===3)ironFlash(x-36-c*25,31,12,4,unit);
+  }
+  if(mode===2&&p>.36)ironFlash(64+p*141,25,19,5,unit);
+  if(mode===4&&p>.38)for(const side of [-1,1])ironFlash(75+(p-.38)*144,side*(12+c*16),26+c*21,6,unit);
+}
+
+function ironPress(unit,mode,t,p,c,battle=false) {
+  const stride=Math.sin(t*(mode===1?5.5:2));
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*35):0,stride*3);
+  for(const side of [-1,1]) {
+    const x=side*36+side*stride*(mode===1?13:4);
+    ironPiston(side*25,10,x-side*25,36,unit);
+    serviceIronBlock(unit,x,49,29,11);
+  }
+  serviceIronBlock(unit,-15,0,72,29);
+  serviceIronBlock(unit,17,-33,54,16);
+  const headY=-21+c*(mode===4?62:mode===3?45:26);
+  ironPiston(40,-31,0,headY+31,unit);
+  serviceIronBlock(unit,40,headY,24+(mode===4?14*c:0),16);
+  if(mode===2&&p>.39)ironFlash(57+p*98,headY,20,5,unit);
+  if(mode===3)serviceIronBlock(unit,65,26+c*12,25,10);
+  if(mode===4&&p>.4)for(let i=0;i<4;i++)ironFlash(54+(p-.4)*169-i*13,46-i*8,22,5,unit);
+}
+
+function ironRiveter(unit,mode,t,p,c,battle=false) {
+  const walk=Math.sin(t*(mode===1?5.9:2));
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*43):mode===3?c*52:0,walk*3);
+  serviceIronBlock(unit,-21,0,72,31);
+  for(const side of [-1,1]) {
+    const x=side*31+side*walk*(mode===1?12:4);
+    ironPiston(side*19,12,x-side*19,32,unit);
+    serviceIronBlock(unit,x,45,24,8);
+    const stroke=mode===4?c*(18+8*Math.sin(p*29+side)):side>0?c*17:0;
+    const tip=ironPiston(14,side*18,39+stroke,side*3,unit);
+    serviceIronBlock(unit,...tip,12,17);
+    if(mode===4&&p>.36)ironFlash(tip[0]+(p-.36)*120,tip[1],20,5,unit);
+  }
+  if(mode===2&&p>.38)ironFlash(66+p*128,19,16,4,unit);
+  if(mode===3)ironFlash(-46-c*25,42,17,4,unit);
+}
+
+function ironSlag(unit,mode,t,p,c,battle=false) {
+  const tilt=Math.sin(t*(mode===1?4.7:2.1));
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*48):mode===3?-c*46:0,tilt*4);
+  for(const x of [-42,37])serviceIronCog(unit,x,29,14,t*(mode===1?5.6:1.6));
+  serviceIronBlock(unit,-4,11,109,16);
+  ctx.save();
+  ctx.translate(-1,-12);
+  ctx.rotate(tilt*.12+c*(mode===4?.7:mode===3?-.51:.2));
+  plate([[-39,-14],[39,-14],[33,13],[-25,16]],unit.colors[1],unit.colors[0]);
+  serviceIronBlock(unit,0,-12,52,6);
+  ctx.restore();
+  if(mode===2&&p>.38)ironFlash(49+p*145,-13,17,4,unit);
+  if(mode===3)ironFlash(-64-c*28,18,20,4,unit);
+  if(mode===4&&p>.34)for(let i=0;i<4;i++){
+    const travel=p-.34;
+    serviceIronBlock(unit,51+travel*(111+i*23),-23+i*11+travel*travel*72,13+i,10,p*4+i);
+  }
+}
+
+function ironTension(unit,mode,t,p,c,battle=false) {
+  const sway=Math.sin(t*(mode===1?5:2));
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*43):0,sway*4);
+  ironTrack(-17,26,84,t*(mode===1?44:6),unit);
+  serviceIronBlock(unit,-17,4,74,24);
+  ironPiston(-25,11,-18,27+c*9,unit);
+  const elbow=ironPiston(6,0,31+c*18,-27+sway*7,unit);
+  const end=ironPiston(...elbow,29+c*21,19,unit);
+  serviceIronCog(unit,...end,11,t*(mode>=2?5:2.1));
+  if(mode===2&&p>.37)ironFlash(end[0]+(p-.37)*156,end[1],18,4,unit);
+  if(mode===3)ironPiston(...end,106-c*52,30-end[1],unit);
+  if(mode===4&&p>.35)for(const y of [-13,13])ironFlash(end[0]+(p-.35)*120,end[1]+y,25,6,unit);
+}
+
+function drawIronService(unit,mode,t) {
+  ctx.save();
+  ctx.translate(233,154);
+  ctx.scale(1.55,1.55);
+  const p=t%2.3/2.3, c=mode>=2?Math.sin(p*Math.PI)**2:0;
+  const render={rack:ironRack,cutter:ironCutter,balance:ironBalance,maglev:ironMaglev,press:ironPress,rivet:ironRiveter,slag:ironSlag,tension:ironTension};
+  render[unit.works](unit,mode,t,p,c);
+  ctx.restore();
+}
+
+'use strict';
+
+const ironCommand=[
+  {id:'iron-truss',name:'トラス・ジャック',rank:'中ボス',mobility:'伸縮ブーム・支持脚',
+   origin:'架橋用の鋼桁を谷の向こうへ送る機体。左右の支持脚で荷重を受け、ブームを三段伸ばして荷を置く。',
+   colors:['#d0c49f','#565144','#f4ac62'], mill:'truss',weapons:['ブーム短射','鋼桁引き戻し','三段押出し']},
+  {id:'iron-shear',name:'シアー・ツイン',rank:'中ボス',mobility:'双腕・分割履帯',
+   origin:'工場の廃車台を一端ずつ切断する解体機。二本の腕が上下から入り、履帯を別方向に回して切断面に沿う。',
+   colors:['#cbb5bc','#55414e','#f5d288'], mill:'shear',weapons:['上刃振り下ろし','双刃はさみ','逆刃解体']},
+  {id:'iron-bogie',name:'ボギー・ハンマー',rank:'中ボス',mobility:'六輪・旋回打撃',
+   origin:'鋳造所の鍛造槌を載せた台車。三組の車輪が別々に傾き、反動を受ける前に先頭の輪を地面へ沈める。',
+   colors:['#9fbbb8','#3d5555','#fcd9ac'], mill:'hammer',weapons:['槌面払い','前輪沈み込み','反動三連打']},
+  {id:'iron-converter',name:'コンバーター・マスト',rank:'大ボス',mobility:'固定脚・傾動炉',
+   origin:'溶鋼を鋳型へ送る傾動炉を転用した移動要塞。四脚を固定してから炉の荷重を軸受に移し、大きな開口を前へ倒す。',
+   colors:['#aab4d4','#3e4561','#ff8871'], mill:'converter',weapons:['炉口順射','四脚固定防壁','傾動炉・全量放出']},
+  {id:'iron-gantry',name:'ガントリー・シフト',rank:'中ボス',mobility:'門型台車・横行吊り腕',
+   origin:'鋳型の上をまたぐ門型クレーン。左右の台車を別々に送り、中央の吊り腕を横へ移して荷の揺れを抑える。',
+   colors:['#bfc8b2','#4b594f','#ffd283'],mill:'gantry',weapons:['吊り腕短射','横行吊り戻し','門桁・落とし打ち']},
+  {id:'iron-rollingmill',name:'ローリングミル・フォート',rank:'大ボス',mobility:'三連圧延台・荷重送り',
+   origin:'板材を延ばす三連の圧延設備。前台を留めて中台を詰め、後台を引き寄せて移動する。',
+   colors:['#9db9cb','#424d65','#ffc48e'],mill:'rollingmill',weapons:['圧延口順射','逆転巻き込み','三連圧延・押出し波']},
+  {id:'iron-indexer',name:'ファーネス・インデクサー',rank:'中ボス',mobility:'旋回整備台・二列独立履帯',
+   origin:'炉の部品を交換する整備台。左右の履帯で位置を合わせ、回転台に載せた工具を選んで前に出す。',
+   colors:['#c0b39e','#564a43','#ffdc99'],mill:'indexer',weapons:['工具口短射','回転台踏込み','三工具順打ち']},
+  {id:'iron-straddle',name:'ストラドル・キャリア',rank:'大ボス',mobility:'四輪式門脚・昇降桁',
+   origin:'重量物をまたいで持ち上げる搬送設備。四隅の車輪を個別に向け、昇降桁だけを下げて荷の高さに合わせる。',
+   colors:['#a8bdc8','#415060','#ffc280'],mill:'straddle',weapons:['門脚順射','昇降桁防壁','重量桁・四点落とし']},
+];
+
+function commandTruss(unit,mode,t,p,c,battle=false) {
+  const stride=Math.sin(t*(mode===1?4.7:1.8));
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*42):0,stride*3);
+  ironTrack(-12,27,107,t*(mode===1?58:9),unit);
+  serviceIronBlock(unit,-19,6,82,26);
+  for(const side of [-1,1]){
+    const x=side*(38+c*14);
+    ironPiston(side*26,5,x-side*26,38,unit);
+    serviceIronBlock(unit,x,45,26,8);
+  }
+  const lift=mode===3?-c*16:stride*5;
+  let tip=[-10,-10];
+  for(let i=0;i<3;i++){
+    const extension=25+(mode>=2?c*(mode===4?15:6):0);
+    tip=ironPiston(...tip,extension,-8+lift*.36,unit);
+  }
+  if(mode===2&&p>.37)ironFlash(tip[0]+(p-.37)*134,tip[1],19,4,unit);
+  if(mode===3){
+    const x=148-c*52;
+    ironPiston(...tip,x-tip[0],25-tip[1],unit);
+    serviceIronBlock(unit,x,28,21,14);
+  }
+  if(mode===4&&p>.36)for(let i=0;i<3;i++)ironFlash(tip[0]+(p-.36)*113-i*13,tip[1]+i*8,18+i*6,5,unit);
+}
+
+function commandShear(unit,mode,t,p,c,battle=false) {
+  const sway=Math.sin(t*(mode===1?4.4:2));
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*45):0,sway*3);
+  ironTrack(-29,27,58,t*(mode===1?47:6),unit);
+  ironTrack(31,28,57,t*(mode===1?32:4),unit);
+  serviceIronBlock(unit,-13,7,82,28);
+  for(const side of [-1,1]) {
+    const close=mode===2?(side<0?c*28:0):mode>=3?c*(mode===4?37:24):0;
+    const joint=ironPiston(6,side*14,30+c*13,side*(38-close),unit);
+    const tip=ironPiston(...joint,34+c*20,side*(-16-close*.33),unit);
+    serviceIronBlock(unit,...tip,34,9,side*(-.46+c*.19));
+    if(mode===4&&p>.38)ironFlash(tip[0]+16+(p-.38)*112,tip[1],23,7,unit);
+  }
+  if(mode===3)serviceIronBlock(unit,118-c*22,10,18,18,c*.3);
+  if(mode===2&&p>.41)ironFlash(96+(p-.41)*132,13,16,5,unit);
+}
+
+function commandBogie(unit,mode,t,p,c,battle=false) {
+  const step=Math.sin(t*(mode===1?6:2.2));
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*54):mode===3?c*44:0,step*4);
+  serviceIronBlock(unit,0,9,112,24,step*.08);
+  for(const [i,x] of [-36,0,36].entries()) {
+    const load=(mode===3&&i===2?c*13:0)+step*(i-1)*5;
+    ironPiston(x,12,5*step,22+load,unit);
+    serviceIronCog(unit,x+5*step,34+load,12,t*(mode===1?6:1.8));
+    ctx.globalAlpha=.58;
+    serviceIronCog(unit,x-8+5*step,30+load,10,t*(mode===1?6:1.8));
+    ctx.globalAlpha=1;
+  }
+  const joint=ironPiston(-9,-3,32,-28+c*(mode===4?37:25),unit);
+  const tip=ironPiston(...joint,44+c*19,18+c*(mode===4?19:5),unit);
+  serviceIronBlock(unit,...tip,39,16,-.39+c*.65);
+  if(mode===2&&p>.37)ironFlash(tip[0]+19+p*94,tip[1],23,5,unit);
+  if(mode===3)ironFlash(50+27*c,48,15,3,unit);
+  if(mode===4&&p>.37)for(let i=0;i<3;i++)ironFlash(91+(p-.37)*139-i*19,35+i*11,26,6,unit);
+}
+
+function commandConverter(unit,mode,t,p,c,battle=false) {
+  const stride=Math.sin(t*(mode===1?4.7:1.6));
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*34):0,stride*3);
+  for(const [i,x] of [-54,-19,18,53].entries()){
+    const drive=stride*(i%2?1:-1);
+    const y=47+(mode>=3?c*11:mode===1?-Math.max(0,drive)*16:0);
+    const knee=ironPiston(x*.69,5,x*.31+drive*12,23,unit);
+    ironPiston(...knee,drive*13,y-knee[1],unit);
+    serviceIronBlock(unit,knee[0]+drive*13,y,28+c*6,9);
+  }
+  serviceIronBlock(unit,-15,1,97,21);
+  ctx.save();
+  ctx.translate(6,-19);
+  ctx.rotate((mode===4?c*.81:mode===3?-c*.25:0)+stride*.09);
+  serviceIronBlock(unit,-9,-13,87,29);
+  serviceIronCog(unit,-18,-2,19,-stride*.23-c);
+  serviceIronBlock(unit,27,-13,38,16);
+  if(mode===4&&p>.38)ironFlash(41,-13,92+(p-.38)*120,10+c*11,unit);
+  ctx.restore();
+  if(mode===2&&p>.38)for(let i=0;i<3;i++)ironFlash(61+p*143-i*17,-12+i*13,15,4,unit);
+  if(mode===3)for(const y of [-26,9,39])serviceIronBlock(unit,74+c*16,y,10,30,c*.17);
+}
+
+function commandGantry(unit,mode,t,p,c,battle=false) {
+  const traverse=Math.sin(t*(mode===1?4.8:2.1));
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*39):0,traverse*3);
+  for(const side of [-1,1]){
+    const foot=side*46+side*traverse*(mode===1?12:4);
+    ironTrack(foot,38,40,t*(mode===1?49:7)+side,unit);
+    ironPiston(foot,25,-side*9,-57,unit);
+  }
+  serviceIronBlock(unit,0,-32,110,13);
+  const x=traverse*19+c*29, y=mode===4?c*55-19:5-c*14;
+  ironPiston(x,-31,0,y+31,unit);
+  serviceIronBlock(unit,x,y,25,18,.1*traverse);
+  if(mode===2&&p>.37)ironFlash(x+24+p*136,y,19,4,unit);
+  if(mode===3)ironPiston(x,y,155-c*56-x,24-y,unit);
+  if(mode===4&&p>.36)for(let i=0;i<3;i++)ironFlash(65+(p-.36)*154-i*12,31+i*9,24,6,unit);
+}
+
+function commandRollingMill(unit,mode,t,p,c,battle=false) {
+  const feed=t*(mode===1?5:2);
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*34):0,Math.sin(feed)*4);
+  for(let i=0;i<3;i++){
+    const offset=Math.sin(feed-i*1.62)*(mode===1?15:5);
+    const x=(i-1)*(49+c*12)+offset, y=Math.sin(feed-i)*4;
+    ironTrack(x,y+28,44,t*(mode===1?47:7)+i,unit);
+    serviceIronBlock(unit,x,y+10,47,19);
+    serviceIronCog(unit,x-6,y-12,14,t*(mode===3?-5:2));
+    serviceIronCog(unit,x+11,y+3+c*9,10,-t*(mode===3?-5:2));
+    if(i<2)ironPiston(x+18,y+11,19+c*9,3,unit);
+    if(mode===2&&p>.36+i*.07)ironFlash(64+p*138-i*12,y-13+i*15,18,4,unit);
+    if(mode===4&&p>.35)ironFlash(70+(p-.35)*162-i*14,-12+i*18,26+c*14,6,unit);
+  }
+  if(mode===3)ironPiston(65,12,95-c*57,11,unit);
+}
+
+function commandIndexer(unit,mode,t,p,c,battle=false) {
+  const swing=Math.sin(t*(mode===1?4.8:2));
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*46):mode===3?c*51:0,swing*4);
+  ironTrack(-30,29,51,t*(mode===1?46:7),unit);
+  ironTrack(29,29,49,t*(mode===1?35:6),unit);
+  serviceIronBlock(unit,-7,8,103,24);
+  const turn=t*(mode===1?4:2.3)+c*.67;
+  serviceIronCog(unit,-4,-14,24,turn);
+  for(let i=0;i<3;i++){
+    const a=turn+i*tau/3;
+    const tip=ironPiston(-4,-14,Math.cos(a)*(39+c*16),Math.sin(a)*(24+c*8),unit);
+    if(mode===4&&p>.35+i*.065)ironFlash(66+p*140-i*13,tip[1],23,6,unit);
+  }
+  if(mode===2&&p>.37)ironFlash(58+p*133,-14,16,4,unit);
+  if(mode===3)ironFlash(-48-c*24,31,19,4,unit);
+}
+
+function commandStraddle(unit,mode,t,p,c,battle=false) {
+  const pace=t*(mode===1?5.1:1.9);
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*35):0,Math.sin(pace)*4);
+  for(const [i,x] of [-53,-27,26,53].entries()){
+    const turn=Math.sin(pace+i*Math.PI*.5);
+    const y=37+turn*(mode===1?9:4);
+    const foot=x+turn*(mode===1?11:4);
+    ironPiston(x*.77,-25,foot-x*.77,y+25,unit);
+    serviceIronCog(unit,foot,y,13,t*(mode===1?6:2)+i);
+    if(mode===2&&p>.35+i*.065)ironFlash(63+p*128-i*11,y-4,16,4,unit);
+    if(mode===4&&p>.35+i*.05)ironFlash(68+(p-.35)*156-i*15,y,25,6,unit);
+  }
+  serviceIronBlock(unit,0,-32,116,17);
+  const barY=-20+c*(mode===4?60:mode===3?24:7);
+  for(const x of [-30,30])ironPiston(x,-27,0,barY+27,unit);
+  serviceIronBlock(unit,0,barY,81+c*12,14,mode===3?c*.4:0);
+  if(mode===3)serviceIronBlock(unit,60,5,12,33+c*40);
+}
+
+function drawIronCommand(unit,mode,t) {
+  ctx.save();
+  ctx.translate(233,152);
+  ctx.scale(1.55,1.55);
+  const p=t%2.3/2.3, c=mode>=2?Math.sin(p*Math.PI)**2:0;
+  const render={truss:commandTruss,shear:commandShear,hammer:commandBogie,converter:commandConverter,gantry:commandGantry,rollingmill:commandRollingMill,indexer:commandIndexer,straddle:commandStraddle};
+  render[unit.mill](unit,mode,t,p,c);
+  ctx.restore();
+}
+
+'use strict';
+
+const ironForge=[
+  {id:'iron-crank',name:'クランク・マーチ',rank:'機体',mobility:'偏心クランク・交互脚',
+   origin:'鍛造所の搬送路を歩いた脚車。偏心軸で前後の脚を交互に持ち上げる。',
+   colors:['#bdcd9e','#515747','#ffbe6d'],forge:'crank',weapons:['軸端短射', '偏心踏み込み', '全軸圧砕']},
+  {id:'iron-ratchetjaw',name:'ラチェット・ジョー',rank:'機体',mobility:'逆止顎・履帯前進',
+   origin:'大型鋼塊を一方向へ送る回収機。下顎で押さえ、上顎で端を切りそろえる。',
+   colors:['#e6b29a','#5b4143','#e6ea9d'],forge:'ratchetjaw',weapons:['顎端短射', '逆止締め', '鋼塊切断']},
+  {id:'iron-hopper',name:'ホッパー・パック',rank:'機体',mobility:'ばね脚・跳躍',
+   origin:'廃材の山を越える試掘機。折畳み脚に荷重を蓄え、離すと短く跳ぶ。',
+   colors:['#adc7d8','#3f4d5d','#ffd193'],forge:'hopper',weapons:['脚端短射', 'ばね跳び', '跳躍踏圧']},
+  {id:'iron-ladle',name:'ラドル・ティッパー',rank:'中ボス',mobility:'熱槽・二段傾転',
+   origin:'鋳型へ溶湯を送る傾転台。外枠を固定してから内槽だけを傾ける。',
+   colors:['#d79a78','#674558','#ffd691'],forge:'ladle',weapons:['槽縁短射', '熱槽流し', '全槽放流']},
+  {id:'iron-rollercouple',name:'ローラー・カプラー',rank:'中ボス',mobility:'双胴・関節転走',
+   origin:'坑道で圧延機を移送する双胴車。前後の車体角をずらして狭い分岐へ入る。',
+   colors:['#a9cbd0','#455863','#f0bc76'],forge:'rollercouple',weapons:['連結端射', '双胴横転撃', '二胴圧進']},
+  {id:'iron-screwjack',name:'スクリュー・ジャック',rank:'中ボス',mobility:'四点支柱・ねじ昇降',
+   origin:'沈下した鋳床を持ち上げる支持機。ねじ脚の進みを変えて台を傾ける。',
+   colors:['#d4c1a0','#51495a','#ffae7b'],forge:'screwjack',weapons:['ねじ端射', '片側持上げ', '四点締め落とし']},
+  {id:'iron-sinter',name:'シンター・コフナー',rank:'中ボス',mobility:'多孔装甲・吸気弁',
+   origin:'粉末鉱石を焼結する移動炉。吸気板の開度を変えながら圧力を逃がす。',
+   colors:['#cbb19f','#524451','#b8e5df'],forge:'sinter',weapons:['弁口走査', '吸気逆回し', '熱床一斉排気']},
+  {id:'iron-shunt',name:'シャント・クレーン',rank:'中ボス',mobility:'二軸吊り腕・旋回台',
+   origin:'分岐線で貨車の積荷を移す旋回機。左右の腕を反対に振って吊荷の揺れを打ち消す。',
+   colors:['#a8c3a0','#43514b','#ffcb92'],forge:'shunt',weapons:['吊り端射', '交代巻上げ', '二軸振り抜き']},
+  {id:'iron-scissor',name:'シザー・トレスル',rank:'中ボス',mobility:'交差桁・伸縮歩行',
+   origin:'架設中の橋を支える昇降台。交差桁を伸ばし、押さえ爪から次の梁へ移る。',
+   colors:['#bab0d8','#4a495e','#f7cd9d'],forge:'scissor',weapons:['梯端射', '交差桁押切り', '全伸展剪断']},
+  {id:'iron-forgepress',name:'カテドラル・プレス',rank:'中ボス',mobility:'門型脚・双頭加圧',
+   origin:'大型炉の隔壁を成形した門型機。二つの打頭を交互に落として車体の傾きを抑える。',
+   colors:['#e0bb82','#655043','#bce3dc'],forge:'forgepress',weapons:['打頭端射', '片打頭突進', '二段成形圧']},
+  {id:'iron-blastkeep',name:'ブラスト・キープ',rank:'大ボス',mobility:'多層開閉装甲・伸縮炉砲',
+   origin:'廃鉱区の炉心を搬送した装甲塔。炉砲を伸ばす際はヒンジ装甲を一枚ずつ開き、両側の脚で反動を受ける。',
+   colors:['#a9bad6','#3b4255','#ff966f'],forge:'blastkeep',weapons:['炉口順射', '装甲開放', '炉心装填・鋳流砲']},
+];
+
+const ironForgeShapes={
+  crank(unit,gait,stroke){
+    serviceIronBlock(unit,0,-13,64,22);
+    for(const side of [-1,1]){
+      const x=side*25;
+      const knee=ironPiston(x,-4,gait*side*15,20,unit);
+      ironPiston(...knee,gait*side*8,20-stroke*10,unit);
+      serviceIronCog(unit,x,-7,10,gait*side);
+    }
+    return [36+stroke*21,-12];
+  },
+  ratchetjaw(unit,gait,stroke){
+    ironTrack(-11,25,68,gait,unit);
+    serviceIronBlock(unit,-12,0,49,24);
+    for(const side of [-1,1]){
+      const arm=ironPiston(2,side*9,43+stroke*24,side*(19-stroke*15),unit);
+      serviceIronBlock(unit,...arm,22,9,side*(.37-stroke*.41));
+    }
+    return [56+stroke*24,0];
+  },
+  hopper(unit,gait,stroke){
+    const lift=Math.max(0,gait)*21+stroke*14;
+    serviceIronBlock(unit,0,-15-lift,52,20,.17*gait);
+    for(const side of [-1,1]){
+      const knee=ironPiston(side*18,-8-lift,side*(14+gait*6),28,unit);
+      ironPiston(...knee,-side*9,22,unit);
+    }
+    return [34,14-lift];
+  },
+  ladle(unit,gait,stroke){
+    ironTrack(0,29,73,gait,unit);
+    serviceIronBlock(unit,0,14,48,16);
+    ctx.save();
+    ctx.translate(1,6);
+    ctx.rotate(.12*gait+stroke*.84);
+    plate([[-40,-32],[39,-32],[23,-4],[-25,-4]],unit.colors[1],unit.colors[0]);
+    serviceIronBlock(unit,-2,-30,77,8);
+    ctx.restore();
+    return [38,-19+stroke*35];
+  },
+  rollercouple(unit,gait,stroke){
+    ironPiston(-28,0,57,0,unit);
+    for(const side of [-1,1]){
+      ctx.save();
+      ctx.translate(side*(36+stroke*18),side*gait*9);
+      ctx.rotate(side*(gait*.26+stroke*.31));
+      serviceIronBlock(unit,0,-9,51,30);
+      serviceIronCog(unit,10,20,16,gait+stroke);
+      ctx.restore();
+    }
+    return [59+stroke*19,6];
+  },
+  screwjack(unit,gait,stroke){
+    for(const x of [-44,-15,15,44]){
+      const travel=Math.sin(gait+x*.08)*6;
+      const y=25+travel+stroke*17;
+      ironPiston(x,-9,0,y,unit);
+      serviceIronCog(unit,x,17+travel,7,gait+stroke);
+    }
+    serviceIronBlock(unit,0,-13-stroke*13,91,17,gait*.12);
+    return [52,-18-stroke*17];
+  },
+  sinter(unit,gait,stroke){
+    ironTrack(-8,26,76,gait,unit);
+    serviceIronBlock(unit,-5,-5,79,41);
+    for(let i=0;i<5;i++){
+      const x=i*14-33;
+      const open=.28+Math.sin(gait+i)*.2+stroke*.72;
+      serviceIronBlock(unit,x,-15,9,26,open);
+    }
+    return [45,-7-stroke*11];
+  },
+  shunt(unit,gait,stroke){
+    serviceIronCog(unit,-10,18,21,gait);
+    for(const side of [-1,1]){
+      const bend=side*gait*23-stroke*19;
+      const beam=ironPiston(-13,9,side*34,-31+bend,unit);
+      const tip=ironPiston(...beam,23+stroke*19,14-bend*.3,unit);
+      serviceIronBlock(unit,...tip,12,20,side*gait*.2);
+    }
+    return [61+stroke*17,-8];
+  },
+  scissor(unit,gait,stroke){
+    const height=36+gait*11+stroke*21;
+    for(const side of [-1,1]){
+      ironPiston(side*34,33,-side*62,-height,unit);
+      serviceIronBlock(unit,side*36,36,19,10);
+    }
+    serviceIronBlock(unit,0,25-height,72,13);
+    return [44,25-height];
+  },
+  forgepress(unit,gait,stroke){
+    serviceIronBlock(unit,-2,-34,97,15);
+    for(const side of [-1,1]){
+      ironPiston(side*44,-25,gait*side*8,63,unit);
+      const tip=ironPiston(side*16,-28,side*3,40+side*gait*9+stroke*19,unit);
+      serviceIronBlock(unit,...tip,19,12);
+    }
+    return [39,18+stroke*13];
+  },
+  blastkeep(unit,gait,stroke){
+    ironTrack(-15,31,101,gait,unit);
+    serviceIronBlock(unit,-17,-2,87,60);
+    for(let i=0;i<4;i++){
+      const x=i*20-44;
+      const open=Math.max(0,stroke-i*.13);
+      serviceIronBlock(unit,x,-23-open*20,21,31,-open*1.22+gait*.06);
+    }
+    return ironPiston(5,-6,32+stroke*49,-5,unit);
+  },
+};
+
+function ironForgePose(unit,mode,t,p,stroke,battle=false) {
+  const gait=Math.sin(t*(mode===1?5.6:1.7));
+  ctx.save();
+  if(!battle&&mode===1)ctx.translate(Math.sin(t*2)*47,0);
+  const [x,y]=ironForgeShapes[unit.forge](unit,gait,stroke);
+  if(mode===2&&p>.37)ironFlash(x+(p-.37)*133,y,16,4,unit);
+  if(mode===3&&p>.28)ironFlash(x+stroke*17,y+10,14+stroke*17,5,unit);
+  if(mode===4&&p>.35)for(let i=0;i<3;i++)ironFlash(x+(p-.35)*114-i*9,y+(i-1)*8,22+stroke*16,5,unit);
+  ctx.restore();
+}
+
+function drawIronForge(unit,mode,t) {
+  const p=t%2.3/2.3;
+  ctx.save();
+  ctx.translate(233,154);
+  ctx.scale(1.55,1.55);
+  ironForgePose(unit,mode,t,p,mode>=2?Math.sin(p*Math.PI)**2:0);
+  ctx.restore();
+}
+
+'use strict';
+
+const crystal = [
+  {
+    id: 'crystal-palimpsest', name: 'パリンプセスト', rank: '機体', mobility: '結晶脚・交互歩行',
+    origin: '鉱床のひび割れを封じて巡回する保線機。脚先の結晶を伸ばして固定し、割れ目をまたいで次の足場へ移る。',
+    colors: ['#80e5d9', '#295d6a', '#f0ffcc'], form: 'walker',
+    weapons: ['稜線片射', '断面杭', '連晶踏破'],
+  },
+  {
+    id: 'crystal-moirage', name: 'モアラージュ', rank: '中ボス', mobility: '分離式浮遊',
+    origin: '結晶都市の観測器が姿勢制御を分担する群機へ発展。核と三枚の反射板が離れて移動し、別々の断面から標的を照らす。',
+    colors: ['#d4acff', '#54466c', '#f8dfff'], form: 'mirrors',
+    weapons: ['屈折射', '観測面転置', '三面多重像'],
+  },
+  {
+    id: 'crystal-stratum', name: 'ストラタム', rank: '大ボス', mobility: '層状組替・支柱式',
+    origin: '地層の荷重を分散する旧結晶都市の基礎。自重を支柱へ預け、装甲層が水平に滑って別の砲口を露出する。',
+    colors: ['#e6b968', '#775840', '#fff0b2'], form: 'strata',
+    weapons: ['層間弾', '褶曲閉鎖', '基盤露出・柱列崩落'],
+  },
+];
+
+function crystalShard(x, y, length, width, angle, unit) {
+  const [edge, mineral, glare] = unit.colors;
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.rotate(angle);
+  plate([[length,0],[length*.26,-width],[-length*.55,-width*.62],[-length*.67,width*.46],[0,width]],mineral,edge);
+  plate([[length,0],[length*.26,-width],[-length*.45,0],[0,width*.26]],edge,glare);
+  ctx.restore();
+}
+
+let crystalEffects=true;
+function crystalRay(points, color, width=2) {
+  if(!crystalEffects&&points.some(([x])=>x>116))return;
+  ctx.beginPath();
+  points.forEach(([x,y],i)=>i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.stroke();
+}
+
+function crystalWalker(unit, mode, cycle, t, battle=false) {
+  const glare = unit.colors[2];
+  const step = t * (mode === 1 ? 5 : 1.4);
+  const brace = mode >= 2 ? Math.sin(cycle * Math.PI) : 0;
+  ctx.translate(mode === 1 ? (battle?0:Math.sin(t*2)*48) : 0, Math.sin(step)*3);
+  for (const [i, hip] of [-40,-13,14,41].entries()) {
+    const stride = Math.sin(step + i * Math.PI);
+    const x = hip + stride * 20 * (mode === 1 ? 1 : .23);
+    const plant = mode === 1 ? Math.max(0,stride)*15 : 0;
+    const y = 61 - plant + brace * 10;
+    const angle = Math.atan2(y-13,x-hip);
+    crystalShard(hip,13,Math.hypot(x-hip,y-13)*.81,7,angle,unit);
+    crystalShard(x,y,15 + brace*12,6,mode === 3 ? -.23 : .18,unit);
+  }
+  crystalShard(-12,0,56,22,-.08,unit);
+  crystalShard(31,-8,28,12,-.31,unit);
+  if (mode < 2 || cycle < .36) return;
+  const p = (cycle - .36) / .64;
+  if (mode === 2) {
+    crystalShard(68+p*162,-15-p*7,15,4,-.08,unit);
+  } else if (mode === 3) {
+    const rise = Math.sin(p*Math.PI);
+    crystalShard(103,63,5+rise*55,11,-1.5,unit);
+  } else {
+    for (let i=0;i<6;i++) {
+      const rise = Math.sin(Math.PI*Math.max(0,Math.min(1,p*2-i*.17)));
+      if (rise > 0) crystalShard(69+i*24,64,10+rise*37,6,-1.18,unit);
+    }
+    crystalRay([[13,69],[80,69],[100+p*120,61]],glare);
+  }
+}
+
+function crystalMirrors(unit, mode, cycle, t, battle=false) {
+  const moving = mode === 1;
+  const charge = mode >= 2 ? Math.sin(cycle*Math.PI) : 0;
+  const teleport = mode === 3 ? 64*Math.floor(cycle*3)/2 : 0;
+  ctx.translate(teleport + (moving ? (battle?0:45*Math.sin(t*2.6)) : 0), Math.sin(t*2)*11);
+  const nodes = [[-52,-37],[43,-46],[37,46]].map(([x,y],i) => {
+    const spread = 1 + charge*.4 + (moving ? Math.sin(t*3+i)*.29 : 0);
+    return [x*spread,y*spread];
+  });
+  crystalShard(0,0,27,22,-.4+t*.45,unit);
+  for (const [i,[x,y]] of nodes.entries()) crystalShard(x,y,25,10,t*.73+i+charge,unit);
+  if (!crystalEffects || mode < 2 || cycle < .32) return;
+  const p = (cycle - .32) / .68;
+  if (mode === 2) crystalRay([[0,0],nodes[1],[104+p*95,-9]],unit.colors[2]);
+  if (mode === 3) {
+    const alpha=ctx.globalAlpha;
+    ctx.globalAlpha*=.7*(1-p);
+    crystalRay([[-teleport,0],nodes[0],nodes[2],[-teleport,0]],unit.colors[0],4);
+    ctx.globalAlpha=alpha;
+  }
+  if (mode === 4) {
+    for (const [i,node] of nodes.entries()) {
+      crystalRay([[0,0],node,[154+p*75, (i-1)*15]],unit.colors[2],2.5);
+      crystalShard(154+p*75,(i-1)*15,12,5,t+i,unit);
+    }
+  }
+}
+
+function crystalStrata(unit, mode, cycle, t, battle=false) {
+  const step = t*3.3;
+  const charge = mode >= 2 ? Math.sin(cycle*Math.PI) : 0;
+  ctx.translate(mode === 1 ? (battle?0:30*Math.sin(t*2)) : 0, 3);
+  for (const [i,x] of [-49,-17,17,49].entries()) {
+    const y = mode === 1 ? 58 - Math.max(0,Math.sin(step+i*1.6))*18 : 62;
+    const s = mode === 1 ? 13*Math.cos(step+i*1.6) : 0;
+    crystalShard(x,22,36+s*.2,11,1.57+s*.025,unit);
+    crystalShard(x+s,y,16,7,.12,unit);
+  }
+  crystalShard(10,-1,50,21,-.03,unit);
+  for (const i of [-1,0,1]) {
+    const slide = mode === 1 ? Math.sin(step+i) * 12 : i * charge * (mode === 4 ? 41 : 19) + Math.sin(t * 1.8 + i) * 2.2;
+    crystalShard(-12+slide,i*19,61,10,i*-.12,unit);
+  }
+  if (mode < 2 || cycle < .33) return;
+  const p = (cycle - .33)/.67;
+  if (mode === 2) {
+    for (const i of [-1,0,1]) crystalShard(63+p*145-i*16,i*18,12,5,0,unit);
+  } else if (mode === 3) {
+    for (const side of [-1,1]) crystalShard(119+18*p,side*(62-48*p),32,11,-side*1.08,unit);
+  } else {
+    crystalRay([[24,0],[208,0]],unit.colors[2],3);
+    for (let i=0;i<5;i++) {
+      const height = Math.sin(Math.PI*Math.max(0,Math.min(1,p*2-i*.15)))*64;
+      if (height > 0) {
+        const length = 10 + height;
+        crystalShard(78+i*31,66-length*.67,length,10,-1.52,unit);
+      }
+    }
+  }
+}
+
+function drawCrystal(unit, mode, t) {
+  ctx.save();
+  ctx.translate(244,156);
+  ctx.scale(1.45,1.45);
+  const cycle = t % 2.3 / 2.3;
+  const render = { walker: crystalWalker, mirrors: crystalMirrors, strata: crystalStrata };
+  render[unit.form](unit,mode,cycle,t);
+  ctx.restore();
+}
+
+'use strict';
+
+const crystalService=[
+  {id:'crystal-cleaver',name:'カットライン',rank:'機体',mobility:'二脚・刃先伸縮',
+   origin:'結晶鉱床の継ぎ目を切り出す作業機。刃先の結晶を伸ばして岩肌に噛ませ、後脚を引き上げる。',
+   colors:['#aed5bd','#3b685d','#fcf4bb'], lattice:'blade',weapons:['刃先短射','断面跳び','脈理連断']},
+  {id:'crystal-rosette',name:'ロゼッタ',rank:'機体',mobility:'放射殻・転動',
+   origin:'崩れた晶洞を転がって通る探査機。外周の六枚の結晶が順に荷重を受け、途中で回転軸を変える。',
+   colors:['#d3abd4','#644669','#ffe3a3'], lattice:'rosette',weapons:['稜角弾','軸替え転撃','花晶放散']},
+  {id:'crystal-catenary',name:'カテナリー',rank:'機体',mobility:'浮遊節・分節追従',
+   origin:'反響を測る標柱の列が、地盤の崩落から自律避難するために動き出した。先頭の進路を後続が時間差でなぞる。',
+   colors:['#92b8cf','#365367','#dcffe9'], lattice:'train',weapons:['節先導弾','分節交差','連晶反響']},
+  {id:'crystal-louver',name:'ルーバー',rank:'機体',mobility:'横歩き・板晶旋回',
+   origin:'晶洞へ入る外光を制御する仕切り機。五枚の板晶をよろい戸のように倒し、片側の光だけを通す。',
+   colors:['#d3be8a','#61533c','#c8fada'], lattice:'shutters',weapons:['透過短射','遮光板','五面透過掃射']},
+  {id:'crystal-arch',name:'アークスパー',rank:'機体',mobility:'弓状張力・跳躍',
+   origin:'割れ目に向かい合う支点を打つ調査機。湾曲した結晶梁に力をため、しなりを戻して対岸へ着地する。',
+   colors:['#a4c4f2','#46516d','#ffdeb4'], lattice:'arch',weapons:['支点片射','梁反動跳び','両端解放']},
+  {id:'crystal-spindle',name:'スピンドル',rank:'機体',mobility:'自転浮遊・可動稜',
+   origin:'狭い縦穴の鉱物分布を測る浮遊機。中心軸と三段の稜を違う速度で回し、光を断続的に反射させる。',
+   colors:['#c2e6a8','#466452','#ffd1c7'], lattice:'spindle',weapons:['紡錘片射','逆相逃避','三段螺旋照射']},
+  {id:'crystal-keystone',name:'キーストーン',rank:'機体',mobility:'三脚・くさび固定',
+   origin:'結晶橋の接合部を直す三脚機。中央のくさびを入れて荷重を受け、外脚から順に次の支点へ移す。',
+   colors:['#d8b7a0','#68594f','#fff2be'],lattice:'keystone',weapons:['くさび片射','三点踏ん張り','橋脚順打ち']},
+  {id:'crystal-sill',name:'シル・グライダー',rank:'機体',mobility:'板晶二枚・横滑り',
+   origin:'晶洞の戸枠を運んだ浮遊機。上下の板晶を互い違いに滑らせ、狭い通路で姿勢を変える。',
+   colors:['#aac9e8','#3c5874','#f4d5a8'],lattice:'sill',weapons:['板縁双射','戸枠すり抜け','二面斜交射']},
+  {id:'crystal-gaugefork',name:'ゲージフォーク',rank:'機体',mobility:'測定叉・連節歩行',
+   origin:'橋桁の微振動を測る保線機。前方の二本の叉を開き、後方の脚を曲げながら異なる高さの桁を読む。',
+   colors:['#a9d6b5','#466052','#ffd2bb'],lattice:'gaugefork',weapons:['叉端打ち','二叉引き寄せ','測線多重反響']},
+];
+
+function serviceCrystalBlade(unit,mode,t,p,c,battle=false) {
+  const swing=Math.sin(t*(mode===1?6:2));
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*43):mode===3?c*62:0,swing*3-(mode===3?c*26:0));
+  for(const side of [-1,1]) {
+    const step=swing*side*(mode===1?16:5);
+    crystalShard(side*24,11,27+c*10,9,1.57+step*.036,unit);
+    crystalShard(side*24-step*.55,43-step*.18,17,6,-.13,unit);
+  }
+  crystalShard(-13,-4,45,19,-.22,unit);
+  crystalShard(21,-14,36+c*39,7,-.26-c*.09,unit);
+  if(crystalEffects&&mode===2&&p>.39)crystalShard(52+p*150,-17,18,4,-.08,unit);
+  if(mode===3)crystalRay([[24,38],[35+c*59,48]],unit.colors[2]);
+  if(crystalEffects&&mode===4&&p>.35)for(let i=0;i<4;i++)crystalShard(59+(p-.35)*185-i*17,-15+i*12,14,5,-.28,unit);
+}
+
+function serviceCrystalRosette(unit,mode,t,p,c,battle=false) {
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*55):mode===3?c*67:0,Math.sin(t*2.2)*4);
+  ctx.save();
+  ctx.rotate(t*(mode===1?4:mode===3?-5:1.14));
+  crystalShard(0,0,26,25,.12,unit);
+  for(let i=0;i<6;i++){
+    const angle=i*tau/6;
+    const extent=mode===4?19*c:0;
+    crystalShard(Math.cos(angle)*(24+extent),Math.sin(angle)*(24+extent),19,10,angle,unit);
+  }
+  ctx.restore();
+  if(crystalEffects&&mode===2&&p>.37)crystalShard(45+p*149,-5,15,6,t,unit);
+  if(mode===3)crystalRay([[-35,37],[22,38],[44+c*56,43]],unit.colors[2],2.8);
+  if(crystalEffects&&mode===4&&p>.35)for(let i=0;i<6;i++)crystalShard(68+(p-.35)*169,(i-2.5)*(9+p*9),13,5,p*3+i,unit);
+}
+
+function serviceCrystalTrain(unit,mode,t,p,c,battle=false) {
+  const wave=t*(mode===1?5.1:2);
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*48):0,0);
+  const points=[];
+  for(let i=0;i<5;i++){
+    const x=48-i*(23+11*c);
+    const y=Math.sin(wave-i*.7)*(mode===1?23:8)+(mode===3?(i%2?1:-1)*c*25:0);
+    points.push([x,y]);
+    crystalShard(x,y,18-i,10-i*.9,Math.cos(wave-i*.7)*.38,unit);
+    if(crystalEffects&&mode===4&&p>.36)crystalRay([[x,y],[112+i*7,Math.sin(i)*29],[149+p*63,0]],unit.colors[2],1.9);
+  }
+  if(crystalEffects&&mode===2&&p>.38)crystalShard(61+p*136,5,16,5,.08,unit);
+  if(mode===3)crystalRay([...points,[48,0]],unit.colors[2],2);
+}
+
+function serviceCrystalShutters(unit,mode,t,p,c,battle=false) {
+  const stride=Math.sin(t*(mode===1?6:1.8));
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*44):0,stride*4);
+  crystalShard(0,10,61,16,.07,unit);
+  for(const i of [-2,-1,0,1,2]){
+    const x=i*19;
+    crystalShard(x,20,20,6,1.57+stride*(mode===1?.7:.16),unit);
+    const face=-1.57 + stride*.15 + (mode===3 ? c*i*.38 : c*.36);
+    crystalShard(x,-7,35,5+c*4,face,unit);
+    if(crystalEffects&&mode===4&&p>.34)crystalRay([[x,-18],[86+i*8,-35+i*15],[172+p*42,i*14]],unit.colors[2],2.3);
+  }
+  if(crystalEffects&&mode===2&&p>.38)crystalRay([[22,-16],[65+p*143,-16]],unit.colors[2],2.3);
+  if(mode===3)crystalShard(68,-7,15,13+c*23,-1.62,unit);
+}
+
+function serviceCrystalArch(unit,mode,t,p,c,battle=false) {
+  const hop=mode===1?Math.max(0,Math.sin(t*5.6)):mode===3?c:0;
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*41):mode===3?c*61:0,-hop*39+Math.sin(t*2)*3);
+  const ends=[[-45,34-hop*11],[47,34-hop*11]];
+  for(const [i,[x,y]] of ends.entries()){
+    const side=i?1:-1;
+    crystalShard(x,y,19,8,side*.2,unit);
+    crystalShard(x*.66,5,34,7,side*-2.18-c*.24,unit);
+    if(crystalEffects&&mode===4&&p>.38)crystalRay([[x,y],[84,side*44],[132+p*65,0]],unit.colors[2],3.1);
+  }
+  crystalShard(2,-25-hop*13,40,9,.09,unit);
+  crystalRay([ends[0],[0,-33-hop*24],ends[1]],unit.colors[0],4);
+  if(crystalEffects&&mode===2&&p>.37)crystalShard(47+p*148,24,14,5,-.17,unit);
+  if(mode===3)crystalRay([ends[0],[-64-c*20,55],[-18,53]],unit.colors[2],2);
+}
+
+function serviceCrystalSpindle(unit,mode,t,p,c,battle=false) {
+  const turn=t*(mode===1?5.4:mode===3?-6:2.5);
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*61):mode===3?-c*56:0,Math.sin(t*2.2)*8);
+  crystalShard(0,3,51,17,-1.48,unit);
+  for(const [i,y] of [-28,-4,20].entries()){
+    const a=turn*(1+i*.23)+i;
+    const x=Math.cos(a)*(35+c*13);
+    crystalShard(x,y,18,7,a,unit);
+    if(crystalEffects&&mode===4&&p>.34)crystalRay([[x,y],[69+i*17,y+Math.sin(a)*18],[170+p*37,(i-1)*19]],unit.colors[2],2.7);
+  }
+  if(crystalEffects&&mode===2&&p>.37)crystalShard(46+p*139,-4,12,6,t*4,unit);
+  if(mode===3)crystalRay([[-16,8],[52+c*23,-31],[112,8]],unit.colors[2],2.3);
+}
+
+function serviceCrystalKeystone(unit,mode,t,p,c,battle=false) {
+  const beat=t*(mode===1?5.6:2.1);
+  ctx.translate(mode===1 ? (battle?0:43*Math.sin(t*2)):0,Math.sin(beat)*4);
+  for(const [i,x] of [-38,0,38].entries()){
+    const step=Math.sin(beat+i*tau/3);
+    const length=30+step*(mode===1?10:3)+c*9;
+    crystalShard(x,14,length,9,1.57+step*.22,unit);
+    crystalShard(x-step*7,48,15,6,step*.16,unit);
+  }
+  crystalShard(-13,-6,49,20,-.13,unit);
+  if(crystalEffects&&mode===2&&p>.38)crystalShard(49+p*151,8,16,5,.12,unit);
+  if(mode===3)crystalShard(58,24,23+c*27,10,-1.41,unit);
+  if(crystalEffects&&mode===4&&p>.34)for(let i=0;i<4;i++){
+    const rise=Math.max(0,Math.sin((p-.34)*Math.PI-i*.44));
+    if(rise>0)crystalShard(68+i*36,46-rise*14,11+rise*27,7,-1.47,unit);
+  }
+}
+
+function serviceCrystalSill(unit,mode,t,p,c,battle=false) {
+  const slide=Math.sin(t*(mode===1?4.3:1.9));
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*54):mode===3?-c*52:0,slide*7);
+  crystalShard(0,0,26,17,.12,unit);
+  for(const side of [-1,1]){
+    const shift=side*(slide*(mode===1?24:7)+c*23);
+    const y=side*(24+c*9);
+    crystalShard(shift,y,54,9,side*(.12+c*.23),unit);
+    if(crystalEffects&&mode===2&&p>.37)crystalShard(57+p*143,y,13,5,0,unit);
+    if(mode===3)crystalRay([[shift,y],[74+c*32,side*33]],unit.colors[0],2);
+    if(crystalEffects&&mode===4&&p>.34)crystalRay([[shift+41,y],[104,-y],[151+p*60,y*.45]],unit.colors[2],3);
+  }
+}
+
+function serviceCrystalGaugefork(unit,mode,t,p,c,battle=false) {
+  const gait=Math.sin(t*(mode===1?6:2.1));
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*41):0,gait*4);
+  crystalShard(-15,3,46,18,.21,unit);
+  for(const side of [-1,1]){
+    crystalShard(-27+side*11,14,31,7,1.6+side*gait*.43,unit);
+    const tip=[46+c*20,side*(24+(mode===3?-c*17:c*14))];
+    crystalRay([[9,side*7],[28,tip[1]],tip],unit.colors[0],4);
+    crystalShard(...tip,24,8,-side*.29,unit);
+    if(crystalEffects&&mode===2&&p>.37)crystalShard(tip[0]+p*130,tip[1],14,5,0,unit);
+    if(mode===3)crystalRay([tip,[149-c*62,0]],unit.colors[2],2);
+    if(crystalEffects&&mode===4&&p>.34)crystalRay([tip,[107,side*34],[145+p*55,0]],unit.colors[2],3);
+  }
+}
+
+function drawCrystalService(unit,mode,t) {
+  ctx.save();
+  ctx.translate(233,154);
+  ctx.scale(1.55,1.55);
+  const p=t%2.3/2.3;
+  const c=mode>=2?Math.sin(Math.PI*p)**2:0;
+  const render={blade:serviceCrystalBlade,rosette:serviceCrystalRosette,train:serviceCrystalTrain,shutters:serviceCrystalShutters,arch:serviceCrystalArch,spindle:serviceCrystalSpindle,keystone:serviceCrystalKeystone,sill:serviceCrystalSill,gaugefork:serviceCrystalGaugefork};
+  render[unit.lattice](unit,mode,t,p,c);
+  ctx.restore();
+}
+
+'use strict';
+
+const crystalCommand=[
+  {id:'crystal-ravelin',name:'ラヴリン',rank:'中ボス',mobility:'放射防壁・偏心転動',
+   origin:'地震で街路が割れるたび、破断面へ向きを合わせた自律防壁。くさびを順に接地して壁ごと転がる。',
+   colors:['#a3d7c9','#346166','#ffe3b2'], crystalWorks:'ravelin',
+   weapons:['稜角排出','くさび防陣','放射壁崩し']},
+  {id:'crystal-archive',name:'テセラ・アーカイブ',rank:'中ボス',mobility:'記録片分離・立方移動',
+   origin:'震動から記録結晶を守る浮遊庫。外枠を四分割して積み直し、傷んだ記録から順に隔離する。',
+   colors:['#cbb1e9','#5a436d','#ccfff5'], crystalWorks:'archive',
+   weapons:['記録片照射','隔離分割','四片同時反響']},
+  {id:'crystal-geode',name:'ジオード・ランプ',rank:'中ボス',mobility:'殻の開閉・短脚歩行',
+   origin:'地下の育成床を寒気から守った晶洞炉。殻を閉じて移動し、定位置で割れ目を開いて内側の熱を放つ。',
+   colors:['#dda879','#6a494a','#fff198'], crystalWorks:'geode',
+   weapons:['裂口短射','殻縁挟撃','内晶熱流']},
+  {id:'crystal-mantle',name:'マントル・レジャー',rank:'大ボス',mobility:'分節基礎・支点送り',
+   origin:'都市の地下に並んで地盤のずれを記録していた六つの支柱。地表から離れた後も、支点を順に送って一つの構造として移動する。',
+   colors:['#98b5ed','#3d4c7c','#ffd6a8'], crystalWorks:'mantle',
+   weapons:['六支点順射','断層ずらし','地殻台帳・全柱転位']},
+  {id:'crystal-terrace',name:'テラス・メイソン',rank:'中ボス',mobility:'段状結晶・足場組替',
+   origin:'晶洞の崩れた階段を直す三段の築台機。先の段を下ろして荷重を確かめ、残りの二段を順に送る。',
+   colors:['#bacec5','#425b60','#ffe0a6'],crystalWorks:'terrace',weapons:['段端短射','築段防壁','三段せり出し']},
+  {id:'crystal-caryatid',name:'カリアティード・スパン',rank:'大ボス',mobility:'双塔歩行・連動支柱',
+   origin:'結晶都市の大回廊を支えてきた二つの塔。互いに梁を渡し、一方の支柱を浮かせて次の場所に据える。',
+   colors:['#bfb5e6','#4b476e','#ddffa9'],crystalWorks:'caryatid',weapons:['双塔順射','梁送り牽引','双塔連動・回廊転位']},
+  {id:'crystal-dovetail',name:'ダブテイル・キーパー',rank:'中ボス',mobility:'蟻継ぎ装甲・多脚',
+   origin:'坑壁の板晶を組み継ぐ補修機。左右の継ぎ手を交互に外し、短脚で一枚ずつ前へ移す。',
+   colors:['#b6c9a7','#4a604f','#f8db9a'],crystalWorks:'dovetail',weapons:['継手短射','蟻継ぎ防壁','三板押し出し']},
+  {id:'crystal-anticline',name:'アンチクライン・ヴォールト',rank:'大ボス',mobility:'褶曲梁・五節歩行',
+   origin:'崩れかけた大空洞の天井を支えた梁。五つの節を一つずつ浮かせて移動し、全節を揃えると反響を遠くへ送れる。',
+   colors:['#b4bdea','#48476c','#ffe0a6'],crystalWorks:'anticline',weapons:['梁端順射','中央節引寄せ','五節連結・褶曲反響']},
+];
+
+function ravelin(unit,mode,t,p,c,battle=false) {
+  const roll=mode===1?t*2.5:Math.sin(t*2)*.18;
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*1.9)*52):0,Math.sin(roll*3)*5);
+  ctx.save();
+  ctx.rotate(roll);
+  for(let i=0;i<3;i++){
+    const a=i*tau/3;
+    const r=mode===3?24+c*18:24;
+    crystalShard(Math.cos(a)*r,Math.sin(a)*r,39+c*8,14,a,unit);
+  }
+  crystalShard(0,0,27,21,-.4,unit);
+  ctx.restore();
+  if(crystalEffects&&mode===2&&p>.39)crystalShard(56+p*137,-4,22,7,p*.3,unit);
+  if(mode===3)crystalShard(58+c*24,2,16+c*23,14,-1.54,unit);
+  if(crystalEffects&&mode===4&&p>.36)for (const y of [-32,0,32])crystalShard(60+(p-.36)*158,y*(p+.5),20,7,y*.014,unit);
+}
+
+function tessera(unit,mode,t,p,c,battle=false) {
+  const phase=t*(mode===1?3.5:1.6);
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*46):0,Math.sin(phase)*8);
+  const shards=[];
+  for(const [i,[sx,sy]] of [[-1,-1],[1,-1],[1,1],[-1,1]].entries()){
+    const offset=(mode===1?Math.sin(phase+i)*12:0)+c*(mode===3?39:12);
+    const x=sx*(24+offset);
+    const y=sy*(21+offset*.51);
+    shards.push([x,y]);
+    crystalShard(x,y,30,10,sx*.54+sy*.23+(mode===3?c*sy*.9:0),unit);
+    if(crystalEffects&&mode===2&&p>.37+i*.08)crystalRay([[x,y],[78+p*131-i*13,y]],unit.colors[2],2.1);
+    if(crystalEffects&&mode===4&&p>.36)crystalRay([[x,y],[96+i*13,y*.8],[159+p*43,0]],unit.colors[2],2.6);
+  }
+  crystalShard(0,0,19,13,phase*.2,unit);
+  if(mode===3)crystalRay([...shards,shards[0]],unit.colors[0],2.6);
+}
+
+function geode(unit,mode,t,p,c,battle=false) {
+  const step=Math.sin(t*(mode===1?5.3:2));
+  const shell=mode>=2?c*18:0;
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*41):0,step*3);
+  for(const side of [-1,1]){
+    const foot=side*25+side*step*(mode===1?17:6);
+    crystalShard(foot,23,22,8,1.57+side*.19,unit);
+    crystalShard(foot,44,14,6,-.29,unit);
+  }
+  crystalShard(0,0,31,22,.11,unit);
+  for(const side of [-1,1]){
+    const angle=side*(.65+shell*.02);
+    crystalShard(-11,side*(14+shell),51,19,angle,unit);
+    if(mode===3)crystalRay([[33,side*24],[96+c*39,side*(43-28*c)]],unit.colors[2],2.2);
+  }
+  if(crystalEffects&&mode===2&&p>.34)crystalShard(48+(p-.34)*178,-3,15,7,.04,unit);
+  if(crystalEffects&&mode===4&&p>.34)for(const y of [-12,0,12])crystalRay([[14,0],[80,y],[110+p*93,y*1.45]],unit.colors[2],3);
+}
+
+function mantle(unit,mode,t,p,c,battle=false) {
+  const step=t*(mode===1?5.8:1.9);
+  const shifts=[];
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*33):0,Math.sin(step)*3);
+  for(let i=0;i<6;i++){
+    const x=i*23-68;
+    const inclination=Math.sin(step+i*1.16)*(mode===1?.27:.11);
+    const offset=mode===3 ? c*(i%2?17:-17) : 0;
+    const baseY=51-(mode===1?11*Math.max(0,Math.sin(step+i)):0);
+    crystalShard(x+offset,baseY,15,7,.14,unit);
+    crystalShard(x+offset,baseY-11,44+i*.8,9,-1.57+inclination,unit);
+    const head=[x+offset+inclination*15,baseY-45-(mode===4?c*i*7:0)];
+    shifts.push(head);
+    crystalShard(...head,19,8,-.41,unit);
+    if(crystalEffects&&mode===2&&p>.36+i*.055)crystalShard(58+p*145-i*13,head[1],14,5,.04,unit);
+    if(crystalEffects&&mode===4&&p>.33)crystalRay([head,[86+i*9,head[1]*.75],[152+p*66,2]],unit.colors[2],2);
+  }
+  crystalRay(shifts,unit.colors[0],4);
+  if(mode===3)crystalRay([[49,43],[91,-18],[139+c*37,42]],unit.colors[2],3.1);
+  if(crystalEffects&&mode===4&&p>.38)crystalShard(152+p*66,2,16+c*16,10,-Math.PI*.5,unit);
+}
+
+function terrace(unit,mode,t,p,c,battle=false) {
+  const gait=t*(mode===1?5.8:2);
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*42):0,Math.sin(gait)*3);
+  for(let i=0;i<3;i++){
+    const x=i*35-36, y=11-i*18;
+    const lift=Math.sin(gait-i*1.6)*(mode===1?14:4);
+    crystalShard(x+lift,y,36,12,-.09,unit);
+    crystalShard(x,y+12,25+i*7,8,1.55+lift*.016,unit);
+    if(crystalEffects&&mode===2&&p>.37+i*.06)crystalShard(59+p*136-i*12,y,16,5,.1,unit);
+    if(mode===3)crystalShard(56+i*16,34-c*14,19+c*25,9,-1.55,unit);
+    if(crystalEffects&&mode===4&&p>.36)crystalShard(72+(p-.36)*154-i*17,y+c*9,24,8,-.25,unit);
+  }
+}
+
+function caryatid(unit,mode,t,p,c,battle=false) {
+  const pace=t*(mode===1?4.8:1.9);
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*37):0,Math.sin(pace)*3);
+  const crowns=[];
+  for(const side of [-1,1]){
+    const phase=Math.sin(pace+side*Math.PI*.5);
+    const x=side*(43+c*13)+phase*7;
+    const y=-36+(mode===1?phase*12:phase*4);
+    const knee=[x+phase*11,17];
+    crystalShard(...knee,47,11,-1.57+phase*.11,unit);
+    crystalShard(x,47,22,9,phase*.16,unit);
+    crystalShard(x,y,29,14,side*.31,unit);
+    crowns.push([x,y]);
+    if(crystalEffects&&mode===2&&p>.41+side*.05)crystalShard(62+p*137,y,17,6,.07,unit);
+    if(crystalEffects&&mode===4&&p>.36)crystalRay([[x,y],[95,side*27],[151+p*57,0]],unit.colors[2],3.2);
+  }
+  crystalRay(crowns,unit.colors[0],5);
+  if(mode===3)crystalRay([crowns[1],[102,27],[153-c*54,13]],unit.colors[2],3.1);
+  if(crystalEffects&&mode===4&&p>.36)crystalShard(151+p*57,0,17+c*17,11,-1.3,unit);
+}
+
+function dovetail(unit,mode,t,p,c,battle=false) {
+  const gait=t*(mode===1?5.5:2);
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*42):0,Math.sin(gait)*4);
+  for(let i=0;i<3;i++){
+    const x=i*32-36;
+    const step=Math.sin(gait+i*Math.PI);
+    const y=(i-1)*9+step*4;
+    crystalShard(x+step*9,y,33,14,step*.09+c*.14,unit);
+    crystalShard(x,16,29+step*5,7,1.56+step*.17,unit);
+    if(crystalEffects&&mode===4&&p>.36+i*.063)crystalShard(67+(p-.36)*163-i*17,y,21,8,-.16,unit);
+  }
+  if(crystalEffects&&mode===2&&p>.37)crystalShard(58+p*137,-4,16,6,-.08,unit);
+  if(mode===3)for(const y of [-19,10,39])crystalShard(62+c*12,y,19+c*14,10,-1.52,unit);
+}
+
+function anticline(unit,mode,t,p,c,battle=false) {
+  const pace=t*(mode===1?5:1.9);
+  ctx.translate(mode===1 ? (battle?0:Math.sin(t*2)*36):0,Math.sin(pace)*4);
+  const knots=[];
+  for(let i=0;i<5;i++){
+    const step=Math.sin(pace-i*1.1);
+    const x=(i-2)*(25+c*9)+step*(mode===1?11:4);
+    const y=-37+Math.abs(i-2)*16+step*6;
+    const footY=45-Math.max(0,step)*(mode===1?15:5);
+    crystalShard(x,footY,14,7,.07,unit);
+    crystalShard(x,footY-9,footY-y,9,-1.53+step*.12,unit);
+    crystalShard(x,y,26,12,(i-2)*.27,unit);
+    knots.push([x,y]);
+    if(crystalEffects&&mode===2&&p>.35+i*.05)crystalShard(66+p*132-i*13,y,15,6,.06,unit);
+    if(crystalEffects&&mode===4&&p>.35+i*.052)crystalRay([[x,y],[96+i*9,y*.69],[152+p*57,0]],unit.colors[2],2.8);
+  }
+  crystalRay(knots,unit.colors[0],4);
+  if(mode===3)crystalRay([knots[2],[111,18],[156-c*59,10]],unit.colors[2],3);
+}
+
+function drawCrystalCommand(unit,mode,t) {
+  ctx.save();
+  ctx.translate(233,154);
+  ctx.scale(1.55,1.55);
+  const p=t%2.3/2.3;
+  const c=mode>=2?Math.sin(p*Math.PI)**2:0;
+  const render={ravelin,archive:tessera,geode,mantle,terrace,caryatid,dovetail,anticline};
+  render[unit.crystalWorks](unit,mode,t,p,c);
+  ctx.restore();
+}
+
+'use strict';
+
+const crystalFaults=[
+  {id:'crystal-isocline',name:'アイソクライン',rank:'機体',mobility:'斜層滑走・板晶折り',
+   origin:'斜めに沈む地層から記録片を抜く採晶機。三層を同じ向きへ畳んで亀裂に沿う。',
+   colors:['#bedbd0','#384c55','#fac0e4'],fault:'isocline',weapons:['斜層短射', '三層折り', '同軸偏向']},
+  {id:'crystal-bipyramid',name:'双錐スレー',rank:'機体',mobility:'双錐分離・磁気滑走',
+   origin:'結晶片を挟んで運ぶ浮遊台。前後の錐体を逆回転させて斜面を渡る。',
+   colors:['#e2b1e5','#53466c','#c4f3e2'],fault:'bipyramid',weapons:['錐端散射', '逆転浮滑', '双錐反射']},
+  {id:'crystal-lamella',name:'ラメラ・ヴェール',rank:'中ボス',mobility:'扇状六板・交互開閉',
+   origin:'結晶粉が降る坑路を塞いだ可動幕。六枚の結晶板を扇状に開き、風向きに合わせて閉じる。',
+   colors:['#d5c48e','#56516e','#a7e9ed'],fault:'lamella',weapons:['板縁斉射', '扇晶防壁', '全葉散光']},
+  {id:'crystal-twinhinge',name:'ツインヒンジ',rank:'機体',mobility:'双肘伸縮・壁面歩行',
+   origin:'狭い壁間に生える記録晶を読む採録機。片方の肘を留めて反対側を折り返す。',
+   colors:['#9ecbaf','#40575d','#ffd09c'],fault:'twinhinge',weapons:['肘晶払い', '逆肘引き', '両肘挟撃']},
+  {id:'crystal-cleavage',name:'クリーヴェージ・スパイン',rank:'中ボス',mobility:'三節背骨・分割反り',
+   origin:'地圧の変化を読む節晶機。破断を避けるため背骨を三分し、節ごとに力を逃がす。',
+   colors:['#bbaff1','#49456e','#f5d4a4'],fault:'cleavage',weapons:['背節走査', '分節反転', '三節震光']},
+  {id:'crystal-facetweave',name:'ファセット・ウィーヴ',rank:'中ボス',mobility:'五面格子・横ずれ',
+   origin:'地層に残った屈折信号を復元する格子機。各面を平行にずらし、見失った信号を集め直す。',
+   colors:['#a3cfe9','#36465c','#ffb9c4'],fault:'facetweave',weapons:['面端短射', '五面組替え', '格子集光']},
+  {id:'crystal-outrigger',name:'ラテラル・スパー',rank:'中ボス',mobility:'片脚支持・長桁転回',
+   origin:'空洞を横断する架橋晶機。中央脚を残し、外側の梁だけを伸ばして次の縁へ届かせる。',
+   colors:['#e4bd91','#615463','#c7efd4'],fault:'outrigger',weapons:['長桁端射', '片脚転回', '全桁振り抜き']},
+  {id:'crystal-mosaicroot',name:'モザイク・ルート',rank:'中ボス',mobility:'四根伸展・歩幅切替',
+   origin:'結晶都市の柱脚を補修する四脚機。根元の節を順に外し、狭い場所では歩幅を縮める。',
+   colors:['#d1a7d8','#513c59','#dbe9a3'],fault:'mosaicroot',weapons:['根端短射', '根節引掛け', '四根圧締']},
+  {id:'crystal-petalwheel',name:'ペタル・リム',rank:'中ボス',mobility:'八花弁・輪転',
+   origin:'共鳴室で波形を刻んだ記録輪。回る外縁を接地させ、花弁を一枚ずつ立てて反動を制御する。',
+   colors:['#a7b9eb','#444763','#ffc4ab'],fault:'petalwheel',weapons:['外縁順射', '花弁踏込み', '全輪増幅']},
+  {id:'crystal-caustic',name:'コースティック・クラウン',rank:'大ボス',mobility:'七面環・段階開核',
+   origin:'途絶えた観測網を再開するための移動中枢。七面の反射殻を順に開き、中心核を短時間だけ露出する。',
+   colors:['#d8c3f3','#42395d','#a7f3d9'],fault:'caustic',weapons:['殻面順射', '七面開核', '焦面・共鳴収束']},
+];
+
+const crystalFaultShapes={
+  isocline(unit,wave,open){
+    for(let i=-1;i<=1;i++){
+      crystalShard(i*14+wave*8,-i*18,33,10,-.32+open*(i+1)*.23,unit);
+    }
+    return [44,-6];
+  },
+  bipyramid(unit,wave,open){
+    const gap=23+open*22;
+    for(const side of [-1,1]){
+      crystalShard(side*gap,side*wave*14,26,15,side*(wave*.63+open*.53),unit);
+    }
+    return [gap+22,wave*14];
+  },
+  lamella(unit,wave,open){
+    for(let i=0;i<6;i++){
+      const a=(i-2.5)*(.35+open*.17)+wave*.31;
+      crystalShard(Math.cos(a)*28,Math.sin(a)*34,29,7,a,unit);
+    }
+    return [53,0];
+  },
+  twinhinge(unit,wave,open){
+    crystalShard(-13,0,19,13,0,unit);
+    for(const side of [-1,1]){
+      const elbow=[10+side*wave*14,side*(32-open*7)];
+      const tip=[39+open*22,side*(22+wave*7)];
+      crystalRay([[-10,0],elbow,tip],unit.colors[0],4);
+      crystalShard(...elbow,14,8,-side*wave,unit);
+      crystalShard(...tip,17,7,side*(open-.26),unit);
+    }
+    return [50+open*21,0];
+  },
+  cleavage(unit,wave,open){
+    const ridge=[];
+    for(let i=-1;i<=1;i++){
+      const x=i*(28+open*11),y=wave*i*18-open*8;
+      crystalShard(x,y,21,15,-wave*i*.45-open*.19,unit);
+      ridge.push([x,y]);
+    }
+    crystalRay(ridge,unit.colors[0],3);
+    return [49+open*12,wave*18];
+  },
+  facetweave(unit,wave,open){
+    const corners=[];
+    for(let i=0;i<5;i++){
+      const a=i*tau/5;
+      const x=Math.cos(a)*34+wave*(i-2)*8,y=Math.sin(a)*(23+open*16);
+      crystalShard(x,y,19,10,a+open*.61,unit);
+      corners.push([x,y]);
+    }
+    crystalRay([...corners,corners[0]],unit.colors[0],2.6);
+    return [51,wave*9];
+  },
+  outrigger(unit,wave,open){
+    crystalShard(-23,0,25,14,0,unit);
+    const joint=[18,wave*16],tip=[49+open*24,wave*24-open*16];
+    crystalRay([[-20,0],joint,tip],unit.colors[0],6);
+    crystalShard(...tip,19,9,wave*.4-open*.23,unit);
+    crystalShard(-25,23,23,9,Math.PI*.6+wave*.26,unit);
+    return tip;
+  },
+  mosaicroot(unit,wave,open){
+    crystalShard(-7,-8,34,18,wave*.15,unit);
+    for(let i=0;i<4;i++){
+      const x=(i-1.5)*24;
+      const lift=Math.sin(wave*3+i)*11;
+      const foot=[x+lift+open*(i-1)*9,35-lift];
+      crystalRay([[x*.54,0],[x-7,17],foot],unit.colors[0],4);
+      crystalShard(...foot,12,6,lift*.04,unit);
+    }
+    return [36+open*13,-7];
+  },
+  petalwheel(unit,wave,open){
+    for(let i=0;i<8;i++){
+      const a=i*tau/8+wave;
+      const r=22+i%2*open*13;
+      crystalShard(Math.cos(a)*r,Math.sin(a)*r,20,8,a+open*.47,unit);
+    }
+    crystalShard(0,0,13,11,-wave,unit);
+    return [36+open*13,0];
+  },
+  caustic(unit,wave,open){
+    crystalShard(0,0,24,20,wave*.22,unit);
+    const facet=[];
+    for(let i=0;i<7;i++){
+      const a=i*tau/7+wave*.52;
+      const flare=Math.max(0,open*35-i*3);
+      const x=Math.cos(a)*(39+flare),y=Math.sin(a)*(32+flare*.64);
+      crystalShard(x,y,27,10,a+open*.81,unit);
+      facet.push([x,y]);
+    }
+    crystalRay([...facet,facet[0]],unit.colors[0],2.4);
+    return [56+open*17,1];
+  },
+};
+
+function crystalFaultPose(unit,mode,t,p,open,battle=false) {
+  const wave=Math.sin(t*(mode===1?5.4:1.6));
+  ctx.save();
+  if(!battle&&mode===1)ctx.translate(Math.sin(t*2)*47,0);
+  const [x,y]=crystalFaultShapes[unit.fault](unit,wave,open);
+  if(crystalEffects&&p>.34){
+    const end=x+(p-.34)*160;
+    if(mode===2)crystalRay([[end-10,y],[end+7,y]],unit.colors[2],2.5);
+    if(mode===3)crystalRay([[x,y],[end,27],[end+18,15]],unit.colors[0],2.8);
+    if(mode===4)for(const side of [-1,1]){
+      crystalRay([[x,y],[end+9,side*(19+open*25)],[end+43,0]],unit.colors[2],3.1);
+    }
+  }
+  ctx.restore();
+}
+
+function drawCrystalFault(unit,mode,t) {
+  const p=t%2.3/2.3;
+  ctx.save();
+  ctx.translate(233,154);
+  ctx.scale(1.55,1.55);
+  crystalFaultPose(unit,mode,t,p,mode>=2?Math.sin(p*Math.PI)**2:0);
+  ctx.restore();
+}
+
+// Abyss machines inherit compliant pressure vessels and current-driven propulsion.
+globalThis.abyss = [
+  {
+    id: 'abyss-siphon', name: 'サイフォン', rank: '機体', mobility: '屈曲遊泳',
+    origin: '深海圧を逃がしながら配管をくぐる点検機。腹の弁で進行方向を変え、尾のノズルから圧力波を打つ。',
+    colors: ['#61baad', '#244852', '#dfffc1'],
+    weapons: ['弁口パルス', '逆流ターン', '深層水槌'],
+    arms: 1, segments: 12, spacing: 7, taper: 13, cadence: 5.5, curl: .26,
+  },
+  {
+    id: 'abyss-bathy', name: 'バティ・ヴェール', rank: '中ボス', mobility: '膜推進',
+    origin: '海底の熱水井を守る覆膜機。左右の膜を逆向きに波打たせ、狭い区画でもその場で向きを変える。',
+    colors: ['#dc8ead', '#532f57', '#ffdbad'],
+    weapons: ['膜縁射', '熱水ベール', '両膜圧壊'],
+    arms: 2, segments: 9, spacing: 8, taper: 17, cadence: 3.1, curl: .34,
+  },
+  {
+    id: 'abyss-vent', name: 'ヴェント・カテドラル', rank: '大ボス', mobility: '多腕・反動浮上',
+    origin: '熱水都市の循環機関が避難区画を切り離してできた移動艦。六本の取水腕を開いて制動し、束ねて一気に浮上する。',
+    colors: ['#a3a1f9', '#313052', '#e5fc87'],
+    weapons: ['六弁斉射', '取水圏陥没', '熱層反転'],
+    arms: 6, segments: 8, spacing: 9, taper: 10, cadence: 2.2, curl: .46,
+  },
+];
+
+'use strict';
+
+const abyssService=[
+  {id:'abyss-ray',name:'スクラップ・レイ',rank:'機体',mobility:'折り畳み鰭・滑空',
+   origin:'水没船の底で破片を回収する運搬機。左右のひれをたたんで狭い隙間へ滑り込む。',
+   colors:['#9bd9c1','#365954','#e7ffac'],depthRig:'ray',weapons:['縁鰭パルス','片鰭回避','折鰭・反転水圧']},
+  {id:'abyss-plummet',name:'プラメット',rank:'機体',mobility:'浮力室・垂直昇降',
+   origin:'水中の縦穴を測る吊錘艇。浮力室をくぼませて沈み、外周の弁から排水して浮上する。',
+   colors:['#bdd7eb','#3d516a','#ffd996'],depthRig:'plummet',weapons:['測深短射','急沈制動','浮力室逆噴射']},
+  {id:'abyss-tether',name:'サルベージ・テザー',rank:'機体',mobility:'伸縮索・牽引',
+   origin:'泥に沈んだ機器を引き出す回収機。片側の索を岩に掛けて胴体を引き寄せ、もう片方で荷を取る。',
+   colors:['#dda58d','#51434d','#abf4e9'],depthRig:'tether',weapons:['索端打ち','交差牽引','二索同時引き']},
+  {id:'abyss-urchin',name:'フォーム・アーチン',rank:'機体',mobility:'球殻・反動回転',
+   origin:'熱水域の弁を修理する球状機。外殻の噴射口を順番に開け、回転しながら障害物をかわす。',
+   colors:['#c7b8e6','#514972','#ffd5ae'],depthRig:'sphere',weapons:['外殻短射','逆回転噴射','環状泡槌']},
+  {id:'abyss-loop',name:'ゼリー・ループ',rank:'機体',mobility:'中空胴・収縮推進',
+   origin:'海底の配管にまたがる点検機。輪状の胴を収縮させて水を送り、固定具を閉じて流れに耐える。',
+   colors:['#81b5df','#2d4869','#f2e6ff'],depthRig:'loop',weapons:['内輪パルス','留具締結','輪圧放出']},
+  {id:'abyss-silt',name:'シルト・スクーター',rank:'機体',mobility:'腹膜・泥上滑走',
+   origin:'泥に埋もれた計器を探す機体。腹の膜を交互に持ち上げ、海底をかき乱さずに進む。',
+   colors:['#caceac','#4d5b57','#ffe1a7'],depthRig:'silt',weapons:['沈泥短射','腹膜折り返し','泥面せん断波']},
+  {id:'abyss-valve',name:'クロス・ヴァルブ',rank:'機体',mobility:'四弁・直交噴射',
+   origin:'流れが交差する分岐管の点検機。向かい合う弁を一対ずつ開き、向きを保ったまま直角に移動する。',
+   colors:['#b3bce8','#414d69','#ffc99c'],depthRig:'valve',weapons:['差圧短射','直交弁開放','四弁圧差噴流']},
+  {id:'abyss-brine',name:'ブライン・スクリュー',rank:'機体',mobility:'同軸二重ねじ・潜航',
+   origin:'塩分の濃い水層を横切る採水機。二重ねじを逆回転させ、層の境界で胴が振られるのを防ぐ。',
+   colors:['#d3afbe','#543f59','#d7fff0'],depthRig:'brine',weapons:['採水管パルス','逆ねじ後退','二重螺旋水撃']},
+];
+
+function depthHull(unit,x,y,rx,ry,angle) {
+  const [edge,shell,light]=unit.colors;
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.rotate(angle);
+  ctx.beginPath();
+  ctx.ellipse(0,0,rx,ry,0,0,tau);
+  ctx.fillStyle=shell;
+  ctx.fill();
+  ctx.strokeStyle=edge;
+  ctx.lineWidth=2;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.ellipse(rx*.14,-ry*.11,rx*.65,ry*.59,0,-2.8,-.39);
+  ctx.strokeStyle=light;
+  ctx.stroke();
+  ctx.restore();
+}
+
+function depthFin(unit,join,tip,bend) {
+  const [edge,shell,light]=unit.colors;
+  ctx.beginPath();
+  ctx.moveTo(...join);
+  ctx.quadraticCurveTo(tip[0]+12,join[1]+bend,tip[0],tip[1]);
+  ctx.quadraticCurveTo(join[0]-21,tip[1]*.46,join[0],join[1]);
+  ctx.fillStyle=shell;
+  ctx.fill();
+  ctx.strokeStyle=edge;
+  ctx.lineWidth=2;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(...join);
+  ctx.lineTo(...tip);
+  ctx.strokeStyle=light;
+  ctx.lineWidth=1;
+  ctx.stroke();
+}
+
+let abyssEffects=true;
+function depthJet(unit,x,y,r,arc=1) {
+  if(!abyssEffects&&x>65)return;
+  ctx.beginPath();
+  ctx.ellipse(x,y,r*.56,r,0,-arc,arc);
+  ctx.strokeStyle=unit.colors[2];
+  ctx.lineWidth=2.3;
+  ctx.stroke();
+}
+
+function depthRay(unit,mode,t,p,c,battle=false) {
+  const wave=Math.sin(t*(mode===1?5:2.2));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*51):0,wave*(mode===1?19:6));
+  for(const side of [-1,1]){
+    const fold=mode===3?(side===1?c:0):mode===4?c*.76:0;
+    depthFin(unit,[6,side*4],[-57+fold*30,side*(43+wave*8)],side*(15-fold*9));
+  }
+  depthHull(unit,4,0,38,12+c*3,wave*.07);
+  if(mode===2&&p>.36)depthJet(unit,49+p*149,-10,9,.7);
+  if(mode===3)depthJet(unit,-13+c*81,31,8+c*24,.48);
+  if(mode===4&&p>.38)for(let i=0;i<4;i++)depthJet(unit,42+(p-.38)*166-i*19,0,12+i*9+c*7);
+}
+
+function depthPlummet(unit,mode,t,p,c,battle=false) {
+  const bob=Math.sin(t*(mode===1?3.4:2.1));
+  ctx.translate(mode===1?(battle?0:28*Math.sin(t*2)):0,bob*(mode===1?35:7)+(mode===3?42*c:0)-(mode===4?19*c:0));
+  depthHull(unit,0,-7,21+5*c,41-11*c,bob*.09);
+  for(const side of [-1,1]){
+    depthFin(unit,[side*8,13],[side*(31+c*11),35],side*12);
+    depthHull(unit,side*17,30,8,12,.11*side);
+    if(mode===4&&p>.34)depthJet(unit,99+(p-.34)*91,side*(21+c*8),10+c*22);
+  }
+  if(mode===2&&p>.38)depthJet(unit,53+p*144,10,12);
+  if(mode===3)depthJet(unit,-11,-39-c*19,8+c*14,Math.PI);
+}
+
+function depthTether(unit,mode,t,p,c,battle=false) {
+  const flow=Math.sin(t*(mode===1?5:2));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*45):0,flow*6);
+  depthHull(unit,-11,0,35,18,flow*.12);
+  for(const side of [-1,1]){
+    const tip=[54+flow*13+(mode>=3?c*91:0),side*(27+flow*5)];
+    ctx.beginPath();
+    ctx.moveTo(8,side*9);
+    ctx.bezierCurveTo(32,side*9,tip[0]-27,tip[1]-side*22,tip[0],tip[1]);
+    ctx.strokeStyle=unit.colors[0];
+    ctx.lineWidth=4;
+    ctx.stroke();
+    depthHull(unit,...tip,10,5,side*.26);
+    if(mode===4&&p>.35)depthJet(unit,tip[0]+27,side*16,13+c*22,2.45);
+  }
+  if(mode===2&&p>.37)depthJet(unit,72+p*123,6,11);
+}
+
+function depthSphere(unit,mode,t,p,c,battle=false) {
+  const speed=mode===1?4:mode===3?-6:1.55;
+  ctx.translate(mode===1?(battle?0:47*Math.sin(t*2)):mode===3?-c*61:0,8*Math.sin(t*2.2));
+  ctx.save();
+  ctx.rotate(t*speed);
+  depthHull(unit,0,0,29+c*8,27,0);
+  for(let i=0;i<7;i++){
+    const a=i*tau/7;
+    const x=Math.cos(a)*(35+c*5),y=Math.sin(a)*(32+c*4);
+    depthHull(unit,x,y,11,5,a);
+    if(mode===3||mode===4)depthJet(unit,x+Math.cos(a)*c*35,y+Math.sin(a)*c*35,5+c*13,Math.PI);
+  }
+  ctx.restore();
+  if(mode===2&&p>.38)depthJet(unit,48+p*139,3,10,2.1);
+  if(mode===4&&p>.33)for(let i=0;i<4;i++)depthJet(unit,69+(p-.33)*171-i*14,0,17+i*7,2.2);
+}
+
+function depthLoop(unit,mode,t,p,c,battle=false) {
+  const kick=(1+Math.sin(t*(mode===1?5:2)))/2;
+  ctx.translate(mode===1?(battle?0:47*Math.sin(t*2)):0,Math.sin(t*2.4)*7);
+  ctx.save();
+  ctx.scale(1-.25*kick+c*.3,1+.13*kick-c*.1);
+  ctx.beginPath();
+  ctx.ellipse(0,0,45,29,0,0,tau);
+  ctx.strokeStyle=unit.colors[1];
+  ctx.lineWidth=16;
+  ctx.stroke();
+  ctx.strokeStyle=unit.colors[0];
+  ctx.lineWidth=2;
+  ctx.stroke();
+  for(const side of [-1,1]){
+    const offset=mode===3?17*c:0;
+    depthHull(unit,39,side*(23-offset),19,8,-side*(.36+c*.18));
+  }
+  ctx.restore();
+  if(mode===2&&p>.38)depthJet(unit,44+p*144,0,10);
+  if(mode===3)depthJet(unit,62+c*12,0,22-c*12,2.4);
+  if(mode===4&&p>.34)for(let i=0;i<3;i++)depthJet(unit,56+(p-.34)*174-i*19,0,19+c*13+i*7,1.65);
+}
+
+function depthSilt(unit,mode,t,p,c,battle=false) {
+  const step=t*(mode===1?5.6:2.2);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*45):mode===3?-c*37:0,Math.sin(step)*4);
+  depthHull(unit,-6,0,52,14,.07);
+  for(const [i,x] of [-39,-11,17,42].entries()) {
+    const lift=Math.sin(step+i*1.5)*(mode===1?13:4);
+    depthFin(unit,[x,6],[x-13+c*15,33+lift],17+lift);
+  }
+  if(mode===2&&p>.36)depthJet(unit,53+p*147,14,10);
+  if(mode===3)depthJet(unit,47+c*29,33,9+c*25,2.1);
+  if(mode===4&&p>.36)for(let i=0;i<4;i++)depthJet(unit,52+(p-.36)*162-i*16,36-i*3,12+c*19);
+}
+
+function depthValve(unit,mode,t,p,c,battle=false) {
+  const phase=t*(mode===1?4.6:1.9);
+  ctx.translate(mode===1?(battle?0:Math.cos(t*2)*50):0,Math.sin(phase)*(mode===1?24:6));
+  depthHull(unit,0,0,26,25,.36);
+  for(let i=0;i<4;i++) {
+    const a=i*tau/4;
+    const open=1+Math.max(0,Math.sin(phase+i*Math.PI*.5))*9+c*(mode===3&&i%2?19:6);
+    const x=Math.cos(a)*(29+open),y=Math.sin(a)*(29+open);
+    depthHull(unit,x,y,16,8,a);
+    if(mode===4&&p>.35)depthJet(unit,x+74+(p-.35)*126,y,11+c*16,1.5);
+    if(mode===3&&i%2)depthJet(unit,x+18,y,7+c*14,2.1);
+  }
+  if(mode===2&&p>.38)depthJet(unit,52+p*145,0,10);
+}
+
+function depthBrine(unit,mode,t,p,c,battle=false) {
+  const spin=t*(mode===1?7:mode===3?-7:2.6);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*52):mode===3?-c*57:0,Math.sin(t*2)*6);
+  depthHull(unit,0,0,57,13,.04);
+  for(const side of [-1,1])for(let i=0;i<5;i++) {
+    const x=i*21-43,y=side*(19+Math.sin(spin*side+i)*11);
+    depthFin(unit,[x,side*6],[x-13-c*10,y],side*13);
+    if(mode===4&&p>.35)depthJet(unit,89+(p-.35)*129-i*15,y,9+c*15);
+  }
+  if(mode===2&&p>.37)depthJet(unit,57+p*139,0,10,1.6);
+  if(mode===3)depthJet(unit,-58-c*27,5,9+c*19,Math.PI);
+}
+
+function drawAbyssService(unit,mode,t) {
+  ctx.save();
+  ctx.translate(233,154);
+  ctx.scale(1.55,1.55);
+  const p=t%2.3/2.3;
+  const c=mode>=2?Math.sin(Math.PI*p)**2:0;
+  const render={ray:depthRay,plummet:depthPlummet,tether:depthTether,sphere:depthSphere,loop:depthLoop,silt:depthSilt,valve:depthValve,brine:depthBrine};
+  render[unit.depthRig](unit,mode,t,p,c);
+  ctx.restore();
+}
+
+'use strict';
+
+const abyssCommand = [
+  {id:'abyss-limpet',name:'アビス・リンペット',rank:'中ボス',mobility:'吸着脚・支点移動',
+   origin:'海底の観測杭を打つ機体。吸盤を一つずつ剥がし、残りで岩盤をつかんで反動を受ける。',
+   colors:['#d6b5a1','#554457','#cff8d7'], pressureRig:'limpet',weapons:['杭口射','三点吸着','岩盤衝撃列']},
+  {id:'abyss-bellows',name:'ベローズ・ジェット',rank:'中ボス',mobility:'蛇腹筒・間欠噴射',
+   origin:'海底の泥を排出していたポンプ機。三つの蛇腹筒を別々に押し縮め、水を送りながら胴体をひねる。',
+   colors:['#8bd7da','#35576b','#f9dc9a'], pressureRig:'bellows',weapons:['絞筒射','反送パルス','三連水槌']},
+  {id:'abyss-crawler',name:'トレンチ・ランサー',rank:'中ボス',mobility:'海底歩行・伸縮槍',
+   origin:'深海溝の両側に測線を引く測量機。傾斜に合わせて前脚と後脚の高さを変え、槍状の測定子を伸ばす。',
+   colors:['#afbedf','#3e4364','#ffe3b5'], pressureRig:'crawler',weapons:['測線槍','跳底突入','深度杭連撃']},
+  {id:'abyss-thermocline',name:'サーモクライン',rank:'大ボス',mobility:'浮力槽分離・緩降下',
+   origin:'温度差を利用して深海都市へ送水した移動艦。四つの浮力槽を切り離して降下し、異なる深さから水圧を集める。',
+   colors:['#c5a8d4','#4d3e5e','#d4ff9f'], pressureRig:'stratified',weapons:['槽位順射','四槽分離','温躍層・圧差崩壊']},
+  {id:'abyss-capstan',name:'ハダル・キャプスタン',rank:'中ボス',mobility:'吸着脚・双巻胴',
+   origin:'深海の観測索を巻き上げる台車。前脚を底へ固定し、左右の巻胴で別々の荷重を引き受ける。',
+   colors:['#adccc9','#385861','#ffd1a2'],pressureRig:'capstan',weapons:['索端短射','二索巻戻し','海底二点締め']},
+  {id:'abyss-lock',name:'バロクライン・ロック',rank:'大ボス',mobility:'多段圧力槽・昇降',
+   origin:'深海都市へ向かう昇降路の圧力を段階的に替えた機体。三段の槽を順にずらし、水圧を逃がして浮上する。',
+   colors:['#b9b5e1','#48446b','#dcf8b1'],pressureRig:'lock',weapons:['槽側順射','圧力隔壁','三段・圧差解放']},
+  {id:'abyss-seastilt',name:'シースティルト',rank:'中ボス',mobility:'三支点・海底歩行',
+   origin:'海底の傾斜に配管を据える三脚機。前脚を置いてから残る二脚を引き、急な斜面で胴を水平に保つ。',
+   colors:['#bdc6a8','#43605b','#ffdcad'],pressureRig:'seastilt',weapons:['支脚端射','踏み替え突き','三点底打ち']},
+  {id:'abyss-peristaltic',name:'ペリスタルティック・ドレッド',rank:'大ボス',mobility:'環節収縮・反動浮上',
+   origin:'浸水した都市区画から排水する移動管。五つの環節を尾から順に縮め、先端から噴き出す水の反動で浮く。',
+   colors:['#aebfe2','#3d4969','#f4d6a0'],pressureRig:'peristaltic',weapons:['環口順射','排水反動退避','五環うねり・深海奔流']},
+];
+
+function depthTendon(unit,from,via,to,width) {
+  ctx.beginPath();
+  ctx.moveTo(...from);
+  ctx.quadraticCurveTo(...via,...to);
+  ctx.lineWidth=width;
+  ctx.strokeStyle=unit.colors[0];
+  ctx.stroke();
+}
+
+function commandLimpet(unit,mode,t,p,c,battle=false) {
+  const stride=Math.sin(t*(mode===1?5.8:2.1));
+  const sit=mode===3 ? c*12 : 0;
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*41) : 0,stride*3+sit);
+  for(const [i,x] of [-43,0,43].entries()){
+    const foot=[x+(i===1?-1:1)*stride*(mode===1?17:7),49-sit*.7];
+    depthTendon(unit,[x*.55,-2],[x+stride*8,17],foot,5);
+    depthHull(unit,...foot,16+c*4,5,0);
+  }
+  depthHull(unit,0,2,61,26-c*4,-.04+stride*.05);
+  depthHull(unit,37,-12,22,9,-.19);
+  if(mode===2&&p>.36)depthJet(unit,65+(p-.36)*199,-8,12,1.7);
+  if(mode===3){
+    for(const x of [-44,0,44])depthJet(unit,x,48,14+c*16,Math.PI);
+  }
+  if(mode===4&&p>.35)for(let i=0;i<5;i++){
+    const travel=(p-.35)*165-i*17;
+    if(travel>0)depthJet(unit,57+travel,44,15+i*4,1.4);
+  }
+}
+
+function commandBellows(unit,mode,t,p,c,battle=false) {
+  const beat=t*(mode===1?5.7:2.3);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*47):mode===3?-c*39:0,Math.sin(beat)*8);
+  ctx.rotate(mode===3?c*.64:Math.sin(t*2)*.13);
+  const [edge,shell,light]=unit.colors;
+  for(let i=-1;i<=1;i++){
+    const y=i*22;
+    const ribs=6;
+    const stretch=4+Math.sin(beat+i)*2+c*(mode===4?5:1);
+    for(let rib=0;rib<ribs;rib++){
+      const x=(rib-2)*stretch*1.45;
+      depthHull(unit,x,y,10,10-rib*.7,0);
+    }
+    depthHull(unit,38+stretch*2,y,14,7,.08*i);
+    if(mode===4&&p>.37)depthJet(unit,83+(p-.37)*173-i*10,y,12+c*18,1.5);
+    if(mode===3)depthJet(unit,-52-c*21,y,6+c*12,Math.PI);
+  }
+  plate([[-30,-34],[-48,0],[-30,34],[-21,25],[-32,0],[-21,-25]],shell,edge);
+  ctx.fillStyle=light;
+  ctx.fillRect(-43,-3,12,6);
+  if(mode===2&&p>.34)depthJet(unit,58+(p-.34)*174,0,11);
+}
+
+function commandCrawler(unit,mode,t,p,c,battle=false) {
+  const step=t*(mode===1?6:2.5);
+  const lunge=mode===3?c:0;
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*46):lunge*56,Math.sin(step)*3-lunge*15);
+  for(const [i,x] of [-51,-27,18,43].entries()){
+    const wave=Math.sin(step+i*Math.PI);
+    const knee=[x+wave*8,22];
+    const foot=[x+wave*(mode===1?18:6),49-Math.max(0,wave)*(mode===1?14:2)];
+    depthTendon(unit,[x*.77,0],knee,foot,6);
+    depthHull(unit,...foot,10,4,.1);
+  }
+  depthHull(unit,-15,-5,51,17,Math.sin(step)*.11);
+  depthHull(unit,33,-6,24,13,0);
+  const tip=59+(mode>=2?c*61:0);
+  depthTendon(unit,[37,-8],[57,-2],[tip,-12],5);
+  depthHull(unit,tip,-12,13,4,-.24);
+  if(mode===2&&p>.38)depthJet(unit,tip+(p-.38)*118,-12,9);
+  if(mode===3)depthJet(unit,-63-c*21,18,10+c*12,1.5);
+  if(mode===4&&p>.33)for(let i=0;i<4;i++)depthJet(unit,tip+(p-.33)*88-i*9,-13+i*15,12+c*14);
+}
+
+function commandStratified(unit,mode,t,p,c,battle=false) {
+  const bob=Math.sin(t*(mode===1?3.3:1.8));
+  const spread=mode===1?(.5+bob*.5):mode>=3?c:0;
+  ctx.translate(mode===1?(battle?0:Math.sin(t*1.7)*38):0,bob*(mode===1?19:6)+spread*17);
+  depthHull(unit,-19,0,58,24,-bob*.09);
+  for(let i=0;i<4;i++){
+    const sign=i<2?-1:1;
+    const x=(i%2?19:-39)+(i%2?1:-1)*spread*34;
+    const y=sign*(33+spread*21);
+    if(mode!==3||c<.45)depthTendon(unit,[x*.48,0],[x-11,y*.5],[x,y],3);
+    depthHull(unit,x,y,29,10+c*4,sign*.22+bob*.13);
+    if(mode===2&&p>.33+i*.07)depthJet(unit,72+(p-.33)*187-i*14,y,11);
+    if(mode===3)depthJet(unit,x+34,y,7+spread*14,2.5);
+    if(mode===4&&p>.34){
+      depthTendon(unit,[x,y],[101,sign*35],[147+(p-.34)*97,0],4);
+    }
+  }
+  if(mode===4&&p>.34)depthJet(unit,147+(p-.34)*97,0,15+28*c,Math.PI);
+}
+
+function commandCapstan(unit,mode,t,p,c,battle=false) {
+  const stride=t*(mode===1?5.5:2);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*39):0,Math.sin(stride)*4);
+  for(const [i,x] of [-42,-13,17,42].entries()){
+    const move=Math.sin(stride+i*Math.PI)*(mode===1?17:6);
+    const end=[x+move,49-Math.max(0,move)*.52];
+    depthTendon(unit,[x*.7,9],[x+move*.4,27],end,6);
+    depthHull(unit,...end,13,5,.06);
+  }
+  depthHull(unit,-11,5,55,22,-.1);
+  for(const side of [-1,1]){
+    const port=[22,side*21];
+    depthHull(unit,...port,14,10,side*t*(mode>=3?5:2));
+    if(mode===3)depthTendon(unit,port,[95,side*39],[159-c*63,side*11],3);
+    if(mode===4&&p>.35){
+      depthTendon(unit,port,[91,side*32],[148+(p-.35)*89,side*21],4);
+      depthJet(unit,148+(p-.35)*89,side*21,12+c*14);
+    }
+  }
+  if(mode===2&&p>.37)depthJet(unit,54+p*139,5,10);
+}
+
+function commandPressureLock(unit,mode,t,p,c,battle=false) {
+  const lift=Math.sin(t*(mode===1?3.9:1.9));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*33):0,lift*(mode===1?26:6));
+  depthHull(unit,-34,0,22,58,.06);
+  for(let i=0;i<3;i++){
+    const y=(i-1)*36, shift=Math.sin(t*3-i)*6+c*(mode===4?i*17:8);
+    depthTendon(unit,[-35,y],[-10,y-10],[15+shift,y],7);
+    depthHull(unit,18+shift,y,47-i*5,13+i*2,-lift*.09);
+    if(mode===2&&p>.35+i*.085)depthJet(unit,68+p*128-i*12,y,11);
+    if(mode===3)depthHull(unit,76+c*15,y,9,15+c*12,0);
+    if(mode===4&&p>.35+i*.065)depthJet(unit,79+(p-.35)*150-i*14,y,13+c*17,1.9);
+  }
+}
+
+function commandSeaStilt(unit,mode,t,p,c,battle=false) {
+  const pace=t*(mode===1?5.6:2.1);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*42):mode===3?c*56:0,Math.sin(pace)*4);
+  depthHull(unit,-13,-4,53,23,-.09);
+  for(let i=0;i<3;i++){
+    const x=i*40-40;
+    const step=Math.sin(pace+i*tau/3);
+    const tip=[x+step*(mode===1?18:6),49-Math.max(0,step)*(mode===1?16:4)];
+    depthTendon(unit,[x*.62,4],[x+step*9,24],tip,6);
+    depthHull(unit,...tip,15,5,step*.12);
+    if(mode===4&&p>.35+i*.06)depthJet(unit,68+(p-.35)*165-i*15,44-i*11,12+c*16,1.45);
+  }
+  if(mode===2&&p>.37)depthJet(unit,59+p*141,-3,10);
+  if(mode===3)depthTendon(unit,[32,11],[76,38],[94+c*39,49],6.3);
+}
+
+function commandPeristaltic(unit,mode,t,p,c,battle=false) {
+  const wave=t*(mode===1?5.6:2.4);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*36):mode===3?-c*57:0,Math.sin(wave)*(mode===1?21:6));
+  let joint=[-75,0];
+  for(let i=0;i<5;i++){
+    const beat=Math.sin(wave-i*.97);
+    const x=joint[0]+24+beat*7+c*9, y=beat*12;
+    depthTendon(unit,joint,[(joint[0]+x)*.5,y+14],[x,y],11);
+    depthHull(unit,x,y,15+c*5,19-beat*4,beat*.21);
+    joint=[x,y];
+    if(mode===2&&p>.35+i*.06)depthJet(unit,72+p*124-i*11,y,10);
+    if(mode===4&&p>.34+i*.05)depthJet(unit,88+(p-.34)*156-i*18,y,13+c*19,1.7);
+  }
+  if(mode===3)depthJet(unit,-79-c*19,0,11+c*24,Math.PI);
+}
+
+function drawAbyssCommand(unit,mode,t) {
+  ctx.save();
+  ctx.translate(233,154);
+  ctx.scale(1.55,1.55);
+  const p=t%2.3/2.3;
+  const c=mode>=2?Math.sin(Math.PI*p)**2:0;
+  const render={limpet:commandLimpet,bellows:commandBellows,crawler:commandCrawler,stratified:commandStratified,capstan:commandCapstan,lock:commandPressureLock,seastilt:commandSeaStilt,peristaltic:commandPeristaltic};
+  render[unit.pressureRig](unit,mode,t,p,c);
+  ctx.restore();
+}
+
+'use strict';
+
+const abyssHadal=[
+  {id:'abyss-keel',name:'ハダル・キール',rank:'中ボス',mobility:'左右浮力翼・横傾斜',
+   origin:'海底谷の横風を測った観測艇。浮力翼を交互に沈めて急な水流を受け流す。',
+   colors:['#a9cddd','#344b61','#d9f5ac'],hadal:'keel',weapons:['翼端射', '片翼潜り', '両翼水槌']},
+  {id:'abyss-blister',name:'ブリスター・ローバー',rank:'機体',mobility:'球嚢・四節吸着',
+   origin:'高圧管に沿う補修機。球嚢の荷重を前へ移しながら四つの足場を順に離す。',
+   colors:['#dbabba','#563e57','#b8f3da'],hadal:'blister',weapons:['嚢口短射', '四節保持', '嚢圧一斉放出']},
+  {id:'abyss-auger',name:'オーガ・スリンク',rank:'機体',mobility:'多環回転・らせん遊泳',
+   origin:'柔らかい堆積物を割らずに進む採泥機。回転環を順に傾けて渦を後ろへ送る。',
+   colors:['#a7d5c2','#385653','#ffcca7'],hadal:'auger',weapons:['環端射', '逆流潜り', '全環渦柱']},
+  {id:'abyss-tubeworm',name:'チューブ・リーチ',rank:'機体',mobility:'殻節伸縮・腹脚',
+   origin:'海底の裂け目から試料を取る管状機。外殻を留めたまま腹脚と前節を交互に送り出す。',
+   colors:['#d5c39a','#5e4c51','#c7e7f1'],hadal:'tubeworm',weapons:['採口払い', '節延ばし', '長節引抜き']},
+  {id:'abyss-ballast',name:'バラスト・クロス',rank:'中ボス',mobility:'双嚢振り子・側転',
+   origin:'沈船調査用の運搬機。二つの浮力嚢を逆向きに振って吊荷を水平に保つ。',
+   colors:['#b6addd','#45516d','#ffce9e'],hadal:'ballast',weapons:['浮嚢端射', '双嚢転撃', '荷重落とし']},
+  {id:'abyss-clamshell',name:'クラムシェル・バンク',rank:'中ボス',mobility:'二枚殻・段階閉鎖',
+   origin:'熱鉱床から脆い鉱石をすくった殻機。上下の殻をずらし、流れに逆らわず収集口を閉じる。',
+   colors:['#e0b6a6','#684854','#c2edcf'],hadal:'clamshell',weapons:['殻端短射', '二殻保持', '完全閉殻圧']},
+  {id:'abyss-membranefan',name:'メンブレン・ファン',rank:'中ボス',mobility:'六膜収縮・旋回遊泳',
+   origin:'海底通信塔の濾過膜を交換する機体。六枚の膜を順にたわませて狭い隙間で旋回する。',
+   colors:['#94d3db','#345360','#fbd0c4'],hadal:'membranefan',weapons:['膜端圧射', '膜折り旋回', '六膜旋流']},
+  {id:'abyss-ventricle',name:'ベントリクル・ドラム',rank:'中ボス',mobility:'二室交互拍動・浮遊',
+   origin:'熱水の流量を一定に保った二室ポンプ。前室を絞る間に後室を開いて流れを止めない。',
+   colors:['#c2b6eb','#51446d','#f9d9a4'],hadal:'ventricle',weapons:['弁間短射', '交互逆送', '双室脈圧']},
+  {id:'abyss-limbnet',name:'リムネット',rank:'中ボス',mobility:'四腕たわみ・吸盤歩行',
+   origin:'海底施設の支柱を外側から渡る作業機。腕を二本ずつ組み替えて残りの吸盤で荷重を支える。',
+   colors:['#adcea2','#45584d','#ffbca7'],hadal:'limbnet',weapons:['吸盤打ち', '対腕拘束', '四腕締め']},
+  {id:'abyss-pumpingheel',name:'ポンプヒール',rank:'中ボス',mobility:'後脚加圧・前脚滑走',
+   origin:'泥に沈んだ台車を移した救助機。後脚の袋に圧を溜めてから前方へ滑り込む。',
+   colors:['#d7a9cf','#594262','#d8edaa'],hadal:'pumpingheel',weapons:['圧口短射', '踵噴進', '全圧体当たり']},
+  {id:'abyss-hadalheart',name:'ハダル・ハート',rank:'大ボス',mobility:'多重圧力袋・求心拍動',
+   origin:'海底都市へ循環水を送った移動中枢。六つの圧力袋が外から内へ順に収縮し、中心の弁に流れを集める。',
+   colors:['#8abddf','#353f64','#ffd0b2'],hadal:'hadalheart',weapons:['分室順射', '外嚢偏圧', '心室・深層圧壊']},
+];
+
+const abyssHadalShapes={
+  keel(unit,flow,pressure){
+    const bank=flow*.72+pressure*.56;
+    for(const side of [-1,1]){
+      depthFin(unit,[-9,side*4],[-37+side*flow*14,side*(31+pressure*16)],side*bank*21);
+    }
+    depthHull(unit,7,0,35,13,bank*.3);
+    return [41,0];
+  },
+  blister(unit,flow,pressure){
+    for(let i=0;i<4;i++){
+      const x=(i-1.5)*22;
+      const lift=Math.sin(flow*3+i)*9;
+      depthTendon(unit,[x,-5],[x+lift,16],[x+lift*1.3,37-pressure*12],5);
+      depthHull(unit,x+lift*1.3,37-pressure*12,11,4,.1);
+    }
+    depthHull(unit,flow*13,-9,29+pressure*8,24-pressure*6,.12*flow);
+    return [42,2];
+  },
+  auger(unit,flow,pressure){
+    for(let i=0;i<7;i++){
+      const x=(i-3)*(15+pressure*4),a=i*.8+flow*1.45;
+      depthHull(unit,x,Math.sin(a)*14,10+Math.abs(Math.cos(a))*9,10,a*.68);
+    }
+    return [64+pressure*12,0];
+  },
+  tubeworm(unit,flow,pressure){
+    for(let i=0;i<5;i++){
+      const x=(i-2)*20+pressure*i*10,y=flow*(i-2)*7;
+      depthHull(unit,x,y,19,16-i*.9,flow*.15);
+      depthTendon(unit,[x,y+4],[x-7,19],[x+flow*10,32],4);
+    }
+    return [61+pressure*40,flow*14];
+  },
+  ballast(unit,flow,pressure){
+    depthHull(unit,0,0,25,19,-flow*.12);
+    for(const side of [-1,1]){
+      const x=side*(36+pressure*17),y=side*flow*24+pressure*10;
+      depthTendon(unit,[side*14,2],[x*.82,18], [x,y],7);
+      depthHull(unit,x,y,22,18,-side*.33+flow*.17);
+    }
+    return [57+pressure*17,flow*24];
+  },
+  clamshell(unit,flow,pressure){
+    for(const side of [-1,1]){
+      ctx.save();
+      ctx.translate(-28,0);
+      ctx.rotate(side*(.28+flow*.19+pressure*.78));
+      depthHull(unit,32,side*13,40,14,side*.11);
+      ctx.restore();
+    }
+    depthHull(unit,-28,0,15,17,.12);
+    return [51,0];
+  },
+  membranefan(unit,flow,pressure){
+    for(let i=0;i<6;i++){
+      const a=i*tau/6+flow*.86;
+      depthFin(unit,[4,0],[Math.cos(a)*(40+pressure*13),Math.sin(a)*(29+pressure*14)],Math.sin(a)*19);
+    }
+    depthHull(unit,0,0,22,15,flow*.32);
+    return [53+pressure*13,0];
+  },
+  ventricle(unit,flow,pressure){
+    for(const side of [-1,1]){
+      const x=side*(25+pressure*11),beat=(1+flow*side)/2;
+      depthHull(unit,x,side*10,19+beat*12+pressure*6,25-beat*9,-side*.3);
+    }
+    depthTendon(unit,[-16,9],[8,flow*17],[39,-10],6);
+    return [56,-10];
+  },
+  limbnet(unit,flow,pressure){
+    depthHull(unit,1,-9,35,18,flow*.18);
+    for(const [i,x] of [-34,-15,17,35].entries()){
+      const turn=Math.sin(flow*3+i),tip=[x+turn*12+pressure*19,39-turn*11];
+      depthTendon(unit,[x,-7],[x+13+turn*11,13],tip,6);
+      depthHull(unit,...tip,10,4,turn*.26);
+    }
+    return [51+pressure*19,10];
+  },
+  pumpingheel(unit,flow,pressure){
+    depthHull(unit,-15,5,29+pressure*11,23-pressure*5,-.25);
+    depthHull(unit,19,-7,30,15,flow*.13);
+    for(const side of [-1,1]){
+      depthTendon(unit,[-18,-side*8],[-7,side*29],[31+pressure*28,side*(28+flow*8)],5);
+    }
+    return [49+pressure*15,-8];
+  },
+  hadalheart(unit,flow,pressure){
+    const valves=[];
+    for(let i=0;i<6;i++){
+      const a=i*tau/6;
+      const pulse=Math.sin(flow*2-i*.85),draw=Math.max(0,pressure*22-i*2);
+      const x=Math.cos(a)*(48-draw+pulse*6),y=Math.sin(a)*(38-draw*.7);
+      depthTendon(unit,[0,0],[x*.64,y*.46],[x,y],7);
+      depthHull(unit,x,y,19+pulse*4,14+pulse*3,a);
+      valves.push([x,y]);
+    }
+    depthHull(unit,0,0,26+pressure*10,22-pressure*5,flow*.2);
+    return valves[0];
+  },
+};
+
+function abyssHadalPose(unit,mode,t,p,pressure,battle=false) {
+  const flow=Math.sin(t*(mode===1?5.1:1.8));
+  ctx.save();
+  if(!battle&&mode===1)ctx.translate(Math.sin(t*2)*46,0);
+  const [x,y]=abyssHadalShapes[unit.hadal](unit,flow,pressure);
+  if(abyssEffects&&p>.34){
+    const advance=(p-.34)*152;
+    if(mode===2)depthJet(unit,x+advance,y,8+pressure*7);
+    if(mode===3)depthTendon(unit,[x,y],[x+55,25+pressure*14],[x+107-advance,14],3);
+    if(mode===4)for(let i=0;i<3;i++){
+      depthJet(unit,x+advance-i*11,y+(i-1)*14,14+pressure*18,1.18);
+    }
+  }
+  ctx.restore();
+}
+
+function drawAbyssHadal(unit,mode,t) {
+  const p=t%2.3/2.3;
+  ctx.save();
+  ctx.translate(233,154);
+  ctx.scale(1.55,1.55);
+  abyssHadalPose(unit,mode,t,p,mode>=2?Math.sin(p*Math.PI)**2:0);
+  ctx.restore();
+}
+
+'use strict';
+
+function drawAbyss(ctx, unit, mode, t, battlePhase) {
+  const battle=battlePhase!==undefined;
+  const inverse=ctx.getTransform().inverse();
+  const [edge, membrane, light] = unit.colors;
+  const phase = battle ? battlePhase : t % 2.3 / 2.3;
+  const pressure = mode >= 2 ? Math.sin(phase * Math.PI) ** 2 : 0;
+  const moving = mode === 1;
+  const pulse = t * unit.cadence * (moving ? 1.6 : 1);
+  const centers = [];
+
+  const thrust = moving && unit.arms === 6 ? Math.sin(t * 3.4) ** 4 : 0;
+  ctx.save();
+  ctx.translate(battle ? 0 : 278 + (moving ? Math.sin(t * 1.9) * 75 : 0),
+    (battle ? 0 : 160) + (moving ? Math.sin(t * 2.6) * 31 : Math.sin(pulse) * 7) - 32 * thrust);
+  if(!battle)ctx.scale(1.55,1.55);
+  ctx.rotate(mode === 3 && unit.arms === 1 ? -pressure * 2.2 : Math.sin(pulse) * .1);
+
+  for (let arm = 0; arm < unit.arms; arm++) {
+    const heading = unit.arms === 1 ? Math.PI : (arm + .5) * Math.PI * 2 / unit.arms;
+    const spine = [];
+    let x = Math.cos(heading) * 13;
+    let y = Math.sin(heading) * 9;
+    for (let i = 0; i <= unit.segments; i++) {
+      const u = i / unit.segments;
+      const wave = Math.sin(pulse - i * .58 + arm * 1.7);
+      const bend = u * wave * unit.curl * (moving ? 2.1 : 1);
+      const squeeze = mode === 4 ? -pressure * (heading - Math.PI) * u : (pressure * .48 + thrust * .9) * u;
+      const angle = heading + bend + squeeze;
+      const width = unit.taper * (1 - .86 * u) * (1 + .11 * wave);
+      const nx = Math.sin(angle) * width;
+      const ny = -Math.cos(angle) * width;
+      spine.push({ x, y, left: [x + nx, y + ny], right: [x - nx, y - ny] });
+      x += Math.cos(angle) * unit.spacing;
+      y += Math.sin(angle) * unit.spacing;
+    }
+    const last = spine.at(-1);
+    if(!battle)centers.push(inverse.transformPoint(ctx.getTransform().transformPoint(last)));
+    plate(spine.map(v => v.left).concat(spine.slice().reverse().map(v => v.right)), membrane, edge);
+    ctx.strokeStyle = edge;
+    ctx.lineWidth = .8;
+    for (const rib of spine.slice(0,-1)) {
+      ctx.beginPath();
+      ctx.moveTo(...rib.left);
+      ctx.lineTo(...rib.right);
+      ctx.stroke();
+    }
+    ctx.fillStyle = light;
+    ctx.beginPath();
+    ctx.arc(last.x,last.y,2 + pressure * 3,0,Math.PI * 2);
+    ctx.fill();
+  }
+
+  const width = unit.arms === 1 ? 26 : unit.arms === 2 ? 19 : 30;
+  const height = unit.arms === 1 ? 12 : unit.arms === 2 ? 19 : 24;
+  ctx.beginPath();
+  ctx.ellipse(0,0,width + pressure * 4,height - pressure * 4,0,0,Math.PI * 2);
+  ctx.fillStyle = membrane;
+  ctx.strokeStyle = edge;
+  ctx.lineWidth = 2;
+  ctx.fill();
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.ellipse(4,0,width * .46,height * .32,0,0,Math.PI * 2);
+  ctx.fillStyle = light;
+  ctx.fill();
+  if (unit.arms === 6) {
+    for (const y of [-13,-5,5,13]) {
+      plate([[-24,y-3],[13,y-3],[19,y],[13,y+3],[-24,y+3]], membrane, edge);
+      if (thrust > .15) {
+        plate([[-24,y-1],[-24-38*thrust,y+4],[-24,y+2]], light, edge);
+      }
+    }
+  }
+  ctx.restore();
+
+  if (battle || mode < 2 || phase < .38 || phase > .94) return;
+  const distance = (phase - .38) / .56;
+  ctx.save();
+  ctx.strokeStyle = light;
+  ctx.globalAlpha = Math.sin(distance * Math.PI);
+  for (const [i, tip] of centers.entries()) {
+    ctx.beginPath();
+    if (mode === 2) {
+      ctx.ellipse(tip.x + distance * 160,tip.y,8+distance * 10,4+distance * 7,0,0,Math.PI * 2);
+    } else if (mode === 3 && unit.arms === 2) {
+      ctx.moveTo(tip.x,tip.y);
+      ctx.bezierCurveTo(tip.x + 30,tip.y + 50,480,120,480 - distance*72,180);
+    } else if (mode === 3) {
+      ctx.arc(tip.x,tip.y,8+distance * 56,-Math.PI*.65,Math.PI*.65);
+    } else {
+      const targetX = 466 + distance * 84;
+      ctx.moveTo(tip.x,tip.y);
+      ctx.quadraticCurveTo(430,tip.y + (i % 2 ? 34 : -34),targetX,160);
+      ctx.moveTo(targetX + distance * 30,160);
+      ctx.ellipse(targetX,160,distance * 30,distance * 8,0,0,Math.PI * 2);
+    }
+    ctx.lineWidth = mode === 4 ? 3.5 : 2;
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+'use strict';
+
+const humanAlly=[
+  {id:'ally-mule',name:'フェリーミュール',rank:'機体',mobility:'車輪・伸縮脚',
+   origin:'崩れた道路を越えて医薬品を運ぶ機体。車輪を持ち上げ、伸縮脚を橋桁に掛けて段差を越える。',
+   colors:['#c8d9db','#3f5b6b','#ffcc65'],platform:'mule',weapons:['誘導短射','橋脚スキップ','連結曳航']},
+  {id:'ally-courier',name:'スカイクーリエ',rank:'中ボス',mobility:'傾転ローター・空中停止',
+   origin:'襲撃を受けた街へ物資を運ぶ垂直離着陸機。左右の推進器を別々に倒し、低空で荷を降ろす。',
+   colors:['#b9e2d9','#386067','#fff0b0'],platform:'courier',weapons:['双翼短射','傾転横跳び','救援路掃射']},
+  {id:'ally-lifeline',name:'ライフライン',rank:'大ボス',mobility:'分割台車・架橋',
+   origin:'避難車両を通す可動橋。前後の台車を離して隙間を越え、橋床を起こせば避難列の盾にもなる。',
+   colors:['#dfcba9','#5e6d68','#9be1ff'],platform:'bridge',weapons:['橋端援護射','起立防壁','橋床転倒撃']},
+];
+const humanEnemy=[
+  {id:'army-checkpoint',name:'ラインキーパー',rank:'機体',mobility:'二足・前面遮蔽',
+   origin:'旧軍の検問を単独で維持した警備機。装甲板を閉じたまま短く前進し、射撃時だけ監視窓を開く。',
+   colors:['#bdbbc4','#51434d','#ff896e'],platform:'shield',weapons:['監視窓射','盾面踏込','検問閉鎖']},
+  {id:'army-shunt',name:'シャントランス',rank:'中ボス',mobility:'単軌条・砲架旋回',
+   origin:'隔離区画の線路を往復する機動砲。車体を線路から動かさず、一段目の旋回台と二段目の砲架で追尾する。',
+   colors:['#9db0c2','#3c4556','#ffaf8f'],platform:'rail',weapons:['短砲身射','連続偏向','軌条全線掃射']},
+  {id:'army-lockdown',name:'ロックダウン',rank:'大ボス',mobility:'三脚・係留展開',
+   origin:'封鎖線の全区画を遠隔で閉鎖する司令機。三脚の先端から係留杭を打ち、複数の遮断扉を展開する。',
+   colors:['#c3a4ad','#4b3c48','#ffe48c'],platform:'tripod',weapons:['三方封鎖射','係留扉展開','全区画一斉閉鎖']},
+];
+
+function humanPanel(unit,x,y,w,h,angle=0) {
+  const [edge,base,mark]=unit.colors;
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.rotate(angle);
+  plate([[-w/2,-h/2+4],[-w/2+8,-h/2],[w/2,-h/2],[w/2,h/2-4],[w/2-7,h/2],[-w/2,h/2]],base,edge);
+  ctx.fillStyle=mark;
+  ctx.fillRect(-w/2+8,-h/2+4,Math.min(18,w*.36),3);
+  ctx.restore();
+}
+
+function humanRod(unit,x,y,tx,ty,width) {
+  humanPanel(unit,(x+tx)/2,(y+ty)/2,Math.hypot(tx-x,ty-y)+4,width,Math.atan2(ty-y,tx-x));
+}
+
+function humanWheel(unit,x,y,t) {
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.rotate(t);
+  const [edge,base,mark]=unit.colors;
+  ctx.beginPath();
+  ctx.arc(0,0,11,0,Math.PI*2);
+  ctx.fillStyle=base;
+  ctx.fill();
+  ctx.strokeStyle=edge;
+  ctx.stroke();
+  ctx.fillStyle=mark;
+  ctx.fillRect(-8,-1,16,2);
+  ctx.restore();
+}
+
+let humanEffects=true;
+function humanBurst(unit,x,y,length,rise) {
+  if(!humanEffects)return;
+  plate([[x,y],[x+10,y-rise],[x+length,y],[x+10,y+rise]],unit.colors[2],unit.colors[0]);
+}
+
+function drawMule(unit,mode,t,p,c) {
+  const stride=Math.sin(t*(mode===1?6:2));
+  ctx.translate(mode===1?Math.sin(t*2)*42:mode===3?c*58:0,mode===3?-c*30:stride*2);
+  for(const side of [-1,1]){
+    const x=side*35, y=31-(mode===1?Math.max(0,stride*side)*12:0)-c*(mode===3?11:0);
+    humanRod(unit,x,5,x+stride*5,y,8);
+    humanWheel(unit,x+stride*5,y,t*(mode===1?7:2));
+  }
+  humanPanel(unit,-6,-4,95,26);
+  humanPanel(unit,-21,-25,38,21);
+  humanPanel(unit,36,-13,38+c*21,10,-.12);
+  if(mode===2&&p>.35)humanBurst(unit,58+p*128,-12,18,4);
+  if(mode===3)humanRod(unit,20,17,81,32,4);
+  if(mode===4) {
+    humanRod(unit,50,-9,184-c*92,16,3);
+    humanPanel(unit,184-c*92,16,25,17);
+  }
+}
+
+function drawCourier(unit,mode,t,p,c) {
+  const bob=Math.sin(t*(mode===1?4:2));
+  ctx.translate(mode===1?Math.sin(t*2)*52:mode===3?c*65:0,bob*(mode===1?17:6)-c*(mode===3?25:0));
+  for(const side of [-1,1]){
+    const y=side*29;
+    humanRod(unit,-16,0,-6,y,11);
+    humanPanel(unit,-6,y,50,13,side*(mode===3?c*.95:bob*.15));
+    if(mode===2&&p>.38)humanBurst(unit,60+p*104,y,15,3);
+    if(mode===4&&p>.35)humanBurst(unit,62+p*103,y*(1.6-p),31,7);
+  }
+  humanPanel(unit,3,0,71,27);
+  humanPanel(unit,28,0,24,17);
+  if(mode===3)humanBurst(unit,-48-c*23,12,24,5);
+}
+
+function drawBridge(unit,mode,t,p,c) {
+  const bend=Math.sin(t*3);
+  const extension=mode===1?bend*13:c*(mode===3?30:9);
+  ctx.translate(mode===1?Math.sin(t*2)*31:0,Math.sin(t*1.9)*2);
+  for(const side of [-1,1]){
+    const x=side*(50+extension);
+    humanPanel(unit,x,18,49,19);
+    for(const offset of [-13,13])humanWheel(unit,x+offset,28,t*(mode===1?6:1));
+    humanRod(unit,x,9,x*.47,-8,6);
+  }
+  humanPanel(unit,0,-9,126+extension,16);
+  for (const side of [-1,1]) {
+    const rise=mode===3 ? c*side*.95 : mode===4 ? -c*side*.47 : 0;
+    humanPanel(unit,side*(28+extension*.6),-19,62,13,rise);
+  }
+  if(mode===2&&p>.37)humanBurst(unit,71+p*121,-19,19,5);
+  if(mode===3)humanPanel(unit,86,-16-c*22,14,28+c*28,c*.36);
+  if(mode===4&&p>.42)for(let i=0;i<3;i++)humanBurst(unit,89+(p-.42)*143-i*14,13+i*11,22,7);
+}
+
+function drawShield(unit,mode,t,p,c,battle=false) {
+  const march=Math.sin(t*(mode===1?7:2));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*48):mode===3?c*54:0,march*3);
+  for(const side of [-1,1]){
+    const ankle=side*19+side*march*(mode===1?18:5);
+    humanRod(unit,side*14,14,ankle,48,13);
+    humanPanel(unit,ankle+5,49,24,9);
+  }
+  humanPanel(unit,-9,0,55,37);
+  const opening=mode===2?c*11:0;
+  for (const side of [-1,1]) humanPanel(unit,26+c*(mode===3?18:3),side*(13+opening),24,23,side*c*(mode===4?-.63:.14));
+  if(mode===2&&p>.37)humanBurst(unit,42+p*123,0,15,4);
+  if(mode===3)humanPanel(unit,45+c*18,17,20,25,c*.27);
+  if(mode===4&&p>.36)for (const side of [-1,1])humanRod(unit,35,side*14,118+p*42,side*(1-c)*32,3.5);
+}
+
+function drawRail(unit,mode,t,p,c,battle=false) {
+  const sway=Math.sin(t*2.7);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*61):0,Math.sin(t*2)*2);
+  humanPanel(unit,0,37,115,9);
+  for(const x of [-38,-12,14,40])humanWheel(unit,x,26,t*(mode===1?8:1));
+  humanPanel(unit,-6,12,101,20);
+  const angle=mode===3?Math.sin(p*9)*.83:mode===4?-.29+c*.61:sway*.15;
+  humanPanel(unit,-10,-7,43,24,angle*.44);
+  humanRod(unit,0,-14,68*Math.cos(angle),-14+68*Math.sin(angle),11);
+  if(mode===2&&p>.38)humanBurst(unit,62+p*135,-14+68*Math.sin(angle),21,5);
+  if(mode===3&&p>.35)humanRod(unit,65,-14+68*Math.sin(angle),164,angle*94,3);
+  if(mode===4&&p>.37)for(let i=0;i<3;i++)humanRod(unit,60,-14+68*Math.sin(angle),193+i*11,angle*95+(i-1)*17,4);
+}
+
+function drawTripod(unit,mode,t,p,c,battle=false) {
+  const stride=Math.sin(t*(mode===1?5:1.8));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*39):0,stride*2);
+  for(const [i,x] of [-54,0,54].entries()){
+    const foot=x+stride*(i===1?-1:1)*(mode===1?17:5);
+    const y=59-(mode===1 ? Math.max(0,stride*(i===1?-1:1))*12 : 0);
+    humanRod(unit,x*.58,8,foot,42,13);
+    humanPanel(unit,foot,y,30,13);
+    if(mode>=3)humanRod(unit,foot,y,foot,y+6+12*c,5);
+  }
+  humanPanel(unit,0,-6,89,36);
+  humanPanel(unit,-10,-31,46,16,c*.14);
+  for(let i=-1;i<=1;i++)humanPanel(unit,40+(mode>=3?c*20:0),i*21,23,17);
+  if(mode===2&&p>.35)for(let i=-1;i<=1;i++)humanBurst(unit,58+p*116-i*12,i*21,14,5);
+  if(mode===3)for(let i=-1;i<=1;i++)humanPanel(unit,111+i*24,13,c*18+8,c*51+9,i*.13);
+  if(mode===4&&p>.38)for(let i=-1;i<=1;i++){
+    humanRod(unit,50,i*21,178+i*19,i*18,3);
+    humanPanel(unit,178+i*19,i*18,9+12*c,22+c*28,i*.13);
+  }
+}
+
+function drawHuman(unit,mode,t) {
+  ctx.save();
+  ctx.translate(233,151);
+  ctx.scale(1.55,1.55);
+  const p=t%2.3/2.3;
+  const charge=mode>=2?Math.sin(p*Math.PI)**2:0;
+  const render={mule:drawMule,courier:drawCourier,bridge:drawBridge,shield:drawShield,rail:drawRail,tripod:drawTripod};
+  render[unit.platform](unit,mode,t,p,charge);
+  ctx.restore();
+}
+
+'use strict';
+
+const armyService=[
+  {id:'army-bollard',name:'ボラード',rank:'機体',mobility:'短脚・遮蔽柱',
+   origin:'旧軍検問で車線を分けた小型機。短脚で移動し、停止すると遮蔽柱を伸ばして通路を狭める。',
+   colors:['#c5b3b3','#524650','#ffc49c'], patrolRig:'bollard',weapons:['柱間短射','遮蔽柱固定','車線閉鎖撃']},
+  {id:'army-arcwheel',name:'アークホイール',rank:'機体',mobility:'弧形車輪・横移動',
+   origin:'隔離線に沿って巡回する弧形輪の警備機。外輪を倒して車体を滑らせ、遮蔽窓を進行方向へ向ける。',
+   colors:['#a6b3cb','#444a61','#fac3a5'], patrolRig:'arcwheel',weapons:['遮蔽窓短射','偏芯急転','弧輪突撃']},
+  {id:'army-fencepost',name:'フェンスポスト',rank:'機体',mobility:'四輪・折畳み柵',
+   origin:'仮設検問を据える車両。折り畳んだ柵を側面から展開し、展開中は前後の車輪を固定する。',
+   colors:['#b9b0a1','#62544e','#f8d580'], patrolRig:'fence',weapons:['柵端短射','側柵防壁','折柵挟撃']},
+  {id:'army-overwatch',name:'オーバーウォッチ',rank:'機体',mobility:'偏向浮上・旋回監視',
+   origin:'地表へ降りずに検問線を読む浮上端末。二基の偏向翼を回して、その場から斜め後ろへ退く。',
+   colors:['#a6ccc9','#3d5866','#ffa98d'], patrolRig:'watch',weapons:['監視線短射','斜後退射','三角監視掃射']},
+  {id:'army-coupler',name:'コンボイ・カプラー',rank:'機体',mobility:'二連履帯・旋回連結器',
+   origin:'護送隊の間に入る連結車。後車を固定点にして前車だけを横へ振り、隊列の切れ目を押さえる。',
+   colors:['#bcb2d6','#504660','#ffd78a'], patrolRig:'coupler',weapons:['連結車短射','護送索引き','二車体突き回し']},
+  {id:'army-visor',name:'バイザー・ライン',rank:'機体',mobility:'遮蔽面開閉・短脚',
+   origin:'通路の監視窓を移設する端末。上下の遮蔽面を畳んで通過し、停止と同時に窓を切り替える。',
+   colors:['#c8b3ba','#534451','#ffd793'],patrolRig:'visor',weapons:['窓間短射','二面閉鎖','遮蔽脇交差射']},
+  {id:'army-buttress',name:'デッドボルト',rank:'機体',mobility:'三点支柱・短距離踏込',
+   origin:'傾いた検問架台を固定する機体。三本の支柱で荷重を受け、一点を外して次の位置へ踏み込む。',
+   colors:['#b6c1a8','#485448','#ffbd93'],patrolRig:'bolt',weapons:['支柱側短射','支点送り','三点固定反動撃']},
+  {id:'army-traverse',name:'トラバース・アイ',rank:'機体',mobility:'回転架台・側方浮上',
+   origin:'封鎖区画を見回る浮上端末。胴を横に流したまま架台を回し、見失った車線を探し直す。',
+   colors:['#acbfda','#424c69','#ffe3a4'],patrolRig:'traverse',weapons:['架台短射','逆回転退避','連続走査射']},
+];
+
+function armyBollard(unit,mode,t,p,c,battle=false) {
+  const gait=Math.sin(t*(mode===1?6.2:2.1));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*44):0,gait*4);
+  for(const side of [-1,1]){
+    const x=side*(24+gait*13);
+    humanRod(unit,side*16,9,x,45,10);
+    humanPanel(unit,x,45,27,9);
+  }
+  humanPanel(unit,0,0,70,31);
+  for(const x of [-24,23]){
+    const y=-15-c*(mode===3?36:15);
+    humanRod(unit,x,-7,x,y,12);
+    humanPanel(unit,x,y,17,12);
+  }
+  if(mode===2&&p>.37)humanBurst(unit,45+p*140,-5,19,4);
+  if(mode===3)humanPanel(unit,52,-11,15,25+c*46);
+  if(mode===4&&p>.35)for(let i=0;i<3;i++)humanBurst(unit,55+(p-.35)*164-i*13,i*17-18,25,6);
+}
+
+function armyArcwheel(unit,mode,t,p,c,battle=false) {
+  const lean=Math.sin(t*(mode===1?5.2:1.9));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*49):mode===3?c*62:0,lean*5);
+  ctx.rotate(lean*.09+(mode===3?c*.47:0));
+  ctx.save();
+  ctx.rotate(t*(mode===1?5.9:2.2));
+  ctx.strokeStyle=unit.colors[0];
+  ctx.lineWidth=7;
+  ctx.beginPath();
+  ctx.arc(0,0,38,-.64,4.8);
+  ctx.stroke();
+  for(const y of [-26,26])humanPanel(unit,9,y,22,12);
+  ctx.restore();
+  humanPanel(unit,2,1,58,28);
+  humanPanel(unit,25,-2,14,11+c*6);
+  if(mode===2&&p>.39)humanBurst(unit,44+p*143,-3,17,4);
+  if(mode===3)humanBurst(unit,-47-c*24,29,19,5);
+  if(mode===4&&p>.36)humanBurst(unit,58+(p-.36)*175,4,35,9);
+}
+
+function armyFence(unit,mode,t,p,c,battle=false) {
+  const turn=Math.sin(t*(mode===1?4.6:2));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*43):0,turn*4);
+  for(const [i,x] of [-43,-15,16,42].entries())humanWheel(unit,x,28,t*(mode===1?6.3:1.7)+i);
+  humanPanel(unit,-5,6,102,29);
+  for(const side of [-1,1]){
+    const y=side*(19+c*17);
+    humanRod(unit,12,side*5,46,y,7);
+    humanPanel(unit,48,y,50,11,side*(.43+c*.77));
+    if(mode===4&&p>.36)humanRod(unit,58,y,120+p*65,side*(29-c*18),4);
+  }
+  if(mode===2&&p>.38)humanBurst(unit,52+p*125,-5,18,5);
+  if(mode===3)humanPanel(unit,76,0,11,41+c*38,c*.1);
+}
+
+function armyWatch(unit,mode,t,p,c,battle=false) {
+  const yaw=Math.sin(t*(mode===1?4.6:2.1));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*51):mode===3?-c*57:0,yaw*(mode===1?23:7));
+  humanPanel(unit,0,0,72,26,yaw*.11);
+  for(const side of [-1,1]){
+    const tip=[-18+c*8,side*(35+yaw*8)];
+    humanRod(unit,-11,side*5,...tip,8);
+    humanPanel(unit,...tip,35,13,side*(.26+c*.78));
+    if(mode===3)humanBurst(unit,tip[0]-30-c*18,tip[1],15,5);
+  }
+  if(mode===2&&p>.38)humanBurst(unit,44+p*148,2,21,4);
+  if(mode===4&&p>.36)for(const y of [-25,0,25])humanRod(unit,36,0,135+p*74,y,3.1);
+}
+
+function armyCoupler(unit,mode,t,p,c,battle=false) {
+  const slip=Math.sin(t*(mode===1?5:2));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*42):mode===4?c*32:0,slip*5);
+  for(const side of [-1,1]){
+    ctx.save();
+    ctx.translate(side*(39+c*12),side*slip*8);
+    ctx.rotate(side*(slip*.18+(mode===4?c*.51:0)));
+    ironTrack(0,12,55,t*(mode===1?41:7),unit);
+    humanPanel(unit,0,-1,58,23);
+    ctx.restore();
+  }
+  humanRod(unit,-25,0,27,slip*8,7);
+  if(mode===2&&p>.36)humanBurst(unit,69+p*126,-6,17,4);
+  if(mode===3)humanRod(unit,67,5,178-c*60,26,3);
+  if(mode===4&&p>.36)for(let i=0;i<3;i++)humanBurst(unit,70+(p-.36)*150-i*13,i*11-4,24,6);
+}
+
+function armyVisor(unit,mode,t,p,c,battle=false) {
+  const stride=Math.sin(t*(mode===1?6:2.1));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*43):0,stride*4);
+  for(const side of [-1,1]){
+    const x=side*24+stride*side*(mode===1?16:5);
+    humanRod(unit,side*16,12,x,45,9);
+    humanPanel(unit,x+4,47,26,8);
+    const y=side*(24+(mode===3?-c*16:c*12));
+    humanPanel(unit,51,y,24,26,side*(.25+c*.52));
+    if(mode===4&&p>.35)humanRod(unit,51,y,154+p*55,side*9,3.4);
+  }
+  humanPanel(unit,-9,0,79,35);
+  if(mode===2&&p>.37)humanBurst(unit,59+p*133,0,18,4);
+  if(mode===3)humanPanel(unit,67,0,12,22+c*39);
+}
+
+function armyBolt(unit,mode,t,p,c,battle=false) {
+  const step=t*(mode===1?5.7:2.1);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*40):mode===3?c*61:0,Math.sin(step)*4);
+  humanPanel(unit,-9,-7,85,29);
+  for(const [i,x] of [-40,0,40].entries()){
+    const stride=Math.sin(step+i*tau/3);
+    const foot=[x+stride*(mode===1?17:6),46+c*5-Math.max(0,stride)*(mode===1?13:3)];
+    humanRod(unit,x*.67,3,...foot,11);
+    humanPanel(unit,...foot,23,9);
+    if(mode===4&&p>.36)humanBurst(unit,69+(p-.36)*147-i*13,25+i*9,22,5);
+  }
+  if(mode===2&&p>.38)humanBurst(unit,46+p*140,-8,18,4);
+  if(mode===3)humanBurst(unit,-47-c*25,42,19,4);
+}
+
+function armyTraverse(unit,mode,t,p,c,battle=false) {
+  const sway=Math.sin(t*(mode===1?4.4:2));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*53):mode===3?-c*55:0,sway*(mode===1?18:6));
+  humanPanel(unit,-8,0,87,28,sway*.13);
+  const angle=mode===3?-c*1.21:sway*.36+c*.19;
+  const tip=[17+51*Math.cos(angle),51*Math.sin(angle)];
+  humanRod(unit,17,0,...tip,11);
+  humanPanel(unit,...tip,17,13,angle);
+  if(mode===2&&p>.37)humanBurst(unit,tip[0]+p*128,tip[1],18,4);
+  if(mode===3)humanBurst(unit,-52-c*24,14,22,5);
+  if(mode===4&&p>.35)for(let i=0;i<3;i++)humanRod(unit,...tip,153+p*54,(i-1)*29+sway*11,3);
+}
+
+function drawArmyService(unit,mode,t) {
+  ctx.save();
+  ctx.translate(233,154);
+  ctx.scale(1.55,1.55);
+  const p=t%2.3/2.3,c=mode>=2?Math.sin(p*Math.PI)**2:0;
+  const render={bollard:armyBollard,arcwheel:armyArcwheel,fence:armyFence,watch:armyWatch,coupler:armyCoupler,visor:armyVisor,bolt:armyBolt,traverse:armyTraverse};
+  render[unit.patrolRig](unit,mode,t,p,c);
+  ctx.restore();
+}
+
+'use strict';
+
+const armyCommand=[
+  {id:'army-bulkhead',name:'バルクヘッド',rank:'中ボス',mobility:'四脚・遮断扉',
+   origin:'地下連絡路を閉じる移動隔壁。四脚を開いて伏せ、左右の扉を中央へ引き込む。',
+   colors:['#b5becf','#414a60','#ffd190'], blockade:'doors',weapons:['扉間短射','遮断扉閉鎖','四脚・区画圧縮']},
+  {id:'army-echelon',name:'エシュロン・コンボイ',rank:'中ボス',mobility:'三連履帯・斜行',
+   origin:'監視線に沿って車列の間隔を保つ護送機。三車体が別々に旋回し、射撃時に斜めの列を作る。',
+   colors:['#bea5a8','#55424b','#bce8e4'], blockade:'column',weapons:['先頭車短射','後車牽引','三列斜交射']},
+  {id:'army-anchor',name:'アンカー・ハウンド',rank:'中ボス',mobility:'多脚・独立係留',
+   origin:'旧軍の浮桟橋を係留した六脚機。中脚を支点にして前脚を送り、二本の索で反動を分ける。',
+   colors:['#b8bba4','#525947','#ffb98f'], blockade:'anchors',weapons:['係留口短射','双索引き戻し','六脚締め返し']},
+  {id:'army-citadel',name:'パリメーター・シタデル',rank:'大ボス',mobility:'装甲環・分割移動',
+   origin:'物資倉庫を囲う八枚の可動壁をまとめた司令機。壁の一部を開き、内側の指揮車だけを次の区画へ送る。',
+   colors:['#c6b8d9','#493e60','#ffd87e'], blockade:'citadel',weapons:['装甲環順射','環壁閉止','全周封鎖・隔壁一斉射']},
+  {id:'army-pincer',name:'ピンサー・コルドン',rank:'中ボス',mobility:'四脚・対向盾',
+   origin:'二つの車路を一つへ絞る検問機。四脚で立ち位置を変え、左右の盾を斜めに寄せて進路を閉じる。',
+   colors:['#bfb0bf','#544454','#ffd896'],blockade:'pincer',weapons:['盾間短射','対向盾閉鎖','両翼挟撃']},
+  {id:'army-redoubt',name:'レダウト・カラム',rank:'大ボス',mobility:'伸縮砲座・分割履帯',
+   origin:'封鎖線を移設する移動砲台。前後の履帯を交互に固定し、車体から三つの砲座を順に押し出す。',
+   colors:['#abbdd4','#3f4b5f','#ffba94'],blockade:'redoubt',weapons:['三座順射','砲座引込防壁','封鎖線・三段掃射']},
+];
+
+function blockadeDoors(unit,mode,t,p,c,battle=false) {
+  const step=Math.sin(t*(mode===1?5.4:2));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*43):0,step*4+(mode===3?c*10:0));
+  for(const [i,x] of [-42,-16,16,42].entries()){
+    const gait=step*(i%2?1:-1);
+    const foot=[x+gait*(mode===1?16:6),47-Math.max(0,gait)*(mode===1?13:3)];
+    humanRod(unit,x*.8,7,...foot,11);
+    humanPanel(unit,...foot,24,9);
+  }
+  humanPanel(unit,-12,1,77,32);
+  for(const side of [-1,1]){
+    const y=side*(mode===3?29-c*22:24+c*12);
+    humanRod(unit,15,side*8,50,y,7);
+    humanPanel(unit,51,y,19,36,side*(.27+c*.48));
+    if(mode===4&&p>.38)humanRod(unit,51,y,155+p*53,side*(27-c*15),4);
+  }
+  if(mode===2&&p>.37)humanBurst(unit,62+p*129,0,18,4);
+}
+
+function blockadeColumn(unit,mode,t,p,c,battle=false) {
+  const turn=Math.sin(t*(mode===1?4.7:2));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*42):0,turn*4);
+  for(let i=-1;i<=1;i++){
+    const x=i*52,y=i*(turn*13+c*(mode===4?23:10));
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.rotate(i*turn*.18+c*i*.34);
+    ironTrack(0,16,45,t*(mode===1?36:6)+i,unit);
+    humanPanel(unit,0,0,44,25);
+    ctx.restore();
+    if(mode===2&&p>.42+i*.06)humanBurst(unit,x+24+p*135,y,16,4);
+    if(mode===4&&p>.36)humanRod(unit,x,y,147+p*56,i*29,3.5);
+  }
+  if(mode===3)humanRod(unit,58,7,175-c*65,27,4);
+}
+
+function blockadeAnchors(unit,mode,t,p,c,battle=false) {
+  const walk=t*(mode===1?5.8:2.2);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*43):0,Math.sin(walk)*4);
+  for(let i=0;i<6;i++){
+    const x=i*16-40;
+    const stride=Math.sin(walk+i*Math.PI)*(mode===1?15:5);
+    humanRod(unit,x,9,x+stride,48-Math.max(0,stride)*.7,7.5);
+    humanPanel(unit,x+stride,47-Math.max(0,stride)*.7,17,7);
+  }
+  humanPanel(unit,-9,0,93,29);
+  for(const side of [-1,1]){
+    const port=[41,side*15];
+    humanPanel(unit,...port,23,12,c*.2*side);
+    if(mode===3)humanRod(unit,...port,164-c*56,side*23,3.5);
+    if(mode===4&&p>.35)humanRod(unit,...port,163+p*41,side*(27-c*18),4);
+  }
+  if(mode===2&&p>.37)humanBurst(unit,54+p*136,3,18,4);
+}
+
+function blockadeCitadel(unit,mode,t,p,c,battle=false) {
+  const roll=t*(mode===1?2.5:1.3);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*1.8)*39):0,Math.sin(roll)*5);
+  for(let i=0;i<8;i++){
+    const a=i*tau/8+roll*.35;
+    const r=54+(mode===3?-c*22:mode===4?c*17:0);
+    const x=Math.cos(a)*r,y=Math.sin(a)*r*.77;
+    humanPanel(unit,x,y,34,14,a+Math.PI*.5);
+    if(mode===2&&p>.35+i*.032)humanBurst(unit,x+21+p*113,y,15,4);
+    if(mode===4&&p>.37)humanRod(unit,x,y,153+p*52,i%2?24:-24,3.4);
+  }
+  humanPanel(unit,mode===1?Math.sin(roll)*13:0,0,63,30);
+  if(mode===3)humanPanel(unit,76,0,13,35+c*47,c*.16);
+}
+
+function blockadePincer(unit,mode,t,p,c,battle=false) {
+  const gait=t*(mode===1?5.9:2.1);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*41):0,Math.sin(gait)*4);
+  for(const [i,x] of [-40,-15,15,40].entries()){
+    const step=Math.sin(gait+i*Math.PI)*(mode===1?16:5);
+    const foot=[x+step,46-Math.max(0,step)*.58];
+    humanRod(unit,x*.72,7,...foot,10);
+    humanPanel(unit,...foot,23,8);
+  }
+  humanPanel(unit,-10,0,81,31);
+  for(const side of [-1,1]){
+    const y=side*(28-(mode===3?c*22:-c*9));
+    const x=51+(mode===4?c*28:0);
+    humanRod(unit,15,side*10,x,y,8);
+    humanPanel(unit,x,y,31,14,side*(.58+c*.63));
+    if(mode===4&&p>.35)humanRod(unit,x,y,152+p*54,side*(13-c*8),3.6);
+  }
+  if(mode===2&&p>.37)humanBurst(unit,57+p*133,0,17,4);
+  if(mode===3)humanPanel(unit,68,0,12,24+c*43);
+}
+
+function blockadeRedoubt(unit,mode,t,p,c,battle=false) {
+  const drive=t*(mode===1?5.1:1.9);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*33):0,Math.sin(drive)*4);
+  for(const side of [-1,1]){
+    const x=side*38+Math.sin(drive+side*Math.PI*.5)*(mode===1?14:4);
+    ironTrack(x,29,55,t*(mode===1?45:6)+side,unit);
+    humanPanel(unit,x,13,59,25);
+  }
+  humanPanel(unit,-14,-8,92,26);
+  for(let i=0;i<3;i++){
+    const y=(i-1)*22;
+    const extension=mode===4?Math.max(0,Math.sin(p*Math.PI-i*.41))*34:mode===3?-c*14:0;
+    const x=41+extension;
+    humanRod(unit,2,y,x,y,8);
+    humanPanel(unit,x,y,31,14);
+    if(mode===2&&p>.35+i*.07)humanBurst(unit,x+16+p*128,y,17,5);
+    if(mode===4&&p>.35+i*.06)humanRod(unit,x+14,y,155+p*56,y*1.45,3.8);
+  }
+  if(mode===3)humanPanel(unit,65,0,13,43+c*46,.16*c);
+}
+
+function drawArmyCommand(unit,mode,t) {
+  ctx.save();
+  ctx.translate(233,154);
+  ctx.scale(1.55,1.55);
+  const p=t%2.3/2.3,c=mode>=2?Math.sin(p*Math.PI)**2:0;
+  const render={doors:blockadeDoors,column:blockadeColumn,anchors:blockadeAnchors,citadel:blockadeCitadel,pincer:blockadePincer,redoubt:blockadeRedoubt};
+  render[unit.blockade](unit,mode,t,p,c);
+  ctx.restore();
+}
+
 // This file is embedded with the shared Wildlife Lab renderers in a closure.
-const unitsById=new Map([...wildlife,...wildlifeRange,...wildlifeCommand,...swarm,...nullMachines,...nullService,...nullCommand].map(unit=>[unit.id,unit]));
+const unitsById=new Map([...wildlife,...wildlifeRange,...wildlifeCommand,...swarm,...nullMachines,...nullService,...nullCommand,...nullFrontier,...iron,...ironService,...ironCommand,...ironForge,...crystal,...crystalService,...crystalCommand,...crystalFaults,...abyss,...abyssService,...abyssCommand,...abyssHadal,...humanEnemy,...armyService,...armyCommand].map(unit=>[unit.id,unit]));
 function drawSwarmBattle(unit,mode,t,phase,_pose,_battle,attack,showEffects) {
   drawSwarm(unit,mode,t,phase,attack,showEffects);
+}
+
+function crystalWalkerBattle(unit,mode,t,phase,_pose,battle) {
+  crystalWalker(unit,mode,phase,t,battle);
+}
+function crystalMirrorsBattle(unit,mode,t,phase,_pose,battle) {
+  crystalMirrors(unit,mode,phase,t,battle);
+}
+function crystalStrataBattle(unit,mode,t,phase,_pose,battle) {
+  crystalStrata(unit,mode,phase,t,battle);
+}
+
+function drawAbyssBattle(unit,mode,t,phase) {
+  drawAbyss(ctx,unit,mode,t,phase);
 }
 
 const campaignRigs=new Map([
@@ -2275,6 +5039,121 @@ const campaignRigs=new Map([
   ['enemy-null-19',['null-capstan',serviceNullCapstan,0]],
   ['enemy-null-20',['null-offset',nullOffset,8]],
   ['enemy-null-21',['null-sluice',nullSluice,6]],
+  ['enemy-null-22',['null-dovetail',nullFrontierPose,0]],
+  ['enemy-null-23',['null-keystone',nullFrontierPose,0]],
+  ['enemy-null-24',['null-louver',nullFrontierPose,7]],
+  ['enemy-null-25',['null-platen',nullFrontierPose,0]],
+  ['enemy-null-26',['null-ferrule',nullFrontierPose,7]],
+  ['enemy-null-27',['null-pantograph',nullFrontierPose,0]],
+  ['enemy-null-28',['null-escapement',nullFrontierPose,0]],
+  ['enemy-null-29',['null-citadel',nullFrontierPose,11]],
+  ['enemy-iron-00',['iron-foundry',drawFoundry,0]],
+  ['enemy-iron-01',['iron-gauge',drawCrawler,0]],
+  ['enemy-iron-02',['iron-cutter',ironCutter,0]],
+  ['enemy-iron-03',['iron-castor',ironBalance,0]],
+  ['enemy-iron-04',['iron-truss',commandTruss,0]],
+  ['enemy-iron-05',['iron-rack',ironRack,8]],
+  ['enemy-iron-06',['iron-riveter',ironRiveter,0]],
+  ['enemy-iron-07',['iron-tension',ironTension,0]],
+  ['enemy-iron-08',['iron-slag',ironSlag,0]],
+  ['enemy-iron-09',['iron-shear',commandShear,0]],
+  ['enemy-iron-10',['iron-keelrail',ironMaglev,12]],
+  ['enemy-iron-11',['iron-bogie',commandBogie,0]],
+  ['enemy-iron-12',['iron-punch',ironPress,0]],
+  ['enemy-iron-13',['iron-reclaimer',drawReclaimer,0]],
+  ['enemy-iron-14',['iron-rollingmill',commandRollingMill,0]],
+  ['enemy-iron-15',['iron-converter',commandConverter,0]],
+  ['enemy-iron-20',['iron-gantry',commandGantry,0]],
+  ['enemy-iron-21',['iron-indexer',commandIndexer,0]],
+  ['enemy-iron-22',['iron-straddle',commandStraddle,0]],
+  ['enemy-iron-16',['iron-crank',ironForgePose]],
+  ['enemy-iron-17',['iron-ratchetjaw',ironForgePose]],
+  ['enemy-iron-18',['iron-hopper',ironForgePose]],
+  ['enemy-iron-19',['iron-ladle',ironForgePose]],
+  ['enemy-iron-23',['iron-rollercouple',ironForgePose]],
+  ['enemy-iron-24',['iron-screwjack',ironForgePose]],
+  ['enemy-iron-25',['iron-sinter',ironForgePose]],
+  ['enemy-iron-26',['iron-shunt',ironForgePose]],
+  ['enemy-iron-27',['iron-scissor',ironForgePose]],
+  ['enemy-iron-28',['iron-forgepress',ironForgePose]],
+  ['enemy-iron-29',['iron-blastkeep',ironForgePose]],
+  ['enemy-crystal-00',['crystal-stratum',crystalStrataBattle,0]],
+  ['enemy-crystal-01',['crystal-palimpsest',crystalWalkerBattle,0]],
+  ['enemy-crystal-02',['crystal-cleaver',serviceCrystalBlade,0]],
+  ['enemy-crystal-03',['crystal-rosette',serviceCrystalRosette,0]],
+  ['enemy-crystal-04',['crystal-ravelin',ravelin,2]],
+  ['enemy-crystal-05',['crystal-catenary',serviceCrystalTrain,9]],
+  ['enemy-crystal-06',['crystal-louver',serviceCrystalShutters,0]],
+  ['enemy-crystal-07',['crystal-arch',serviceCrystalArch,2]],
+  ['enemy-crystal-08',['crystal-moirage',crystalMirrorsBattle,11]],
+  ['enemy-crystal-09',['crystal-spindle',serviceCrystalSpindle,12]],
+  ['enemy-crystal-10',['crystal-keystone',serviceCrystalKeystone,0]],
+  ['enemy-crystal-11',['crystal-archive',tessera,10]],
+  ['enemy-crystal-12',['crystal-gaugefork',serviceCrystalGaugefork,0]],
+  ['enemy-crystal-13',['crystal-sill',serviceCrystalSill,7]],
+  ['enemy-crystal-14',['crystal-geode',geode,0]],
+  ['enemy-crystal-15',['crystal-mantle',mantle,0]],
+  ['enemy-crystal-16',['crystal-anticline',anticline,0]],
+  ['enemy-crystal-17',['crystal-terrace',terrace,0]],
+  ['enemy-crystal-18',['crystal-dovetail',dovetail,0]],
+  ['enemy-crystal-19',['crystal-caryatid',caryatid,0]],
+  ['enemy-crystal-20',['crystal-isocline',crystalFaultPose,0]],
+  ['enemy-crystal-21',['crystal-bipyramid',crystalFaultPose,12]],
+  ['enemy-crystal-22',['crystal-lamella',crystalFaultPose,6]],
+  ['enemy-crystal-23',['crystal-twinhinge',crystalFaultPose,0]],
+  ['enemy-crystal-24',['crystal-cleavage',crystalFaultPose,0]],
+  ['enemy-crystal-25',['crystal-facetweave',crystalFaultPose,8]],
+  ['enemy-crystal-26',['crystal-outrigger',crystalFaultPose,0]],
+  ['enemy-crystal-27',['crystal-mosaicroot',crystalFaultPose,0]],
+  ['enemy-crystal-28',['crystal-petalwheel',crystalFaultPose,0]],
+  ['enemy-crystal-29',['crystal-caustic',crystalFaultPose,13]],
+  ['enemy-abyss-00',['abyss-vent',drawAbyssBattle,11]],
+  ['enemy-abyss-01',['abyss-siphon',drawAbyssBattle,8]],
+  ['enemy-abyss-02',['abyss-tether',depthTether,6]],
+  ['enemy-abyss-03',['abyss-urchin',depthSphere,0]],
+  ['enemy-abyss-04',['abyss-limpet',commandLimpet,0]],
+  ['enemy-abyss-05',['abyss-plummet',depthPlummet,10]],
+  ['enemy-abyss-06',['abyss-ray',depthRay,10]],
+  ['enemy-abyss-07',['abyss-silt',depthSilt,0]],
+  ['enemy-abyss-08',['abyss-crawler',commandCrawler,0]],
+  ['enemy-abyss-09',['abyss-loop',depthLoop,9]],
+  ['enemy-abyss-10',['abyss-valve',depthValve,9]],
+  ['enemy-abyss-11',['abyss-bellows',commandBellows,8]],
+  ['enemy-abyss-12',['abyss-brine',depthBrine,8]],
+  ['enemy-abyss-13',['abyss-seastilt',commandSeaStilt,0]],
+  ['enemy-abyss-14',['abyss-capstan',commandCapstan,0]],
+  ['enemy-abyss-15',['abyss-thermocline',commandStratified,12]],
+  ['enemy-abyss-16',['abyss-lock',commandPressureLock,10]],
+  ['enemy-abyss-18',['abyss-bathy',drawAbyssBattle,11]],
+  ['enemy-abyss-21',['abyss-peristaltic',commandPeristaltic,10]],
+  ['enemy-abyss-17',['abyss-keel',abyssHadalPose,7]],
+  ['enemy-abyss-19',['abyss-blister',abyssHadalPose,0]],
+  ['enemy-abyss-20',['abyss-auger',abyssHadalPose,8]],
+  ['enemy-abyss-22',['abyss-tubeworm',abyssHadalPose,0]],
+  ['enemy-abyss-23',['abyss-ballast',abyssHadalPose,9]],
+  ['enemy-abyss-24',['abyss-clamshell',abyssHadalPose,4]],
+  ['enemy-abyss-25',['abyss-membranefan',abyssHadalPose,10]],
+  ['enemy-abyss-26',['abyss-ventricle',abyssHadalPose,9]],
+  ['enemy-abyss-27',['abyss-limbnet',abyssHadalPose,0]],
+  ['enemy-abyss-28',['abyss-pumpingheel',abyssHadalPose,0]],
+  ['enemy-abyss-29',['abyss-hadalheart',abyssHadalPose,10]],
+  ['enemy-07',['army-checkpoint',drawShield,0]],
+  ['enemy-08',['army-arcwheel',armyArcwheel,0]],
+  ['enemy-09',['army-bollard',armyBollard,0]],
+  ['enemy-12',['army-lockdown',drawTripod,0]],
+  ['enemy-13',['army-fencepost',armyFence,0]],
+  ['enemy-14',['army-bulkhead',blockadeDoors,0]],
+  ['enemy-15',['army-overwatch',armyWatch,9]],
+  ['enemy-18',['army-shunt',drawRail,0]],
+  ['enemy-19',['army-visor',armyVisor,0]],
+  ['enemy-20',['army-coupler',armyCoupler,0]],
+  ['enemy-23',['army-citadel',blockadeCitadel,0]],
+  ['enemy-24',['army-echelon',blockadeColumn,0]],
+  ['enemy-25',['army-traverse',armyTraverse,9]],
+  ['enemy-26',['army-buttress',armyBolt,0]],
+  ['enemy-28',['army-redoubt',blockadeRedoubt,0]],
+  ['enemy-30',['army-anchor',blockadeAnchors,0]],
+  ['enemy-31',['army-pincer',blockadePincer,0]],
 ].map(([key,[id,draw,altitude=0]])=>[key,{unit:unitsById.get(id),draw,altitude}]));
 
 function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX) {
@@ -2285,6 +5164,11 @@ function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX) 
   const pose=mode>=2?Math.sin(phase*Math.PI)**2:0;
   const size=.36*scale;
   const y=ground-20*scale-rig.altitude*(state===4?1-phase:1);
+  const previousIronEffects=ironEffects;
+  const previousCrystalEffects=crystalEffects;
+  const previousAbyssEffects=abyssEffects;
+  const previousHumanEffects=humanEffects;
+  ironEffects=crystalEffects=abyssEffects=humanEffects=Number.isFinite(targetX);
   ctx=context;
   ctx.save();
   try {
@@ -2300,6 +5184,10 @@ function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX) 
   } finally {
     ctx.restore();
     ctx=null;
+    ironEffects=previousIronEffects;
+    crystalEffects=previousCrystalEffects;
+    abyssEffects=previousAbyssEffects;
+    humanEffects=previousHumanEffects;
   }
   if(mode===2&&fighter.attack===0&&rig.altitude&&Number.isFinite(targetX)&&phase>.36&&phase<.7){
     const reach=Math.min(Math.abs(targetX-x),220);
