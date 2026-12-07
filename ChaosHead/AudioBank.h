@@ -1,6 +1,7 @@
 #pragma once
 #include <atomic>
 #include "Storage.h"
+#include "../runtime/Voice.h"
 namespace device {
 class AudioBank {
  Storage&storage;chaos::AssetCache sounds;struct Track{File file;int id=-1;chaos::WavInfo info{};bool valid=false;uint8_t*mem=nullptr;size_t memBytes=0;} tracks[6]; // mem: HTTP のとき曲を丸ごと PSRAM に持つ（SD の機種は file から少しずつ読む）
@@ -10,7 +11,7 @@ class AudioBank {
  static constexpr size_t kBufSamples=4096; // 256 ms/枚。キューは 2 枚までなので最大 512 ms 先まで積め、1 フレームが長くても途切れない（実測 12/06: 1024 サンプルでは戦闘 30 秒に 187 回）
  int16_t(*buffers)[kBufSamples]=nullptr; // PSRAM（内部 RAM を背景キャッシュへ回すため）。prepare で確保
  std::atomic<bool> busy[3]{};
- static void release(void*arg,const void*data,uint8_t channel){if(channel!=0)return;auto*self=(AudioBank*)arg;for(int i=0;i<3;i++)if(data==self->buffers[i])self->busy[i].store(false,std::memory_order_release);}
+ static void release(void*arg,const void*data,uint8_t channel){auto*self=(AudioBank*)arg;if(channel==4){if(self->voice)self->voice->released(data);return;}if(channel!=0)return;for(int i=0;i<3;i++)if(data==self->buffers[i])self->busy[i].store(false,std::memory_order_release);}
  bool verifyTrack(Track&t,int id){
 if(httpMode()){
   // 曲を 1 本ずつ取って PSRAM へ（予算を超える・取れない・CRC 違いは false＝その曲は鳴らない。ゲームは続く）。
@@ -45,6 +46,7 @@ if(httpMode()){
   CardLease lease;stream=meta->file;if(!stream||stream.size()!=r->bytes||!stream.seek(meta->info.offset)){stream=File();return false;}streamInfo=meta->info;remaining=streamInfo.bytes;current=id;running=true;hasQueued=starved=false;return true;
  }
 public:
+ chaos::voice::Controller*voice=nullptr; // 台詞の声（runtime/Voice.h）。チャンネル 4 を使う。声の間は BGM を下げ、stop で声も止める
  bool muted=false; // 出力の音量だけ 0 にする。再生処理・SD 読み込み・バッファ供給は通常どおり（計測の条件を変えない）
  void setMuted(bool m){muted=m;M5.Speaker.setVolume(m?0:128);}
  // 設定の音量（0..10。6 が従来の固定の音量: BGM 80・効果音 150）。チャンネルごとの音量だけを変える（再生処理・SD 読み込みは同じ）
@@ -63,7 +65,8 @@ public:
   return n;
  }
  void stop(){
-  running=false;pending=-1;M5.Speaker.stop();M5.Speaker.end(); // joins playback task before immutable PCM cache is freed
+  if(voice)voice->stop();running=false;pending=-1;M5.Speaker.stop();M5.Speaker.end(); // joins playback task before immutable PCM cache is freed
+  if(voice)voice->release();
   {CardLease lease;stream=File();for(auto&t:tracks)freeTrack(t);}streamMem=nullptr;
 if(httpMode()){
   // 効果音は毎回取り直さない（44 本・約 1.9MB の通信を戦闘のたびに繰り返さないため）。台帳が入れ替わったときだけ捨てる
@@ -119,7 +122,8 @@ if(httpMode()){
   const int16_t*pcm=(const int16_t*)((const uint8_t*)a->data+info.offset);M5.Speaker.playRaw(pcm,info.bytes/2,info.sampleRate,false,1,channel,important);
  }
  void update(){
-  M5.Speaker.setChannelVolume(0,bgmVolume(millis()<duckUntil?38:80));if(!running)return;if(pending==current)pending=-1;
+  if(voice)voice->pump();
+  M5.Speaker.setChannelVolume(0,bgmVolume(millis()<duckUntil||(voice&&voice->busy())?38:80));if(!running)return;if(pending==current)pending=-1;
   if(pending>=0&&pending!=current){bool held=false;for(auto&b:busy)held|=b.load(std::memory_order_acquire);if(!M5.Speaker.isPlaying(0)&&!held){int id=pending;pending=-1;if(!openTrack(id)){running=false;readErrors++;}}else return;}
  for(int fill=0;fill<3;fill++){
   if(M5.Speaker.isPlaying(0)>=2)return;

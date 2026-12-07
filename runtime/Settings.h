@@ -12,7 +12,7 @@
 #include <stddef.h>
 namespace chaos { namespace settings {
 constexpr uint8_t kVersion = 1;
-constexpr size_t kBytes = 10;              // 版 1 の保存の大きさ（encode の並び）
+constexpr size_t kBytes = 11;              // 版 1 の保存の大きさ（encode の並び。11 バイト目＝声の音量は後から足した。短い保存は初期値）
 constexpr uint8_t kVolumeMax = 10;         // 音量 0..10（6 が従来の固定の音量）
 constexpr uint8_t kBrightnessLevels = 5;   // 明るさ 1..5（3 が従来の明るさ）
 constexpr uint8_t kTextSpeeds = 5;         // 文字送り 0..4（1 文字あたりの ms。2 が従来の 35ms）
@@ -23,6 +23,7 @@ constexpr int16_t kTiltOffsetLimit = 1999; // 傾きの基準（1/1000 g）。de
 struct Data {
   uint8_t version = kVersion;
   uint8_t bgm = 6, sfx = 6;        // 0..kVolumeMax
+  uint8_t voice = 6;               // 台詞の声の音量 0..kVolumeMax（実機。0 は声を出さない）
   uint8_t brightness = 3;          // 1..kBrightnessLevels（CoreS3 だけ）
   uint8_t story = 1;               // 物語（会話・章の扉・航行）を出す
   uint8_t tilt = 1, tiltSens = 2;  // 傾き操作（CoreS3 だけ）
@@ -40,6 +41,7 @@ inline void sanitize(Data& d) {
   d.version = kVersion;
   if (d.bgm > kVolumeMax) d.bgm = def.bgm;
   if (d.sfx > kVolumeMax) d.sfx = def.sfx;
+  if (d.voice > kVolumeMax) d.voice = def.voice;
   if (d.brightness < 1 || d.brightness > kBrightnessLevels) d.brightness = def.brightness;
   d.story = d.story ? 1 : 0;
   d.tilt = d.tilt ? 1 : 0;
@@ -49,11 +51,11 @@ inline void sanitize(Data& d) {
   if (d.textSpeed >= kTextSpeeds) d.textSpeed = def.textSpeed;
   d.autoAdvance = d.autoAdvance ? 1 : 0;
 }
-// 保存の形（kBytes バイト・リトルエンディアン）: 版, bgm, sfx, 明るさ, 物語, 傾き, 感度, 負荷の表示, 基準の下位, 基準の上位
+// 保存の形（kBytes バイト・リトルエンディアン）: 版, bgm, sfx, 明るさ, 物語, 傾き, 感度, 負荷の表示, 基準の下位, 基準の上位, 声の音量
 inline void encode(const Data& d, uint8_t* out) {
   out[0] = kVersion; out[1] = d.bgm; out[2] = d.sfx; out[3] = d.brightness; out[4] = d.story; out[5] = d.tilt; out[6] = d.tiltSens; out[7] = d.showLoad;
   const uint16_t off = uint16_t(d.tiltOffsetMilli);
-  out[8] = uint8_t(off & 255); out[9] = uint8_t(off >> 8);
+  out[8] = uint8_t(off & 255); out[9] = uint8_t(off >> 8); out[10] = d.voice;
 }
 // 読めたら true。読めない（空・版 0）ときは out は初期値のまま false（端末は古い置き場からの読み替えへ進む）。
 // 版が違っても、先頭からの並びは同じ約束なので、ある分だけ読む。文字送り・自動送りは触らない（初期値のまま。端末が写す）。
@@ -68,6 +70,7 @@ inline bool decode(const uint8_t* p, size_t n, Data& out) {
   if (n > 6) out.tiltSens = p[6];
   if (n > 7) out.showLoad = p[7];
   if (n > 9) out.tiltOffsetMilli = int16_t(uint16_t(p[8]) | uint16_t(p[9]) << 8);
+  if (n > 10) out.voice = p[10];
   sanitize(out);
   return true;
 }
@@ -95,10 +98,13 @@ inline Data adoptLegacyTilt(bool on, uint8_t sens, float offset) {
 }
 
 // 設定に並べる項目（この順に並ぶ）。端末に無い機能・今は関係の無い項目は出さない（Menu::visible）。
-enum class Item : uint8_t { Bgm = 0, Sfx, Brightness, Story, TextSpeed, AutoAdvance, Tilt, TiltSens, TiltCal, ShowLoad, Diagnostics, Reset, Launcher, Close, Count };
+enum class Item : uint8_t { Bgm = 0, Sfx, Brightness, Story, TextSpeed, AutoAdvance, Tilt, TiltSens, TiltCal, ShowLoad, Diagnostics, Reset, Launcher, Close, Voice, Count };
+// 並ぶ順（数値は保存・ブラウザの項目番号なので変えず、Voice は後ろの番号のまま、効果音の次に並べる）
+constexpr Item kOrder[] = { Item::Bgm, Item::Sfx, Item::Voice, Item::Brightness, Item::Story, Item::TextSpeed, Item::AutoAdvance, Item::Tilt, Item::TiltSens, Item::TiltCal, Item::ShowLoad, Item::Diagnostics, Item::Reset, Item::Launcher, Item::Close };
 // 端末が持つ機能
 constexpr uint8_t kCapDevice = 1;    // CoreS3: 明るさ・傾き・診断の画面
 constexpr uint8_t kCapLauncher = 2;  // ランチャー（M5BootLoader）から起動した
+constexpr uint8_t kCapVoice = 4;     // 台詞の声がある端末（実機。ブラウザは自前で足すまで出さない）
 // 押した結果。Changed＝値が変わった（端末はすぐ反映する）、Calibrate＝傾きを測って setTiltOffset() を呼ぶ、
 // Diagnostics＝診断の画面へ、ResetArmed＝もう 1 回押すと初期値、ResetDone＝初期値に戻した、Launcher＝保存してランチャーへ、Close＝保存して閉じる。
 enum class Action : uint8_t { None = 0, Changed, Calibrate, Diagnostics, ResetArmed, ResetDone, Launcher, Close };
@@ -116,6 +122,7 @@ struct Menu {
       case Item::TiltSens: case Item::TiltCal: return (caps & kCapDevice) && data.tilt;
       case Item::TextSpeed: case Item::AutoAdvance: return data.story;
       case Item::Launcher: return caps & kCapLauncher;
+      case Item::Voice: return caps & kCapVoice;
       case Item::Count: return false;
       default: return true;
     }
@@ -124,7 +131,7 @@ struct Menu {
   void build() {
     const Item was = count ? items[cursor < count ? cursor : 0] : Item::Bgm;
     count = 0;
-    for (uint8_t i = 0; i < uint8_t(Item::Count); i++) if (visible(Item(i))) items[count++] = Item(i);
+    for (const Item it : kOrder) if (visible(it)) items[count++] = it;
     cursor = 0;
     for (uint8_t i = 0; i < count; i++) if (items[i] == was) cursor = i;
   }
@@ -137,7 +144,7 @@ struct Menu {
   // 項目の値（段・あり/なし）。値を持たない項目は -1
   int value(Item i) const {
     switch (i) {
-      case Item::Bgm: return data.bgm; case Item::Sfx: return data.sfx; case Item::Brightness: return data.brightness;
+      case Item::Bgm: return data.bgm; case Item::Sfx: return data.sfx; case Item::Voice: return data.voice; case Item::Brightness: return data.brightness;
       case Item::Story: return data.story; case Item::TextSpeed: return data.textSpeed; case Item::AutoAdvance: return data.autoAdvance;
       case Item::Tilt: return data.tilt; case Item::TiltSens: return data.tiltSens; case Item::ShowLoad: return data.showLoad;
       default: return -1;
@@ -150,6 +157,7 @@ struct Menu {
     switch (i) {
       case Item::Bgm: data.bgm = clampU8(v, 0, kVolumeMax); break;
       case Item::Sfx: data.sfx = clampU8(v, 0, kVolumeMax); break;
+      case Item::Voice: data.voice = clampU8(v, 0, kVolumeMax); break;
       case Item::Brightness: data.brightness = clampU8(v, 1, kBrightnessLevels); break;
       case Item::Story: data.story = v ? 1 : 0; break;
       case Item::TextSpeed: data.textSpeed = clampU8(v, 0, kTextSpeeds - 1); break;
@@ -170,7 +178,7 @@ struct Menu {
     const int d = dir < 0 ? -1 : 1;
     auto cycle = [&](int lo, int hi) { const int n = hi - lo + 1; return lo + ((value(i) - lo + d) % n + n) % n; };
     switch (i) {
-      case Item::Bgm: case Item::Sfx: set(i, cycle(0, kVolumeMax)); return Action::Changed;
+      case Item::Bgm: case Item::Sfx: case Item::Voice: set(i, cycle(0, kVolumeMax)); return Action::Changed;
       case Item::Brightness: set(i, cycle(1, kBrightnessLevels)); return Action::Changed;
       case Item::TextSpeed: set(i, cycle(0, kTextSpeeds - 1)); return Action::Changed;
       case Item::TiltSens: set(i, cycle(0, kTiltLevels - 1)); return Action::Changed;
@@ -193,7 +201,7 @@ struct Menu {
     uint32_t h = 2166136261u;
     auto add = [&](uint32_t v) { h = (h ^ v) * 16777619u; };
     add(cursor); add(count); add(resetArm); add(caps);
-    add(data.bgm); add(data.sfx); add(data.brightness); add(data.story); add(data.tilt); add(data.tiltSens); add(data.showLoad);
+    add(data.bgm); add(data.sfx); add(data.voice); add(data.brightness); add(data.story); add(data.tilt); add(data.tiltSens); add(data.showLoad);
     add(uint16_t(data.tiltOffsetMilli)); add(data.textSpeed); add(data.autoAdvance);
     return h | 1u;
   }
