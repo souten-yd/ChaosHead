@@ -313,8 +313,9 @@ v1 と同じ 44 の key を作り直し、ゲームの呼び出しは変えま�
 **比べる用**: SonicForge の効果音生成（Stable Audio 3 Small-SFX）で、同じ 44 key を作りました（`assets/audio/v2/sfx_sa/`、manifest の `sfxAlt`）。
 - 生の音で満値に貼り付いた所を数え、割れた音には試聴の頁で「割れあり」と出します。割れた音は既定に採りません。
 - 本番の SonicForge 0.7.0 には、重い音で満値を平らに切る不具合があります（導入班の測定で 10 本中 4 本）。
-- 結果（2026-12-07）: 44 本中 **14 本が割れあり**（生の音で満値に 8 標本以上が貼り付く）。割れあり: base_destroy・beam_fire・blackhole_impact・machinegun_burst・missile_impact・organic_claw・organic_destroy・organic_ultimate_fire・particle_fire・particle_impact・rail_fire・ram_impact・ultimate_fire・unit_destroy。
-- 割れなしの 30 本は、手元の合成と並べて耳で選べます（試聴の頁の「新（Stable Audio 生成）」）。既定は手元の合成のままです。
+- 0.7.0 の結果（2026-12-07）: 44 本中 14 本が割れあり（満値に貼り付く）。
+- **0.8.0（満値の切り詰めを直した版・開発用 9147）で 58 key（ストーリーの 14 本を足した全部）を作り直し、割れは 0 本**。LUFS の中央値 -15.2。いま `sfx_sa/` と manifest の `sfxAlt` はこの 0.8.0 の物です。SonicForge の生成は 2 秒未満を受け付けないので、短い音（亡霊命令・会話の送り）は 2 秒で作って頭の無音を切りました。
+- key ごとの聞き比べは `preview/sfx-compare.html`。既定は手元の合成のままで、採る方は人が選びます。
 
 **声の見本: 27 行を採用・0 行を不採用**（主な人物 9 人＋種族の代表 10 人）。
 
