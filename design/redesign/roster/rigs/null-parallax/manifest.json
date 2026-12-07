@@ -1,0 +1,77 @@
+{
+  "unit": "null-parallax",
+  "source": "../../sprites/null-parallax.png",
+  "sourceSha256": "bf98b9345f8f96d5cceca758cfb5daaf047e1749a52572428cbe53d9ff79dcd0",
+  "drawOrder": [
+    "rear_vane",
+    "front_vane",
+    "chassis",
+    "aerial"
+  ],
+  "parts": {
+    "rear_vane": {
+      "path": "rear_vane.png",
+      "origin": [
+        51,
+        59
+      ],
+      "pivot": [
+        35,
+        4
+      ],
+      "size": [
+        42,
+        15
+      ],
+      "sha256": "727432412c63aa0f3fde547d44e1fa970a9a3fcd2bd41eb89a18954762511b51"
+    },
+    "front_vane": {
+      "path": "front_vane.png",
+      "origin": [
+        166,
+        110
+      ],
+      "pivot": [
+        8,
+        3
+      ],
+      "size": [
+        38,
+        21
+      ],
+      "sha256": "3eec4fd7be88c73f6c6e081999728646d3545006342916995cb3446245bb935b"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        62,
+        21
+      ],
+      "pivot": [
+        66,
+        133
+      ],
+      "size": [
+        130,
+        134
+      ],
+      "sha256": "6467e7084452a8f9a9ff9d9186324129d80f58922f61c6ee60c6d63b27b84468"
+    },
+    "aerial": {
+      "path": "aerial.png",
+      "origin": [
+        137,
+        3
+      ],
+      "pivot": [
+        8,
+        29
+      ],
+      "size": [
+        67,
+        31
+      ],
+      "sha256": "392e92be1be1d897f5ed57b71a24dbf3d62807032efb001e9967d0f6fe362e70"
+    }
+  }
+}

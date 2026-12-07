@@ -103,3 +103,8 @@ Spine Courier uses allied hybrid slot `hybrid-39`. Its painted cargo
 rack, tail and two leg groups articulate independently. The stock
 special attack braces the legs and lowers the cargo rack. The
 alternate finisher compresses and springs forward.
+
+Parallax uses the Null relay slot `enemy-null-05`. Its aerial angles
+into a beam shot while the two vector vanes stabilize the hollow frame.
+The special clip spreads the vanes and the finisher shifts the frame
+forward as the vanes fold.
