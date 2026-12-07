@@ -71,25 +71,28 @@ async function verifyBrowser(browser) {
   assert.deepEqual(selection, {missing: [], present: Object.values(idPairs).map(() => true)});
   await page.close();
 
-  const failed = await browser.newPage();
-  await failed.addInitScript(uri => {
-    const decode = Image.prototype.decode;
-    Image.prototype.decode = function() {
-      return this.src === uri ? Promise.reject(new Error('Injected decode failure')) : decode.call(this);
-    };
-  }, parts['abyss-vent'].hull);
-  await failed.goto(url);
-  assert.deepEqual(await failed.evaluate(async () => {
-    await drawFactionRig.ready;
-    const canvas = document.createElement('canvas');
-    const ctx = canvas.getContext('2d');
-    return {
-      missing: drawFactionRig.missingArt(),
-      drew: drawFactionRig(ctx, {key:'enemy-abyss-00'}, {state:0, side:1}, 80, 80, 0, 1.25, 0),
-      visible: ctx.getImageData(0, 0, 160, 100).data.some((value, index) => index % 4 === 3 && value > 0),
-    };
-  }), {missing: ['abyss-vent'], drew: true, visible: true});
-  await failed.close();
+  for (const id of ['abyss-vent', 'swarm-stitch']) {
+    const failed = await browser.newPage();
+    await failed.addInitScript(uri => {
+      const decode = Image.prototype.decode;
+      Image.prototype.decode = function() {
+        return this.src === uri ? Promise.reject(new Error('Injected decode failure')) : decode.call(this);
+      };
+    }, parts[id].hull);
+    await failed.goto(url);
+    const rendered = await failed.evaluate(async key => {
+      await drawFactionRig.ready;
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      return {
+        missing: drawFactionRig.missingArt(),
+        drew: drawFactionRig(ctx, {key}, {state:0, side:1}, 80, 80, 0, 1.25, 0),
+        visible: ctx.getImageData(0, 0, 160, 100).data.some((value, index) => index % 4 === 3 && value > 0),
+      };
+    }, idPairs[id]);
+    assert.deepEqual(rendered, {missing: [id], drew: true, visible: true});
+    await failed.close();
+  }
 }
 
 (async () => {

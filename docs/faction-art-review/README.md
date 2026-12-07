@@ -53,6 +53,8 @@
 
 [完成デザイン](swarm-concept.png) · [試験場 Before/After・分解](swarm-comparison.png) · [CoreS3実寸 Before/After](swarm-cores3-comparison.png) · [CoreS3 35ポーズ](swarm-cores3-poses.png)
 
+[本編ステージ6のステッチ](swarm-browser-stitch.png)と[本編ステージ34のキャリア・ランタン](swarm-browser-lantern.png)は、ホストのブラウザで演習モードから撮影しました。同じ2編隊を100画面描いて画素を読み戻した試験では、5回の中央値は変更前199.7 ms、変更後214.5 msでした。ファームウェアのコンパイルと並行した計測で、各回にばらつきがあります。[計測値](swarm-browser-bench.json)
+
 ## Phase 1 の代表候補
 
 | 勢力 | 試験場 ID | 動作の比較点 |
