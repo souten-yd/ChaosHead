@@ -13,16 +13,17 @@ import json, os
 ROOT = Path(__file__).resolve().parents[1]
 STAGES_PER_CHAPTER = 10
 
-# Which script the build uses. 'codex' (default) is story/chapterNN.json + story/opening.json.
+# Which script the build uses. 'rewrite' (default since 2026-12-07) is story/rewrite/; 'codex' is story/chapterNN.json + story/opening.json.
 # 'rewrite' is the restructured script in story/rewrite/ (chapterNN.json, prologue.json,
 # outline.json for stages without dialogue yet, cg_refs.json). Choose it with
-# CHAOS_STORY_SCRIPT=rewrite or `story/build_all.py --script rewrite`. See docs/STORY_REWRITE.md.
+# CHAOS_STORY_SCRIPT=codex or `story/build_all.py --script codex` for the earlier script. See docs/STORY_REWRITE.md.
 SCRIPTS = {'codex': 'story', 'rewrite': 'story/rewrite'}
+DEFAULT_SCRIPT = 'rewrite'
 REWRITE_AUTHOR = 'claude-rewrite'
 
 
 def script_name():
-    name = os.environ.get('CHAOS_STORY_SCRIPT', 'codex') or 'codex'
+    name = os.environ.get('CHAOS_STORY_SCRIPT', DEFAULT_SCRIPT) or DEFAULT_SCRIPT
     if name not in SCRIPTS:
         raise SystemExit(f'unknown story script {name!r}; choose one of {sorted(SCRIPTS)}')
     return name
@@ -60,6 +61,27 @@ def outline_source(root=ROOT):
     return {row['stage']: row for row in json.loads(path.read_text())['stages']}
 
 
+def added_ids(root=ROOT):
+    """Ids that story/apply_chapters.py appends to story/characters.json for some script (every
+    script's cast_additions.json and the expansion set).  The built characters.json holds them
+    after the 65 original characters; the originals are what is left without them."""
+    ids = set()
+    for directory in SCRIPTS.values():
+        path = root / directory / 'cast_additions.json'
+        if path.exists():
+            ids |= {c['id'] for c in json.loads(path.read_text())['characters']}
+    path = root / 'story/expansion/characters.json'
+    if path.exists():
+        ids |= {c['id'] for c in json.loads(path.read_text())}
+    return ids
+
+
+def base_characters(root=ROOT):
+    """The original characters of story/characters.json, without any script's additions."""
+    added = added_ids(root)
+    return [c for c in json.loads((root / 'story/characters.json').read_text()) if c['id'] not in added]
+
+
 def cast_additions(root=ROOT):
     """New characters of the selected script, shown by name until their portrait arrives."""
     path = script_dir(root) / 'cast_additions.json'
@@ -84,7 +106,7 @@ def expansion_cast(root=ROOT, taken=()):
     path = root / 'story/expansion/characters.json'
     if script_name() == 'codex' or not path.exists():
         return []
-    base = {c['id'] for c in json.loads((root / 'story/characters.json').read_text())}
+    base = {c['id'] for c in base_characters(root)}
     rows = []
     for c in json.loads(path.read_text()):
         if c['id'] in base:

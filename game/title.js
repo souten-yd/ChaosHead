@@ -43,8 +43,9 @@ const ChaosTitle=(()=>{
  const btn=(label,sub,onclick,extra={})=>{const b=element('button',{type:'button',onclick,...extra},label);if(sub)b.append(element('small',{textContent:sub}));return b};
  function summary(){const s=setting(0),cr=setting(1),c=core.titleContinueStage();return `作戦 ${String(c).padStart(2,'0')} ／ CR ${cr}${s>=100?' ／ 全作戦解放':''}`}
  function heading(){return [element('div',{className:'mark',textContent:'CHAOS HEAD — MOBILE FORTRESS SIEGE'}),element('h1',{innerHTML:'ASHEN <b>HORIZON</b>'}),element('div',{className:'ja',textContent:'灰燼の地平線'}),element('div',{className:'rule'})]}
+ let pointerMoved=false;addEventListener('pointermove',e=>{if(e.movementX||e.movementY)pointerMoved=true},{passive:true});
  function renderMenu(){mode='menu';const cursor=core.titleCursor(),items=[['はじめから',core.titleHasProgress()?'前の進行は保管されます':'プロローグから'],['続きから',core.titleHasProgress()?summary():'記録がありません'],['設定','音・物語・保管した進行']];
-  const menu=element('div',{className:'menu',role:'menu'},...items.map(([label,sub],i)=>{const b=btn(label,sub,()=>choose(core.titleSelect(i)),{role:'menuitem',disabled:!core.titleEnabled(i)});b.dataset.item=i;if(i===cursor)b.classList.add('cursor');b.onpointerenter=()=>{if(!b.disabled)setCursor(i)};return b}));
+  const menu=element('div',{className:'menu',role:'menu'},...items.map(([label,sub],i)=>{const b=btn(label,sub,()=>choose(core.titleSelect(i)),{role:'menuitem',disabled:!core.titleEnabled(i)});b.dataset.item=i;if(i===cursor)b.classList.add('cursor');b.onpointerenter=e=>{/* a pointer resting where the last click was must not move the default item (続きから) */if(!b.disabled&&(e.pointerType!=='mouse'||pointerMoved))setCursor(i)};return b}));
   stack.replaceChildren(...heading(),menu,element('div',{className:'press',textContent:'↑↓ で選び Enter で決定'}));
   menu.querySelector('.cursor')?.focus({preventScroll:true})}
  function setCursor(i){for(let k=0;k<3&&core.titleCursor()!==i;k++)core.titleMove(i>core.titleCursor()?1:-1);for(const b of stack.querySelectorAll('.menu button'))b.classList.toggle('cursor',+b.dataset.item===core.titleCursor())}
@@ -71,7 +72,7 @@ const ChaosTitle=(()=>{
  function onKey(e){if(!open)return;if(storyUI?.busy)return;const k=e.key;e.stopPropagation();
   if(mode==='menu'){if(k==='ArrowUp'||k==='ArrowDown'){core.titleMove(k==='ArrowUp'?-1:1);setCursor(core.titleCursor());stack.querySelector('.menu .cursor')?.focus({preventScroll:true});e.preventDefault()}else if(k==='Enter'||k===' '){if(document.activeElement?.closest?.('.menu'))return;choose(core.titleChoose());e.preventDefault()}}
   else if(k==='Escape'){mode==='confirm'?choose(core.titleAnswer(0)):(core.titleOpen(),renderMenu());e.preventDefault()}}
- function show(){if(!loaded)return;open=true;core.titleOpen();prepareFortress();try{root.classList.toggle('calm',localStorage.getItem('chaoshead.title.calm')==='1')}catch(e){}
+ function show(){if(!loaded)return;open=true;pointerMoved=false;core.titleOpen();prepareFortress();try{root.classList.toggle('calm',localStorage.getItem('chaoshead.title.calm')==='1')}catch(e){}
   root.hidden=false;fit();$('titleFoot').textContent=`v${(window.ChaosStoryRelease?.releasedThrough?'物語 作戦 01–'+String(window.ChaosStoryRelease.releasedThrough).padStart(2,'0')+' 公開 ・ ':'')}ローカルセーブ ・ 500 機体`.replace(/^v/,'');renderMenu();t0=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
  function close(){open=false;cancelAnimationFrame(raf);root.hidden=true;window.scrollTo(0,0)}
  window.addEventListener('keydown',onKey,true);window.addEventListener('resize',()=>{if(open)fit()});

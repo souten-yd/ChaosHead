@@ -3,13 +3,16 @@
   "productionComplete": false,
   "errors": [],
   "pending": [
-    "Direction/expression/mouth/eye/pose layers are not produced"
+    "6 new characters wait for portraits: f0_20, f3_10, f4_10, f6_10, f10_10, f5_10",
+    "Missing base portraits: f0_10,f0_11,f0_12,f0_13,f0_14,f0_15,f0_16,f0_17,f0_18,f0_19,f0_20,f10_10,f10_5,f10_6,f10_7,f10_8,f10_9,f11_5,f11_6,f11_7,f11_8,f11_9,f1_5,f1_6,f1_7,f1_8,f1_9,f2_5,f2_6,f2_7,f2_8,f2_9,f3_10,f3_5,f3_6,f3_7,f3_8,f3_9,f4_10,f4_5,f4_6,f4_7,f4_8,f4_9,f5_10,f5_5,f5_6,f5_7,f5_8,f5_9,f6_10,f6_5,f6_6,f6_7,f6_8,f6_9,f7_5,f7_6,f7_7,f7_8,f7_9,f8_5,f8_6,f8_7,f8_8,f8_9,f9_5,f9_6,f9_7,f9_8,f9_9",
+    "Direction/expression/mouth/eye/pose layers are not produced",
+    "No appearance: f0_14,f0_15,f0_18,f10_6,f2_5,f2_6,f2_7,f2_8,f3_5,f3_6,f3_9,f4_9,f5_7,f5_8,f6_7,f7_7,f7_8,f8_7,f8_8"
   ],
-  "characters": 65,
+  "characters": 136,
   "stages": 100,
-  "lines": 1869,
-  "uniqueTexts": 1869,
-  "speakersUsed": 65,
+  "lines": 2079,
+  "uniqueTexts": 2075,
+  "speakersUsed": 117,
   "actualBasePortraits": 65,
   "actualRgb565": 70,
   "actualExpressionVariants": 5,

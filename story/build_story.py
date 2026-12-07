@@ -68,7 +68,9 @@ if expansion_manifest.is_file():
  records=json.loads(expansion_manifest.read_text())['records']
  expansion_art={record['id']:'data:image/png;base64,'+base64.b64encode((expansion/record['path']).read_bytes()).decode()
                 for record in records if record['format']=='rgba-png'}
- data['expansionCharacters']=[dict(character,portraitImage=expansion_art[character['id']])
+ # When the script casts an expansion character its picture is already in data.portraits (story/index.html
+ # falls back to it); embedding it twice would cost ~3 MB in each of game/index.html and story/bundle.js.
+ data['expansionCharacters']=[dict(character,**({} if character['id'] in art else {'portraitImage':expansion_art[character['id']]}))
                               for character in json.loads((expansion/'characters.json').read_text())
                               if character['id'] in expansion_art]
 (S/'bundle.js').write_text('window.ChaosStoryData='+json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+';\n')
@@ -77,8 +79,10 @@ print(f'{len(scenes)} scenes compiled; {len(art)} actual base portraits; draft s
 manifest=json.loads((S/'portrait_manifest.json').read_text())
 records={r['id']:r for r in manifest['records'] if r['format']=='rgb565le' and r['state']['expression']=='neutral'}
 portrait=['// Generated actual RGB565 references only.','#pragma once','#include <stdint.h>','namespace chaos { namespace story {','struct Portrait {const char*path;uint32_t bytes,crc;};','inline const Portrait portraits[]={']
+# Expansion characters cast by the script (portraitStatus 'expansion') use the expansion set's RGB565 file.
+expansion_rgb={r['id']:dict(r,path='expansion/'+r['path']) for r in json.loads((S/'expansion/manifest.json').read_text())['records'] if r['format']=='rgb565le'} if (S/'expansion/manifest.json').is_file() else {}
 for c in chars:
- r=records.get(c['id'])
+ r=records.get(c['id']) or (expansion_rgb.get(c['id']) if c.get('portraitStatus')=='expansion' else None)
  portrait.append('{%s,%d,%du},'%(json.dumps('/ChaosHead/story/'+r['path']) if r else 'nullptr',r['bytes'] if r else 0,r['crc32'] if r else 0))
 portrait+=['};','}}']
 (ROOT/'runtime/StoryPortraits.h').write_text('\n'.join(portrait)+'\n')

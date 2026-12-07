@@ -22,6 +22,9 @@ release = check.release
 def sandbox(keep_chapters=None):
     """A copy of the story sources. keep_chapters=N removes chapterNN.json beyond N, so the tests
     can add chapters even when the repository already ships all of them."""
+    # The release mechanics are the same code for both scripts; they are pinned here with the
+    # earlier script's layout (story/chapterNN.json), selected for this test only (ReleaseTests restores it).
+    os.environ['CHAOS_STORY_SCRIPT'] = 'codex'
     directory = tempfile.TemporaryDirectory()
     root = Path(directory.name)
     shutil.copytree(ROOT / 'story', root / 'story', ignore=shutil.ignore_patterns('art', 'evidence', 'bundle.js', 'boss', 'source', 'sprites'))
@@ -60,6 +63,14 @@ def complete_chapter(root, number):
 
 
 class ReleaseTests(unittest.TestCase):
+    def setUp(self):
+        self.saved = os.environ.pop('CHAOS_STORY_SCRIPT', None)
+
+    def tearDown(self):
+        os.environ.pop('CHAOS_STORY_SCRIPT', None)
+        if self.saved is not None:
+            os.environ['CHAOS_STORY_SCRIPT'] = self.saved
+
     def test_repository_release_is_valid_and_built(self):
         errors, warnings, info = check.check_sources()
         self.assertEqual(errors, [])
@@ -203,11 +214,16 @@ class RewriteScriptTests(unittest.TestCase):
         else:
             os.environ['CHAOS_STORY_SCRIPT'] = self.saved
 
-    def test_default_script_is_unchanged(self):
+    def test_default_script_is_the_rewrite_and_codex_still_builds(self):
         os.environ.pop('CHAOS_STORY_SCRIPT', None)
-        self.assertEqual(release.script_name(), 'codex')
+        self.assertEqual(release.script_name(), 'rewrite')
+        self.assertEqual(release.compute()['script'], 'rewrite')
+        self.assertEqual(release.compute()['releasedThrough'], 100)
+        os.environ['CHAOS_STORY_SCRIPT'] = 'codex'
         self.assertNotIn('script', release.compute())
         self.assertEqual(release.cast_additions(), [])
+        errors, _, _ = check.check_sources()
+        self.assertEqual(errors, [], 'the earlier script must keep building with --script codex')
 
     def test_rewrite_sources_pass_the_release_check(self):
         os.environ['CHAOS_STORY_SCRIPT'] = 'rewrite'
