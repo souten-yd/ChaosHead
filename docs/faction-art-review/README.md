@@ -38,7 +38,7 @@
 
 完成デザインを画像生成し、母体と柔軟部のPNGに分けました。柔軟部の各断面を既存の背骨に追従させ、末端座標と攻撃モーションを維持しています。CoreS3は同じ描画をRGB565に変換して事前生成します。共通Rigの `preview/poses.html` は元の素材を表示します。
 
-[完成デザイン](abyss-concept.png) · [試験場 Before/After・分解](abyss-comparison.png) · [CoreS3 実寸 Before/After](abyss-cores3-comparison.png) · [CoreS3 35ポーズ](abyss-cores3-poses.png) · [Original コンタクトシート](original/)
+[完成デザイン](abyss-concept.png) · [試験場 Before/After・分解](abyss-comparison.png) · [CoreS3 実寸 Before/After](abyss-cores3-comparison.png) · [CoreS3 35ポーズ](abyss-cores3-poses.png) · [Original 500体のコンタクトシート](original/) · [種族別試験場283体のコンタクトシート](lab/)
 
 [ブラウザ演習の戦闘画面](abyss-browser-training.png)は本編の作戦5で撮影しました。[320×240 比較画面](abyss-cores3-320x240.png)はSD背景と実際のRGB565データを画素等倍で合成したホスト画像です。
 
@@ -74,7 +74,7 @@ python tools/build_playable_packs.py
 python -m unittest discover -s tests -p test_dist.py
 ```
 
-既存のFactionArtは全体で182件です。今回は3件だけを更新しました。1体282,240 bytes、最大9体の画素データは2,540,160 bytesです。35ポーズ、72×56、透過キー `0xf81f`、既存のCRC検証とステージ事前読み込みを使います。これらは資料と生成ファイルからの確認値です。[RGB565比較値](atlas-metrics.json)のラン数は同色連続区間の数です。この経路は非圧縮RGB565を使用します。CoreS3実機でのFPS、PSRAM実測、BGM・SFX・物語との同時使用、戦闘中のSD読み込み回数の計測は未実施です。
+既存のFactionArtは全体で182件です。今回は3件だけを更新しました。1体282,240 bytes、最大9体の画素データは2,540,160 bytesです。35ポーズ、72×56、透過キー `0xf81f`、既存のCRC検証とステージ事前読み込みを使います。これらは資料と生成ファイルからの確認値です。既存のHTTP用楽曲上限は1,843,200 bytes、音声出力3バッファは24,576 bytes、物語アート枠は1,572,864 bytesです。各上限を足した値は実使用量を表しません。[RGB565比較値](atlas-metrics.json)のラン数は同色連続区間の数です。この経路は非圧縮RGB565を使用します。CoreS3実機でのFPS、PSRAM実測、BGM・SFX・物語との同時使用、戦闘中のSD読み込み回数の計測は未実施です。
 
 
 ホストのheadless Chromiumで、3体の描画を100画面繰り返して画素を読み戻した場合、5回の中央値は変更前506.8 ms、変更後693.4 msでした。ファームウェアのコンパイルと並行した計測です。ブラウザのFPSとCoreS3のFPSはこの計測の対象外です。[ホスト計測値](browser-bench.json)
