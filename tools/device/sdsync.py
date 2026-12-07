@@ -4,6 +4,8 @@
   sdsync.py --port P --src .runtime/sd --dry-run  送る物の一覧だけ
   sdsync.py --port P --src ... --verify           サイズが同じ物も機器側で sha256 を計算して照合する（遅い）
   sdsync.py --port P --src ... --delete-extra     src に無い /ChaosHead/ 以下の物を機器から消す
+  sdsync.py --port P --src ... --voice            台詞の声（/ChaosHead/voice/・約 410MB）も送る。既定は送らず、機器側の声も消さない
+                                                  （USB シリアルでは遅すぎる。カードリーダーで SD へ直接コピーするのが現実的）
 差分の決め方: 機器の一覧（sdls -r）のサイズ、および機器の /ChaosHead/.sha256sum（前回の同期で書く sha256 の台帳）と、手元の sha256 を比べる。
 台帳に無い物は機器側で sha256 を測る。manifest.bin / manifest.json は最後に送る（途中で切れても古い台帳と整合した状態が残るように）。
 送り終えたら sdinit（機器が素材を読み直す）。戦闘中・bench/soak 中は機器が拒否する。送る途中で切れても元のファイルは壊れない（.tmp へ書いて CRC を確かめてから置き換え）。
@@ -76,9 +78,13 @@ ap.add_argument("--dry-run", action="store_true")
 ap.add_argument("--verify", action="store_true")
 ap.add_argument("--delete-extra", action="store_true")
 ap.add_argument("--no-reload", action="store_true")
+ap.add_argument("--voice", action="store_true")
 a = ap.parse_args()
 
 local = local_tree(a.src)
+VOICE = "/ChaosHead/voice/"
+if not a.voice:
+    local = {p: f for p, f in local.items() if not p.startswith(VOICE)}
 if "/ChaosHead/manifest.bin" not in local:
     sys.exit("src に ChaosHead/manifest.bin が無い")
 print("手元 %d ファイル、sha256 を計算..." % len(local), flush=True)
@@ -108,7 +114,7 @@ try:
                 todo.append((p, "sha"))
         elif side[p] != sums[p]:
             todo.append((p, "changed"))
-    extra = [p for p in remote if p not in local and p != SIDECAR and not p.endswith(".tmp")]
+    extra = [p for p in remote if p not in local and p != SIDECAR and not p.endswith(".tmp") and (a.voice or not p.startswith(VOICE))]
     print("送る %d / 同じ %d / 機器だけにある %d" % (len(todo), len(local) - len(todo), len(extra)))
     if a.dry_run:
         for p, why in todo[:50]:

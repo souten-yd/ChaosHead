@@ -40,6 +40,14 @@ public:
   return wifiSet_&&configured_;
  }
  bool wifiUp()const{return WiFi.status()==WL_CONNECTED;}
+ // 声の取り込みタスク用: 別の HTTPClient/Client で同じ取り寄せ先（鍵つき）へ GET を始める。待たない（つながっていなければ false）
+ bool openOn(HTTPClient&h,WiFiClient&c,WiFiClientSecure&s,const char*path){
+  if(!wifiUp()||!configured_)return false;char full[200];if(strlen(prefix_)+strlen(path)>=sizeof full)return false;strcpy(full,prefix_);strcat(full,path);
+  h.setConnectTimeout(2500);h.setTimeout(5000);h.useHTTP10(false);
+  if(tls_){s.setInsecure();if(!h.begin(s,host_,port_,full,true))return false;}else if(!h.begin(c,host_,port_,full))return false;
+  if(bearer_)h.addHeader("Authorization","Bearer "+key_);return true;
+ }
+
  // つなぐ（最大 timeoutMs 待つ）。つながっていれば即 true
  bool ensureWifi(uint32_t timeoutMs){
   if(wifiUp())return true;if(!wifiSet_||!configured_)return false;

@@ -436,3 +436,12 @@ v1 と同じ 44 の key を作り直し、ゲームの呼び出しは変えま�
 - 18 語を `tts_readings.json` の先頭に足しました。後ろの語（光晶など）に先に置き換えられないようにするためです。
 - 各語に、見つけた行・直す前と後の書き下しと書き起こしを記録しました。直した 40 行はすべて関門に通りました。
 - 「長を下げろ→おさをさげろ」は文脈からの推定です。書き手の確認を待ちます。
+
+**実機（CoreS3・StopWatch）への組み込み**（2026-12-08・実機は未確認）:
+- 声の元は 1 つ（status が ok の wav・24 kHz）。機種の型ごとに作る。実機の型は `wav16k`（16 kHz・モノラル・16 bit PCM・`runtime/AssetFormat.h` の WAV の決まり。目録の型の番号 1）。ブラウザの型（opus など）は別の担い手で、目録の型の番号を分けて持てる（`index.bin` の見出しの「型」）。
+- 作る道具: `python3 tools/audio_v2/voice_device.py --log <voice-full の log.jsonl> --out .runtime/sd/ChaosHead/voice`（ffmpeg だけ）。120 Hz 未満を切り（`device_pack.py` と同じ。小さなスピーカーは出ない。声なので低域の倍音は足さない）→ 軽い圧縮 → 頭 50 ms・尻 120 ms を残して無音を詰める → −16 LUFS にそろえる → ピーク 0.89 で止める。変わった行だけ作り直し、要らなくなった物は消す。台詞の文字が `story/scenes.json` と違う声は採らない。
+- 置き場と名前（`tools/audio_v2/voice_keys.py` と `runtime/Voice.h` が同じ式）: 声の番号 vn = 場面 id × 64 + 行の位置。ファイルは `/ChaosHead/voice/<vn/1024 の 2 桁>/<vn の 5 桁>.wav`（FAT の 1 フォルダに数百件まで）と、目録 `/ChaosHead/voice/index.bin`（vn 昇順・長さ ms・大きさ・台詞の CRC32）。key（`chapter03/21/before/2` など）→ ファイルの人が読む目録は `catalog.json`。実機は key を使わず、出している行の（場面 id・行の位置）だけで引く。台詞の CRC が実機の表示する文字と違えば鳴らさない（台本を直した後の古い声を防ぐ）。
+- 実機の部品: 決まり（行→番号・目録・状態・止める）は `runtime/Voice.h`（ホスト試験 `tests/voice_test.cpp`）。取り寄せは `Source` の口で、SD（`ChaosHead/VoiceSd.h`・CoreS3）と HTTP（`ChaosHead/VoiceHttp.h`・StopWatch。専用タスクで少しずつ取り、32KB の輪に溜めて流す）。出口は `ChaosHead/VoiceSpeaker.h`（スピーカーのチャンネル 4・PSRAM に 8KB×3 枚）。どちらを使うかは `ChaosHead/VoiceDevice.h` の 1 か所で決まる（RuntimeApp に機種の #ifdef は足していない）。RuntimeApp が呼ぶのは `updateAudio()` の `voiceCtl.follow(...)`（台詞が出た/進んだ）だけ。
+- 鳴らし方: 台詞が出たら声を始め、次の行・スキップ・場面の終わり・`audio.stop` で止める。声の間は BGM を 80 → 38 に下げる。声が無い行・ファイルが無い・文字が合わない・音量 0・通信できないときは黙って飛ばす。設定の「台詞の声の音量」（0〜10・0 で声なし・初期値 6）。`mute on` は出力の音量が 0 になるので声も無音。シリアルの `voice` で状態を見る。
+- SD に増える大きさ: 約 410MB（2237 行・目録とも）。1 行あたり平均 約 180KB。SD の機種は 1 行を約 8KB ずつ読む（声の間は約 32KB/秒）。声の素材は `dist/` の zip には入れない（大きいので）。カードへはカードリーダーでコピーする（`sdsync.py` は `--voice` を付けない限り声を送らず、機器側の声も消さない）。HTTP の機種はサーバーが同じ `/ChaosHead/voice/` を返す必要がある。
+

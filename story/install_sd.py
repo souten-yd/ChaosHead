@@ -2,10 +2,24 @@
 import argparse,hashlib,json,shutil,tempfile,zlib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
-import sys;sys.path.insert(0,str(ROOT))
+import sys;sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT.parent/'tools/audio_v2'))
+import voice_keys
 from cg_catalog import records as cg_records,added_enabled
 
-def install(output):
+def annotate_voice(scenes_path,dest,voice_dir):
+ """SD の scenes.json の各行へ声の番号（voice＝実機の vn。場面 id*64+行）を足す。声がある行だけ（目録 catalog.json に載った行）。
+ 実機は scenes.json を読まず（StoryData.h が正）、場面 id と行の位置から同じ番号を計算する。これは人・サーバー・点検のための写し。"""
+ scenes=json.loads(scenes_path.read_text());have=set()
+ cat=voice_dir/'catalog.json'
+ if cat.is_file():have={e['vn'] for e in json.loads(cat.read_text())['entries'].values()}
+ for scene in scenes:
+  for index,line in enumerate(scene['lines']):
+   vn=voice_keys.voice_no(scene['id'],index)
+   if vn in have:line['voice']=vn
+ dest.write_text(json.dumps(scenes,ensure_ascii=False,indent=2)+'\n')
+ return len(have)
+
+def install(output,voice_dir=None):
  manifest=json.loads((ROOT/'portrait_manifest.json').read_text());records=[]
  manifest['records']+=cg_records(ROOT)
  for record in manifest['records']:
@@ -56,7 +70,8 @@ def install(output):
   with tempfile.NamedTemporaryFile(dir=dest.parent,delete=False) as tmp:tmp.write(raw);path=Path(tmp.name)
   path.replace(dest)
  dst=output/'ChaosHead/story';dst.mkdir(parents=True,exist_ok=True)
- for name in ['portrait_manifest.json','cg_manifest.json','scenes.json','characters.json']+(['cg_added.json'] if added_enabled(ROOT) and (ROOT/'cg_added.json').exists() else []):shutil.copyfile(ROOT/name,dst/name)
- print(f'{len(records)} actual story RGB565 records installed; no animation layers claimed')
+ voices=annotate_voice(ROOT/'scenes.json',dst/'scenes.json',voice_dir or output/'ChaosHead/voice')
+ for name in ['portrait_manifest.json','cg_manifest.json','characters.json']+(['cg_added.json'] if added_enabled(ROOT) and (ROOT/'cg_added.json').exists() else []):shutil.copyfile(ROOT/name,dst/name)
+ print(f'{len(records)} actual story RGB565 records installed; no animation layers claimed; {voices} story lines carry a voice number')
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('output',type=Path);install(p.parse_args().output)
+ p=argparse.ArgumentParser();p.add_argument('output',type=Path);p.add_argument('--voice-dir',type=Path,help='tools/audio_v2/voice_device.py が作った声のフォルダ（既定は output/ChaosHead/voice）');a=p.parse_args();install(a.output,a.voice_dir)
