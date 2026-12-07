@@ -27,7 +27,18 @@ const campaignRigs=new Map([
   ['enemy-swarm-04',['swarm-portcullis',drawSwarmBattle,6]],
   ['enemy-swarm-05',['swarm-skiff',drawSwarmBattle,8]],
   ['enemy-swarm-06',['swarm-chevron',drawSwarmBattle,10]],
+  ['enemy-swarm-07',['swarm-latch',drawSwarmBattle]],
+  ['enemy-swarm-08',['swarm-caisson',drawSwarmBattle]],
   ['enemy-swarm-09',['swarm-bellows',drawSwarmBattle]],
+  ['enemy-swarm-10',['swarm-shuttle',drawSwarmBattle,8]],
+  ['enemy-swarm-11',['swarm-sieve',drawSwarmBattle,7]],
+  ['enemy-swarm-12',['swarm-crib',drawSwarmBattle]],
+  ['enemy-swarm-13',['swarm-stepwell',drawSwarmBattle]],
+  ['enemy-swarm-14',['swarm-bastion',drawSwarmBattle]],
+  ['enemy-swarm-15',['swarm-kestrel',drawSwarmBattle,9]],
+  ['enemy-swarm-20',['swarm-lantern',drawSwarmBattle,6]],
+  ['enemy-swarm-21',['swarm-palisade',drawSwarmBattle]],
+  ['enemy-swarm-24',['swarm-loom',drawSwarmBattle,9]],
 ].map(([key,[id,draw,altitude=0]])=>[key,{unit:unitsById.get(id),draw,altitude}]));
 
 return function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX=x) {

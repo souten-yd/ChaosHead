@@ -40,3 +40,7 @@ rigs during their campaign encounters, including their appearances as bosses.
 Stage 6 uses articulated Swarm formations for all eight enemy entries. The
 boss Meridian flies as two independent rings. Contact attacks compress or
 advance the formation, while beam types track the kernel's target.
+
+Swarm rig coverage also includes every enemy and boss in stages 13, 20, 27
+and 34. The new mappings include a two-block walking caisson, alternating
+rows of the Bastion Relay and the Helical Loom's counter-rotating columns.
