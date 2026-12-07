@@ -1,0 +1,94 @@
+{
+  "unit": "orbit-mantascout",
+  "source": "../../sprites/orbit-mantascout.png",
+  "sourceSha256": "2dc2f9848c2407d89f8b94d597d553c19804b8e3e55e8479f9c27ce546c4172f",
+  "drawOrder": [
+    "far_wing",
+    "far_ring",
+    "chassis",
+    "near_wing",
+    "near_ring"
+  ],
+  "parts": {
+    "far_wing": {
+      "path": "far_wing.png",
+      "origin": [
+        8,
+        32
+      ],
+      "pivot": [
+        124,
+        47
+      ],
+      "size": [
+        146,
+        52
+      ],
+      "sha256": "e0a44b8b44be5e1bb10c988a95c0703f595400ca2e5e841f341dcc7735c079d7"
+    },
+    "far_ring": {
+      "path": "far_ring.png",
+      "origin": [
+        148,
+        36
+      ],
+      "pivot": [
+        9,
+        31
+      ],
+      "size": [
+        46,
+        43
+      ],
+      "sha256": "a7954d63dc9cbc611ebd143736ebcdb98f63d7fffbcad419f60f9838b9627557"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        8,
+        34
+      ],
+      "pivot": [
+        120,
+        120
+      ],
+      "size": [
+        240,
+        121
+      ],
+      "sha256": "cd43a3800de4bd0eed29f1b0b074700feb23ee72041339ffc95d948539ac53af"
+    },
+    "near_wing": {
+      "path": "near_wing.png",
+      "origin": [
+        12,
+        92
+      ],
+      "pivot": [
+        107,
+        8
+      ],
+      "size": [
+        120,
+        61
+      ],
+      "sha256": "23bf5ab2a2b137e71a96f4fdad71b3c2509686bfc7d3edf69cc66976e2bd6ec5"
+    },
+    "near_ring": {
+      "path": "near_ring.png",
+      "origin": [
+        109,
+        101
+      ],
+      "pivot": [
+        28,
+        18
+      ],
+      "size": [
+        63,
+        44
+      ],
+      "sha256": "52f832d2a1929fbb981d60c9bfd731584c022ebf1fe15ee8cc0ccaee3a2c3a44"
+    }
+  }
+}

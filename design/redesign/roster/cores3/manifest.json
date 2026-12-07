@@ -71,6 +71,21 @@
       "crc32": 3988818780
     },
     {
+      "id": 1025,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-ally-orbit-01.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "7cbab060df58b16242adfcd59e7f881693b2de747b6d3008ea7b9a9b622f2ba9",
+      "crc32": 3045083303
+    },
+    {
       "id": 1280,
       "alternates": [
         4,

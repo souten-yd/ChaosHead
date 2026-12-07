@@ -82,3 +82,8 @@ Scarlet Arbiter uses the Swarm slot `enemy-swarm-29` and enters as a boss
 in stage 90 when the enemy fortress reaches 55% HP. The two leg layers
 counter-swing during movement. The special attack raises the red sensory
 crest, and the finisher folds it back before a lunge.
+
+Manta Scout uses allied Orbit slot `ally-orbit-01`. Its swept wings and
+two thrust rings bank independently. The stock machinegun adds a short
+recoil cycle, while the special and finisher use separate braking and
+diving poses. Other loadouts retain the existing equipment renderer.
