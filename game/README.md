@@ -36,3 +36,7 @@ and ray's pressure waves follow the battle engine's selected target.
 The crag crab (`wildlife-08`), ground-tremor dragon (`wildlife-25`),
 gorge colony (`wildlife-31`) and cloud manta (`wildlife-48`) also use lab
 rigs during their campaign encounters, including their appearances as bosses.
+
+Stage 6 uses articulated Swarm formations for all eight enemy entries. The
+boss Meridian flies as two independent rings. Contact attacks compress or
+advance the formation, while beam types track the kernel's target.

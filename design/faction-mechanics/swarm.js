@@ -293,25 +293,32 @@ function swarmCircuit(points,color,width) {
   ctx.stroke();
 }
 
-function drawSwarm(unit,mode,t) {
-  const cycle=t%2.3/2.3;
-  const transform=mode>=3?Math.sin(cycle*Math.PI)**2:0;
+function drawSwarm(unit,mode,t,battlePhase,attack) {
+  const battle=battlePhase!==undefined;
+  const cycle=battle?battlePhase:t%2.3/2.3;
+  const contact=battle&&(attack===2||attack===3);
+  const transform=mode>=3||mode===2&&contact?Math.sin(cycle*Math.PI)**2:0;
   const [edge,,light]=unit.colors;
   const points=Array.from({length:unit.nodes},(_,i)=>swarmPosition(unit,i,mode,t,transform));
   ctx.save();
-  ctx.translate(222+(mode===1?Math.sin(t*2)*54:0),155);
-  ctx.scale(1.6,1.6);
+  if(!battle){
+    ctx.translate(222+(mode===1?Math.sin(t*2)*54:0),155);
+    ctx.scale(1.6,1.6);
+  }else if(mode===2&&contact){
+    ctx.translate(transform*(attack===3?34:15),0);
+  }
   if(mode===3 || mode===4 || unit.formation==='spool') {
-    ctx.globalAlpha=.3+.48*transform;
+    const opacity=ctx.globalAlpha;
+    ctx.globalAlpha*=.3+.48*transform;
     if(unit.formation==='crowns'){
       for(const offset of [0,7])swarmCircuit([...points.slice(offset,offset+7),points[offset]],edge,1.8);
     }else{
       swarmCircuit(['chain','spool'].includes(unit.formation)?points:[...points,points[0]],edge,2);
     }
-    ctx.globalAlpha=1;
+    ctx.globalAlpha=opacity;
   }
   for (const [i,[x,y,angle]] of points.entries()) swarmPod(unit,x,y,angle,Math.sin(t*6-i));
-  if(mode>=2 && cycle>.35 && cycle<.95) {
+  if(mode>=2 && !contact && !(battle&&attack===0) && cycle>.35 && cycle<.95) {
     const flight=(cycle-.35)/.6;
     if(mode===2) {
       for(const [i,[x,y]] of points.entries()){

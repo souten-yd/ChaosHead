@@ -1,5 +1,9 @@
 // This file is embedded with the shared Wildlife Lab renderers in a closure.
-const wildlifeById=new Map([...wildlife,...wildlifeRange,...wildlifeCommand].map(unit=>[unit.id,unit]));
+const unitsById=new Map([...wildlife,...wildlifeRange,...wildlifeCommand,...swarm].map(unit=>[unit.id,unit]));
+function drawSwarmBattle(unit,mode,t,phase,_pose,_battle,attack) {
+  drawSwarm(unit,mode,t,phase,attack);
+}
+
 const campaignRigs=new Map([
   ['wildlife-00',['wildlife-ridge-mantis',rangeMantis]],
   ['wildlife-02',['wildlife-scree',rangeScree]],
@@ -16,7 +20,15 @@ const campaignRigs=new Map([
   ['wildlife-31',['wildlife-gorge-colony',wildBossColony]],
   ['wildlife-48',['wildlife-cloudmanta',wildBossCloudmanta,16]],
   ['wildlife-40',['wildlife-sail-polyp',rangePolyp,18]],
-].map(([key,[id,draw,altitude=0]])=>[key,{unit:wildlifeById.get(id),draw,altitude}]));
+  ['enemy-swarm-00',['swarm-meridian',drawSwarmBattle,9]],
+  ['enemy-swarm-01',['swarm-stitch',drawSwarmBattle,8]],
+  ['enemy-swarm-02',['swarm-spool',drawSwarmBattle]],
+  ['enemy-swarm-03',['swarm-delta',drawSwarmBattle]],
+  ['enemy-swarm-04',['swarm-portcullis',drawSwarmBattle,6]],
+  ['enemy-swarm-05',['swarm-skiff',drawSwarmBattle,8]],
+  ['enemy-swarm-06',['swarm-chevron',drawSwarmBattle,10]],
+  ['enemy-swarm-09',['swarm-bellows',drawSwarmBattle]],
+].map(([key,[id,draw,altitude=0]])=>[key,{unit:unitsById.get(id),draw,altitude}]));
 
 return function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX=x) {
   const rig=campaignRigs.get(unit.key);
@@ -37,7 +49,7 @@ return function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,ta
       ctx.globalAlpha*=1-phase;
     }
     // The shared simulation owns movement across the battlefield.
-    rig.draw(rig.unit,mode,time/1000,phase,pose,true);
+    rig.draw(rig.unit,mode,time/1000,phase,pose,true,fighter.attack);
   } finally {
     ctx.restore();
     ctx=null;
