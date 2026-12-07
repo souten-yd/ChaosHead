@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 .pio/
 .runtime/
+# tools/verify_codex_roster.cjs の撮影（各作戦の全画面）。summary.json と contact-sheet.webp だけ残す
+story/evidence/codex-roster/stage-*.png

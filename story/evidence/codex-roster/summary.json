@@ -15,7 +15,7 @@
   "drawn": {
    "stage": 5,
    "hasBase": false,
-   "images": 27
+   "images": 36
   }
  },
  "8": {
@@ -41,6 +41,28 @@
    "images": 2
   }
  },
+ "9": {
+  "skins": {
+   "wildlife-08": "wildlife-reedstrider"
+  },
+  "result": {
+   "boss": null,
+   "seen": [
+    208
+   ],
+   "want": [
+    208
+   ],
+   "front": 1051.031982421875,
+   "done": 0,
+   "time": 25280
+  },
+  "drawn": {
+   "stage": 9,
+   "hasBase": false,
+   "images": 3
+  }
+ },
  "13": {
   "base": "swarm-nestcaravan",
   "skins": {
@@ -56,12 +78,12 @@
    ],
    "front": 1051.6080322265625,
    "done": 0,
-   "time": 5568
+   "time": 27648
   },
   "drawn": {
    "stage": 13,
    "hasBase": true,
-   "images": 4
+   "images": 5
   }
  },
  "15": {
@@ -80,7 +102,29 @@
   "drawn": {
    "stage": 15,
    "hasBase": false,
-   "images": 28
+   "images": 37
+  }
+ },
+ "16": {
+  "skins": {
+   "wildlife-17": "wildlife-stoneshovel"
+  },
+  "result": {
+   "boss": null,
+   "seen": [
+    217
+   ],
+   "want": [
+    217
+   ],
+   "front": 1050.4560546875,
+   "done": 0,
+   "time": 4672
+  },
+  "drawn": {
+   "stage": 16,
+   "hasBase": false,
+   "images": 6
   }
  },
  "17": {
@@ -103,7 +147,33 @@
   "drawn": {
    "stage": 17,
    "hasBase": true,
-   "images": 6
+   "images": 8
+  }
+ },
+ "20": {
+  "boss": "swarm-scarletarbiter",
+  "skins": {
+   "enemy-swarm-08": "swarm-gyromantis"
+  },
+  "result": {
+   "boss": {
+    "x": 1055,
+    "index": 448
+   },
+   "seen": [
+    448
+   ],
+   "want": [
+    448
+   ],
+   "front": 1044.8240966796875,
+   "done": 0,
+   "time": 24384
+  },
+  "drawn": {
+   "stage": 20,
+   "hasBase": false,
+   "images": 38
   }
  },
  "23": {
@@ -114,8 +184,8 @@
   "result": {
    "boss": null,
    "seen": [
-    227,
-    226
+    226,
+    227
    ],
    "want": [
     226,
@@ -123,50 +193,50 @@
    ],
    "front": 1051.6080322265625,
    "done": 0,
-   "time": 27968
+   "time": 16768
   },
   "drawn": {
    "stage": 23,
    "hasBase": false,
-   "images": 7
+   "images": 9
   }
  },
  "25": {
   "boss": "crystal-crescentkeeper",
   "result": {
    "boss": {
-    "x": 1055,
+    "x": 1051.031982421875,
     "index": 391
    },
    "seen": [],
    "want": [],
    "front": null,
    "done": 0,
-   "time": 23744
+   "time": 22720
   },
   "drawn": {
    "stage": 25,
    "hasBase": false,
-   "images": 29
+   "images": 39
   }
  },
  "30": {
   "boss": "verdant-clampthicket",
   "result": {
    "boss": {
-    "x": 1051.864013671875,
+    "x": 1055,
     "index": 221
    },
    "seen": [],
    "want": [],
    "front": null,
    "done": 0,
-   "time": 23168
+   "time": 22208
   },
   "drawn": {
    "stage": 30,
    "hasBase": false,
-   "images": 30
+   "images": 40
   }
  },
  "31": {
@@ -184,31 +254,31 @@
    ],
    "front": 1051.5439453125,
    "done": 0,
-   "time": 6848
+   "time": 20416
   },
   "drawn": {
    "stage": 31,
    "hasBase": true,
-   "images": 9
+   "images": 11
   }
  },
  "35": {
   "boss": "null-shardledger",
   "result": {
    "boss": {
-    "x": 1055,
+    "x": 1051.2239990234375,
     "index": 485
    },
    "seen": [],
    "want": [],
    "front": null,
    "done": 0,
-   "time": 23936
+   "time": 22784
   },
   "drawn": {
    "stage": 35,
    "hasBase": false,
-   "images": 31
+   "images": 41
   }
  },
  "37": {
@@ -225,12 +295,35 @@
    ],
    "front": 1051.864013671875,
    "done": 0,
-   "time": 11520
+   "time": 3840
   },
   "drawn": {
    "stage": 37,
    "hasBase": false,
-   "images": 10
+   "images": 12
+  }
+ },
+ "40": {
+  "base": "abyss-gyrobastion",
+  "skins": {
+   "enemy-abyss-14": "abyss-tidemantle"
+  },
+  "result": {
+   "boss": null,
+   "seen": [
+    424
+   ],
+   "want": [
+    424
+   ],
+   "front": 1051.1600341796875,
+   "done": 0,
+   "time": 18624
+  },
+  "drawn": {
+   "stage": 40,
+   "hasBase": true,
+   "images": 14
   }
  },
  "42": {
@@ -248,12 +341,12 @@
    ],
    "front": 1051.35205078125,
    "done": 0,
-   "time": 2240
+   "time": 8832
   },
   "drawn": {
    "stage": 42,
    "hasBase": true,
-   "images": 12
+   "images": 16
   }
  },
  "44": {
@@ -264,21 +357,48 @@
   "result": {
    "boss": null,
    "seen": [
-    232,
-    228
+    228,
+    232
    ],
    "want": [
     228,
     232
    ],
-   "front": 1051.2879638671875,
+   "front": 1051.47998046875,
    "done": 0,
-   "time": 27776
+   "time": 5056
   },
   "drawn": {
    "stage": 44,
    "hasBase": false,
-   "images": 13
+   "images": 18
+  }
+ },
+ "45": {
+  "boss": "iron-anvilwarden",
+  "base": "iron-foundryark",
+  "skins": {
+   "enemy-iron-15": "iron-talusrigger"
+  },
+  "result": {
+   "boss": {
+    "x": 1055,
+    "index": 374
+   },
+   "seen": [
+    365
+   ],
+   "want": [
+    365
+   ],
+   "front": 910.7376708984375,
+   "done": 0,
+   "time": 26752
+  },
+  "drawn": {
+   "stage": 45,
+   "hasBase": true,
+   "images": 43
   }
  },
  "46": {
@@ -295,18 +415,19 @@
    ],
    "front": 1051.1600341796875,
    "done": 0,
-   "time": 6144
+   "time": 4096
   },
   "drawn": {
    "stage": 46,
    "hasBase": false,
-   "images": 14
+   "images": 19
   }
  },
  "50": {
   "boss": "human-meridianring",
   "skins": {
-   "enemy-59": "orbit-ringcordon"
+   "enemy-59": "orbit-ringcordon",
+   "enemy-66": "orbit-mantascout"
   },
   "result": {
    "boss": {
@@ -314,19 +435,21 @@
     "index": 146
    },
    "seen": [
-    159
+    159,
+    166
    ],
    "want": [
-    159
+    159,
+    166
    ],
-   "front": 857.2960205078125,
+   "front": 1058,
    "done": 0,
-   "time": 26368
+   "time": 34176
   },
   "drawn": {
    "stage": 50,
    "hasBase": false,
-   "images": 32
+   "images": 44
   }
  },
  "51": {
@@ -338,23 +461,23 @@
   "result": {
    "boss": null,
    "seen": [
+    229,
     232,
-    223,
-    229
+    223
    ],
    "want": [
     223,
     229,
     232
    ],
-   "front": 1050.968017578125,
+   "front": 1051.5439453125,
    "done": 0,
-   "time": 14848
+   "time": 54400
   },
   "drawn": {
    "stage": 51,
    "hasBase": false,
-   "images": 17
+   "images": 22
   }
  },
  "55": {
@@ -368,12 +491,12 @@
    "want": [],
    "front": null,
    "done": 0,
-   "time": 69696
+   "time": 58496
   },
   "drawn": {
    "stage": 55,
    "hasBase": false,
-   "images": 33
+   "images": 45
   }
  },
  "57": {
@@ -389,32 +512,35 @@
   "drawn": {
    "stage": 57,
    "hasBase": true,
-   "images": 18
+   "images": 23
   }
  },
  "58": {
   "skins": {
    "wildlife-24": "hybrid-seamserpent",
-   "wildlife-38": "hybrid-spanstalker"
+   "wildlife-38": "hybrid-spanstalker",
+   "wildlife-33": "hybrid-spinecourier"
   },
   "result": {
    "boss": null,
    "seen": [
-    224,
-    238
+    233,
+    238,
+    224
    ],
    "want": [
     224,
+    233,
     238
    ],
-   "front": 1051.2879638671875,
+   "front": 1051.5439453125,
    "done": 0,
-   "time": 47168
+   "time": 35968
   },
   "drawn": {
    "stage": 58,
    "hasBase": false,
-   "images": 20
+   "images": 26
   }
  },
  "60": {
@@ -428,12 +554,12 @@
    "want": [],
    "front": null,
    "done": 0,
-   "time": 42752
+   "time": 39744
   },
   "drawn": {
    "stage": 60,
    "hasBase": false,
-   "images": 34
+   "images": 46
   }
  },
  "61": {
@@ -445,23 +571,23 @@
   "result": {
    "boss": null,
    "seen": [
-    437,
     429,
-    427
+    427,
+    437
    ],
    "want": [
     427,
     429,
     437
    ],
-   "front": 1050.904052734375,
+   "front": 1051.2239990234375,
    "done": 0,
-   "time": 44928
+   "time": 38976
   },
   "drawn": {
    "stage": 61,
    "hasBase": false,
-   "images": 22
+   "images": 29
   }
  },
  "64": {
@@ -479,12 +605,12 @@
    ],
    "front": 1052.1199951171875,
    "done": 0,
-   "time": 33280
+   "time": 3328
   },
   "drawn": {
    "stage": 64,
    "hasBase": true,
-   "images": 23
+   "images": 30
   }
  },
  "65": {
@@ -498,12 +624,69 @@
    "want": [],
    "front": null,
    "done": 0,
-   "time": 33536
+   "time": 48768
   },
   "drawn": {
    "stage": 65,
    "hasBase": false,
-   "images": 35
+   "images": 47
+  }
+ },
+ "70": {
+  "boss": "null-deadletter",
+  "result": {
+   "boss": {
+    "x": 1055,
+    "index": 498
+   },
+   "seen": [],
+   "want": [],
+   "front": null,
+   "done": 0,
+   "time": 37760
+  },
+  "drawn": {
+   "stage": 70,
+   "hasBase": false,
+   "images": 48
+  }
+ },
+ "72": {
+  "skins": {
+   "wildlife-37": "wildlife-ribbonray"
+  },
+  "result": {
+   "boss": null,
+   "seen": [
+    237
+   ],
+   "want": [
+    237
+   ],
+   "front": 1051.2879638671875,
+   "done": 0,
+   "time": 26624
+  },
+  "drawn": {
+   "stage": 72,
+   "hasBase": false,
+   "images": 31
+  }
+ },
+ "74": {
+  "base": "crystal-veilcathedral",
+  "result": {
+   "boss": null,
+   "seen": [],
+   "want": [],
+   "front": null,
+   "done": 0,
+   "time": 768
+  },
+  "drawn": {
+   "stage": 74,
+   "hasBase": true,
+   "images": 32
   }
  },
  "80": {
@@ -517,12 +700,12 @@
    "want": [],
    "front": null,
    "done": 0,
-   "time": 40896
+   "time": 26816
   },
   "drawn": {
    "stage": 80,
    "hasBase": false,
-   "images": 36
+   "images": 49
   }
  },
  "81": {
@@ -538,7 +721,7 @@
   "drawn": {
    "stage": 81,
    "hasBase": true,
-   "images": 24
+   "images": 33
   }
  },
  "86": {
@@ -551,8 +734,8 @@
    "boss": null,
    "seen": [
     246,
-    247,
-    248
+    248,
+    247
    ],
    "want": [
     246,
@@ -561,12 +744,12 @@
    ],
    "front": 1050.968017578125,
    "done": 0,
-   "time": 68736
+   "time": 45824
   },
   "drawn": {
    "stage": 86,
    "hasBase": false,
-   "images": 26
+   "images": 35
   }
  }
 }

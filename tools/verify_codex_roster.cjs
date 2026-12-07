@@ -21,7 +21,8 @@ const only=process.argv.slice(2).map(Number).filter(Boolean);
  const order=Object.entries(placement.stages).sort((x,y)=>(!!x[1].boss-!!y[1].boss)||(+x[0]-+y[0]));let full=false;
  for(const [stage,row] of order){if(only.length&&!only.includes(+stage))continue;
   if(row.boss&&!full){full=true;await page.evaluate(()=>{const c=ChaosGame.core;for(let f=0;f<10;f++){c.chooseFortress(f);while(c.buyUpgrade(0,0));}c.chooseFortress(0);for(let category=0;category<7;category++)for(let slot=0;slot<10;slot++)while(c.buyUpgrade(category,slot));});}
-  const result=await page.evaluate(async({stage,row})=>{const g=ChaosGame;if(g.running)g.returnHangar();document.getElementById('stage').value=String(stage);
+  /* which enemy types are sent is drawn by the kernel's spawn roll: a battle can end before one appears, so try up to 3 times */
+  let result;for(let attempt=0;attempt<3;attempt++){result=await page.evaluate(async({stage,row})=>{const g=ChaosGame;if(g.running)g.returnHangar();document.getElementById('stage').value=String(stage);
    const option=document.querySelector(`#stage option[value="${stage}"]`);if(option)option.disabled=false;g.start(false);
    if(!g.running)throw Error('stage '+stage+' did not start');if(g.story.busy)g.story.cancel();g.core.toggleAuto();
    const data=DATA.codexRoster,seen=new Set(),where={},want=new Set(Object.keys(data.stages[stage].skins||{}).map(Number));let boss=null;
@@ -31,6 +32,7 @@ const only=process.argv.slice(2).map(Number).filter(Boolean);
      if(side!==1||state===4)continue;if(isBoss)boss={x:v.getFloat32(p+56,true),index};else if(want.has(index)){seen.add(index);where[index]=v.getFloat32(p+56,true)}}
     const bossDone=!row.boss||boss,skinsDone=[...want].every(x=>seen.has(x));if(bossDone&&skinsDone&&i>10)break;if(g.metrics[5])break}
    const xs=Object.values(where);return {boss,seen:[...seen],want:[...want],front:xs.length?Math.max(...xs):null,done:g.metrics[5],time:g.metrics[4]}},{stage,row});
+   if((!row.boss||result.boss)&&result.want.every(x=>result.seen.includes(x)))break;}
   /* frame the subject: the boss, else the enemy base for a base-only stage, else the front */
   await page.evaluate(({row,result})=>{const g=ChaosGame,w=g.view.w;const target=result.boss?result.boss.x-w*.5:result.front!=null?result.front-w*.55:row.base?1200-w:null;if(target==null)return;
    const steps=Math.round((target-g.camera)/140);for(let i=0;i<Math.abs(steps);i++)document.getElementById(steps>0?'panRight':'panLeft').click();},{row,result});
@@ -40,7 +42,7 @@ const only=process.argv.slice(2).map(Number).filter(Boolean);
   if(row.base){await page.evaluate(()=>{const g=ChaosGame;for(let i=0;i<12;i++)document.getElementById('panRight').click()});await page.waitForTimeout(150);await page.locator('#arena').screenshot({path:`${out}/stage-${String(stage).padStart(3,'0')}-base.png`});}
   summary[stage]={...row,result,drawn};
   if(row.boss)assert(result.boss,`stage ${stage}: the large unit never appeared `+JSON.stringify(result));
-  for(const index of result.want)assert(result.seen.includes(index),`stage ${stage}: unit ${index} never appeared`);
+  for(const index of result.want)assert(result.seen.includes(index),`stage ${stage}: unit ${index} never appeared `+JSON.stringify(result));
   assert.equal(drawn.stage,+stage);
  }
  assert.deepEqual(errors,[]);
