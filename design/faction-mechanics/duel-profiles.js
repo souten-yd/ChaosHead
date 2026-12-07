@@ -149,4 +149,9 @@ const duelProfiles = {
   'army-checkpoint':  [67,[238,18],[171,22,'advance',58],[286,46]],
   'army-shunt':       [77,[319,17],[279,18,'push',36],[379,47]],
   'army-lockdown':    [56,[277,20],[237,14,'guard',23],[346,52]],
+  'army-bollard':    [66,[250,19],[215,14,'guard',24],[310,49]],
+  'army-arcwheel':   [89,[264,17],[187,23,'advance',61],[315,51]],
+  'army-fencepost':  [73,[265,18],[220,14,'guard',27],[321,49]],
+  'army-overwatch':  [92,[292,16],[254,17,'retreat',57],[365,44]],
+  'army-coupler':    [70,[258,19],[255,18,'pull',63],[308,53]],
 };
