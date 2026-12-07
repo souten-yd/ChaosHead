@@ -1,0 +1,99 @@
+'use strict';
+
+const nullCommand = [
+  {id:'null-router', name:'ルーター・ノッチ', rank:'中ボス', mobility:'中継板・縦横スライド',
+   origin:'複数の認証経路を束ねる中継局。道が途切れると中継板を一枚ずつ抜き、縦横を入れ替えて迂回路を敷く。',
+   colors:['#afc6e7','#394c66','#ffdfa0'], command:'router', weapons:['分岐順射','経路折畳み','全線迂回照射']},
+  {id:'null-checksum', name:'チェックサム・スティルト', rank:'中ボス', mobility:'三脚・区画跳躍',
+   origin:'旧中央の照合試験に使われた歩行端末。三つの脚先がそれぞれ有効な床を探し、試験に通った点へ順に移る。',
+   colors:['#b9d7b8','#3b594e','#facba9'], command:'stilt', weapons:['照合脚端射','空欄飛越','三点更新撃']},
+  {id:'null-cipher', name:'サイファー・フロート', rank:'中ボス', mobility:'分割枠・軸交換',
+   origin:'暗号区画の旧型案内機。二つの枠の中心軸を組み替え、片方が進む間ももう片方が区画の向きを記録する。',
+   colors:['#d5b4e5','#594675','#c9fff4'], command:'cipher', weapons:['中軸双射','交換回避','交差鍵断ち']},
+  {id:'null-rootvault', name:'ルート・ヴォールト', rank:'大ボス', mobility:'多層遮断枠・段階転位',
+   origin:'居住環の認証原本を保管した移動隔離庫。原本の周囲に六つの遮断枠を再配置し、必要な通路だけを独立させる。',
+   colors:['#b4b4cd','#403c55','#f8d989'], command:'vault', weapons:['枠別順送','鍵室移送','六枠・全経路切断']},
+];
+
+function nullCommandRouter(unit,mode,t,p,c) {
+  const sway=Math.sin(t*(mode===1?4.7:2));
+  ctx.translate(mode===1?Math.sin(t*2)*49:0,sway*5);
+  nullSlab(-20,0,43,34,.03,unit);
+  for(let i=0;i<4;i++) {
+    const y=(i-1.5)*20;
+    const x=18+sway*(i%2?1:-1)*(mode===1?23:7) + (mode===3?c*i*9:0);
+    const angle=mode===3?c*Math.PI*.46*(i%2?1:-1):c*.13;
+    nullSlab(x,y,50,11,angle,unit);
+    if(mode===2&&p>.34+i*.08)nullLine([[x+25,y],[84+p*130-i*12,y]],unit.colors[2],2.4);
+    if(mode===3)nullLine([[x,y],[x+c*22,y+c*14],[73+c*12,y]],unit.colors[0],1.8);
+    if(mode===4&&p>.36){
+      const turn=83+i*13;
+      nullLine([[x+25,y],[turn,y],[turn,y*.43],[148+p*58,y*.43]],unit.colors[2],2.8);
+    }
+  }
+}
+
+function nullCommandStilt(unit,mode,t,p,c) {
+  const phase=t*(mode===1?5:1.8);
+  const x=mode===1?Math.floor(t*2.6)%3*37-37:mode===3?Math.floor(p*3)*28:0;
+  ctx.translate(x,Math.sin(phase)*4-(mode===3?c*26:0));
+  nullSlab(-12,-15,57,25,0,unit);
+  for(const [i,hip] of [-38,0,36].entries()) {
+    const step=Math.sin(phase+i*tau/3);
+    const foot=[hip+step*(mode===1?19:6),44-Math.max(0,step)*(mode===1?19:5)];
+    nullLine([[hip*.4,-12],[hip+step*9,17],foot],unit.colors[0],4);
+    nullSlab(...foot,18,8,step*.2,unit);
+    if(mode===2&&p>.39)nullLine([[foot[0]+9,foot[1]],[62+p*133,foot[1]]],unit.colors[2],2.1);
+    if(mode===4&&p>.36)nullBracket(91+i*35,foot[1]-c*18,14+c*5,13+c*10,unit);
+  }
+  if(mode===3)nullBracket(-x,-2,33,31,unit,.6);
+}
+
+function nullCommandCipher(unit,mode,t,p,c) {
+  const roll=t*(mode===1?3.5:1.8);
+  ctx.translate(mode===1?Math.sin(t*2)*42:mode===3?-c*49:0,Math.sin(t*2)*6);
+  const centers=[[-29-c*26,-21],[30+c*25,21]];
+  for(const [i,[x,y]] of centers.entries()){
+    const side=i?1:-1;
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.rotate(side*(roll+c*(mode===3?2.2:.5)));
+    nullBracket(0,0,25,19,unit);
+    nullSlab(0,0,27,12,side*.15,unit);
+    ctx.restore();
+    if(mode===2&&p>.37)nullLine([[x+23,y],[81+p*127,y]],unit.colors[2],2.6);
+    if(mode===3)nullLine([[x,y],[0,-y],[77+c*22,y*.39]],unit.colors[0],2.4);
+    if(mode===4&&p>.35)nullLine([[x,y],[112,-y],[156+p*58,0]],unit.colors[2],3.2);
+  }
+}
+
+function nullCommandVault(unit,mode,t,p,c) {
+  const pulse=Math.sin(t*(mode===1?3.7:1.8));
+  const hop=mode===1?Math.floor(t*2.5)%4*23-34:0;
+  ctx.translate(hop,pulse*6);
+  nullSlab(-11,0,68,30,0,unit);
+  for(let i=0;i<6;i++){
+    const row=i<3?-1:1;
+    const x=(i%3-1)*(36+c*11)+(mode===3?c*row*32:0);
+    const y=row*(34+c*21)+Math.sin(t*2+i)*4;
+    nullSlab(x,y,30,15,row*c*.32,unit);
+    nullBracket(x,y,19,13,unit,.75);
+    if(mode===2&&p>.35+i*.045)nullLine([[x+15,y],[80+p*123-i*13,y]],unit.colors[2],2.4);
+    if(mode===3)nullLine([[x,y],[89+i*9,row*28],[95+i*10,row*39]],unit.colors[0],1.9);
+    if(mode===4&&p>.37) {
+      const cut=147+(p-.37)*105+i*5;
+      nullLine([[x,y],[96+i*6,y*.8],[cut,row*21]],unit.colors[2],2.5);
+      nullBracket(cut,row*21,11,16+c*9,unit);
+    }
+  }
+}
+
+function drawNullCommand(unit,mode,t) {
+  ctx.save();
+  ctx.translate(233,154);
+  ctx.scale(1.55,1.55);
+  const p=t%2.3/2.3, c=mode>=2?Math.sin(p*Math.PI)**2:0;
+  const render={router:nullCommandRouter,stilt:nullCommandStilt,cipher:nullCommandCipher,vault:nullCommandVault};
+  render[unit.command](unit,mode,t,p,c);
+  ctx.restore();
+}
