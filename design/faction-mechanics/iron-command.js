@@ -13,6 +13,12 @@ const ironCommand=[
   {id:'iron-converter',name:'コンバーター・マスト',rank:'大ボス',mobility:'固定脚・傾動炉',
    origin:'溶鋼を鋳型へ送る傾動炉を転用した移動要塞。四脚を固定してから炉の荷重を軸受に移し、大きな開口を前へ倒す。',
    colors:['#aab4d4','#3e4561','#ff8871'], mill:'converter',weapons:['炉口順射','四脚固定防壁','傾動炉・全量放出']},
+  {id:'iron-gantry',name:'ガントリー・シフト',rank:'中ボス',mobility:'門型台車・横行吊り腕',
+   origin:'鋳型の上をまたぐ門型クレーン。左右の台車を別々に送り、中央の吊り腕を横へ移して荷の揺れを抑える。',
+   colors:['#bfc8b2','#4b594f','#ffd283'],mill:'gantry',weapons:['吊り腕短射','横行吊り戻し','門桁・落とし打ち']},
+  {id:'iron-rollingmill',name:'ローリングミル・フォート',rank:'大ボス',mobility:'三連圧延台・荷重送り',
+   origin:'板材を延ばす三連の圧延設備。前台を留めて中台を詰め、後台を引き寄せて移動する。',
+   colors:['#9db9cb','#424d65','#ffc48e'],mill:'rollingmill',weapons:['圧延口順射','逆転巻き込み','三連圧延・押出し波']},
 ];
 
 function commandTruss(unit,mode,t,p,c) {
@@ -100,12 +106,46 @@ function commandConverter(unit,mode,t,p,c) {
   if(mode===3)for(const y of [-26,9,39])serviceIronBlock(unit,74+c*16,y,10,30,c*.17);
 }
 
+function commandGantry(unit,mode,t,p,c) {
+  const traverse=Math.sin(t*(mode===1?4.8:2.1));
+  ctx.translate(mode===1?Math.sin(t*2)*39:0,traverse*3);
+  for(const side of [-1,1]){
+    const foot=side*46+side*traverse*(mode===1?12:4);
+    ironTrack(foot,38,40,t*(mode===1?49:7)+side,unit);
+    ironPiston(foot,25,-side*9,-57,unit);
+  }
+  serviceIronBlock(unit,0,-32,110,13);
+  const x=traverse*19+c*29, y=mode===4?c*55-19:5-c*14;
+  ironPiston(x,-31,0,y+31,unit);
+  serviceIronBlock(unit,x,y,25,18,.1*traverse);
+  if(mode===2&&p>.37)ironFlash(x+24+p*136,y,19,4,unit);
+  if(mode===3)ironPiston(x,y,155-c*56-x,24-y,unit);
+  if(mode===4&&p>.36)for(let i=0;i<3;i++)ironFlash(65+(p-.36)*154-i*12,31+i*9,24,6,unit);
+}
+
+function commandRollingMill(unit,mode,t,p,c) {
+  const feed=t*(mode===1?5:2);
+  ctx.translate(mode===1?Math.sin(t*2)*34:0,Math.sin(feed)*4);
+  for(let i=0;i<3;i++){
+    const offset=Math.sin(feed-i*1.62)*(mode===1?15:5);
+    const x=(i-1)*(49+c*12)+offset, y=Math.sin(feed-i)*4;
+    ironTrack(x,y+28,44,t*(mode===1?47:7)+i,unit);
+    serviceIronBlock(unit,x,y+10,47,19);
+    serviceIronCog(unit,x-6,y-12,14,t*(mode===3?-5:2));
+    serviceIronCog(unit,x+11,y+3+c*9,10,-t*(mode===3?-5:2));
+    if(i<2)ironPiston(x+18,y+11,19+c*9,3,unit);
+    if(mode===2&&p>.36+i*.07)ironFlash(64+p*138-i*12,y-13+i*15,18,4,unit);
+    if(mode===4&&p>.35)ironFlash(70+(p-.35)*162-i*14,-12+i*18,26+c*14,6,unit);
+  }
+  if(mode===3)ironPiston(65,12,95-c*57,11,unit);
+}
+
 function drawIronCommand(unit,mode,t) {
   ctx.save();
   ctx.translate(233,152);
   ctx.scale(1.55,1.55);
   const p=t%2.3/2.3, c=mode>=2?Math.sin(p*Math.PI)**2:0;
-  const render={truss:commandTruss,shear:commandShear,hammer:commandBogie,converter:commandConverter};
+  const render={truss:commandTruss,shear:commandShear,hammer:commandBogie,converter:commandConverter,gantry:commandGantry,rollingmill:commandRollingMill};
   render[unit.mill](unit,mode,t,p,c);
   ctx.restore();
 }
