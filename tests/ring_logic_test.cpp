@@ -6,6 +6,7 @@
 #include <cmath>
 #include "../runtime/Combat.h"
 #include "../runtime/RingLogic.h"
+#include "../ChaosHead/Board.h"
 using namespace chaos;using namespace chaos::ring;
 static bool near(float a,float b,float e=.01f){return std::fabs(a-b)<e;}
 int main(){
@@ -50,5 +51,12 @@ int main(){
  h.enabled=false;assert(h.update(3461)==0);assert(!h.play(Buzz::Lose,5000));h.stop();assert(h.update(5001)==-1);
  // 長い間が空いても止まる（フレームが飛んでも鳴りっぱなしにならない）
  h.enabled=true;assert(h.play(Buzz::Boss,10000));assert(h.update(10000)==200);assert(h.update(20000)==0&&!h.busy());
+ // IMU の向き（Board.h）: 0 = そのまま（CoreS3）。+1 = 画面の x は IMU の +y、-1（= 3）は逆。4 回で元に戻り、重力の大きさは変わらない
+ {float x,y,z;device::imuToScreen(.1f,.9f,.3f,x,y,z,0);assert(near(x,.1f)&&near(y,.9f)&&near(z,.3f));
+  device::imuToScreen(.1f,.9f,.3f,x,y,z,1);assert(near(x,.9f)&&near(y,-.1f)&&near(z,.3f));
+  device::imuToScreen(.1f,.9f,.3f,x,y,z,-1);assert(near(x,-.9f)&&near(y,.1f));
+  device::imuToScreen(.1f,.9f,.3f,x,y,z,2);assert(near(x,-.1f)&&near(y,-.9f));
+  float ax=.1f,ay=.9f,az=.3f;for(int i=0;i<4;i++){device::imuToScreen(ax,ay,az,x,y,z,1);ax=x;ay=y;az=z;}assert(near(ax,.1f)&&near(ay,.9f));
+  assert(device::kImuQuarterTurns==0);}   // この試験は CHAOS_STOPWATCH なし = CoreS3 と同じ
  std::puts("ring logic tests passed");
 }
