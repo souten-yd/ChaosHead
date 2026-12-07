@@ -1,0 +1,5 @@
+[
+ {"id":"abyss-skateguard","name":"スケート・ガード","faction":"enemy-abyss","role":"中ボス・浅海の圧力管路防衛","silhouette":"薄いエイの外套と平たい耐圧そり","motionPlan":"そりを伏せて外套の波で横移動、向きを変える際に片側の膜を畳む"},
+ {"id":"crystal-crescentkeeper","name":"クレセント・キーパー","faction":"enemy-crystal","role":"中ボス・坑道の外縁防衛","silhouette":"肩から前を覆う大きな半月形の結晶板と四脚","motionPlan":"前脚を踏ん張り半月板を傾けて防御。板を戻してから首を持ち上げる"},
+ {"id":"human-wheelbailiff","name":"ホイール・ベイリフ","faction":"human-enemy","role":"中ボス・装甲輸送の隊列護衛","silhouette":"巨大な単輪の上に偏った操縦席と大型把持腕","motionPlan":"単輪を切り返し短距離を加速、把持腕を伸ばす前に補助脚を出して反動を受ける"}
+]

@@ -6,6 +6,8 @@ Deploy with the ten cards or keys 1–9/0. AUTO handles deployment. Q/W/E/R/T us
 
 Save data is stored locally as the shared CRC-protected save structure. Invalid/unknown data is backed up before reset; device NVS is separate. The game intentionally has no account or network backend.
 
+Settings (`settings.js`, dialog `#settings`): music and effect volume, story, text speed, auto-advance, load readout (FPS), title intro length, swapping the kept progress back, reset by pressing twice. Open it from the title or the header's 設定. The item rules and the stored bytes are `runtime/Settings.h` (same as CoreS3); they are stored in localStorage `chaoshead.settings` when the dialog closes. Brightness, tilt and the launcher exist only on CoreS3.
+
 `core.cpp` exports the portable kernel; `app.js` implements input, presentation and audio. `tools/build_browser_game.py` embeds current data and renderer code into the portable HTML. Source images are retained in the repository. Automatic joint rigs need per-character artistic review; this is a playable prototype, not full balance or hardware acceptance.
 
 ## 遊びの手触り（runtime/Play.h・ブラウザと CoreS3 共通）

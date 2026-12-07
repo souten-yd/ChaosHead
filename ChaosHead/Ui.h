@@ -26,3 +26,7 @@ struct Kit {
  void hatch(int x,int y,int w,int h){for(int r=0;r<h;r+=2)c.drawFastHLine(x,y+r,w,kBg);}
 };
 }
+namespace device {
+// 日本語の文字（物語の会話と同じ 12px のゴシック）。描いたら既定の字形へ戻す（他の画面の英字の幅を変えない）。
+inline void jpText(M5Canvas&c,int x,int y,const char*s,uint16_t color,textdatum_t datum=middle_center,float size=1){c.setFont(&lgfx::fonts::lgfxJapanGothic_12);c.setTextSize(size);c.setTextDatum(datum);c.setTextColor(color);c.drawString(s,x,y);c.setFont(nullptr);c.setTextSize(1);}
+}

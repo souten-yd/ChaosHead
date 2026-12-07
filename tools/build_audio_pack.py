@@ -8,5 +8,5 @@ files += [root/'tools'/name for name in ('compose_audio.py','build_audio_preview
 with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:
     for p in sorted(files):z.write(p,p.relative_to(root))
 with zipfile.ZipFile(out) as z:assert z.testzip() is None
-assert out.stat().st_size<95_000_000
+assert out.stat().st_size<1_900_000_000  # GitHub Release の添付の上限（2 GiB）の内
 print('Audio pack ZIP verified:',out.stat().st_size,'bytes')

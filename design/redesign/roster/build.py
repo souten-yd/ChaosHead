@@ -5,7 +5,7 @@ from html import escape
 import json
 from pathlib import Path
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageOps
 
 ROOT = Path(__file__).resolve().parent
 
@@ -22,8 +22,8 @@ def build():
     hashes = set()
     identities = set()
     batches = [
-        (category, config, json.loads((ROOT / f'{category}.json').read_text()), ROOT / 'source' / f'{category}.png')
-        for category, config in sources.items()
+        (atlas_id, config, json.loads((ROOT / f'{atlas_id}.json').read_text()), ROOT / 'source' / f'{atlas_id}.png')
+        for atlas_id, config in sources.items()
     ]
     for design in json.loads((ROOT / 'originals.json').read_text()):
         source = ROOT / 'source' / f"{design['id']}.png"
@@ -31,16 +31,23 @@ def build():
             if 'A' not in original.getbands():
                 raise ValueError(f'{source.name} must have an alpha channel')
             width, height = original.size
-        batches.append((design['category'], {'size': [width, height], 'edges': [0, width]}, [design], source))
-    for category, config, designs, source in batches:
+        config = {'size': [width, height], 'edges': [0, width], 'category': design['category']}
+        batches.append((design['id'], config, [design], source))
+    for atlas_id, config, designs, source in batches:
+        category = config.get('category', atlas_id)
         if category not in categories:
             raise ValueError(f'Unknown category: {category}')
         atlas = Image.open(source).convert('RGBA')
-        edges = config['edges']
-        if list(atlas.size) != config['size'] or len(edges) != len(designs) + 1:
-            raise ValueError(f'{category}: review atlas dimensions and crop boundaries')
-        if edges[0] != 0 or edges[-1] != atlas.width or edges != sorted(set(edges)):
-            raise ValueError(f'{category}: invalid crop boundaries')
+        edges = config.get('edges')
+        polygons = config.get('polygons')
+        if list(atlas.size) != config['size']:
+            raise ValueError(f'{atlas_id}: unexpected atlas dimensions')
+        if polygons is not None:
+            if len(polygons) != len(designs):
+                raise ValueError(f'{atlas_id}: incorrect polygon count')
+        elif (len(edges) != len(designs) + 1 or edges[0] != 0 or
+              edges[-1] != atlas.width or edges != sorted(set(edges))):
+            raise ValueError(f'{atlas_id}: invalid crop boundaries')
         for i, design in enumerate(designs):
             if design['id'] in identities or design['faction'] not in factions:
                 raise ValueError(f"Invalid identity or faction: {design['id']}")
@@ -48,11 +55,19 @@ def build():
             role_category = design.get('category', category)
             if role_category not in categories:
                 raise ValueError(f'Unknown design category: {role_category}')
-            left, right = edges[i:i + 2]
-            inset = config.get('cellInset', 0)
-            rect = (left + inset, inset, right - inset, atlas.height - inset)
-            tile = atlas.crop(rect)
-            alpha = tile.getchannel('A').point(lambda a: 0 if a < 24 else a)
+            if polygons is not None:
+                mask = Image.new('L', atlas.size)
+                ImageDraw.Draw(mask).polygon([tuple(point) for point in polygons[i]], fill=255)
+                rect = mask.getbbox()
+                tile = atlas.crop(rect)
+                alpha = ImageChops.multiply(tile.getchannel('A'), mask.crop(rect))
+            else:
+                left, right = edges[i:i + 2]
+                inset = config.get('cellInset', 0)
+                rect = (left + inset, inset, right - inset, atlas.height - inset)
+                tile = atlas.crop(rect)
+                alpha = tile.getchannel('A')
+            alpha = alpha.point(lambda a: 0 if a < 24 else a)
             tile.putalpha(alpha)
             bounds = alpha.getbbox()
             if not bounds or alpha.getextrema()[0] != 0:

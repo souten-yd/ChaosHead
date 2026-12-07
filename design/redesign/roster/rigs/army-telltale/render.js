@@ -17,7 +17,7 @@ function drawTelltale(ctx, x, y, scale, mode, time) {
   const tilt = {rest:0, move:0, attack:-.08*action, hit:-.18*action, death:.55*phase, victory:.075*pulse}[mode];
 
   ctx.save();
-  ctx.translate(x + (mode === 'hit' ? -action * 6 * scale : 0), y);
+  ctx.translate(x + (mode === 'hit' ? -action * 6 * scale : 0), y + (mode === "move" ? pulse * 4 * scale : 0));
   ctx.scale(scale, scale);
   if (mode === 'death') ctx.globalAlpha *= 1-phase;
   const {origin:railOrigin} = telltaleParts.rail;

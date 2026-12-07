@@ -1,12 +1,62 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CHAOS HEAD — Sound Lab</title>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CHAOS HEAD — サウンドラボ</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1018;--panel:#131e2b;--line:#304253;--ink:#e7edf6;--muted:#a0b1c6;--accent:#74e6f1}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 system-ui,sans-serif}main{max-width:1280px;margin:auto;padding:28px}header{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}h1{margin:0;font-size:28px;letter-spacing:.12em}h2{font-size:18px;margin:0 0 12px}p{color:var(--muted);margin:7px 0}.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--accent)}a{color:var(--accent)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:20px}.layout{display:grid;grid-template-columns:300px 1fr;gap:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}select,button,input{font:inherit;color:var(--ink);background:#0b1521;border:1px solid #3b5269;border-radius:7px;padding:9px 12px}select{width:100%;margin:5px 0 10px}button{cursor:pointer}button:hover,button.active{border-color:var(--accent);background:#20404c}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.theme{width:100%;text-align:left;padding:10px;margin-bottom:6px}.theme small{display:block;color:var(--muted)}.card{text-align:left;min-height:80px}.card small{display:block;color:var(--muted)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}label{font-size:12px;color:var(--muted)}input[type=range]{width:100%;accent-color:var(--accent);padding:0}.chip{padding:5px 12px;border:1px solid var(--line);border-radius:30px;color:var(--accent);font-size:12px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}canvas{width:100%;display:block;background:#0c1825;border-radius:8px;image-rendering:pixelated}.phase{display:flex;justify-content:space-around;margin:12px 0}.phase span{color:var(--muted);border-bottom:2px solid var(--line);padding:6px}.phase span.active{border-color:var(--accent);color:var(--accent)}progress{width:100%;accent-color:var(--accent)}.small{font-size:12px;color:var(--muted)}.scroll{max-height:580px;overflow:auto}#now{font-size:19px;color:var(--ink)}#status{min-height:25px;color:var(--accent)}@media(max-width:800px){main{padding:14px}.layout{grid-template-columns:1fr}#themes{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.theme{font-size:12px}h1{font-size:22px}.panel{padding:14px}}
+/*__LAB_THEME__*/
+.sets{display:flex;gap:0;align-items:center}.sets button{padding:7px 14px;min-height:36px;font-size:12px}.sets button+button{border-left:0}
+.player{position:sticky;top:0;z-index:6;background:#0a0e13f5;border:1px solid var(--line);border-top-color:var(--amber);padding:10px 14px;margin-top:14px;display:grid;grid-template-columns:minmax(0,1.2fr) auto minmax(0,1.6fr);gap:6px 16px;align-items:center}
+#now{font-size:14px;color:var(--bone);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#status{font:11px/1.5 var(--mono);color:var(--muted);min-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player .keys{display:flex;gap:6px}.player .keys button{min-height:36px;padding:6px 12px;white-space:nowrap;font-size:12px}
+.player .gains{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:4px 12px}
+.split{display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px;align-items:start}
+#themes{display:grid;gap:4px}.theme{text-align:left;padding:7px 10px;border-left-width:3px;font-size:12px}.theme small{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px}
+.card{text-align:left;min-height:56px;padding:8px 10px;min-width:0}.card strong{display:block;font-weight:600;font-size:12.5px;overflow-wrap:anywhere}.card small{display:block;font:10.5px/1.5 var(--mono);color:var(--dim)}
+.card.playing{border-color:var(--amber);background:#1c1811}
+.fx{display:grid;grid-template-columns:minmax(0,1fr) auto;border:1px solid var(--line);background:#0a0f14}.fx .card{border:0;background:transparent}.fx .side{display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.fx .side button{flex:1;border:0;font-size:10.5px;padding:2px 8px;color:var(--muted);min-width:44px;background:transparent}.fx .side button+button{border-top:1px solid var(--line)}.fx .side button:hover{color:var(--ink)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tabs button{font-size:11px;padding:4px 10px;min-height:32px;color:var(--muted)}.tabs button.active{color:#d4f4f8}
+.seam{font-size:10.5px;padding:2px 8px;min-height:26px;color:var(--muted);border-top:0}
+.scenecard{display:flex;flex-direction:column;min-width:0}.scenecard .card{flex:1}
+#scene{width:100%;background:#0c1825;image-rendering:pixelated;border:1px solid var(--line);margin-top:8px}
+.phase{display:flex;justify-content:space-around;margin:10px 0}.phase span{color:var(--dim);border-bottom:1px solid var(--line);padding:4px 6px;font:11px var(--mono)}.phase span.active{border-color:var(--amber);color:var(--amber)}
+.row>*{flex:1;min-width:120px}
+td button{font-size:11.5px;padding:5px 10px;min-height:32px;text-align:left}
+.voice{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:start;padding:6px 0;border-bottom:1px solid var(--line)}.voice button{min-height:36px;white-space:nowrap;font-size:12px}
+@media(max-width:900px){.player{grid-template-columns:minmax(0,1fr);padding:8px 10px}.player .keys button{flex:1;min-height:40px;padding:6px 4px}.split{grid-template-columns:minmax(0,1fr)}#themes{grid-template-columns:repeat(3,minmax(0,1fr))}.theme{padding:6px 6px;font-size:11px;min-height:40px;overflow:hidden}.theme small{display:none}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{min-height:52px}.tabs button{min-height:36px}.sets button{min-height:40px}td,th{padding:6px 4px}.cuetable .line{display:none}.seam{min-height:32px}}
 </style>
-<main><header><div><div class="eyebrow">12 CULTURES / 60 LOOPS / 44 EFFECTS / 5 CINEMATIC CUES</div><h1>CHAOS HEAD SOUND LAB</h1><p>種族の音、戦場の音、切り札を解き放つ音。</p></div><div><a href="index.html">機体・要塞ラボへ</a><br><span class="chip">ORIGINAL SYNTH SCORE</span></div></header>
-<div class="layout"><aside class="panel"><h2>文明と種族</h2><div id="themes"></div></aside><section><div class="panel"><div class="eyebrow">MUSIC PLAYER</div><h2 id="title"></h2><p id="description"></p><div class="grid" id="tracks"></div><p id="now">曲を選んで再生</p><div class="row"><button id="resume">再生 / 一時停止</button><button id="stop">すべて停止</button><button id="mute">ミュート</button></div><label>曲内位置<input id="seek" type="range" min="0" max="1000" value="0" aria-label="曲内位置"></label><div class="row"><label>BGM音量<input id="musicGain" type="range" min="0" max="1" step=".01" value=".42"></label><label>効果音音量<input id="effectGain" type="range" min="0" max="1" step=".01" value=".72"></label></div><p class="small" id="details"></p><div id="status" role="status"></div></div>
-<div class="panel"><div class="eyebrow">ULTIMATE WEAPON / CHARGE → RELEASE → IMPACT</div><h2>切り札の試射</h2><div class="row"><label>兵装<select id="weapon"><option value="ultimate">全砲門・覚醒の解放</option><option value="particle">荷電粒子砲</option><option value="blackhole">ブラックホールキャノン</option></select></label><label>要塞<select id="fortress"></select></label></div><canvas id="scene" width="960" height="240" aria-label="チャージ・発射・着弾に合わせた要塞兵装の視覚表示"></canvas><div class="phase"><span data-phase="charge">01 チャージ</span><span data-phase="fire">02 発射</span><span data-phase="impact">03 着弾</span><span data-phase="recover">04 余韻</span></div><div class="row"><button id="cinematic">音楽＋効果音で試射</button><button id="dry">効果音だけで試射</button><button id="boss">ボス出現</button></div><p class="small">チャージ3.2秒 → 発射 → 4.3秒で着弾。音楽を含む12秒の演出と、個別効果音の連結を比較できます。</p></div></section></div>
-<section class="panel"><div class="eyebrow">SOUND LIBRARY</div><h2>個別効果音・ボス演出</h2><div class="tabs" id="filters"></div><div class="grid" id="effects"></div><h2 style="margin-top:24px">音楽付き演出</h2><div class="grid" id="cues"></div></section>
-<footer class="panel small">全曲オリジナルの加算合成・FM・打楽器合成。各文明は固有の旋律・音色・音階・拍子を持ち、各5曲は8小節ループです。音源とこの画面を含むフォルダーを保存すればオフラインで試聴できます。OGGは48kHzステレオ、実機向けWAVは16kHzモノラル。実機での再生負荷・音量は未検証です。</footer></main>
+<main>
+/*__LAB_NAV__*/
+<div class="lead"><div><h1>サウンドラボ</h1><p>ゲームで鳴る音を、押して聞く。勢力と役の BGM・場面の曲・効果音・必殺技の演出。自動では鳴りません。</p><div class="eyebrow" id="counts"></div></div>
+<div><div class="small" style="margin-bottom:4px">音の組</div><div class="sets" role="group" aria-label="音の組"><button id="setNew" aria-pressed="true">新（v2・ゲームの既定）</button><button id="setOld" aria-pressed="false">旧（v1）</button></div></div></div>
+
+<div class="player" id="player"><div><div id="now">曲を選んで再生</div><div id="status" role="status"></div></div>
+<div class="keys"><button id="resume">再生 / 一時停止</button><button id="stop">すべて停止</button><button id="mute">ミュート</button></div>
+<div class="gains"><label>曲の中の位置<input id="seek" type="range" min="0" max="1000" value="0" aria-label="曲内位置"></label><label>BGM 音量<input id="musicGain" type="range" min="0" max="1" step=".01" value=".42"></label><label>効果音 音量<input id="effectGain" type="range" min="0" max="1" step=".01" value=".72"></label></div></div>
+
+<section class="panel"><div class="eyebrow">FACTION × ROLE</div><h2>勢力と役の BGM</h2><p class="note" id="bgmNote"></p>
+<div class="split"><div id="themes"></div><div><h3 id="title" style="margin-top:0"></h3><p id="description"></p><div class="grid" id="tracks" style="margin-top:8px"></div><p class="small" id="details"></p></div></div></section>
+
+<section class="panel v2only"><div class="eyebrow">SCENE MUSIC</div><h2>場面の曲 <span class="small" id="sceneCount"></span></h2><p class="note">タイトル・格納庫・航行・会話・戦闘・ボス・結果・終幕。ループの曲は「継ぎ目」で終わりの 4 秒前から鳴らし、頭へ戻る所を聞けます。</p><div id="scenes"></div></section>
+
+<section class="panel"><div class="eyebrow">STORY CUES</div><h2>物語の場面の曲と効果音 <span class="small" id="cueCount"></span></h2><p class="note" id="cueNote"></p>
+<div style="overflow-x:auto"><table class="cuetable"><thead><tr><th>場面</th><th>どこで</th><th>曲</th><th>効果音</th><th class="line">最初の台詞</th></tr></thead><tbody id="storyCues"></tbody></table></div></section>
+
+<section class="panel"><div class="eyebrow">SOUND EFFECTS</div><h2>効果音 <span class="small" id="effectCount"></span></h2><p class="note" id="effectNote"></p>
+<div class="tabs" id="filters"></div><div class="grid" id="effects"></div></section>
+
+<section class="panel"><div class="eyebrow">ULTIMATE WEAPON / CHARGE → RELEASE → IMPACT</div><h2>必殺技・大型機の演出</h2>
+<div class="grid" id="cues"></div>
+<h3>切り札の試射</h3><div class="row"><label>兵装<select id="weapon"><option value="ultimate">全砲門・覚醒の解放</option><option value="particle">荷電粒子砲</option><option value="blackhole">ブラックホールキャノン</option></select></label><label>要塞<select id="fortress"></select></label></div>
+<canvas id="scene" width="960" height="240" aria-label="チャージ・発射・着弾に合わせた要塞兵装の視覚表示"></canvas>
+<div class="phase"><span data-phase="charge">01 チャージ</span><span data-phase="fire">02 発射</span><span data-phase="impact">03 着弾</span><span data-phase="recover">04 余韻</span></div>
+<div class="row"><button id="cinematic">演出の音（12 秒）で試射</button><button id="dry">効果音をつないで試射</button><button id="boss">ボス出現</button></div>
+<p class="small">チャージ 3.2 秒 → 発射 → 4.3 秒で着弾。1 本にまとめた演出の音と、個別の効果音の連結を比べられます。</p></section>
+
+<section class="panel v2only"><details id="voicePanel"><summary>声の見本 <span id="voiceCount"></span></summary><p class="note">人物の声の見本（Qwen3-TTS）。ゲームではまだ鳴りません。</p><div id="voices"></div></details></section>
+
+<section class="panel"><h2>ほかの頁</h2><p><a href="audio-v2.html">旧と新の聞き比べ（全曲・全効果音・生成の情報）</a> ／ <a href="sfx-compare.html">効果音の選び直し（手元の合成 / Stable Audio）</a></p>
+<p class="note">音のファイルは <code>assets/audio/</code> から読みます（この頁と一緒にフォルダーごと置けばオフラインで聞けます）。配布の ZIP には旧（v1）の BGM が入っていません。実機（CoreS3）での音量・負荷はこの頁では分かりません。</p></section>
+</main>
 <script src="audio/audio-engine.js"></script><script>
 /*__AUDIO_DATA__*/
 /*__AUDIO_APP__*/

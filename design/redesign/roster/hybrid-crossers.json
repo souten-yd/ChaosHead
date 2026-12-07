@@ -1,0 +1,5 @@
+[
+ {"id":"hybrid-siltpiston","name":"シルト・ピストン","faction":"hybrid","role":"泥地の短距離搬送","silhouette":"低く幅広い両生類の胴と、かかとの外側に折れた銀色の補助機構","motionPlan":"水かきを広げて接地。脚を曲げて跳躍を予告し、着地で空気ばねが縮む"},
+ {"id":"swarm-liftmason","name":"リフト・メイソン","faction":"enemy-swarm","role":"段差をまたぐ巣材の搬送","silhouette":"高い逆関節を持つ昆虫の胴と、密閉した黄色の荷を吊るす湾曲クレーン","motionPlan":"長脚で足場を探しながら荷を水平保持。着地後に背の吊り腕を回して荷を下ろす"},
+ {"id":"abyss-tailshunt","name":"テール・シャント","faction":"enemy-abyss","role":"狭い深層水路の先行観測","silhouette":"青黒いウナギ状の胴、頭に偏った金属環、開閉する尾びれ","motionPlan":"首の環を固定して胴だけ蛇行させる。広い水路に出ると尾びれを開き急加速"}
+]

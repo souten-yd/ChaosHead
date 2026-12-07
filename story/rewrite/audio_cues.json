@@ -1,0 +1,15 @@
+{
+  "800": {"bgm":"human-ally/frontier","sfx":"base_engine"},
+  "539": {"bgm":"enemy-abyss/assault"},
+  "675": {"bgm":"enemy-null/boss"},
+  "796": {"bgm":"human-ally/awakening"},
+  "798": {"bgm":"human-ally/frontier"},
+  "803": {"bgm":"ally-verdant/frontier","sfx":"base_engine"},
+  "804": {"bgm":"ally-prism/frontier","sfx":"base_engine"},
+  "805": {"bgm":"ally-orbit/frontier","sfx":"base_engine"},
+  "806": {"bgm":"hybrid/frontier","sfx":"base_engine"},
+  "807": {"bgm":"enemy-abyss/frontier","sfx":"base_engine"},
+  "808": {"bgm":"enemy-swarm/frontier","sfx":"base_engine"},
+  "809": {"bgm":"enemy-null/frontier","sfx":"base_engine"},
+  "810": {"bgm":"human-ally/frontier","sfx":"base_engine"}
+}

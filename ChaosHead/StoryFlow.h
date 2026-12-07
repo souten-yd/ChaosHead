@@ -11,8 +11,7 @@
 #include "../runtime/Travel.h"
 #include "../runtime/NavArt.h"
 namespace device {
-// 日本語の文字（物語の会話と同じ 12px のゴシック）。描いたら既定の字形へ戻す（他の画面の英字の幅を変えない）。
-inline void jpText(M5Canvas&c,int x,int y,const char*s,uint16_t color,textdatum_t datum=middle_center,float size=1){c.setFont(&fonts::lgfxJapanGothic_12);c.setTextSize(size);c.setTextDatum(datum);c.setTextColor(color);c.drawString(s,x,y);c.setFont(nullptr);c.setTextSize(1);}
+// 日本語の文字 jpText は Ui.h（タイトル・設定の画面も使う）。
 // 「第一章」（ブラウザの chapterName と同じ書き方）
 inline void chapterName(char*out,size_t n,int number){static const char*k[]={"〇","一","二","三","四","五","六","七","八","九","十"};if(number>=0&&number<=10)snprintf(out,n,"第%s章",k[number]);else snprintf(out,n,"第%d章",number);}
 
@@ -57,7 +56,7 @@ public:
  // 出発の拠点に今の要塞を記録してから旅程を組む（ブラウザの navChooseBase → navBegin と同じ）
  bool start(uint16_t target,uint16_t unlocked,uint8_t fortress){if(open_)return false;uint8_t origin=chaos::nav::planetOf(save_.currentStage);if(chaos::nav::baseAllowed(origin,fortress)){save_.bases[origin]=fortress;chaos::nav::seal(save_);}if(!journey_.begin(save_,target,unlocked))return false;open_=true;return true;}
  // 乗り物の絵（2 枚・計 52KB）を PSRAM へ。航行の間だけ持つ。無くても航行は進む（絵を省いて描く）
- void loadArt(){uint32_t t=micros();for(int i=0;i<2;i++){const auto&a=chaos::nav::art[i];if(art_[i]||!a.path)continue;auto*p=(uint16_t*)psramAllocate(a.bytes);if(!p){loadFailures++;continue;}CardLease lease;File f=SD.open(a.path);bool ok=f&&f.size()==a.bytes&&f.read((uint8_t*)p,a.bytes)==a.bytes;f.close();if(!ok||chaos::crc32(p,a.bytes)!=a.crc){free(p);loadFailures++;continue;}art_[i]=p;}loadMicros=micros()-t;}
+ void loadArt(){uint32_t t=micros();for(int i=0;i<2;i++){const auto&a=chaos::nav::art[i];if(art_[i]||!a.path)continue;auto*p=(uint16_t*)psramAllocate(a.bytes);if(!p){loadFailures++;continue;}bool ok=fileRead(a.path,p,a.bytes);if(!ok||chaos::crc32(p,a.bytes)!=a.crc){free(p);loadFailures++;continue;}art_[i]=p;}loadMicros=micros()-t;}
  void freeArt(){for(auto&p:art_){free(p);p=nullptr;}}
  void update(uint32_t dt){if(open_)journey_.update(dt);}
  void skip(){journey_.skip();}

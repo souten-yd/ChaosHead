@@ -1,0 +1,11 @@
+{
+ "checked": "settings dialog: items, live apply, store on close, reload, reset by two presses, version reading, save data untouched, idle dialog does not redraw, title and battle entries",
+ "report": {
+  "pc": {
+   "ok": true
+  },
+  "sp": {
+   "ok": true
+  }
+ }
+}

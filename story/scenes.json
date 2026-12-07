@@ -952,6 +952,27 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "left"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "照合しました。スケート・ガード。浅海の圧力管路を守るために作られた機体の写しです。……水の無い街で、まだ管を守っています。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_7",
+        "text": "ひれの下に履帯がある。陸の上じゃ、あそこで体重を支えてる。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "履帯を止めろ。止まれば、ただの重い殻だ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
       }
     ],
     "status": "authored-unreviewed"
@@ -1503,6 +1524,27 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "right"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "検問の本体は移動式の検問車、マイルゲートです。後ろに救護車両を連結しています。……救護の印をつけたまま、道を塞いでいる。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f1_4",
+        "text": "前を走ってる小さいのはリード・ランナー。先に道を見て、検問に報せる偵察車だ。マストを伸ばしてる間は、止まってる。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_4",
+        "text": "止まった時にマストを撃つ。運転席には当てない。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
       }
     ],
     "status": "authored-unreviewed"
@@ -1529,6 +1571,20 @@
       {
         "speaker": "f0_0",
         "text": "今は保存だけしておけ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "マイルゲートの救護車両、中は空です。担架も、薬も無い。印だけです。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "印だけの救護か。……それも、保存しておけ。",
         "expression": "neutral",
         "pose": "normal",
         "position": "left"
@@ -1696,6 +1752,20 @@
       {
         "speaker": "f0_7",
         "text": "足じゃなく荷物を振れ。干し肉を持ってるのはお前だ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "水脈の側に、細い二本脚の群れ。アシバネです。湿地を跳んで渡る獣で、踵を沈めた次の瞬間に跳びます。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_5",
+        "text": "跳ぶ前に必ず踵が沈む。……沈んだら、そこにはもう撃つな。着地の先に何か置いておけ。",
         "expression": "neutral",
         "pose": "normal",
         "position": "right"
@@ -2541,6 +2611,27 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "left"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "群体型の後ろに、動く巣があります。ネスト・キャラバン。幼生を運び、守りながら進む拠点です。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_3",
+        "text": "巣ごと来てるのかよ。……あれ、こっちの野営地と同じだ。子供を真ん中に入れて動いてる。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_7",
+        "text": "段差を越えてくるのはリフト・メイソン。巣の材料を運ぶ脚の長いやつだ。城壁にとりつかせるな。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
       }
     ],
     "status": "authored-unreviewed"
@@ -2567,6 +2658,20 @@
       {
         "speaker": "f1_1",
         "text": "命令じゃない。私の判断だ。責任は私が取る。……アイリス、お前、生きていたのか。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "ネスト・キャラバンの殻の継ぎ目が開きました。幼生を出し入れする所です。そこが一番薄い。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "継ぎ目を撃て。……あれは亡霊の巣だ。中にあるのは、生き物の暮らしを写した命令だけだ。",
         "expression": "neutral",
         "pose": "normal",
         "position": "left"
@@ -3026,6 +3131,34 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "left"
+      },
+      {
+        "speaker": "f1_2",
+        "text": "あれは北境のホイール・ベイリフです！　輸送の隊列を守る護衛機で……突撃用じゃない。将軍、燃料車を守る機体まで前に出したんですか！",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f1_0",
+        "text": "守るものは、もう前にしか無い。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "一つの駆動輪に、車体の重さが全部かかっています。輪の軸を撃てば、自分の重さで止まります。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "軸を撃て。乗員には当てるな。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
       }
     ],
     "status": "authored-unreviewed"
@@ -3223,6 +3356,20 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "right"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "揺れの正体の一つは、イワスキの群れです。砂岩の甲殻で地面を押して掘る、乾いた土地の獣。管の熱で、地面が柔らかくなっている。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_2",
+        "text": "掘ってるのは獣だけじゃねえ。……下で鳴ってるのは、機械の音だ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
       }
     ],
     "status": "authored-unreviewed"
@@ -3362,6 +3509,27 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "left"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "防衛線の拠点は、シザー・スパン。工廠の部材を運んで、段差に橋を架ける移動要塞です。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_2",
+        "text": "前に出てるのはヒンジ・ブルワーク。蝶番の盾を立てた装甲車だ。輸送列の横腹を守るやつだな。盾を立てた瞬間、下の蝶番が丸見えになる。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "蝶番を狙え。管の側には回り込むな。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
       }
     ],
     "status": "authored-unreviewed"
@@ -3381,6 +3549,20 @@
       {
         "speaker": "f7_1",
         "text": "迎撃を一時中断する。……確認まで五分。約束する。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "シザー・スパンの荷台……運んでいるのは管の継ぎ手です。北境側の、壊れた区間の寸法。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "向こうも、管を直しに行くところだったのか。",
         "expression": "neutral",
         "pose": "normal",
         "position": "right"
@@ -3915,6 +4097,20 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "right"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "群体型の先頭に、細い脚の個体。ジャイロ・マンティス。胸の環で姿勢を揃えて跳ぶ、伝令の写しです。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_4",
+        "text": "跳んだ後、着地の瞬間に前肢が開く。そこだけ、胸の環が止まるわ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
       }
     ],
     "status": "authored-unreviewed"
@@ -3959,6 +4155,27 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "left"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "母機の正体は、スカーレット・アービター。群れの通信を中継する個体の写しです。朱い感覚器が開いている間だけ、群れに命令が届く。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f7_6",
+        "text": "感覚器を畳んだら突進が来る。開いている間に撃て。……互換表には、この型の行が三つある。三つとも、同じ工廠の刻印だ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "開いたら撃て。畳んだら、防壁の陰へ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
       }
     ],
     "status": "authored-unreviewed"
@@ -4561,6 +4778,13 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "right"
+      },
+      {
+        "speaker": "f5_2",
+        "text": "樹の上の受信器は、ルートグリップが取り付けています。苗床を点検する、私たちの機械です。細い二本脚で幹を登ります。撃たないでください。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
       }
     ],
     "status": "authored-unreviewed"
@@ -4580,6 +4804,20 @@
       {
         "speaker": "f0_3",
         "text": "押し返すって、あのでかいのを？　……はいはい、やりますよ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "群れの中に二種類。崖を伝って来る夜行性の生き物、クリフパッド。それと、樹冠で採取をしているはずのキャノピー・ヒンジです。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f5_2",
+        "text": "キャノピー・ヒンジは、森が育てた採取の生き物です。地上へ降りてくることはありません。……ありませんでした。",
         "expression": "neutral",
         "pose": "normal",
         "position": "right"
@@ -4609,6 +4847,20 @@
       {
         "speaker": "f2_3",
         "text": "〈地が鳴る。根が逃げる。子らは、根について行く〉",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "根が逃げて、樹冠が揺れて、上にいた子たちが落ちてきた……。襲ってきたんじゃない。住む場所ごと、下へ崩れてきたんです。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "クリフパッドの吸盤は、平らな地面では滑る。押せば下がる。撃つな、押し戻せ。",
         "expression": "neutral",
         "pose": "normal",
         "position": "left"
@@ -5032,6 +5284,27 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "right"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "照合しました。クレセント・キーパー。晶洞の坑道の外縁を守る機体の写しです。三日月の刃は、坑道の天井を支える梁の形をしています。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_4",
+        "text": "支えるための形を、斬るために使ってる。……背中の結晶、あれが共鳴器ね。光る周期が装置と同じよ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "共鳴器を割れ。刃は盾で受けろ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
       }
     ],
     "status": "authored-unreviewed"
@@ -5877,6 +6150,13 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "right"
+      },
+      {
+        "speaker": "f5_0",
+        "text": "根の母の向こうで、シードヴォルトが休んでいます。苗床と診療所を背負って、星の生息圏を巡る私たちの家です。守り手は、あの家の門番でもあるのです。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
       }
     ],
     "status": "authored-unreviewed"
@@ -5906,6 +6186,27 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "left"
+      },
+      {
+        "speaker": "f5_0",
+        "text": "守り手の名はクランプ・シケット。樹冠の下で、通る者を選んで道を開け閉めする子です。……葉の下の挟み枝が、角です。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f5_3",
+        "text": "右の挟み枝に、昔、統合軍の伐採機につけられた傷があります。痛む方を、あの子はかばう。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "かばう側から寄れ。傷には触れるな。押すだけだ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
       }
     ],
     "status": "authored-unreviewed"
@@ -6171,6 +6472,34 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "left"
+      },
+      {
+        "speaker": "f3_3",
+        "text": "境界の砦の名は、グラス・ハーバー。もとは観測の記録を預かり、他の星の調査班を迎え入れる港でした。統合軍が来るまでは。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f3_2",
+        "text": "前に出てくる球体は、フォーク・センチネル。照合施設を守る、私たちの防衛機です。……鋳造型に、命令を書き換えられています。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "光晶の機械か。壊さずに止められるか。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f3_2",
+        "text": "二又の脚の付け根に、照合の窓があります。そこに光晶の色を当てれば、しばらく命令が止まる。撃つなら、窓の縁だけを。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
       }
     ],
     "status": "authored-unreviewed"
@@ -6193,6 +6522,13 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "right"
+      },
+      {
+        "speaker": "f3_3",
+        "text": "〈青、青、白〉……砦の記録室は、まだ割れていません。統合軍は、記録を読めないまま掘っていたのです。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
       }
     ],
     "status": "authored-unreviewed"
@@ -7018,6 +7354,34 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "left"
+      },
+      {
+        "speaker": "f3_4",
+        "text": "シャード・レジャーだ。網の外にある記録を回収する機械。……回収と言うけど、やることは、砕いて持ち帰るだけだ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "網に記録されていない答えを、消すための機械……。だから、ここへ来たんです。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_4",
+        "text": "胴の継ぎ目に光の帯。あそこが回収した記録の格納部ね。撃ち抜けば、何も持って帰れない。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "格納部を割れ。答えは、ここに置いていかせる。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
       }
     ],
     "status": "authored-unreviewed"
@@ -7338,6 +7702,20 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "right"
+      },
+      {
+        "speaker": "f3_2",
+        "text": "群れの中に、細長いのがいます。エコーウィーバー。洞窟の反響をたどって飛ぶ獣です。光ではなく、音で道を見る。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "なら、目隠しは効きません。煙幕の中でも、こちらが見えている。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
       }
     ],
     "status": "authored-unreviewed"
@@ -7371,6 +7749,20 @@
       {
         "speaker": "f0_7",
         "text": "俺が運ぶ。背中は二人分空いてる。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f3_2",
+        "text": "悲鳴を真似しているのは、エコーウィーバーです。反響をたどる獣は、聞いた音を返す。……試験の光で、返す音が狂っている。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "アステリアの拡声器を切れ。静かにすれば、あいつらは道を見失って止まる。",
         "expression": "neutral",
         "pose": "normal",
         "position": "right"
@@ -7868,6 +8260,20 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "right"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "深層型の後ろに、傾いた環の拠点。ジャイロ・バスティオンです。外の環で体を支えて、内側の耐圧胴を水平に保つ。斜面でも傾かない拠点です。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f8_5",
+        "text": "漂っている袋のような物は、タイド・マントル。水圧の差を見張る機械の写しだ。陸の上でも、浮いて洞の天井の圧を測っている。……天井を崩す場所を、探しているのだ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
       }
     ],
     "status": "authored-unreviewed"
@@ -8324,6 +8730,20 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "right"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "ヌル型の拠点を確認。サイレント・ブリッジ。途絶した回線をつなぐ移動中継拠点です。……この記録庫の回線に、勝手に橋を架けています。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f4_2",
+        "text": "観測です。空中に五角形の枠が三つ。パララックス。中継を分散させる機械です。枠の中心は空洞で、そこを信号が抜けていきます。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
       }
     ],
     "status": "authored-unreviewed"
@@ -8343,6 +8763,20 @@
       {
         "speaker": "f0_6",
         "text": "記録を消すんじゃない。見えなくしたいんです。……誰かが、この光を見られたくない。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f4_2",
+        "text": "観測です。パララックスは、私の観測窓と記録庫の間に入り、視差をずらしています。見る角度そのものを、狂わせる機械です。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "枠を落とせ。見えるものを、見えるままにしておく。",
         "expression": "neutral",
         "pose": "normal",
         "position": "right"
@@ -8658,6 +9092,20 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "left"
+      },
+      {
+        "speaker": "f4_1",
+        "text": "暴れているのは、リードパウチとマーシュ・スティルト。苔の水路の水位を見張る生き物だ。リードパウチは水位に合わせて鳴き、スティルトは長い脚で浅瀬を渡る。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f5_10",
+        "text": "リードパウチの鳴き声……『水がない』『水がないのに、重い』って、繰り返してます。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
       }
     ],
     "status": "authored-unreviewed"
@@ -8680,6 +9128,13 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "right"
+      },
+      {
+        "speaker": "f4_1",
+        "text": "スティルトの脚は細い。転ばせるな。一度倒れたら、自分では起きられない。押して、水路の方へ戻せ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
       }
     ],
     "status": "authored-unreviewed"
@@ -8811,6 +9266,20 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "right"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "広間の外に、鋳造型の移動工廠。ファウンドリー・アーク。甲板の上で、その場で機体を組み立てています。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f4_3",
+        "text": "低い六脚は、タルス・リガー。瓦礫を片づける回収機の写しです。……広間の前の瓦礫ではなく、扉の前の人を片づけようとしています。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
       }
     ],
     "status": "authored-unreviewed"
@@ -8859,6 +9328,20 @@
       {
         "speaker": "f0_0",
         "text": "壁を破らせるな。今、全員が見ている。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f4_1",
+        "text": "照合した。アンヴィル・ウォーデン。工廠の外郭を封鎖する機体だ。脚を上げたら、打ち下ろしの合図。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "脚が上がったら散れ。打ち下ろした後は、自分の揺れで姿勢を崩す。そこを撃て。",
         "expression": "neutral",
         "pose": "normal",
         "position": "left"
@@ -8994,6 +9477,20 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "right"
+      },
+      {
+        "speaker": "f4_7",
+        "text": "番をしている晶洞型は、プラム・トライアド。三本脚の測量機の写しです。断層と地表の圧を測る機械。……重力の歪みを測る道具が、重力の実験室を守っている。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "測る道具に、測る場所の番をさせる。統合軍らしいやり方です。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
       }
     ],
     "status": "authored-unreviewed"
@@ -9023,6 +9520,13 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "left"
+      },
+      {
+        "speaker": "f0_4",
+        "text": "三本脚の真ん中の錘、ずっと装置の方を向いてる。あれを撃てば、自分がどこに立ってるか分からなくなるわ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
       }
     ],
     "status": "authored-unreviewed"
@@ -9685,6 +10189,27 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "right"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "揚陸艇の前に、環の哨戒機。リング・コードンです。オルビスの航路を遮断するための機体を、人類軍が接収しています。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f4_0",
+        "text": "復唱します。あれは、オルビスの機体です。崩落の夜、私が港を閉じた時に飛ばしたのも、あの哨戒機でした。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f4_0",
+        "text": "翼の扁平な機体は、マンタ・スカウト。オルビスの測量機です。……復唱します。あれも、オルビスの物です。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
       }
     ],
     "status": "authored-unreviewed"
@@ -9714,6 +10239,13 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "left"
+      },
+      {
+        "speaker": "f4_4",
+        "text": "港が開けば、ライフラインが出られる。降下拠点から退避の人を運ぶ大型輸送だ。……名簿の、消せなかった欄の人たちも乗ってる。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
       }
     ],
     "status": "authored-unreviewed"
@@ -9743,6 +10275,34 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "left"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "あの揚陸機の正体が分かりました。メリディアン・リング。地上で重力を試験するための、移動実験機です。環の内側に、局所的な重力を作る。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "港に重力の錘をかけて、船を出られなくするつもりです。網を使わずに重力を扱う機械……統合軍は、こういう物も作っていた。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_2",
+        "text": "内環が回り出す前に、偏った操縦室を撃て。あそこで環の傾きを決めてる。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "環が回る前に止める。塔の前から動くな！",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
       }
     ],
     "status": "authored-unreviewed"
@@ -9939,6 +10499,27 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "right"
+      },
+      {
+        "speaker": "f6_2",
+        "text": "群れの名前を教えておくね。長い脚で水路をまたぐのがアーチ・ポーター。泥地で荷を押すのがシルト・ピストン。崩れた坑道を掘って人を助けるのがバロウ・テンダー。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f6_2",
+        "text": "みんな、この星で人と働くために体を変えた子たち。……崩落の夜は、一晩中、瓦礫の下から人を掘り出してくれた。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_7",
+        "text": "命の恩人を、盾で押すのか。……やさしく押す。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
       }
     ],
     "status": "authored-unreviewed"
@@ -9968,6 +10549,27 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "left"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "バロウ・テンダーが着陸路の下を掘っています。……床が、抜けます。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f6_2",
+        "text": "灯の真下に、昔の坑道があるの。掘り出しに行こうとしてる。……もう誰も埋まってないって、教えてあげて。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "ネム、訳して。『そこには、もう誰もいない。みんな、上にいる』。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
       }
     ],
     "status": "authored-unreviewed"
@@ -10689,6 +11291,34 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "left"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "大型は……空です！　群れの上に、羽の集合体。ウィング・クワイア。群れ全体を指揮する個体です。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f6_4",
+        "text": "……あれ、歌ってる。呼出音と同じ拍子で。私の端末に、返事をしてる。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "群れへの命令は、あの羽の振動で伝わっています。……エコーさん、端末を、こちらへ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "羽の付け根を撃て。歌が止まれば、群れはばらける。……エコー、話は後で聞く。今は伏せろ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
       }
     ],
     "status": "authored-unreviewed"
@@ -11002,6 +11632,34 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "right"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "搬入口の前に、大型の生体反応。……動きません。棟の外殻を抱いています。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f6_2",
+        "text": "ボーン・ケージ。旧培養区の外殻守備体。骨の枠の中に器官を抱えて、守るように作られた子。……抱えている器官は、患者から取ったものよ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f6_1",
+        "text": "法的には、あれは『設備』だ。設備を壊せば器物損壊。……なら、あの中の器官は、誰の物だ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "持ち主に返す。枠の脚を一本ずつ外せ。器官には当てるな。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
       }
     ],
     "status": "authored-unreviewed"
@@ -11031,6 +11689,27 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "right"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "ボーン・ケージの器官に、識別票がついています。……四階の名簿と、番号が同じです。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f6_4",
+        "text": "ヴェスタのも、ある？",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "……あります。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
       }
     ],
     "status": "authored-unreviewed"
@@ -11191,6 +11870,41 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "right"
+      },
+      {
+        "speaker": "f6_8",
+        "text": "道の脇の細い溝を見てごらん。シーム・サーペント。坑道の保線をする長い子。狭い所に体を通して、崩れた所を支える。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "後方の崖の上に、脚の長い個体。スパン・ストーカー。……群れのものではありません。追手の人類軍と同じ方角から来ています。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f6_2",
+        "text": "スパン・ストーカーは巡察の子。白い棟で飼われてた。脚を伸ばして断崖を越える。……逃げた患者を、探すために。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f6_2",
+        "text": "長い背骨の子はスパイン・クーリエ。荷が重くなると、脚の外の支柱が手伝う。患者を運ぶ時は、あの子の背中を借りるの。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f6_8",
+        "text": "あの子は追手じゃない。追手に連れてこられて、道に迷ってるだけ。荷を降ろさせてあげて。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
       }
     ],
     "status": "authored-unreviewed"
@@ -11210,6 +11924,20 @@
       {
         "speaker": "f6_10",
         "text": "……生き物の背中、初めて乗った。温かい。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_4",
+        "text": "スパン・ストーカーの伸びる脚、関節に継ぎ目がある。伸びきった瞬間に撃てば、縮められなくなる。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "伸びた所を撃て。落とすな、止めるだけでいい。あれも、白い棟で働かされていた。",
         "expression": "neutral",
         "pose": "normal",
         "position": "right"
@@ -11563,6 +12291,27 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "left"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "トライピラー。晶洞の地表を守る多脚個体の写しです。背中の結晶柱が三本……統合軍の保管庫の鍵と、同じ配置です。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_2",
+        "text": "あの柱は鍵だ。保管庫をこじ開けて、中から砕く気だぞ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "柱を一本ずつ折れ。保管庫の扉を開けていいのは、記録の本人だけだ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
       }
     ],
     "status": "authored-unreviewed"
@@ -11766,6 +12515,20 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "right"
+      },
+      {
+        "speaker": "f9_1",
+        "text": "『殻の子』『刺す子』『尾の子』『浅いところを、見てくる子たち』。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "深層の偵察生物です。殻を持つのがコイル・ウィスプ、濁った水を漂うのがアンバー・ネトル、狭い水路の先を行くのがテール・シャント。……観測器を運んで、海溝の圧を測っています。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
       }
     ],
     "status": "authored-unreviewed"
@@ -11785,6 +12548,20 @@
       {
         "speaker": "f0_0",
         "text": "止めてくれているなら、礼を言いに行く。武器を下げろ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "あの子たちの観測器の値が、こちらにも流れてきます。……海溝の水圧が、規則的に上がって、下がる。誰かが、遠くから試している。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "試験の信号か。……ここにも、届いていたのか。",
         "expression": "neutral",
         "pose": "normal",
         "position": "right"
@@ -12240,6 +13017,20 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "right"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "輸送隊の本体は、デューン・フェリー。砂地を渡るための地上輸送要塞です。……海の星に、砂漠の船で来ています。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_2",
+        "text": "この星に合わせて作った物じゃねえ。どこにでも同じ船を出す。積み荷も、条件も、どこでも同じってわけだ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
       }
     ],
     "status": "authored-unreviewed"
@@ -12259,6 +13050,20 @@
       {
         "speaker": "f9_3",
         "text": "隊長の息、一分に十八回。怯えています。……でも、物資を守ろうとしている。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_6",
+        "text": "フェリーの船倉に、調整器が積んであります。……同意書の束も。住民の数より、多い。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f9_0",
+        "text": "……余った紙には、誰の名前を書くつもりだったのでしょうか。",
         "expression": "neutral",
         "pose": "normal",
         "position": "right"
@@ -12448,6 +13253,34 @@
       {
         "speaker": "f0_0",
         "text": "モラ、来てくれたか。……灯は消したまま、尾を押さえる！",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f9_6",
+        "text": "あの子の名前は、プレッシャー・ベル。深層の圧力の境目を渡る、大きな獣。鐘の形の体で水圧を受け止めて、浮いている。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "統合軍は、あの体で水圧の変化を測っていた……。生きた圧力計として、水槽に入れていたんです。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f9_6",
+        "text": "傘の縁が光ったら、圧を吐く合図。正面に立たないで。尾の索を引けば、あの子は浅い方へ上がっていく。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "縁が光ったら横へ逃げろ。ガルド、索を引け！",
         "expression": "neutral",
         "pose": "normal",
         "position": "left"
@@ -12961,6 +13794,7 @@
         "expression": "neutral",
         "pose": "normal",
         "cg": "cg/added/205.png",
+        "bgm": "enemy-abyss/assault",
         "position": "left"
       },
       {
@@ -13418,6 +14252,20 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "left"
+      },
+      {
+        "speaker": "f9_2",
+        "text": "記録としての事実：あれはデッドレター。旧中央の記録保管庫を守る重型機の写し。六角形の筒の一つ一つに、届かなかった答えが入っている。私の意見：あれを撃つのは、気が重い。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "転送の前に、支持脚を広げます。転送に失敗すると、支柱が開いて中が見える。……撃つのは、そこだけです。答えの筒には当てないで。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
       }
     ],
     "status": "authored-unreviewed"
@@ -13774,6 +14622,20 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "right"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "谷の上を、薄い膜の獣が渡っています。アカヒラ。気流に乗る生き物です。カロンの排熱で、風の道が変わってしまった。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f10_1",
+        "text": "……アカヒラ、は、迷ってる。……風の道、が、ない。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
       }
     ],
     "status": "authored-unreviewed"
@@ -14085,6 +14947,20 @@
       {
         "speaker": "f0_7",
         "text": "戦わなくていい。後ろにいろ。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "晶洞型の巡回の中心に、晶塔の拠点。ヴェイル・カテドラル。本来は、結晶の民を避難させるための輸送拠点の写しです。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f10_10",
+        "text": "……避難の、塔。……誰も、乗っていない。",
         "expression": "neutral",
         "pose": "normal",
         "position": "right"
@@ -15207,6 +16083,27 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "left"
+      },
+      {
+        "speaker": "f7_1",
+        "text": "……キルン・コロッサス。旧製鋼区画を封鎖するための、大型の工廠機だ。鋳造市では、最後の一機を解体したはずだった。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f7_1",
+        "text": "統合軍の工廠が、別の星で作り直した写しだ。……回転胴を傾ける前に、炉体が沈む。沈んだ瞬間、側脚の排熱板が開く。鋳造の者なら、皆知っている。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_0",
+        "text": "排熱板を撃て。炉が止まれば、ただの鉄の箱だ。席は一つも潰させない！",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
       }
     ],
     "status": "authored-unreviewed"
@@ -15392,6 +16289,20 @@
       {
         "speaker": "f10_10",
         "text": "……ここは、静か。……群れの、反対。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "防衛線の後ろに拠点。リブ・キャリア。坑道の地上班を運ぶ、移動避難拠点です。……避難のための拠点に、砲が積まれています。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_8",
+        "text": "人を逃がすための肋骨に、封鎖の砲。統合軍は、ここでも同じ物を逆向きに使っています。",
         "expression": "neutral",
         "pose": "normal",
         "position": "right"
@@ -16136,6 +17047,7 @@
         "expression": "neutral",
         "pose": "normal",
         "cg": "cg/added/205.png",
+        "bgm": "enemy-null/boss",
         "position": "left"
       },
       {
@@ -16347,6 +17259,20 @@
         "expression": "neutral",
         "pose": "normal",
         "position": "right"
+      },
+      {
+        "speaker": "f11_3",
+        "text": "群れの名を申し上げます。……申します。砂を渡るデューンキール。礫の上を転がるホイールコイル。それと、群れの長のデューン・プラウ。外の砂丘に縄張りを持つ子です。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_1",
+        "text": "デューン・プラウが温室の土を掘り返しています。……寒さから逃げて、群れの寝床を掘っている。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
       }
     ],
     "status": "authored-unreviewed"
@@ -16366,6 +17292,20 @@
       {
         "speaker": "f11_3",
         "text": "この庭に来ると、筆を置けるんです。ここの植物は、私に何も書かせない。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "left"
+      },
+      {
+        "speaker": "f0_7",
+        "text": "デューン・プラウの鼻先、掘るたびに装甲が開く。そこを盾で押さえりゃ、もう掘れない。殴る必要はない。",
+        "expression": "neutral",
+        "pose": "normal",
+        "position": "right"
+      },
+      {
+        "speaker": "f11_3",
+        "text": "……温室の端を、あの子たちに貸しましょう。ここの植物は、誰が来ても、何も言いませんから。",
         "expression": "neutral",
         "pose": "normal",
         "position": "left"
@@ -19196,6 +20136,7 @@
         "text": "カロンの偽の答え……街の本物の答えに、押し返されている。ヘッドが、偽の方を聞いていない。",
         "expression": "neutral",
         "pose": "normal",
+        "bgm": "human-ally/awakening",
         "position": "left"
       },
       {
@@ -19298,6 +20239,7 @@
         "expression": "neutral",
         "pose": "normal",
         "cg": "cg/005.png",
+        "bgm": "human-ally/frontier",
         "position": "left"
       },
       {
@@ -19468,6 +20410,8 @@
         "text": "こちら残存周波数七、灰の傭兵団。通信士のミラ・フェインです。聞こえている人のために、今日もはじめから話します。",
         "pose": "comms",
         "cg": "cg/000.png",
+        "bgm": "human-ally/frontier",
+        "sfx": "base_engine",
         "position": "left"
       },
       {
@@ -19587,6 +20531,8 @@
         "speaker": "f0_6",
         "text": "《アステリア、網を離れます。……航法標識、ゼロ。重力の道しるべが、全部、消えました》",
         "cg": "cg/027.png",
+        "bgm": "ally-verdant/frontier",
+        "sfx": "base_engine",
         "position": "left"
       },
       {
@@ -19656,6 +20602,8 @@
         "speaker": "f5_10",
         "text": "窓の外、星が後ろへ流れてく……！　根の母に話したら、きっと一年は根が揺れます。",
         "cg": "cg/027.png",
+        "bgm": "ally-prism/frontier",
+        "sfx": "base_engine",
         "position": "left"
       },
       {
@@ -19701,6 +20649,8 @@
         "text": "晶洞の外縁守備官、ウルグだ。結晶の写しは、光晶と晶洞の両方の名で預けた。……これは警告ではない。返事が欲しい話だ。……また来るか。",
         "pose": "comms",
         "cg": "cg/027.png",
+        "bgm": "ally-orbit/frontier",
+        "sfx": "base_engine",
         "position": "left"
       },
       {
@@ -19750,6 +20700,8 @@
         "speaker": "f4_4",
         "text": "酸素計を見る癖が抜けない。……この船の空気、タダなんだって？　怖いくらいだ。",
         "cg": "cg/035.png",
+        "bgm": "hybrid/frontier",
+        "sfx": "base_engine",
         "position": "left"
       },
       {
@@ -19799,6 +20751,8 @@
         "speaker": "f6_10",
         "text": "……兄弟の書き置き、まだ持ってる。『取り返してくる。今度は、先に言った』。",
         "cg": "cg/035.png",
+        "bgm": "enemy-abyss/frontier",
+        "sfx": "base_engine",
         "position": "left"
       },
       {
@@ -19843,6 +20797,8 @@
         "speaker": "f9_6",
         "text": "浮上したら、空を見ると決めていた。……これが、空？　黒い。星が、多い。",
         "cg": "cg/035.png",
+        "bgm": "enemy-swarm/frontier",
+        "sfx": "base_engine",
         "position": "left"
       },
       {
@@ -19887,6 +20843,8 @@
         "speaker": "f10_10",
         "text": "……私、一人で、船に、乗ってる。……さみしいは、これか。",
         "cg": "cg/044.png",
+        "bgm": "enemy-null/frontier",
+        "sfx": "base_engine",
         "position": "left"
       },
       {
@@ -19936,6 +20894,8 @@
         "speaker": "f11_5",
         "text": "ヌル５です。受信できた部分から、読み上げます。……ヘッドは、私たちが地球へ向かうのを、聞いています。",
         "cg": "cg/046.png",
+        "bgm": "human-ally/frontier",
+        "sfx": "base_engine",
         "position": "left"
       },
       {

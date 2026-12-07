@@ -4,6 +4,7 @@ Each source cell becomes an eight-frame 48px translation-only sprite sheet.
 from pathlib import Path
 from PIL import Image
 import hashlib, json, struct, zipfile
+from atlas_cells import Atlas  # 格子で切ると隣の機体が混ざるのを、つながりの重心で持ち主を決めて防ぐ
 ROOT=Path(__file__).resolve().parents[1]
 PACK=ROOT/'assets/expansion'
 briefs=json.loads((PACK/'briefs.json').read_text())
@@ -13,10 +14,10 @@ for b in briefs:
     if not source.exists():
         raise FileNotFoundError(source)
     atlas=Image.open(source).convert('RGBA')
+    cells=Atlas(atlas,b['cols'],b['rows'])
     for uid in range(b['count']):
         row,col=divmod(uid,b['cols'])
-        bounds=(round(col*atlas.width/b['cols']),round(row*atlas.height/b['rows']),round((col+1)*atlas.width/b['cols']),round((row+1)*atlas.height/b['rows']))
-        cell=atlas.crop(bounds)
+        cell=cells.cell(uid)
         cell.thumbnail((40,40),Image.Resampling.NEAREST)
         sheet=Image.new('RGBA',(384,48))
         raw=bytearray()

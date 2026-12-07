@@ -1,5 +1,6 @@
 """配布物の整合: ZIP の中身が、リポジトリの生成物（ブラウザ版・wasm・目録・版）と一致しているか。
-目的: 生成物を作り直したのに dist/ を作り直し忘れる、版や catalogCrc がずれる、を CI で捕まえる（Phase 2 の配布の要件）。"""
+目的: 生成物を作り直したのに dist/ を作り直し忘れる、版や catalogCrc がずれる、を捕まえる（Phase 2 の配布の要件）。
+dist/ はコミットしない（GitHub Release `dev` に置く）。tools/build_playable_packs.py で作った手元の dist/ を、tools/publish_release.py が上げる前にこの試験で確かめる。dist/ が無ければ飛ばす。"""
 import hashlib, json, re, unittest, zipfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,6 +29,7 @@ class DistConsistency(unittest.TestCase):
         self.assertIn(version, (ROOT / 'README.md').read_text(), 'README does not state the firmware version')
 
 
+@unittest.skipUnless((DIST / 'story-distribution.json').exists(), 'dist not built')
 class StoryDistConsistency(unittest.TestCase):
     def test_story_browser_and_sd_payloads_match_real_manifest(self):
         manifest=json.loads((ROOT/'story/portrait_manifest.json').read_text())

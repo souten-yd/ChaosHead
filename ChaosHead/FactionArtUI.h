@@ -22,13 +22,7 @@ class FactionArtUI {
   if(bytes>kBudget-bytesLoaded_)return;
   auto* pixels=static_cast<uint16_t*>(psramAllocate(bytes));
   if(!pixels)return;
-  bool ok=false;
-  {
-   CardLease lease;
-   File file=SD.open(art->path);
-   ok=file&&file.size()==bytes&&
-      file.read(reinterpret_cast<uint8_t*>(pixels),bytes)==bytes;
-  }
+  const bool ok=fileRead(art->path,pixels,bytes);
   if(ok&&crc32(pixels,bytes)==art->crc){
    slots_[loaded_++]={key,pixels,art->frames,art->alternateMask};
    bytesLoaded_+=bytes;

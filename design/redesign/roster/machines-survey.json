@@ -1,0 +1,5 @@
+[
+  {"id":"human-reedrunner","name":"リード・ランナー","faction":"human-enemy","role":"救難路の先行偵察","silhouette":"低い六輪車体、二股の観測マスト、後部の長いサスペンション","motionPlan":"マストを倒して高速走行、停止後にマストを伸ばして観測、路面の高低に合わせ車輪が上下"},
+  {"id":"null-parallax","name":"パララックス","faction":"enemy-null","role":"分散回線の空中中継","silhouette":"中心が空洞の非対称な五角形フレームと白い観測翼","motionPlan":"偏心した安定翼を開いて側方移動、中央の空間を透過させたまま反転、観測時に静止"},
+  {"id":"verdant-rootgrip","name":"ルートグリップ","faction":"ally-verdant","role":"高所の苗床点検・修理","silhouette":"立った細い保護殻、樹皮をつかむ湾曲した長い二脚、折り畳み作業腕","motionPlan":"二脚を交互に掛け替えて登る、片方を固定して作業腕を展開、下降時に胴を地面へ寄せる"}
+]

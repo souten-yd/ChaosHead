@@ -7,8 +7,14 @@
 #include <stdint.h>
 namespace device {
 // PsBg 以降は draw の内訳（戦闘画面のみ。draw の時間に含まれる）
+#ifdef CHAOS_STOPWATCH
+// StopWatch: PsRing = まわりの輪（RingHud）の描画と転送。draw・push には含まれない（別に足される）
+enum PerfSection : uint8_t { PsUpdate, PsDraw, PsPush, PsSd, PsAudio, PsBg, PsFort, PsUnits, PsFx, PsHud, PsRing, PsCount };
+inline const char* const kPerfSectionName[PsCount] = {"update", "draw", "push", "sd", "audio", "draw_bg", "draw_fort", "draw_units", "draw_fx", "draw_hud", "ring"};
+#else
 enum PerfSection : uint8_t { PsUpdate, PsDraw, PsPush, PsSd, PsAudio, PsBg, PsFort, PsUnits, PsFx, PsHud, PsCount };
 inline const char* const kPerfSectionName[PsCount] = {"update", "draw", "push", "sd", "audio", "draw_bg", "draw_fort", "draw_units", "draw_fx", "draw_hud"};
+#endif
 struct Series {
  static constexpr size_t N = 256;  // 直近 256 フレームの履歴（p95・p99 はここから出す）
  uint32_t v[N]{};

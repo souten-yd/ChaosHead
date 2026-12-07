@@ -1,0 +1,5 @@
+[
+ {"id":"wildlife-dunekeel","name":"デューンキール","faction":"wildlife","role":"砂地を横切る原生生物","silhouette":"伏せた舟底のような甲殻、砂を押す大きな後足と低い頭","motionPlan":"後足を左右交互に大きく開き、胴を砂の上で滑らせる。停止時に腹を砂へ沈める"},
+ {"id":"wildlife-reedpouch","name":"リードパウチ","faction":"wildlife","role":"浅瀬の水位に合わせて呼び鳴く生物","silhouette":"太い一対の後脚と、喉に下がる紫色の気嚢","motionPlan":"着地後に喉の気嚢を膨らませる。水が深い時は脚を畳み短い跳躍で渡る"},
+ {"id":"wildlife-echoweaver","name":"エコーウィーバー","faction":"wildlife","role":"洞窟の反響をたどる細身の生物","silhouette":"白い折れ曲がった脊柱、多対の膜状のひだ、左右に張った耳","motionPlan":"体の波を頭側から伝えて滑る。ひだを狭めて低い裂け目を抜け、耳を左右別に動かす"}
+]

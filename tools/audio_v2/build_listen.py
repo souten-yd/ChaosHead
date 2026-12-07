@@ -2,30 +2,31 @@
 """新旧の音を聞き比べる試聴の頁 preview/audio-v2.html を作る。
 使い方: python3 tools/audio_v2/build_listen.py [--audio-v2 <manifest>] [--out <html>] [--audio-root <相対>]
 音のファイルは assets/audio/ から読む。v1 は変えない。外部の CDN・フォントは使わない。"""
-import argparse, json
+import argparse, json, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import lab_bundle
 
 TEMPLATE = r'''<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CHAOS HEAD — 音の聞き比べ（旧 / 新）</title>
 <style>
-:root{color-scheme:dark;--bg:#070b10;--panel:#0d141c;--line:#2a3948;--ink:#dfe8ef;--muted:#8a9bad;--cyan:#6fe3ee;--amber:#f2c14e}
-*{box-sizing:border-box}html{background:var(--bg)}
-body{margin:0;color:var(--ink);font:14px/1.6 system-ui,"Noto Sans CJK JP","Hiragino Sans",sans-serif;overflow-x:hidden}
+/*__LAB_THEME__*/
+body{font-size:14px}
 main{max-width:1100px;margin:auto;padding:14px 12px 40px}
-h1{font-size:20px;margin:6px 0;letter-spacing:.08em}h2{font-size:16px;margin:26px 0 8px;color:var(--cyan);border-bottom:1px solid var(--line);padding-bottom:4px}h3{font-size:13px;margin:14px 0 4px;color:var(--amber)}
-p,li{color:var(--muted);margin:4px 0}a{color:var(--cyan)}
+h2{margin:26px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+li{color:var(--muted);margin:4px 0}
 .row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,1.5fr);gap:8px;padding:8px;border:1px solid var(--line);background:var(--panel);margin:6px 0}
 .row>div{min-width:0}.nm{font-weight:600;word-break:break-word}.meta{font-size:11px;color:var(--muted);word-break:break-word}
 .lbl{font-size:11px;letter-spacing:.1em;color:var(--muted)}.old .lbl{color:#c9a96b}.new .lbl{color:var(--cyan)}
 audio{width:100%;height:40px;margin:2px 0;max-width:100%}
-button{font:inherit;color:var(--ink);background:#0a121a;border:1px solid #33475a;padding:10px 14px;min-height:44px;cursor:pointer;touch-action:manipulation}
-button:hover{border-color:var(--cyan)}
+button{padding:10px 14px;min-height:44px}
 .none{color:var(--muted);font-style:italic;padding:8px 0}
 details{margin-top:4px;font-size:12px;color:var(--muted)}summary{cursor:pointer;min-height:32px;padding:4px 0}details pre{white-space:pre-wrap;word-break:break-all;margin:4px 0;font:11px/1.5 ui-monospace,monospace}
 table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;word-break:break-word}
-.go{display:inline-block;padding:12px 18px;border:1px solid var(--cyan);background:#0f4a57;color:#fff;text-decoration:none;margin:6px 0;min-height:44px}
+.go{display:inline-block;padding:12px 18px;border:1px solid #b08c50;background:#1c1811;color:var(--bone);text-decoration:none;margin:6px 0;min-height:44px}
 @media(max-width:700px){.row{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main>
+/*__LAB_NAV__*/
 <h1>CHAOS HEAD — 音の聞き比べ（旧 / 新）</h1>
 <p>使い方: 各行の「旧」「新」のプレーヤーを押して聞き比べます。一度に鳴るのは 1 つだけ（別のを押すと前は止まります）。ループの曲は「継ぎ目を聞く」で終わりの 4 秒前から再生し、頭へ戻る所を聞けます。ゲームの既定は新しい音です（<code>?audio=v1</code> で旧へ戻せます）。</p>
 <a class="go" id="gameLink" href="#">ゲームを新しい音で開く</a>
@@ -84,5 +85,5 @@ v1min = {k: [{f: e[f] for f in keep} for e in v1[k]] for k in ('bgm', 'sfx', 'cu
 data = ('const V1=' + json.dumps(v1min, ensure_ascii=False) + ';\nconst V2=' + json.dumps(v2, ensure_ascii=False) +
         ';\nconst ROOT=' + json.dumps(a.audio_root) + ';\nconst GAME=' + json.dumps(a.game_url) + ';')
 out = Path(a.out)
-out.write_text(TEMPLATE.replace('/*__DATA__*/', data.replace('</', '<\\/')))
+out.write_text(TEMPLATE.replace('/*__LAB_THEME__*/', lab_bundle.theme()).replace('/*__LAB_NAV__*/', lab_bundle.nav('audio.html')).replace('/*__DATA__*/', data.replace('</', '<\\/')))
 print('試聴の頁:', out, '(場面', len(v2.get('bgm', [])), '・効果音', len(v2.get('sfx', [])), '・cue', len(v2.get('cues', [])), '・台詞', len((v2.get('voices') or {}).get('lines', [])), ')')
