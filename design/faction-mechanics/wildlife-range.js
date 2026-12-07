@@ -25,6 +25,15 @@ const wildlifeRange=[
   {id:'wildlife-tidecup',name:'潮吸いヒル',rank:'原生種',mobility:'前後吸盤・伸縮移動',
    origin:'干潮の水路で岩を渡る軟体種。前の吸盤を付けて胴を縮め、後ろの吸盤を次の岩へ寄せる。',
    colors:['#a6c9b9','#405951','#f2d9a9'],biome:'sucker',weapons:['吸盤短打','吸着引き込み','全長絞り波']},
+  {id:'wildlife-sail-polyp',name:'火口帆クラゲ',rank:'原生種',mobility:'浮嚢・触手操舵',
+   origin:'火口の風に漂う群体。浮嚢の前後を絞って高度を変え、触手から放った胞子で進路上の獲物を追い込む。',
+   colors:['#e3aeb4','#65506b','#f8e09a'],biome:'polyp',weapons:['胞子散布','浮嚢退避','熱胞子雲']},
+  {id:'wildlife-ridge-mantis',name:'稜線カマキリ',rank:'原生種',mobility:'六脚・前肢ばね跳躍',
+   origin:'尾根の岩肌で待ち伏せる節足種。後脚の腱で飛び出し、前脚の鎌を左右から閉じる。',
+   colors:['#accc88','#455944','#f9be85'],biome:'mantis',weapons:['前鎌払い','腱跳び掛かり','交差鎌']},
+  {id:'wildlife-bladder-ray',name:'硫泡エイ',rank:'原生種',mobility:'波打つ胸鰭・噴嚢加速',
+   origin:'硫黄の浅瀬に棲む平たい魚。胸鰭を波打たせて底を這い、噴嚢を片側ずつ空にして進路を曲げる。',
+   colors:['#a7bbdf','#404d6d','#e9eea2'],biome:'ray',weapons:['硫泡噴き','片鰭横滑り','扇状泡流']},
 ];
 
 function rangeScree(unit,mode,t,p,c) {
@@ -150,12 +159,62 @@ function rangeTidecup(unit,mode,t,p,c) {
   if(mode===4&&p>.35)for(const y of [-16,12,33])wildlifePulse(unit,58+(p-.35)*158,y,11+c*17,2.6);
 }
 
+function rangePolyp(unit,mode,t,p,c) {
+  const lift=Math.sin(t*(mode===1?3.8:1.7));
+  ctx.translate(mode===1?Math.sin(t*2)*48:mode===3?-c*55:0,-26+lift*12-c*13);
+  for(let i=0;i<4;i++){
+    const x=(i-1.5)*20;
+    const drift=Math.sin(t*4+i);
+    wildlifeStroke(unit,[x,4],[x+drift*11,26],[x+drift*(14+c*19),53+c*13],4);
+    if(mode===4&&p>.36+i*.055)wildlifeOval(unit,58+p*120-i*16,18+i*12,9+c*11,6+c*7,drift);
+  }
+  wildlifeOval(unit,0,-9,43+c*10,22+lift*4-c*6,.17*lift);
+  wildlifeOval(unit,37,-3,13,10,-.21);
+  if(mode===2&&p>.37)for(const y of [-10,2,11])wildlifeOval(unit,49+p*(y+124),y,5,4,.3);
+  if(mode===3)wildlifePulse(unit,30+c*19,39,9+c*14,2);
+}
+
+function rangeMantis(unit,mode,t,p,c) {
+  const stride=t*(mode===1?6.5:2);
+  ctx.translate(mode===1?Math.sin(t*2)*44:mode===3?c*64:0,6-(mode===3?c*47:0));
+  for(const [index,x] of [-43,-23,-3].entries()){
+    const kick=Math.sin(stride+index*1.75)*(mode===1?15:6);
+    for(const side of [-1,1])wildlifeStroke(unit,[x,side*6],[x-13+side*kick,side*21],[x-18,side*(32+kick*.4)],4);
+  }
+  wildlifeOval(unit,-23,0,35,13,-.18);
+  wildlifeOval(unit,16,-6,22,9,-.25);
+  for(const side of [-1,1]){
+    const wrist=[34+c*17,side*(24-c*14)];
+    const tip=[wrist[0]+19+c*9,wrist[1]-side*(7+c*12)];
+    wildlifeStroke(unit,[22,-3],wrist,tip,5);
+    if(mode===2&&p>.36)wildlifePulse(unit,tip[0]+p*106,tip[1],8,2);
+    if(mode===4&&p>.37)wildlifeStroke(unit,[77,side*36],[105+p*69,side*6],[131+p*62,-side*17],3);
+  }
+  if(mode===3)wildlifePulse(unit,54,29,9+c*16,2);
+}
+
+function rangeRay(unit,mode,t,p,c) {
+  const ripple=t*(mode===1?6:2.3);
+  ctx.translate(mode===1?Math.sin(t*2)*53:mode===3?-c*42:0,Math.sin(ripple)*5);
+  for(const side of [-1,1]){
+    const crest=side*(34+Math.sin(ripple+side)*9+(mode===3?side*c*14:0));
+    const tip=[-37+Math.cos(ripple+side)*13,crest];
+    plate([[37,0],[14,crest*.64],tip,[-51,side*7]],unit.colors[1],unit.colors[0]);
+    wildlifeStroke(unit,[16,side*5],[0,crest*.63],tip,2.8);
+    if(mode===4&&p>.36)for(let i=1;i<=3;i++)wildlifePulse(unit,47+p*155-i*11,side*i*(6+p*12),9+i*2,2.4);
+  }
+  wildlifeOval(unit,-3,-1,41,13,.06);
+  wildlifeStroke(unit,[-38,0],[-59,Math.sin(ripple)*12],[-78,Math.sin(ripple-.5)*18],4);
+  if(mode===2&&p>.38)wildlifePulse(unit,40+p*137,4,11,2.6);
+  if(mode===3)wildlifePulse(unit,25+c*29,24,11+c*18,2.8);
+}
+
 function drawWildlifeRange(unit,mode,t) {
   ctx.save();
   ctx.translate(233,154);
   ctx.scale(1.55,1.55);
   const p=t%2.3/2.3,c=mode>=2?Math.sin(p*Math.PI)**2:0;
-  const render={scree:rangeScree,reed:rangeReed,mud:rangeMud,kite:rangeKite,sand:rangeSand,shingle:rangeShingle,hare:rangeSaltHare,sucker:rangeTidecup};
+  const render={scree:rangeScree,reed:rangeReed,mud:rangeMud,kite:rangeKite,sand:rangeSand,shingle:rangeShingle,hare:rangeSaltHare,sucker:rangeTidecup,polyp:rangePolyp,mantis:rangeMantis,ray:rangeRay};
   render[unit.biome](unit,mode,t,p,c);
   ctx.restore();
 }
