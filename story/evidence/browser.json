@@ -1,5 +1,6 @@
 {
   "allSceneCursorPlayback": 632,
+  "wasmLineLengthsMatchSceneData": true,
   "actualPortraitsDecoded": 65,
   "replayDoesNotMutateSave": true,
   "battlePaused": true,
@@ -9,7 +10,7 @@
   "combatSaveUnchanged": true,
   "browserErrors": [],
   "transitPauseAndArrival": true,
-  "finalVictoryToEpilogue": true,
+  "finalVictoryToEpilogue": false,
   "fullCampaignAuthorshipComplete": true,
   "portraitAnimationAssetsComplete": false,
   "hardwareTested": false
