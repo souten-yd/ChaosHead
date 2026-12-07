@@ -1,5 +1,7 @@
 // Catalog IDs stay stable across saves and both versions of the battle engine.
 const illustratedRigs = new Map([
+  ['enemy-crystal-14@46', {ready:plumbTriadReady, draw:drawPlumbTriad, size:.24, altitude:5, stock:4, alternate:{6:'finisher'}, placement:'crystal-plumbtriad', regular:true}],
+  ['ally-verdant-02', {ready:rootGripReady, draw:drawRootGrip, size:.24, altitude:5, stock:2, alternate:{4:'special',6:'finisher'}}],
   ['enemy-66@50', {ready:mantaScoutReady, draw:drawMantaScout, size:.26, altitude:8, stock:4, alternate:{4:'special',6:'finisher'}, placement:'orbit-mantascout', regular:true}],
   ['enemy-59@50', {ready:ringCordonReady, draw:drawRingCordon, size:.24, altitude:7, stock:0, alternate:{4:'special',6:'finisher'}, placement:'orbit-ringcordon', regular:true}],
   ['enemy-46@50', {ready:meridianRingReady, draw:drawMeridianRing, size:.23, altitude:6, stock:0, alternate:{4:'special',6:'finisher'}, placement:'human-meridianring'}],

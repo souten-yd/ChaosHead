@@ -266,6 +266,21 @@
       "crc32": 2075358848
     },
     {
+      "id": 1282,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-ally-verdant-02.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "70f9a7e3a9db6f5a217a90c06f4364a30b8381579caa8dd25943dd63cdc0f059",
+      "crc32": 597431718
+    },
+    {
       "id": 1284,
       "alternates": [
         6
@@ -379,6 +394,22 @@
       "bytes": 411264,
       "sha256": "bd43726164a4331fd36340ea61ae554879d1805efbf43807b7ba53055c338a47",
       "crc32": 2383514675
+    },
+    {
+      "id": 2062,
+      "stage": 46,
+      "regular": true,
+      "alternates": [
+        6
+      ],
+      "path": "illustrated-enemy-crystal-14-stage-46.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 43,
+      "bytes": 346752,
+      "sha256": "85f0b9c48d1506bf24d3b3a22db16c668ed018ed48401987452a9bd8dfa4e9fc",
+      "crc32": 2783838261
     },
     {
       "id": 2073,
