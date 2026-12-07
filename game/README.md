@@ -39,3 +39,8 @@ Talus Rigger uses the existing `enemy-iron-03` slot in stage 3. Its three
 linked joints have distinct ram, pullback and press-down poses. The default
 encounter uses the existing ram attack, while the other poses are available
 in the roster rig preview.
+
+Veil Cathedral uses `enemy-crystal-08` in the existing Crystal roster.
+Its four legs move independently, with separate shutter and tower poses
+for the ram, crystal-wall deployment and resonance finisher. The standard
+encounter uses the catalog ram attack.

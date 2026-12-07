@@ -69,6 +69,21 @@
       "crc32": 1397861964
     },
     {
+      "id": 2056,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-enemy-crystal-08.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "bd43726164a4331fd36340ea61ae554879d1805efbf43807b7ba53055c338a47",
+      "crc32": 2383514675
+    },
+    {
       "id": 2562,
       "alternates": [
         4,

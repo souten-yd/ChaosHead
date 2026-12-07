@@ -1,0 +1,128 @@
+{
+  "unit": "crystal-veilcathedral",
+  "source": "../../sprites/crystal-veilcathedral.png",
+  "sourceSha256": "6cca2bff0940e24119d1a191b220e84c03f89ff37789fe64c58cfc9feb9d3995",
+  "drawOrder": [
+    "front_far",
+    "back_far",
+    "front_near",
+    "back_near",
+    "chassis",
+    "rear_shutter",
+    "tower"
+  ],
+  "parts": {
+    "front_far": {
+      "path": "front_far.png",
+      "origin": [
+        175,
+        111
+      ],
+      "pivot": [
+        6,
+        6
+      ],
+      "size": [
+        33,
+        44
+      ],
+      "sha256": "efa3e42db1884e7098d1ebb6e7c7bdee75524450f9e1a46b6406084cbeb42036"
+    },
+    "back_far": {
+      "path": "back_far.png",
+      "origin": [
+        77,
+        114
+      ],
+      "pivot": [
+        22,
+        2
+      ],
+      "size": [
+        34,
+        40
+      ],
+      "sha256": "06ba8a54d730695ffde7fc38448dbc2cd4912f68d44f9c2b7ed010266daeef0e"
+    },
+    "front_near": {
+      "path": "front_near.png",
+      "origin": [
+        150,
+        109
+      ],
+      "pivot": [
+        11,
+        4
+      ],
+      "size": [
+        32,
+        46
+      ],
+      "sha256": "95e51d93bb42ba85c7b62f08ab41dc9b8b3e22071e305553414dfcd35a65b904"
+    },
+    "back_near": {
+      "path": "back_near.png",
+      "origin": [
+        48,
+        106
+      ],
+      "pivot": [
+        30,
+        7
+      ],
+      "size": [
+        42,
+        49
+      ],
+      "sha256": "276ecc4beb657473f8eff0111c69e423521ba0dfa27bfe99b5faee069f2b6724"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        48,
+        28
+      ],
+      "pivot": [
+        80,
+        126
+      ],
+      "size": [
+        159,
+        127
+      ],
+      "sha256": "3d1a49fbed273ed417a3dbd61394ef4223eeb3eac85e8c9363ab551270696e14"
+    },
+    "rear_shutter": {
+      "path": "rear_shutter.png",
+      "origin": [
+        67,
+        52
+      ],
+      "pivot": [
+        33,
+        39
+      ],
+      "size": [
+        45,
+        52
+      ],
+      "sha256": "1dccb272faa29b2f37eac99ccab99fd7d67e95d00dde2789376b5ecfca3a473b"
+    },
+    "tower": {
+      "path": "tower.png",
+      "origin": [
+        121,
+        3
+      ],
+      "pivot": [
+        24,
+        89
+      ],
+      "size": [
+        43,
+        99
+      ],
+      "sha256": "f2948eff829c457a9d73beea4dd7b4fd6093b8073b089749c3bf5c60f892d1cf"
+    }
+  }
+}
