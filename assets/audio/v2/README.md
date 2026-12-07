@@ -7,7 +7,7 @@ v1（この上の `assets/audio/`）は上書きしていません。ゲーム�
 
 配布の ZIP には v1 の BGM が入っていないので、ZIP では旧へ戻せません（釦も出ません）。
 
-効果音の既定は手元の合成（`sfx/`）です。Stable Audio の `sfx_sa/` は比べる用で、ゲームでは鳴りません。
+効果音は key ごとに選んだ方が鳴ります（`sfx_pick.json`。2026-12-07 の選択は `defeat` だけ手元の合成 `sfx/`、残りの 57 は Stable Audio `sfx_sa/`）。
 
 設計は [docs/AUDIO_REDESIGN.md](../../../docs/AUDIO_REDESIGN.md)、新旧の聞き比べは [preview/audio-v2.html](../../../preview/audio-v2.html) にあります。
 

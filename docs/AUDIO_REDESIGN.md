@@ -315,7 +315,9 @@ v1 と同じ 44 の key を作り直し、ゲームの呼び出しは変えま�
 - 本番の SonicForge 0.7.0 には、重い音で満値を平らに切る不具合があります（導入班の測定で 10 本中 4 本）。
 - 0.7.0 の結果（2026-12-07）: 44 本中 14 本が割れあり（満値に貼り付く）。
 - **0.8.0（満値の切り詰めを直した版・開発用 9147）で 58 key（ストーリーの 14 本を足した全部）を作り直し、割れは 0 本**。LUFS の中央値 -15.2。いま `sfx_sa/` と manifest の `sfxAlt` はこの 0.8.0 の物です。SonicForge の生成は 2 秒未満を受け付けないので、短い音（亡霊命令・会話の送り）は 2 秒で作って頭の無音を切りました。
-- key ごとの聞き比べは `preview/sfx-compare.html`。既定は手元の合成のままで、採る方は人が選びます。
+- key ごとの聞き比べは `preview/sfx-compare.html`。
+- **既定の選択（2026-12-07・利用者）**: 58 key のうち `defeat` だけ手元の合成、残りの 57 は Stable Audio（0.8.0）。選択は `assets/audio/v2/sfx_pick.json`（key → `synth` / `stable_audio`）に置き、`tools/audio_v2/catalog.py` がゲームへ埋め込むときに読む。聞き比べの頁も、この選択を初めの選択として出す。
+- 音量のそろえ: Stable Audio の音は尖った物が多く、ふつうの正規化ではリミッタで 100 ms の最大が目標に届かなかった（最大 5 dB 小さい）。届くまで足して締める（最大 10 回・天井 -2 dBFS）ようにした。選んだ 57 本の 100 ms の最大は、手元の合成（種類ごとの目標）とほぼ ±1 dB 以内。`sword_swing` と `victory` は尖りが強く、目標より約 3 dB 小さい（試験は ±4 dB）。
 
 **声の見本: 27 行を採用・0 行を不採用**（主な人物 9 人＋種族の代表 10 人）。
 
@@ -360,10 +362,10 @@ v1 と同じ 44 の key を作り直し、ゲームの呼び出しは変えま�
 - ゲーム: 既定は v2 です（2026-12-07 に利用者が決定）。
   - `game/index.html?audio=v1` で旧の音に戻ります（localStorage に記憶）。`?audio=v2` で新へ戻ります。
   - 見出しの「音: 旧/新」でも切り替えられます。
-  - 効果音の既定は手元の合成です。Stable Audio の生成（`sfx_sa/`）は比べる用で、ゲームでは鳴りません。
+  - 効果音は key ごとの選択（`sfx_pick.json`）で、`sfx/`（手元の合成）か `sfx_sa/`（Stable Audio）を鳴らします。
 - 試聴の頁: `preview/audio-v2.html`。場面ごとに旧／新を並べ、ループの継ぎ目を聞くボタンと声の見本があります。
 - 置き場: `assets/audio/v2/`（manifest.json・bgm・sfx・cues・voice）。v1（assets/audio 直下）は上書きしません。
-- 配布の ZIP（`dist/chaoshead-browser-game.zip`）には v2 の全部と v1 の効果音・cue を入れ、v1 の BGM と比べる用の `sfx_sa` は入れません（ZIP の上限 95 MB のため）。ZIP の中では v1 の BGM が無いことを最初の読み込みで確かめ（その端末の頁を閉じるまで覚える）、`?audio=v1` でも v2 を鳴らし、「音: 旧/新」の釦を出しません。v2 の BGM は v1 と同じ q4（約 128 kbps）です。
+- 配布の ZIP（`dist/chaoshead-browser-game.zip`）には v2 の全部（`sfx/`・`sfx_sa/`・`sfx_pick.json` を含む）と v1 の効果音・cue を入れ、v1 の BGM は入れません（ZIP の上限 95 MB のため。2026-12-07 時点で 93.75 MB）。ZIP の中では v1 の BGM が無いことを最初の読み込みで確かめ（その端末の頁を閉じるまで覚える）、`?audio=v1` でも v2 を鳴らし、「音: 旧/新」の釦を出しません。v2 の BGM は v1 と同じ q4（約 128 kbps）です。
 - 効果音の聞き比べ: `preview/sfx-compare.html`（key ごとに手元の合成と Stable Audio を並べ、割れ・LUFS を出す。押したときだけ鳴る。選んだ方を JSON で写せる）。
 - 作り直しの手順:
   1. `tools/audio_v2/generate.py`（SonicForge の音楽）
@@ -374,6 +376,8 @@ v1 と同じ 44 の key を作り直し、ゲームの呼び出しは変えま�
   6. `tools/audio_v2/build_listen.py`
 
 ## 10. CoreS3（案。まだ入れない）
+
+- **効果音の選択の記録**: CoreS3 本編（demo・本編の SD の包み）へ音 v2 を入れるときも、ブラウザ版と同じ `assets/audio/v2/sfx_pick.json` を使う。その時に `tools/audio_v2/device_pack.py` を、key ごとに選んだ方（手元の合成は raw/sfx/、Stable Audio は raw/sa080/ の元の wav）から 16 kHz モノラルを作る形に直す（いまの device_pack.py は手元の合成だけを読む）。今回（2026-12-07）は SD の包みは変えていない。
 
 **今の仕組み**:
 - WAV は PCM・モノラル・16 kHz・16 bit だけを受けます（`runtime/AssetFormat.h`）。
