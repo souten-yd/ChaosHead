@@ -72,3 +72,8 @@ Ribbon Ray appears in stage 2 as `wildlife-07`. The upper and lower fins
 fold in opposite directions on the ramming approach. The finisher pose
 uses an alternating fin roll and a tail sweep. The original sprite is
 preserved pixel for pixel at rest.
+
+Anvil Warden uses the Iron boss slot `enemy-iron-29`. Its tracked chassis,
+shield and two hydraulic rams form four layers. The standard special
+attack lifts the shield and drives the nearer ram down. The boss finisher
+adds a second, staggered ram strike while keeping the shared damage rules.

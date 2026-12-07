@@ -12,6 +12,7 @@ inline constexpr FactionArt kIllustratedArt[]={
  {1280,"/ChaosHead/story/variants/illustrated-ally-verdant-00.rgb",2075358848u,51,80},
  {1574,"/ChaosHead/story/variants/illustrated-hybrid-38.rgb",1657073287u,35,0},
  {1795,"/ChaosHead/story/variants/illustrated-enemy-iron-03.rgb",1397861964u,51,80},
+ {1821,"/ChaosHead/story/variants/illustrated-enemy-iron-29.rgb",161003190u,43,64},
  {2056,"/ChaosHead/story/variants/illustrated-enemy-crystal-08.rgb",2383514675u,51,80},
  {2309,"/ChaosHead/story/variants/illustrated-enemy-abyss-05.rgb",839397878u,51,80},
  {2562,"/ChaosHead/story/variants/illustrated-enemy-swarm-02.rgb",360271953u,51,80},
