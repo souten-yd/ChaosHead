@@ -157,7 +157,9 @@ def main():
     ap.add_argument("--keys", help="この key だけ作る（1 行 1 key のファイル）")
     ap.add_argument("--redo", action="store_true", help="--keys の行は済んでいても作り直す（辞書を直した後の確かめ）")
     ap.add_argument("--variant-start", type=int, default=0, help="句読点の変え方の何番目から始めるか（前に 0〜2 を試して落ちた行の作り直しは 3）")
-    ap.add_argument("--attempts", type=int, default=3, help="作り直しの最大回数（読ませ方を比べる時は 1 にして公平にする）")
+    ap.add_argument("--deferred", choices=["skip", "only"], default="skip",
+                    help="止まりやすい行（〈…〉で囲まれた行・1 かな 0.7 秒の関門で落ちた行）を後回しにする（skip）か、それだけ作る（only）")
+    ap.add_argument("--attempts", type=int, default=2, help="作り直しの最大回数（読ませ方を比べる時は 1 にして公平にする）")
     ap.add_argument("--parallel", type=int, default=1, help="SonicForge へ同時に投げる本数")
     ap.add_argument("--limit-factor", type=float, default=3.0, help="打ち切り: 期待の時間（字数 × SEC_PER_CHAR）の何倍で切るか（0 で切らない）")
     ap.add_argument("--serial", action="store_true", help="書き起こしを合成と重ねない（比べる用）")
@@ -187,11 +189,20 @@ def main():
                 done.add(r["key"])
     if a.redo and want:
         done -= want
+    lock = threading.Lock()
+    defp = out / "deferred.jsonl"
+    deferred = {json.loads(l)["key"] for l in defp.read_text().splitlines()} if defp.exists() else set()
+
+    def defer(key, why):
+        with lock:
+            if key not in deferred:
+                deferred.add(key)
+                with defp.open("a") as f:
+                    f.write(json.dumps({"key": key, "reason": why, "at": round(time.time(), 1)}, ensure_ascii=False) + "\n")
     (out / "lines.json").write_text(json.dumps([{"key": k, "speaker": s, "text": t} for k, s, t in lines], ensure_ascii=False, indent=0))
     existing = {v.get("name"): v for v in post("/addon/v1/agent/voice/list", {}).get("voices", [])}
     vids = {}
     log = logp.open("a")
-    lock = threading.Lock()
     stats = {"ok": 0, "rejected": 0, "timeout": 0, "gens": 0, "t0": time.time()}
 
     def write(rec):
@@ -206,6 +217,14 @@ def main():
         tt, ref, radio = make_text(text, readings, a.mode)
         if not re.search(r"[ぁ-んァ-ヶ一-龠A-Za-z0-9]", tt):
             write({"key": key, "speaker": sid, "text": text, "status": "sfx", "note": "沈黙（〈……〉）か打音だけの行。声にしない"}); continue
+        # 〈…〉で囲まれた行（鳴き声・独白・心の声）は 0.7.0 で止まらずに上限まで喋りやすい（1 回 14 分）。普通の行を先に作る
+        wrapped = text.strip().startswith("〈") and text.strip().endswith("〉")
+        if a.deferred == "skip" and (wrapped or key in deferred):
+            if wrapped:
+                defer(key, "〈…〉で囲まれた行")
+            continue
+        if a.deferred == "only" and not (wrapped or key in deferred):
+            continue
         if sid not in vids:
             s = sample.get(sid)
             if s:  # 試聴の見本で作った声をそのまま使う
@@ -353,18 +372,20 @@ def main():
         if b is None or (cand["status"] == "ok" and b["status"] != "ok") or (cand["status"] == b["status"] and cand.get("kanaErrorRate", 9) < b.get("kanaErrorRate", 9)):
             job["best"] = cand
         job["attempt"] += 1
+        if a.deferred == "skip" and "止まらない" in (cand.get("reason") or "") and cand["status"] != "ok":
+            defer(job["key"], cand["reason"]); finish(job, deferred=True); return
         if retry_ok and job["attempt"] < a.attempts:
             genq.put(job)
         else:
             finish(job)
 
-    def finish(job, stop=False):
+    def finish(job, stop=False, deferred=False):
         b = job["best"] or {"status": "stopped"}
         data = b.pop("data", None)
         vid, c = vids[job["sid"]]
         rec = {"key": job["key"], "speaker": job["sid"], "name": c["name"], "voice_id": vid, "post": c.get("post"), "radio": job["radio"], "mode": a.mode, "text": job["text"], **b, "doneAt": round(time.time(), 1), "parallel": a.parallel}
-        if stop and not data:
-            rec["status"] = "stopped"
+        if (stop and not data) or deferred:
+            rec["status"] = "stopped"  # 後回しの行は記録しない（後回しの列で作る）
         if rec["status"] == "ok":
             p = out / "wav" / (job["key"].replace("/", "__") + ".wav")
             p.parent.mkdir(exist_ok=True)
