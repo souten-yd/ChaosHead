@@ -16,7 +16,10 @@ Save data is stored locally as the shared CRC-protected save structure. Invalid/
 
 The browser campaign displays illustrated articulated sprites for Telltale
 (`enemy-27`, stage 15) and Basalt Bell Grazer (`wildlife-08`, stage 9). Both are bundled for offline play. Their existing catalog IDs and
-shared combat data drive the animations. CoreS3 loads the illustrated variants from the matching SD pack.
+shared combat data drive the animations. CoreS3 loads the illustrated variants from the matching SD pack before battle.
+The illustrated cache has its own 3 MiB limit. It checks the stage boss,
+enemy roster and allied deck in that order, and uses the existing sprite
+renderer for uncached variants.
 
 Bellows Annelid uses the existing `hybrid-38` deck entry with its stock
 ram loadout. The two contact shoes retain their shape while the body

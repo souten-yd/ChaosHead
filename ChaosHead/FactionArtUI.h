@@ -4,19 +4,22 @@
 
 namespace device {
 class FactionArtUI {
- // A stage can use up to eight roster entries plus one distinct boss.
+ // Reserve slots for the enemy roster, one boss and the entire allied deck.
+ static constexpr size_t kSlots=8+1+chaos::kDeckSize;
+ static constexpr size_t kBudget=3*1024*1024;
  struct Slot { uint16_t key; uint16_t* pixels; uint8_t frames, alternateMask; };
- Slot slots_[9]{};
- size_t loaded_=0;
+ Slot slots_[kSlots]{};
+ size_t loaded_=0,bytesLoaded_=0;
 
  void load(uint16_t key){
   using namespace chaos;
-  if(loaded_==sizeof(slots_)/sizeof(*slots_))return;
+  if(loaded_==kSlots)return;
   for(size_t i=0;i<loaded_;i++)if(slots_[i].key==key)return;
   const FactionArt* art=nullptr;
   for(const auto&entry:kIllustratedArt)if(entry.key==key){art=&entry;break;}
   if(!art)return;
   const size_t bytes=size_t(art->frames)*kFactionPoseWidth*kFactionPoseHeight*2;
+  if(bytes>kBudget-bytesLoaded_)return;
   auto* pixels=static_cast<uint16_t*>(psramAllocate(bytes));
   if(!pixels)return;
   bool ok=false;
@@ -26,14 +29,16 @@ class FactionArtUI {
    ok=file&&file.size()==bytes&&
       file.read(reinterpret_cast<uint8_t*>(pixels),bytes)==bytes;
   }
-  if(ok&&crc32(pixels,bytes)==art->crc)slots_[loaded_++]={key,pixels,art->frames,art->alternateMask};
-  else free(pixels);
+  if(ok&&crc32(pixels,bytes)==art->crc){
+   slots_[loaded_++]={key,pixels,art->frames,art->alternateMask};
+   bytesLoaded_+=bytes;
+  }else free(pixels);
  }
 
 public:
  void release(){
   for(size_t i=0;i<loaded_;i++)free(slots_[i].pixels);
-  loaded_=0;
+  loaded_=bytesLoaded_=0;
  }
 
  void preload(const chaos::StageConfig& stage,const chaos::SaveData& save,bool mounted){
