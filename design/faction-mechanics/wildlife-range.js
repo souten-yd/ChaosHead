@@ -36,19 +36,20 @@ const wildlifeRange=[
    colors:['#a7bbdf','#404d6d','#e9eea2'],biome:'ray',weapons:['硫泡噴き','片鰭横滑り','扇状泡流']},
 ];
 
-function rangeScree(unit,mode,t,p,c) {
+function rangeScree(unit,mode,t,p,c,battle=false) {
   const gait=t*(mode===1?6:2.1);
-  ctx.translate(mode===1?Math.sin(t*2)*47:mode===4?c*48:0,Math.sin(gait)*4);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*47):mode===4?c*48:0,Math.sin(gait)*4);
+  const reach=mode===2?c*24:0;
   for(const side of [-1,1])for(const x of [-32,22]){
     const step=Math.sin(gait+x*.05+side)*(mode===1?14:6);
-    const foot=[x+step,side*(28+step*.28)];
+    const foot=[x+step+(x>0?reach:0),side*(28+step*.28)];
     wildlifeStroke(unit,[x,side*5],[x-10,side*18],foot,4);
     for(const toe of [-1,0,1])wildlifeStroke(unit,foot,[foot[0]+toe*5,foot[1]+side*3],[foot[0]+toe*8,foot[1]+side*8],1.9);
   }
   wildlifeOval(unit,0,0,42,16,0);
   wildlifeOval(unit,39,-3,15,11,0);
   wildlifeStroke(unit,[-39,3],[-67,-18+c*31],[-86+c*27,19],6);
-  if(mode===2&&p>.37)wildlifePulse(unit,53+p*120,-4,10,2);
+  if(mode===2&&p>.37&&!battle)wildlifePulse(unit,53+p*120,-4,10,2);
   if(mode===3)wildlifeStroke(unit,[-36,3],[21,51],[124-c*33,11],4);
   if(mode===4&&p>.36)wildlifePulse(unit,65+(p-.36)*143,19,12+c*29,3);
 }
@@ -69,9 +70,9 @@ function rangeReed(unit,mode,t,p,c) {
   if(mode===3)wildlifePulse(unit,32+c*42,43,9+c*24,2.8);
 }
 
-function rangeMud(unit,mode,t,p,c) {
+function rangeMud(unit,mode,t,p,c,battle=false) {
   const stride=Math.sin(t*(mode===1?5.4:1.8));
-  ctx.translate(mode===1?Math.sin(t*2)*35:mode===2?c*35:0,stride*4);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*35):mode===2?c*35:0,stride*4);
   for(const [i,x] of [-46,-22,24,42].entries()){
     const s=stride*(i%2?1:-1)*(mode===1?17:6);
     wildlifeStroke(unit,[x,9],[x+s,26],[x+s*.7,49-Math.max(0,s)],9);
@@ -113,10 +114,10 @@ function rangeSand(unit,mode,t,p,c) {
   if(mode===3)wildlifeStroke(unit,[38,36],[93,41],[145-c*43,29],2.8);
 }
 
-function rangeShingle(unit,mode,t,p,c) {
+function rangeShingle(unit,mode,t,p,c,battle=false) {
   const stride=Math.sin(t*(mode===1?6.2:2));
-  const roll=mode>=3?c:0;
-  ctx.translate(mode===1?Math.sin(t*2)*46:roll*(mode===4?68:49),stride*3);
+  const roll=mode>=3||battle&&mode===2?c:0;
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*46):roll*(mode===4?68:49),stride*3);
   ctx.save();
   ctx.rotate(roll*(mode===4?2.35:1.3));
   for(let i=0;i<6;i++){
@@ -125,15 +126,15 @@ function rangeShingle(unit,mode,t,p,c) {
     wildlifeOval(unit,x,-9+Math.abs(i-2.5)*3,15,16+roll*8,i*.15-.36);
   }
   ctx.restore();
-  if(mode===2&&p>.37)wildlifePulse(unit,55+p*127,18,11,2.6);
+  if(mode===2&&p>.37&&!battle)wildlifePulse(unit,55+p*127,18,11,2.6);
   if(mode===3)wildlifePulse(unit,49,38,9+c*23,2.3);
   if(mode===4&&p>.36)for(let i=0;i<3;i++)wildlifePulse(unit,67+(p-.36)*147-i*17,28+i*8,11+c*13,2.6);
 }
 
-function rangeSaltHare(unit,mode,t,p,c) {
-  const jump=mode===1?Math.max(0,Math.sin(t*6.4)):mode===3?c:0;
+function rangeSaltHare(unit,mode,t,p,c,battle=false) {
+  const jump=mode===1?Math.max(0,Math.sin(t*6.4)):mode===3||battle&&mode===2?c:0;
   const flex=Math.sin(t*2.7);
-  ctx.translate(mode===1?Math.sin(t*2)*44:mode===3?c*65:0,flex*4-jump*48);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*44):mode===3?c*65:0,flex*4-jump*48);
   wildlifeOval(unit,-8,1,39,20,-jump*.31);
   wildlifeOval(unit,27,-15,15,13,-.27);
   wildlifeOval(unit,21,-30,6,12,-.43-flex*.16);
@@ -142,7 +143,7 @@ function rangeSaltHare(unit,mode,t,p,c) {
     const foot=[side*23+flex*6+c*14,45-jump*16];
     wildlifeStroke(unit,[side*15,10],[side*31,24],foot,6);
   }
-  if(mode===2&&p>.38)wildlifePulse(unit,43+p*121,22,12,2.5);
+  if(mode===2&&p>.38&&!battle)wildlifePulse(unit,43+p*121,22,12,2.5);
   if(mode===3)wildlifePulse(unit,59,47,8+jump*23,2.5);
   if(mode===4&&p>.36)for(let i=0;i<3;i++)wildlifePulse(unit,57+(p-.36)*165-i*15,22+i*10,12+c*16,2.8);
 }
@@ -176,7 +177,7 @@ function rangePolyp(unit,mode,t,p,c) {
 
 function rangeMantis(unit,mode,t,p,c,battle=false) {
   const stride=t*(mode===1?6.5:2);
-  ctx.translate(mode===1?Math.sin(t*2)*44:mode===3?c*64:0,6-(mode===3?c*47:0));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*44):mode===3?c*64:0,6-(mode===3?c*47:0));
   for(const [index,x] of [-43,-23,-3].entries()){
     const kick=Math.sin(stride+index*1.75)*(mode===1?15:6);
     for(const side of [-1,1])wildlifeStroke(unit,[x,side*6],[x-13+side*kick,side*21],[x-18,side*(32+kick*.4)],4);
