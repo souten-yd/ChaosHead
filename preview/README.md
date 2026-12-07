@@ -1,3 +1,21 @@
+# CHAOS HEAD のラボ（機体ラボ・ポーズ一覧・サウンドラボ）
+
+ゲームの見出しの「LAB」から開く 3 つの頁。どれも 1 ファイルで開け、見た目はゲーム本体と同じ（`lab-theme.css`・`tools/lab_bundle.py`）。
+
+| 頁 | 中身 | 作る | 確かめる |
+|---|---|---|---|
+| `index.html` 機体ラボ | 「戦闘の機体」: 戦闘と同じ順（物語の配置 → 勢力の関節つきの機体 → Arc Index → 共通の芯）で 1 体を描く。勢力・描き方で絞り込み、名前や key で探し、動き（待機・移動・攻撃 3 種・被弾・撃破）を切り替え、速さ・コマ送り・位置。出る作戦（`runtime/catalog.json`）と、物語の配置で Codex の roster の絵に替わる作戦（`story/roster_placement.json`）を添える。その下に、従来の改造・交流技術・移動要塞・全機体の一覧 | `tools/build_combat_preview.py`（`template.html`・`battle-lab.js`・`combat.js`） | `tools/verify_rig_lab.cjs`・`tools/verify_combat_preview.cjs` |
+| `poses.html` ポーズ一覧 | 共通の芯の 500 体 × 35 ポーズ | `tools/build_pose_viewer.py` | — |
+| `audio.html` サウンドラボ | 既定は新（v2）。勢力と役の BGM・場面の曲・物語の場面の指定（台本の `audio_cues.json`）・効果音（`sfx_pick.json` で選んだ方。他方と旧も聞ける）・必殺技の演出・声の見本。旧（v1）は切り替えで | `tools/build_audio_preview.py`（`audio/template.html`・`audio/app.js`） | `tools/verify_sound_lab.cjs` |
+
+`audio-v2.html`（旧と新の聞き比べ）と `sfx-compare.html`（効果音の選び直し）はサウンドラボの下から開く。
+
+- 機体の描き方は写していない。Codex の機体（`design/faction-mechanics/*.js`）、戦闘の登録（`game/faction-rigs.js`）、`game/app.js` の roster・Arc Index の描く関数を、`tools/lab_bundle.py` が組み立てのときに読み込む。元の形が変わると組み立てが止まる。
+- 重くしない決まり: 一覧は止め絵で、見えている札だけ描く（外れたら canvas を手放す）。動くのは選んだ 1 体。画面の外の canvas は描かない。音は押したときだけ。
+- 機体の絵は可逆の WebP で埋め込む（画素は同じ・大きさは約半分）。
+
+以下は、機体ラボの下半分（改造・要塞。もとの Combat Lab）の説明。
+
 # CHAOS HEAD Combat Lab
 
 Open **index.html** directly in a browser. It includes every sprite and runs offline without a server or external libraries.

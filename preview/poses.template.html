@@ -1,26 +1,25 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CHAOS HEAD — Pose Inspector</title>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CHAOS HEAD — ポーズ一覧</title>
 <style>
-:root{color-scheme:dark;--bg:#0a0f16;--panel:#111a25;--line:#2a3a4a;--ink:#e2ebf3;--muted:#93a5b8;--cyan:#70e4ef;--amber:#f0c674;--red:#f08572}*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-header{padding:14px 18px 8px;display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}h1{font-size:18px;letter-spacing:.14em;margin:0}h1 span{color:var(--cyan)}header p{margin:0;color:var(--muted)}a{color:var(--cyan)}
-.bar{position:sticky;top:0;z-index:5;background:#0d141dee;border-block:1px solid var(--line);padding:8px 18px;display:flex;gap:10px;flex-wrap:wrap;align-items:end}
-label{display:flex;flex-direction:column;font-size:11px;color:var(--muted);gap:2px}select,input,button{font:inherit;color:var(--ink);background:#0b131e;border:1px solid #3b4f62;border-radius:3px;padding:5px 8px}
-button{cursor:pointer}button:hover,button.on{border-color:var(--cyan);color:#b4f6ff}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+/*__LAB_THEME__*/
+body{font:13px/1.5 var(--mono)}.labhead{margin:0;padding:12px 18px 8px}.intro{padding:8px 18px;display:flex;gap:6px 18px;align-items:baseline;flex-wrap:wrap}.intro h1{margin:0}.intro p{margin:0}
+.bar label.check{flex-direction:row;align-items:center;min-height:30px}aside .steps button{padding:5px 3px;letter-spacing:0;font-size:11px}
+.bar{position:sticky;top:0;z-index:5;background:#0a0e13f2;border-block:1px solid var(--line);padding:8px 18px;display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.bar label{display:flex;flex-direction:column;gap:2px;letter-spacing:0}.bar select,.bar input,.bar button,aside button{padding:5px 8px;width:auto;margin:0}
 .check{flex-direction:row;align-items:center;gap:5px;font-size:12px;color:var(--ink)}#count{color:var(--amber);align-self:center}
-.wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:0}.sheet{overflow:auto;height:calc(100vh - 118px);border-right:1px solid var(--line)}
-.head,.row{display:flex;width:max-content}.head{position:sticky;top:0;z-index:3;background:#0d141d;border-bottom:1px solid var(--line)}
-.name{position:sticky;left:0;z-index:2;width:150px;flex:none;background:#0d141d;border-right:1px solid var(--line);padding:3px 8px;font-size:11px;overflow:hidden;white-space:nowrap;cursor:pointer}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:0}.sheet{overflow:auto;height:calc(100vh - 150px);border-right:1px solid var(--line)}
+.head,.row{display:flex;width:max-content}.head{position:sticky;top:0;z-index:3;background:#0a0e13;border-bottom:1px solid var(--line)}
+.name{position:sticky;left:0;z-index:2;width:150px;flex:none;background:#0a0e13;border-right:1px solid var(--line);padding:3px 8px;font-size:11px;overflow:hidden;white-space:nowrap;cursor:pointer}
 .name b{display:block;color:var(--ink);font-weight:600;text-overflow:ellipsis;overflow:hidden}.name small{color:var(--muted)}.name .flag{color:var(--red)}.name .heal{color:var(--amber)}
-.row{border-bottom:1px solid #18232f;cursor:pointer}.row:hover .name,.row.sel .name{background:#16303a}.row canvas{display:block;image-rendering:pixelated;flex:none}
+.row{border-bottom:1px solid #141b22;cursor:pointer}.row:hover .name,.row.sel .name{background:#0f2329}.row canvas{display:block;image-rendering:pixelated;flex:none}
 .group{flex:none;text-align:center;font-size:11px;color:var(--cyan);border-right:1px solid var(--line);padding:2px 0}.group i{display:flex;font-style:normal;color:var(--muted)}.group i span{flex:1}
-aside{padding:14px;height:calc(100vh - 118px);overflow:auto;background:var(--panel)}aside h2{font-size:14px;margin:0 0 4px}aside p{margin:4px 0;color:var(--muted)}
-#big{width:100%;aspect-ratio:1;background:#0c1620;border:1px solid var(--line);image-rendering:pixelated}.steps{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}.steps button{flex:1;min-width:44px}
+aside{padding:14px;height:calc(100vh - 150px);overflow:auto;background:var(--panel)}aside h2{font-size:14px;margin:0 0 4px}aside p{margin:4px 0;color:var(--muted)}
+#big{width:100%;aspect-ratio:1;background:#070a0e;border:1px solid var(--line);image-rendering:pixelated}.steps{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}.steps button{flex:1;min-width:44px}
 #poseLabel{font-size:15px;color:var(--amber);margin:6px 0}#strip{width:100%;image-rendering:pixelated;border:1px solid var(--line);cursor:pointer;margin-top:6px}
-table{border-collapse:collapse;width:100%;font-size:11px;margin-top:8px}td,th{border-bottom:1px solid #1d2a37;padding:2px 4px;text-align:left}th{color:var(--muted);font-weight:400}
-.pill{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:0 8px;margin:2px 4px 2px 0;color:var(--cyan)}.pill.warn{color:var(--red);border-color:#7a4038}.pill.heal{color:var(--amber);border-color:#6d5a2c}
+table{border-collapse:collapse;width:100%;font-size:11px;margin-top:8px}td,th{border-bottom:1px solid #1a222a;padding:2px 4px;text-align:left}th{color:var(--muted);font-weight:400}
+.pill{display:inline-block;border:1px solid var(--line);padding:0 8px;margin:2px 4px 2px 0;color:var(--cyan)}.pill.warn{color:var(--red);border-color:#7a4038}.pill.heal{color:var(--amber);border-color:#6d5a2c}
 @media(max-width:1000px){.wrap{grid-template-columns:1fr}.sheet{height:55vh}aside{height:auto}}
 </style>
-<header><h1>CHAOS HEAD <span>POSE INSPECTOR</span></h1><p>500 体 × 35 ポーズ。関節の破綻を目で探すための一覧。<a href="index.html">Combat Lab</a> · <a href="../game/index.html">Game</a></p><p id="loading" role="status">読み込み中…</p></header>
+/*__LAB_NAV__*/<div class="intro"><h1>ポーズ一覧</h1><p>500 体 × 35 ポーズ。共通の芯の関節の破綻を目で探すための一覧（関節つきの機体の動きは機体ラボ）。</p><p id="loading" role="status">読み込み中…</p></div>
 <div class="bar">
 <label>陣営<select id="side"><option value="all">すべて</option><option value="ally">味方</option><option value="enemy">敵</option></select></label>
 <label>勢力<select id="faction"><option value="all">すべて</option></select></label>

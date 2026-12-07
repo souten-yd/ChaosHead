@@ -1,0 +1,82 @@
+{
+ "label": "before",
+ "date": "2026-12-07",
+ "runs": 3,
+ "conditions": {
+  "pc": "1440x900",
+  "sp": "390x844 DPR3 + CPU throttle 4"
+ },
+ "scenes": {
+  "sp/title-intro": {
+   "fps": 60,
+   "cpu": 17.11,
+   "p95": 16.8,
+   "max": 16.8,
+   "task": 8.43,
+   "script": 2.22,
+   "layout": 0,
+   "style": 0.55
+  },
+  "sp/title": {
+   "fps": 60,
+   "cpu": 16.77,
+   "p95": 16.8,
+   "max": 16.8,
+   "task": 8.08,
+   "script": 2.37,
+   "layout": 0,
+   "style": 0.31
+  },
+  "sp/hangar": {
+   "fps": 60,
+   "cpu": 15.19,
+   "p95": 16.7,
+   "max": 16.8,
+   "task": 6.78,
+   "script": 1.59,
+   "layout": 0,
+   "style": 0
+  },
+  "sp/battle": {
+   "fps": 40.94,
+   "cpu": 26.56,
+   "p95": 50,
+   "max": 66.8,
+   "task": 22.78,
+   "script": 2.74,
+   "layout": 0.33,
+   "style": 0.35,
+   "draw": 2.24
+  },
+  "sp/story": {
+   "fps": 59.84,
+   "cpu": 15.36,
+   "p95": 16.8,
+   "max": 33.3,
+   "task": 4.96,
+   "script": 1.13,
+   "layout": 0.54,
+   "style": 0.27
+  },
+  "sp/result": {
+   "fps": 43.1,
+   "cpu": 24.31,
+   "p95": 50,
+   "max": 66.8,
+   "task": 20.31,
+   "script": 1.6,
+   "layout": 0.02,
+   "style": 0
+  },
+  "sp/travel": {
+   "fps": 58.58,
+   "cpu": 17.76,
+   "p95": 16.8,
+   "max": 49.9,
+   "task": 9.4,
+   "script": 1.55,
+   "layout": 0,
+   "style": 0
+  }
+ }
+}
