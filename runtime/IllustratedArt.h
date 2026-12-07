@@ -6,6 +6,7 @@ inline constexpr uint8_t kFactionPoseWidth=72, kFactionPoseHeight=56;
 inline constexpr FactionArt kIllustratedArt[]={
  {50,"/ChaosHead/story/variants/illustrated-ally-50.rgb",2260479521u,51,80},
  {283,"/ChaosHead/story/variants/illustrated-enemy-27.rgb",4222605167u,35,0},
+ {519,"/ChaosHead/story/variants/illustrated-wildlife-07.rgb",247715504u,43,64},
  {520,"/ChaosHead/story/variants/illustrated-wildlife-08.rgb",557834762u,43,64},
  {1024,"/ChaosHead/story/variants/illustrated-ally-orbit-00.rgb",3988818780u,51,80},
  {1280,"/ChaosHead/story/variants/illustrated-ally-verdant-00.rgb",2075358848u,51,80},

@@ -67,3 +67,8 @@ Gyromantis uses the existing `enemy-swarm-07` sword unit. Five layers
 retain the original illustration at rest. The running legs counter-swing
 and the sickle folds before the sweep. The RGB565 atlas also includes the
 wing flare and finisher poses for the corresponding attack states.
+
+Ribbon Ray appears in stage 2 as `wildlife-07`. The upper and lower fins
+fold in opposite directions on the ramming approach. The finisher pose
+uses an alternating fin roll and a tail sweep. The original sprite is
+preserved pixel for pixel at rest.
