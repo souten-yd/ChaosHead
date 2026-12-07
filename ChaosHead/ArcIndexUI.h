@@ -24,7 +24,7 @@ public:
    ok=file&&file.size()==chaos::kArcIndexBytes&&
       file.read(reinterpret_cast<uint8_t*>(pixels),chaos::kArcIndexBytes)==chaos::kArcIndexBytes;
   }
-  if(ok&&chaos::crc32(pixels,chaos::kArcIndexBytes)==chaos::kArcIndexCrc)poses_=pixels;
+  if(ok&&chaos::crc32(pixels,chaos::kArcIndexBytes)==chaos::kArcIndexCrc){poses_=pixels;loadWatch.bytes(chaos::kArcIndexBytes);}
   else free(pixels);
  }
 

@@ -12,6 +12,10 @@ namespace device {
 // M5GFX 0.3.1 CoreS3 cs_control() releases shared GPIO35 (LCD D/C / SD MISO).
 struct CardLease {CardLease(){M5.Display.waitDMA();M5.Display.endWrite();}};
 inline void*psramAllocate(size_t n){return heap_caps_malloc(n,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);}
+// 読めた量の通知先。戦闘の前の読み込み（RuntimeApp.cpp の startBattle）の間だけ差す。ほかの時は空で、何もしない（戦闘中の流れは変わらない）。
+// 知らせるのは「1 個読み終わった後」だけ。読む順番・中身・確かめ方は変えない。
+struct LoadWatch{void(*fn)(size_t)=nullptr;void bytes(size_t n)const{if(fn)fn(n);}};
+inline LoadWatch loadWatch;
 class Storage:public chaos::AssetSource {
  chaos::AssetRecord*records_=nullptr;size_t count_=0;
 public:
@@ -19,7 +23,7 @@ public:
  chaos::AssetCache images;
  Storage():images(*this,4*1024*1024,psramAllocate,free){}
  bool read(const chaos::AssetRecord&r,void*out,size_t n)override{
-  if(!mounted||!chaos::safePath(r.path)||n!=r.bytes)return false;CardLease lease;uint32_t start=micros();File f=SD.open(r.path,FILE_READ);bool ok=f&&f.size()==n&&f.read((uint8_t*)out,n)==n;f.close();uint32_t elapsed=micros()-start;if(elapsed>maxReadMicros)maxReadMicros=elapsed;perf().add(PsSd,elapsed);return ok;
+  if(!mounted||!chaos::safePath(r.path)||n!=r.bytes)return false;CardLease lease;uint32_t start=micros();File f=SD.open(r.path,FILE_READ);bool ok=f&&f.size()==n&&f.read((uint8_t*)out,n)==n;f.close();uint32_t elapsed=micros()-start;if(elapsed>maxReadMicros)maxReadMicros=elapsed;perf().add(PsSd,elapsed);if(ok)loadWatch.bytes(n);return ok;
  }
  bool begin(){
   // 再呼び出し可（sdinit コマンド・SD の差し替え後）。前の台帳と cache を捨ててから読み直す

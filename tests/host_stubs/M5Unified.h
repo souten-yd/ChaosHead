@@ -2,3 +2,7 @@
 // 描画は実機と同じ M5GFX（.pio/libdeps の物を PC 向けに組む）なので、字形・色・座標は実機の canvas と同じになる。
 #pragma once
 #include <M5GFX.h>
+// 画面そのもの（M5.Display）は PC には無い。SD に触る前の「転送の終わりを待つ」だけ受ける（Storage.h の CardLease）。
+struct HostDisplay { void waitDMA() {} void endWrite() {} };
+struct HostM5 { HostDisplay Display; };
+inline HostM5 M5;

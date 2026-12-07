@@ -25,7 +25,7 @@ class FactionArtUI {
    ok=file&&file.size()==kFactionPoseBytes&&
       file.read(reinterpret_cast<uint8_t*>(pixels),kFactionPoseBytes)==kFactionPoseBytes;
   }
-  if(ok&&crc32(pixels,kFactionPoseBytes)==art->crc)slots_[loaded_++]={key,pixels};
+  if(ok&&crc32(pixels,kFactionPoseBytes)==art->crc){slots_[loaded_++]={key,pixels};loadWatch.bytes(kFactionPoseBytes);}
   else free(pixels);
  }
 

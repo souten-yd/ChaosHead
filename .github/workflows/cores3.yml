@@ -82,6 +82,8 @@ jobs:
           /tmp/story-boss-tests
           g++ -std=c++17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer tests/travel_test.cpp -o /tmp/travel-tests
           /tmp/travel-tests
+          g++ -std=c++17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer tests/load_progress_test.cpp -o /tmp/load-progress-tests
+          /tmp/load-progress-tests
           g++ -std=c++17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer tests/play_test.cpp -o /tmp/play-tests
           /tmp/play-tests
           python tools/build_browser_game.py

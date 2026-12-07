@@ -20,6 +20,15 @@ int main(int argc,char**argv){
  MemorySource source;source.bytes={1,2,3,4};AssetRecord rec{};rec.kind=uint16_t(AssetKind::Body);rec.id=0;rec.bytes=4;rec.crc=crc32(source.bytes.data(),4);strcpy(rec.path,"/ChaosHead/test.rgb");
  {AssetCache c(source,4);c.records(&rec,1);assert(c.load(AssetKind::Body,0)&&c.used()==4);int before=source.reads;c.lock(true);assert(c.load(AssetKind::Body,0)&&source.reads==before);assert(!c.load(AssetKind::Body,1)&&c.error==AssetError::Locked&&source.reads==before);c.clear();assert(c.used()==0);}
  {AssetCache c(source,3);c.records(&rec,1);assert(!c.load(AssetKind::Body,0)&&c.error==AssetError::Budget);}
+ // retain: 指定の種類・番号の範囲だけ残す（CoreS3 の着地の読み込みが、画面に出ている自軍の要塞の絵を残すのに使う）。
+ // 残した物は中身の場所が動かず読み直さない・捨てた分は使う量から引く・鍵は外れる。根拠: 2026-12-07 の依頼（読み込みの間も航行の画面・PSRAM を余分に持たない）
+ {AssetRecord recs[5];for(int i=0;i<5;i++){recs[i]=rec;recs[i].kind=uint16_t(i==4?AssetKind::Body:AssetKind::Fortress);recs[i].id=uint16_t(i==4?7:18+i);}
+  AssetCache c(source,64);c.records(recs,5);for(int i=0;i<4;i++)assert(c.load(AssetKind::Fortress,uint16_t(18+i)));assert(c.load(AssetKind::Body,7)&&c.count()==5&&c.used()==20);
+  const void*kept20=c.get(AssetKind::Fortress,20)->data,*kept21=c.get(AssetKind::Fortress,21)->data;c.lock(true);int before=source.reads;
+  c.retain(AssetKind::Fortress,20,29);assert(c.count()==2&&c.used()==8&&!c.get(AssetKind::Fortress,18)&&!c.get(AssetKind::Fortress,19)&&!c.get(AssetKind::Body,7));
+  assert(c.get(AssetKind::Fortress,20)->data==kept20&&c.get(AssetKind::Fortress,21)->data==kept21&&!memcmp(kept21,source.bytes.data(),4));
+  assert(c.load(AssetKind::Fortress,21)&&source.reads==before);assert(c.load(AssetKind::Body,7)&&source.reads==before+1&&c.count()==3&&c.used()==12); // 残した物は読まない・鍵は外れていて他は読める
+  c.retain(AssetKind::Rig,0,65535);assert(c.count()==0&&c.used()==0);}
  {AssetCache c(source,4,neverAllocate);c.records(&rec,1);assert(!c.load(AssetKind::Body,0)&&c.error==AssetError::Allocation);}
  {source.fail=true;AssetCache c(source,4);c.records(&rec,1);assert(!c.load(AssetKind::Body,0)&&c.used()==0);source.fail=false;}
  {source.bytes[0]++;AssetCache c(source,4);c.records(&rec,1);assert(!c.load(AssetKind::Body,0)&&c.error==AssetError::Checksum);source.bytes[0]--;}
