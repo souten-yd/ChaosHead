@@ -77,3 +77,8 @@ Anvil Warden uses the Iron boss slot `enemy-iron-29`. Its tracked chassis,
 shield and two hydraulic rams form four layers. The standard special
 attack lifts the shield and drives the nearer ram down. The boss finisher
 adds a second, staggered ram strike while keeping the shared damage rules.
+
+Scarlet Arbiter uses the Swarm slot `enemy-swarm-29` and enters as a boss
+in stage 90 when the enemy fortress reaches 55% HP. The two leg layers
+counter-swing during movement. The special attack raises the red sensory
+crest, and the finisher folds it back before a lunge.

@@ -1,0 +1,77 @@
+{
+  "unit": "swarm-scarletarbiter",
+  "source": "../../sprites/swarm-scarletarbiter.png",
+  "sourceSha256": "3eab2da8bbf43ce24f0aa883ac514aef5f731fb83d81177e09e620eb6dbfa58b",
+  "drawOrder": [
+    "hindlegs",
+    "forelegs",
+    "chassis",
+    "crest"
+  ],
+  "parts": {
+    "hindlegs": {
+      "path": "hindlegs.png",
+      "origin": [
+        37,
+        94
+      ],
+      "pivot": [
+        42,
+        15
+      ],
+      "size": [
+        83,
+        60
+      ],
+      "sha256": "0ad6af9dd81b7d4e9fdb5932d85d9339ef581d38ec784e841c5764201e8fd738"
+    },
+    "forelegs": {
+      "path": "forelegs.png",
+      "origin": [
+        123,
+        100
+      ],
+      "pivot": [
+        27,
+        10
+      ],
+      "size": [
+        96,
+        55
+      ],
+      "sha256": "5b0c5f6a958cdf8977d44d435310d41ee96bb640b1d7703765f244ed85f1088f"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        37,
+        31
+      ],
+      "pivot": [
+        91,
+        123
+      ],
+      "size": [
+        171,
+        100
+      ],
+      "sha256": "8e3aaa7edb7d04d15e4f2c7a525ed62f5bfb0893686255f2eb97c7e5b1182cba"
+    },
+    "crest": {
+      "path": "crest.png",
+      "origin": [
+        69,
+        3
+      ],
+      "pivot": [
+        98,
+        93
+      ],
+      "size": [
+        137,
+        100
+      ],
+      "sha256": "daa636302721aef31a902f5115a03dc13d04313ab364bc1fe2e09903d6d8174f"
+    }
+  }
+}
