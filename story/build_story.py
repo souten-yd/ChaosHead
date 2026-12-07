@@ -59,6 +59,14 @@ cue_header+=['};','inline const AudioCue* audioCue(uint16_t id){',
              ' for(const auto& cue:audioCues)if(cue.scene==id)return &cue;',
              ' return nullptr;','}','}}']
 (ROOT/'runtime/StoryAudio.h').write_text('\n'.join(cue_header)+'\n')
+# Each line of the rewrite script carries its voice key (tools/audio_v2/voice_keys.py is the one rule shared with the voice
+# generator and encoder; tests/test_voice_web.py checks all lines against voice_keys.collect). The browser game plays
+# <voice folder>/<key with / as __>.opus when the voice pack is installed (docs/AUDIO_REDESIGN.md ch.11).
+if release.script_name()=='rewrite':
+ sys.path.insert(0,str(ROOT/'tools/audio_v2'));import voice_keys
+ for scene in scenes:
+  for index,line in enumerate(scene['lines']):
+   line['voice']='prologue/%d'%index if scene['trigger']=='opening' else 'transit/%s/%d'%(scene['id'],index) if scene['trigger']=='transit' else voice_keys.stage_key(scene['stage'],scene['trigger'],index)
 scenes.sort(key=lambda s:s['id'])
 for scene in scenes:
  slots=[None,None];previous=1

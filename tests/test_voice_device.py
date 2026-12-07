@@ -171,7 +171,7 @@ class Install(unittest.TestCase):
             n = install_sd.annotate_voice(ROOT / "story/scenes.json", d / "scenes.json", vdir)
             out = json.loads((d / "scenes.json").read_text())
             self.assertEqual(n, 1)
-            self.assertEqual([l.get("voice") for l in out[0]["lines"][:3]], [None, vn, None])
+            self.assertEqual([l.get("vn") for l in out[0]["lines"][:3]], [None, vn, None])
             self.assertEqual(sum("voice" in l for s in out for l in s["lines"]), 1)
             # 声が 1 つも無い（目録なし）ときは何も付けず、元と同じ中身
             n0 = install_sd.annotate_voice(ROOT / "story/scenes.json", d / "s0.json", d / "none")

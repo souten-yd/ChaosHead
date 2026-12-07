@@ -19,7 +19,7 @@ def main():
     if not o.allow_dirty and run('git', 'status', '--porcelain', '--untracked-files=no', capture_output=True).stdout.strip():
         sys.exit('未コミットの変更があります。コミットしてから上げてください')
     manifest = json.loads((DIST / 'story-distribution.json').read_text())
-    files = sorted(manifest['files']) + [n for n in ('chaoshead-combat-lab.zip', 'chaoshead-sound-pack.zip') if (DIST / n).exists()]
+    files = sorted(manifest['files']) + [n for n in ('chaoshead-combat-lab.zip', 'chaoshead-sound-pack.zip', 'chaoshead-voice-pack.zip') if (DIST / n).exists()]
     for t in ('tests.test_dist', 'tests.test_audio_v2_pick'):
         run(sys.executable, '-m', 'unittest', t)
     sha = run('git', 'rev-parse', 'HEAD', capture_output=True).stdout.strip()

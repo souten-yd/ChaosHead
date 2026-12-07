@@ -7,7 +7,7 @@ import voice_keys
 from cg_catalog import records as cg_records,added_enabled
 
 def annotate_voice(scenes_path,dest,voice_dir):
- """SD の scenes.json の各行へ声の番号（voice＝実機の vn。場面 id*64+行）を足す。声がある行だけ（目録 catalog.json に載った行）。
+ """SD の scenes.json の各行へ声の番号（vn＝実機の声の番号。場面 id*64+行。voice はブラウザの key なので別の名前）を足す。声がある行だけ（目録 catalog.json に載った行）。
  実機は scenes.json を読まず（StoryData.h が正）、場面 id と行の位置から同じ番号を計算する。これは人・サーバー・点検のための写し。"""
  scenes=json.loads(scenes_path.read_text());have=set()
  cat=voice_dir/'catalog.json'
@@ -15,7 +15,7 @@ def annotate_voice(scenes_path,dest,voice_dir):
  for scene in scenes:
   for index,line in enumerate(scene['lines']):
    vn=voice_keys.voice_no(scene['id'],index)
-   if vn in have:line['voice']=vn
+   if vn in have:line['vn']=vn
  dest.write_text(json.dumps(scenes,ensure_ascii=False,indent=2)+'\n')
  return len(have)
 
