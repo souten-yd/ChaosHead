@@ -6,3 +6,4 @@ __pycache__/
 story/evidence/codex-roster/stage-*.png
 # 配布の ZIP は GitHub Release `dev` に置く（tools/publish_release.py）。リポジトリには入れない
 dist/
+out/
