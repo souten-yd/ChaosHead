@@ -128,6 +128,20 @@
       "crc32": 2502825246
     },
     {
+      "id": 560,
+      "alternates": [
+        6
+      ],
+      "path": "illustrated-wildlife-48.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 43,
+      "bytes": 346752,
+      "sha256": "11db55a3a0378f931489f82f1bf54290a2b4b5bb96dd423d4180973d625ed46d",
+      "crc32": 366523035
+    },
+    {
       "id": 773,
       "alternates": [
         4,

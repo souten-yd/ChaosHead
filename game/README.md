@@ -163,3 +163,7 @@ Wheelcoil articulates the stage 86 story skin on `wildlife-47`. Its
 shell rolls through a continuous cycle, then the head and tail hinge
 away from the shell seam during the attack. The finisher pulls back
 and releases into a forward surge.
+
+Dune Plow articulates the stage 86 story skin on `wildlife-48`. Its
+claws alternate while moving, then brace as the snout digs low. The
+finisher loads its forelimbs before the snout lifts in a forward shove.

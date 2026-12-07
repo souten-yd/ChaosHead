@@ -1,0 +1,94 @@
+{
+  "unit": "wildlife-duneplow",
+  "source": "../../sprites/wildlife-duneplow.png",
+  "sourceSha256": "19800c49b76f956702e07e0fbe2b317b70a6087fd44345492ffccc8f4df56222",
+  "drawOrder": [
+    "tail",
+    "hindclaws",
+    "foreclaws",
+    "chassis",
+    "snout"
+  ],
+  "parts": {
+    "tail": {
+      "path": "tail.png",
+      "origin": [
+        8,
+        73
+      ],
+      "pivot": [
+        46,
+        38
+      ],
+      "size": [
+        63,
+        71
+      ],
+      "sha256": "304e1caef7f6cd0e9bd12ccf189ad4c7158dcd1dbbb2cf90e34ef68e6efe0bd7"
+    },
+    "hindclaws": {
+      "path": "hindclaws.png",
+      "origin": [
+        62,
+        111
+      ],
+      "pivot": [
+        22,
+        11
+      ],
+      "size": [
+        49,
+        44
+      ],
+      "sha256": "247f3f8d8112bd469275c931bf17f4f8945b0fcd5e794ca566d8b24ea90d489a"
+    },
+    "foreclaws": {
+      "path": "foreclaws.png",
+      "origin": [
+        117,
+        99
+      ],
+      "pivot": [
+        28,
+        11
+      ],
+      "size": [
+        63,
+        56
+      ],
+      "sha256": "538b7ae4d32837de22e460c8196d15bde0041896bb6d120d584f296afa94cade"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        48,
+        58
+      ],
+      "pivot": [
+        80,
+        96
+      ],
+      "size": [
+        177,
+        89
+      ],
+      "sha256": "53d29972459160543cbde167fde1353f227eb59d23d969ad766fb664ba173426"
+    },
+    "snout": {
+      "path": "snout.png",
+      "origin": [
+        171,
+        104
+      ],
+      "pivot": [
+        17,
+        9
+      ],
+      "size": [
+        77,
+        50
+      ],
+      "sha256": "ba79dc0a714f27e35038eaba4c489d07ab51126a05a8582a5ef0592d75da3659"
+    }
+  }
+}
