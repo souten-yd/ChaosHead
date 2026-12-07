@@ -83,7 +83,7 @@ function buildMotions(){const e=sel.entry;let list;
   const attack=path==='rig'?(sel.boss?6:primary):weaponIndex();
   list=[0,1,2,3,4].map(state=>({label:STATE_LABEL[state],state,attack}));
   if(path==='rig'&&!sel.boss){
-   for(const alternative of Object.keys(e.rig.alternate||{}).map(Number)){
+   for(const alternative of Object.keys(rigTable.get(sel.unit.key)?.alternate||{}).map(Number)){
     if(alternative!==attack)list.push({label:ATTACKS[alternative],state:2,attack:alternative});
    }
   }

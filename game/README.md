@@ -148,3 +148,8 @@ discharge use separate poses.
 Clamp Thicket uses allied Verdant slot `ally-verdant-04`. Its roots
 alternate during movement and brace as the canopy opens. The finisher
 first opens the two leaves and then snaps them shut during the lunge.
+
+Hinge Bulwark articulates the stage 17 story skin on `enemy-iron-10`.
+The linkage follows the blast shield as it tilts for a shot or braces
+against impact. The finisher swings the shield forward while the tracks
+and chassis counter the recoil.

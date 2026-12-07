@@ -1,0 +1,77 @@
+{
+  "unit": "iron-hingebulwark",
+  "source": "../../sprites/iron-hingebulwark.png",
+  "sourceSha256": "0d07568de73cc4349a564be0698285769094ddd38d24cdf297260a5daeb1541a",
+  "drawOrder": [
+    "treads",
+    "chassis",
+    "linkage",
+    "shield"
+  ],
+  "parts": {
+    "treads": {
+      "path": "treads.png",
+      "origin": [
+        34,
+        122
+      ],
+      "pivot": [
+        81,
+        14
+      ],
+      "size": [
+        153,
+        33
+      ],
+      "sha256": "4e11c211feb6f0c5653d48b5839eee1e1e6042ed52113fe9cf6782719ff6441d"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        34,
+        38
+      ],
+      "pivot": [
+        94,
+        116
+      ],
+      "size": [
+        152,
+        102
+      ],
+      "sha256": "1deb56180c07b7ed399840ce1a5552f713b166720b449fdebb18a0375967deb5"
+    },
+    "linkage": {
+      "path": "linkage.png",
+      "origin": [
+        148,
+        44
+      ],
+      "pivot": [
+        7,
+        55
+      ],
+      "size": [
+        36,
+        60
+      ],
+      "sha256": "0de023f13f5d1595f4a317e387a8118644652a8d774b90788a4a9d0d6c70526d"
+    },
+    "shield": {
+      "path": "shield.png",
+      "origin": [
+        182,
+        3
+      ],
+      "pivot": [
+        8,
+        112
+      ],
+      "size": [
+        39,
+        152
+      ],
+      "sha256": "47f503ea42734fe662639aecb9c25557b369bbeb90ed28498c2f2616412463ca"
+    }
+  }
+}
