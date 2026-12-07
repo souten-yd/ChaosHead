@@ -2,8 +2,8 @@
   "version": 2,
   "targetPerCategory": 50,
   "actualByCategory": {
-    "machines": 3,
-    "wildlife": 3,
+    "machines": 4,
+    "wildlife": 4,
     "fortress": 3,
     "hybrid": 3,
     "midboss": 2,
@@ -322,6 +322,48 @@
         0,
         2172,
         724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "wildlife-basaltbell",
+      "name": "玄武鐘のグレイザー",
+      "category": "wildlife",
+      "faction": "wildlife",
+      "role": "中ボス・渡り道の防衛",
+      "silhouette": "玄武岩のような背甲、鐘型の角質冠、低い六脚",
+      "motionPlan": "三対の脚で踏み替え、頭を沈めて突進し、冠を地面へ叩きつける",
+      "path": "sprites/wildlife-basaltbell.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "7b705da56c8108a3fc3a0b8dd3ccb2a71f712cc67835e8f782f3070f0b7c49cf",
+      "source": "source/wildlife-basaltbell.png",
+      "sourceRect": [
+        0,
+        0,
+        1586,
+        992
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "army-telltale",
+      "name": "テールテイル",
+      "category": "machines",
+      "faction": "human-enemy",
+      "role": "偵察・遮蔽物越しの測距",
+      "silhouette": "三輪の低い装甲車体と二段伸縮の観測柱",
+      "motionPlan": "前輪を軸に回頭し、観測柱を伸ばして標的を捕捉する",
+      "path": "sprites/army-telltale.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "b484d9fa5ade94321dc937dbcf9b3fcf6a0e1671cab1f0fb983860c7e7386d1f",
+      "source": "source/army-telltale.png",
+      "sourceRect": [
+        0,
+        0,
+        1586,
+        992
       ],
       "status": "static-prototype"
     }

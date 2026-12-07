@@ -1,0 +1,77 @@
+{
+  "unit": "iron-talusrigger",
+  "source": "../../sprites/iron-talusrigger.png",
+  "sourceSha256": "5b748d4a4cc95b5d6761ef280f43561478664cc8bfa9ce0503ee93432f07e725",
+  "drawOrder": [
+    "chassis",
+    "boom",
+    "forearm",
+    "claw"
+  ],
+  "parts": {
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        8,
+        12
+      ],
+      "pivot": [
+        120,
+        142
+      ],
+      "size": [
+        240,
+        143
+      ],
+      "sha256": "50ba3c8ce6bd131fe1eff0299e0d9d855565ab4dface9eb452318ef0b28d8395"
+    },
+    "boom": {
+      "path": "boom.png",
+      "origin": [
+        107,
+        28
+      ],
+      "pivot": [
+        19,
+        39
+      ],
+      "size": [
+        70,
+        47
+      ],
+      "sha256": "ea5a7ae9a1151a7a052a640c359fd2d21df5ce4a7661729c714411a065df9598"
+    },
+    "forearm": {
+      "path": "forearm.png",
+      "origin": [
+        174,
+        29
+      ],
+      "pivot": [
+        4,
+        14
+      ],
+      "size": [
+        58,
+        46
+      ],
+      "sha256": "35311f4681f9b26477a3c52276cf1e282ba75e688b95071253f4edbc8b56e853"
+    },
+    "claw": {
+      "path": "claw.png",
+      "origin": [
+        188,
+        69
+      ],
+      "pivot": [
+        27,
+        9
+      ],
+      "size": [
+        60,
+        57
+      ],
+      "sha256": "82ec2c7b584b9be7853340894b78cf0859c71f33e0110eb136972cc0a489bf85"
+    }
+  }
+}

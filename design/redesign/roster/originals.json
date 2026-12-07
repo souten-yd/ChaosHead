@@ -1,0 +1,20 @@
+[
+  {
+    "id": "wildlife-basaltbell",
+    "name": "玄武鐘のグレイザー",
+    "category": "wildlife",
+    "faction": "wildlife",
+    "role": "中ボス・渡り道の防衛",
+    "silhouette": "玄武岩のような背甲、鐘型の角質冠、低い六脚",
+    "motionPlan": "三対の脚で踏み替え、頭を沈めて突進し、冠を地面へ叩きつける"
+  },
+  {
+    "id": "army-telltale",
+    "name": "テールテイル",
+    "category": "machines",
+    "faction": "human-enemy",
+    "role": "偵察・遮蔽物越しの測距",
+    "silhouette": "三輪の低い装甲車体と二段伸縮の観測柱",
+    "motionPlan": "前輪を軸に回頭し、観測柱を伸ばして標的を捕捉する"
+  }
+]
