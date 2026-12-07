@@ -46,6 +46,12 @@ def verify(root=ROOT):
     if not isinstance(line.get('duration',500),int) or not 0<=line.get('duration',500)<=60000:errors.append('Invalid duration')
     for field in ['voice','background','cg']:
      if line.get(field) and not (s/line[field]).is_file():errors.append('Missing '+field+' '+line[field])
+ opening=read('story/opening.json')
+ if not opening:errors.append('Empty opening scene')
+ for line in opening:
+  if line.get('speaker') not in ids:errors.append('Unknown opening speaker')
+  if not isinstance(line.get('text'),str) or not line['text'].strip():errors.append('Empty opening dialogue')
+  else:lines.append(line)
  transit_path=s/'navigation/transit.json'
  if transit_path.is_file():
   transit=read('story/navigation/transit.json')
