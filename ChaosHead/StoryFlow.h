@@ -60,7 +60,7 @@ public:
  // 出発の拠点に今の要塞を記録してから旅程を組む（ブラウザの navChooseBase → navBegin と同じ）
  bool start(uint16_t target,uint16_t unlocked,uint8_t fortress){if(open_)return false;uint8_t origin=chaos::nav::planetOf(save_.currentStage);if(chaos::nav::baseAllowed(origin,fortress)){save_.bases[origin]=fortress;chaos::nav::seal(save_);}if(!journey_.begin(save_,target,unlocked))return false;landing_=chaos::nav::landingOf(journey_);ready_=loading_=false;loadPermille_=0;open_=true;return true;}
  // 乗り物の絵（2 枚・計 52KB）を PSRAM へ。航行の間だけ持つ。無くても航行は進む（絵を省いて描く）
- void loadArt(){uint32_t t=micros();for(int i=0;i<2;i++){const auto&a=chaos::nav::art[i];if(art_[i]||!a.path)continue;auto*p=(uint16_t*)psramAllocate(a.bytes);if(!p){loadFailures++;continue;}CardLease lease;File f=SD.open(a.path);bool ok=f&&f.size()==a.bytes&&f.read((uint8_t*)p,a.bytes)==a.bytes;f.close();if(!ok||chaos::crc32(p,a.bytes)!=a.crc){free(p);loadFailures++;continue;}art_[i]=p;}loadMicros=micros()-t;}
+ void loadArt(){uint32_t t=micros();for(int i=0;i<2;i++){const auto&a=chaos::nav::art[i];if(art_[i]||!a.path)continue;auto*p=(uint16_t*)psramAllocate(a.bytes);if(!p){loadFailures++;continue;}bool ok=fileRead(a.path,p,a.bytes);if(!ok||chaos::crc32(p,a.bytes)!=a.crc){free(p);loadFailures++;continue;}art_[i]=p;}loadMicros=micros()-t;}
  void freeArt(){for(auto&p:art_){free(p);p=nullptr;}}
  // 時間で進めるのは着地の始まりまで。SKIP も着地の始まりまで（読み込みは飛ばせないので、着地は読み込みと一緒に見せる）
  void update(uint32_t dt){if(open_&&!loading_&&chaos::nav::advanceToLanding(journey_,landing_,dt))ready_=true;}
@@ -71,6 +71,8 @@ public:
  // 読み込みの始まり: 乗り物の絵を解放し、以後は land() の進み具合で描く
  void beginLoading(){if(!open_)return;loading_=true;loadPermille_=0;shown_=chaos::nav::landed(journey_,landing_,0);freeArt();}
  bool loading()const{return loading_;}uint16_t loadPermille()const{return loadPermille_;}
+ // 画面に見せる旅程（読み込みの間は進み具合に見合う時刻の写し）。丸い画面の上下の文字（RuntimeApp の swTravelDraw）もこれを読む
+ const chaos::nav::Journey&shown()const{return loading_?shown_:journey_;}
  // 読み込みの進み具合（‰）。戻らない
  void land(uint16_t permille){if(!loading_||permille<=loadPermille_)return;loadPermille_=permille>1000?1000:permille;shown_=chaos::nav::landed(journey_,landing_,loadPermille_);}
  // 読み込みの終わり = 到着。到着の作戦を保存する（arrived と同じ後始末）

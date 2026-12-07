@@ -4,5 +4,6 @@
 #include <M5GFX.h>
 // 画面そのもの（M5.Display）は PC には無い。SD に触る前の「転送の終わりを待つ」だけ受ける（Storage.h の CardLease）。
 struct HostDisplay { void waitDMA() {} void endWrite() {} };
-struct HostM5 { HostDisplay Display; };
+namespace m5 { using board_t = lgfx::boards::board_t; }
+struct HostM5 { HostDisplay Display; m5::board_t getBoard() const { return m5::board_t::board_M5StackCoreS3; } };
 inline HostM5 M5;

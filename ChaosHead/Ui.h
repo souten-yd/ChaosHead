@@ -29,9 +29,9 @@ struct Kit {
 // 下の細い帯が進み具合。板は 1 回だけ描いて送り、帯は伸びた分だけ画面へ直接塗る（RuntimeApp.cpp の paintLoad）。
 constexpr int kLoadBarX=60,kLoadBarY=134,kLoadBarW=200,kLoadBarH=3;
 inline int loadBarWidth(uint16_t permille){return kLoadBarW*(permille>1000?1000:permille)/1000;}
-inline void loadingPlate(M5Canvas&c){Kit k{c};c.fillScreen(kBg);k.plate(40,92,240,50);k.label(160,106,"LOADING OPERATION",kSand);k.label(160,122,"NO IMAGE SD READS IN BATTLE",kDim);c.fillRect(kLoadBarX,kLoadBarY,kLoadBarW,kLoadBarH,kOff);}
+inline void loadingPlate(M5Canvas&c,bool http=false){Kit k{c};c.fillScreen(kBg);k.plate(40,92,240,50);k.label(160,106,"LOADING OPERATION",kSand);k.label(160,122,http?"FETCHING ASSETS":"NO IMAGE SD READS IN BATTLE",kDim);c.fillRect(kLoadBarX,kLoadBarY,kLoadBarW,kLoadBarH,kOff);}
 }
 namespace device {
 // 日本語の文字（物語の会話と同じ 12px のゴシック）。描いたら既定の字形へ戻す（他の画面の英字の幅を変えない）。
-inline void jpText(M5Canvas&c,int x,int y,const char*s,uint16_t color,textdatum_t datum=middle_center,float size=1){c.setFont(&fonts::lgfxJapanGothic_12);c.setTextSize(size);c.setTextDatum(datum);c.setTextColor(color);c.drawString(s,x,y);c.setFont(nullptr);c.setTextSize(1);}
+inline void jpText(M5Canvas&c,int x,int y,const char*s,uint16_t color,textdatum_t datum=middle_center,float size=1){c.setFont(&lgfx::fonts::lgfxJapanGothic_12);c.setTextSize(size);c.setTextDatum(datum);c.setTextColor(color);c.drawString(s,x,y);c.setFont(nullptr);c.setTextSize(1);}
 }

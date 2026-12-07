@@ -17,14 +17,8 @@ public:
   if(!required)return;
   auto* pixels=static_cast<uint16_t*>(psramAllocate(chaos::kArcIndexBytes));
   if(!pixels)return;
-  bool ok=false;
-  {
-   CardLease lease;
-   File file=SD.open(chaos::kArcIndexPath);
-   ok=file&&file.size()==chaos::kArcIndexBytes&&
-      file.read(reinterpret_cast<uint8_t*>(pixels),chaos::kArcIndexBytes)==chaos::kArcIndexBytes;
-  }
-  if(ok&&chaos::crc32(pixels,chaos::kArcIndexBytes)==chaos::kArcIndexCrc){poses_=pixels;loadWatch.bytes(chaos::kArcIndexBytes);}
+  bool ok=fileRead(chaos::kArcIndexPath,pixels,chaos::kArcIndexBytes);
+  if(ok&&chaos::crc32(pixels,chaos::kArcIndexBytes)==chaos::kArcIndexCrc)poses_=pixels;
   else free(pixels);
  }
 

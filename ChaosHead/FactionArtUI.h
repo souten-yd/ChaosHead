@@ -18,14 +18,8 @@ class FactionArtUI {
   if(!art)return;
   auto* pixels=static_cast<uint16_t*>(psramAllocate(kFactionPoseBytes));
   if(!pixels)return;
-  bool ok=false;
-  {
-   CardLease lease;
-   File file=SD.open(art->path);
-   ok=file&&file.size()==kFactionPoseBytes&&
-      file.read(reinterpret_cast<uint8_t*>(pixels),kFactionPoseBytes)==kFactionPoseBytes;
-  }
-  if(ok&&crc32(pixels,kFactionPoseBytes)==art->crc){slots_[loaded_++]={key,pixels};loadWatch.bytes(kFactionPoseBytes);}
+  bool ok=fileRead(art->path,pixels,kFactionPoseBytes);
+  if(ok&&crc32(pixels,kFactionPoseBytes)==art->crc)slots_[loaded_++]={key,pixels};
   else free(pixels);
  }
 
