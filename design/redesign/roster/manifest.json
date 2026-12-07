@@ -5,7 +5,7 @@
     "machines": 4,
     "wildlife": 4,
     "fortress": 3,
-    "hybrid": 3,
+    "hybrid": 4,
     "midboss": 2,
     "boss": 1
   },
@@ -364,6 +364,27 @@
         0,
         1586,
         992
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "hybrid-bellows-annelid",
+      "name": "ベローズ・アンネリド",
+      "category": "hybrid",
+      "faction": "hybrid",
+      "role": "狭所進入・前後の固定靴での踏破",
+      "silhouette": "低く長い環節胴、前後の固定靴、胴中央の青銅製半籠",
+      "motionPlan": "後ろの靴を固定して前節を伸ばし、前を支点に後節を引き寄せる。攻撃時は縮んだ胴を一気に伸ばす",
+      "path": "sprites/hybrid-bellows-annelid.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "473468fc0b53946120e6cd57523f604934d53dfaa4ad3beb7aa2ccd40b9bfa41",
+      "source": "source/hybrid-bellows-annelid.png",
+      "sourceRect": [
+        0,
+        0,
+        2172,
+        724
       ],
       "status": "static-prototype"
     }
