@@ -6,7 +6,7 @@ const tau = Math.PI * 2;
 let mode = 0;
 let started = 0;
 
-const factions = [['オービット', [...orbit, ...orbitService, ...orbitCommand]], ['アビス', [...abyss, ...abyssService, ...abyssCommand]], ['クリスタル', [...crystal, ...crystalService, ...crystalCommand]], ['アイアン', [...iron, ...ironService, ...ironCommand]], ['スウォーム', swarm], ['ヌル', [...nullMachines, ...nullService, ...nullCommand]], ['ヴァーダント', [...verdant, ...verdantService, ...verdantCommand]], ['プリズム', [...prism, ...prismService, ...prismCommand]], ['ハイブリッド', [...hybrid, ...hybridService]], ['原生生物', wildlife], ['人類連合', humanAlly], ['敵対人類軍', humanEnemy]];
+const factions = [['オービット', [...orbit, ...orbitService, ...orbitCommand]], ['アビス', [...abyss, ...abyssService, ...abyssCommand]], ['クリスタル', [...crystal, ...crystalService, ...crystalCommand]], ['アイアン', [...iron, ...ironService, ...ironCommand]], ['スウォーム', swarm], ['ヌル', [...nullMachines, ...nullService, ...nullCommand]], ['ヴァーダント', [...verdant, ...verdantService, ...verdantCommand]], ['プリズム', [...prism, ...prismService, ...prismCommand]], ['ハイブリッド', [...hybrid, ...hybridService, ...hybridCommand]], ['原生生物', wildlife], ['人類連合', humanAlly], ['敵対人類軍', humanEnemy]];
 const units = factions.flatMap(([, units]) => units);
 for (const [label, faction] of factions) {
   const group = document.createElement('optgroup');
@@ -127,6 +127,7 @@ function renderMachine(unit, mode, t) {
   if (unit.service) return drawOrbitService(unit, mode, t);
   if (unit.platform) return drawHuman(unit, mode, t);
   if (unit.anatomy) return drawWildlife(unit, mode, t);
+  if (unit.graftRig) return drawHybridCommand(unit, mode, t);
   if (unit.tissue) return drawHybridService(unit, mode, t);
   if (unit.symbiosis) return drawHybrid(unit, mode, t);
   if (unit.optArray) return drawPrismCommand(unit, mode, t);
