@@ -17,10 +17,10 @@ struct HttpTransport{
  virtual FetchStatus get(const char*path,void*out,size_t expected)=0;    // GET: 本文がちょうど expected バイトのときだけ Ok
  virtual ~HttpTransport()=default;
 };
-// "http://host:port/prefix" を分ける。https は不可（ESP32 側は平文の LAN のみ）。prefix は末尾の / を除く。
-inline bool parseBaseUrl(const char*url,char*host,size_t hostCap,uint16_t&port,char*prefix,size_t prefixCap){
- if(!url||strncmp(url,"http://",7)!=0)return false;const char*p=url+7;const char*end=p;while(*end&&*end!='/'&&*end!=':')end++;
- size_t hl=size_t(end-p);if(!hl||hl>=hostCap)return false;memcpy(host,p,hl);host[hl]=0;port=80;
+// "http(s)://host:port/prefix" を分ける。prefix は末尾の / を除く。tls は https のとき true（ポート省略は 443）。
+inline bool parseBaseUrl(const char*url,char*host,size_t hostCap,uint16_t&port,char*prefix,size_t prefixCap,bool*tls=nullptr){
+ if(!url)return false;bool secure=strncmp(url,"https://",8)==0;if(!secure&&strncmp(url,"http://",7)!=0)return false;if(tls)*tls=secure;const char*p=url+(secure?8:7);const char*end=p;while(*end&&*end!='/'&&*end!=':')end++;
+ size_t hl=size_t(end-p);if(!hl||hl>=hostCap)return false;memcpy(host,p,hl);host[hl]=0;port=secure?443:80;
  if(*end==':'){end++;uint32_t v=0;const char*d=end;while(*end>='0'&&*end<='9'){v=v*10+uint32_t(*end-'0');if(v>65535)return false;end++;}if(end==d||!v)return false;port=uint16_t(v);}
  if(*end&&*end!='/')return false;size_t pl=strlen(end);while(pl&&end[pl-1]=='/')pl--;if(pl>=prefixCap)return false;
  for(size_t i=0;i<pl;i++)if(end[i]==' '||end[i]=='?'||end[i]=='#'||end[i]=='\\')return false;memcpy(prefix,end,pl);prefix[pl]=0;return true;

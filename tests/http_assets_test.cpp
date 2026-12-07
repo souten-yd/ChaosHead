@@ -22,7 +22,7 @@ int main(){
  {char h[64],p[64];uint16_t port;
   assert(parseBaseUrl("http://192.168.1.5:8791/",h,sizeof h,port,p,sizeof p)&&!strcmp(h,"192.168.1.5")&&port==8791&&!strcmp(p,""));
   assert(parseBaseUrl("http://pc.local/assets/v1/",h,sizeof h,port,p,sizeof p)&&!strcmp(h,"pc.local")&&port==80&&!strcmp(p,"/assets/v1"));
-  assert(!parseBaseUrl("https://pc/",h,sizeof h,port,p,sizeof p));assert(!parseBaseUrl("ftp://pc/",h,sizeof h,port,p,sizeof p));assert(!parseBaseUrl("http://:80/",h,sizeof h,port,p,sizeof p));
+  {bool tls=false;assert(parseBaseUrl("https://pc.lan/api/v1/x/data/",h,sizeof h,port,p,sizeof p,&tls)&&tls&&port==443&&!strcmp(h,"pc.lan")&&!strcmp(p,"/api/v1/x/data"));assert(parseBaseUrl("http://pc",h,sizeof h,port,p,sizeof p,&tls)&&!tls);}assert(!parseBaseUrl("ftp://pc/",h,sizeof h,port,p,sizeof p));assert(!parseBaseUrl("http://:80/",h,sizeof h,port,p,sizeof p));
   assert(!parseBaseUrl("http://pc:99999/",h,sizeof h,port,p,sizeof p));assert(!parseBaseUrl("http://pc:/",h,sizeof h,port,p,sizeof p));assert(!parseBaseUrl(nullptr,h,sizeof h,port,p,sizeof p));}
  std::vector<uint8_t> body={1,2,3,4,5,6,7,8};
  // 成功: prefix が付く・exact size

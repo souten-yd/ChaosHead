@@ -21,6 +21,7 @@
 #include "StoryFlow.h"
 #include "TitleScreen.h"
 #include "SdRemote.h"
+#include "Net.h"
 #ifdef CHAOS_LAUNCHER
 #include "launcher_shim.h"
 #endif
@@ -40,6 +41,7 @@ enum class Screen:uint8_t{Hangar,Deck,Equipment,Battle,Diagnostics,Redesign,Trav
 // bench / soak の状態（シリアルの bench・soak コマンドが使う。実プレイでは None）
 enum class TestMode:uint8_t{None,Bench,Soak};
 struct TestState{TestMode mode=TestMode::None;uint32_t startMs=0,endMs=0,lastReportMs=0,battleStartMs=0,doneAtMs=0,battles=0;uint16_t stage=1;uint8_t ability=0;uint32_t lcdChecks=0,lcdBad=0;size_t lcdWorst=0;} test;
+int originX=0,originY=0; // 画面の中の 320x240 の左上（CoreS3 は 0,0）
 uint16_t selectedStage=1,friendly[200]{};size_t friendlyCount=0,rosterPage=0,slot=0,deckPage=0;int factionFilter=-1;BaseAbility selectedAbility=BaseAbility::Artillery;
 bool ready=false,practice=false,diagOverlay=false;float camera=0;int forceHud=0;uint32_t lastIntervalUs=0,frameNo=0,fixedSeed=0,lastFrame=0,lastFrameUs=0,workUs=0,loadMs=0,manualCameraUntil=0,imageReadsAtBattle=0,frameCapMs=33;char banner[64]="";
 constexpr size_t kDeckPages=(kDeckSize+3)/4;
@@ -52,7 +54,7 @@ bool inside(int x,int y,int bx,int by,int w,int h){return x>=bx&&x<bx+w&&y>=by&&
 uint16_t unlockedNow(){return rehearsal&&rehearsalUnlocked?rehearsalUnlocked:save.unlocked;}
 void persist(){if(rehearsal)return;if(!saveStore.store(save))message("SAVE FAILED / ORIGINAL PRESERVED");}
 uint8_t effectiveAttack(size_t i){int n=unitIndex(save.deck[i]);return n<0?0:save.weapon[i]==255?kUnits[n].attack:save.weapon[i];}
-void prepareHangar(){endingReplay=false;arcIndex.release();factionArt.release();storyPlayer.clear();if(voyage.active())voyage.cancel();trial.release();audio.stop();storage.images.clear();renderer.flushRle();storage.prepareFortress(save.fortress,save.baseLevel,0);forceOpening=false;screen=Screen::Hangar;}
+void prepareHangar(){storage.retryIfNeeded();endingReplay=false;arcIndex.release();factionArt.release();storyPlayer.clear();if(voyage.active())voyage.cancel();trial.release();audio.stop();storage.images.clear();renderer.flushRle();storage.prepareFortress(save.fortress,save.baseLevel,0);forceOpening=false;screen=Screen::Hangar;}
 void filtered(){friendlyCount=0;for(size_t i=0;i<kCatalogCount;i++)if(!kUnits[i].side&&(factionFilter<0||kUnits[i].faction==factionFilter))friendly[friendlyCount++]=i;if(rosterPage>=(friendlyCount+3)/4)rosterPage=0;}
 void prepareRoster(){storage.images.clear();renderer.flushRle();for(size_t i=0;i<4;i++){size_t j=rosterPage*4+i;if(j<friendlyCount){auto&d=kUnits[friendly[j]];storage.prepareUnit(d.key,d.attack,0);}}}
 void enterDeck(){audio.stop();screen=Screen::Deck;filtered();prepareRoster();}
@@ -94,11 +96,24 @@ void updateAudio(){
  audio.update();
 }
 
+// 読み込み画面。HTTP の取り寄せでは、戦闘の前に必要な素材を全部ここで取る（戦闘中は通信しない）。棒＝取った量／計画の量
+void drawLoading(){
+ auto&p=device::loadProgress();canvas.fillScreen(ui::kBg);kit.plate(40,84,240,70);text(160,98,"LOADING OPERATION",ui::kSand);
+ if(device::httpMode()){
+  text(160,112,p.phase,ui::kDim);canvas.drawRect(60,124,200,10,ui::kLine);uint64_t w=p.total?uint64_t(p.bytes)*198/p.total:0;if(w>198)w=198;canvas.fillRect(61,125,int(w),8,ui::kAmber);
+  char b[48];snprintf(b,sizeof b,"%u FILES  %u.%u MB",unsigned(p.files),unsigned(p.bytes>>20),unsigned(((p.bytes&0xfffff)*10)>>20));text(160,142,b,ui::kDim);
+ }else text(160,116,"NO IMAGE SD READS IN BATTLE",ui::kDim);
+ presenter.pushNow();
+}
+void loadingTick(void*){static uint32_t last=0;uint32_t now=millis();if(now-last<80)return;last=now;drawLoading();}
+void startLoading(){auto&p=device::loadProgress();p.tick=nullptr;p.files=p.bytes=p.total=0;p.phase="STAGE";drawLoading();p.tick=loadingTick;}
+void loadPhase(const char*name){device::loadProgress().phase=name;if(device::httpMode())drawLoading();}
+void stopLoading(){device::loadProgress().tick=nullptr;}
 void startBattle(bool training,uint16_t stageOverride=0){
  arcIndex.release();factionArt.release();
- audio.stop();storage.images.clear();renderer.flushRle();canvas.fillScreen(ui::kBg);kit.plate(40,92,240,50);text(160,108,"LOADING OPERATION",ui::kSand);text(160,126,"NO IMAGE SD READS IN BATTLE",ui::kDim);presenter.settle();canvas.pushSprite(0,0);presenter.invalidate();uint32_t start=millis();
+ audio.stop();storage.images.clear();renderer.flushRle();startLoading();uint32_t start=millis();
  uint16_t stageId=stageOverride?stageOverride:training?5:selectedStage;practice=training;storyPlayer.enabled=!training&&storyEnabled&&chaos::story::released(stageId);storyImportant=storyOutcome=chapterClosed=false;auto c=storage.stage(stageId);SaveData session=save;if(training||rehearsal){session.baseLevel=4;session.fortressLevels[session.fortress]=4;for(size_t i=0;i<kDeckSize;i++)session.armor[i]=session.frame[i]=session.weaponLevel[i]=3;sealSave(session);}
- if(storyPlayer.enabled)storyPlayer.prepare(stageId,forceOpening||!storyPlayer.openingSeen());else storyPlayer.clear();storage.prepare(session,c);arcIndex.preload(session,storage.mounted);factionArt.preload(c,storage.mounted);bossMusic=false;if(storyPlayer.enabled)prepareStoryAudio(c.faction,stageId,forceOpening||!storyPlayer.openingSeen());else audio.prepare(c.faction);storage.images.lock(true);if(!battle.start(session,c,fixedSeed?fixedSeed:(millis()|1))){message("INVALID STAGE / DECK");prepareHangar();return;}battle.storyMode=storyPlayer.enabled;if(training||rehearsal)battle.energy=9999;cues.start();unlockedAtStart=save.unlocked;
+ if(device::httpMode())device::loadProgress().total=storage.plan(session,c)+audio.plannedBytes(c.faction);loadPhase("STORY");if(storyPlayer.enabled)storyPlayer.prepare(stageId,forceOpening||!storyPlayer.openingSeen());else storyPlayer.clear();loadPhase("UNITS");storage.prepare(session,c);arcIndex.preload(session,storage.mounted);factionArt.preload(c,storage.mounted);bossMusic=false;loadPhase("SOUND");if(storyPlayer.enabled)prepareStoryAudio(c.faction,stageId,forceOpening||!storyPlayer.openingSeen());else audio.prepare(c.faction);stopLoading();storage.images.lock(true);if(!battle.start(session,c,fixedSeed?fixedSeed:(millis()|1))){message("INVALID STAGE / DECK");prepareHangar();return;}battle.storyMode=storyPlayer.enabled;if(training||rehearsal)battle.energy=9999;cues.start();unlockedAtStart=save.unlocked;
  loadMs=millis()-start;imageReadsAtBattle=storage.images.readCount;camera=0;deckPage=0;selectedAbility=BaseAbility::Artillery;screen=Screen::Battle;banner[0]=0;lastFrame=millis();lastFrameUs=micros();if(test.mode!=TestMode::Soak)device::perf().reset();if(!training&&chaos::play::firstAppearance(stageId)){snprintf(banner,sizeof banner,"FIRST CONTACT: %s",chaos::play::factionShort(c.faction));}{bool opening=forceOpening;forceOpening=false;if(storyPlayer.enabled){if(opening||!storyPlayer.openingSeen())storyPlayer.play(8);else if(!storyPlayer.play(0))storyPlayer.play(1);}}
 }
 // 出撃（ブラウザの start と同じ順）: 公開中の章なら 章の扉（最初の作戦）→ 航行 → 戦闘。公開範囲の外は物語なしの戦闘。
@@ -401,31 +416,77 @@ void handleCommand(char*line){
   else if(!strcmp(arg[1],"on")||!strcmp(arg[1],"off")){tilt.on=!strcmp(arg[1],"on");tilt.save();Serial.println("OK");}
   else if(!strcmp(arg[1],"reset")){tilt=device::Tilt{};tilt.save();Serial.println("OK");}
   else Serial.printf("OK tilt on=%d sens=%u/%u offset=%.3f\n",tilt.on?1:0,tilt.sens+1,device::Tilt::kLevels,double(tilt.offset));}
- else if(is("sdinfo")){if(sdBusy())return;Serial.printf("{\"mounted\":%d,\"manifest\":%d,\"records\":%u,\"status\":\"%s\",\"total\":%llu,\"used\":%llu}\n",storage.mounted?1:0,storage.manifestReady?1:0,unsigned(storage.count()),storage.status,storage.mounted?(unsigned long long)SD.totalBytes():0ull,storage.mounted?(unsigned long long)SD.usedBytes():0ull);}
- else if(is("sdls")){if(sdBusy())return;if(!storage.mounted){Serial.println("ERR no sd");return;}bool rec=false;const char*dir="/ChaosHead";for(int i=1;i<n;i++){if(!strcmp(arg[i],"-r"))rec=true;else dir=arg[i];}device::CardLease lease;device::sdremote::list(dir,rec);}
- else if(is("sdput")&&n>=4){if(sdBusy())return;if(!storage.mounted){Serial.println("ERR no sd");return;}device::sdremote::put(arg[1],uint32_t(strtoul(arg[2],nullptr,0)),uint32_t(strtoul(arg[3],nullptr,16)));}
- else if(is("sdget")&&n>=2){if(sdBusy())return;if(!storage.mounted){Serial.println("ERR no sd");return;}device::sdremote::get(arg[1]);}
- else if(is("sdsha")&&n>=2){if(sdBusy())return;if(!storage.mounted){Serial.println("ERR no sd");return;}device::sdremote::sha(arg[1]);}
- else if(is("sdrm")&&n>=2){if(sdBusy())return;if(!storage.mounted){Serial.println("ERR no sd");return;}device::sdremote::remove(arg[1]);}
+ else if(is("sdinfo")){if(sdBusy())return;Serial.printf("{\"mounted\":%d,\"manifest\":%d,\"records\":%u,\"status\":\"%s\",\"total\":%llu,\"used\":%llu}\n",storage.mounted?1:0,storage.manifestReady?1:0,unsigned(storage.count()),storage.status,storage.mounted&&!device::httpMode()?(unsigned long long)SD.totalBytes():0ull,storage.mounted&&!device::httpMode()?(unsigned long long)SD.usedBytes():0ull);}
+ else if(is("sdls")){if(sdBusy())return;if(!storage.mounted||device::httpMode()){Serial.println("ERR no sd");return;}bool rec=false;const char*dir="/ChaosHead";for(int i=1;i<n;i++){if(!strcmp(arg[i],"-r"))rec=true;else dir=arg[i];}device::CardLease lease;device::sdremote::list(dir,rec);}
+ else if(is("sdput")&&n>=4){if(sdBusy())return;if(!storage.mounted||device::httpMode()){Serial.println("ERR no sd");return;}device::sdremote::put(arg[1],uint32_t(strtoul(arg[2],nullptr,0)),uint32_t(strtoul(arg[3],nullptr,16)));}
+ else if(is("sdget")&&n>=2){if(sdBusy())return;if(!storage.mounted||device::httpMode()){Serial.println("ERR no sd");return;}device::sdremote::get(arg[1]);}
+ else if(is("sdsha")&&n>=2){if(sdBusy())return;if(!storage.mounted||device::httpMode()){Serial.println("ERR no sd");return;}device::sdremote::sha(arg[1]);}
+ else if(is("sdrm")&&n>=2){if(sdBusy())return;if(!storage.mounted||device::httpMode()){Serial.println("ERR no sd");return;}device::sdremote::remove(arg[1]);}
+ else if(is("asseturl")&&n>=2){char h[64],pf[64];uint16_t pt;if(!strcmp(arg[1],"clear")){Preferences pr;if(pr.begin("chaoshead",false)){pr.remove("asset_url");pr.end();}Serial.println("OK cleared");}else if(chaos::parseBaseUrl(arg[1],h,sizeof h,pt,pf,sizeof pf)){Preferences pr;bool ok=pr.begin("chaoshead",false);if(ok){pr.putString("asset_url",arg[1]);pr.end();}Serial.println(ok?"OK saved (dev override)":"ERR nvs");}else Serial.println("ERR url");}
+ else if(is("assetsrc")){Serial.printf("{\"mode\":\"%s\",\"status\":\"%s\",\"files\":%lu,\"bytes\":%lu,\"failures\":%lu,\"skipped\":%lu,\"retries\":%lu}\n",device::httpMode()?"http":storage.mounted?"sd":"none",storage.status,(unsigned long)device::net().assets.reads,(unsigned long)device::net().assets.bytes,(unsigned long)device::net().assets.failures,(unsigned long)device::net().assets.skipped,(unsigned long)device::net().assets.retries);}
  else if(is("sdinit")){if(sdBusy())return;storage.begin();prepareHangar();Serial.printf("OK %s\n",storage.status);}
  else Serial.println("ERR unknown (help)");
 }
 void pollConsole(){static char line[200];static size_t len=0;while(Serial.available()){int c=Serial.read();if(c=='\r')continue;if(c=='\n'){line[len]=0;if(len){char copy[200];memcpy(copy,line,len+1);len=0;handleCommand(copy);}}else if(len<sizeof line-1)line[len++]=char(c);else len=0;}}
 }
+#ifdef CHAOS_STOPWATCH
+// StopWatch のボタン（黄 A・青 B。電源キーの 1 クリックはランチャーへ戻る）。タッチと併用。割り当ては docs/STOPWATCH.md
+size_t padSlot=0;
+void padInput(){
+ const bool a=M5.BtnA.wasClicked(),b=M5.BtnB.wasClicked(),aH=M5.BtnA.wasHold(),bH=M5.BtnB.wasHold();
+ if(!(a||b||aH||bH))return;
+ if(storyPlayer.active()){if(a)touch(20,230);else if(b)touch(200,230);else if(aH)touch(120,230);return;}   // A=次へ B=スキップ A長押し=オート
+ if(chapterCard.active){touch(160,120);return;}
+ if(screen==Screen::Title){if(titleScreen.menu.confirming){touch(a?70:200,190);return;}if(a)touch(160,128);else if(b)touch(160,164);else if(aH)touch(160,200);return;}   // A/B/A長押し=上から 1・2・3 番目の項目。確認は A=はい B=いいえ
+ if(screen==Screen::Travel){if(a)touch(280,195);else if(b)touch(220,195);return;}   // A=スキップ B=中止
+ if(screen==Screen::Battle){
+  if(battle.done){touch(160,136);return;}
+  if(a){deckPage=padSlot/4;if(!battle.deploy(padSlot))message(deployReason());else banner[0]=0;}   // A=選んだ枠を出撃
+  else if(b){padSlot=(padSlot+1)%kDeckSize;deckPage=padSlot/4;char t[24];snprintf(t,sizeof t,"SLOT %u",unsigned(padSlot+1));message(t);}   // B=次の枠
+  else if(aH)touch(190,178);   // A長押し=基地の特技
+  else if(bH)touch(120,178);   // B長押し=オート
+  return;
+ }
+ if(screen==Screen::Hangar){if(a)touch(160,55);else if(b)touch(280,55);else if(bH)touch(20,55);
+#ifdef CHAOS_LAUNCHER
+  else if(aH)touch(10,10);   // A長押し=ランチャーへ
+#endif
+  return;}   // A=出撃 B=次の作戦 B長押し=前の作戦
+ if(b||bH){if(screen==Screen::Diagnostics)touch(160,215);else if(screen==Screen::Redesign)touch(280,205);else touch(30,40);}   // B=戻る
+ else if(a&&screen==Screen::Equipment)touch(160,80);   // 装備: A=武器を切り替え
+}
+#endif
 void runtimeSetup(){
 #ifdef CHAOS_LAUNCHER
  launcher::begin("chaoshead",kFirmwareVersion);  // 1 回きりの起動: 以後のリセットはランチャーへ戻る（自分の OTA は持たない）
 #endif
- auto cfg=M5.config();M5.begin(cfg);Serial.setRxBufferSize(8192);Serial.begin(115200);M5.Display.setRotation(0);if(M5.Display.width()!=320||M5.Display.height()!=240)M5.Display.setRotation(1);canvas.setColorDepth(16);canvas.setPsram(false);/* 実測（12/06）: PSRAM のフレームバッファは描画が 144ms（60 体）。内部 RAM に置き、足りなければ PSRAM へ戻す */canvas.setSwapBytes(true)/* SD の RGB565 はリトルエンディアン＝そのままの値。false だと表示器の順として扱われ色が崩れた（実機で確認） */;
+ auto cfg=M5.config();M5.begin(cfg);Serial.setRxBufferSize(8192);Serial.begin(115200);
+#ifdef CHAOS_STOPWATCH
+ // StopWatch: 丸い 466x466 の AMOLED。320x240 を等倍で中央へ置く（四隅も円に収まる: 対角 400 < 直径 466）。回転は触らない
+ M5.Display.setRotation(0);M5.Display.fillScreen(0);originX=(M5.Display.width()-320)/2;originY=(M5.Display.height()-240)/2;presenter.setOrigin(originX,originY);
+#else
+ M5.Display.setRotation(0);if(M5.Display.width()!=320||M5.Display.height()!=240)M5.Display.setRotation(1);
+#endif
+ canvas.setColorDepth(16);canvas.setPsram(false);/* 実測（12/06）: PSRAM のフレームバッファは描画が 144ms（60 体）。内部 RAM に置き、足りなければ PSRAM へ戻す */canvas.setSwapBytes(true)/* SD の RGB565 はリトルエンディアン＝そのままの値。false だと表示器の順として扱われ色が崩れた（実機で確認） */;
  if(!canvas.createSprite(320,240)){canvas.setPsram(true);}
  if(!canvas.getBuffer()&&!canvas.createSprite(320,240)){M5.Display.fillScreen(0);M5.Display.setCursor(5,30);M5.Display.print("Framebuffer allocation failed");return;}
- presenter.setMode(device::PresentMode::DbufDiff); // 既定: 差分＋二重バッファ DMA（実測で最速。present full で従来の全画面に戻せる）
+ 
+#ifdef CHAOS_STOPWATCH
+ presenter.setMode(device::PresentMode::Full); // 画面は PSRAM の枠＋自動の転送（DMA の二重化・差分は効かない）。canvas を 1 回で送る
+#else
+ presenter.setMode(device::PresentMode::DbufDiff);
+#endif
+  // 既定: 差分＋二重バッファ DMA（実測で最速。present full で従来の全画面に戻せる）
+ if(device::readLauncherEnv().net){canvas.fillScreen(ui::kBg);canvas.setTextDatum(middle_center);canvas.setTextColor(ui::kSand);canvas.drawString("CONNECTING ASSETS...",160,120);presenter.pushNow();}
  storyPlayer.begin();tilt.load();audio.muted=device::loadMute();save=saveStore.load();selectedStage=save.unlocked;voyage.begin(save.unlocked,save.fortress);storage.begin();prepareHangar();openTitle();if(saveStore.migrated)message("LEGACY SAVE PRESERVED");else if(saveStore.recovered)message("SAVE BACKUP RECOVERED");ready=true;lastFrame=millis();lastFrameUs=micros();Serial.printf("framebuffer %s\n",esp_ptr_external_ram(canvas.getBuffer())?"PSRAM":"internal");Serial.printf("ChaosHead %s Arduino %s / PSRAM %u / %s\n",kFirmwareVersion,ESP_ARDUINO_VERSION_STR,unsigned(ESP.getPsramSize()),storage.status);
 }
 void runtimeLoop(){
  if(!ready){delay(100);return;}
- pollConsole();M5.update();auto detail=M5.Touch.getDetail();if(detail.wasPressed())touch(detail.x,detail.y);
- if(!storyPlayer.active()&&screen==Screen::Battle&&!battle.done&&detail.isDragging()&&detail.base_y>=25&&detail.base_y<160&&detail.base_x>=40&&detail.base_x<280){camera=clampf(camera-float(detail.deltaX()),0,880);manualCameraUntil=millis()+2500;}
+ pollConsole();M5.update();auto detail=M5.Touch.getDetail();{int tx=detail.x-originX,ty=detail.y-originY;if(detail.wasPressed()&&tx>=0&&tx<320&&ty>=0&&ty<240)touch(tx,ty);}
+#ifdef CHAOS_STOPWATCH
+ padInput();
+#endif
+ if(!storyPlayer.active()&&screen==Screen::Battle&&!battle.done&&detail.isDragging()&&detail.base_y-originY>=25&&detail.base_y-originY<160&&detail.base_x-originX>=40&&detail.base_x-originX<280){camera=clampf(camera-float(detail.deltaX()),0,880);manualCameraUntil=millis()+2500;}
 #ifdef CHAOS_LAUNCHER
  static bool confirmed=false;if(!confirmed&&millis()>30000){confirmed=true;launcher::confirm();}  // 30 秒動いた＝正常に起動できたとランチャーへ知らせる
 #endif
