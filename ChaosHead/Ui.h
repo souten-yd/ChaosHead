@@ -3,6 +3,8 @@
 // 方針: 原色を使わない。地は青みの黒、文字は骨色、強調は砂色、警告は琥珀、体力はくすんだ緑と錆色。
 // 2 インチ IPS で読めるよう、文字と地の明度差は大きく保つ（骨色/地 で約 12:1、灰緑/地 で約 6:1）。
 #include <M5Unified.h>
+#include <string.h>
+#include "GlyphPatch.h"
 namespace ui {
 constexpr uint16_t rgb(uint8_t r,uint8_t g,uint8_t b){return uint16_t(((r>>3)<<11)|((g>>2)<<5)|(b>>3));}
 constexpr uint16_t kBg=rgb(11,16,20),kPanel=rgb(21,28,34),kPanelHi=rgb(34,45,52),kLine=rgb(62,78,84),kOff=rgb(42,50,55);
@@ -33,5 +35,31 @@ inline void loadingPlate(M5Canvas&c,bool http=false){Kit k{c};c.fillScreen(kBg);
 }
 namespace device {
 // 日本語の文字（物語の会話と同じ 12px のゴシック）。描いたら既定の字形へ戻す（他の画面の英字の幅を変えない）。
-inline void jpText(M5Canvas&c,int x,int y,const char*s,uint16_t color,textdatum_t datum=middle_center,float size=1){c.setFont(&lgfx::fonts::lgfxJapanGothic_12);c.setTextSize(size);c.setTextDatum(datum);c.setTextColor(color);c.drawString(s,x,y);c.setFont(nullptr);c.setTextSize(1);}
+// M5GFX のゴシックに字形が無い漢字（燼・剥・廠・梟・筐・錨。GlyphPatch.h）は、その字だけ 12x12 の字形を 1 画素ずつ描いて補う。
+// 補う字が混じらない文字列は従来どおり drawString 1 回（FPS を変えない）。
+inline size_t jpCharBytes(const char*s){const uint8_t b=uint8_t(*s);return b<0x80?1:b<0xe0?2:b<0xf0?3:4;}
+inline bool jpNeedsPatch(const char*s){for(size_t o=0;s[o];){const size_t n=jpCharBytes(s+o);if(glyphPatch12(s+o,n))return true;o+=n;}return false;}
+// 補う字を (x,y) の左上から size 倍で描く。幅は kGlyphPatch12Size*size
+inline int jpPatchDraw(M5Canvas&c,const GlyphPatch12&g,int x,int y,uint16_t color,float size=1){
+ for(int r=0;r<kGlyphPatch12Size;r++){uint16_t bits=g.rows[r];if(!bits)continue;const int y0=y+int(r*size),h=y+int((r+1)*size)-y0;
+  for(int col=0;col<kGlyphPatch12Size;col++)if(bits&(1u<<(kGlyphPatch12Size-1-col))){const int x0=x+int(col*size);c.fillRect(x0,y0,x+int((col+1)*size)-x0,h,color);}}
+ return int(kGlyphPatch12Size*size);}
+// 12px のゴシック（setFont・setTextSize 済み）での 1 文字の幅
+inline int jpGlyphWidth(M5Canvas&c,const char*p,size_t bytes,float size){if(glyphPatch12(p,bytes))return int(kGlyphPatch12Size*size);char g[5]{};if(bytes>4)return 0;memcpy(g,p,bytes);return int(c.textWidth(g));}
+inline int jpWidth(M5Canvas&c,const char*s,float size=1){c.setFont(&lgfx::fonts::lgfxJapanGothic_12);c.setTextSize(size);int w=0;
+ if(!jpNeedsPatch(s))w=int(c.textWidth(s));else for(size_t o=0;s[o];){const size_t n=jpCharBytes(s+o);w+=jpGlyphWidth(c,s+o,n,size);o+=n;}
+ c.setFont(nullptr);c.setTextSize(1);return w;}
+inline void jpText(M5Canvas&c,int x,int y,const char*s,uint16_t color,textdatum_t datum=middle_center,float size=1){
+ c.setFont(&lgfx::fonts::lgfxJapanGothic_12);c.setTextSize(size);c.setTextColor(color);
+ if(!jpNeedsPatch(s)){c.setTextDatum(datum);c.drawString(s,x,y);}
+ else{ // 1 文字ずつ。位置は lgfx の datum（下位 2 bit が左・中・右、残りが上・中・下）と同じに決める
+  int w=0;for(size_t o=0;s[o];){const size_t n=jpCharBytes(s+o);w+=jpGlyphWidth(c,s+o,n,size);o+=n;}
+  const int h=int(datum)&3,v=int(datum)&~3,fh=int(c.fontHeight());
+  int px=h==0?x:h==1?x-w/2:x-w,py=v==0?y:v==4?y-fh/2:y-fh;
+  c.setTextDatum(top_left);
+  for(size_t o=0;s[o];){const size_t n=jpCharBytes(s+o);
+   if(const GlyphPatch12*g=glyphPatch12(s+o,n))px+=jpPatchDraw(c,*g,px,py,color,size);
+   else{char b[5]{};if(n<=4){memcpy(b,s+o,n);c.drawString(b,px,py);px+=int(c.textWidth(b));}}
+   o+=n;}}
+ c.setFont(nullptr);c.setTextSize(1);}
 }

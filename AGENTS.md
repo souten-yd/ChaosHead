@@ -10,6 +10,7 @@
 - **リリースは順次**: 機種ごとに仕上がった所から出す。片方を待たない。出すときは、もう片方の機種のビルドと試験が通ることを確かめる。
 - ランチャー（souten-yd/M5BootLoader）で動かす。アプリの作り方と決まり（shim・素材の 3 つの道・入れ方）は M5BootLoader の `docs/app-guide.md`。素材の取り寄せ先は、ランチャーが渡す環境（cdenv）で自動に決まる（利用者は設定しない）。
 - StopWatch 版の詳細は `docs/STOPWATCH.md`。
+- 機種の作り分け（共通の素材の目録・機種の口・画面の中身と見た目）は `docs/DEVICE_ARCHITECTURE.md`。`RuntimeApp.cpp` に `#ifdef CHAOS_STOPWATCH` を増やさない。
 
 ## 画面のデザイン
 - 画面のデザインは Fable の担い手が作り、Claude（Opus）が司令塔として実機で確かめてから取り込む。FPS を落とさない（変更の前後で測る）。
