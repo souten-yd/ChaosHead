@@ -794,19 +794,19 @@ function rangeMud(unit,mode,t,p,c,battle=false) {
   if(mode===4&&p>.36)for(let i=0;i<4;i++)wildlifePulse(unit,49+(p-.36)*161-i*16,52,8+c*23,2.8);
 }
 
-function rangeKite(unit,mode,t,p,c) {
+function rangeKite(unit,mode,t,p,c,battle=false) {
   const flap=Math.sin(t*(mode===1?5.6:2.5));
-  ctx.translate(mode===1?Math.sin(t*2)*53:mode===3?c*52:0,flap*13+(mode===3?c*21:0));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*53):mode===3?c*52:0,flap*13+(mode===3?c*21:0));
   wildlifeOval(unit,5,0,31,14,-flap*.13);
   for(const side of [-1,1]){
-    const fold=mode===3&&side<0?c:0;
+    const fold=(mode===3||battle&&mode===2)&&side<0?c:0;
     const elbow=[-21+fold*18,side*(29+flap*9)];
     const tip=[-55+fold*43,side*(56+flap*8-fold*26)];
     plate([[4,0],elbow,tip,[-34,side*13]],unit.colors[1],unit.colors[0]);
     wildlifeStroke(unit,[4,0],elbow,tip,2.3);
     if(mode===4&&p>.38)wildlifePulse(unit,54+(p-.38)*163,side*21,13+c*22,3);
   }
-  if(mode===2&&p>.36)wildlifePulse(unit,43+p*148,9,10,2);
+  if(mode===2&&p>.36&&!battle)wildlifePulse(unit,43+p*148,9,10,2);
   if(mode===3)wildlifePulse(unit,58+c*21,30,11+c*19,2.6);
 }
 
@@ -869,9 +869,9 @@ function rangeTidecup(unit,mode,t,p,c,battle=false) {
   if(mode===4&&p>.35)for(const y of [-16,12,33])wildlifePulse(unit,58+(p-.35)*158,y,11+c*17,2.6);
 }
 
-function rangePolyp(unit,mode,t,p,c) {
+function rangePolyp(unit,mode,t,p,c,battle=false) {
   const lift=Math.sin(t*(mode===1?3.8:1.7));
-  ctx.translate(mode===1?Math.sin(t*2)*48:mode===3?-c*55:0,-26+lift*12-c*13);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*48):mode===3?-c*55:0,-26+lift*12-c*13);
   for(let i=0;i<4;i++){
     const x=(i-1.5)*20;
     const drift=Math.sin(t*4+i);
@@ -880,7 +880,9 @@ function rangePolyp(unit,mode,t,p,c) {
   }
   wildlifeOval(unit,0,-9,43+c*10,22+lift*4-c*6,.17*lift);
   wildlifeOval(unit,37,-3,13,10,-.21);
-  if(mode===2&&p>.37)for(const y of [-10,2,11])wildlifeOval(unit,49+p*(y+124),y,5,4,.3);
+  if(mode===2&&p>.37)for(const y of [-10,2,11]){
+    wildlifeOval(unit,battle?43+p*17:49+p*(y+124),y,5,4,.3);
+  }
   if(mode===3)wildlifePulse(unit,30+c*19,39,9+c*14,2);
 }
 
@@ -903,11 +905,11 @@ function rangeMantis(unit,mode,t,p,c,battle=false) {
   if(mode===3)wildlifePulse(unit,54,29,9+c*16,2);
 }
 
-function rangeRay(unit,mode,t,p,c) {
+function rangeRay(unit,mode,t,p,c,battle=false) {
   const ripple=t*(mode===1?6:2.3);
-  ctx.translate(mode===1?Math.sin(t*2)*53:mode===3?-c*42:0,Math.sin(ripple)*5);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*53):mode===3?-c*42:0,Math.sin(ripple)*5);
   for(const side of [-1,1]){
-    const crest=side*(34+Math.sin(ripple+side)*9+(mode===3?side*c*14:0));
+    const crest=side*(34+Math.sin(ripple+side)*9+(mode===3||battle&&mode===2?side*c*14:0));
     const tip=[-37+Math.cos(ripple+side)*13,crest];
     plate([[37,0],[14,crest*.64],tip,[-51,side*7]],unit.colors[1],unit.colors[0]);
     wildlifeStroke(unit,[16,side*5],[0,crest*.63],tip,2.8);
@@ -915,7 +917,7 @@ function rangeRay(unit,mode,t,p,c) {
   }
   wildlifeOval(unit,-3,-1,41,13,.06);
   wildlifeStroke(unit,[-38,0],[-59,Math.sin(ripple)*12],[-78,Math.sin(ripple-.5)*18],4);
-  if(mode===2&&p>.38)wildlifePulse(unit,40+p*137,4,11,2.6);
+  if(mode===2&&p>.38&&!battle)wildlifePulse(unit,40+p*137,4,11,2.6);
   if(mode===3)wildlifePulse(unit,25+c*29,24,11+c*18,2.8);
 }
 
@@ -940,19 +942,23 @@ const campaignRigs=new Map([
   ['wildlife-06',['wildlife-shingle',rangeShingle]],
   ['wildlife-07',['wildlife-reed',rangeReed]],
   ['wildlife-10',['wildlife-salt-hare',rangeSaltHare]],
-].map(([key,[id,draw]])=>[key,{unit:wildlifeById.get(id),draw}]));
+  ['wildlife-15',['wildlife-thermal-kite',rangeKite,12]],
+  ['wildlife-16',['wildlife-bladder-ray',rangeRay,13]],
+  ['wildlife-40',['wildlife-sail-polyp',rangePolyp,18]],
+].map(([key,[id,draw,altitude=0]])=>[key,{unit:wildlifeById.get(id),draw,altitude}]));
 
-return function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time) {
+return function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX=x) {
   const rig=campaignRigs.get(unit.key);
   if(!rig?.unit)return false;
   const state=fighter.state;
   const mode=state===1?1:state===2?2:0;
   const pose=mode===2?Math.sin(phase*Math.PI)**2:0;
   const size=.36*scale;
+  const y=ground-20*scale-rig.altitude*(state===4?1-phase:1);
   ctx=context;
   ctx.save();
   try {
-    ctx.translate(x,ground-20*scale+(state===4?phase*14:0));
+    ctx.translate(x,y+(state===4?phase*14:0));
     ctx.scale(fighter.side?-size:size,size);
     if(state===3)ctx.rotate(-Math.sin(phase*Math.PI)*.2);
     if(state===4){
@@ -964,6 +970,17 @@ return function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time) {
   } finally {
     ctx.restore();
     ctx=null;
+  }
+  if(mode===2&&fighter.attack===0&&rig.altitude&&phase>.36&&phase<.7){
+    const reach=Math.min(Math.abs(targetX-x),220);
+    const direction=fighter.side?-1:1;
+    const wave=(phase-.36)/.34;
+    for(let i=0;i<3;i++){
+      const progress=wave-i*.14;
+      if(progress<=0)continue;
+      const center=x+reach*progress*direction;
+      R.ring(context,center,y+(ground-23-y)*progress,2+i*2,rig.unit.colors[2],1.5);
+    }
   }
   return true;
 };
@@ -1248,7 +1265,7 @@ function draw(time,blend){const c=$('arena'),g=c.getContext('2d'),W=view.w,live=
  if(metrics[11]){const q=(fx/900)%1,cx=118-camera,cy=GROUND-34;g.strokeStyle='#80e1ee';g.lineWidth=2;g.globalAlpha=.85;g.beginPath();g.ellipse(cx,cy,34,52,0,-Math.PI/2,Math.PI/2);g.stroke();g.lineWidth=1;g.globalAlpha=.35;for(let i=1;i<4;i++){g.beginPath();g.ellipse(cx,cy,34-i*8,52,0,-Math.PI/2,Math.PI/2);g.stroke()}g.globalAlpha=1-q;g.beginPath();g.ellipse(cx,cy,34+q*8,52+q*8,0,-Math.PI/2,Math.PI/2);g.stroke();g.globalAlpha=1}
  const tech=metrics[25]?['prism','orbit','verdant'][metrics[24]]:'native';
  for(let pass=0;pass<2;pass++)for(const u of fighters){if(!u.used||(u.state===4)!==(pass===0))continue;const x=u.px+(u.x-u.px)*(live?blend:1)-camera;if(x<-90||x>W+90)continue;if(u.index===500){drawCharon(g,u,x);continue;}const unit=DATA.units[u.index],clip=unit.rig.clips[u.state]||DEFEAT_CLIP,ms=u.animMs+(live?blend*TICK:0),phase=Math.min(.9999,(clip.loop?(ms*clip.fps/1000)%clip.count:Math.min(clip.count-.001,ms*clip.fps/1000))/clip.count),type=ATTACKS[u.attack]||unit.primary,scale=u.boss?1.25:1;
-  R.setTechnology(u.side?'native':tech);R.setEquipment(u.weaponLevel,Math.max(u.armor,!u.side&&metrics[25]?1:0),u.frame);if(!drawFactionRig(g,unit,u,x,GROUND,phase,scale,fx)&&!drawArcIndex(g,unit,u,x,phase,scale,fx))R.drawCore(g,unit,x+(u.side?24:-24)*scale,GROUND-44*scale,scale,phase*DATA.attacks[type].duration,STATE[u.state]||'idle',type,u.weaponLevel,Math.abs(u.target-(x+camera))/scale,phase);
+  R.setTechnology(u.side?'native':tech);R.setEquipment(u.weaponLevel,Math.max(u.armor,!u.side&&metrics[25]?1:0),u.frame);if(!drawFactionRig(g,unit,u,x,GROUND,phase,scale,fx,u.target-camera)&&!drawArcIndex(g,unit,u,x,phase,scale,fx))R.drawCore(g,unit,x+(u.side?24:-24)*scale,GROUND-44*scale,scale,phase*DATA.attacks[type].duration,STATE[u.state]||'idle',type,u.weaponLevel,Math.abs(u.target-(x+camera))/scale,phase);
   if(u.state!==4){const top=GROUND-50*scale-R.jointAltitude(unit);if(u.boss){R.rect(g,x-24,top-8,48,4,'#1a0f12');R.rect(g,x-23,top-7,46*u.hp/u.maxHp,2,'#ffe3a0');g.fillStyle='#ef6f5e';g.font='7px monospace';g.fillText('BOSS',x-9,top-10)}else if(u.hp<u.maxHp){R.rect(g,x-8,top,16,2,'#10161c');R.rect(g,x-8,top,16*u.hp/u.maxHp,2,u.side?'#ef6f5e':'#6fe3ee')}
    if(u.flash>40){g.globalAlpha=.8;R.star(g,x+(u.side?4:-4),GROUND-20,4,'#fff');g.globalAlpha=1}}}
  const v=data(),address=core.projectileAddress();for(let i=0;i<24;i++){const q=address+i*24,s=shots[i];if(!v.getUint32(q,true)){s.total=0;continue}const remaining=v.getUint32(q+12,true),targetX=v.getFloat32(q+8,true);if(!s.total||remaining>s.total){s.total=remaining;s.x0=v.getFloat32(q+4,true)}

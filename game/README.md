@@ -28,3 +28,7 @@ attack poses use claw reach, a horn thrust, a shell roll and a leaping kick.
 All stage 2 enemy types now use these rigs, including the tidecup leech
 (`wildlife-03`), flintback (`wildlife-04`) and reed flying fish
 (`wildlife-07`).
+
+The heat kite (`wildlife-15`), sulfur ray (`wildlife-16`) and volcanic
+sail polyp (`wildlife-40`) use airborne poses in later battles. The kite
+and ray's pressure waves follow the battle engine's selected target.

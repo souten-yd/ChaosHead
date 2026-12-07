@@ -85,19 +85,19 @@ function rangeMud(unit,mode,t,p,c,battle=false) {
   if(mode===4&&p>.36)for(let i=0;i<4;i++)wildlifePulse(unit,49+(p-.36)*161-i*16,52,8+c*23,2.8);
 }
 
-function rangeKite(unit,mode,t,p,c) {
+function rangeKite(unit,mode,t,p,c,battle=false) {
   const flap=Math.sin(t*(mode===1?5.6:2.5));
-  ctx.translate(mode===1?Math.sin(t*2)*53:mode===3?c*52:0,flap*13+(mode===3?c*21:0));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*53):mode===3?c*52:0,flap*13+(mode===3?c*21:0));
   wildlifeOval(unit,5,0,31,14,-flap*.13);
   for(const side of [-1,1]){
-    const fold=mode===3&&side<0?c:0;
+    const fold=(mode===3||battle&&mode===2)&&side<0?c:0;
     const elbow=[-21+fold*18,side*(29+flap*9)];
     const tip=[-55+fold*43,side*(56+flap*8-fold*26)];
     plate([[4,0],elbow,tip,[-34,side*13]],unit.colors[1],unit.colors[0]);
     wildlifeStroke(unit,[4,0],elbow,tip,2.3);
     if(mode===4&&p>.38)wildlifePulse(unit,54+(p-.38)*163,side*21,13+c*22,3);
   }
-  if(mode===2&&p>.36)wildlifePulse(unit,43+p*148,9,10,2);
+  if(mode===2&&p>.36&&!battle)wildlifePulse(unit,43+p*148,9,10,2);
   if(mode===3)wildlifePulse(unit,58+c*21,30,11+c*19,2.6);
 }
 
@@ -160,9 +160,9 @@ function rangeTidecup(unit,mode,t,p,c,battle=false) {
   if(mode===4&&p>.35)for(const y of [-16,12,33])wildlifePulse(unit,58+(p-.35)*158,y,11+c*17,2.6);
 }
 
-function rangePolyp(unit,mode,t,p,c) {
+function rangePolyp(unit,mode,t,p,c,battle=false) {
   const lift=Math.sin(t*(mode===1?3.8:1.7));
-  ctx.translate(mode===1?Math.sin(t*2)*48:mode===3?-c*55:0,-26+lift*12-c*13);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*48):mode===3?-c*55:0,-26+lift*12-c*13);
   for(let i=0;i<4;i++){
     const x=(i-1.5)*20;
     const drift=Math.sin(t*4+i);
@@ -171,7 +171,9 @@ function rangePolyp(unit,mode,t,p,c) {
   }
   wildlifeOval(unit,0,-9,43+c*10,22+lift*4-c*6,.17*lift);
   wildlifeOval(unit,37,-3,13,10,-.21);
-  if(mode===2&&p>.37)for(const y of [-10,2,11])wildlifeOval(unit,49+p*(y+124),y,5,4,.3);
+  if(mode===2&&p>.37)for(const y of [-10,2,11]){
+    wildlifeOval(unit,battle?43+p*17:49+p*(y+124),y,5,4,.3);
+  }
   if(mode===3)wildlifePulse(unit,30+c*19,39,9+c*14,2);
 }
 
@@ -194,11 +196,11 @@ function rangeMantis(unit,mode,t,p,c,battle=false) {
   if(mode===3)wildlifePulse(unit,54,29,9+c*16,2);
 }
 
-function rangeRay(unit,mode,t,p,c) {
+function rangeRay(unit,mode,t,p,c,battle=false) {
   const ripple=t*(mode===1?6:2.3);
-  ctx.translate(mode===1?Math.sin(t*2)*53:mode===3?-c*42:0,Math.sin(ripple)*5);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*53):mode===3?-c*42:0,Math.sin(ripple)*5);
   for(const side of [-1,1]){
-    const crest=side*(34+Math.sin(ripple+side)*9+(mode===3?side*c*14:0));
+    const crest=side*(34+Math.sin(ripple+side)*9+(mode===3||battle&&mode===2?side*c*14:0));
     const tip=[-37+Math.cos(ripple+side)*13,crest];
     plate([[37,0],[14,crest*.64],tip,[-51,side*7]],unit.colors[1],unit.colors[0]);
     wildlifeStroke(unit,[16,side*5],[0,crest*.63],tip,2.8);
@@ -206,7 +208,7 @@ function rangeRay(unit,mode,t,p,c) {
   }
   wildlifeOval(unit,-3,-1,41,13,.06);
   wildlifeStroke(unit,[-38,0],[-59,Math.sin(ripple)*12],[-78,Math.sin(ripple-.5)*18],4);
-  if(mode===2&&p>.38)wildlifePulse(unit,40+p*137,4,11,2.6);
+  if(mode===2&&p>.38&&!battle)wildlifePulse(unit,40+p*137,4,11,2.6);
   if(mode===3)wildlifePulse(unit,25+c*29,24,11+c*18,2.8);
 }
 

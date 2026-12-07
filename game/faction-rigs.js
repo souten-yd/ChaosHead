@@ -9,19 +9,23 @@ const campaignRigs=new Map([
   ['wildlife-06',['wildlife-shingle',rangeShingle]],
   ['wildlife-07',['wildlife-reed',rangeReed]],
   ['wildlife-10',['wildlife-salt-hare',rangeSaltHare]],
-].map(([key,[id,draw]])=>[key,{unit:wildlifeById.get(id),draw}]));
+  ['wildlife-15',['wildlife-thermal-kite',rangeKite,12]],
+  ['wildlife-16',['wildlife-bladder-ray',rangeRay,13]],
+  ['wildlife-40',['wildlife-sail-polyp',rangePolyp,18]],
+].map(([key,[id,draw,altitude=0]])=>[key,{unit:wildlifeById.get(id),draw,altitude}]));
 
-return function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time) {
+return function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX=x) {
   const rig=campaignRigs.get(unit.key);
   if(!rig?.unit)return false;
   const state=fighter.state;
   const mode=state===1?1:state===2?2:0;
   const pose=mode===2?Math.sin(phase*Math.PI)**2:0;
   const size=.36*scale;
+  const y=ground-20*scale-rig.altitude*(state===4?1-phase:1);
   ctx=context;
   ctx.save();
   try {
-    ctx.translate(x,ground-20*scale+(state===4?phase*14:0));
+    ctx.translate(x,y+(state===4?phase*14:0));
     ctx.scale(fighter.side?-size:size,size);
     if(state===3)ctx.rotate(-Math.sin(phase*Math.PI)*.2);
     if(state===4){
@@ -33,6 +37,17 @@ return function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time) {
   } finally {
     ctx.restore();
     ctx=null;
+  }
+  if(mode===2&&fighter.attack===0&&rig.altitude&&phase>.36&&phase<.7){
+    const reach=Math.min(Math.abs(targetX-x),220);
+    const direction=fighter.side?-1:1;
+    const wave=(phase-.36)/.34;
+    for(let i=0;i<3;i++){
+      const progress=wave-i*.14;
+      if(progress<=0)continue;
+      const center=x+reach*progress*direction;
+      R.ring(context,center,y+(ground-23-y)*progress,2+i*2,rig.unit.colors[2],1.5);
+    }
   }
   return true;
 };

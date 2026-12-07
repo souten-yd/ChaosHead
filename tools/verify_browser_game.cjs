@@ -21,11 +21,11 @@ const stageEnemies=JSON.parse(fs.readFileSync(root+'/runtime/stages.json','utf8'
 const wildlifeRigs=await page.evaluate(stageEnemies=>{
  const canvas=document.createElement('canvas');
  const ctx=canvas.getContext('2d');
- const keys=stageEnemies;
+ const keys=[...stageEnemies,'wildlife-15','wildlife-16','wildlife-40'];
  const rigs=keys.map(key=>[key,[0,1,2,3,4].map(state=>{
   ctx.clearRect(0,0,canvas.width,canvas.height);
-  const rendered=drawFactionRig(ctx,{key},{state,side:1},120,150,.55,1,450);
-  const pixels=ctx.getImageData(85,102,70,55).data;
+  const rendered=drawFactionRig(ctx,{key},{state,side:1,attack:0},120,150,.55,1,450,55);
+  const pixels=ctx.getImageData(48,75,116,83).data;
   let checksum=0;
   for(let i=0;i<pixels.length;i++)checksum=(checksum*31+pixels[i])>>>0;
   return {rendered,checksum,restored:ctx.getTransform().isIdentity&&ctx.globalAlpha===1};
