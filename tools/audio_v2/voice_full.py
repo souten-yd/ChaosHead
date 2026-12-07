@@ -4,7 +4,7 @@
 - 台詞: prologue・chapter01〜10・transit。key は <ファイル>/<作戦>/<場面>/<行>（transit は transit/<id>/<行>）。
 - 読み: story/rewrite/tts_readings.json（長い語から当てる）と docs/STORY_TTS_READINGS.md の記号の決まり。
   …… は間・〈……〉は長い間・《》は読まない（無線の印。radio=true を記録し後の加工で無線の質感）・『』は読む・
-  〈コッ……コッ〉などオトツノの打音は声にしない（打音だけの行は sfx として記録し飛ばす）。
+  〈コッ……コッ〉などオトツノの打音と〈ガッ、ガッ〉〈ホゥ……ホゥ〉などの鳴き声は声にしない（sfx として記録し飛ばす）。
 - 配役: tools/audio_v2/voice_cast_all.json（expansion の人物は exp_<id> を先に引く）＋ cast_additions.json。
   試聴の見本で作った声（voices.json）はそのまま使う。新しく作る声は見本の文を短い「はい。わかりました。」にして混入を防ぐ。
 - 読ませ方（--mode）: raw＝原文 / dict＝変換辞書 / kana＝辞書の後に漢字の語をひらがなに書き下す。
@@ -54,6 +54,17 @@ def wait_free():
         if time.time() - t0 > 600 and int(time.time() - t0) % 600 < 16:
             print("waiting for VRAM", round(vram_free_gib(), 1), flush=True)
         time.sleep(15)
+
+
+def is_call(text):
+    """〈ガッ、ガッ、ガッ〉〈ホゥ……ホゥ〉のような獣の鳴き声だけの行か。
+    書き起こしで確かめられず関門を通らないので、打音と同じく声にしない（2026-12-08 利用者の指示で 25 行を作り直した時に決めた）。
+    〈ソフィア〉のような名前を呼ぶ行は鳴き声にしない: 3 字以下のカタカナの同じ音が 2 回以上続く行だけ。"""
+    t = text.strip()
+    if not (t.startswith("〈") and t.endswith("〉")):
+        return False
+    toks = [x for x in re.split(r"[、。…！？\s]+", t[1:-1]) if x]
+    return len(toks) >= 2 and len(set(toks)) <= 2 and all(re.fullmatch(r"[ァ-ヶー]{1,3}", x) for x in toks)
 
 
 def collect(rw):
@@ -215,8 +226,8 @@ def main():
         if key in done or (only and sid not in only) or (want is not None and key not in want):
             continue
         tt, ref, radio = make_text(text, readings, a.mode)
-        if not re.search(r"[ぁ-んァ-ヶ一-龠A-Za-z0-9]", tt):
-            write({"key": key, "speaker": sid, "text": text, "status": "sfx", "note": "沈黙（〈……〉）か打音だけの行。声にしない"}); continue
+        if not re.search(r"[ぁ-んァ-ヶ一-龠A-Za-z0-9]", tt) or is_call(text):
+            write({"key": key, "speaker": sid, "text": text, "status": "sfx", "note": "沈黙（〈……〉）・打音・鳴き声だけの行。声にしない"}); continue
         # 〈…〉で囲まれた行（鳴き声・独白・心の声）は 0.7.0 で止まらずに上限まで喋りやすい（1 回 14 分）。普通の行を先に作る
         wrapped = text.strip().startswith("〈") and text.strip().endswith("〉")
         if a.deferred == "skip" and (wrapped or key in deferred):
