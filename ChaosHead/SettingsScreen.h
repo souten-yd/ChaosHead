@@ -32,7 +32,6 @@ struct SettingsStore {
 class SettingsScreen {
  static constexpr int kBandY = 196, kCardY = 68, kCardH = 80;
  uint32_t drawn_ = 0; char note_[48] = "";
- static int jpWidth(M5Canvas& c, const char* s) { c.setFont(&fonts::lgfxJapanGothic_12); c.setTextSize(1); int w = c.textWidth(s); c.setFont(nullptr); return w; }
  static const char* label(chaos::settings::Item it) {
   using chaos::settings::Item;
   switch (it) {
