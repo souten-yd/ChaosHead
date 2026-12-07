@@ -50,9 +50,9 @@ function nullBracket(x,y,width,height,unit,alpha=1) {
   ctx.restore();
 }
 
-function nullOffset(unit,mode,t,p) {
+function nullOffset(unit,mode,t,p,_pose,battle=false) {
   const node=Math.floor(t*2.7)%3;
-  const jump=mode===1 ? [0,45,88][node] : mode===3 ? Math.floor(p*4)*25 : 0;
+  const jump=mode===1 ? (battle?[0,14,-11]:[0,45,88])[node] : mode===3 ? Math.floor(p*4)*25 : 0;
   const h=mode===1 ? [10,-23,7][node] : Math.sin(t*2)*6;
   const charge=mode>=2 ? Math.sin(p*Math.PI) : 0;
   if(jump) nullBracket(jump-29,h,26,20,unit,.32);
@@ -72,11 +72,11 @@ function nullOffset(unit,mode,t,p) {
   }
 }
 
-function nullSluice(unit,mode,t,p) {
+function nullSluice(unit,mode,t,p,_pose,battle=false) {
   const charge=mode>=2 ? Math.sin(p*Math.PI)**2 : 0;
-  const travel=mode===1 ? Math.sin(t*2.4)*55 : 0;
+  const travel=mode===1?(battle?0:Math.sin(t*2.4)*55) : 0;
   const gate=36+(mode===3 ? -charge*25 : charge*13);
-  const skew=mode===1 ? Math.sin(t*4)*21 : Math.sin(t*2)*4;
+  const skew=mode===1?(battle?0:Math.sin(t*4)*21) : Math.sin(t*2)*4;
   ctx.translate(travel,Math.sin(t*1.7)*3);
   for(const side of [-1,1]){
     nullSlab(side*skew,side*gate,76,14,side*charge*.17,unit);

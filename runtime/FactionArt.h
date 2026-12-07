@@ -62,7 +62,17 @@ inline constexpr FactionArt kFactionArt[]={
  {2824,"/ChaosHead/story/variants/enemy-null-08.rgb",524901017u},
  {2825,"/ChaosHead/story/variants/enemy-null-09.rgb",1881852032u},
  {2826,"/ChaosHead/story/variants/enemy-null-10.rgb",75808771u},
+ {2827,"/ChaosHead/story/variants/enemy-null-11.rgb",3988517037u},
  {2828,"/ChaosHead/story/variants/enemy-null-12.rgb",62080890u},
+ {2829,"/ChaosHead/story/variants/enemy-null-13.rgb",1985940390u},
+ {2830,"/ChaosHead/story/variants/enemy-null-14.rgb",1074421706u},
+ {2831,"/ChaosHead/story/variants/enemy-null-15.rgb",2521319239u},
+ {2832,"/ChaosHead/story/variants/enemy-null-16.rgb",1311197969u},
+ {2833,"/ChaosHead/story/variants/enemy-null-17.rgb",3630697387u},
+ {2834,"/ChaosHead/story/variants/enemy-null-18.rgb",2466339102u},
+ {2835,"/ChaosHead/story/variants/enemy-null-19.rgb",3146235453u},
+ {2836,"/ChaosHead/story/variants/enemy-null-20.rgb",3599530158u},
+ {2837,"/ChaosHead/story/variants/enemy-null-21.rgb",3141071740u},
 };
 static_assert(kFactionPoseBytes==kFactionPoseWidth*kFactionPoseHeight*kPoseCount*2,"Faction pose size");
 }

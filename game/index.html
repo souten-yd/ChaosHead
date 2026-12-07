@@ -1645,9 +1645,9 @@ function nullBracket(x,y,width,height,unit,alpha=1) {
   ctx.restore();
 }
 
-function nullOffset(unit,mode,t,p) {
+function nullOffset(unit,mode,t,p,_pose,battle=false) {
   const node=Math.floor(t*2.7)%3;
-  const jump=mode===1 ? [0,45,88][node] : mode===3 ? Math.floor(p*4)*25 : 0;
+  const jump=mode===1 ? (battle?[0,14,-11]:[0,45,88])[node] : mode===3 ? Math.floor(p*4)*25 : 0;
   const h=mode===1 ? [10,-23,7][node] : Math.sin(t*2)*6;
   const charge=mode>=2 ? Math.sin(p*Math.PI) : 0;
   if(jump) nullBracket(jump-29,h,26,20,unit,.32);
@@ -1667,11 +1667,11 @@ function nullOffset(unit,mode,t,p) {
   }
 }
 
-function nullSluice(unit,mode,t,p) {
+function nullSluice(unit,mode,t,p,_pose,battle=false) {
   const charge=mode>=2 ? Math.sin(p*Math.PI)**2 : 0;
-  const travel=mode===1 ? Math.sin(t*2.4)*55 : 0;
+  const travel=mode===1?(battle?0:Math.sin(t*2.4)*55) : 0;
   const gate=36+(mode===3 ? -charge*25 : charge*13);
-  const skew=mode===1 ? Math.sin(t*4)*21 : Math.sin(t*2)*4;
+  const skew=mode===1?(battle?0:Math.sin(t*4)*21) : Math.sin(t*2)*4;
   ctx.translate(travel,Math.sin(t*1.7)*3);
   for(const side of [-1,1]){
     nullSlab(side*skew,side*gate,76,14,side*charge*.17,unit);
@@ -1838,9 +1838,9 @@ function serviceNullFork(unit,mode,t,p,c,battle=false) {
   }
 }
 
-function serviceNullFold(unit,mode,t,p,c) {
+function serviceNullFold(unit,mode,t,p,c,battle=false) {
   const wave=Math.sin(t*(mode===1?5:2));
-  ctx.translate(mode===1?Math.sin(t*2)*50:0,wave*5);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*50):0,wave*5);
   let x=-48,y=0;
   for(let i=0;i<3;i++){
     const angle=(i-1)*(wave*.42+c*(mode===3?1.1:.38));
@@ -1853,9 +1853,9 @@ function serviceNullFold(unit,mode,t,p,c) {
   if(mode===3)nullBracket(x+26,y,15,22+c*18,unit);
 }
 
-function serviceNullMarker(unit,mode,t,p,c) {
+function serviceNullMarker(unit,mode,t,p,c,battle=false) {
   const tick=Math.floor(t*(mode===1?4.2:1.8))%3;
-  const jump=mode===1?tick*42-42:mode===3?Math.floor(p*3)*27:0;
+  const jump=mode===1?(tick-1)*(battle?10:42):mode===3?Math.floor(p*3)*27:0;
   const y=[-9,10,2][tick];
   ctx.translate(jump,y);
   nullSlab(0,0,55,20,0,unit);
@@ -1868,9 +1868,9 @@ function serviceNullMarker(unit,mode,t,p,c) {
   if(mode===3)nullBracket(-jump-27,-y,23,24,unit,.65);
 }
 
-function serviceNullCapstan(unit,mode,t,p,c) {
+function serviceNullCapstan(unit,mode,t,p,c,battle=false) {
   const stroke=Math.sin(t*(mode===1?4.8:2.1));
-  ctx.translate(mode===1?Math.sin(t*2)*43:0,stroke*4);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*43):0,stroke*4);
   nullSlab(-38,0,35,34,.04,unit);
   for(const side of [-1,1]) {
     const x=17+stroke*9+c*43;
@@ -1899,10 +1899,10 @@ function serviceNullGimbal(unit,mode,t,p,c,battle=false) {
   if(mode===3)nullLine([[-36,27],[15,28],[54+c*51,12]],unit.colors[2],2);
 }
 
-function serviceNullRatchet(unit,mode,t,p,c) {
+function serviceNullRatchet(unit,mode,t,p,c,battle=false) {
   const gait=(1+Math.sin(t*(mode===1?6:2)))/2;
   const stretch=(mode===1?gait*23:gait*5)+c*(mode===3?27:8);
-  ctx.translate(mode===1?Math.sin(t*2)*45:mode===3?c*58:0,12);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*45):mode===3?c*58:0,12);
   nullSlab(0,-10,55+stretch,18,0,unit);
   for(const side of [-1,1]){
     const x=side*(25+stretch);
@@ -1993,9 +1993,9 @@ function nullCommandRouter(unit,mode,t,p,c,battle=false) {
   }
 }
 
-function nullCommandStilt(unit,mode,t,p,c) {
+function nullCommandStilt(unit,mode,t,p,c,battle=false) {
   const phase=t*(mode===1?5:1.8);
-  const x=mode===1?Math.floor(t*2.6)%3*37-37:mode===3?Math.floor(p*3)*28:0;
+  const x=mode===1?(Math.floor(t*2.6)%3-1)*(battle?7:37):mode===3?Math.floor(p*3)*28:0;
   ctx.translate(x,Math.sin(phase)*4-(mode===3?c*26:0));
   nullSlab(-12,-15,57,25,0,unit);
   for(const [i,hip] of [-38,0,36].entries()) {
@@ -2027,9 +2027,9 @@ function nullCommandCipher(unit,mode,t,p,c,battle=false) {
   }
 }
 
-function nullCommandVault(unit,mode,t,p,c) {
+function nullCommandVault(unit,mode,t,p,c,battle=false) {
   const pulse=Math.sin(t*(mode===1?3.7:1.8));
-  const hop=mode===1?Math.floor(t*2.5)%4*23-34:0;
+  const hop=mode===1?(Math.floor(t*2.5)%4-1.5)*(battle?8:23):0;
   ctx.translate(hop,pulse*6);
   nullSlab(-11,0,68,30,0,unit);
   for(let i=0;i<6;i++){
@@ -2065,9 +2065,9 @@ function nullCommandSwitchframe(unit,mode,t,p,c,battle=false) {
   if(mode===3)nullSlab(69,0,12,26+c*39,.09,unit);
 }
 
-function nullCommandKeychain(unit,mode,t,p,c) {
+function nullCommandKeychain(unit,mode,t,p,c,battle=false) {
   const pulse=t*(mode===1?3.8:1.7);
-  ctx.translate(mode===1?Math.sin(t*2)*37:mode===3?-c*47:0,Math.sin(pulse)*6);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*37):mode===3?-c*47:0,Math.sin(pulse)*6);
   const active=Math.floor(pulse)%5;
   const knots=[];
   for(let i=0;i<5;i++){
@@ -2106,8 +2106,8 @@ function nullCommandParity(unit,mode,t,p,c,battle=false) {
   }
 }
 
-function nullCommandQuarantine(unit,mode,t,p,c) {
-  const transit=mode===1?Math.floor(t*2.8)%4*26-39:0;
+function nullCommandQuarantine(unit,mode,t,p,c,battle=false) {
+  const transit=mode===1?(Math.floor(t*2.8)%4-1.5)*(battle?8:26):0;
   ctx.translate(transit,Math.sin(t*2)*5);
   nullBracket(0,0,21,24,unit);
   for(const side of [-1,1]){
@@ -2202,6 +2202,16 @@ const campaignRigs=new Map([
   ['enemy-null-09',['null-router',nullCommandRouter,4]],
   ['enemy-null-10',['null-gimbal',serviceNullGimbal,9]],
   ['enemy-null-12',['null-prune',serviceNullPrune,0]],
+  ['enemy-null-11',['null-keychain',nullCommandKeychain,9]],
+  ['enemy-null-13',['null-ratchet',serviceNullRatchet,0]],
+  ['enemy-null-14',['null-fold',serviceNullFold,2]],
+  ['enemy-null-15',['null-rootvault',nullCommandVault,11]],
+  ['enemy-null-16',['null-quarantine',nullCommandQuarantine,9]],
+  ['enemy-null-17',['null-waymark',serviceNullMarker,5]],
+  ['enemy-null-18',['null-checksum',nullCommandStilt,0]],
+  ['enemy-null-19',['null-capstan',serviceNullCapstan,0]],
+  ['enemy-null-20',['null-offset',nullOffset,8]],
+  ['enemy-null-21',['null-sluice',nullSluice,6]],
 ].map(([key,[id,draw,altitude=0]])=>[key,{unit:unitsById.get(id),draw,altitude}]));
 
 function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX) {

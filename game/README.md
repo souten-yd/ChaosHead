@@ -57,3 +57,6 @@ Stages 7 and 14 also use articulated Null units for every enemy and boss.
 Address Zero moves its isolation layers independently. Switchframe opens
 alternate sides, and the remaining units use individual plates, forks or
 rotating housings.
+
+Null rig coverage extends through stages 21, 28, 35 and 42, including the
+Parity Seesaw, Key Cascade, Root Vault and Quarantine Dome boss assignments.

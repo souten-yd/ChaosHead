@@ -118,9 +118,9 @@ function serviceNullFork(unit,mode,t,p,c,battle=false) {
   }
 }
 
-function serviceNullFold(unit,mode,t,p,c) {
+function serviceNullFold(unit,mode,t,p,c,battle=false) {
   const wave=Math.sin(t*(mode===1?5:2));
-  ctx.translate(mode===1?Math.sin(t*2)*50:0,wave*5);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*50):0,wave*5);
   let x=-48,y=0;
   for(let i=0;i<3;i++){
     const angle=(i-1)*(wave*.42+c*(mode===3?1.1:.38));
@@ -133,9 +133,9 @@ function serviceNullFold(unit,mode,t,p,c) {
   if(mode===3)nullBracket(x+26,y,15,22+c*18,unit);
 }
 
-function serviceNullMarker(unit,mode,t,p,c) {
+function serviceNullMarker(unit,mode,t,p,c,battle=false) {
   const tick=Math.floor(t*(mode===1?4.2:1.8))%3;
-  const jump=mode===1?tick*42-42:mode===3?Math.floor(p*3)*27:0;
+  const jump=mode===1?(tick-1)*(battle?10:42):mode===3?Math.floor(p*3)*27:0;
   const y=[-9,10,2][tick];
   ctx.translate(jump,y);
   nullSlab(0,0,55,20,0,unit);
@@ -148,9 +148,9 @@ function serviceNullMarker(unit,mode,t,p,c) {
   if(mode===3)nullBracket(-jump-27,-y,23,24,unit,.65);
 }
 
-function serviceNullCapstan(unit,mode,t,p,c) {
+function serviceNullCapstan(unit,mode,t,p,c,battle=false) {
   const stroke=Math.sin(t*(mode===1?4.8:2.1));
-  ctx.translate(mode===1?Math.sin(t*2)*43:0,stroke*4);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*43):0,stroke*4);
   nullSlab(-38,0,35,34,.04,unit);
   for(const side of [-1,1]) {
     const x=17+stroke*9+c*43;
@@ -179,10 +179,10 @@ function serviceNullGimbal(unit,mode,t,p,c,battle=false) {
   if(mode===3)nullLine([[-36,27],[15,28],[54+c*51,12]],unit.colors[2],2);
 }
 
-function serviceNullRatchet(unit,mode,t,p,c) {
+function serviceNullRatchet(unit,mode,t,p,c,battle=false) {
   const gait=(1+Math.sin(t*(mode===1?6:2)))/2;
   const stretch=(mode===1?gait*23:gait*5)+c*(mode===3?27:8);
-  ctx.translate(mode===1?Math.sin(t*2)*45:mode===3?c*58:0,12);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*45):mode===3?c*58:0,12);
   nullSlab(0,-10,55+stretch,18,0,unit);
   for(const side of [-1,1]){
     const x=side*(25+stretch);

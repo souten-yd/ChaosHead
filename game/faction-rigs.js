@@ -62,6 +62,16 @@ const campaignRigs=new Map([
   ['enemy-null-09',['null-router',nullCommandRouter,4]],
   ['enemy-null-10',['null-gimbal',serviceNullGimbal,9]],
   ['enemy-null-12',['null-prune',serviceNullPrune,0]],
+  ['enemy-null-11',['null-keychain',nullCommandKeychain,9]],
+  ['enemy-null-13',['null-ratchet',serviceNullRatchet,0]],
+  ['enemy-null-14',['null-fold',serviceNullFold,2]],
+  ['enemy-null-15',['null-rootvault',nullCommandVault,11]],
+  ['enemy-null-16',['null-quarantine',nullCommandQuarantine,9]],
+  ['enemy-null-17',['null-waymark',serviceNullMarker,5]],
+  ['enemy-null-18',['null-checksum',nullCommandStilt,0]],
+  ['enemy-null-19',['null-capstan',serviceNullCapstan,0]],
+  ['enemy-null-20',['null-offset',nullOffset,8]],
+  ['enemy-null-21',['null-sluice',nullSluice,6]],
 ].map(([key,[id,draw,altitude=0]])=>[key,{unit:unitsById.get(id),draw,altitude}]));
 
 function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX) {

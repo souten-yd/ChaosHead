@@ -45,9 +45,9 @@ function nullCommandRouter(unit,mode,t,p,c,battle=false) {
   }
 }
 
-function nullCommandStilt(unit,mode,t,p,c) {
+function nullCommandStilt(unit,mode,t,p,c,battle=false) {
   const phase=t*(mode===1?5:1.8);
-  const x=mode===1?Math.floor(t*2.6)%3*37-37:mode===3?Math.floor(p*3)*28:0;
+  const x=mode===1?(Math.floor(t*2.6)%3-1)*(battle?7:37):mode===3?Math.floor(p*3)*28:0;
   ctx.translate(x,Math.sin(phase)*4-(mode===3?c*26:0));
   nullSlab(-12,-15,57,25,0,unit);
   for(const [i,hip] of [-38,0,36].entries()) {
@@ -79,9 +79,9 @@ function nullCommandCipher(unit,mode,t,p,c,battle=false) {
   }
 }
 
-function nullCommandVault(unit,mode,t,p,c) {
+function nullCommandVault(unit,mode,t,p,c,battle=false) {
   const pulse=Math.sin(t*(mode===1?3.7:1.8));
-  const hop=mode===1?Math.floor(t*2.5)%4*23-34:0;
+  const hop=mode===1?(Math.floor(t*2.5)%4-1.5)*(battle?8:23):0;
   ctx.translate(hop,pulse*6);
   nullSlab(-11,0,68,30,0,unit);
   for(let i=0;i<6;i++){
@@ -117,9 +117,9 @@ function nullCommandSwitchframe(unit,mode,t,p,c,battle=false) {
   if(mode===3)nullSlab(69,0,12,26+c*39,.09,unit);
 }
 
-function nullCommandKeychain(unit,mode,t,p,c) {
+function nullCommandKeychain(unit,mode,t,p,c,battle=false) {
   const pulse=t*(mode===1?3.8:1.7);
-  ctx.translate(mode===1?Math.sin(t*2)*37:mode===3?-c*47:0,Math.sin(pulse)*6);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*37):mode===3?-c*47:0,Math.sin(pulse)*6);
   const active=Math.floor(pulse)%5;
   const knots=[];
   for(let i=0;i<5;i++){
@@ -158,8 +158,8 @@ function nullCommandParity(unit,mode,t,p,c,battle=false) {
   }
 }
 
-function nullCommandQuarantine(unit,mode,t,p,c) {
-  const transit=mode===1?Math.floor(t*2.8)%4*26-39:0;
+function nullCommandQuarantine(unit,mode,t,p,c,battle=false) {
+  const transit=mode===1?(Math.floor(t*2.8)%4-1.5)*(battle?8:26):0;
   ctx.translate(transit,Math.sin(t*2)*5);
   nullBracket(0,0,21,24,unit);
   for(const side of [-1,1]){
