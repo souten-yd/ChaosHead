@@ -16,10 +16,13 @@ class Presenter {
  static constexpr int W = 320, H = 240, TW = 32, TH = 16, TX = W / TW, TY = H / TH, kStride = W * 2;
 public:
  int ox_ = 0, oy_ = 0; // 画面の中で 320x240 を置く位置（StopWatch の丸い画面は中央）
+ int bandY_ = 0, bandH_ = 0; // 0 = 全面。StopWatch の戦闘は canvas の行 bandY_ から bandH_ 行（戦場の帯）だけを送る。Full の転送にだけ効く（他の方式は帯を使わない）
  public:
  // 読み込み画面などで、モードによらず今の canvas をそのまま全面送る
- void pushNow() { settle(); canvas.pushSprite(ox_, oy_); invalidate(); }
+ void pushNow() { settle(); blit(); invalidate(); }
  void setOrigin(int x, int y) { ox_ = x; oy_ = y; prevValid = false; shadowValid = false; }
+ void setBand(int y, int h) { bandY_ = y; bandH_ = h; prevValid = false; shadowValid = false; }
+ size_t blit() { if (!bandH_) { canvas.pushSprite(ox_, oy_); return size_t(W) * H * 2; } M5.Display.setClipRect(ox_, oy_ + bandY_, W, bandH_); canvas.pushSprite(ox_, oy_); M5.Display.clearClipRect(); return size_t(W) * bandH_ * 2; }
  uint32_t frames = 0, dirtyTiles = 0, pushedBytes = 0, fullFallbacks = 0;
  explicit Presenter(M5Canvas& c) : canvas(c), shadowCanvas(&M5.Display) {}
  // 描画の前に転送を待たなくてよい方式（転送元が canvas ではない）
@@ -51,7 +54,7 @@ public:
   if (mode_ == PresentMode::Dbuf && shadow) { settle(); memcpy(shadow, canvas.getBuffer(), W * H * 2); M5.Display.startWrite(); shadowCanvas.pushSprite(ox_, oy_); dmaOpen = true; pushedBytes += W * H * 2; return; }
   if (mode_ == PresentMode::Dma) { settle(); M5.Display.startWrite(); canvas.pushSprite(ox_, oy_); dmaOpen = true; pushedBytes += W * H * 2; return; }
   if (mode_ == PresentMode::Diff && prev && prevValid) { if (pushDiff()) return; fullFallbacks++; }
-  canvas.pushSprite(ox_, oy_); pushedBytes += W * H * 2;
+  pushedBytes += blit();
   if (prev) { memcpy(prev, canvas.getBuffer(), W * H * 2); prevValid = true; }
  }
 private:
