@@ -11,8 +11,7 @@
 #include "../runtime/Travel.h"
 #include "../runtime/NavArt.h"
 namespace device {
-// 日本語の文字（物語の会話と同じ 12px のゴシック）。描いたら既定の字形へ戻す（他の画面の英字の幅を変えない）。
-inline void jpText(M5Canvas&c,int x,int y,const char*s,uint16_t color,textdatum_t datum=middle_center,float size=1){c.setFont(&fonts::lgfxJapanGothic_12);c.setTextSize(size);c.setTextDatum(datum);c.setTextColor(color);c.drawString(s,x,y);c.setFont(nullptr);c.setTextSize(1);}
+// 日本語の文字 jpText は Ui.h（タイトル・設定の画面も使う）。
 // 「第一章」（ブラウザの chapterName と同じ書き方）
 inline void chapterName(char*out,size_t n,int number){static const char*k[]={"〇","一","二","三","四","五","六","七","八","九","十"};if(number>=0&&number<=10)snprintf(out,n,"第%s章",k[number]);else snprintf(out,n,"第%d章",number);}
 

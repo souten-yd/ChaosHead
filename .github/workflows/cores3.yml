@@ -60,6 +60,8 @@ jobs:
           /tmp/runtime-tests .runtime/sd
           g++ -std=c++17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer tests/title_test.cpp -o /tmp/title-tests
           /tmp/title-tests
+          g++ -std=c++17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer tests/settings_test.cpp -o /tmp/settings-tests
+          /tmp/settings-tests
           python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Build shared browser combat kernel
         run: |
@@ -96,6 +98,7 @@ jobs:
           node tools/verify_story_boss.cjs
           node tools/verify_story_campaign.cjs
           node tools/verify_title.cjs
+          node tools/verify_settings.cjs
       - name: Decode and verify original audio files
         run: python tools/verify_audio.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

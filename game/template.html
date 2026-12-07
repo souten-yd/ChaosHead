@@ -154,6 +154,22 @@ html #storyDialog.has-cg .story-backdrop::after{opacity:.38}html #storyDialog.cg
 #storyDialog .story-log{background:#06090c;border-color:var(--line);line-height:1.8}#storyDialog .story-log b{color:var(--amber)}
 
 /* ---------- title (ASHEN HORIZON). Logic: runtime/Title.h (shared with CoreS3). ---------- */
+/* ---------- settings (game/settings.js; the rules are runtime/Settings.h, shared with CoreS3) ---------- */
+#settings{max-width:480px;text-align:left;padding:22px 22px 18px;overflow:visible}
+#settings::before{content:"";position:absolute;left:-1px;top:-1px;width:36px;height:1px;background:var(--amber)}
+#settings h2{font-size:15px;font-weight:600;letter-spacing:.3em;padding-left:0;margin:2px 0 12px;color:var(--bone)}
+#settings .set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;align-items:center;min-height:46px;padding:6px 0;border-top:1px solid var(--line)}
+#settings .set[hidden]{display:none}
+#settings .set>span{font-size:13px;letter-spacing:.08em;color:var(--ink)}#settings .set small{display:block;letter-spacing:.04em;color:var(--dim);line-height:1.4}
+#settings .ctl{display:flex;gap:10px;align-items:center;justify-content:flex-end;min-width:0}
+#settings input[type=range]{flex:1;min-width:0;height:28px;padding:0;margin:0;border:0;background:transparent;accent-color:var(--amber)}
+#settings output{font:12px/1 var(--mono);color:var(--bone);min-width:4.6em;text-align:right;white-space:nowrap}
+#settings .ctl button{min-width:104px;padding:7px 10px;font-size:12px;letter-spacing:.14em;color:var(--muted)}
+#settings .ctl button.on{border-color:var(--cyan);background:#0f2329;color:#d4f4f8}
+#settings .ctl button.armed{border-color:var(--amber);color:var(--amber)}
+#settings .foot{display:flex;border-top:1px solid var(--line);padding-top:14px;margin-top:2px}#settings .foot button{flex:1}
+#loadMeter{position:fixed;right:8px;bottom:8px;z-index:45;font:11px/1 var(--mono);letter-spacing:.06em;color:var(--amber);background:#05070ae0;border:1px solid var(--line);padding:5px 8px;pointer-events:none}
+#loadMeter[hidden]{display:none}
 #title{position:fixed;inset:0;z-index:40;background:#030508;color:var(--ink);overflow:hidden;font-family:var(--sans);user-select:none}
 #title[hidden]{display:none}
 #titleSky{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
@@ -212,7 +228,7 @@ body.in-battle header,body.in-battle footer{display:none}body.in-battle main{pad
 @media(max-width:600px){#continueStory{flex:1 1 100%}.check{flex:1 1 100%!important;padding:6px 2px}.deckslots span{font-size:10px;padding:2px 3px;letter-spacing:0}.upgrades button,.tech button{font-size:11px;padding:7px 6px;letter-spacing:0}.deploy strong{font-size:9.5px;padding:2px 3px;letter-spacing:0}#storyDialog .story-controls button{font-size:12px;letter-spacing:.04em}}
 </style>
 <section id="title" hidden aria-label="タイトル"><canvas id="titleSky" width="480" height="270" aria-hidden="true"></canvas><div class="veil"></div><div class="stack" id="titleStack"></div><div class="foot" id="titleFoot"></div></section>
-<main><header><div class="brand"><div class="eyebrow">MOBILE FORTRESS SIEGE / 500 UNITS</div><h1>CHAOS <b>HEAD</b></h1></div><nav class="links" aria-label="メニュー"><a href="#" id="toTitle">タイトル</a><a href="../preview/poses.html">ポーズ一覧</a><a href="../preview/index.html">機体ラボ</a><a href="../preview/audio.html">サウンドラボ</a></nav><div class="sys"><small id="saveState">ローカルセーブ</small> ・ <span id="loading" role="status">戦闘システムと素材を読み込み中…</span></div></header>
+<main><header><div class="brand"><div class="eyebrow">MOBILE FORTRESS SIEGE / 500 UNITS</div><h1>CHAOS <b>HEAD</b></h1></div><nav class="links" aria-label="メニュー"><a href="#" id="toTitle">タイトル</a><a href="#" id="toSettings">設定</a><a href="../preview/poses.html">ポーズ一覧</a><a href="../preview/index.html">機体ラボ</a><a href="../preview/audio.html">サウンドラボ</a></nav><div class="sys"><small id="saveState">ローカルセーブ</small> ・ <span id="loading" role="status">戦闘システムと素材を読み込み中…</span></div></header>
 <div id="hangarStatus" class="status" role="status"></div>
 <section class="panel hide" id="battle"><div class="hud"><div class="gauge"><small><span>自軍要塞</span><span id="ownHP"></span></small><div class="bar" id="ownGauge"><span id="ownBar"></span></div></div><div class="core"><div id="resource"><i>E</i><span id="resourceValue">180</span><small id="resourceRate"></small></div><div id="hudStage" class="small">STAGE 01 / 00:00</div></div><div class="gauge enemy"><small><span>敵拠点</span><span id="enemyHP"></span></small><div class="bar" id="enemyGauge"><span id="enemyBar"></span><i id="bossMark" class="hide" title="大型機の出現ライン"></i></div></div></div>
 <div class="arena-wrap"><div id="alarm" aria-hidden="true"></div><canvas id="arena" width="1000" height="260" tabindex="0" aria-label="横スクロール戦場。左右キーまたはドラッグで視点移動。数字1から0で出撃。"></canvas><div class="intro" id="intro"><div><h2>拠点を選び、10 機で出撃。</h2><p>カードで出撃 → 前線を押し上げる → 敵拠点を破壊。<br>AUTO 出撃も使えます。演習では最終兵装をすぐ試せます。</p></div></div></div>
@@ -230,6 +246,7 @@ body.in-battle header,body.in-battle footer{display:none}body.in-battle main{pad
 <div class="unit"><canvas id="showcase" width="180" height="150"></canvas><div><p id="selectedSlot"></p><div class="stats" id="unitStats"></div><label>装備兵装<select id="weapon"><option value="255">固有兵装</option><option value="0">ビーム</option><option value="1">マシンガン</option><option value="2">ソード</option><option value="3">体当たり</option><option value="4">特殊兵装</option><option value="5">最強武器</option><option value="6">必殺技</option></select></label><div id="partUpgrades" class="upgrades"></div></div></div>
 <details id="rosterPanel" style="margin-top:14px"><summary>機体を選ぶ / 味方 200 種類</summary><label>系統<select id="faction"><option value="all">全味方</option></select></label><div id="roster" class="roster"></div><div class="row pager" style="margin-top:8px"><button id="previousRoster">前へ</button><span id="rosterPage" class="small"></span><button id="nextRoster">次へ</button></div></details></div></div></section>
 <dialog id="result"><div class="eyebrow">Operation Result</div><h2 id="resultTitle"></h2><p id="resultText"></p><div id="resultBadges"></div><div id="resultStats"></div><p id="resultHint" class="hint hide"></p><div class="row"><button id="nextStage" class="primary">次の作戦</button><button id="backHangar">格納庫へ</button></div></dialog>
+<dialog id="settings" aria-label="設定"><div class="eyebrow">Settings</div><h2>設定</h2><div id="settingsRows"></div></dialog><div id="loadMeter" role="status" aria-label="負荷の表示" hidden></div>
 <footer>ブラウザ版と CoreS3 版は同じ C++ 戦闘ロジックを使用。画像・音源はオリジナル素材です。セーブはこのブラウザに保存され、CoreS3 の既存セーブとは別です。関節リグは元画像のピクセルから作った派生物で、全ポーズを自動検査しています。</footer></main>
 <script src="../preview/audio/audio-engine.js"></script><script>
 /*__GAME_DATA__*/
@@ -240,5 +257,6 @@ body.in-battle header,body.in-battle footer{display:none}body.in-battle main{pad
 /*__ARC_RIG__*/
 /*__FACTION_RIGS__*/
 /*__GAME_APP__*/
+/*__GAME_SETTINGS__*/
 /*__GAME_TITLE__*/
 </script></html>
