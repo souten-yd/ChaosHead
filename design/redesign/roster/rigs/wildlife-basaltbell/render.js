@@ -22,10 +22,12 @@ function drawBasaltbell(ctx,x,y,scale,mode,seconds) {
   const phase=seconds%2.4/2.4;
   const gait=seconds*7;
   const flex=Math.sin(phase*Math.PI)**2;
-  const dip=mode==='attack'?flex:0;
+  const windup=mode==='finisher'?Math.max(0,1-Math.abs(phase-.3)/.3):0;
+  const impact=mode==='finisher'?Math.max(0,1-Math.abs(phase-.58)/.21):0;
+  const dip=mode==='attack'?flex:impact*.75;
   const stagger=mode==='hit'?flex:0;
   ctx.save();
-  ctx.translate(x+scale*(14*dip-5*stagger),y+scale*(5*dip+4*stagger+(mode==='death'?6*phase:0)));
+  ctx.translate(x+scale*(14*dip-5*stagger),y+scale*(5*dip+4*stagger-4*windup+(mode==='death'?6*phase:0)));
   ctx.scale(scale,scale);
   if(mode==='death')ctx.globalAlpha*=1-phase;
   drawBasaltbellPart(ctx,'tail',mode==='move'?.065*Math.sin(gait-.55):-.07*dip);
@@ -34,8 +36,8 @@ function drawBasaltbell(ctx,x,y,scale,mode,seconds) {
     drawBasaltbellPart(ctx,name,.14*stride+(index-1)*dip*.06,Math.max(0,stride)*1.7);
   }
   drawBasaltbellPart(ctx,'chassis',0);
-  const head=mode==='move'?.04*Math.sin(gait):.21*dip-.10*stagger+(mode==='death'?.19*phase:mode==='victory'?-.09*flex:0);
+  const head=mode==='move'?.04*Math.sin(gait):.21*dip-.10*stagger-.22*windup+.15*impact+(mode==='death'?.19*phase:mode==='victory'?-.09*flex:0);
   // Keep the neck under the first shell plate as the crest pitches down.
-  drawBasaltbellPart(ctx,'head',head,0,-7*dip-3*stagger);
+  drawBasaltbellPart(ctx,'head',head,0,-7*dip-3*stagger-4*impact);
   ctx.restore();
 }

@@ -2,13 +2,13 @@
 #pragma once
 #include "Animation.h"
 namespace chaos {
-struct FactionArt { uint16_t key; const char* path; uint32_t crc; };
+struct FactionArt { uint16_t key; const char* path; uint32_t crc; uint8_t frames; };
 inline constexpr uint8_t kFactionPoseWidth=72, kFactionPoseHeight=56;
 inline constexpr uint32_t kFactionPoseBytes=282240;
 inline constexpr FactionArt kIllustratedArt[]={
- {283,"/ChaosHead/story/variants/illustrated-enemy-27.rgb",4222605167u},
- {520,"/ChaosHead/story/variants/illustrated-wildlife-08.rgb",1984729344u},
- {1574,"/ChaosHead/story/variants/illustrated-hybrid-38.rgb",1657073287u},
+ {283,"/ChaosHead/story/variants/illustrated-enemy-27.rgb",4222605167u,35},
+ {520,"/ChaosHead/story/variants/illustrated-wildlife-08.rgb",557834762u,43},
+ {1574,"/ChaosHead/story/variants/illustrated-hybrid-38.rgb",1657073287u,35},
 };
 static_assert(kFactionPoseBytes==kFactionPoseWidth*kFactionPoseHeight*kPoseCount*2,"Illustrated pose size");
 }

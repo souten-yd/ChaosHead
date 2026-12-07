@@ -32,6 +32,16 @@ for(const [key,poses] of illustratedPoses){
  assert(poses.every(Boolean),key);
  assert.equal(new Set(poses).size,5,key);
 }
+const grazerAttackPoses=await page.evaluate(()=>{
+ const ctx=document.createElement('canvas').getContext('2d');
+ return [3,6].map(attack=>{
+  ctx.clearRect(0,0,300,150);
+  drawIllustratedRig(ctx,{key:'wildlife-08'},{side:1,state:2,attack},120,130,.58,1,550);
+  return ctx.getImageData(72,65,96,69).data.reduce((sum,value)=>(sum*31+value)>>>0,0);
+ });
+});
+assert(grazerAttackPoses.every(Boolean));
+assert.notEqual(...grazerAttackPoses);
 await page.evaluate(()=>{ChaosGame.sound.stop();ChaosGame.sound.playEffect=()=>null;ChaosGame.sound.playBgm=async()=>null;for(let i=0;i<16000&&!ChaosGame.metrics[5];i++)ChaosGame.advance(32)});assert(await page.evaluate(()=>ChaosGame.metrics[5]===1&&ChaosGame.metrics[6]===0));assert.equal(await page.evaluate(()=>ChaosGame.setting(0)),2);assert.equal(await page.evaluate(()=>ChaosGame.setting(1)),credits);await page.screenshot({path:out+'/browser-game-defeat.png',fullPage:true});await page.locator('#backHangar').click();
 await page.setViewportSize({width:390,height:844});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.screenshot({path:out+'/browser-game-mobile.png',fullPage:true});
 // A corrupt save is backed up, then rejected by the shared C++ CRC/ID validator.

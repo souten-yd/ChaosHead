@@ -15,8 +15,7 @@ Save data is stored locally as the shared CRC-protected save structure. Invalid/
 - OS の「視差効果を減らす」（prefers-reduced-motion）では揺れ・閃光・警報の点滅を弱める。
 
 The browser campaign displays illustrated articulated sprites for Telltale
-(`enemy-27`, stage 15) and Basalt Bell Grazer (`wildlife-08`, the stage 9
-boss). Both are bundled for offline play. Their existing catalog IDs and
+(`enemy-27`, stage 15) and Basalt Bell Grazer (`wildlife-08`, stage 9). Both are bundled for offline play. Their existing catalog IDs and
 shared combat data drive the animations. CoreS3 loads the illustrated variants from the matching SD pack.
 
 Bellows Annelid uses the existing `hybrid-38` deck entry with its stock
@@ -24,3 +23,6 @@ ram loadout. The two contact shoes retain their shape while the body
 stretches. Modified equipment uses the catalog renderer. The original
 production artwork and the raster rig process are documented in
 [Artwork production](../design/redesign/roster/ARTWORK.md).
+
+Stage 9 lists the Grazer in its regular roster and has boss spawning disabled.
+The separate finisher animation is available in the roster rig preview.

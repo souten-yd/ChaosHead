@@ -5,7 +5,7 @@
 namespace device {
 class FactionArtUI {
  // A stage can use up to eight roster entries plus one distinct boss.
- struct Slot { uint16_t key; uint16_t* pixels; };
+ struct Slot { uint16_t key; uint16_t* pixels; uint8_t frames; };
  Slot slots_[9]{};
  size_t loaded_=0;
 
@@ -16,16 +16,17 @@ class FactionArtUI {
   const FactionArt* art=nullptr;
   for(const auto&entry:kIllustratedArt)if(entry.key==key){art=&entry;break;}
   if(!art)return;
-  auto* pixels=static_cast<uint16_t*>(psramAllocate(kFactionPoseBytes));
+  const size_t bytes=size_t(art->frames)*kFactionPoseWidth*kFactionPoseHeight*2;
+  auto* pixels=static_cast<uint16_t*>(psramAllocate(bytes));
   if(!pixels)return;
   bool ok=false;
   {
    CardLease lease;
    File file=SD.open(art->path);
-   ok=file&&file.size()==kFactionPoseBytes&&
-      file.read(reinterpret_cast<uint8_t*>(pixels),kFactionPoseBytes)==kFactionPoseBytes;
+   ok=file&&file.size()==bytes&&
+      file.read(reinterpret_cast<uint8_t*>(pixels),bytes)==bytes;
   }
-  if(ok&&crc32(pixels,kFactionPoseBytes)==art->crc)slots_[loaded_++]={key,pixels};
+  if(ok&&crc32(pixels,bytes)==art->crc)slots_[loaded_++]={key,pixels,art->frames};
   else free(pixels);
  }
 
@@ -44,22 +45,29 @@ public:
   for(size_t i=0;i<chaos::kDeckSize;i++)load(save.deck[i]);
  }
 
- bool draw(M5Canvas& canvas,const chaos::Fighter& unit,int camera)const{
+ bool draw(M5Canvas& canvas,const chaos::Fighter& unit,int camera,bool& customAttack)const{
   using namespace chaos;
   if(!loaded_||!unit.used||unit.catalogIndex>=kCatalogCount)return false;
   const auto key=kUnits[unit.catalogIndex].key;
   if(!unit.side&&(unit.attack!=uint8_t(Attack::Ram)||unit.armor||unit.frame||unit.weaponLevel))return false;
-  const uint16_t* poses=nullptr;
-  for(size_t i=0;i<loaded_;i++)if(slots_[i].key==key){poses=slots_[i].pixels;break;}
-  if(!poses)return false;
+  const Slot* slot=nullptr;
+  for(size_t i=0;i<loaded_;i++)if(slots_[i].key==key){slot=&slots_[i];break;}
+  if(!slot)return false;
   const int x=int(unit.x)-camera;
   if(x<-kFactionPoseWidth||x>320+kFactionPoseWidth)return true;
-  const auto frame=unit.animation.pose();
-  if(frame>=kPoseCount)return false;
+  const bool finisher=slot->frames>kPoseCount&&unit.animation.state==AnimState::Attack&&unit.attack==uint8_t(Attack::Finisher);
+  customAttack=finisher;
+  const auto frame=finisher?kPoseCount+unit.animation.localFrame():unit.animation.pose();
+  if(frame>=slot->frames)return false;
   constexpr int baseline=154;
   canvas.pushImage(x-kFactionPoseWidth/2,baseline-kFactionPoseHeight+4,
    kFactionPoseWidth,kFactionPoseHeight,
-   poses+size_t(frame)*kFactionPoseWidth*kFactionPoseHeight,uint16_t(0xf81f));
+   slot->pixels+size_t(frame)*kFactionPoseWidth*kFactionPoseHeight,uint16_t(0xf81f));
+  if(finisher&&unit.animation.localFrame()>=4&&unit.animation.localFrame()<=6){
+   const int step=unit.animation.localFrame()-3;
+   const int center=x+(int(unit.targetX)-camera-x)*step/3;
+   canvas.drawEllipse(center,baseline-7,4+step*3,2+step,0xfe31);
+  }
   if(unit.animation.state!=AnimState::Death&&unit.maxHp>0&&(unit.boss||unit.hp<unit.maxHp)){
    const int halfWidth=unit.boss?20:8;
    canvas.fillRect(x-halfWidth,baseline-50,halfWidth*2,3,0x2104);

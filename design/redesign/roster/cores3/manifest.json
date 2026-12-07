@@ -17,10 +17,10 @@
       "format": "rgb565le-frames",
       "width": 72,
       "height": 56,
-      "frames": 35,
-      "bytes": 282240,
-      "sha256": "837c5e8a3df18374b03db838d0a2f4c9d3f6c6dd208508705cafcbcb83a63771",
-      "crc32": 1984729344
+      "frames": 43,
+      "bytes": 346752,
+      "sha256": "6d5a198623b4de5c0b4165f9c2611606a539e9b5b1ab4e419b4a9b0bb46b148e",
+      "crc32": 557834762
     },
     {
       "id": 1574,

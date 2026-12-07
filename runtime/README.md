@@ -53,3 +53,7 @@ After building the browser game, run
 `node tools/build_faction_cores3.cjs` with Playwright and
 Chromium. The SD installer verifies and installs the illustrated atlases.
 A failed preload falls back to the existing unit artwork.
+
+Basalt Bell Grazer has eight additional attack frames for its boss
+finisher. The atlas preloads them alongside its standard 35 frames, and
+the CoreS3 draws the ground wave toward the live combat target.
