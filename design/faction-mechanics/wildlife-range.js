@@ -1,0 +1,106 @@
+'use strict';
+
+const wildlifeRange=[
+  {id:'wildlife-scree',name:'岩礫ヤモリ',rank:'原生種',mobility:'四肢吸着・壁登り',
+   origin:'乾いた崖の石裏に住む四肢種。指を広げて壁面に吸着し、胴より先に尾を振って重心を移す。',
+   colors:['#bcbd8e','#596452','#ffd8a2'], biome:'scree',weapons:['指爪払い','尾で引き倒す','崖返し']},
+  {id:'wildlife-reed',name:'葦葉トビウオ',rank:'原生種',mobility:'跳水・膜ひれ滑空',
+   origin:'湿地の葦の隙間を飛ぶ魚型種。尾で水面を打って飛び出し、広げた胸ひれで急旋回する。',
+   colors:['#a5c8bb','#446054','#f5dfa7'], biome:'reed',weapons:['跳水弾','巻き波旋回','飛沫三連']},
+  {id:'wildlife-mudhorn',name:'泥角ウシ',rank:'原生種',mobility:'趾広げ・湿地歩行',
+   origin:'泥炭地を渡る四足種。幅広い趾で沈み込みを抑え、泥を角で掻き上げて視界を遮る。',
+   colors:['#c3a58d','#665648','#ffd68f'], biome:'mud',weapons:['泥角突き','泥幕','四趾踏鳴らし']},
+  {id:'wildlife-thermal-kite',name:'熱風トビ',rank:'原生種',mobility:'羽膜・上昇滑空',
+   origin:'崩れた塔の上昇気流に乗る膜翼種。片翼を畳んで低く滑り、残った翼で体を立て直す。',
+   colors:['#c3aac5','#554962','#e3f9b5'], biome:'kite',weapons:['翼膜はたき','巻翼急降下','気流叩き落とし']},
+  {id:'wildlife-sandworm',name:'砂紐イモリ',rank:'原生種',mobility:'波状匍匐・潜砂',
+   origin:'乾いた流砂に住む長胴種。背を左右にしならせ、前節を砂に潜らせて後節を引き寄せる。',
+   colors:['#d6c196','#665c43','#f5d2b9'], biome:'sand',weapons:['顎先短打','潜砂引込み','砂柱せり上げ']},
+];
+
+function rangeScree(unit,mode,t,p,c) {
+  const gait=t*(mode===1?6:2.1);
+  ctx.translate(mode===1?Math.sin(t*2)*47:mode===4?c*48:0,Math.sin(gait)*4);
+  for(const side of [-1,1])for(const x of [-32,22]){
+    const step=Math.sin(gait+x*.05+side)*(mode===1?14:6);
+    const foot=[x+step,side*(28+step*.28)];
+    wildlifeStroke(unit,[x,side*5],[x-10,side*18],foot,4);
+    for(const toe of [-1,0,1])wildlifeStroke(unit,foot,[foot[0]+toe*5,foot[1]+side*3],[foot[0]+toe*8,foot[1]+side*8],1.9);
+  }
+  wildlifeOval(unit,0,0,42,16,0);
+  wildlifeOval(unit,39,-3,15,11,0);
+  wildlifeStroke(unit,[-39,3],[-67,-18+c*31],[-86+c*27,19],6);
+  if(mode===2&&p>.37)wildlifePulse(unit,53+p*120,-4,10,2);
+  if(mode===3)wildlifeStroke(unit,[-36,3],[21,51],[124-c*33,11],4);
+  if(mode===4&&p>.36)wildlifePulse(unit,65+(p-.36)*143,19,12+c*29,3);
+}
+
+function rangeReed(unit,mode,t,p,c) {
+  const tail=Math.sin(t*(mode===1?5.1:2.1));
+  const leap=mode===1?Math.max(0,tail):mode===3?c:0;
+  ctx.translate(mode===1?Math.sin(t*2)*49:0,-leap*43+tail*6);
+  wildlifeOval(unit,0,0,43,12,tail*.11);
+  for(const side of [-1,1]){
+    const tip=[-24+tail*13,side*(39+leap*11)];
+    plate([[12,0],tip,[-35,side*11]],unit.colors[1],unit.colors[0]);
+    wildlifeStroke(unit,[7,side*4],[-9,side*22],tip,2.5);
+    if(mode===4&&p>.36)wildlifePulse(unit,57+(p-.36)*169,side*17,11+c*19,2.6);
+  }
+  wildlifeStroke(unit,[-38,0],[-57,tail*20],[-74,tail*27],6);
+  if(mode===2&&p>.37)wildlifePulse(unit,49+p*133,5,10,2);
+  if(mode===3)wildlifePulse(unit,32+c*42,43,9+c*24,2.8);
+}
+
+function rangeMud(unit,mode,t,p,c) {
+  const stride=Math.sin(t*(mode===1?5.4:1.8));
+  ctx.translate(mode===1?Math.sin(t*2)*35:mode===2?c*35:0,stride*4);
+  for(const [i,x] of [-46,-22,24,42].entries()){
+    const s=stride*(i%2?1:-1)*(mode===1?17:6);
+    wildlifeStroke(unit,[x,9],[x+s,26],[x+s*.7,49-Math.max(0,s)],9);
+    wildlifeOval(unit,x+s*.7,48-Math.max(0,s),11,5,.05);
+  }
+  wildlifeOval(unit,-7,-5,50,27,-.05);
+  wildlifeOval(unit,49,4,20,19,c*.16);
+  wildlifeStroke(unit,[53,0],[67,-2],[73+c*21,-15],6);
+  if(mode===3)for(let i=0;i<5;i++)wildlifeOval(unit,63+c*79+i*11,25-c*44+i*4,5+i,4,.22*i);
+  if(mode===4&&p>.36)for(let i=0;i<4;i++)wildlifePulse(unit,49+(p-.36)*161-i*16,52,8+c*23,2.8);
+}
+
+function rangeKite(unit,mode,t,p,c) {
+  const flap=Math.sin(t*(mode===1?5.6:2.5));
+  ctx.translate(mode===1?Math.sin(t*2)*53:mode===3?c*52:0,flap*13+(mode===3?c*21:0));
+  wildlifeOval(unit,5,0,31,14,-flap*.13);
+  for(const side of [-1,1]){
+    const fold=mode===3&&side<0?c:0;
+    const elbow=[-21+fold*18,side*(29+flap*9)];
+    const tip=[-55+fold*43,side*(56+flap*8-fold*26)];
+    plate([[4,0],elbow,tip,[-34,side*13]],unit.colors[1],unit.colors[0]);
+    wildlifeStroke(unit,[4,0],elbow,tip,2.3);
+    if(mode===4&&p>.38)wildlifePulse(unit,54+(p-.38)*163,side*21,13+c*22,3);
+  }
+  if(mode===2&&p>.36)wildlifePulse(unit,43+p*148,9,10,2);
+  if(mode===3)wildlifePulse(unit,58+c*21,30,11+c*19,2.6);
+}
+
+function rangeSand(unit,mode,t,p,c) {
+  const pace=t*(mode===1?6:2.1);
+  ctx.translate(mode===1?Math.sin(t*2)*43:0,Math.sin(pace)*2);
+  for(let i=0;i<9;i++){
+    const x=-69+i*16;
+    const y=Math.sin(pace-i*.62)*(mode===1?17:8)+(mode===3?Math.max(0,i-4)*c*7:0);
+    wildlifeOval(unit,x,y,18-i*.51,12-i*.29,.18*Math.cos(pace-i));
+    if(mode===4&&p>.36+i*.035)wildlifePulse(unit,71+p*136-i*11,33,9+c*14,2);
+  }
+  if(mode===2&&p>.38)wildlifePulse(unit,65+p*120,-3,10,3);
+  if(mode===3)wildlifeStroke(unit,[38,36],[93,41],[145-c*43,29],2.8);
+}
+
+function drawWildlifeRange(unit,mode,t) {
+  ctx.save();
+  ctx.translate(233,154);
+  ctx.scale(1.55,1.55);
+  const p=t%2.3/2.3,c=mode>=2?Math.sin(p*Math.PI)**2:0;
+  const render={scree:rangeScree,reed:rangeReed,mud:rangeMud,kite:rangeKite,sand:rangeSand};
+  render[unit.biome](unit,mode,t,p,c);
+  ctx.restore();
+}
