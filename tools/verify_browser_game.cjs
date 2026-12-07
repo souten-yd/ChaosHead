@@ -21,16 +21,17 @@ const stageEnemies=JSON.parse(fs.readFileSync(root+'/runtime/stages.json','utf8'
 const wildlifeRigs=await page.evaluate(stageEnemies=>{
  const canvas=document.createElement('canvas');
  const ctx=canvas.getContext('2d');
- const keys=[...stageEnemies,'wildlife-15','wildlife-16','wildlife-40'];
- const rigs=keys.map(key=>[key,[0,1,2,3,4].map(state=>{
+ const keys=new Map([...stageEnemies.map(key=>[key,2]),['wildlife-15',0],['wildlife-16',0],
+  ['wildlife-08',3],['wildlife-25',3],['wildlife-31',4],['wildlife-40',1],['wildlife-48',5]]);
+ const rigs=[...keys].map(([key,attack])=>[key,[0,1,2,3,4].map(state=>{
   ctx.clearRect(0,0,canvas.width,canvas.height);
-  const rendered=drawFactionRig(ctx,{key},{state,side:1,attack:0},120,150,.55,1,450,55);
+  const rendered=drawFactionRig(ctx,{key},{state,side:1,attack},120,150,.55,1,450,55);
   const pixels=ctx.getImageData(48,75,116,83).data;
   let checksum=0;
   for(let i=0;i<pixels.length;i++)checksum=(checksum*31+pixels[i])>>>0;
   return {rendered,checksum,restored:ctx.getTransform().isIdentity&&ctx.globalAlpha===1};
  })]);
- return {rigs,fallback:drawFactionRig(ctx,{key:'wildlife-08'},{state:0},120,150,0,1,450)};
+ return {rigs,fallback:drawFactionRig(ctx,{key:'wildlife-09'},{state:0},120,150,0,1,450)};
 },stageEnemies);
 for(const [key,poses] of wildlifeRigs.rigs){
  assert(poses.every(p=>p.rendered&&p.restored&&p.checksum),key);

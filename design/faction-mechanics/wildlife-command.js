@@ -27,9 +27,9 @@ const wildlifeCommand=[
    colors:['#b4c58a','#45545a','#ffd0c0'],megafauna:'colony',weapons:['根端打ち','根堤展開','樹冠落とし・六根破砕']},
 ];
 
-function wildBossCrab(unit,mode,t,p,c) {
+function wildBossCrab(unit,mode,t,p,c,battle=false) {
   const gait=t*(mode===1?6.6:2);
-  ctx.translate(mode===1?Math.sin(t*2)*52:0,Math.sin(gait)*3+c*(mode===3?11:0));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*52):0,Math.sin(gait)*3+c*(mode===3?11:0));
   for(const side of [-1,1])for(let i=0;i<4;i++){
     const x=-42+i*22;
     const step=Math.sin(gait+i*1.1+side)*(mode===1?17:5);
@@ -42,7 +42,7 @@ function wildBossCrab(unit,mode,t,p,c) {
     wildlifeOval(unit,...tip,16,8,side*.23);
     if(mode===4&&p>.36)wildlifePulse(unit,tip[0]+37+(p-.36)*102,side*17,10+c*19,3);
   }
-  if(mode===2&&p>.36)wildlifePulse(unit,81+p*110,3,13,2.6);
+  if(mode===2&&!battle&&p>.36)wildlifePulse(unit,81+p*110,3,13,2.6);
   if(mode===3)wildlifeOval(unit,40,0,24,22+c*9,0);
 }
 
@@ -79,9 +79,9 @@ function wildBossRidge(unit,mode,t,p,c) {
   if(mode===3)wildlifeStroke(unit,chain[0],[106,31],[145-c*54,1],5);
 }
 
-function wildBossDragon(unit,mode,t,p,c) {
+function wildBossDragon(unit,mode,t,p,c,battle=false) {
   const run=t*(mode===1?5.4:1.9);
-  ctx.translate(mode===1?Math.sin(t*2)*33:0,Math.sin(run)*5);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*33):0,Math.sin(run)*5);
   for(let i=0;i<7;i++){
     const x=-98+i*24, y=Math.sin(run-i*.68)*(mode===1?19:8)+(mode===3?(6-i)*c*5:0);
     wildlifeOval(unit,x,y,28,17+i*1.2,-.13+Math.sin(run-i)*.2);
@@ -91,8 +91,8 @@ function wildBossDragon(unit,mode,t,p,c) {
     }
     if(mode===4&&p>.36+i*.037)wildlifePulse(unit,65+p*154-i*13,8+(i-3)*6,13+c*20,3);
   }
-  wildlifeOval(unit,65+c*14,3,23,16,.06);
-  if(mode===2&&p>.38)wildlifePulse(unit,80+p*121,6,16,3);
+  wildlifeOval(unit,65+c*(battle?39:14),3,23,16,.06);
+  if(mode===2&&!battle&&p>.38)wildlifePulse(unit,80+p*121,6,16,3);
   if(mode===3)wildlifeStroke(unit,[-88,3],[-33,c*73],[72+c*32,26],7);
 }
 
@@ -111,9 +111,9 @@ function wildBossSaltback(unit,mode,t,p,c) {
   if(mode===4&&p>.36)for(let i=0;i<4;i++)wildlifeOval(unit,62+(p-.36)*171-i*14,40-i*7,7+i,6,p*3+i);
 }
 
-function wildBossCloudmanta(unit,mode,t,p,c) {
+function wildBossCloudmanta(unit,mode,t,p,c,battle=false) {
   const flap=Math.sin(t*(mode===1?4.6:2.1));
-  ctx.translate(mode===1?Math.sin(t*2)*43:mode===3?-c*52:0,flap*(mode===1?22:6)+(mode===3?c*14:0));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*43):mode===3?-c*52:0,flap*(mode===1?22:6)+(mode===3?c*14:0));
   ctx.rotate(flap*.09+(mode===3?c*.49:0));
   for(const side of [-1,1]){
     const root=[12,side*5];
@@ -122,7 +122,7 @@ function wildBossCloudmanta(unit,mode,t,p,c) {
     plate([root,elbow,tip,[-52,side*13]],unit.colors[1],unit.colors[0]);
     wildlifeStroke(unit,root,elbow,tip,3.4);
     wildlifeStroke(unit,[-22,side*8],[-42,side*31],[-57,side*(43+flap*5)],2.2);
-    if(mode===2&&p>.4+side*.06)wildlifePulse(unit,54+p*143,side*26,10,2.5);
+    if(mode===2&&!battle&&p>.4+side*.06)wildlifePulse(unit,54+p*143,side*26,10,2.5);
     if(mode===4&&p>.37)wildlifePulse(unit,60+(p-.37)*167,side*22,15+c*24,3.4);
   }
   wildlifeOval(unit,2,0,50,16,.02);
@@ -151,15 +151,15 @@ function wildBossBell(unit,mode,t,p,c) {
   if(mode===4&&p>.44)for(let i=0;i<3;i++)wildlifePulse(unit,51+p*141-i*17,40,9+c*20,3);
 }
 
-function wildBossColony(unit,mode,t,p,c) {
+function wildBossColony(unit,mode,t,p,c,battle=false) {
   const stride=t*(mode===1?4.6:1.5);
-  ctx.translate(mode===1?Math.sin(t*2)*40:0,8);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*40):0,8);
   for(let i=0;i<6;i++){
     const x=(i-2.5)*19;
     const lift=Math.max(0,Math.sin(stride-i*.95));
-    const foot=[x+lift*19+c*(mode===3?i*12:0),46-lift*(mode===1?24:8)];
+    const foot=[x+lift*19+c*(mode===3||battle&&mode===2?i*12:0),46-lift*(mode===1?24:8)];
     wildlifeStroke(unit,[x*.55,-12],[x-9,20],foot,7);
-    if(mode===2&&p>.36+i*.045)wildlifePulse(unit,foot[0]+58+p*96,foot[1],10,2.4);
+    if(mode===2&&!battle&&p>.36+i*.045)wildlifePulse(unit,foot[0]+58+p*96,foot[1],10,2.4);
   }
   wildlifeOval(unit,-6,-13,32,19,.04);
   const fall=mode===4?Math.max(0,p-.46)*2:0;

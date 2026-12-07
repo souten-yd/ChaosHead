@@ -1,5 +1,5 @@
 // This file is embedded with the shared Wildlife Lab renderers in a closure.
-const wildlifeById=new Map([...wildlife,...wildlifeRange].map(unit=>[unit.id,unit]));
+const wildlifeById=new Map([...wildlife,...wildlifeRange,...wildlifeCommand].map(unit=>[unit.id,unit]));
 const campaignRigs=new Map([
   ['wildlife-00',['wildlife-ridge-mantis',rangeMantis]],
   ['wildlife-02',['wildlife-scree',rangeScree]],
@@ -8,9 +8,13 @@ const campaignRigs=new Map([
   ['wildlife-05',['wildlife-mudhorn',rangeMud]],
   ['wildlife-06',['wildlife-shingle',rangeShingle]],
   ['wildlife-07',['wildlife-reed',rangeReed]],
+  ['wildlife-08',['wildlife-cragcrab',wildBossCrab]],
   ['wildlife-10',['wildlife-salt-hare',rangeSaltHare]],
   ['wildlife-15',['wildlife-thermal-kite',rangeKite,12]],
   ['wildlife-16',['wildlife-bladder-ray',rangeRay,13]],
+  ['wildlife-25',['wildlife-longjaw',wildBossDragon]],
+  ['wildlife-31',['wildlife-gorge-colony',wildBossColony]],
+  ['wildlife-48',['wildlife-cloudmanta',wildBossCloudmanta,16]],
   ['wildlife-40',['wildlife-sail-polyp',rangePolyp,18]],
 ].map(([key,[id,draw,altitude=0]])=>[key,{unit:wildlifeById.get(id),draw,altitude}]));
 
@@ -18,8 +22,8 @@ return function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,ta
   const rig=campaignRigs.get(unit.key);
   if(!rig?.unit)return false;
   const state=fighter.state;
-  const mode=state===1?1:state===2?2:0;
-  const pose=mode===2?Math.sin(phase*Math.PI)**2:0;
+  const mode=state===1?1:state===2?fighter.attack===4?3:fighter.attack>=5?4:2:0;
+  const pose=mode>=2?Math.sin(phase*Math.PI)**2:0;
   const size=.36*scale;
   const y=ground-20*scale-rig.altitude*(state===4?1-phase:1);
   ctx=context;

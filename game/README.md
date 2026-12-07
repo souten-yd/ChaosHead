@@ -32,3 +32,7 @@ All stage 2 enemy types now use these rigs, including the tidecup leech
 The heat kite (`wildlife-15`), sulfur ray (`wildlife-16`) and volcanic
 sail polyp (`wildlife-40`) use airborne poses in later battles. The kite
 and ray's pressure waves follow the battle engine's selected target.
+
+The crag crab (`wildlife-08`), ground-tremor dragon (`wildlife-25`),
+gorge colony (`wildlife-31`) and cloud manta (`wildlife-48`) also use lab
+rigs during their campaign encounters, including their appearances as bosses.
