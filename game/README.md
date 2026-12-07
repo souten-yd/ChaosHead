@@ -89,3 +89,8 @@ Thermocline shifts its flotation chambers.
 All 30 Abyss campaign slots now have distinct articulated rigs. Hadal
 Heart, the boss in stages 82, 89 and 96, contracts six pressure chambers
 in sequence around a central valve.
+
+Seventeen Human Army entries use articulated campaign rigs. These cover
+the complete enemy rosters of stages 1 and 8 and stage 15's Redoubt Column.
+The first stage boss Lockdown braces on three legs, and the stage 8 boss
+Perimeter Citadel unfolds its shielding.

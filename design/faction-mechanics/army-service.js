@@ -27,9 +27,9 @@ const armyService=[
    colors:['#acbfda','#424c69','#ffe3a4'],patrolRig:'traverse',weapons:['架台短射','逆回転退避','連続走査射']},
 ];
 
-function armyBollard(unit,mode,t,p,c) {
+function armyBollard(unit,mode,t,p,c,battle=false) {
   const gait=Math.sin(t*(mode===1?6.2:2.1));
-  ctx.translate(mode===1?Math.sin(t*2)*44:0,gait*4);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*44):0,gait*4);
   for(const side of [-1,1]){
     const x=side*(24+gait*13);
     humanRod(unit,side*16,9,x,45,10);
@@ -46,9 +46,9 @@ function armyBollard(unit,mode,t,p,c) {
   if(mode===4&&p>.35)for(let i=0;i<3;i++)humanBurst(unit,55+(p-.35)*164-i*13,i*17-18,25,6);
 }
 
-function armyArcwheel(unit,mode,t,p,c) {
+function armyArcwheel(unit,mode,t,p,c,battle=false) {
   const lean=Math.sin(t*(mode===1?5.2:1.9));
-  ctx.translate(mode===1?Math.sin(t*2)*49:mode===3?c*62:0,lean*5);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*49):mode===3?c*62:0,lean*5);
   ctx.rotate(lean*.09+(mode===3?c*.47:0));
   ctx.save();
   ctx.rotate(t*(mode===1?5.9:2.2));
@@ -66,9 +66,9 @@ function armyArcwheel(unit,mode,t,p,c) {
   if(mode===4&&p>.36)humanBurst(unit,58+(p-.36)*175,4,35,9);
 }
 
-function armyFence(unit,mode,t,p,c) {
+function armyFence(unit,mode,t,p,c,battle=false) {
   const turn=Math.sin(t*(mode===1?4.6:2));
-  ctx.translate(mode===1?Math.sin(t*2)*43:0,turn*4);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*43):0,turn*4);
   for(const [i,x] of [-43,-15,16,42].entries())humanWheel(unit,x,28,t*(mode===1?6.3:1.7)+i);
   humanPanel(unit,-5,6,102,29);
   for(const side of [-1,1]){
@@ -81,9 +81,9 @@ function armyFence(unit,mode,t,p,c) {
   if(mode===3)humanPanel(unit,76,0,11,41+c*38,c*.1);
 }
 
-function armyWatch(unit,mode,t,p,c) {
+function armyWatch(unit,mode,t,p,c,battle=false) {
   const yaw=Math.sin(t*(mode===1?4.6:2.1));
-  ctx.translate(mode===1?Math.sin(t*2)*51:mode===3?-c*57:0,yaw*(mode===1?23:7));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*51):mode===3?-c*57:0,yaw*(mode===1?23:7));
   humanPanel(unit,0,0,72,26,yaw*.11);
   for(const side of [-1,1]){
     const tip=[-18+c*8,side*(35+yaw*8)];
@@ -95,9 +95,9 @@ function armyWatch(unit,mode,t,p,c) {
   if(mode===4&&p>.36)for(const y of [-25,0,25])humanRod(unit,36,0,135+p*74,y,3.1);
 }
 
-function armyCoupler(unit,mode,t,p,c) {
+function armyCoupler(unit,mode,t,p,c,battle=false) {
   const slip=Math.sin(t*(mode===1?5:2));
-  ctx.translate(mode===1?Math.sin(t*2)*42:mode===4?c*32:0,slip*5);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*42):mode===4?c*32:0,slip*5);
   for(const side of [-1,1]){
     ctx.save();
     ctx.translate(side*(39+c*12),side*slip*8);
@@ -112,9 +112,9 @@ function armyCoupler(unit,mode,t,p,c) {
   if(mode===4&&p>.36)for(let i=0;i<3;i++)humanBurst(unit,70+(p-.36)*150-i*13,i*11-4,24,6);
 }
 
-function armyVisor(unit,mode,t,p,c) {
+function armyVisor(unit,mode,t,p,c,battle=false) {
   const stride=Math.sin(t*(mode===1?6:2.1));
-  ctx.translate(mode===1?Math.sin(t*2)*43:0,stride*4);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*43):0,stride*4);
   for(const side of [-1,1]){
     const x=side*24+stride*side*(mode===1?16:5);
     humanRod(unit,side*16,12,x,45,9);
@@ -128,9 +128,9 @@ function armyVisor(unit,mode,t,p,c) {
   if(mode===3)humanPanel(unit,67,0,12,22+c*39);
 }
 
-function armyBolt(unit,mode,t,p,c) {
+function armyBolt(unit,mode,t,p,c,battle=false) {
   const step=t*(mode===1?5.7:2.1);
-  ctx.translate(mode===1?Math.sin(t*2)*40:mode===3?c*61:0,Math.sin(step)*4);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*40):mode===3?c*61:0,Math.sin(step)*4);
   humanPanel(unit,-9,-7,85,29);
   for(const [i,x] of [-40,0,40].entries()){
     const stride=Math.sin(step+i*tau/3);
@@ -143,9 +143,9 @@ function armyBolt(unit,mode,t,p,c) {
   if(mode===3)humanBurst(unit,-47-c*25,42,19,4);
 }
 
-function armyTraverse(unit,mode,t,p,c) {
+function armyTraverse(unit,mode,t,p,c,battle=false) {
   const sway=Math.sin(t*(mode===1?4.4:2));
-  ctx.translate(mode===1?Math.sin(t*2)*53:mode===3?-c*55:0,sway*(mode===1?18:6));
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*53):mode===3?-c*55:0,sway*(mode===1?18:6));
   humanPanel(unit,-8,0,87,28,sway*.13);
   const angle=mode===3?-c*1.21:sway*.36+c*.19;
   const tip=[17+51*Math.cos(angle),51*Math.sin(angle)];

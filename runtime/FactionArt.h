@@ -6,6 +6,23 @@ struct FactionArt { uint16_t key; const char* path; uint32_t crc; };
 inline constexpr uint8_t kFactionPoseWidth=72, kFactionPoseHeight=56;
 inline constexpr uint32_t kFactionPoseBytes=282240;
 inline constexpr FactionArt kFactionArt[]={
+ {263,"/ChaosHead/story/variants/enemy-07.rgb",1126923058u},
+ {264,"/ChaosHead/story/variants/enemy-08.rgb",2518802410u},
+ {265,"/ChaosHead/story/variants/enemy-09.rgb",3603355620u},
+ {268,"/ChaosHead/story/variants/enemy-12.rgb",1451161784u},
+ {269,"/ChaosHead/story/variants/enemy-13.rgb",774586915u},
+ {270,"/ChaosHead/story/variants/enemy-14.rgb",3601433683u},
+ {271,"/ChaosHead/story/variants/enemy-15.rgb",3887174604u},
+ {274,"/ChaosHead/story/variants/enemy-18.rgb",877250011u},
+ {275,"/ChaosHead/story/variants/enemy-19.rgb",3558151168u},
+ {276,"/ChaosHead/story/variants/enemy-20.rgb",3242351606u},
+ {279,"/ChaosHead/story/variants/enemy-23.rgb",3122699099u},
+ {280,"/ChaosHead/story/variants/enemy-24.rgb",432554026u},
+ {281,"/ChaosHead/story/variants/enemy-25.rgb",529308182u},
+ {282,"/ChaosHead/story/variants/enemy-26.rgb",2785262738u},
+ {284,"/ChaosHead/story/variants/enemy-28.rgb",3494359650u},
+ {286,"/ChaosHead/story/variants/enemy-30.rgb",3977781634u},
+ {287,"/ChaosHead/story/variants/enemy-31.rgb",991649986u},
  {512,"/ChaosHead/story/variants/ridge-mantis.rgb",1952590163u},
  {514,"/ChaosHead/story/variants/wildlife-02.rgb",3182756040u},
  {515,"/ChaosHead/story/variants/wildlife-03.rgb",946637582u},

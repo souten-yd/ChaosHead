@@ -57,7 +57,7 @@ function crc32(bytes){
     return {scale,x:width/2-(left+right)*scale/2,y:height-3-bottom*scale};
    }
    return sources.filter(({key})=>drawFactionRig.has(key)).map(({key,attack})=>{
-    const fit=/^enemy-(iron|crystal|abyss)-/.test(key)?poseBounds(key,attack):null;
+    const fit=/^enemy-(?:iron-|crystal-|abyss-|[0-9])/.test(key)?poseBounds(key,attack):null;
     return {key,frames:poses.map(pose=>{
     ctx.setTransform(1,0,0,1,0,0);
     ctx.clearRect(0,0,width,height);

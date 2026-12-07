@@ -1,5 +1,5 @@
 // This file is embedded with the shared Wildlife Lab renderers in a closure.
-const unitsById=new Map([...wildlife,...wildlifeRange,...wildlifeCommand,...swarm,...nullMachines,...nullService,...nullCommand,...nullFrontier,...iron,...ironService,...ironCommand,...ironForge,...crystal,...crystalService,...crystalCommand,...crystalFaults,...abyss,...abyssService,...abyssCommand,...abyssHadal].map(unit=>[unit.id,unit]));
+const unitsById=new Map([...wildlife,...wildlifeRange,...wildlifeCommand,...swarm,...nullMachines,...nullService,...nullCommand,...nullFrontier,...iron,...ironService,...ironCommand,...ironForge,...crystal,...crystalService,...crystalCommand,...crystalFaults,...abyss,...abyssService,...abyssCommand,...abyssHadal,...humanEnemy,...armyService,...armyCommand].map(unit=>[unit.id,unit]));
 function drawSwarmBattle(unit,mode,t,phase,_pose,_battle,attack,showEffects) {
   drawSwarm(unit,mode,t,phase,attack,showEffects);
 }
@@ -184,6 +184,23 @@ const campaignRigs=new Map([
   ['enemy-abyss-27',['abyss-limbnet',abyssHadalPose,0]],
   ['enemy-abyss-28',['abyss-pumpingheel',abyssHadalPose,0]],
   ['enemy-abyss-29',['abyss-hadalheart',abyssHadalPose,10]],
+  ['enemy-07',['army-checkpoint',drawShield,0]],
+  ['enemy-08',['army-arcwheel',armyArcwheel,0]],
+  ['enemy-09',['army-bollard',armyBollard,0]],
+  ['enemy-12',['army-lockdown',drawTripod,0]],
+  ['enemy-13',['army-fencepost',armyFence,0]],
+  ['enemy-14',['army-bulkhead',blockadeDoors,0]],
+  ['enemy-15',['army-overwatch',armyWatch,9]],
+  ['enemy-18',['army-shunt',drawRail,0]],
+  ['enemy-19',['army-visor',armyVisor,0]],
+  ['enemy-20',['army-coupler',armyCoupler,0]],
+  ['enemy-23',['army-citadel',blockadeCitadel,0]],
+  ['enemy-24',['army-echelon',blockadeColumn,0]],
+  ['enemy-25',['army-traverse',armyTraverse,9]],
+  ['enemy-26',['army-buttress',armyBolt,0]],
+  ['enemy-28',['army-redoubt',blockadeRedoubt,0]],
+  ['enemy-30',['army-anchor',blockadeAnchors,0]],
+  ['enemy-31',['army-pincer',blockadePincer,0]],
 ].map(([key,[id,draw,altitude=0]])=>[key,{unit:unitsById.get(id),draw,altitude}]));
 
 function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX) {
@@ -197,7 +214,8 @@ function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX) 
   const previousIronEffects=ironEffects;
   const previousCrystalEffects=crystalEffects;
   const previousAbyssEffects=abyssEffects;
-  ironEffects=crystalEffects=abyssEffects=Number.isFinite(targetX);
+  const previousHumanEffects=humanEffects;
+  ironEffects=crystalEffects=abyssEffects=humanEffects=Number.isFinite(targetX);
   ctx=context;
   ctx.save();
   try {
@@ -216,6 +234,7 @@ function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX) 
     ironEffects=previousIronEffects;
     crystalEffects=previousCrystalEffects;
     abyssEffects=previousAbyssEffects;
+    humanEffects=previousHumanEffects;
   }
   if(mode===2&&fighter.attack===0&&rig.altitude&&Number.isFinite(targetX)&&phase>.36&&phase<.7){
     const reach=Math.min(Math.abs(targetX-x),220);

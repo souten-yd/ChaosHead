@@ -1,6 +1,193 @@
 {
   "records": [
     {
+      "id": 263,
+      "path": "enemy-07.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "a2eadcef7871d8d5244fe42d779d77ac1d41cf4c40013180b00c4e8fe1a6f14b",
+      "crc32": 1126923058
+    },
+    {
+      "id": 264,
+      "path": "enemy-08.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "b2416e2cc07a3e23daf13768774c1bee51dbeaa0c119a9b6447f1ac6a1da03a8",
+      "crc32": 2518802410
+    },
+    {
+      "id": 265,
+      "path": "enemy-09.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "b278d7ed4a60b4fddc510b407a1fd5ac49b01f24a60d5b41f8c6f82351dcdabf",
+      "crc32": 3603355620
+    },
+    {
+      "id": 268,
+      "path": "enemy-12.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "390589d2e5f8a89fa2b45f2da5c1528296a67e042aab0d3f610ef2f69fe31816",
+      "crc32": 1451161784
+    },
+    {
+      "id": 269,
+      "path": "enemy-13.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "35a9d5f6f5c74f0631650ba26930f89f1e95559b605b932321d4b2270b7fa15d",
+      "crc32": 774586915
+    },
+    {
+      "id": 270,
+      "path": "enemy-14.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "aceaa45e90c0587fb40840520f31689f133280d327f6a83d83f8d928c06e026a",
+      "crc32": 3601433683
+    },
+    {
+      "id": 271,
+      "path": "enemy-15.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "2b747b10c39ce645fede7518cb3d3a866c7d0465d9c7222c515313c4013e524f",
+      "crc32": 3887174604
+    },
+    {
+      "id": 274,
+      "path": "enemy-18.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "6609244e9df49c696bf9612f76c4f1c7085d90def0862f8772986b8c66c6a878",
+      "crc32": 877250011
+    },
+    {
+      "id": 275,
+      "path": "enemy-19.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "708ad74afd6ecadd9c739e15c6dde16a267afcbc6bf5b46aabc53cd821ecc978",
+      "crc32": 3558151168
+    },
+    {
+      "id": 276,
+      "path": "enemy-20.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "2f87a4756c45686912cf7d6f4c5bed4c7f058e2f82e5a7d7ad1b342736619795",
+      "crc32": 3242351606
+    },
+    {
+      "id": 279,
+      "path": "enemy-23.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "cf9dcbc9959ee3945b7011882948ac29ea0f4560d7d2f94be196e219c8f41e6b",
+      "crc32": 3122699099
+    },
+    {
+      "id": 280,
+      "path": "enemy-24.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "8e5195a5b80fa4e6b9d8af50b21c13232572daad3c92c90be003285d58e1553c",
+      "crc32": 432554026
+    },
+    {
+      "id": 281,
+      "path": "enemy-25.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "3c393094389f91d9df032bd5d8c0806b6e1005b3e415ce2a32f2ec534577fddf",
+      "crc32": 529308182
+    },
+    {
+      "id": 282,
+      "path": "enemy-26.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "44265f9c69a3bac035f6697b94ae33d28f2c056b18eaab6a7e41ead59d29ec53",
+      "crc32": 2785262738
+    },
+    {
+      "id": 284,
+      "path": "enemy-28.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "f719a28fa738e849054470feee7b66f0c8effe46fc44848e9b81c8b1acbca86f",
+      "crc32": 3494359650
+    },
+    {
+      "id": 286,
+      "path": "enemy-30.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "a7913c22fa57138956b67f6db2da78e64645d76724c56367ab8750ba5c60546b",
+      "crc32": 3977781634
+    },
+    {
+      "id": 287,
+      "path": "enemy-31.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "20b63547efb91989527e86f69d7a9c332aa7c1c2fd21ec1e620eb5fb7a8b4594",
+      "crc32": 991649986
+    },
+    {
       "id": 512,
       "path": "ridge-mantis.rgb",
       "format": "rgb565le-frames",
