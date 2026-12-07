@@ -1,0 +1,94 @@
+{
+  "unit": "human-wheelbailiff",
+  "source": "../../sprites/human-wheelbailiff.png",
+  "sourceSha256": "1f4c36da1e3c6a09ec40c2c5b5ffd2ddff9493d7b8111220cd74799d98564fea",
+  "drawOrder": [
+    "wheel",
+    "chassis",
+    "support",
+    "upper_arm",
+    "claw"
+  ],
+  "parts": {
+    "wheel": {
+      "path": "wheel.png",
+      "origin": [
+        69,
+        92
+      ],
+      "pivot": [
+        44,
+        32
+      ],
+      "size": [
+        83,
+        63
+      ],
+      "sha256": "2996ac6ecd93e964e67def5bf7e4a81036de24092889659a52cff1e4568b573e"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        61,
+        3
+      ],
+      "pivot": [
+        67,
+        151
+      ],
+      "size": [
+        134,
+        97
+      ],
+      "sha256": "c6c6e0adb654148ba6a916a568d4719127b5be911ade839a7a1d55894c1a3f3e"
+    },
+    "support": {
+      "path": "support.png",
+      "origin": [
+        70,
+        64
+      ],
+      "pivot": [
+        15,
+        19
+      ],
+      "size": [
+        54,
+        72
+      ],
+      "sha256": "cabb7a23af9d0dc2fa4651233633f42f84cc9b72f16542ba9d7878710f4cc32e"
+    },
+    "upper_arm": {
+      "path": "upper_arm.png",
+      "origin": [
+        128,
+        50
+      ],
+      "pivot": [
+        10,
+        11
+      ],
+      "size": [
+        51,
+        32
+      ],
+      "sha256": "0acdfc11b323f6207b2e916b383fae3d7c5a1c3163a25b75232d1597ebf30c6e"
+    },
+    "claw": {
+      "path": "claw.png",
+      "origin": [
+        154,
+        65
+      ],
+      "pivot": [
+        21,
+        7
+      ],
+      "size": [
+        41,
+        53
+      ],
+      "sha256": "ee5ccd6c0f9eaf58f96905832f043cecedacd8076f16ad0ba87ae5ea0f103a1b"
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "unit": "crystal-crescentkeeper",
+  "source": "../../sprites/crystal-crescentkeeper.png",
+  "sourceSha256": "fa1bac18f55a64da65fc644ef389739ecaa0bcee0e1ed1e0ab23e37609746282",
+  "drawOrder": [
+    "rear_legs",
+    "front_legs",
+    "chassis",
+    "neck",
+    "shield"
+  ],
+  "parts": {
+    "rear_legs": {
+      "path": "rear_legs.png",
+      "origin": [
+        54,
+        103
+      ],
+      "pivot": [
+        40,
+        11
+      ],
+      "size": [
+        73,
+        52
+      ],
+      "sha256": "bac02be9979f9a29f7a86c6f7fe4a30090a84bbb85c98c56f14142bd6eb5fffd"
+    },
+    "front_legs": {
+      "path": "front_legs.png",
+      "origin": [
+        128,
+        111
+      ],
+      "pivot": [
+        28,
+        3
+      ],
+      "size": [
+        70,
+        44
+      ],
+      "sha256": "52a121d1feb249baa6c42a3f42696dbaaa54bf89d44a4f81609c928447cdbee5"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        35,
+        30
+      ],
+      "pivot": [
+        93,
+        124
+      ],
+      "size": [
+        171,
+        125
+      ],
+      "sha256": "f53cb2b506f498c42af44913c0f2f66575ae03b6d20e6b7d847d8918d13a18e6"
+    },
+    "neck": {
+      "path": "neck.png",
+      "origin": [
+        159,
+        20
+      ],
+      "pivot": [
+        10,
+        63
+      ],
+      "size": [
+        55,
+        72
+      ],
+      "sha256": "79b30ff2b3c76bc8a12a5f79f971df2ecde5ec8d110b5758aa40fb42a003e4c0"
+    },
+    "shield": {
+      "path": "shield.png",
+      "origin": [
+        106,
+        3
+      ],
+      "pivot": [
+        33,
+        71
+      ],
+      "size": [
+        114,
+        127
+      ],
+      "sha256": "81f6645e111183b23dfbb91be82901ebc45c302c836b1c84099f22e4f2ef1283"
+    }
+  }
+}

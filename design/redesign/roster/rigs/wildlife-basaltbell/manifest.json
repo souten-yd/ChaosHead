@@ -1,0 +1,111 @@
+{
+  "unit": "wildlife-basaltbell",
+  "source": "../../sprites/wildlife-basaltbell.png",
+  "sourceSha256": "7b705da56c8108a3fc3a0b8dd3ccb2a71f712cc67835e8f782f3070f0b7c49cf",
+  "drawOrder": [
+    "tail",
+    "hindleg",
+    "middleleg",
+    "foreleg",
+    "chassis",
+    "head"
+  ],
+  "parts": {
+    "tail": {
+      "path": "tail.png",
+      "origin": [
+        8,
+        104
+      ],
+      "pivot": [
+        51,
+        14
+      ],
+      "size": [
+        60,
+        50
+      ],
+      "sha256": "27c6c4709c7570200107aee03285564e3cf2819775fa2c78ced0652003537bc1"
+    },
+    "hindleg": {
+      "path": "hindleg.png",
+      "origin": [
+        54,
+        106
+      ],
+      "pivot": [
+        27,
+        13
+      ],
+      "size": [
+        39,
+        49
+      ],
+      "sha256": "04130a075f773ee07421acc13bfcb2862b6bb484a5e7d65e6a03f853c9e95b30"
+    },
+    "middleleg": {
+      "path": "middleleg.png",
+      "origin": [
+        106,
+        111
+      ],
+      "pivot": [
+        19,
+        8
+      ],
+      "size": [
+        36,
+        44
+      ],
+      "sha256": "fa011d67604d5c5ea8f4e1c49aa53b6d2ea1098a8b829dfdd6ebe88855f6b7b0"
+    },
+    "foreleg": {
+      "path": "foreleg.png",
+      "origin": [
+        160,
+        109
+      ],
+      "pivot": [
+        7,
+        7
+      ],
+      "size": [
+        41,
+        46
+      ],
+      "sha256": "61477d692e3fa6bcc3704b08a753d64def26e36215d5594eeb8297ac4b93a032"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        9,
+        65
+      ],
+      "pivot": [
+        119,
+        89
+      ],
+      "size": [
+        193,
+        90
+      ],
+      "sha256": "9d6db9285f689bebcaffdf932a30b7447f65d9112d0262edc9b5aafda3137ead"
+    },
+    "head": {
+      "path": "head.png",
+      "origin": [
+        169,
+        52
+      ],
+      "pivot": [
+        7,
+        52
+      ],
+      "size": [
+        79,
+        74
+      ],
+      "sha256": "af8399a2686b3476daa8dd3a0ab48137f6ffc42ca2f35a12ed19e03bf93029bb"
+    }
+  }
+}

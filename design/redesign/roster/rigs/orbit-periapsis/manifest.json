@@ -1,0 +1,60 @@
+{
+  "unit": "orbit-periapsis",
+  "source": "../../sprites/orbit-periapsis.png",
+  "sourceSha256": "72dcbf631da3bc902d06e5c3dc9db0f6c9f9b4fb9eb405444daa34aba02c74e4",
+  "drawOrder": [
+    "drive",
+    "ring",
+    "chassis"
+  ],
+  "parts": {
+    "drive": {
+      "path": "drive.png",
+      "origin": [
+        8,
+        106
+      ],
+      "pivot": [
+        70,
+        26
+      ],
+      "size": [
+        75,
+        49
+      ],
+      "sha256": "a32b4a974fce34b5ab8fde34227964c54b08ae9da95b2ecad182afb00c468053"
+    },
+    "ring": {
+      "path": "ring.png",
+      "origin": [
+        116,
+        59
+      ],
+      "pivot": [
+        13,
+        24
+      ],
+      "size": [
+        55,
+        56
+      ],
+      "sha256": "faf44477a680e6891844da5f8cdc1a999493406160596a45ad24ee8c0c783eed"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        78,
+        84
+      ],
+      "pivot": [
+        50,
+        70
+      ],
+      "size": [
+        170,
+        68
+      ],
+      "sha256": "8ef53895bf7c6ccb9f802225d087e03841c5282c25c1e89b70fd691f236bbcad"
+    }
+  }
+}

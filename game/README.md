@@ -16,83 +16,191 @@ Settings (`settings.js`, dialog `#settings`): music and effect volume, story, te
 - 格納庫では戦場パネルを隠し、出撃で出す。スマホ（CSS 幅 < 600px）は戦場の基準を約 400 ワールド px にして機体を大きく見せる。
 - OS の「視差効果を減らす」（prefers-reduced-motion）では揺れ・閃光・警報の点滅を弱める。
 
-The browser battle renderer uses the Faction Mechanics Lab's ridge mantis rig
-for the existing `wildlife-00` catalog entry (including the stage 2 boss).
-The shared combat kernel supplies position, facing and animation state.
-The battle renderer draws the mantis's melee pose without the lab's sample
-projectile. This entry retains its catalog ID, combat stats and stage placement.
-CoreS3 continues to use its current sprite assets for this entry.
+The browser campaign displays illustrated articulated sprites for Telltale
+(`enemy-27`, stage 15) and Basalt Bell Grazer (`wildlife-08`, stage 9). Both are bundled for offline play. Their existing catalog IDs and
+shared combat data drive the animations. CoreS3 loads the illustrated variants from the matching SD pack before battle.
+The illustrated cache has its own 3 MiB limit. It checks the stage boss,
+enemy roster and allied deck in that order, and uses the existing sprite
+renderer for uncached variants.
 
-Stage 2 also uses the rock gecko (`wildlife-02`), mudhorn (`wildlife-05`),
-shingle woodlouse (`wildlife-06`) and salt hare (`wildlife-10`) rigs. Their
-attack poses use claw reach, a horn thrust, a shell roll and a leaping kick.
+Bellows Annelid uses the existing `hybrid-38` deck entry with its stock
+ram loadout. The two contact shoes retain their shape while the body
+stretches. Modified equipment uses the catalog renderer. The original
+production artwork and the raster rig process are documented in
+[Artwork production](../design/redesign/roster/ARTWORK.md).
 
-All stage 2 enemy types now use these rigs, including the tidecup leech
-(`wildlife-03`), flintback (`wildlife-04`) and reed flying fish
-(`wildlife-07`).
+Stage 9 lists the Grazer in its regular roster and has boss spawning disabled.
+The separate finisher animation is available in the roster rig preview.
 
-The heat kite (`wildlife-15`), sulfur ray (`wildlife-16`) and volcanic
-sail polyp (`wildlife-40`) use airborne poses in later battles. The kite
-and ray's pressure waves follow the battle engine's selected target.
+Periapsis Sled uses `ally-orbit-00`. The illustrated rig supports the
+stock beam and the special and finisher weapon selections, with separate
+gimbal and drive poses. Upgraded equipment uses the catalog renderer.
 
-The crag crab (`wildlife-08`), ground-tremor dragon (`wildlife-25`),
-gorge colony (`wildlife-31`) and cloud manta (`wildlife-48`) also use lab
-rigs during their campaign encounters, including their appearances as bosses.
+Shearstitch uses `enemy-swarm-02` in the existing enemy roster. Its three
+independently illustrated drones advance, split vertically or converge in
+the preview. The standard encounter uses its catalog sword attack.
 
-Stage 6 uses articulated Swarm formations for all eight enemy entries. The
-boss Meridian flies as two independent rings. Contact attacks compress or
-advance the formation, while beam types track the kernel's target.
+Talus Rigger uses the existing `enemy-iron-03` slot in stage 3. Its three
+linked joints have distinct ram, pullback and press-down poses. The default
+encounter uses the existing ram attack, while the other poses are available
+in the roster rig preview.
 
-Swarm rig coverage also includes every enemy and boss in stages 13, 20, 27
-and 34. The new mappings include a two-block walking caisson, alternating
-rows of the Bastion Relay and the Helical Loom's counter-rotating columns.
+Veil Cathedral uses `enemy-crystal-08` in the existing Crystal roster.
+Its four legs move independently, with separate shutter and tower poses
+for the ram, crystal-wall deployment and resonance finisher. The standard
+encounter uses the catalog ram attack.
 
-The browser also covers all enemy entries in Swarm stages 41 and 48.
-Stage 48's Asterism Fleet flies as three independent squads. The Tidal Weir
-uses four gates when encountered as the boss in stages 83, 90 and 97.
+Tide Mantle uses `enemy-abyss-05`. Its membrane undulates independently of
+the pressure hoops. The browser campaign beam has a pressure-wave
+visual, and the preview shows separate reverse-thrust and finisher poses.
 
-All 30 existing Swarm catalog entries now have distinct articulated browser
-rigs. The browser test reads every Swarm stage's enemy list and boss from
-the shared stage definitions and checks their battle poses.
+Deadletter uses `enemy-null-04` in the existing Null roster. It opens both
+signal shutters on the catalog Special attack. The preview also shows
+the inverse shutter motion of its Finisher pose.
 
-Stages 7 and 14 also use articulated Null units for every enemy and boss.
-Address Zero moves its isolation layers independently. Switchframe opens
-alternate sides, and the remaining units use individual plates, forks or
-rotating housings.
+Root Lantern uses `ally-verdant-00`. The illustrated rig has three
+independent root legs and two leaf shutters. Its stock beam, Special and
+Finisher selections use distinct poses.
 
-Null rig coverage extends through stages 21, 28, 35 and 42, including the
-Parity Seesaw, Key Cascade, Root Vault and Quarantine Dome boss assignments.
+Breakwater Liftrunner uses `ally-50`. Both lift fans tilt independently
+while its front ramp has distinct beam, braking and finisher poses.
 
-All 30 existing Null entries now use distinct articulated rigs. Silent
-Citadel opens five isolation shells in sequence when it appears as the
-boss in stages 84, 91 and 98. The browser pose test covers every Null stage.
+Gyromantis uses the existing `enemy-swarm-07` sword unit. Five layers
+retain the original illustration at rest. The running legs counter-swing
+and the sickle folds before the sweep. The RGB565 atlas also includes the
+wing flare and finisher poses for the corresponding attack states.
 
-Iron has nineteen campaign rigs covering all enemy types and bosses in
-stages 3, 10, 17, 24 and 31. These include the Foundry's linked carts,
-the Bogie Hammer's turning tool and the Rollingmill Fort's three rollers.
+Ribbon Ray appears in stage 2 as `wildlife-07`. The upper and lower fins
+fold in opposite directions on the ramming approach. The finisher pose
+uses an alternating fin roll and a tail sweep. The original sprite is
+preserved pixel for pixel at rest.
 
-All 30 Iron campaign slots now have distinct articulated rigs. Late stages
-include the twin-body Roller Coupler and the Blast Keep, which opens its
-layered armor to extend the furnace cannon in stages 80, 87 and 94.
+Anvil Warden uses the Iron boss slot `enemy-iron-29`. Its tracked chassis,
+shield and two hydraulic rams form four layers. The standard special
+attack lifts the shield and drives the nearer ram down. The boss finisher
+adds a second, staggered ram strike while keeping the shared damage rules.
 
-Crystal has twenty campaign rigs, covering all enemies and bosses in
-stages 4, 11, 18, 25 and 32. These include the Stratum's shifting layers,
-the Moirage's floating reflector array and the Mantle Ledger's jointed legs.
+Scarlet Arbiter uses the Swarm slot `enemy-swarm-29` and enters as a boss
+in stage 90 when the enemy fortress reaches 55% HP. The two leg layers
+counter-swing during movement. The special attack raises the red sensory
+crest, and the finisher folds it back before a lunge.
 
-All 30 Crystal campaign slots now have distinct articulated rigs. Late
-encounters include Lamella Veil's folding crystal fan and Caustic Crown,
-whose seven faceted shells open around its core in stages 81, 88 and 95.
+Manta Scout uses allied Orbit slot `ally-orbit-01`. Its swept wings and
+two thrust rings bank independently. The stock machinegun adds a short
+recoil cycle, while the special and finisher use separate braking and
+diving poses. Other loadouts retain the existing equipment renderer.
 
-Abyss has nineteen articulated campaign rigs covering all enemies and
-bosses in stages 5, 12, 19, 26 and 33. The Vent Cathedral flexes six
-compliant arms. The Trench Lancer moves on jointed legs, and the
-Thermocline shifts its flotation chambers.
+Stoneshovel uses `wildlife-09` in stages 9 and 16. The foot groups
+alternate during movement and brace on attack. The shell and shovel
+jaw drop together during the alternate digging attack.
 
-All 30 Abyss campaign slots now have distinct articulated rigs. Hadal
-Heart, the boss in stages 82, 89 and 96, contracts six pressure chambers
-in sequence around a central valve.
+Reedstrider uses `wildlife-06` in stage 2. Its hock joints follow the
+thighs during running and takeoff, with the tail counterbalancing both
+legs. The normal charge uses a leap, and the alternate finisher adds an
+extended kick.
 
-Seventeen Human Army entries use articulated campaign rigs. These cover
-the complete enemy rosters of stages 1 and 8 and stage 15's Redoubt Column.
-The first stage boss Lockdown braces on three legs, and the stage 8 boss
-Perimeter Citadel unfolds its shielding.
+Spine Courier uses allied hybrid slot `hybrid-39`. Its painted cargo
+rack, tail and two leg groups articulate independently. The stock
+special attack braces the legs and lowers the cargo rack. The
+alternate finisher compresses and springs forward.
+
+Parallax uses the Null relay slot `enemy-null-05`. Its aerial angles
+into a beam shot while the two vector vanes stabilize the hollow frame.
+The special clip spreads the vanes and the finisher shifts the frame
+forward as the vanes fold.
+
+Crescent Keeper uses `enemy-crystal-29` for the stage 95 boss. Its two
+leg groups brace as the articulated shield tilts forward. The boss
+finisher swings the shield sideways, with the neck counterbalancing.
+The existing chapter-specific boss placements in stages 25 and 60
+remain available.
+
+Skate Guard uses `enemy-abyss-18` in the stage 40 boss slot. The two
+mantle flaps undulate with a phase offset. The ram lowers the sled
+runner, while the boss finisher pulls back and surges forward.
+
+Wheel Bailiff articulates the stage 15 boss `enemy-28` using the
+same painting as its story placement. The support leg braces the
+single-wheel chassis and the claw follows the shoulder as the arm
+reaches in the finisher. The story painting remains the browser
+fallback while the articulated layers load.
+
+Pressure Bell articulates the stage 65 boss placement on `wildlife-40`.
+The oral arms trail at different phases during movement. Its finisher
+compresses the bell, swells the pressure bladders and releases the arms
+in a quick snap. The stage retains its existing boss damage rules.
+
+Wing Choir articulates the stage 55 boss placement on `enemy-swarm-23`.
+The wing fans flap with a phase offset. The boss finisher folds them
+into a dive, then counterbalances with the abdomen and its hinged tip
+as the wings open for recovery.
+
+Tripillar articulates the stage 60 boss placement on `enemy-crystal-25`.
+It angles its three crystal columns in sequence during the finisher,
+with the rear legs bracing the final recoil. The regular beam uses a
+separate aiming pose.
+
+Fork Sentinel uses allied Prism slot `ally-prism-05`. The floating
+core rises separately from its plinth, while the forks rotate around
+their own pivots. Beam aiming, the special focus and the finisher
+discharge use separate poses.
+
+Clamp Thicket uses allied Verdant slot `ally-verdant-04`. Its roots
+alternate during movement and brace as the canopy opens. The finisher
+first opens the two leaves and then snaps them shut during the lunge.
+
+Hinge Bulwark articulates the stage 17 story skin on `enemy-iron-10`.
+The linkage follows the blast shield as it tilts for a shot or braces
+against impact. The finisher swings the shield forward while the tracks
+and chassis counter the recoil.
+
+Shard Ledger articulates the stage 35 boss placement on `enemy-null-15`.
+Three plates drift independently around the core. They open for the
+beam, gather during the special and separate before closing again in
+the finisher. The combat simulation still uses the original boss slot.
+
+Wheelcoil articulates the stage 86 story skin on `wildlife-47`. Its
+shell rolls through a continuous cycle, then the head and tail hinge
+away from the shell seam during the attack. The finisher pulls back
+and releases into a forward surge.
+
+Dune Plow articulates the stage 86 story skin on `wildlife-48`. Its
+claws alternate while moving, then brace as the snout digs low. The
+finisher loads its forelimbs before the snout lifts in a forward shove.
+
+Dune Keel articulates the third stage 86 story skin on `wildlife-46`.
+The broad hind paddle pushes off as the front paddle folds. The
+finisher compresses the body before an upward surge with the keel
+tilted back.
+
+Kiln Colossus uses the stage 80 boss variant of `enemy-iron-29`.
+It walks on alternating crawler legs and raises its mill wheel before
+driving it down. The same catalog key still uses Anvil Warden in stages
+87 and 94 and for regular enemies. CoreS3 preloads the stage variant
+within the existing illustrated cache budget.
+
+Meridian Ring is the stage 50 boss variant of `enemy-46`. The inner
+rotor spins inside a separately tilting ring, and the crawler base
+braces as the ring snaps forward on the finisher. Regular units with
+the same key continue to use their standard art.
+
+Ring Cordon is the regular enemy variant of `enemy-59` at stage 50.
+Its orbital frame banks separately from the two thruster banks. The
+thrusters tilt to brake, then counter-rotate during the finisher pose.
+Both runtime renderers can now select a stage-specific regular enemy
+variant independently of the boss variant.
+
+The enemy Manta Scout in stage 50 uses `enemy-66` and the same painted
+rig as the allied scout. The enemy bakes face left and use the stock
+special-attack braking pose. The allied slot retains its machinegun.
+All three story placements in the stage now have illustrated rigs.
+
+Plumb Triad (`enemy-crystal-14` in stage 46) shifts its load between
+fine legs and lowers the probe during its stock special. Root Grip
+(`ally-verdant-02`) uses two root grapples that alternate during
+climbing and swing independently in sword, special and finisher poses.
+
+Switchspan (`ally-54`) pivots the bridge deck and moves its hydraulic
+strut through a separate brace and a forward slam. Hoist Kite
+(`ally-orbit-04`) counter-tilts its paired nacelles as the cradle
+swings, then lowers the cradle during its stock special.

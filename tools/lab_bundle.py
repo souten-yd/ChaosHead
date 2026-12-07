@@ -5,8 +5,7 @@
   The game keeps its own embedding (tools/renderer_bundle.py).
 - battle_script()/battle_data(): the drawing code and tables the browser battle uses, so the lab shows a unit the way
   the battle draws it: story placement (Codex's roster) -> faction rig -> Arc Index -> the shared core.
-  Nothing is copied by hand: Codex's rig sources (design/faction-mechanics/*.js), game/faction-rigs.js and the
-  drawing functions of game/app.js are read at build time. If their shape changes, the build stops (assert).
+  The illustrated rig sources and game drawing functions are bundled at build time.
 """
 from pathlib import Path
 import base64, io, json, re, sys
@@ -44,21 +43,18 @@ def _cut(text, start, end, what):
     return text[a:b]
 
 
+def illustrated_script(root=ROOT):
+    painted_rigs=root / "design/redesign/roster/rigs"
+    painted_script=(painted_rigs/'survey-layers.js').read_text()+'\n'+'\n'.join((painted_rigs/rig/name).read_text()
+        for rig in ('army-telltale','wildlife-basaltbell','orbit-periapsis','swarm-shearstitch','iron-talusrigger','crystal-veilcathedral','abyss-tidemantle','null-deadletter','verdant-rootlantern','ally-breakwater','swarm-gyromantis','wildlife-ribbonray','iron-anvilwarden','swarm-scarletarbiter','orbit-mantascout','wildlife-stoneshovel','wildlife-reedstrider','hybrid-spinecourier','null-parallax','crystal-crescentkeeper','abyss-skateguard','human-wheelbailiff','abyss-pressurebell','swarm-wingchoir','crystal-tripillar','prism-forksentinel','verdant-clampthicket','iron-hingebulwark','null-shardledger','wildlife-wheelcoil','wildlife-duneplow','wildlife-dunekeel','iron-kilncolossus','human-meridianring','orbit-ringcordon','crystal-plumbtriad','verdant-rootgrip','human-switchspan','orbit-hoistkite') for name in ('parts.js','render.js'))
+    annelid_png=(painted_rigs.parent/'sprites/hybrid-bellows-annelid.png').read_bytes()
+    painted_script+='\nconst annelidEmbedded="data:image/png;base64,'+base64.b64encode(annelid_png).decode()+'";\n'
+    painted_script+=(painted_rigs/'hybrid-bellows-annelid/render.js').read_text()+'\n'+(root/'game/illustrated-rigs.js').read_text()
+    return painted_script
+
+
 def battle_script(root=ROOT):
-    """JS that defines window.LabBattle: Codex's rigs (all of them), the battle's rig table and the battle's own
-    drawing functions for the roster paintings and Arc Index."""
-    rigs = root / 'design/faction-mechanics'
-    names = [n for n in re.findall(r'<script src="([^"]+)"></script>', (rigs / 'index.html').read_text())
-             if n not in ('duel-profiles.js', 'duel.js', 'lab.js')]
-    assert len(names) >= 30, 'design/faction-mechanics/index.html: rig sources not found'
-    sources = '\n'.join((rigs / n).read_text() for n in names)
-    lab = (rigs / 'lab.js').read_text()
-    factions = _cut(lab, 'const factions = [', '\nconst units', 'lab.js factions')
-    machine = _cut(lab, 'function limb(', '\nfunction draw(now)', 'lab.js renderMachine')
-    table = (root / 'game/faction-rigs.js').read_text()
-    tail = 'return drawFactionRig;'
-    assert table.rstrip().endswith(tail), 'game/faction-rigs.js: unexpected ending'
-    table = table.rstrip()[:-len(tail)] + 'drawFactionRig.rigs=campaignRigs;' + tail
+    """Embed the same illustrated and story drawing functions as the game."""
     app = (root / 'game/app.js').read_text()
     codex = _cut(app, 'const CODEX=DATA.codexRoster', '\nfunction drawCharon', 'app.js roster and Arc Index drawing')
     codex = codex.replace('const CODEX=DATA.codexRoster', 'const CODEX=LAB.codexRoster', 1)   # the lab keeps the roster table beside DATA
@@ -71,14 +67,12 @@ def battle_script(root=ROOT):
     assert view and attacks and states and defeat, 'app.js: constants'
     arc = root / 'design/redesign/roster/rigs/prism-arcindex'
     arc_script = '\n'.join((arc / n).read_text() for n in ('parts.js', 'render.js'))
-    return (arc_script + '\nwindow.LabBattle=(()=>{let ctx;const tau=Math.PI*2;\n' + sources + '\n' + factions + '\n' + machine +
-            '\nconst drawFactionRig=(()=>{\n' + table + '\n})();\n'
+    return (arc_script + '\nwindow.LabBattle=(()=>{\n' + illustrated_script(root) + '\n'
             f'const VIEW_H={view.group(1)},GROUND=VIEW_H-{view.group(2)},ATTACKS={attacks.group(1)},STATE={states.group(1)},DEFEAT_CLIP={defeat.group(1)};\n'
-            # what the battle's functions read from the game: the stage (metrics[13]), the camera and the shared renderer R
             'const metrics=new Float64Array(32);let camera=0;const R={star,glowLine,ring,jointAltitude};'
             'const arcIndexRig=new ArcIndexRenderer(window.ArcIndexParts);\n' + codex +
-            '\nreturn {drawFactionRig,factions,VIEW_H,GROUND,ATTACKS,STATE,DEFEAT_CLIP,CODEX,codexLook,codexBase,codexTop,drawCodexUnit,drawCodexBase,drawArcIndex,arcIndexRig,'
-            'setStage(n){metrics[13]=n},renderMachine(c,unit,mode,t){ctx=c;try{renderMachine(unit,mode,t)}finally{ctx=null}}};\n})();')
+            '\nreturn {drawIllustratedRig,illustratedRigFor,illustratedRigs,VIEW_H,GROUND,ATTACKS,STATE,DEFEAT_CLIP,CODEX,codexLook,codexBase,codexTop,drawCodexUnit,drawCodexBase,drawArcIndex,arcIndexRig,'
+            'setStage(n){metrics[13]=n}};\n})();')
 
 
 def battle_data(root=ROOT):

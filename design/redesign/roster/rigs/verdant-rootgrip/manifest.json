@@ -1,0 +1,77 @@
+{
+  "unit": "verdant-rootgrip",
+  "source": "../../sprites/verdant-rootgrip.png",
+  "sourceSha256": "2b6ab7c71d8f2ae25dea0dfee1b8655a8059253b132d1507404e02676b254e9c",
+  "drawOrder": [
+    "brace",
+    "lower_root",
+    "chassis",
+    "upper_root"
+  ],
+  "parts": {
+    "brace": {
+      "path": "brace.png",
+      "origin": [
+        71,
+        25
+      ],
+      "pivot": [
+        23,
+        35
+      ],
+      "size": [
+        37,
+        84
+      ],
+      "sha256": "d7d9710d5991ab4e5864de21440eb268ed962e2261fdb0b13bf7b9f9b5aded2f"
+    },
+    "lower_root": {
+      "path": "lower_root.png",
+      "origin": [
+        113,
+        91
+      ],
+      "pivot": [
+        6,
+        13
+      ],
+      "size": [
+        68,
+        64
+      ],
+      "sha256": "cf314f91b3f4e7adf59088f45f8d155c057c695522b386f812245c04aae85940"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        89,
+        3
+      ],
+      "pivot": [
+        39,
+        151
+      ],
+      "size": [
+        46,
+        152
+      ],
+      "sha256": "2811cf6b28455d2ed7aba13a9a95b404cb2d0e4b1ac912ed21fbf619c880e814"
+    },
+    "upper_root": {
+      "path": "upper_root.png",
+      "origin": [
+        112,
+        32
+      ],
+      "pivot": [
+        7,
+        9
+      ],
+      "size": [
+        73,
+        59
+      ],
+      "sha256": "603652fa83495df6489973b89e204ed82050e440fd09b04bb16cb062af0eb275"
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "unit": "null-shardledger",
+  "source": "../../sprites/null-shardledger.png",
+  "sourceSha256": "f17dfb80bc6ffc0d239b56a844246443db52872d63932a5d632f7cfff4908acf",
+  "drawOrder": [
+    "left_plate",
+    "upper_plate",
+    "lower_plate",
+    "chassis"
+  ],
+  "parts": {
+    "left_plate": {
+      "path": "left_plate.png",
+      "origin": [
+        79,
+        3
+      ],
+      "pivot": [
+        31,
+        31
+      ],
+      "size": [
+        45,
+        121
+      ],
+      "sha256": "d3793ac4faa8f2490dac95a269c505052a3024889c5ac2d8595e74c58d564bf8"
+    },
+    "upper_plate": {
+      "path": "upper_plate.png",
+      "origin": [
+        130,
+        3
+      ],
+      "pivot": [
+        10,
+        22
+      ],
+      "size": [
+        46,
+        50
+      ],
+      "sha256": "25b7945c15e813ab5b43148a860d0e6d7437774bc6aee4e0b75d5912c81e7654"
+    },
+    "lower_plate": {
+      "path": "lower_plate.png",
+      "origin": [
+        125,
+        62
+      ],
+      "pivot": [
+        23,
+        39
+      ],
+      "size": [
+        50,
+        93
+      ],
+      "sha256": "63fd831c62fece7fdc15cac45fcd3c8bcc8681cefac79e147cbbdab687141de6"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        82,
+        3
+      ],
+      "pivot": [
+        46,
+        151
+      ],
+      "size": [
+        93,
+        152
+      ],
+      "sha256": "80e9c129191d321082c2334f9fd7cdb5884596e3d857a8872de960b246f04d96"
+    }
+  }
+}

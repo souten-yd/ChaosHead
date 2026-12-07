@@ -1,0 +1,77 @@
+{
+  "unit": "prism-forksentinel",
+  "source": "../../sprites/prism-forksentinel.png",
+  "sourceSha256": "581937f01f0c3c81849aa1e8a4be100edc4bba32e60fc68e5970490146b5ee39",
+  "drawOrder": [
+    "chassis",
+    "left_fork",
+    "right_fork",
+    "core"
+  ],
+  "parts": {
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        86,
+        4
+      ],
+      "pivot": [
+        42,
+        150
+      ],
+      "size": [
+        83,
+        151
+      ],
+      "sha256": "6a60cfb178754d83396a12f1390666e56f992194a1639ada3279f43ca1b10fb3"
+    },
+    "left_fork": {
+      "path": "left_fork.png",
+      "origin": [
+        97,
+        3
+      ],
+      "pivot": [
+        11,
+        44
+      ],
+      "size": [
+        39,
+        53
+      ],
+      "sha256": "05aa1d5f3cc813e4dd84980dbaad7cfe0cc5823523bdd25e866ce514522169a6"
+    },
+    "right_fork": {
+      "path": "right_fork.png",
+      "origin": [
+        125,
+        4
+      ],
+      "pivot": [
+        9,
+        42
+      ],
+      "size": [
+        44,
+        51
+      ],
+      "sha256": "094ec0d1a35f2e1733a49e6367874c25165e2d2b044fb283162c7187d3e07d9a"
+    },
+    "core": {
+      "path": "core.png",
+      "origin": [
+        86,
+        46
+      ],
+      "pivot": [
+        42,
+        39
+      ],
+      "size": [
+        84,
+        79
+      ],
+      "sha256": "b73e3db44674a0e4e47e00f5d8d64e5bbf575f811d2b99b4f13899a10b8e4cb5"
+    }
+  }
+}

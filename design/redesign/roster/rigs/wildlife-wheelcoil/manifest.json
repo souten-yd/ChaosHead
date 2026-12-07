@@ -1,0 +1,60 @@
+{
+  "unit": "wildlife-wheelcoil",
+  "source": "../../sprites/wildlife-wheelcoil.png",
+  "sourceSha256": "d09d58dc11dd3ecc831a75f7a8e5f31e49b01ee53ebd5f3d285b7496ee031d4f",
+  "drawOrder": [
+    "tip",
+    "chassis",
+    "head"
+  ],
+  "parts": {
+    "tip": {
+      "path": "tip.png",
+      "origin": [
+        133,
+        100
+      ],
+      "pivot": [
+        40,
+        11
+      ],
+      "size": [
+        59,
+        55
+      ],
+      "sha256": "3a89b4a5008bf1e8f6a4c2eaf863279da449e4e90fbe72be868a56d783ed95f2"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        52,
+        3
+      ],
+      "pivot": [
+        76,
+        151
+      ],
+      "size": [
+        151,
+        152
+      ],
+      "sha256": "ec9296ee2319c9850ef94ddae10a628f33911371c7499ad1f2d0fba2b1c10548"
+    },
+    "head": {
+      "path": "head.png",
+      "origin": [
+        99,
+        102
+      ],
+      "pivot": [
+        6,
+        23
+      ],
+      "size": [
+        63,
+        52
+      ],
+      "sha256": "5ee0a987daf3d562395f180116791998047142288c9fbac00ce75e2276117b2f"
+    }
+  }
+}

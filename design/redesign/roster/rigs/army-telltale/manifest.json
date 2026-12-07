@@ -1,0 +1,60 @@
+{
+  "unit": "army-telltale",
+  "source": "../../sprites/army-telltale.png",
+  "sourceSha256": "b484d9fa5ade94321dc937dbcf9b3fcf6a0e1671cab1f0fb983860c7e7386d1f",
+  "drawOrder": [
+    "rail",
+    "lens",
+    "chassis"
+  ],
+  "parts": {
+    "rail": {
+      "path": "rail.png",
+      "origin": [
+        131,
+        28
+      ],
+      "pivot": [
+        10,
+        14
+      ],
+      "size": [
+        20,
+        14
+      ],
+      "sha256": "8c776078edca06851c0d5dc10a0323249355759ff20c6b6b33aa43dc5a8489ad"
+    },
+    "lens": {
+      "path": "lens.png",
+      "origin": [
+        129,
+        3
+      ],
+      "pivot": [
+        10,
+        12
+      ],
+      "size": [
+        40,
+        25
+      ],
+      "sha256": "6a6ff6bcc22a18ff6add4348002618d24a2b7368c4c863304eaaeb313f1c2d81"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        34,
+        9
+      ],
+      "pivot": [
+        94,
+        145
+      ],
+      "size": [
+        187,
+        146
+      ],
+      "sha256": "06780a2066125e0716c1332f95ba8bbe25a98f1ec07d4fc9dbe12fffe61d71e1"
+    }
+  }
+}

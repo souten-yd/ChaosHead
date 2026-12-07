@@ -1,0 +1,94 @@
+{
+  "unit": "verdant-clampthicket",
+  "source": "../../sprites/verdant-clampthicket.png",
+  "sourceSha256": "5b68cbcb4c97509b01cdf26c8eeeb7239ad760994b5e498ea1ea4a58e430301c",
+  "drawOrder": [
+    "hindlegs",
+    "foreleg",
+    "chassis",
+    "skirt",
+    "crown"
+  ],
+  "parts": {
+    "hindlegs": {
+      "path": "hindlegs.png",
+      "origin": [
+        44,
+        93
+      ],
+      "pivot": [
+        50,
+        11
+      ],
+      "size": [
+        85,
+        62
+      ],
+      "sha256": "59e435867cce153f6a804f55ff4a10dfbca69f55ecb5603aba04bc07e4de12ad"
+    },
+    "foreleg": {
+      "path": "foreleg.png",
+      "origin": [
+        155,
+        78
+      ],
+      "pivot": [
+        9,
+        16
+      ],
+      "size": [
+        56,
+        77
+      ],
+      "sha256": "be8d8c67848e4e7f8cb6ec51370e10a4b3892965bcaae968db43e34897144765"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        48,
+        3
+      ],
+      "pivot": [
+        80,
+        151
+      ],
+      "size": [
+        163,
+        152
+      ],
+      "sha256": "0a20b7412bb41c393dfcd194aeaec907e3857614dba5b1e6b474015ca87ef9a7"
+    },
+    "skirt": {
+      "path": "skirt.png",
+      "origin": [
+        53,
+        41
+      ],
+      "pivot": [
+        73,
+        12
+      ],
+      "size": [
+        116,
+        91
+      ],
+      "sha256": "5498403711bfab81e28a5075791f5656042b46db501bdacf029d55209b90e0ee"
+    },
+    "crown": {
+      "path": "crown.png",
+      "origin": [
+        65,
+        3
+      ],
+      "pivot": [
+        67,
+        40
+      ],
+      "size": [
+        146,
+        52
+      ],
+      "sha256": "425f2eb66a257a147e8badc5f6d38342a6950b48591c2f2aa549dedf45a17cb2"
+    }
+  }
+}

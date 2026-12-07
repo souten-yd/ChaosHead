@@ -1,0 +1,77 @@
+{
+  "unit": "orbit-hoistkite",
+  "source": "../../sprites/orbit-hoistkite.png",
+  "sourceSha256": "95d5c8bfe3ab59cc99d23938b3248f37b64531810b610472770d9e1da3763719",
+  "drawOrder": [
+    "cradle",
+    "rear_nacelle",
+    "chassis",
+    "front_nacelle"
+  ],
+  "parts": {
+    "cradle": {
+      "path": "cradle.png",
+      "origin": [
+        89,
+        102
+      ],
+      "pivot": [
+        36,
+        3
+      ],
+      "size": [
+        81,
+        53
+      ],
+      "sha256": "031b7753b3a96a11a731fa9fc39f1beebef88ab2c4def7eefd06a909a99fecc2"
+    },
+    "rear_nacelle": {
+      "path": "rear_nacelle.png",
+      "origin": [
+        8,
+        30
+      ],
+      "pivot": [
+        35,
+        35
+      ],
+      "size": [
+        59,
+        60
+      ],
+      "sha256": "790fa23262af33a81bdc70c73655c91a7cd93b6c8e7313f37d3d98e3ef59c0bd"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        63,
+        45
+      ],
+      "pivot": [
+        65,
+        109
+      ],
+      "size": [
+        138,
+        78
+      ],
+      "sha256": "79ea94c8842b7bcc599283b3c58b744c77959ea2a59b69ed065c36620347ad96"
+    },
+    "front_nacelle": {
+      "path": "front_nacelle.png",
+      "origin": [
+        191,
+        30
+      ],
+      "pivot": [
+        25,
+        34
+      ],
+      "size": [
+        57,
+        59
+      ],
+      "sha256": "e631b2ee87eb67e1121c0aa142e7a08d9a17c7ab82c904fa366fe75e08050458"
+    }
+  }
+}

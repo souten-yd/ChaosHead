@@ -1,0 +1,77 @@
+{
+  "unit": "wildlife-ribbonray",
+  "source": "../../sprites/wildlife-ribbonray.png",
+  "sourceSha256": "b6aab76811c48a728489a2d1e20858f8f4cc7612e3548823ead274cc542cf2ec",
+  "drawOrder": [
+    "upper_fin",
+    "lower_fin",
+    "tail",
+    "chassis"
+  ],
+  "parts": {
+    "upper_fin": {
+      "path": "upper_fin.png",
+      "origin": [
+        83,
+        3
+      ],
+      "pivot": [
+        68,
+        58
+      ],
+      "size": [
+        119,
+        64
+      ],
+      "sha256": "5f2d2fb4986a4cf6ad02b1a86e4eeafbc2125c80961c35da03278aaa183dc063"
+    },
+    "lower_fin": {
+      "path": "lower_fin.png",
+      "origin": [
+        83,
+        66
+      ],
+      "pivot": [
+        64,
+        10
+      ],
+      "size": [
+        114,
+        89
+      ],
+      "sha256": "77b48965a7ebbe858f257aba9594372e56c9ac554a376cbd2261ccbf5c291db3"
+    },
+    "tail": {
+      "path": "tail.png",
+      "origin": [
+        31,
+        64
+      ],
+      "pivot": [
+        75,
+        8
+      ],
+      "size": [
+        82,
+        21
+      ],
+      "sha256": "36c656a7acf13d363e83c9a628096d7ec53843775cbc28df729ca0e8af4ebc38"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        95,
+        3
+      ],
+      "pivot": [
+        33,
+        151
+      ],
+      "size": [
+        130,
+        152
+      ],
+      "sha256": "2b1b2032c9ab3d03cb777ce2f9270dcb4e025cc729a8bce75fdc4133b8ef6ad5"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+[
+  {
+    "id": "wildlife-basaltbell",
+    "name": "玄武鐘のグレイザー",
+    "category": "wildlife",
+    "faction": "wildlife",
+    "role": "中ボス・渡り道の防衛",
+    "silhouette": "玄武岩のような背甲、鐘型の角質冠、低い六脚",
+    "motionPlan": "三対の脚で踏み替え、頭を沈めて突進し、冠を地面へ叩きつける"
+  },
+  {
+    "id": "army-telltale",
+    "name": "テールテイル",
+    "category": "machines",
+    "faction": "human-enemy",
+    "role": "偵察・遮蔽物越しの測距",
+    "silhouette": "三輪の低い装甲車体と二段伸縮の観測柱",
+    "motionPlan": "前輪を軸に回頭し、観測柱を伸ばして標的を捕捉する"
+  },
+  {
+    "id": "hybrid-bellows-annelid",
+    "name": "ベローズ・アンネリド",
+    "category": "hybrid",
+    "faction": "hybrid",
+    "role": "狭所進入・前後の固定靴での踏破",
+    "silhouette": "低く長い環節胴、前後の固定靴、胴中央の青銅製半籠",
+    "motionPlan": "後ろの靴を固定して前節を伸ばし、前を支点に後節を引き寄せる。攻撃時は縮んだ胴を一気に伸ばす"
+  },
+  {
+    "id": "orbit-periapsis",
+    "name": "ペリアプシス・スレッド",
+    "category": "machines",
+    "faction": "ally-orbit",
+    "role": "軌道施設の側方誘導・反転制動",
+    "silhouette": "細い船首、開口した姿勢制御環、二又の傾転推進器",
+    "motionPlan": "推進器を傾けて滑走と制動を切り替え、輪の軸をそろえて照射する"
+  },
+  {
+    "id": "swarm-shearstitch",
+    "name": "シアーステッチ",
+    "category": "machines",
+    "faction": "enemy-swarm",
+    "role": "三機分隊・狭路の開通",
+    "silhouette": "幅広の支持機、細身の切削機、左右に曲がる三日月形の中継機",
+    "motionPlan": "ずれた間隔で飛び、攻撃前に寄せ、迎撃時は上下へ離れて再合流する"
+  },
+  {
+    "id": "verdant-rootlantern",
+    "name": "ルートランタン",
+    "category": "hybrid",
+    "faction": "ally-verdant",
+    "role": "発光種子の運搬・根脚による防衛",
+    "silhouette": "琥珀色の種殻を抱く低い胴、葉状装甲、三本の根脚",
+    "motionPlan": "根脚を順に踏み替え、葉状装甲を開いて種殻を露出する"
+  },
+  {
+    "id": "ally-breakwater",
+    "name": "ブレイクウォーター・リフトランナー",
+    "category": "machines",
+    "faction": "human-ally",
+    "role": "救護輸送・障害物排除",
+    "silhouette": "青い低床客室、前のヒンジ式ランプ、後部の双発浮揚器",
+    "motionPlan": "浮揚器を傾けて滑走し、ランプを下ろして救護姿勢、引き上げて前面を保護する"
+  }
+]

@@ -1,0 +1,77 @@
+{
+  "unit": "ally-breakwater",
+  "source": "../../sprites/ally-breakwater.png",
+  "sourceSha256": "1b2316f6fe330a49fe329f17637e7bef3925b3a8f0f0ebfb451be3241a7b08a1",
+  "drawOrder": [
+    "rear_fan",
+    "fore_fan",
+    "ramp",
+    "chassis"
+  ],
+  "parts": {
+    "rear_fan": {
+      "path": "rear_fan.png",
+      "origin": [
+        9,
+        124
+      ],
+      "pivot": [
+        25,
+        5
+      ],
+      "size": [
+        36,
+        27
+      ],
+      "sha256": "50f72ed2ffee301436c1f7bf95bab63ff5e1885117bd7d7957afbe28cec9cb7d"
+    },
+    "fore_fan": {
+      "path": "fore_fan.png",
+      "origin": [
+        45,
+        131
+      ],
+      "pivot": [
+        24,
+        6
+      ],
+      "size": [
+        38,
+        24
+      ],
+      "sha256": "496c7383a21448075acbc68345b552668242f25146e883a6694341c5b7e11e13"
+    },
+    "ramp": {
+      "path": "ramp.png",
+      "origin": [
+        165,
+        120
+      ],
+      "pivot": [
+        7,
+        19
+      ],
+      "size": [
+        83,
+        34
+      ],
+      "sha256": "8fa5ea2e20a0730f8fc896fea0767d02b9bd5fe8a0cc7b074260210ad1c64304"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        8,
+        77
+      ],
+      "pivot": [
+        120,
+        77
+      ],
+      "size": [
+        178,
+        76
+      ],
+      "sha256": "a75ec34d8d8e2f2bd686a1e7b19067011a7a8c630c85f0231363791e96f3f122"
+    }
+  }
+}

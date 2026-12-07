@@ -1,0 +1,94 @@
+{
+  "unit": "wildlife-stoneshovel",
+  "source": "../../sprites/wildlife-stoneshovel.png",
+  "sourceSha256": "aa1464ba8b411e044c9b8155e9b17b7ec61d800578b0c4937865e7c2b7f3da28",
+  "drawOrder": [
+    "rear_feet",
+    "front_feet",
+    "chassis",
+    "jaw",
+    "shell"
+  ],
+  "parts": {
+    "rear_feet": {
+      "path": "rear_feet.png",
+      "origin": [
+        14,
+        86
+      ],
+      "pivot": [
+        50,
+        12
+      ],
+      "size": [
+        110,
+        69
+      ],
+      "sha256": "caaaa4e3ab80d1ba19e762c21ad1c15c379d2899e24ee3cadc6e96b2627869e2"
+    },
+    "front_feet": {
+      "path": "front_feet.png",
+      "origin": [
+        119,
+        89
+      ],
+      "pivot": [
+        27,
+        7
+      ],
+      "size": [
+        55,
+        66
+      ],
+      "sha256": "89e564657fb59f369f0cce2c19c79ba11702d4fd551d5ad3378b19cd6d7b0ba0"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        8,
+        75
+      ],
+      "pivot": [
+        120,
+        79
+      ],
+      "size": [
+        237,
+        77
+      ],
+      "sha256": "b28cb64ad2f1f60b50121f43e9f122adb137bba515bc306eca3f56e5da2c1a2c"
+    },
+    "jaw": {
+      "path": "jaw.png",
+      "origin": [
+        163,
+        87
+      ],
+      "pivot": [
+        8,
+        21
+      ],
+      "size": [
+        85,
+        66
+      ],
+      "sha256": "91f4797b017ce68c8871cf8e5c51e13c32adb8d7c55db5336806494b0a80dd64"
+    },
+    "shell": {
+      "path": "shell.png",
+      "origin": [
+        8,
+        9
+      ],
+      "pivot": [
+        101,
+        83
+      ],
+      "size": [
+        240,
+        96
+      ],
+      "sha256": "f023d21dc2d35b5c4c5cfdf3a5573fd1394196f39021516286c5be7d285ed728"
+    }
+  }
+}

@@ -137,7 +137,7 @@ void startBattle(bool training,uint16_t stageOverride=0){
  arcIndex.release();factionArt.release();
  audio.stop();storage.images.clear();renderer.flushRle();startLoading();uint32_t start=millis();
  uint16_t stageId=stageOverride?stageOverride:training?5:selectedStage;practice=training;storyPlayer.enabled=!training&&storyEnabled&&chaos::story::released(stageId);storyImportant=storyOutcome=chapterClosed=false;auto c=storage.stage(stageId);SaveData session=save;if(training||rehearsal){session.baseLevel=4;session.fortressLevels[session.fortress]=4;for(size_t i=0;i<kDeckSize;i++)session.armor[i]=session.frame[i]=session.weaponLevel[i]=3;sealSave(session);}
- if(device::httpMode())device::loadProgress().total=storage.plan(session,c)+audio.plannedBytes(c.faction);loadPhase("STORY");if(storyPlayer.enabled)storyPlayer.prepare(stageId,forceOpening||!storyPlayer.openingSeen());else storyPlayer.clear();loadPhase("UNITS");storage.prepare(session,c);arcIndex.preload(session,storage.mounted);factionArt.preload(c,storage.mounted);bossMusic=false;loadPhase("SOUND");if(storyPlayer.enabled)prepareStoryAudio(c.faction,stageId,forceOpening||!storyPlayer.openingSeen());else audio.prepare(c.faction);stopLoading();storage.images.lock(true);if(!battle.start(session,c,fixedSeed?fixedSeed:(millis()|1))){message("INVALID STAGE / DECK");prepareHangar();return;}battle.storyMode=storyPlayer.enabled;if(training||rehearsal)battle.energy=9999;cues.start();unlockedAtStart=save.unlocked;
+ if(device::httpMode())device::loadProgress().total=storage.plan(session,c)+audio.plannedBytes(c.faction);loadPhase("STORY");if(storyPlayer.enabled)storyPlayer.prepare(stageId,forceOpening||!storyPlayer.openingSeen());else storyPlayer.clear();loadPhase("UNITS");storage.prepare(session,c);arcIndex.preload(session,storage.mounted);factionArt.preload(c,session,storage.mounted);bossMusic=false;loadPhase("SOUND");if(storyPlayer.enabled)prepareStoryAudio(c.faction,stageId,forceOpening||!storyPlayer.openingSeen());else audio.prepare(c.faction);stopLoading();storage.images.lock(true);if(!battle.start(session,c,fixedSeed?fixedSeed:(millis()|1))){message("INVALID STAGE / DECK");prepareHangar();return;}battle.storyMode=storyPlayer.enabled;if(training||rehearsal)battle.energy=9999;cues.start();unlockedAtStart=save.unlocked;
 #ifdef CHAOS_STOPWATCH
  ringPrepareBattle();
 #endif
@@ -293,7 +293,19 @@ void ringPrepareBattle(){
 void drawBattle(){
  {device::Timed t(device::PsBg);renderer.background(battle.stage.background,int(camera));canvas.setClipRect(0,25,320,140);}
  {device::Timed t(device::PsFort);renderer.fortress(battle.settings.fortress,battle.settings.baseLevel,0,-int(camera));renderer.fortress(battle.stage.fortress,battle.stage.fortressLevel,1,1056-int(camera));}
- {device::Timed t(device::PsUnits);for(const auto&u:battle.units){if(u.used&&u.catalogIndex==kCharonIndex)storyPlayer.drawBoss(canvas,u,int(camera));else if(factionArt.draw(canvas,u,int(camera))){const int x=int(u.x)-int(camera);if(x>=-72&&x<=392)renderer.unitAttackEffect(u,int(camera),x-9,126);}else if(!arcIndex.draw(canvas,u,int(camera)))renderer.unit(u,int(camera),battle.settings.technology[battle.settings.activeTech]?battle.settings.activeTech+1:0);}}
+ {
+  device::Timed t(device::PsUnits);
+  for(const auto&u:battle.units){
+   bool customAttack=false;
+   if(u.used&&u.catalogIndex==kCharonIndex)storyPlayer.drawBoss(canvas,u,int(camera));
+   else if(factionArt.draw(canvas,u,int(camera),customAttack)){
+    const int x=int(u.x)-int(camera);
+    if(!customAttack&&x>=-72&&x<=392)renderer.unitAttackEffect(u,int(camera),x+(u.side?-9:9),126);
+   }else if(!arcIndex.draw(canvas,u,int(camera))){
+    renderer.unit(u,int(camera),battle.settings.technology[battle.settings.activeTech]?battle.settings.activeTech+1:0);
+   }
+  }
+ }
  {device::Timed t(device::PsFx);for(const auto&p:battle.projectiles)if(p.used&&!(device::opt.cull&&(p.x-camera<-4||p.x-camera>324)))canvas.fillCircle(int(p.x-camera),128,2,ui::kAmber);
  int lodSkip=device::opt.lod&&lastIntervalUs>50000?1:0,pi=0;for(const auto&p:battle.particles)if(p.life){if(lodSkip&&(pi++&1))continue;int px=int(p.x-camera),py=int(p.y);if(device::opt.cull&&(px<-2||px>321))continue;if(p.life>300)canvas.fillRect(px,py<152?py:152,2,2,p.color);else canvas.drawPixel(px,py<153?py:153,p.color);}
  renderer.impacts(int(camera));
@@ -793,7 +805,7 @@ void runtimeSetup(){
  canvas.setColorDepth(16);canvas.setPsram(false);/* 実測（12/06）: PSRAM のフレームバッファは描画が 144ms（60 体）。内部 RAM に置き、足りなければ PSRAM へ戻す */canvas.setSwapBytes(true)/* SD の RGB565 はリトルエンディアン＝そのままの値。false だと表示器の順として扱われ色が崩れた（実機で確認） */;
  if(!canvas.createSprite(320,240)){canvas.setPsram(true);}
  if(!canvas.getBuffer()&&!canvas.createSprite(320,240)){M5.Display.fillScreen(0);M5.Display.setCursor(5,30);M5.Display.print("Framebuffer allocation failed");return;}
- 
+
 #ifdef CHAOS_STOPWATCH
  presenter.setMode(device::PresentMode::Full); // 画面は PSRAM の枠＋自動の転送（DMA の二重化・差分は効かない）。canvas を 1 回で送る
 #else

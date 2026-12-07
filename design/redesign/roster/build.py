@@ -21,12 +21,22 @@ def build():
     records = []
     hashes = set()
     identities = set()
-    for atlas_id, config in sources.items():
-        category = config.get("category", atlas_id)
+    batches = [
+        (atlas_id, config, json.loads((ROOT / f'{atlas_id}.json').read_text()), ROOT / 'source' / f'{atlas_id}.png')
+        for atlas_id, config in sources.items()
+    ]
+    for design in json.loads((ROOT / 'originals.json').read_text()):
+        source = ROOT / 'source' / f"{design['id']}.png"
+        with Image.open(source) as original:
+            if 'A' not in original.getbands():
+                raise ValueError(f'{source.name} must have an alpha channel')
+            width, height = original.size
+        config = {'size': [width, height], 'edges': [0, width], 'category': design['category']}
+        batches.append((design['id'], config, [design], source))
+    for atlas_id, config, designs, source in batches:
+        category = config.get('category', atlas_id)
         if category not in categories:
             raise ValueError(f'Unknown category: {category}')
-        designs = json.loads((ROOT / f'{atlas_id}.json').read_text())
-        source = ROOT / 'source' / f'{atlas_id}.png'
         atlas = Image.open(source).convert('RGBA')
         edges = config.get('edges')
         polygons = config.get('polygons')

@@ -16,7 +16,7 @@ const SPRITE_FACTION={human:'human-enemy',null:'enemy-null',swarm:'enemy-swarm',
 const ENV=DATA.environments.map(e=>e.key);
 const factionNames=new Map(DATA.units.map(u=>[u.faction,u.factionName]));
 const indexOfRuntime=new Map(LAB.runtimeKeys.map((k,i)=>[k,i]));
-const rigTable=B.drawFactionRig.rigs;
+const rigTable=B.illustratedRigs;
 
 /* ---- どの作戦に出るか（runtime/catalog.json の stages）と、物語の配置（story/roster_placement.json） ---- */
 const appear=DATA.units.map(()=>[]);
@@ -30,12 +30,11 @@ const stageOf=n=>LAB.stages[n-1];
 /* ---- 一覧の項目 ---- */
 const entries=[],byId=new Map();
 function add(e){entries.push(e);byId.set(e.id,e);return e}
-DATA.units.forEach((unit,index)=>{const rig=rigTable.get(unit.key),has=rig&&rig.unit,arc=unit.key==='ally-prism-00';
- add({id:'u:'+unit.key,type:'unit',unit,index,faction:unit.faction,kind:has?'rig':arc?'arc':'core',rig:has?rig:null,
-  name:has?rig.unit.name:unit.name,sub:unit.key,search:[unit.name,unit.key,has?rig.unit.name+' '+rig.unit.id:''].join(' ').toLowerCase()})});
-const used=new Set([...rigTable.values()].filter(r=>r.unit).map(r=>r.unit.id));let rigTotal=0;
-for(const [label,units] of B.factions)for(const rigUnit of units){rigTotal++;if(used.has(rigUnit.id))continue;
- add({id:'r:'+rigUnit.id,type:'lab',rigUnit,faction:RIG_FACTION[label]||label,kind:'lab',name:rigUnit.name,sub:rigUnit.id,search:(rigUnit.name+' '+rigUnit.id+' '+label).toLowerCase()})}
+DATA.units.forEach((unit,index)=>{
+ const rig=rigTable.get(unit.key),arc=unit.key==='ally-prism-00';
+ add({id:'u:'+unit.key,type:'unit',unit,index,faction:unit.faction,kind:rig?'rig':arc?'arc':'core',rig,
+  name:unit.name,sub:unit.key,search:(unit.name+' '+unit.key).toLowerCase()})});
+const rigTotal=rigTable.size;
 {const seen=new Map(),use=(sprite,role,stage,index)=>{const id='c:'+sprite+'/'+role;let e=seen.get(id);
   if(!e){const s=role==='base'?CODEX.sprites[sprite+'/base']:placement(stage,index,role==='boss');if(!s)return;
    const unit=index!=null?DATA.units[index]:null;
@@ -63,12 +62,12 @@ function fighterOf(spec,target){return {state:spec.state,attack:spec.attack,side
 function paint(g,spec,x,target,phase,fx){
  const unit=spec.unit,fighter=fighterOf(spec,target),scale=spec.boss?1.25:1,type=ATTACKS[spec.attack]||unit.primary;
  B.setStage(spec.stage||0);
- const codex=B.codexLook(fighter);
+ const codex=B.codexLook(fighter,unit);
  if(codex){B.drawCodexUnit(g,fighter,x,codex,unit,fx,phase,type);return 'codex'}
- if(B.drawFactionRig(g,unit,fighter,x,GROUND,phase,scale,fx,target))return 'rig';
+ if(B.drawIllustratedRig(g,unit,fighter,x,GROUND,phase,scale,fx,target,spec.stage))return 'rig';
  if(B.drawArcIndex(g,unit,fighter,x,phase,scale,fx))return 'arc';
  drawCore(g,unit,fighter,x,phase,scale,type);return 'core'}
-function expectedPath(spec){if(placement(spec.stage,spec.index,spec.boss))return 'codex';if(B.drawFactionRig.has(spec.unit.key))return 'rig';
+function expectedPath(spec){const rig=B.illustratedRigFor(spec.unit.key,spec.stage,spec.boss),st=CODEX.stages[spec.stage];const id=spec.boss?st?.boss:st?.skins?.[spec.index];if(placement(spec.stage,spec.index,spec.boss)&&rig?.placement!==id)return 'codex';if(rig)return 'rig';
  if(spec.unit.key==='ally-prism-00'&&spec.attack===0)return 'arc';return 'core'}
 
 /* ---- 選択と動き ---- */
@@ -76,14 +75,20 @@ const dom={};for(const id of ['blStage','blPhase','blNote','blMotions','blPause'
 const sel={entry:null,unit:null,index:null,stage:0,boss:false,view:'battle',motions:[],motion:0,path:''};
 let animMs=0,fxMs=0,playing=true,last=0,dirty=true,stageVisible=true,view={z:2,w:WIDE.base,top:0,rows:152};
 function clipOf(state){return (sel.unit&&sel.unit.rig.clips[state])||DEFEAT_CLIP}
-function zoomed(){return sel.entry&&(sel.entry.type==='lab'||sel.view==='zoom')}
-function rigUnitOf(){const e=sel.entry;return e.type==='lab'?e.rigUnit:e.rig?e.rig.unit:null}
 function buildMotions(){const e=sel.entry;let list;
  if(e.type==='base')list=[{label:'待機',base:'idle'},{label:'被弾',base:'hit'}];
- else if(zoomed()){const r=rigUnitOf();list=['待機','移動',...r.weapons].map((label,mode)=>({label:mode>1?`攻撃 ${mode-1}: ${label}`:label,mode}))}
- else{const path=expectedPath({...sel,attack:weaponIndex()});
-  if(path==='rig'){const w=sel.entry.rig.unit.weapons;list=[{label:'待機',state:0},{label:'移動',state:1},{label:'攻撃 1: '+w[0],state:2,attack:0},{label:'攻撃 2: '+w[1],state:2,attack:4},{label:'攻撃 3: '+w[2],state:2,attack:5},{label:'被弾',state:3},{label:'撃破',state:4}]}
-  else{list=[0,1,2,3,4].map(state=>({label:STATE_LABEL[state],state,attack:weaponIndex()}));if(path!=='codex')list.push({label:'勝利',state:5,attack:weaponIndex()})}}
+ else{
+  const path=expectedPath({...sel,attack:weaponIndex()});
+  const primary=ATTACKS.indexOf(sel.unit.primary);
+  const attack=path==='rig'?(sel.boss?6:primary):weaponIndex();
+  list=[0,1,2,3,4].map(state=>({label:STATE_LABEL[state],state,attack}));
+  if(path==='rig'&&!sel.boss){
+   for(const alternative of Object.keys(B.illustratedRigFor(sel.unit.key,sel.stage,sel.boss)?.alternate||{}).map(Number)){
+    if(alternative!==attack)list.push({label:ATTACKS[alternative],state:2,attack:alternative});
+   }
+  }
+  if(path!=='codex')list.push({label:'勝利',state:5,attack});
+ }
  const keep=sel.motions[sel.motion]?sel.motions[sel.motion].label:null;sel.motions=list;sel.motion=Math.max(0,list.findIndex(m=>m.label===keep));
  dom.blMotions.replaceChildren(...list.map((m,i)=>el('button',{textContent:m.label,onclick:()=>setMotion(i)})));markMotion()}
 function markMotion(){[...dom.blMotions.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===sel.motion))}
@@ -110,12 +115,12 @@ function syncStage(){const e=sel.entry,list=e.type==='unit'||e.type==='roster'?a
  if(e.type==='base')for(const u of e.uses)options.push(el('option',{value:String(u.stage),textContent:`作戦 ${String(u.stage).padStart(2,'0')} の敵の拠点`}));
  dom.blStageSel.replaceChildren(...options);dom.blStageSel.value=sel.stage?sel.stage+(sel.boss?':b':''):'';dom.blStageSel.disabled=options.length<2;
  if(sel.stage){const row=stageOf(sel.stage);if(row&&ENV[row[4]])dom.blEnv.value=ENV[row[4]]}
- const core=e.type!=='lab'&&e.type!=='base'&&!zoomed()&&['core','arc'].includes(expectedPath({...sel,attack:0}));dom.blWeaponWrap.hidden=!core}
+ const core=e.type!=='lab'&&e.type!=='base'&&sel.view!=='zoom'&&['core','arc'].includes(expectedPath({...sel,attack:0}));dom.blWeaponWrap.hidden=!core}
 function setStage(stage,boss){sel.stage=stage||0;sel.boss=!!boss&&!!stage;animMs=0;syncStage();buildMotions();info();resize()}
 function setView(v){if(!(sel.entry.type==='unit'&&sel.entry.rig))return;sel.view=v;dom.blView.value=v;animMs=0;syncStage();buildMotions();info();dirty=true}
 
 /* ---- 説明 ---- */
-function info(){const e=sel.entry,r=e.type==='base'?null:rigUnitOf(),box=dom.blInfo,kids=[];
+function info(){const e=sel.entry,box=dom.blInfo,kids=[];
  const path=e.type==='base'?'codex':e.type==='lab'?'lab':expectedPath({...sel,attack:weaponIndex()});
  kids.push(el('h3',{textContent:path==='codex'?(e.type==='base'?e.sprite.label:placement(sel.stage,sel.index,sel.boss).label):e.name}));
  kids.push(el('div',{className:'key',textContent:[e.type==='lab'?e.sub:e.type==='base'?e.spriteId:sel.unit.key,factionNames.get(e.faction)||e.faction,sel.unit&&e.type!=='lab'?sel.unit.name:null].filter(Boolean).join(' ・ ')}));
@@ -123,9 +128,7 @@ function info(){const e=sel.entry,r=e.type==='base'?null:rigUnitOf(),box=dom.blI
  else kids.push(el('div',{className:'bl-order'},el('span',{textContent:'戦闘の描き方'}),...ORDER.flatMap(([key,label],i)=>[i?el('span',{textContent:'→'}):null,el('span',{className:'tag'+(key===path?' onpath':''),textContent:label})])));
  if(path==='codex'){const s=e.type==='base'?e.sprite:placement(sel.stage,sel.index,sel.boss);
   kids.push(el('p',{},el('span',{className:'tag amber',textContent:'Codex の roster の絵'}),` ${s.name}。作戦 ${sel.stage} の${e.type==='base'?'敵の拠点':sel.boss?'大型機':'敵の編成の 1 種類'}として、見た目だけを替える（強さ・当たり・時間は元の機体のまま。CoreS3 は元の絵）。`));
-  if(e.type!=='base')kids.push(el('p',{className:'note',textContent:`元の機体: ${sel.unit.name}（${sel.unit.key}）${byId.get('u:'+sel.unit.key).rig?' ・ 配置の無い作戦では関節つきの機体「'+byId.get('u:'+sel.unit.key).rig.unit.name+'」':''}。一枚絵なので、動きは位置・傾き・明滅だけ。`}))}
- if(r&&path!=='codex'){kids.push(el('p',{},el('span',{className:'tag cyan',textContent:r.rank}),' '+r.mobility));kids.push(el('p',{className:'note',textContent:r.origin}));
-  kids.push(el('p',{className:'note',textContent:'武装: '+r.weapons.join(' ／ ')+(e.type==='unit'&&!zoomed()?'。戦闘では機体の武装の種類で動きが決まる（特殊兵装 = 攻撃 2、最強・必殺 = 攻撃 3、ほかは攻撃 1）。':'')}))}
+  if(e.type!=='base')kids.push(el('p',{className:'note',textContent:`元の機体: ${sel.unit.name}（${sel.unit.key}）${byId.get('u:'+sel.unit.key).rig?' ・ 配置の無い作戦では関節つきの機体「'+byId.get('u:'+sel.unit.key).name+'」':''}。一枚絵なので、動きは位置・傾き・明滅だけ。`}))}
  if(path==='core'||path==='arc')kids.push(el('p',{className:'note',textContent:path==='arc'?'Codex の Arc Index の関節つきの絵（ビームのときだけ。ほかの武装は共通の芯）。':'元の 48px の絵を部位に分けて関節で動かす共通の芯。'}));
  if(e.type==='unit'||e.type==='roster'){const list=appear[sel.index];
   if(!list.length)kids.push(el('p',{className:'note',textContent:sel.unit.side==='ally'?'自軍の編成で出す機体（敵の編成には入っていない）。':'どの作戦の敵の編成にも入っていない。'}));
@@ -138,7 +141,7 @@ function info(){const e=sel.entry,r=e.type==='base'?null:rigUnitOf(),box=dom.blI
 
 /* ---- 再生 ---- */
 function frameOf(){const e=sel.entry;if(!e||e.type==='base'||sel.boss)return WIDE;const s=e.type!=='lab'&&placement(sel.stage,sel.index,false);
- if(s&&s.h+(s.lift||(s.air?10:0))>70)return WIDE;if(e.rig&&e.rig.unit.rank!=='機体')return WIDE;return CLOSE}
+ if(s&&s.h+(s.lift||(s.air?10:0))>70)return WIDE;if(sel.view==='zoom')return CLOSE;return CLOSE}
 function resize(){const c=dom.blStage,dpr=window.devicePixelRatio||1,f=frameOf(),pixels=Math.max(f.base,Math.round((c.parentElement.clientWidth||608)*dpr));
  view.z=Math.max(1,Math.round(pixels/f.base));view.w=Math.ceil(pixels/view.z);
  /* 高さは幅の半分（拡大の表示と同じ比）。地面が下に来るように切り取る */view.rows=Math.round(view.w/2);view.top=GROUND+f.below-view.rows;
@@ -146,10 +149,7 @@ function resize(){const c=dom.blStage,dpr=window.devicePixelRatio||1,f=frameOf()
 function drawStage(){const c=dom.blStage,g=c.getContext('2d'),e=sel.entry,m=sel.motions[sel.motion];if(!e||!m)return;
  const phase=phaseNow();let path;
  g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;
- if(m.mode!=null){/* Codex の試験場と同じ 640x320 の場面（関節と武装を大きく） */
-  const k=c.height/320;g.fillStyle='#0c151d';g.fillRect(0,0,c.width,c.height);g.setTransform(k,0,0,k,(c.width-640*k)/2,0);g.imageSmoothingEnabled=true;
-  B.renderMachine(g,rigUnitOf(),m.mode,animMs/1000);path=e.type==='lab'?'lab':'rig'}
- else{const W=view.w,side=e.type==='base'?1:sel.unit.side==='enemy'?1:0,x=Math.round(W*(side?.66:.34)),target=Math.round(W*(side?.26:.74));
+ {const W=view.w,side=e.type==='base'?1:sel.unit.side==='enemy'?1:0,x=Math.round(W*(side?.66:.34)),target=Math.round(W*(side?.26:.74));
   g.setTransform(view.z,0,0,view.z,0,-view.top*view.z);g.imageSmoothingEnabled=false;
   stageEnvironment(g,W,VIEW_H,0,dom.blEnv.value);
   if(e.type==='base'){B.setStage(sel.stage);const s=B.codexBase();g.save();g.translate(W-20,0);g.scale(-1,1);if(s)B.drawCodexBase(g,s,0,fxMs/1000,m.base,phase);g.restore();path='codex'}
@@ -181,7 +181,6 @@ dom.blWeapon.append(el('option',{value:'primary',textContent:'標準武装（機
 /* ---- 一覧: 止め絵。見えている札だけ描き、外れたら canvas を手放す ---- */
 const THUMB_W=96,THUMB_H=64;
 function thumb(canvas,e){const k=Math.min(2,window.devicePixelRatio||1);canvas.width=THUMB_W*k;canvas.height=THUMB_H*k;const g=canvas.getContext('2d');g.setTransform(k,0,0,k,0,0);
- if(e.type==='lab'){g.scale(.3,.3);g.translate(-105,-53);B.renderMachine(g,e.rigUnit,0,.9);return}
  if(e.type==='base'||e.type==='roster'){const s=e.sprite,done=()=>{if(!canvas.width)return;const f=Math.min((THUMB_W-8)/s.w,(THUMB_H-6)/s.h,1.6);g.imageSmoothingQuality='high';g.drawImage(s.image,(THUMB_W-s.w*f)/2,THUMB_H-3-s.h*f,s.w*f,s.h*f)};
   if(!s.image){s.image=new Image();s.image.src=s.src}if(s.image.complete&&s.image.naturalWidth)done();else s.image.addEventListener('load',done,{once:true});return}
  const unit=e.unit,enemy=unit.side==='enemy',spec={unit,index:e.index,stage:0,boss:false,state:0,attack:Math.max(0,ATTACKS.indexOf(unit.primary))};

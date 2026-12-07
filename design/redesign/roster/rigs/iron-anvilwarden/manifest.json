@@ -1,0 +1,77 @@
+{
+  "unit": "iron-anvilwarden",
+  "source": "../../sprites/iron-anvilwarden.png",
+  "sourceSha256": "993f20d5116a1d5c3d816f39e4196dd010591478ede27956d27978aff83afdff",
+  "drawOrder": [
+    "chassis",
+    "far_ram",
+    "shield",
+    "near_ram"
+  ],
+  "parts": {
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        14,
+        12
+      ],
+      "pivot": [
+        114,
+        142
+      ],
+      "size": [
+        222,
+        143
+      ],
+      "sha256": "e87a4e10b157da7650773431c12ab5adb427e78a23829b6d181e92e2aa4763dd"
+    },
+    "far_ram": {
+      "path": "far_ram.png",
+      "origin": [
+        171,
+        13
+      ],
+      "pivot": [
+        11,
+        16
+      ],
+      "size": [
+        62,
+        116
+      ],
+      "sha256": "84dceb19801b142e7ee63fd98d64fc71c562663217fc718443ecc2cccc6127a6"
+    },
+    "shield": {
+      "path": "shield.png",
+      "origin": [
+        85,
+        96
+      ],
+      "pivot": [
+        19,
+        12
+      ],
+      "size": [
+        156,
+        59
+      ],
+      "sha256": "b84d67cb5a7fa181fcf15033e98c7f62d552658ee5f25bb408d35260ed998195"
+    },
+    "near_ram": {
+      "path": "near_ram.png",
+      "origin": [
+        110,
+        3
+      ],
+      "pivot": [
+        25,
+        22
+      ],
+      "size": [
+        80,
+        122
+      ],
+      "sha256": "4038fb769c3df3fb377e628de36d2fe06655360f482950814e665882e22404a3"
+    }
+  }
+}

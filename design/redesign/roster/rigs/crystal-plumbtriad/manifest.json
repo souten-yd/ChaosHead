@@ -1,0 +1,94 @@
+{
+  "unit": "crystal-plumbtriad",
+  "source": "../../sprites/crystal-plumbtriad.png",
+  "sourceSha256": "b5a09c9e83e1a676178123881505184270f0b856434c5aa4949694b4b7e4cc2d",
+  "drawOrder": [
+    "left_leg",
+    "right_leg",
+    "probe",
+    "chassis",
+    "lens"
+  ],
+  "parts": {
+    "left_leg": {
+      "path": "left_leg.png",
+      "origin": [
+        81,
+        58
+      ],
+      "pivot": [
+        35,
+        2
+      ],
+      "size": [
+        39,
+        97
+      ],
+      "sha256": "63f11d4d1c720714dc6ba17a0934282b015190be7411b3cb9646cc71f2156acd"
+    },
+    "right_leg": {
+      "path": "right_leg.png",
+      "origin": [
+        135,
+        57
+      ],
+      "pivot": [
+        1,
+        4
+      ],
+      "size": [
+        39,
+        97
+      ],
+      "sha256": "157480318b650c00f7dc52a87bc69fc853a96406c417233a22031d3427f7d8ac"
+    },
+    "probe": {
+      "path": "probe.png",
+      "origin": [
+        108,
+        69
+      ],
+      "pivot": [
+        15,
+        3
+      ],
+      "size": [
+        21,
+        85
+      ],
+      "sha256": "a00ce90dadfbfb710df5c1c08e356e491e76c5c9e9f861047b4f93d1a1f5dce0"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        105,
+        38
+      ],
+      "pivot": [
+        23,
+        116
+      ],
+      "size": [
+        60,
+        99
+      ],
+      "sha256": "812cd702d826bb599b865fc44c4543f7cd64e5ce2e853ca4a217483e18e2a7c0"
+    },
+    "lens": {
+      "path": "lens.png",
+      "origin": [
+        111,
+        3
+      ],
+      "pivot": [
+        20,
+        45
+      ],
+      "size": [
+        63,
+        54
+      ],
+      "sha256": "19fada4413f8d3e63bccf37b3e0aa72eaf9dccc485acd6dde68f7706e3f0d37e"
+    }
+  }
+}

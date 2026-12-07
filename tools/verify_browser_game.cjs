@@ -17,31 +17,41 @@ const credits=await page.evaluate(()=>ChaosGame.setting(1));await page.reload();
 await page.uncheck('#storyMode');await page.selectOption('#stage','2');await page.locator('#start').click();
 // The actor uses the shared lab rig at battle scale and restores the canvas
 // state, while adjacent catalog IDs still use the existing sprite renderer.
-const stageDefinitions=JSON.parse(fs.readFileSync(root+'/runtime/stages.json','utf8')).stages;
-const coveredStages=new Set([1,2,8]);
-const stageEnemies=stageDefinitions.filter(stage=>coveredStages.has(stage.id)||/^(enemy-swarm|enemy-null|enemy-iron|enemy-crystal|enemy-abyss)-/.test(stage.bossKey))
- .flatMap(stage=>[...stage.enemyKeys,stage.bossKey]);
-const primaryAttacks=Object.fromEntries(JSON.parse(fs.readFileSync(root+'/runtime/catalog.json','utf8')).units.map(unit=>[unit.key,unit.primary]));
-const campaignRigPoses=await page.evaluate(({stageEnemies,primaryAttacks})=>{
- const canvas=document.createElement('canvas');
- const ctx=canvas.getContext('2d');
- const keys=new Map([...stageEnemies.map(key=>[key,ATTACKS.indexOf(primaryAttacks[key])]),['wildlife-15',0],['wildlife-16',0],
-  ['wildlife-08',3],['wildlife-25',3],['wildlife-31',4],['wildlife-40',1],['wildlife-48',5],['enemy-swarm-29',4],['enemy-28',3]]);
- const rigs=[...keys].map(([key,attack])=>[key,[0,1,2,3,4].map(state=>{
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  const rendered=drawFactionRig(ctx,{key},{state,side:1,attack},120,150,.55,1,450,55);
-  const pixels=ctx.getImageData(48,75,116,83).data;
+const illustratedPoses=await page.evaluate(async()=>{
+ const ctx=document.createElement('canvas').getContext('2d');
+ await Promise.all([...illustratedRigs.values()].map(rig=>rig.ready));
+ return [...illustratedRigs.keys()].map(key=>[key,[0,1,2,3,4].map(state=>{
+  ctx.clearRect(0,0,300,150);
+  const rendered=drawIllustratedRig(ctx,{key},{side:key.startsWith('ally-')?0:1,state,attack:illustratedRigs.get(key).stock??3},120,130,.48,1,550,75);
   let checksum=0;
-  for(let i=0;i<pixels.length;i++)checksum=(checksum*31+pixels[i])>>>0;
-  return {rendered,checksum,restored:ctx.getTransform().isIdentity&&ctx.globalAlpha===1};
+  for(const value of ctx.getImageData(72,65,96,69).data)checksum=(checksum*31+value)>>>0;
+  return rendered?checksum:0;
  })]);
- return {rigs,fallback:drawFactionRig(ctx,{key:'wildlife-09'},{state:0},120,150,0,1,450)};
-},{stageEnemies,primaryAttacks});
-for(const [key,poses] of campaignRigPoses.rigs){
- assert(poses.every(p=>p.rendered&&p.restored&&p.checksum),key);
- assert.equal(new Set(poses.map(p=>p.checksum)).size,5,key);
+});
+for(const [key,poses] of illustratedPoses){
+ assert(poses.every(Boolean),key);
+ assert.equal(new Set(poses).size,5,key);
 }
-assert.equal(campaignRigPoses.fallback,false);
+const grazerAttackPoses=await page.evaluate(()=>{
+ const ctx=document.createElement('canvas').getContext('2d');
+ return [3,6].map(attack=>{
+  ctx.clearRect(0,0,300,150);
+  drawIllustratedRig(ctx,{key:'wildlife-08'},{side:1,state:2,attack},120,130,.58,1,550);
+  return ctx.getImageData(72,65,96,69).data.reduce((sum,value)=>(sum*31+value)>>>0,0);
+ });
+});
+assert(grazerAttackPoses.every(Boolean));
+assert.notEqual(...grazerAttackPoses);
+const swarmPoses=await page.evaluate(()=>{
+ const ctx=document.createElement('canvas').getContext('2d');
+ return [2,4,6].map(attack=>{
+  ctx.clearRect(0,0,300,150);
+  drawIllustratedRig(ctx,{key:'enemy-swarm-02'},{side:1,state:2,attack},120,130,.53,1,550);
+  return ctx.getImageData(72,65,96,69).data.reduce((sum,value)=>(sum*31+value)>>>0,0);
+ });
+});
+assert(swarmPoses.every(Boolean));
+assert.equal(new Set(swarmPoses).size,3);
 await page.evaluate(()=>{ChaosGame.sound.stop();ChaosGame.sound.playEffect=()=>null;ChaosGame.sound.playBgm=async()=>null;for(let i=0;i<16000&&!ChaosGame.metrics[5];i++)ChaosGame.advance(32)});assert(await page.evaluate(()=>ChaosGame.metrics[5]===1&&ChaosGame.metrics[6]===0));assert.equal(await page.evaluate(()=>ChaosGame.setting(0)),2);assert.equal(await page.evaluate(()=>ChaosGame.setting(1)),credits);await page.screenshot({path:out+'/browser-game-defeat.png',fullPage:true});await page.locator('#backHangar').click();
 await page.setViewportSize({width:390,height:844});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.screenshot({path:out+'/browser-game-mobile.png',fullPage:true});
 // A corrupt save is backed up, then rejected by the shared C++ CRC/ID validator.

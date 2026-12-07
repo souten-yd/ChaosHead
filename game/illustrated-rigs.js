@@ -1,0 +1,92 @@
+// Catalog IDs stay stable across saves and both versions of the battle engine.
+const illustratedRigs = new Map([
+  ['ally-54', {ready:switchSpanReady, draw:drawSwitchSpan, size:.24, altitude:5, stock:0, alternate:{4:'special',6:'finisher'}}],
+  ['ally-orbit-04', {ready:hoistKiteReady, draw:drawHoistKite, size:.23, altitude:8, stock:4, alternate:{6:'finisher'}}],
+  ['enemy-crystal-14@46', {ready:plumbTriadReady, draw:drawPlumbTriad, size:.24, altitude:5, stock:4, alternate:{6:'finisher'}, placement:'crystal-plumbtriad', regular:true}],
+  ['ally-verdant-02', {ready:rootGripReady, draw:drawRootGrip, size:.24, altitude:5, stock:2, alternate:{4:'special',6:'finisher'}}],
+  ['enemy-66@50', {ready:mantaScoutReady, draw:drawMantaScout, size:.26, altitude:8, stock:4, alternate:{4:'special',6:'finisher'}, placement:'orbit-mantascout', regular:true}],
+  ['enemy-59@50', {ready:ringCordonReady, draw:drawRingCordon, size:.24, altitude:7, stock:0, alternate:{4:'special',6:'finisher'}, placement:'orbit-ringcordon', regular:true}],
+  ['enemy-46@50', {ready:meridianRingReady, draw:drawMeridianRing, size:.23, altitude:6, stock:0, alternate:{4:'special',6:'finisher'}, placement:'human-meridianring'}],
+  ['enemy-iron-29@80', {ready:kilnColossusReady, draw:drawKilnColossus, size:.24, altitude:6, stock:4, alternate:{6:'finisher'}, placement:'iron-kilncolossus'}],
+  ['wildlife-46', {ready:duneKeelReady, draw:drawDuneKeel, size:.24, altitude:5, stock:5, alternate:{6:'finisher'}, placement:'wildlife-dunekeel'}],
+  ['wildlife-48', {ready:dunePlowReady, draw:drawDunePlow, size:.24, altitude:5, stock:5, alternate:{6:'finisher'}, placement:'wildlife-duneplow'}],
+  ['wildlife-47', {ready:wheelCoilReady, draw:drawWheelCoil, size:.25, altitude:4, stock:5, alternate:{6:'finisher'}, placement:'wildlife-wheelcoil'}],
+  ['enemy-null-15', {ready:shardLedgerReady, draw:drawShardLedger, size:.25, altitude:8, stock:0, alternate:{4:'special',6:'finisher'}, placement:'null-shardledger'}],
+  ['enemy-iron-10', {ready:hingeBulwarkReady, draw:drawHingeBulwark, size:.24, altitude:5, stock:0, alternate:{4:'special',6:'finisher'}, placement:'iron-hingebulwark'}],
+  ['ally-verdant-04', {ready:clampThicketReady, draw:drawClampThicket, size:.25, altitude:4, stock:4, alternate:{6:'finisher'}}],
+  ['ally-prism-05', {ready:forkSentinelReady, draw:drawForkSentinel, size:.25, altitude:5, stock:0, alternate:{4:'special',6:'finisher'}}],
+  ['enemy-crystal-25', {ready:triPillarReady, draw:drawTriPillar, size:.25, altitude:6, stock:0, alternate:{4:'special',6:'finisher'}, placement:'crystal-tripillar'}],
+  ['enemy-swarm-23', {ready:wingChoirReady, draw:drawWingChoir, size:.25, altitude:8, stock:3, alternate:{4:'special',6:'finisher'}, placement:'swarm-wingchoir'}],
+  ['wildlife-40', {ready:pressureBellReady, draw:drawPressureBell, size:.25, altitude:7, stock:1, alternate:{4:'special',6:'finisher'}, placement:'abyss-pressurebell'}],
+  ['enemy-28', {ready:wheelBailiffReady, draw:drawWheelBailiff, size:.26, altitude:5, stock:1, alternate:{4:'special',6:'finisher'}, placement:'human-wheelbailiff'}],
+  ['enemy-abyss-18', {ready:skateGuardReady, draw:drawSkateGuard, size:.25, altitude:5, stock:3, alternate:{4:'special',6:'finisher'}}],
+  ['enemy-crystal-29', {ready:crescentKeeperReady, draw:drawCrescentKeeper, size:.25, altitude:4, stock:4, alternate:{4:'special',6:'finisher'}}],
+  ['enemy-null-05', {ready:parallaxReady, draw:drawParallax, size:.25, altitude:6, stock:0, alternate:{4:'special',6:'finisher'}}],
+  ['hybrid-39', {ready:spineCourierReady, draw:drawSpineCourier, size:.26, altitude:4, stock:4, alternate:{6:'finisher'}}],
+  ['wildlife-06', {ready:reedstriderReady, draw:drawReedstrider, size:.26, altitude:5, stock:3, alternate:{6:'finisher'}}],
+  ['wildlife-09', {ready:stoneshovelReady, draw:drawStoneshovel, size:.26, altitude:3, stock:3, alternate:{6:'finisher'}}],
+  ['ally-orbit-01', {ready:mantaScoutReady, draw:drawMantaScout, size:.26, altitude:8, stock:1, alternate:{4:'special',6:'finisher'}}],
+  ['enemy-swarm-29', {ready:scarletArbiterReady, draw:drawScarletArbiter, size:.26, altitude:4, stock:4, alternate:{6:'finisher'}}],
+  ['enemy-iron-29', {ready:anvilwardenReady, draw:drawAnvilwarden, size:.26, altitude:4, stock:4, alternate:{6:'finisher'}}],
+  ['wildlife-07', {ready:ribbonrayReady, draw:drawRibbonray, size:.27, altitude:5, stock:3, alternate:{6:'finisher'}}],
+  ['enemy-swarm-07', {ready:gyromantisReady, draw:drawGyromantis, size:.28, stock:2, alternate:{4:'special',6:'finisher'}}],
+  ['ally-50', {ready:breakwaterReady, draw:drawBreakwater, size:.28, altitude:7, beamColor:'#d3e7ff', stock:0, alternate:{4:'special',6:'finisher'}}],
+  ['ally-orbit-00', {ready:periapsisReady, draw:drawPeriapsis, size:.30, beamColor:'#95e9f4', stock:0, alternate:{4:'special',6:'finisher'}}],
+  ['ally-verdant-00', {ready:rootlanternReady, draw:drawRootlantern, size:.27, beamColor:'#ffca73', stock:0, alternate:{4:'special',6:'finisher'}}],
+  ['hybrid-38', {ready:annelidReady, draw:drawAnnelid, size:.27, stock:3}],
+  ['enemy-swarm-02', {ready:shearstitchReady, draw:drawShearstitch, size:.28, altitude:7, alternate:{4:'special',6:'finisher'}}],
+  ['enemy-iron-03', {ready:talusReady, draw:drawTalus, size:.27, alternate:{4:'special',6:'finisher'}}],
+  ['enemy-crystal-08', {ready:cathedralReady, draw:drawCathedral, size:.30, alternate:{4:'special',6:'finisher'}}],
+  ['enemy-abyss-05', {ready:tidemantleReady, draw:drawTidemantle, size:.29, altitude:5, alternate:{4:'special',6:'finisher'}}],
+  ['enemy-null-04', {ready:deadletterReady, draw:drawDeadletter, size:.30, alternate:{4:'special',6:'finisher'}}],
+  ['enemy-27', {ready:telltaleReady, draw:drawTelltale, size:.31}],
+  ['wildlife-08', {ready:basaltbellReady, draw:drawBasaltbell, size:.31, alternate:{6:'finisher'}}],
+]);
+const illustratedModes=['rest','move','attack','hit','death','victory','hit'];
+for (const rig of illustratedRigs.values()) {
+  rig.ready.then(()=>{rig.loaded=true;}).catch(()=>{rig.loaded=false;});
+}
+
+function illustratedRigFor(key,stage,boss) {
+  const variant=illustratedRigs.get(key+'@'+stage);
+  if(variant && Boolean(variant.regular)!==Boolean(boss))return variant;
+  return illustratedRigs.get(key);
+}
+
+function drawIllustratedRig(ctx,unit,fighter,x,ground,phase,scale,time,targetX,stage) {
+  const rig=illustratedRigFor(unit.key,stage,fighter.boss);
+  const alternate=fighter.state===2?rig?.alternate?.[fighter.attack]:null;
+  const mode=alternate||illustratedModes[fighter.state];
+  if(!rig?.loaded||!mode)return false;
+  if(rig.stock!==undefined&&((fighter.attack!==rig.stock&&!rig.alternate?.[fighter.attack])||fighter.armor||fighter.frame||fighter.weaponLevel))return false;
+  const size=rig.size*scale;
+  const seconds=mode==='move'?time/1000:phase*2.4;
+  ctx.save();
+  ctx.translate(x,ground-(rig.altitude||0));
+  // The originals face right. The shared kernel advances enemies to the left.
+  ctx.scale(fighter.side?-1:1,1);
+  rig.draw(ctx,-128*size,-154*size,size,mode,seconds,false);
+  ctx.restore();
+
+  if (unit.key==='wildlife-08' && alternate && Number.isFinite(targetX) && phase>.50 && phase<.86) {
+    const travel=(phase-.50)/.36;
+    const cx=x+(targetX-x)*travel;
+    ctx.save();
+    ctx.globalAlpha*=1-travel;
+    R.ring(ctx,cx,ground-7,4+travel*9,'#fac48a',1.5);
+    R.ring(ctx,cx,ground-6,2+travel*5,'#9c5f43',1);
+    ctx.restore();
+  }
+  if(unit.key==='enemy-abyss-05'&&fighter.state===2&&Number.isFinite(targetX)&&phase>.45&&phase<.8){
+    const travel=(phase-.45)/.35;
+    const center=x+(targetX-x)*travel;
+    ctx.save();
+    ctx.globalAlpha*=1-travel;
+    R.ring(ctx,center,ground-18,3+travel*8,'#9fbfff',1.4);
+    ctx.restore();
+  }
+  if(rig.beamColor&&fighter.state===2&&Number.isFinite(targetX)&&phase>.49&&phase<.74&&fighter.attack!==4){
+    R.glowLine(ctx,x+116*size,ground-23*size,targetX,ground-21,rig.beamColor,alternate?4:2);
+  }
+  return true;
+}

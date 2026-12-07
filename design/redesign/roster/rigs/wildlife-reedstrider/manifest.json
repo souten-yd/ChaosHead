@@ -1,0 +1,111 @@
+{
+  "unit": "wildlife-reedstrider",
+  "source": "../../sprites/wildlife-reedstrider.png",
+  "sourceSha256": "2eab6a2ace0899ecda6e10985fe82d1ed6db0b42d8ae82dab773a2d8bea70eb6",
+  "drawOrder": [
+    "tail",
+    "rear_hock",
+    "rear_thigh",
+    "front_hock",
+    "front_thigh",
+    "chassis"
+  ],
+  "parts": {
+    "tail": {
+      "path": "tail.png",
+      "origin": [
+        50,
+        31
+      ],
+      "pivot": [
+        67,
+        15
+      ],
+      "size": [
+        73,
+        24
+      ],
+      "sha256": "6ece4a5c9ce80b0b10471858830492c06c7fcfcacd7529db9d4e86c02ed1494d"
+    },
+    "rear_hock": {
+      "path": "rear_hock.png",
+      "origin": [
+        62,
+        92
+      ],
+      "pivot": [
+        30,
+        2
+      ],
+      "size": [
+        36,
+        63
+      ],
+      "sha256": "d154d8a53afe095d1b83bbaf881bc7b5d16e25e1344a5f47fc29247771cd3851"
+    },
+    "rear_thigh": {
+      "path": "rear_thigh.png",
+      "origin": [
+        88,
+        52
+      ],
+      "pivot": [
+        40,
+        4
+      ],
+      "size": [
+        53,
+        42
+      ],
+      "sha256": "fa5f5984ebab53d0b1728a27b63ce40a23bdb9cfa3fb5cab16709f92888b1253"
+    },
+    "front_hock": {
+      "path": "front_hock.png",
+      "origin": [
+        129,
+        90
+      ],
+      "pivot": [
+        9,
+        4
+      ],
+      "size": [
+        76,
+        65
+      ],
+      "sha256": "df4a6d5d65c1f7bd2d975a2177252897a0b8f644460d431f5104b127125d407a"
+    },
+    "front_thigh": {
+      "path": "front_thigh.png",
+      "origin": [
+        129,
+        54
+      ],
+      "pivot": [
+        23,
+        1
+      ],
+      "size": [
+        37,
+        44
+      ],
+      "sha256": "971cfda9f944c3c45f74679ace487aad9dc586c244fd15dfa640d9b275639fb0"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        89,
+        3
+      ],
+      "pivot": [
+        39,
+        151
+      ],
+      "size": [
+        114,
+        85
+      ],
+      "sha256": "7333f88da98f276adbef3b113ac58e56bbc592de67bdfe5ed4cbadb32f079a4a"
+    }
+  }
+}
