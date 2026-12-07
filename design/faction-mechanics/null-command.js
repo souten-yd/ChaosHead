@@ -27,9 +27,9 @@ const nullCommand = [
    colors:['#9aa8dd','#2d304b','#f7ae75'],command:'quarantine',weapons:['弁口順射','半殻遮蔽','隔離区画・閉環照射']},
 ];
 
-function nullCommandRouter(unit,mode,t,p,c) {
+function nullCommandRouter(unit,mode,t,p,c,battle=false) {
   const sway=Math.sin(t*(mode===1?4.7:2));
-  ctx.translate(mode===1?Math.sin(t*2)*49:0,sway*5);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*49):0,sway*5);
   nullSlab(-20,0,43,34,.03,unit);
   for(let i=0;i<4;i++) {
     const y=(i-1.5)*20;
@@ -61,9 +61,9 @@ function nullCommandStilt(unit,mode,t,p,c) {
   if(mode===3)nullBracket(-x,-2,33,31,unit,.6);
 }
 
-function nullCommandCipher(unit,mode,t,p,c) {
+function nullCommandCipher(unit,mode,t,p,c,battle=false) {
   const roll=t*(mode===1?3.5:1.8);
-  ctx.translate(mode===1?Math.sin(t*2)*42:mode===3?-c*49:0,Math.sin(t*2)*6);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*42):mode===3?-c*49:0,Math.sin(t*2)*6);
   const centers=[[-29-c*26,-21],[30+c*25,21]];
   for(const [i,[x,y]] of centers.entries()){
     const side=i?1:-1;
@@ -100,9 +100,9 @@ function nullCommandVault(unit,mode,t,p,c) {
   }
 }
 
-function nullCommandSwitchframe(unit,mode,t,p,c) {
+function nullCommandSwitchframe(unit,mode,t,p,c,battle=false) {
   const cycle=t*(mode===1?4.2:2.1);
-  ctx.translate(mode===1?Math.sin(t*2)*44:0,Math.sin(cycle)*4);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*44):0,Math.sin(cycle)*4);
   nullSlab(-18,0,53,27,.08,unit);
   for(const side of [-1,1]){
     const turn=Math.sin(cycle+side*Math.PI*.5);
@@ -137,9 +137,9 @@ function nullCommandKeychain(unit,mode,t,p,c) {
   if(mode===3)nullBracket(79+c*42,0,20,34,unit);
 }
 
-function nullCommandParity(unit,mode,t,p,c) {
+function nullCommandParity(unit,mode,t,p,c,battle=false) {
   const swing=Math.sin(t*(mode===1?6:2))*(mode===1?.53:.16);
-  ctx.translate(mode===1?Math.sin(t*2)*43:mode===3?c*56:0,8);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*43):mode===3?c*56:0,8);
   nullSlab(0,29,25,39,.1,unit);
   nullBracket(0,0,15,13,unit);
   for(const side of [-1,1]){

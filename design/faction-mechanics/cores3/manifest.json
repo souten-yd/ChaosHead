@@ -494,6 +494,138 @@
       "bytes": 282240,
       "sha256": "69131deee06e0706e9cd3791f389f9fca2f2aaae095d98a09e6ac977c625c496",
       "crc32": 2669626520
+    },
+    {
+      "id": 2816,
+      "path": "enemy-null-00.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "55f34f2fce75ac872b475e8e7016e323374069e603cb9e661c7723107e524323",
+      "crc32": 3838013166
+    },
+    {
+      "id": 2817,
+      "path": "enemy-null-01.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "41319a2444f4095ec5939ee7de37a8e6a91c32cf2f88c2b2ad520fe5b322900d",
+      "crc32": 259282095
+    },
+    {
+      "id": 2818,
+      "path": "enemy-null-02.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "66e8adb39261d46d25e27fe9ec1cf97e30291dee55dcc34a726c35420b4a220e",
+      "crc32": 959770319
+    },
+    {
+      "id": 2819,
+      "path": "enemy-null-03.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "c3d6922bd82c7db17e44b7d80ed1959276dc67943f2e3307a7ff60335ba6336f",
+      "crc32": 3368101492
+    },
+    {
+      "id": 2820,
+      "path": "enemy-null-04.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "9d6ddad05a339ce73ae4281d2831b6e38ec445973c66c639830d57befdffc6b9",
+      "crc32": 1895997689
+    },
+    {
+      "id": 2821,
+      "path": "enemy-null-05.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "65570e747810d663b609df5a6b96ef2dce44fc1864b04317619cd1609631be65",
+      "crc32": 2341977956
+    },
+    {
+      "id": 2822,
+      "path": "enemy-null-06.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "99402458ef5d04b16ddf4e253d28b7ef63292f07f483aca8d632a979d458f2fb",
+      "crc32": 1404236036
+    },
+    {
+      "id": 2823,
+      "path": "enemy-null-07.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "78ef3f7130ac041411642118b55d28f342ed679d9edda7d3a85eb3f9299aeae3",
+      "crc32": 1385286126
+    },
+    {
+      "id": 2824,
+      "path": "enemy-null-08.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "b518ec1ce6f634275a6b06df31b14489857d1c658339936796caab005fe45f13",
+      "crc32": 524901017
+    },
+    {
+      "id": 2825,
+      "path": "enemy-null-09.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "e26b7acb3fbff2a8b4220b506c2d3a6795b3b2309db708815dafba334001429d",
+      "crc32": 1881852032
+    },
+    {
+      "id": 2826,
+      "path": "enemy-null-10.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "804099033cc620759b52a890aa533a598456ae75c09bfb65abfeb9e826c5f749",
+      "crc32": 75808771
+    },
+    {
+      "id": 2828,
+      "path": "enemy-null-12.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 35,
+      "bytes": 282240,
+      "sha256": "43a10e03becc5bdf9dc8e5c3336cafbba7da0666df173497282e90773971d445",
+      "crc32": 62080890
     }
   ]
 }

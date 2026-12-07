@@ -36,9 +36,9 @@ const nullService=[
    colors:['#c6df9a','#3d4c4f','#f5c5e7'],route:'prune',weapons:['剪枝片射','枝先巻き込み','三段切除']},
 ];
 
-function serviceNullIndex(unit,mode,t,p,c) {
+function serviceNullIndex(unit,mode,t,p,c,battle=false) {
   const step=Math.floor(t*(mode===1?4:1.4))%4;
-  const x=mode===1?[-57,-18,21,63][step]:mode===3?Math.floor(p*3)*32:0;
+  const x=mode===1?(battle?0:[-57,-18,21,63][step]):mode===3?Math.floor(p*3)*32:0;
   const y=[-5,9,1,-12][step];
   ctx.translate(x,y);
   nullSlab(0,0,57,18,.03,unit);
@@ -52,9 +52,9 @@ function serviceNullIndex(unit,mode,t,p,c) {
   }
 }
 
-function serviceNullPatch(unit,mode,t,p,c) {
+function serviceNullPatch(unit,mode,t,p,c,battle=false) {
   const pulse=Math.sin(t*(mode===1?5:2.3));
-  ctx.translate(mode===1?Math.sin(t*1.9)*49:0,pulse*5);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*1.9)*49):0,pulse*5);
   nullSlab(0,0,36,22,0,unit);
   for(let i=0;i<4;i++){
     const side=i%2?1:-1;
@@ -69,9 +69,9 @@ function serviceNullPatch(unit,mode,t,p,c) {
   if(mode===3)nullBracket(65+c*15,0,18+c*18,21+c*14,unit);
 }
 
-function serviceNullShutter(unit,mode,t,p,c) {
+function serviceNullShutter(unit,mode,t,p,c,battle=false) {
   const spin=t*(mode===1?4.8:mode===3?-6:1.8);
-  ctx.translate(mode===1?Math.sin(t*2.4)*51:mode===3?c*63:0,Math.sin(t*2)*4);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2.4)*51):mode===3?c*63:0,Math.sin(t*2)*4);
   ctx.save();
   ctx.rotate(spin);
   for(const side of [-1,1]){
@@ -88,10 +88,10 @@ function serviceNullShutter(unit,mode,t,p,c) {
   }
 }
 
-function serviceNullEcho(unit,mode,t,p,c) {
+function serviceNullEcho(unit,mode,t,p,c,battle=false) {
   const step=Math.floor(t*(mode===1?4.7:1.6));
   const offsets=[[-42+step%3*13,-21],[16+Math.max(0,step-1)%3*13,20]];
-  ctx.translate(mode===1?Math.sin(t*2)*42:0,Math.sin(t*2)*3);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*42):0,Math.sin(t*2)*3);
   for(const [i,[base,y]] of offsets.entries()){
     const x=base+(i===0?1:-1)*(mode===3?c*55:0);
     ctx.globalAlpha=i?.83:1;
@@ -103,9 +103,9 @@ function serviceNullEcho(unit,mode,t,p,c) {
   }
 }
 
-function serviceNullFork(unit,mode,t,p,c) {
+function serviceNullFork(unit,mode,t,p,c,battle=false) {
   const shift=Math.sin(t*(mode===1?5.2:2));
-  ctx.translate(mode===1?Math.sin(t*2)*48:0,shift*4);
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*48):0,shift*4);
   nullSlab(-28,0,43,27,0,unit);
   for(const side of [-1,1]) {
     const x=23+(mode===3?side*c*33:shift*8*side)+c*16;
@@ -163,9 +163,9 @@ function serviceNullCapstan(unit,mode,t,p,c) {
   if(mode===3)nullLine([[54,4],[143-c*48,6]],unit.colors[2],3.4);
 }
 
-function serviceNullGimbal(unit,mode,t,p,c) {
+function serviceNullGimbal(unit,mode,t,p,c,battle=false) {
   const pitch=Math.sin(t*(mode===1?5:1.8));
-  ctx.translate(mode===1?pitch*45:mode===3?-c*53:0,-14+pitch*5);
+  ctx.translate(mode===1?(battle?0:pitch*45):mode===3?-c*53:0,-14+pitch*5);
   ctx.save();
   ctx.rotate(pitch*.39+c*.67);
   for(const side of [-1,1]){
@@ -195,8 +195,8 @@ function serviceNullRatchet(unit,mode,t,p,c) {
   if(mode===3)nullLine([[28+stretch,15],[71+c*35,22]],unit.colors[2],4);
 }
 
-function serviceNullPrune(unit,mode,t,p,c) {
-  ctx.translate(mode===1?Math.sin(t*2)*42:0,7);
+function serviceNullPrune(unit,mode,t,p,c,battle=false) {
+  ctx.translate(mode===1?(battle?0:Math.sin(t*2)*42):0,7);
   const spin=t*(mode===1?3.9:.56);
   nullBracket(0,0,13,12,unit);
   for(let i=0;i<3;i++){

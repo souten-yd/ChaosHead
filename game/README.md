@@ -52,3 +52,8 @@ uses four gates when encountered as the boss in stages 83, 90 and 97.
 All 30 existing Swarm catalog entries now have distinct articulated browser
 rigs. The browser test reads every Swarm stage's enemy list and boss from
 the shared stage definitions and checks their battle poses.
+
+Stages 7 and 14 also use articulated Null units for every enemy and boss.
+Address Zero moves its isolation layers independently. Switchframe opens
+alternate sides, and the remaining units use individual plates, forks or
+rotating housings.

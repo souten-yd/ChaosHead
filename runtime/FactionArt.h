@@ -51,6 +51,18 @@ inline constexpr FactionArt kFactionArt[]={
  {2587,"/ChaosHead/story/variants/enemy-swarm-27.rgb",1362744008u},
  {2588,"/ChaosHead/story/variants/enemy-swarm-28.rgb",481450651u},
  {2589,"/ChaosHead/story/variants/enemy-swarm-29.rgb",2669626520u},
+ {2816,"/ChaosHead/story/variants/enemy-null-00.rgb",3838013166u},
+ {2817,"/ChaosHead/story/variants/enemy-null-01.rgb",259282095u},
+ {2818,"/ChaosHead/story/variants/enemy-null-02.rgb",959770319u},
+ {2819,"/ChaosHead/story/variants/enemy-null-03.rgb",3368101492u},
+ {2820,"/ChaosHead/story/variants/enemy-null-04.rgb",1895997689u},
+ {2821,"/ChaosHead/story/variants/enemy-null-05.rgb",2341977956u},
+ {2822,"/ChaosHead/story/variants/enemy-null-06.rgb",1404236036u},
+ {2823,"/ChaosHead/story/variants/enemy-null-07.rgb",1385286126u},
+ {2824,"/ChaosHead/story/variants/enemy-null-08.rgb",524901017u},
+ {2825,"/ChaosHead/story/variants/enemy-null-09.rgb",1881852032u},
+ {2826,"/ChaosHead/story/variants/enemy-null-10.rgb",75808771u},
+ {2828,"/ChaosHead/story/variants/enemy-null-12.rgb",62080890u},
 };
 static_assert(kFactionPoseBytes==kFactionPoseWidth*kFactionPoseHeight*kPoseCount*2,"Faction pose size");
 }

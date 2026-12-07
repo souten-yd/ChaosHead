@@ -1,5 +1,5 @@
 // This file is embedded with the shared Wildlife Lab renderers in a closure.
-const unitsById=new Map([...wildlife,...wildlifeRange,...wildlifeCommand,...swarm].map(unit=>[unit.id,unit]));
+const unitsById=new Map([...wildlife,...wildlifeRange,...wildlifeCommand,...swarm,...nullMachines,...nullService,...nullCommand].map(unit=>[unit.id,unit]));
 function drawSwarmBattle(unit,mode,t,phase,_pose,_battle,attack,showEffects) {
   drawSwarm(unit,mode,t,phase,attack,showEffects);
 }
@@ -50,6 +50,18 @@ const campaignRigs=new Map([
   ['enemy-swarm-26',['swarm-honeycomb',drawSwarmBattle,7]],
   ['enemy-swarm-27',['swarm-outrigger',drawSwarmBattle,10]],
   ['enemy-swarm-28',['swarm-tumbler',drawSwarmBattle,5]],
+  ['enemy-null-00',['null-address',nullAddress,10]],
+  ['enemy-null-01',['null-indexer',serviceNullIndex,8]],
+  ['enemy-null-02',['null-switchframe',nullCommandSwitchframe,4]],
+  ['enemy-null-03',['null-shutter',serviceNullShutter,0]],
+  ['enemy-null-04',['null-patch',serviceNullPatch,4]],
+  ['enemy-null-05',['null-cipher',nullCommandCipher,9]],
+  ['enemy-null-06',['null-echo',serviceNullEcho,9]],
+  ['enemy-null-07',['null-cursor',serviceNullFork,0]],
+  ['enemy-null-08',['null-parity',nullCommandParity,0]],
+  ['enemy-null-09',['null-router',nullCommandRouter,4]],
+  ['enemy-null-10',['null-gimbal',serviceNullGimbal,9]],
+  ['enemy-null-12',['null-prune',serviceNullPrune,0]],
 ].map(([key,[id,draw,altitude=0]])=>[key,{unit:unitsById.get(id),draw,altitude}]));
 
 function drawFactionRig(context,unit,fighter,x,ground,phase,scale,time,targetX) {

@@ -45,7 +45,7 @@ function nullSlab(x,y,width,height,angle,unit) {
 function nullBracket(x,y,width,height,unit,alpha=1) {
   ctx.save();
   ctx.translate(x,y);
-  ctx.globalAlpha=alpha;
+  ctx.globalAlpha*=alpha;
   for(const sign of [-1,1])nullLine([[sign*(width-10),-height],[sign*width,-height],[sign*width,height],[sign*(width-10),height]],unit.colors[0],1.5);
   ctx.restore();
 }
@@ -95,7 +95,7 @@ function nullSluice(unit,mode,t,p) {
   }
 }
 
-function nullAddress(unit,mode,t,p) {
+function nullAddress(unit,mode,t,p,_pose,battle=false) {
   const charge=mode>=2 ? Math.sin(p*Math.PI) : 0;
   const swap=mode===1 ? 24*Math.floor((t*3)%4) : 0;
   for(let level=0;level<4;level++){
