@@ -87,3 +87,7 @@ Manta Scout uses allied Orbit slot `ally-orbit-01`. Its swept wings and
 two thrust rings bank independently. The stock machinegun adds a short
 recoil cycle, while the special and finisher use separate braking and
 diving poses. Other loadouts retain the existing equipment renderer.
+
+Stoneshovel uses `wildlife-09` in stages 9 and 16. The foot groups
+alternate during movement and brace on attack. The shell and shovel
+jaw drop together during the alternate digging attack.
