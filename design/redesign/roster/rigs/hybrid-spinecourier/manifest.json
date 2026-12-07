@@ -1,0 +1,94 @@
+{
+  "unit": "hybrid-spinecourier",
+  "source": "../../sprites/hybrid-spinecourier.png",
+  "sourceSha256": "a4b5d1b213b9a5c8b0463091bedd3a43ff4b605638ac72bdd21d077c6cf330ce",
+  "drawOrder": [
+    "tail",
+    "rear_legs",
+    "front_legs",
+    "chassis",
+    "cargo"
+  ],
+  "parts": {
+    "tail": {
+      "path": "tail.png",
+      "origin": [
+        8,
+        64
+      ],
+      "pivot": [
+        50,
+        12
+      ],
+      "size": [
+        59,
+        49
+      ],
+      "sha256": "10c8f02781a6add2ce0ff8a7887f638b4e1e845fee147b104838bb6e3d672cc9"
+    },
+    "rear_legs": {
+      "path": "rear_legs.png",
+      "origin": [
+        8,
+        87
+      ],
+      "pivot": [
+        61,
+        4
+      ],
+      "size": [
+        101,
+        68
+      ],
+      "sha256": "b99013d903e06ba23b72b8403c22ca26d466edef15e137d86ea11de8a1c4dab4"
+    },
+    "front_legs": {
+      "path": "front_legs.png",
+      "origin": [
+        123,
+        88
+      ],
+      "pivot": [
+        30,
+        6
+      ],
+      "size": [
+        113,
+        67
+      ],
+      "sha256": "29f2c9799c37ef448805d548be8040e5b0167e64bf5e5bde55830671dbcf4ef9"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        8,
+        34
+      ],
+      "pivot": [
+        120,
+        120
+      ],
+      "size": [
+        240,
+        118
+      ],
+      "sha256": "e1d85f61cb44d95b92f56884db850450d4673d3bb1361423a76dcda7299bfd6b"
+    },
+    "cargo": {
+      "path": "cargo.png",
+      "origin": [
+        75,
+        43
+      ],
+      "pivot": [
+        31,
+        18
+      ],
+      "size": [
+        61,
+        51
+      ],
+      "sha256": "f14e257982a772b1f004b87cd2744cd60627b7fd1e6ce7b78a753163949a3563"
+    }
+  }
+}

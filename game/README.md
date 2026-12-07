@@ -96,3 +96,8 @@ Reedstrider uses `wildlife-06` in stage 2. Its hock joints follow the
 thighs during running and takeoff, with the tail counterbalancing both
 legs. The normal charge uses a leap, and the alternate finisher adds an
 extended kick.
+
+Spine Courier uses allied hybrid slot `hybrid-39`. Its painted cargo
+rack, tail and two leg groups articulate independently. The stock
+special attack braces the legs and lowers the cargo rack. The
+alternate finisher compresses and springs forward.

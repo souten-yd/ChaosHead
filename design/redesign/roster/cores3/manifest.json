@@ -141,6 +141,20 @@
       "crc32": 1657073287
     },
     {
+      "id": 1575,
+      "alternates": [
+        6
+      ],
+      "path": "illustrated-hybrid-39.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 43,
+      "bytes": 346752,
+      "sha256": "0f768bb2b2debf16d1a2c0b18502f647cb8861acb41727d579831952133625c1",
+      "crc32": 980296730
+    },
+    {
       "id": 1795,
       "alternates": [
         4,
