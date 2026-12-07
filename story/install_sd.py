@@ -44,6 +44,11 @@ def install(output):
   raw=(arc/'arc-index.rgb').read_bytes()
   if len(raw)!=record['bytes'] or len(raw)!=record['width']*record['height']*record['frames']*2 or hashlib.sha256(raw).hexdigest()!=record['sha256'] or zlib.crc32(raw)!=record['crc32']:raise ValueError('Arc Index integrity failure')
   records.append((dict(record,path='variants/arc-index.rgb'),raw))
+ faction=ROOT.parent/'design/faction-mechanics/cores3'
+ record=json.loads((faction/'ridge-mantis.json').read_text())
+ raw=(faction/'ridge-mantis.rgb').read_bytes()
+ if len(raw)!=record['bytes'] or len(raw)!=record['width']*record['height']*record['frames']*2 or hashlib.sha256(raw).hexdigest()!=record['sha256'] or zlib.crc32(raw)!=record['crc32']:raise ValueError('Ridge Mantis integrity failure')
+ records.append((dict(record,path='variants/ridge-mantis.rgb'),raw))
  for record,raw in records:
   dest=output/'ChaosHead/story'/record['path'];dest.parent.mkdir(parents=True,exist_ok=True)
   with tempfile.NamedTemporaryFile(dir=dest.parent,delete=False) as tmp:tmp.write(raw);path=Path(tmp.name)
