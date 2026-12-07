@@ -21,6 +21,9 @@ const parts = JSON.parse(bundle.split('const abyssPartSources = ')[1].trim().sli
 
 function verifyAssets() {
   assert.deepEqual(Object.keys(parts), Object.keys(idPairs));
+  const digest = createHash('sha256');
+  for (const file of ['abyss-parts.generated.js', 'abyss-art.js', 'soft-body.js']) digest.update(read(lab + '/' + file));
+  const expectedSourceHash = digest.digest('hex');
   for (const [id, key] of Object.entries(idPairs)) {
     for (const [role, uri] of Object.entries(parts[id])) {
       const source = read(lab + '/art/abyss/' + id.slice(6) + '-' + role + '.png');
@@ -29,6 +32,7 @@ function verifyAssets() {
     const unit = catalog.units.find(unit => unit.key === key);
     const record = atlasManifest.records.find(record => record.id === unit.runtimeKey);
     assert.equal(record.path, key + '.rgb');
+    assert.equal(record.artSourceSha256, expectedSourceHash, key + ' atlas is stale');
     assert.deepEqual([record.width, record.height, record.frames], [72, 56, 35]);
     const raw = read(lab + '/cores3/' + record.path);
     assert.equal(raw.length, 282240);

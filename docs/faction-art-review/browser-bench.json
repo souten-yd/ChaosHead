@@ -1,0 +1,21 @@
+{
+  "platform": "Chromium headless Canvas, host proxy; no hardware inference",
+  "drawsPerSample": 300,
+  "runs": 5,
+  "results": {
+    "before": [
+      344.3,
+      510.1,
+      425.9,
+      666.2,
+      506.8
+    ],
+    "after": [
+      630.7,
+      693.4,
+      687.2,
+      822.8,
+      806.5
+    ]
+  }
+}

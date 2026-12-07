@@ -40,6 +40,27 @@
 
 [完成デザイン](abyss-concept.png) · [試験場 Before/After・分解](abyss-comparison.png) · [CoreS3 実寸 Before/After](abyss-cores3-comparison.png) · [CoreS3 35ポーズ](abyss-cores3-poses.png) · [Original コンタクトシート](original/)
 
+[ブラウザ演習の戦闘画面](abyss-browser-training.png)は本編の作戦5で撮影しました。[320×240 比較画面](abyss-cores3-320x240.png)はSD背景と実際のRGB565データを画素等倍で合成したホスト画像です。
+
+## Phase 1 の代表候補
+
+| 勢力 | 試験場 ID | 動作の比較点 |
+|---|---|---|
+| オービット | `orbit-keel` / `orbit-switchyard` | 浮遊 / 四脚 |
+| アビス | `abyss-siphon` / `abyss-bathy` | 屈曲遊泳 / 膜推進 |
+| クリスタル | `crystal-palimpsest` / `crystal-moirage` | 結晶脚・交互歩行 / 分離式浮遊 |
+| アイアン | `iron-gauge` / `iron-reclaimer` | 左右独立履帯 / 四脚・油圧伸縮 |
+| スウォーム | `swarm-stitch` / `swarm-lantern` | 三機編隊・狭所飛行 / 着地と浮遊の交替 |
+| ヌル | `null-offset` / `null-sluice` | 座標跳躍 / 隔壁式スライド |
+| ヴァーダント | `verdant-samara` / `verdant-stolon` | 種翼滑空 / 匍匐・伸縮 |
+| プリズム | `prism-heliograph` / `prism-collimator` | 反射翼飛行 / 旋回鏡筒・単輪 |
+| ハイブリッド | `hybrid-tendon` / `hybrid-plume` | 弾性跳躍 / 膜翼滑空 |
+| 原生生物 | `wildlife-flintback` / `wildlife-driftbell` | 六脚・甲殻巻き / 気嚢浮遊・噴気 |
+| 人類連合 | `ally-mule` / `ally-courier` | 車輪・伸縮脚 / 傾転ローター・空中停止 |
+| 敵対人類軍 | `army-checkpoint` / `army-shunt` | 二足・前面遮蔽 / 単軌条・砲架旋回 |
+
+ヴェント・カテドラルを六腕・反動浮上の追加試作として扱います。代表候補のうちアビスの2体が試作済みです。
+
 ## 再生成
 
 ```sh
@@ -54,3 +75,6 @@ python -m unittest discover -s tests -p test_dist.py
 ```
 
 既存のFactionArtは全体で182件です。今回は3件だけを更新しました。1体282,240 bytes、最大9体の画素データは2,540,160 bytesです。35ポーズ、72×56、透過キー `0xf81f`、既存のCRC検証とステージ事前読み込みを使います。これらは資料と生成ファイルからの確認値です。[RGB565比較値](atlas-metrics.json)のラン数は同色連続区間の数です。この経路は非圧縮RGB565を使用します。CoreS3実機でのFPS、PSRAM実測、BGM・SFX・物語との同時使用、戦闘中のSD読み込み回数の計測は未実施です。
+
+
+ホストのheadless Chromiumで、3体の描画を100画面繰り返して画素を読み戻した場合、5回の中央値は変更前506.8 ms、変更後693.4 msでした。ファームウェアのコンパイルと並行した計測です。ブラウザのFPSとCoreS3のFPSはこの計測の対象外です。[ホスト計測値](browser-bench.json)

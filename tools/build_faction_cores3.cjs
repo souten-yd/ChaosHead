@@ -5,6 +5,11 @@ const path=require('node:path');
 const {createHash}=require('node:crypto');
 const {pathToFileURL}=require('node:url');
 const root=path.resolve(__dirname,'..');
+const lab=path.join(root,'design/faction-mechanics');
+const artSources=['abyss-parts.generated.js','abyss-art.js','soft-body.js'];
+const sourceHash=createHash('sha256');
+for(const file of artSources)sourceHash.update(fs.readFileSync(path.join(lab,file)));
+const artSourceSha256=sourceHash.digest('hex');
 const width=72,height=56;
 const artOnly=process.argv.includes('--only-art');
 const catalog=JSON.parse(fs.readFileSync(path.join(root,'runtime/catalog.json')));
@@ -62,7 +67,7 @@ function crc32(bytes){
    }
    return sources.filter(({key})=>drawFactionRig.has(key)&&(!artOnly||drawFactionRig.hasAuthoredArt(key))).map(({key,attack})=>{
     const fit=/^enemy-(?:iron-|crystal-|abyss-|[0-9])/.test(key)?poseBounds(key,attack):null;
-    return {key,frames:poses.map(pose=>{
+    return {key,authored:drawFactionRig.hasAuthoredArt(key),frames:poses.map(pose=>{
     ctx.setTransform(1,0,0,1,0,0);
     ctx.clearRect(0,0,width,height);
     if(fit){
@@ -84,12 +89,12 @@ function crc32(bytes){
    });
   },{width,height,clips,sources,artOnly});
  }finally{await browser.close();}
- const out=path.join(root,'design/faction-mechanics/cores3');
+ const out=path.join(lab,'cores3');
  fs.mkdirSync(out,{recursive:true});
  const manifest=path.join(out,'manifest.json');
  const previous=artOnly?JSON.parse(fs.readFileSync(manifest,'utf8')).records:null;
  const files=new Map();
- const updated=atlases.map(({key,frames})=>{
+ const updated=atlases.map(({key,authored,frames})=>{
   const {id,asset}=sources.find(source=>source.key===key);
   const buffers=frames.map(frame=>Buffer.from(frame,'base64'));
   for(const frame of buffers){
@@ -98,7 +103,8 @@ function crc32(bytes){
   const bytes=Buffer.concat(buffers);
   files.set(asset,bytes);
   return {id,path:asset,format:'rgb565le-frames',width,height,frames:frames.length,bytes:bytes.length,
-   sha256:createHash('sha256').update(bytes).digest('hex'),crc32:crc32(bytes)};
+   sha256:createHash('sha256').update(bytes).digest('hex'),crc32:crc32(bytes),
+   ...(authored?{artSourceSha256}: {})};
  });
  const records=previous?previous.map(record=>{
   const replacement=updated.find(item=>item.id===record.id&&item.path===record.path);
