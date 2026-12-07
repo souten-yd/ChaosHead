@@ -67,6 +67,30 @@ const swarm = [
     colors:['#e0c784','#574f39','#c6e8ed'], formation:'mosaic', chassis:'latch', nodes:4, size:11,
     weapons:['角板短射','荷台連結','四隅圧締'],
   },
+  {
+    id:'swarm-portcullis', name:'ポートカリス', rank:'中ボス', mobility:'十機・折り重ね列',
+    origin:'崩落時に通路を支える二列の補修群。列ごとに荷重を交替し、門の左右を同時に閉じる。',
+    colors:['#c6d9a4','#485941','#ffe1a6'], formation:'portcullis', chassis:'latch', nodes:10, size:9,
+    weapons:['柱端射','門枠閉じ','十点荷重落とし'],
+  },
+  {
+    id:'swarm-chevron', name:'シェブロン・メッセンジャー', rank:'中ボス', mobility:'七機・先導交替',
+    origin:'前線の通信を受け渡す七機。先導機が信号を渡すと後尾へ下がり、矢尻全体が向きを変える。',
+    colors:['#b0c9ed','#3f5067','#f7c2ac'], formation:'chevron', chassis:'folding', nodes:7, size:10,
+    weapons:['先導短射','矢尻交替','斜列交差射'],
+  },
+  {
+    id:'swarm-caisson', name:'ケーソン・ウォーカー', rank:'中ボス', mobility:'八機・分割多脚',
+    origin:'軟らかい地盤に基礎を運ぶ二組の歩行群。片方が基礎を持ち上げ、もう片方が足場を組み直す。',
+    colors:['#e2b6a0','#5d4650','#cbffe2'], formation:'caisson', chassis:'crawler', nodes:8, size:11,
+    weapons:['脚座斉射','基礎引き込み','交互圧締'],
+  },
+  {
+    id:'swarm-loom', name:'ヘリカル・ルーム', rank:'大ボス', mobility:'十六機・二重螺旋',
+    origin:'分散都市の防災線を空中で織る二重螺旋群。八機ずつが逆に回り、崩れた側の八機を他方が追い越して穴を埋める。',
+    colors:['#d3b6eb','#4f426b','#fff0a4'], formation:'loom', chassis:'vane', nodes:16, size:8,
+    weapons:['螺旋順射','二列追越し','全節・干渉織り'],
+  },
 ];
 
 function swarmPosition(unit, i, mode, t, wave) {
@@ -101,6 +125,30 @@ function swarmPosition(unit, i, mode, t, wave) {
     case 'mosaic': {
       const shift=active?12+pulse*8:8-wave*7;
       return [((i%2)*2-1)*(19+shift), (i<2?-1:1)*(16+shift)+pulse*4, (i%2?1:-1)*wave*.33];
+    }
+    case 'portcullis': {
+      const side=i<5?-1:1;
+      const col=i%5-2;
+      return [col*(22+wave*7)+side*wave*21,side*(32-wave*20)+pulse*(active?13:5),side*wave*.53];
+    }
+    case 'chevron': {
+      const lead=Math.floor(t*(active?2.7:1.2))%7;
+      const slot=(i+7-lead)%7;
+      const row=Math.ceil(slot/2);
+      return [57-row*32+wave*(slot%2?16:-14), (slot%2?1:-1)*row*(13+wave*5)+pulse*4, pulse*.25+wave*.35];
+    }
+    case 'caisson': {
+      const block=i<4?-1:1;
+      const leg=(i%4)-1.5;
+      const lift=Math.max(0,Math.sin(t*(active?5:2)*1.1+block*Math.PI*.5));
+      return [block*(44+wave*28)+leg*16+pulse*(active?12:4),20+(i%2)*20-lift*18,block*wave*.16];
+    }
+    case 'loom': {
+      const side=i<8?-1:1;
+      const slot=i%8;
+      const spin=t*(active?2.6:1.15);
+      const helix=slot*.75+spin*side;
+      return [(slot-3.5)*(19+wave*5)+side*wave*16,Math.sin(helix)*(32+wave*18)+side*8,Math.cos(helix)*.66];
     }
     case 'crowns': {
       const inner=i<7;
@@ -186,6 +234,13 @@ function drawSwarm(unit,mode,t) {
       }
     } else if(mode===3 && unit.formation==='spool') {
       swarmCircuit([points[0],[148-flight*63,26],points[1]],light,3);
+    } else if(mode===3 && unit.formation==='portcullis') {
+      const tip=147-flight*38;
+      for(const side of [-1,1])swarmCircuit([[58,side*29],[tip,side*(26-21*transform)],[tip,0]],light,3.8);
+    } else if(mode===3 && unit.formation==='caisson') {
+      swarmCircuit([points[2],[142-flight*54,38],points[6]],light,3.4);
+    } else if(mode===3 && unit.formation==='loom') {
+      for(const side of [0,8])swarmCircuit([...points.slice(side,side+8),[110+flight*52,(side?1:-1)*19]],light,2.2);
     } else if(mode===3 && ['crib','mosaic'].includes(unit.formation)) {
       swarmCircuit(points.map(([,y],i)=>[103+Math.sin(i+flight)*19,y]),light,4);
     } else if(mode===3) {
@@ -197,7 +252,13 @@ function drawSwarm(unit,mode,t) {
     } else {
       const targetX=163+flight*54;
       for(const [i,p] of points.entries()) {
-        const aim=unit.formation==='gate'?(i-3.5)*4:unit.formation==='crowns'?(i<7?-1:1)*18:0;
+        let aim=0;
+        if(unit.formation==='gate')aim=(i-3.5)*4;
+        if(unit.formation==='crowns')aim=(i<7?-1:1)*18;
+        if(unit.formation==='loom')aim=(i<8?-1:1)*Math.sin(t*5+i)*36;
+        if(unit.formation==='portcullis')aim=(i<5?-1:1)*(6+flight*21);
+        if(unit.formation==='chevron')aim=(i%2?1:-1)*(i%4)*12;
+        if(unit.formation==='caisson')aim=(i<4?-1:1)*(19-flight*17);
         swarmCircuit([p,[targetX-18,aim*2],[targetX,aim]],light,2);
       }
       ctx.beginPath();
