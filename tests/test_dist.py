@@ -22,6 +22,11 @@ class DistConsistency(unittest.TestCase):
             self.assertEqual(manifest.get('catalogCrc'), crc, 'SD pack built from another catalog')
             app = json.loads(z.read('apps/chaoshead/app.json'))
             self.assertEqual(app['sha256'], sha(z.read('apps/chaoshead/app.bin')))
+            # 目的: ランチャーのホームに専用の絵と色が出ること（M5BootLoader docs/app-guide.md 5.1）。
+            # icon は 32×32 の RGB565 を base64 にしたもの。2048 バイトでないとランチャーは黙って無視して頭文字に戻す。
+            import base64
+            self.assertEqual(len(base64.b64decode(app['icon'])), 2048)
+            self.assertRegex(app['color'], r'^#[0-9A-Fa-f]{6}$')
     def test_art_set_record_in_browser_and_sd_zips(self):
         # 目的: どの絵の組で作った包みか分かること。名前と manifest の sha256 が、今の CHAOSHEAD_ART の組と一致する。
         import os, sys

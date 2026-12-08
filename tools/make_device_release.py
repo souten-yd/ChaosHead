@@ -47,7 +47,9 @@ def main():
         shutil.copyfile(src, out / name)
         boards[board] = {"file": name, "size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
     top = boards["stopwatch"]
-    manifest = {"id": "chaoshead", "version": a.version, "size": top["size"], "sha256": top["sha256"], "file": top["file"], "boards": boards}
+    icon = json.loads((ROOT / "assets/app-icon/app-icon.json").read_text())  # ホームの絵と色（M5BootLoader docs/app-guide.md 5.1）
+    manifest = {"id": "chaoshead", "version": a.version, "size": top["size"], "sha256": top["sha256"], "file": top["file"], "boards": boards,
+                "color": icon["color"], "icon": icon["icon"]}
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, separators=(",", ":")) + "\n")
     print(json.dumps(manifest, ensure_ascii=False, indent=1))
     if a.publish:
