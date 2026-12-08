@@ -36,14 +36,15 @@ function crc32(bytes){
    const ctx=canvas.getContext('2d',{willReadFrequently:true});
    const poses=clips.flatMap(([state,count,fps])=>Array.from({length:count},(_,i)=>({state,phase:i/count,time:1000*i/fps})));
    return [...illustratedRigs.keys()].map(rigKey=>{
-    const [key,stageText]=rigKey.split('@');
+    const [key,stageTag]=rigKey.split('@');
+    const [stageText,role]=stageTag?.split(':')||[];
     const stage=Number(stageText)||0;
     const {attack,side}=sources.find(source=>source.key===key);
     const rig=illustratedRigs.get(rigKey);
     const regular=Boolean(rig.regular);
     const alternates=Object.keys(rig.alternate||{}).map(Number).filter(alt=>alt!==attack);
     const attackPoses=poses.filter(pose=>pose.state===2);
-    return {key,stage,regular,alternates,frames:[...poses,...alternates.flatMap(alt=>
+    return {key,stage,role,regular,alternates,frames:[...poses,...alternates.flatMap(alt=>
       attackPoses.map(pose=>({...pose,attack:alt})))].map(pose=>{
     const {state,phase,time}=pose;
     ctx.clearRect(0,0,width,height);
@@ -65,9 +66,9 @@ function crc32(bytes){
  }finally{await browser.close();}
  const out=path.join(root,'design/redesign/roster/cores3');
  fs.mkdirSync(out,{recursive:true});
- const records=atlases.sort((a,b)=>sources.findIndex(s=>s.key===a.key)-sources.findIndex(s=>s.key===b.key)||a.stage-b.stage).map(({key,stage,regular,frames,alternates})=>{
+ const records=atlases.sort((a,b)=>sources.findIndex(s=>s.key===a.key)-sources.findIndex(s=>s.key===b.key)||a.stage-b.stage).map(({key,stage,role,regular,frames,alternates})=>{
   const {id,asset:baseAsset}=sources.find(source=>source.key===key);
-  const asset=stage?baseAsset.replace('.rgb','-stage-'+stage+'.rgb'):baseAsset;
+  const asset=stage?baseAsset.replace('.rgb','-stage-'+stage+(role?'-'+role:'')+'.rgb'):baseAsset;
   const buffers=frames.map(frame=>Buffer.from(frame,'base64'));
   for(const frame of buffers){
    for(let y=0;y<height;y++)for(let x=0;x<width;x++){

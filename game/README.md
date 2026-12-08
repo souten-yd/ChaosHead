@@ -246,3 +246,8 @@ Crescent Keeper (25), Clamp Thicket (30), Fork Sentinel (31), Tide
 Mantle (40), Talus Rigger and Anvil Warden (45), and Deadletter (70).
 The stage variants retain the attack types already assigned to their
 catalog slots.
+
+Stage 20 uses separate illustrated assets for its shared
+`enemy-swarm-08` catalog key. Scarlet Arbiter is selected for the
+boss and Gyromantis for the regular enemy. CoreS3 preloads both atlases
+using role-specific cache entries.

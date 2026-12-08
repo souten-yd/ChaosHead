@@ -968,6 +968,22 @@
     {
       "id": 2568,
       "stage": 20,
+      "regular": false,
+      "alternates": [
+        6
+      ],
+      "path": "illustrated-enemy-swarm-08-stage-20-boss.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 43,
+      "bytes": 346752,
+      "sha256": "a6a2831b32958f84bd66d2318be47caa14830c8b0fc55eba0b3d30e34f1cf15e",
+      "crc32": 3589539371
+    },
+    {
+      "id": 2568,
+      "stage": 20,
       "regular": true,
       "alternates": [
         6

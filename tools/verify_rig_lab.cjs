@@ -17,6 +17,8 @@ try{
  assert.equal(counts.rigTotal,declared);assert.equal(counts.rig,await page.evaluate(()=>[...LabBattle.illustratedRigs.keys()].filter(key=>!key.includes('@')).length));
  assert.equal(counts.rig+counts.arc+counts.core,500);assert(counts.codex>0);
  await page.evaluate(()=>Promise.all([...LabBattle.illustratedRigs.values()].map(r=>r.ready)));
+ const stage20=await page.evaluate(()=>[true,false].map(boss=>LabBattle.illustratedRigFor('enemy-swarm-08',20,boss)?.placement));
+ assert.deepEqual(stage20,['swarm-scarletarbiter','swarm-gyromantis']);
  await page.click('#blPause');
  // 物語の配置の絵と Arc Index の読み込みを待つ（戦闘と同じく、読めるまでは次の描き方で描く）
  await page.evaluate(async()=>{await LabBattle.arcIndexRig.loaded;await Promise.all(Object.values(LabBattle.CODEX.sprites).map(s=>{if(!s.image){s.image=new Image();s.image.src=s.src}return s.image.decode()}))});

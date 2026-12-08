@@ -1,5 +1,6 @@
 // Catalog IDs stay stable across saves and both versions of the battle engine.
 const illustratedRigs = new Map([
+  ['enemy-swarm-08@20:boss', {ready:scarletArbiterReady, draw:drawScarletArbiter, size:.26, altitude:4, stock:3, alternate:{6:'finisher'}, placement:'swarm-scarletarbiter'}],
   ['enemy-abyss-00@5', {ready:skateGuardReady, draw:drawSkateGuard, size:.25, altitude:5, alternate:{4:'special',6:'finisher'}, stock:0, placement:'abyss-skateguard'}],
   ['enemy-crystal-11@25', {ready:crescentKeeperReady, draw:drawCrescentKeeper, size:.25, altitude:4, alternate:{4:'special',6:'finisher'}, stock:1, placement:'crystal-crescentkeeper'}],
   ['wildlife-21@30', {ready:clampThicketReady, draw:drawClampThicket, size:.25, altitude:4, alternate:{6:'finisher'}, stock:3, placement:'verdant-clampthicket'}],
@@ -78,7 +79,8 @@ for (const rig of illustratedRigs.values()) {
 }
 
 function illustratedRigFor(key,stage,boss) {
-  const variant=illustratedRigs.get(key+'@'+stage);
+  const stageKey=key+'@'+stage;
+  const variant=(boss && illustratedRigs.get(stageKey+':boss')) || illustratedRigs.get(stageKey);
   if(variant && Boolean(variant.regular)!==Boolean(boss))return variant;
   return illustratedRigs.get(key);
 }

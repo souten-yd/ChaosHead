@@ -15,7 +15,7 @@ class FactionArtUI {
  void load(uint16_t key,uint16_t stage=0,bool regular=false){
   using namespace chaos;
   if(loaded_==kSlots)return;
-  for(size_t i=0;i<loaded_;i++)if(slots_[i].key==key&&slots_[i].stage==stage)return;
+  for(size_t i=0;i<loaded_;i++)if(slots_[i].key==key&&slots_[i].stage==stage&&slots_[i].regular==regular)return;
   const FactionArt* art=nullptr;
   for(const auto&entry:kIllustratedArt)if(entry.key==key&&entry.stage==stage&&entry.regular==regular){art=&entry;break;}
   if(!art)return;
