@@ -228,6 +228,22 @@
       "crc32": 1705577838
     },
     {
+      "id": 533,
+      "stage": 30,
+      "regular": false,
+      "alternates": [
+        6
+      ],
+      "path": "illustrated-wildlife-21-stage-30.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 43,
+      "bytes": 346752,
+      "sha256": "03f46b7090a2ea15539e009174355ba8bcad55892fe67b8600a7f584ac57d19c",
+      "crc32": 2815299924
+    },
+    {
       "id": 534,
       "stage": 37,
       "regular": true,
@@ -636,6 +652,56 @@
       "crc32": 1512896274
     },
     {
+      "id": 1807,
+      "stage": 45,
+      "regular": true,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-enemy-iron-15-stage-45.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "b38384258f7e74cbf3b3066ee4b64e0662c31efe73a1e0a0018b577ec0cc0ce2",
+      "crc32": 1397861964
+    },
+    {
+      "id": 1813,
+      "stage": 31,
+      "regular": true,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-enemy-iron-21-stage-31.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "fc80407fad4788e4a0b7032902d48567584ec395c864c93674566050f11368d3",
+      "crc32": 2196464921
+    },
+    {
+      "id": 1816,
+      "stage": 45,
+      "regular": false,
+      "alternates": [
+        6
+      ],
+      "path": "illustrated-enemy-iron-24-stage-45.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 43,
+      "bytes": 346752,
+      "sha256": "f6a8d10413eff64f02ce6c5d44d5fdfe50997d71f301278537e015d851d027ab",
+      "crc32": 161003190
+    },
+    {
       "id": 1821,
       "alternates": [
         6
@@ -679,6 +745,23 @@
       "bytes": 411264,
       "sha256": "bd43726164a4331fd36340ea61ae554879d1805efbf43807b7ba53055c338a47",
       "crc32": 2383514675
+    },
+    {
+      "id": 2059,
+      "stage": 25,
+      "regular": false,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-enemy-crystal-11-stage-25.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "cf05fef5a32798cea0d9931d016376a1cd774d2f91198bba3c741e801e1ad2c7",
+      "crc32": 4052702607
     },
     {
       "id": 2062,
@@ -726,6 +809,23 @@
       "crc32": 414553234
     },
     {
+      "id": 2304,
+      "stage": 5,
+      "regular": false,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-enemy-abyss-00-stage-5.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "85b9798d6d8ae215cf5cee288af9e07460d52441580aba0a359ab1c44088b219",
+      "crc32": 2517921351
+    },
+    {
       "id": 2309,
       "alternates": [
         4,
@@ -739,6 +839,22 @@
       "bytes": 411264,
       "sha256": "0bb2f63ee72a800a42d3b55eea66f3a17b9d1d70c28123b96515a1378c1725e6",
       "crc32": 839397878
+    },
+    {
+      "id": 2318,
+      "stage": 40,
+      "regular": true,
+      "alternates": [
+        6
+      ],
+      "path": "illustrated-enemy-abyss-14-stage-40.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 43,
+      "bytes": 346752,
+      "sha256": "bf9054c1d1fe4f9dc0e5900af6adf96c9f788cf67f5efccda02a7a5a3d128de1",
+      "crc32": 3539447390
     },
     {
       "id": 2321,
@@ -953,6 +1069,23 @@
       "bytes": 346752,
       "sha256": "414056bf16e5db2228c7b8dfc7f5c1857deaafe350607421d8d02cde10509e20",
       "crc32": 3973362290
+    },
+    {
+      "id": 2844,
+      "stage": 70,
+      "regular": false,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-enemy-null-28-stage-70.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "e2338225d1b3dab5d1ef3a6ae882638f7c4e23730ffa56eb38e6f7cc1316dbaa",
+      "crc32": 3057555830
     }
   ]
 }

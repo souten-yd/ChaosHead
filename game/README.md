@@ -240,3 +240,9 @@ Lift Mason (`enemy-swarm-07` in stage 13) rocks its cargo lift as it
 walks and braces before its claw strike. Echo Weaver (`wildlife-22`
 in stage 37) moves each tail with a different phase while its ears
 and fins open and close during the attack.
+
+Existing rigs now animate the story appearances for Skate Guard (5),
+Crescent Keeper (25), Clamp Thicket (30), Fork Sentinel (31), Tide
+Mantle (40), Talus Rigger and Anvil Warden (45), and Deadletter (70).
+The stage variants retain the attack types already assigned to their
+catalog slots.

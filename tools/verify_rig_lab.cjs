@@ -58,7 +58,7 @@ try{
  await page.selectOption('#blView','zoom');assert(await page.locator('#blMotions button').count()>=6);await page.selectOption('#blView','battle');await page.click('#blPause');
  await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:path.join(out,'rig-lab-pc.png')});
  // 物語の配置を 1 つ撮る
- await page.click('#blKinds button[data-value=codex]');await page.click('#blGrid .bl-card:not([hidden])');await page.waitForTimeout(300);assert.match(await page.locator('#blNote').innerText(),/物語の配置/);await page.screenshot({path:path.join(out,'rig-lab-roster-pc.png')});
+ await page.click('#blKinds button[data-value=codex]');await page.locator('#blGrid .bl-card[data-id$="/base"]:not([hidden])').first().click();await page.waitForTimeout(300);assert.match(await page.locator('#blNote').innerText(),/物語の配置/);await page.screenshot({path:path.join(out,'rig-lab-roster-pc.png')});
  await page.click('#blKinds button[data-value=all]');
  // スマホ幅
  await page.setViewportSize({width:390,height:844});await page.waitForTimeout(300);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'横にはみ出す');

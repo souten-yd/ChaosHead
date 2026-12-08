@@ -2640,6 +2640,14 @@ function drawAnnelid(ctx,x,y,scale,mode,seconds) {
 
 // Catalog IDs stay stable across saves and both versions of the battle engine.
 const illustratedRigs = new Map([
+  ['enemy-abyss-00@5', {ready:skateGuardReady, draw:drawSkateGuard, size:.25, altitude:5, alternate:{4:'special',6:'finisher'}, stock:0, placement:'abyss-skateguard'}],
+  ['enemy-crystal-11@25', {ready:crescentKeeperReady, draw:drawCrescentKeeper, size:.25, altitude:4, alternate:{4:'special',6:'finisher'}, stock:1, placement:'crystal-crescentkeeper'}],
+  ['wildlife-21@30', {ready:clampThicketReady, draw:drawClampThicket, size:.25, altitude:4, alternate:{6:'finisher'}, stock:3, placement:'verdant-clampthicket'}],
+  ['enemy-iron-21@31', {ready:forkSentinelReady, draw:drawForkSentinel, size:.25, altitude:5, alternate:{4:'special',6:'finisher'}, stock:1, placement:'prism-forksentinel', regular:true}],
+  ['enemy-abyss-14@40', {ready:tidemantleReady, draw:drawTidemantle, size:.29, altitude:5, alternate:{4:'special',6:'finisher'}, stock:4, placement:'abyss-tidemantle', regular:true}],
+  ['enemy-iron-15@45', {ready:talusReady, draw:drawTalus, size:.27, alternate:{4:'special',6:'finisher'}, stock:0, placement:'iron-talusrigger', regular:true}],
+  ['enemy-iron-24@45', {ready:anvilwardenReady, draw:drawAnvilwarden, size:.26, altitude:4, alternate:{6:'finisher'}, stock:4, placement:'iron-anvilwarden'}],
+  ['enemy-null-28@70', {ready:deadletterReady, draw:drawDeadletter, size:.30, alternate:{4:'special',6:'finisher'}, stock:3, placement:'null-deadletter'}],
   ['enemy-swarm-07@13', {ready:liftMasonReady, draw:drawLiftMason, size:.24, altitude:5, stock:2, alternate:{6:'finisher'}, placement:'swarm-liftmason', regular:true}],
   ['wildlife-22@37', {ready:echoWeaverReady, draw:drawEchoWeaver, size:.24, altitude:5, stock:3, alternate:{6:'finisher'}, placement:'wildlife-echoweaver', regular:true}],
   ['enemy-24@8', {ready:reedRunnerReady, draw:drawReedRunner, size:0.25, altitude:5, stock:1, alternate:{6:'finisher'}, placement:'human-reedrunner', regular:true}],
