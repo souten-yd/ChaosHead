@@ -1,0 +1,77 @@
+{
+  "unit": "iron-castlegate",
+  "source": "../../sprites/iron-castlegate.png",
+  "sourceSha256": "0dbc1535d6ef9237875a7707506afd97a7b7c3252ab486ef03ccafbbfd125c8e",
+  "drawOrder": [
+    "upper_claw",
+    "lower_claw",
+    "crawler",
+    "chassis"
+  ],
+  "parts": {
+    "upper_claw": {
+      "path": "upper_claw.png",
+      "origin": [
+        149,
+        55
+      ],
+      "pivot": [
+        44,
+        19
+      ],
+      "size": [
+        99,
+        51
+      ],
+      "sha256": "a0d728cedcb33a55441886d2a9c62c4c0db6cf8c3ac47bb0424eca690b6c4aac"
+    },
+    "lower_claw": {
+      "path": "lower_claw.png",
+      "origin": [
+        157,
+        104
+      ],
+      "pivot": [
+        37,
+        16
+      ],
+      "size": [
+        91,
+        40
+      ],
+      "sha256": "7faef12fd07afbccdfe672c64592936e86a12b409c02e9e7a727ff97ffce8ebd"
+    },
+    "crawler": {
+      "path": "crawler.png",
+      "origin": [
+        13,
+        127
+      ],
+      "pivot": [
+        69,
+        14
+      ],
+      "size": [
+        144,
+        28
+      ],
+      "sha256": "253c82ec169dd506667ab99c83368ac4de062a553f89c8321d904742fdcd8a26"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        8,
+        36
+      ],
+      "pivot": [
+        120,
+        118
+      ],
+      "size": [
+        204,
+        108
+      ],
+      "sha256": "93eae4f38c8bfebfef1649e39af97fe9e04824039a6a18aafe1f69e859d5774c"
+    }
+  }
+}

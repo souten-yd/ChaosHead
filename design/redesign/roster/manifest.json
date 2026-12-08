@@ -6,8 +6,8 @@
     "wildlife": 12,
     "fortress": 12,
     "hybrid": 17,
-    "midboss": 12,
-    "boss": 7
+    "midboss": 15,
+    "boss": 12
   },
   "records": [
     {
@@ -1813,6 +1813,174 @@
         0,
         2172,
         724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "iron-castlegate",
+      "name": "キャッスルゲート",
+      "category": "midboss",
+      "faction": "enemy-iron",
+      "role": "工廠搬入路の封鎖",
+      "silhouette": "煉瓦赤の炉と青い支持腕、二連の爪",
+      "motionPlan": "打撃前に脚を踏ん張り、爪をずらして振り下ろす",
+      "path": "sprites/iron-castlegate.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "0dbc1535d6ef9237875a7707506afd97a7b7c3252ab486ef03ccafbbfd125c8e",
+      "source": "source/iron-castlegate.png",
+      "sourceRect": [
+        0,
+        0,
+        1774,
+        887
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "abyss-choirvault",
+      "name": "クワイア・ヴォルト",
+      "category": "boss",
+      "faction": "enemy-abyss",
+      "role": "深層圏の避難路封鎖",
+      "silhouette": "青銅色の大殻、乳白の巻殻と長い櫂",
+      "motionPlan": "櫂で向きを変え、殻を抱え込んでから大きく打ち開く",
+      "path": "sprites/abyss-choirvault.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "d040edfac84e110e78159ebd1e1b5e77161889e9727bba9dbeceedbae4cb9e5f",
+      "source": "source/abyss-choirvault.png",
+      "sourceRect": [
+        0,
+        0,
+        2172,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "human-faultline",
+      "name": "フォールトライン",
+      "category": "boss",
+      "faction": "human-enemy",
+      "role": "旧要塞の攻城戦",
+      "silhouette": "煤灰の装甲、赤い操縦席、警戒縞の杭打ち腕",
+      "motionPlan": "支持脚を沈め、正面の重い杭打ち腕を引いて叩き込む",
+      "path": "sprites/human-faultline.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "c99e9bd7b584429c8807dc37030b46df07df0004c14b1145456b927b92a07869",
+      "source": "source/human-faultline.png",
+      "sourceRect": [
+        0,
+        0,
+        1774,
+        887
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "prism-garnetcantor",
+      "name": "ガーネット・カントル",
+      "category": "midboss",
+      "faction": "ally-prism",
+      "role": "結晶合流点の随伴護衛",
+      "silhouette": "赤い晶核を白い細枠で挟む浮体と二枚の導光板",
+      "motionPlan": "導光板を寄せて集光し、その反動を逆方向の傾転で受ける",
+      "path": "sprites/prism-garnetcantor.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "778881004291855b650b487c3adef69fcf1182bfda8bc0dfb36483a75fd3e688",
+      "source": "source/prism-garnetcantor.png",
+      "sourceRect": [
+        0,
+        0,
+        1774,
+        887
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "swarm-broodsplice",
+      "name": "ブルード・スプライス",
+      "category": "boss",
+      "faction": "enemy-swarm",
+      "role": "幼生槽の選別と防衛",
+      "silhouette": "重なった朱殻と大顎、乳白の大きな翅",
+      "motionPlan": "翅と腹で姿勢を調整し、下顎で捕らえて引き寄せる",
+      "path": "sprites/swarm-broodsplice.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "1c44405c9ace07832d379d4963f9f6b4760db3f1912d3e13dbfaa9410571296a",
+      "source": "source/swarm-broodsplice.png",
+      "sourceRect": [
+        0,
+        0,
+        1774,
+        887
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "crystal-obsidiansuture",
+      "name": "オブシディアン・スーチャー",
+      "category": "boss",
+      "faction": "enemy-crystal",
+      "role": "割れた晶洞の防衛",
+      "silhouette": "黒鉱の弧と紫の晶柱、軸の異なる白い晶刃",
+      "motionPlan": "晶刃の向きを変え、前方で交差させる",
+      "path": "sprites/crystal-obsidiansuture.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "11ded03f1d1fd10ff6ce3706f445267fc284570b50b0f17b0142980de009818f",
+      "source": "source/crystal-obsidiansuture.png",
+      "sourceRect": [
+        0,
+        0,
+        1774,
+        887
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "wildlife-marrowsail",
+      "name": "マロウセイル",
+      "category": "boss",
+      "faction": "wildlife",
+      "role": "鉱床地帯を回遊する縄張り個体",
+      "silhouette": "玄武の装甲と琥珀色の帆、横に長い体躯",
+      "motionPlan": "帆を傾け、頭を沈めて突っ込みながら尾を振り切る",
+      "path": "sprites/wildlife-marrowsail.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "f727894a002cf1e7f40eec59dac8b3d673825738f5bb105c89247446f54523b5",
+      "source": "source/wildlife-marrowsail.png",
+      "sourceRect": [
+        0,
+        0,
+        1774,
+        887
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "null-lacunawarden",
+      "name": "ラクーナ・ウォーデン",
+      "category": "midboss",
+      "faction": "enemy-null",
+      "role": "記録庫の警備",
+      "silhouette": "空洞の菱形の黒い輪郭と灰紫の羽根",
+      "motionPlan": "左右非対称の遮蔽片を動かしながら接近し、最終段で開く",
+      "path": "sprites/null-lacunawarden.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "0f7bb922cb6db54ea7a0f8428735e192ac39ab1df0a48b920ac85cf0bf765448",
+      "source": "source/null-lacunawarden.png",
+      "sourceRect": [
+        0,
+        0,
+        1774,
+        887
       ],
       "status": "static-prototype"
     }

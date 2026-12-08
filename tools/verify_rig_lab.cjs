@@ -21,6 +21,13 @@ try{
  assert.deepEqual(stage20,['swarm-scarletarbiter','swarm-gyromantis']);
  const stage10=await page.evaluate(()=>[true,false].map(boss=>LabBattle.illustratedRigFor('enemy-iron-04',10,boss)?.placement));
  assert.deepEqual(stage10,['iron-kilngate',undefined]);
+ const enragedBoss=await page.evaluate(()=>{
+  const ctx=document.createElement('canvas').getContext('2d');
+  const unit={key:'enemy-abyss-26'};
+  const fighter={side:1,boss:true,state:2,attack:1,armor:1,frame:1};
+  return LabBattle.drawIllustratedRig(ctx,unit,fighter,60,70,.5,1,0,42,75);
+ });
+ assert.equal(enragedBoss,true,'Stage 75 boss keeps its joint rig after enrage');
  await page.click('#blPause');
  // 物語の配置の絵と Arc Index の読み込みを待つ（戦闘と同じく、読めるまでは次の描き方で描く）
  await page.evaluate(async()=>{await LabBattle.arcIndexRig.loaded;await Promise.all(Object.values(LabBattle.CODEX.sprites).map(s=>{if(!s.image){s.image=new Image();s.image.src=s.src}return s.image.decode()}))});

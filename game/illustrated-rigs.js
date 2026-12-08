@@ -1,5 +1,13 @@
 // Catalog IDs stay stable across saves and both versions of the battle engine.
 const illustratedRigs = new Map([
+  ['enemy-null-16', {...lacunaWardenRig, size:.23, altitude:8, stock:1, alternate:{4:'special',6:'finisher'}}],
+  ['wildlife-44@100:boss', {...marrowSailRig, size:.23, altitude:4, stock:1, alternate:{4:'special',6:'finisher'}, placement:'wildlife-marrowsail'}],
+  ['enemy-crystal-29@95:boss', {...obsidianSutureRig, size:.23, altitude:6, stock:4, alternate:{4:'special',5:'attack',6:'finisher'}, placement:'crystal-obsidiansuture'}],
+  ['enemy-swarm-29@90:boss', {...broodSpliceRig, size:.23, altitude:5, stock:4, alternate:{4:'special',5:'attack',6:'finisher'}, placement:'swarm-broodsplice'}],
+  ['ally-prism-11', {...garnetCantorRig, size:.23, altitude:8, stock:1, alternate:{4:'special',6:'finisher'}}],
+  ['enemy-99@85:boss', {...faultlineRig, size:.23, altitude:4, stock:0, alternate:{4:'special',6:'finisher'}, placement:'human-faultline', beamPort:[232,139], beamColor:'#ffc58f'}],
+  ['enemy-abyss-26@75:boss', {...choirVaultRig, size:.23, altitude:6, stock:1, alternate:{4:'special',6:'finisher'}, placement:'abyss-choirvault'}],
+  ['enemy-iron-14', {...castleGateRig, size:.23, altitude:4, stock:4, alternate:{4:'special',5:'attack',6:'finisher'}}],
   ['ally-orbit-07', {...perigeeTridentRig, size:.23, altitude:8, stock:2, alternate:{4:'special',6:'finisher'}}],
   ['enemy-null-14', {...cassetteDiverRig, size:.23, altitude:9, stock:4, alternate:{4:'special',5:'attack',6:'finisher'}}],
   ['wildlife-12', {...flintKnotRig, size:.23, altitude:4, stock:3, alternate:{4:'special',6:'finisher'}}],
@@ -108,7 +116,7 @@ function drawIllustratedRig(ctx,unit,fighter,x,ground,phase,scale,time,targetX,s
   const alternate=fighter.state===2?rig?.alternate?.[fighter.attack]:null;
   const mode=alternate||illustratedModes[fighter.state];
   if(!rig?.loaded||!mode)return false;
-  if(rig.stock!==undefined&&((fighter.attack!==rig.stock&&!rig.alternate?.[fighter.attack])||fighter.armor||fighter.frame||fighter.weaponLevel))return false;
+  if(!fighter.side&&rig.stock!==undefined&&((fighter.attack!==rig.stock&&!rig.alternate?.[fighter.attack])||fighter.armor||fighter.frame||fighter.weaponLevel))return false;
   const size=rig.size*scale;
   const seconds=mode==='move'?time/1000:phase*2.4;
   ctx.save();

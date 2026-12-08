@@ -170,6 +170,27 @@
       "crc32": 1940745710
     },
     {
+      "id": 355,
+      "stage": 85,
+      "regular": false,
+      "beamPort": [
+        20,
+        -7
+      ],
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-enemy-99-stage-85-boss.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "1d670b87dc6eacbf8949d27925a4b64d0db9b30864fe862bff6fad0941e6a626",
+      "crc32": 3811905115
+    },
+    {
       "id": 518,
       "alternates": [
         6
@@ -510,6 +531,23 @@
       "crc32": 32082058
     },
     {
+      "id": 556,
+      "stage": 100,
+      "regular": false,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-wildlife-44-stage-100-boss.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "181f6b90a4fb82445ee11942597a054ef61efdb4d647eccf93d49e2b2add731a",
+      "crc32": 2954870882
+    },
+    {
       "id": 558,
       "alternates": [
         6
@@ -584,6 +622,21 @@
       "bytes": 411264,
       "sha256": "c9a9787f76ea7f6275ca897047beae85efaa961e5503f5b6ed9d97cff9b1f63b",
       "crc32": 3385098086
+    },
+    {
+      "id": 779,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-ally-prism-11.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "b76f4c8d909b25fd0586947ef5c56e43e0f9693e0bcd929f0db14433dc6450e3",
+      "crc32": 252573287
     },
     {
       "id": 1024,
@@ -827,6 +880,21 @@
       "crc32": 1290951507
     },
     {
+      "id": 1806,
+      "alternates": [
+        5,
+        6
+      ],
+      "path": "illustrated-enemy-iron-14.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "eada2dd4ee41cf038cbe2b63d4778274f152c840c562dffb528345ea080cfe7c",
+      "crc32": 3118606301
+    },
+    {
       "id": 1807,
       "stage": 45,
       "regular": true,
@@ -1014,6 +1082,23 @@
       "crc32": 414553234
     },
     {
+      "id": 2077,
+      "stage": 95,
+      "regular": false,
+      "alternates": [
+        5,
+        6
+      ],
+      "path": "illustrated-enemy-crystal-29-stage-95-boss.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "4064ea58f9e58bcea2886e121fcad8ccd094a6967eef8ee637af700a50c61e6e",
+      "crc32": 803530898
+    },
+    {
       "id": 2304,
       "stage": 5,
       "regular": false,
@@ -1122,6 +1207,23 @@
       "bytes": 346752,
       "sha256": "f1f9a0e7dba9b870e7e9f0d50210e29e860842c3d7785a20ee7e77733476a9c2",
       "crc32": 1229669104
+    },
+    {
+      "id": 2330,
+      "stage": 75,
+      "regular": false,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-enemy-abyss-26-stage-75-boss.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "8ceb7767f42e51b23ffcbbc8aa5ad14a428871a2868fdaeea343a68945f7764d",
+      "crc32": 2649598230
     },
     {
       "id": 2331,
@@ -1277,6 +1379,23 @@
       "crc32": 3589539371
     },
     {
+      "id": 2589,
+      "stage": 90,
+      "regular": false,
+      "alternates": [
+        5,
+        6
+      ],
+      "path": "illustrated-enemy-swarm-29-stage-90-boss.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "11432c8f0f143e342e5c38253354919d1b6719d88ac2fc03a71b214e46d431bd",
+      "crc32": 1682837514
+    },
+    {
       "id": 2820,
       "alternates": [
         6
@@ -1353,6 +1472,21 @@
       "bytes": 411264,
       "sha256": "6d1f0c86177910dd7a8d04a9d0e9884fb303d89d24bc02dcfb86b851f35bfcba",
       "crc32": 4066031431
+    },
+    {
+      "id": 2832,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-enemy-null-16.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "fe605e78848059aa13ba475517f5cd00a451d3c328dfbc0a2c01c5de89c33f24",
+      "crc32": 694757816
     },
     {
       "id": 2834,

@@ -1,0 +1,77 @@
+{
+  "unit": "crystal-obsidiansuture",
+  "source": "../../sprites/crystal-obsidiansuture.png",
+  "sourceSha256": "11ded03f1d1fd10ff6ce3706f445267fc284570b50b0f17b0142980de009818f",
+  "drawOrder": [
+    "upper_sickle",
+    "lower_sickle",
+    "crystal_carriage",
+    "chassis"
+  ],
+  "parts": {
+    "upper_sickle": {
+      "path": "upper_sickle.png",
+      "origin": [
+        145,
+        21
+      ],
+      "pivot": [
+        31,
+        14
+      ],
+      "size": [
+        103,
+        53
+      ],
+      "sha256": "1540bd55d10217e983a28a65380d4974a21cd4299023fbd5abe34438c1c5242d"
+    },
+    "lower_sickle": {
+      "path": "lower_sickle.png",
+      "origin": [
+        144,
+        102
+      ],
+      "pivot": [
+        31,
+        35
+      ],
+      "size": [
+        104,
+        53
+      ],
+      "sha256": "e90f379ab9da1d895cebf12e83a8adb2a93fee0a08f84a5a3654ca3ffb16e2fc"
+    },
+    "crystal_carriage": {
+      "path": "crystal_carriage.png",
+      "origin": [
+        79,
+        54
+      ],
+      "pivot": [
+        19,
+        25
+      ],
+      "size": [
+        117,
+        71
+      ],
+      "sha256": "97f4f104c3f82387562a0fe304ac72d0ff5d35427073d01b10e9a735d61fe372"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        8,
+        21
+      ],
+      "pivot": [
+        120,
+        133
+      ],
+      "size": [
+        225,
+        134
+      ],
+      "sha256": "3cfda9a7e385eaf84e95d1fc7279629c69405fddb2c7048a25b23e64e2dfcaba"
+    }
+  }
+}

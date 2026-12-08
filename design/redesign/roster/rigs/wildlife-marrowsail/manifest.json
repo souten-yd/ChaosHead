@@ -1,0 +1,94 @@
+{
+  "unit": "wildlife-marrowsail",
+  "source": "../../sprites/wildlife-marrowsail.png",
+  "sourceSha256": "f727894a002cf1e7f40eec59dac8b3d673825738f5bb105c89247446f54523b5",
+  "drawOrder": [
+    "armored_tail",
+    "sail",
+    "jaw",
+    "foreleg",
+    "chassis"
+  ],
+  "parts": {
+    "armored_tail": {
+      "path": "armored_tail.png",
+      "origin": [
+        8,
+        90
+      ],
+      "pivot": [
+        83,
+        32
+      ],
+      "size": [
+        98,
+        58
+      ],
+      "sha256": "6ac505b816a32e99099cf11a3f85fcaa8d3e943d16937c8897be3d48d4a39e38"
+    },
+    "sail": {
+      "path": "sail.png",
+      "origin": [
+        85,
+        37
+      ],
+      "pivot": [
+        58,
+        54
+      ],
+      "size": [
+        129,
+        71
+      ],
+      "sha256": "f2f2b27ba9c414061558814ef0613ce88b44715d532c3a2c8ba911c07f72fd2c"
+    },
+    "jaw": {
+      "path": "jaw.png",
+      "origin": [
+        195,
+        92
+      ],
+      "pivot": [
+        8,
+        13
+      ],
+      "size": [
+        53,
+        30
+      ],
+      "sha256": "590b9b43e7f41270612cba52c46fca278ffc3951b6e63ed28fd699f2bf2d0c76"
+    },
+    "foreleg": {
+      "path": "foreleg.png",
+      "origin": [
+        165,
+        109
+      ],
+      "pivot": [
+        22,
+        8
+      ],
+      "size": [
+        69,
+        46
+      ],
+      "sha256": "0df944350308290fdf4141b4437b63190d8e073aa9835b94f5d08c8eedafda0b"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        58,
+        90
+      ],
+      "pivot": [
+        70,
+        64
+      ],
+      "size": [
+        160,
+        65
+      ],
+      "sha256": "405afc352496a226f8c62097dc1b1f511c375f3e17318f631286ff7ae8e1f470"
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "unit": "abyss-choirvault",
+  "source": "../../sprites/abyss-choirvault.png",
+  "sourceSha256": "d040edfac84e110e78159ebd1e1b5e77161889e9727bba9dbeceedbae4cb9e5f",
+  "drawOrder": [
+    "upper_shell",
+    "oar_top",
+    "oar_bottom",
+    "chassis"
+  ],
+  "parts": {
+    "upper_shell": {
+      "path": "upper_shell.png",
+      "origin": [
+        8,
+        77
+      ],
+      "pivot": [
+        112,
+        13
+      ],
+      "size": [
+        232,
+        39
+      ],
+      "sha256": "d7fbcef76263b8af4586a0d4dd3d7a21f97ec2c438b36aa2399354e26a4e119d"
+    },
+    "oar_top": {
+      "path": "oar_top.png",
+      "origin": [
+        155,
+        89
+      ],
+      "pivot": [
+        10,
+        18
+      ],
+      "size": [
+        93,
+        32
+      ],
+      "sha256": "d8fa78d6e6a886213cddc3b022be91746dd5fe8e5f3184ec0a035d0649cd0443"
+    },
+    "oar_bottom": {
+      "path": "oar_bottom.png",
+      "origin": [
+        147,
+        120
+      ],
+      "pivot": [
+        12,
+        13
+      ],
+      "size": [
+        101,
+        30
+      ],
+      "sha256": "a0ed445774a9f4fb6f2313d299bd9865bf2b7e5193c452dd382cce30a5d8e8ac"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        8,
+        98
+      ],
+      "pivot": [
+        120,
+        56
+      ],
+      "size": [
+        227,
+        57
+      ],
+      "sha256": "462550e1f32555e3a6f8e9971d55ae0e44bc50e3cd81f76986932441929b4b0e"
+    }
+  }
+}

@@ -9,6 +9,11 @@
     "base": {"height": 90, "width": 150}
   },
   "sprites": {
+    "wildlife-marrowsail": {"label": "MARROWSAIL"},
+    "crystal-obsidiansuture": {"label": "OBSIDIAN SUTURE"},
+    "swarm-broodsplice": {"label": "BROOD SPLICE"},
+    "human-faultline": {"label": "FAULTLINE"},
+    "abyss-choirvault": {"label": "CHOIR VAULT"},
     "human-reedrunner": {"label": "REED RUNNER"},
     "null-parallax": {"label": "PARALLAX", "air": true},
     "human-milegate": {"label": "MILEGATE"},
@@ -67,6 +72,11 @@
     "crystal-veilcathedral": {"label": "VEIL CATHEDRAL"}
   },
   "stages": {
+    "100": {"boss": "wildlife-marrowsail"},
+    "95": {"boss": "crystal-obsidiansuture"},
+    "90": {"boss": "swarm-broodsplice"},
+    "85": {"boss": "human-faultline"},
+    "75": {"boss": "abyss-choirvault"},
     "5": {"boss": "abyss-skateguard"},
     "8": {"base": "human-milegate", "skins": {"enemy-24": "human-reedrunner"}},
     "9": {"skins": {"wildlife-08": "wildlife-reedstrider"}},

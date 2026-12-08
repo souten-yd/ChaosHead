@@ -1,0 +1,60 @@
+{
+  "unit": "human-faultline",
+  "source": "../../sprites/human-faultline.png",
+  "sourceSha256": "c99e9bd7b584429c8807dc37030b46df07df0004c14b1145456b927b92a07869",
+  "drawOrder": [
+    "rear_leg",
+    "piledriver",
+    "chassis"
+  ],
+  "parts": {
+    "rear_leg": {
+      "path": "rear_leg.png",
+      "origin": [
+        9,
+        77
+      ],
+      "pivot": [
+        58,
+        12
+      ],
+      "size": [
+        80,
+        78
+      ],
+      "sha256": "6511f6b95bc117d2f9915db1e18030765595b3452afa0884fabe8f42dacceda0"
+    },
+    "piledriver": {
+      "path": "piledriver.png",
+      "origin": [
+        155,
+        54
+      ],
+      "pivot": [
+        13,
+        40
+      ],
+      "size": [
+        93,
+        101
+      ],
+      "sha256": "2e5d99feb397bd5720737b8a7fffc221e722d4a7b9f123fbcbf8c2de7217b5f8"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        8,
+        35
+      ],
+      "pivot": [
+        120,
+        119
+      ],
+      "size": [
+        240,
+        120
+      ],
+      "sha256": "16a7bfb3c5a28946e4cfb50dd649bec7fca2345edd1c6099dd9b7e1e56648365"
+    }
+  }
+}

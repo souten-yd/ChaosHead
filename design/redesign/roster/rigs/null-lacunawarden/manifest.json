@@ -1,0 +1,77 @@
+{
+  "unit": "null-lacunawarden",
+  "source": "../../sprites/null-lacunawarden.png",
+  "sourceSha256": "0f7bb922cb6db54ea7a0f8428735e192ac39ab1df0a48b920ac85cf0bf765448",
+  "drawOrder": [
+    "top_lock",
+    "bottom_lock",
+    "stern",
+    "chassis"
+  ],
+  "parts": {
+    "top_lock": {
+      "path": "top_lock.png",
+      "origin": [
+        143,
+        35
+      ],
+      "pivot": [
+        9,
+        52
+      ],
+      "size": [
+        102,
+        63
+      ],
+      "sha256": "209c9a5c69ed79ff25438997e70686cb3865f799a19e2bfd2639e15192985999"
+    },
+    "bottom_lock": {
+      "path": "bottom_lock.png",
+      "origin": [
+        142,
+        108
+      ],
+      "pivot": [
+        9,
+        7
+      ],
+      "size": [
+        106,
+        47
+      ],
+      "sha256": "db985758269160a1e682b38356fe12e25671ada6a204b67e71f2d512901c6208"
+    },
+    "stern": {
+      "path": "stern.png",
+      "origin": [
+        8,
+        86
+      ],
+      "pivot": [
+        86,
+        16
+      ],
+      "size": [
+        100,
+        31
+      ],
+      "sha256": "1d3bff212fd84b8f0a3df278b16645fbf373bb4f4d1c509abb370a5ba1216b1a"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        56,
+        35
+      ],
+      "pivot": [
+        72,
+        119
+      ],
+      "size": [
+        185,
+        114
+      ],
+      "sha256": "7a5bc5c54e1bd61b6fadba451f02b9d863e8f7ff2d7968b186dcfb68ab5f4008"
+    }
+  }
+}

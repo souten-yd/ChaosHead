@@ -1,0 +1,60 @@
+{
+  "unit": "prism-garnetcantor",
+  "source": "../../sprites/prism-garnetcantor.png",
+  "sourceSha256": "778881004291855b650b487c3adef69fcf1182bfda8bc0dfb36483a75fd3e688",
+  "drawOrder": [
+    "upper_petal",
+    "lower_petal",
+    "chassis"
+  ],
+  "parts": {
+    "upper_petal": {
+      "path": "upper_petal.png",
+      "origin": [
+        75,
+        51
+      ],
+      "pivot": [
+        12,
+        37
+      ],
+      "size": [
+        173,
+        48
+      ],
+      "sha256": "31e7f146a766089dac539ac94b59b61df103e314b46505db2deffec117880847"
+    },
+    "lower_petal": {
+      "path": "lower_petal.png",
+      "origin": [
+        75,
+        99
+      ],
+      "pivot": [
+        12,
+        11
+      ],
+      "size": [
+        172,
+        45
+      ],
+      "sha256": "4bcf58b47fd4c71d8738eb32bfd5a88f109d210b454b89be8bdb65c47dc991f4"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        8,
+        33
+      ],
+      "pivot": [
+        120,
+        121
+      ],
+      "size": [
+        182,
+        122
+      ],
+      "sha256": "c300e655e62be7281ef9ddacf17294ac31b8fd6c76a5a7d5e3d35e6fd776f457"
+    }
+  }
+}

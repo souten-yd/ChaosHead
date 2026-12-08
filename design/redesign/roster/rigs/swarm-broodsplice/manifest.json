@@ -1,0 +1,77 @@
+{
+  "unit": "swarm-broodsplice",
+  "source": "../../sprites/swarm-broodsplice.png",
+  "sourceSha256": "1c44405c9ace07832d379d4963f9f6b4760db3f1912d3e13dbfaa9410571296a",
+  "drawOrder": [
+    "tail",
+    "wing",
+    "claw",
+    "chassis"
+  ],
+  "parts": {
+    "tail": {
+      "path": "tail.png",
+      "origin": [
+        8,
+        34
+      ],
+      "pivot": [
+        50,
+        80
+      ],
+      "size": [
+        64,
+        101
+      ],
+      "sha256": "801808321663761fdab7c8173a401fbc6bcb09fb8724f72eb4f778b9596d8617"
+    },
+    "wing": {
+      "path": "wing.png",
+      "origin": [
+        63,
+        43
+      ],
+      "pivot": [
+        82,
+        30
+      ],
+      "size": [
+        95,
+        43
+      ],
+      "sha256": "5622c86e10ff383baeb444c2341e6eec1208088874d96a7904c99844385850b4"
+    },
+    "claw": {
+      "path": "claw.png",
+      "origin": [
+        165,
+        93
+      ],
+      "pivot": [
+        16,
+        21
+      ],
+      "size": [
+        83,
+        57
+      ],
+      "sha256": "627ed0c1af80682ba8afe469c1525944df9957e91059da384202e3e4ac78fec0"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        22,
+        42
+      ],
+      "pivot": [
+        106,
+        112
+      ],
+      "size": [
+        226,
+        113
+      ],
+      "sha256": "739e9553eb458602b06b1b74a574cb78c804f5e7e1d3b54a74cf07e3fa6a3277"
+    }
+  }
+}

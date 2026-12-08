@@ -205,5 +205,77 @@
     "role": "軌道間輸送の近衛",
     "silhouette": "薄い銀の三叉船首と紺色の船腹",
     "motionPlan": "上下の叉を偏向し姿勢を変え、刃を外に開く"
+  },
+  {
+    "id": "iron-castlegate",
+    "name": "キャッスルゲート",
+    "category": "midboss",
+    "faction": "enemy-iron",
+    "role": "工廠搬入路の封鎖",
+    "silhouette": "煉瓦赤の炉と青い支持腕、二連の爪",
+    "motionPlan": "打撃前に脚を踏ん張り、爪をずらして振り下ろす"
+  },
+  {
+    "id": "abyss-choirvault",
+    "name": "クワイア・ヴォルト",
+    "category": "boss",
+    "faction": "enemy-abyss",
+    "role": "深層圏の避難路封鎖",
+    "silhouette": "青銅色の大殻、乳白の巻殻と長い櫂",
+    "motionPlan": "櫂で向きを変え、殻を抱え込んでから大きく打ち開く"
+  },
+  {
+    "id": "human-faultline",
+    "name": "フォールトライン",
+    "category": "boss",
+    "faction": "human-enemy",
+    "role": "旧要塞の攻城戦",
+    "silhouette": "煤灰の装甲、赤い操縦席、警戒縞の杭打ち腕",
+    "motionPlan": "支持脚を沈め、正面の重い杭打ち腕を引いて叩き込む"
+  },
+  {
+    "id": "prism-garnetcantor",
+    "name": "ガーネット・カントル",
+    "category": "midboss",
+    "faction": "ally-prism",
+    "role": "結晶合流点の随伴護衛",
+    "silhouette": "赤い晶核を白い細枠で挟む浮体と二枚の導光板",
+    "motionPlan": "導光板を寄せて集光し、その反動を逆方向の傾転で受ける"
+  },
+  {
+    "id": "swarm-broodsplice",
+    "name": "ブルード・スプライス",
+    "category": "boss",
+    "faction": "enemy-swarm",
+    "role": "幼生槽の選別と防衛",
+    "silhouette": "重なった朱殻と大顎、乳白の大きな翅",
+    "motionPlan": "翅と腹で姿勢を調整し、下顎で捕らえて引き寄せる"
+  },
+  {
+    "id": "crystal-obsidiansuture",
+    "name": "オブシディアン・スーチャー",
+    "category": "boss",
+    "faction": "enemy-crystal",
+    "role": "割れた晶洞の防衛",
+    "silhouette": "黒鉱の弧と紫の晶柱、軸の異なる白い晶刃",
+    "motionPlan": "晶刃の向きを変え、前方で交差させる"
+  },
+  {
+    "id": "wildlife-marrowsail",
+    "name": "マロウセイル",
+    "category": "boss",
+    "faction": "wildlife",
+    "role": "鉱床地帯を回遊する縄張り個体",
+    "silhouette": "玄武の装甲と琥珀色の帆、横に長い体躯",
+    "motionPlan": "帆を傾け、頭を沈めて突っ込みながら尾を振り切る"
+  },
+  {
+    "id": "null-lacunawarden",
+    "name": "ラクーナ・ウォーデン",
+    "category": "midboss",
+    "faction": "enemy-null",
+    "role": "記録庫の警備",
+    "silhouette": "空洞の菱形の黒い輪郭と灰紫の羽根",
+    "motionPlan": "左右非対称の遮蔽片を動かしながら接近し、最終段で開く"
   }
 ]
