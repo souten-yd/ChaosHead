@@ -19,7 +19,7 @@ HAAS_PY = os.environ.get("CHAOSHEAD_HAAS_PY", "")
 HAAS_WORKER = os.environ.get("CHAOSHEAD_HAAS_WORKER", "")
 HAAS_MODEL = os.environ.get("CHAOSHEAD_HAAS_MODEL", "")
 KANJI = re.compile(r"[一-龠々〆ヵヶ]")
-PUNCT = re.compile(r"[\s、。！？!?…・「」『』《》〈〉（）()「」,.ー―\-~〜♪]")
+PUNCT = re.compile(r"[\s、。！？!?…・「」『』《》〈〉（）()「」,.ー―\-~〜♪．，：；:;‥]")  # ． は pyopenjtalk が . を書き換えた形（書き起こしの間 "..." が長さに数えられ、正しい声を暴走と誤判定した・2026-12-08）
 
 
 def hira(s):
