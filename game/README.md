@@ -307,3 +307,7 @@ chassis, hammer and three near-side legs use separate painted
 layers. The shared attack IDs select a forward charge, a braced
 wind-up or a hammer strike. The shipped RGB565 atlas is scoped to
 the boss slot on this stage.
+
+ボス演習は、作戦10・75・85・90・95・100を選んで「演習」を押すと
+その作戦のボスが固有の3手で攻撃する。ほかの作戦を選択した場合は
+これまでどおり作戦5で演習する。CoreS3とStopWatchでも同じ攻撃表を使う。

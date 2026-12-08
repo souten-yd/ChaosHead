@@ -1,6 +1,7 @@
 #pragma once
 #include "generated/Stages.h"
 #include "StoryBoss.h"
+#include "BossDrills.h"
 namespace chaos {
 enum class EventType:uint8_t { Deploy,Attack,Hit,Death,Boss,Victory,Defeat,Charge,Fire,UltimateImpact,BossPhase,Retreat };
 struct Event {EventType type;uint16_t key;uint8_t attack,side;float x;int value;};
@@ -33,9 +34,16 @@ constexpr int kKillSalvage=3,kBossSalvage=40;
 // Enemy growth per stage number (on top of the stage line-up, fortress level armor and frame).
 constexpr float kStageDamageGrowth=.004f,kStageHpGrowth=.005f;
 constexpr uint16_t kAttackRecovery[]={500,500,350,400,1100,2500,3200};
+// Stages with authored boss drills use the selected operation. The general drill stays on stage five.
+inline uint16_t drillStage(uint16_t selected){
+ return selected>=1&&selected<=kStageCount&&bossDrill(selected,kStages[selected-1].bossKey)?selected:5;
+}
 class Combat {
  uint32_t rng_=1,spawnClock_=0,incomeClock_=0,autoClock_=0;Event events_[64]{};uint8_t eventHead_=0,eventTail_=0;
- bool bossSpawned_=false,rewardClaimed_=false,charonSpawned_=false;uint32_t abilityElapsed_=0;bool abilityFire_=false,abilityHit_=false;uint16_t generation_[kUnitCapacity]{};
+ bool bossSpawned_=false,rewardClaimed_=false,charonSpawned_=false,practice_=false;uint32_t abilityElapsed_=0;bool abilityFire_=false,abilityHit_=false;uint16_t generation_[kUnitCapacity]{};
+ const BossDrill* drillFor(const Fighter&u)const{
+  return practice_&&u.boss&&!storyMode?bossDrill(stage.id,combatUnit(u.catalogIndex).key):nullptr;
+ }
  uint32_t random(){rng_^=rng_<<13;rng_^=rng_>>17;rng_^=rng_<<5;return rng_;}
  void emit(EventType type,const Fighter*u=nullptr,int value=0){uint8_t next=(eventTail_+1)%64;if(next==eventHead_){droppedEvents++;if(type==EventType::Attack||type==EventType::Hit||type==EventType::Deploy||(type==EventType::Death&&!value))return;eventHead_=(eventHead_+1)%64;}events_[eventTail_]={type,uint16_t(u?combatUnit(u->catalogIndex).key:kNoKey),uint8_t(u?u->attack:uint8_t(ability)),uint8_t(u?u->side:0),u?u->x:abilityTarget,value};eventTail_=next;}
  int slotFor(uint16_t key)const{for(size_t i=0;i<kDeckSize;i++)if(settings.deck[i]==key)return i;return -1;}
@@ -120,13 +128,14 @@ public:
  DeployError lastDeployError=DeployError::None;BattleStats stats{};
  Fighter*resolve(UnitHandle h){if(h.index<0||h.index>=int(kUnitCapacity))return nullptr;auto&v=units[h.index];return alive(v)&&v.generation==h.generation?&v:nullptr;}
  const Fighter*resolve(UnitHandle h)const{return const_cast<Combat*>(this)->resolve(h);}
- bool start(const SaveData&s,const StageConfig&config,uint32_t seed=1){
+ bool start(const SaveData&s,const StageConfig&config,uint32_t seed=1,bool practice=false){
   if(!validDeck(s)||!validStage(config))return false;
-  settings=s;stage=config;rng_=seed?seed:1;for(auto&u:units)u=Fighter{};for(auto&p:particles)p=Particle{};for(auto&p:projectiles)p=Projectile{};for(auto&v:deckCooldown)v=0;
+  settings=s;stage=config;practice_=practice;rng_=seed?seed:1;for(auto&u:units)u=Fighter{};for(auto&p:particles)p=Particle{};for(auto&p:projectiles)p=Projectile{};for(auto&v:deckCooldown)v=0;
   energy=180;incomeLevel=salvage=0;elapsed=spawnClock_=incomeClock_=autoClock_=0;ownMaxHp=1000+s.baseLevel*300+clampi(s.legacyUpgrades[3],0,50)*180.f;ownHp=ownMaxHp;enemyHp=config.baseHp;done=won=abilityActive=autoMode=false;bossSpawned_=rewardClaimed_=charonSpawned_=false;storyMode=false;eventHead_=eventTail_=0;abilityCooldown=shieldMs=droppedEvents=0;abilityElapsed_=0;lastDeployError=DeployError::None;stats=BattleStats{};return true;
  }
  bool spawn(uint16_t key,bool boss=false){int n=key==kCharonKey?(storyMode?int(kCharonIndex):-1):unitIndex(key);if(n<0)return false;const auto&d=combatUnit(n);if(!boss&&sideCount(d.side)>=kSideLimit)return false;
   for(size_t i=0;i<kUnitCapacity;i++){auto&u=units[i];if(u.used)continue;u=Fighter{};u.used=true;generation_[i]=uint16_t(generation_[i]+1?generation_[i]+1:1);u.generation=generation_[i];u.catalogIndex=n;u.side=d.side;u.boss=boss;u.x=key==kCharonKey&&stage.id==100?1150.f:d.side?1055.f:145.f;u.attack=key==kCharonKey?uint8_t(Attack::Strongest):boss?uint8_t(Attack::Finisher):d.attack;
+   if(const auto*drill=drillFor(u))u.attack=uint8_t(drill->sequence[0]);
    // Wildlife ranks represent chitin and muscle evolution; renderers never attach machinery.
    if(d.side){u.armor=clampi(stage.fortressLevel+(boss?1:0),0,3);u.frame=clampi(stage.id/25,0,3);}
    int slot=slotFor(key);if(!d.side&&slot>=0){u.slot=slot;u.attack=settings.weapon[slot]==255?d.attack:settings.weapon[slot];u.armor=settings.armor[slot];u.frame=settings.frame[slot];u.weaponLevel=settings.weaponLevel[slot];}
@@ -173,7 +182,15 @@ public:
     if(const Fighter*t=resolve(u.target))u.targetX=t->x;
     uint8_t wanted=u.attack==uint8_t(Attack::Machinegun)?uint8_t(clampi(int(u.animation.elapsed/100),0,3)):uint8_t(u.animation.elapsed>=250?1:0);
     while(u.hits<wanted&&alive(u)){u.hits++;strike(u);}
-    if(u.animation.finished()){u.animation.restart(AnimState::Idle);u.cooldown=uint32_t((u.boss?500:kAttackRecovery[u.attack])-u.frame*70);u.target={};}
+    if(u.animation.finished()){
+     u.animation.restart(AnimState::Idle);
+     if(const auto*drill=drillFor(u)){
+      const uint8_t step=drill->index(u.attack);
+      u.cooldown=drill->recovery[step];
+      u.attack=uint8_t(drill->sequence[(step+1)%3]);
+     }else u.cooldown=uint32_t((u.boss?500:kAttackRecovery[u.attack])-u.frame*70);
+     u.target={};
+    }
     continue;
    }
    float range=rangeOf(u),dist=1e9f;UnitHandle target=nearestOpponent(u,1e9f,&dist);float base=u.side?80.f:1120.f;bool nearBase=absolute(base-u.x)<=range;

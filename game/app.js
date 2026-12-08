@@ -183,7 +183,7 @@ function tickTravel(delta){
 
 /* ------------------------------------------------------------------ battle flow */
 function start(isTraining,arrival=0,skipCard=false){
- const stage=isTraining?5:arrival||+$('stage').value;
+ const stage=isTraining?core.selectDrillStage(+$('stage').value):arrival||+$('stage').value;
  if(!isTraining&&!arrival&&storyOn(stage)){
   if(storyUI.busy||travelDialog.open||$('chapterCard')?.open||$('titleCall')?.open)return;
   if(core.storyOpensChapter(stage)&&!skipCard){const card=()=>chapterCard(stage,false,()=>start(false,0,true));
