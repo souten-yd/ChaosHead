@@ -1,0 +1,77 @@
+{
+  "unit": "orbit-sundrift",
+  "source": "../../sprites/orbit-sundrift.png",
+  "sourceSha256": "335f8c189aee3bda3ab8182df777e8fc53f78eba43800ef45f2812938948a803",
+  "drawOrder": [
+    "dorsal_fin",
+    "stabilizer",
+    "probe",
+    "chassis"
+  ],
+  "parts": {
+    "dorsal_fin": {
+      "path": "dorsal_fin.png",
+      "origin": [
+        117,
+        28
+      ],
+      "pivot": [
+        16,
+        61
+      ],
+      "size": [
+        37,
+        65
+      ],
+      "sha256": "6adab147e3451bf8e1524c324362e75457a48732e5524d0193a0baa8bd27e6fc"
+    },
+    "stabilizer": {
+      "path": "stabilizer.png",
+      "origin": [
+        55,
+        111
+      ],
+      "pivot": [
+        22,
+        2
+      ],
+      "size": [
+        37,
+        30
+      ],
+      "sha256": "ebf944fba99a137034fc3f305dfa1ce6d2b9ff25cf9a2d4801f30b76be493f94"
+    },
+    "probe": {
+      "path": "probe.png",
+      "origin": [
+        178,
+        113
+      ],
+      "pivot": [
+        8,
+        1
+      ],
+      "size": [
+        17,
+        42
+      ],
+      "sha256": "682ec3de04a4eceecdc3ec4ecbb99280ccaf3db407a5d67c12ede7971d2c4346"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        8,
+        68
+      ],
+      "pivot": [
+        120,
+        86
+      ],
+      "size": [
+        240,
+        70
+      ],
+      "sha256": "946308b9590de62027dd1593d537edf907f70c2dfa155454a88ac0baa5efbb35"
+    }
+  }
+}

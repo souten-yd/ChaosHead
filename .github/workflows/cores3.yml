@@ -67,6 +67,7 @@ jobs:
         run: |
           python story/build_story.py
           python tools/build_wasm.py --compiler clang++-18 --linker /usr/bin/wasm-ld-18
+          python design/redesign/roster/build.py
           python tools/build_combat_preview.py
           python tools/build_pose_viewer.py
           python tools/build_audio_preview.py

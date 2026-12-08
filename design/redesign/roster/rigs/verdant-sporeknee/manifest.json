@@ -1,0 +1,94 @@
+{
+  "unit": "verdant-sporeknee",
+  "source": "../../sprites/verdant-sporeknee.png",
+  "sourceSha256": "4c7fef86e32491762d6f3c5e74026eea45af995fd2e3d7e55fbfb89442af1431",
+  "drawOrder": [
+    "seed_pod",
+    "root_arm",
+    "near_leg",
+    "far_leg",
+    "chassis"
+  ],
+  "parts": {
+    "seed_pod": {
+      "path": "seed_pod.png",
+      "origin": [
+        30,
+        47
+      ],
+      "pivot": [
+        33,
+        11
+      ],
+      "size": [
+        47,
+        60
+      ],
+      "sha256": "b8e4e76cfdfc2a19a150041d94de6d477f3895a2981300231a27a49de9f7e57a"
+    },
+    "root_arm": {
+      "path": "root_arm.png",
+      "origin": [
+        126,
+        31
+      ],
+      "pivot": [
+        19,
+        14
+      ],
+      "size": [
+        100,
+        35
+      ],
+      "sha256": "f1169ff53f6e73dc928b14abbe600a1ff3b1bc41061b2945dada19503e134fcf"
+    },
+    "near_leg": {
+      "path": "near_leg.png",
+      "origin": [
+        56,
+        62
+      ],
+      "pivot": [
+        37,
+        -1
+      ],
+      "size": [
+        56,
+        93
+      ],
+      "sha256": "c5be45f7a581e0fc06f54610cc705a01e10c7fccd5a1f1ef50956a254a90ac59"
+    },
+    "far_leg": {
+      "path": "far_leg.png",
+      "origin": [
+        114,
+        57
+      ],
+      "pivot": [
+        12,
+        8
+      ],
+      "size": [
+        61,
+        76
+      ],
+      "sha256": "774a512950d7176d192f81393321caee011daea4645777e3d662d8aa721eaded"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        42,
+        3
+      ],
+      "pivot": [
+        86,
+        151
+      ],
+      "size": [
+        130,
+        75
+      ],
+      "sha256": "ef136fd53be759bc07a595ed9df40fe56ce7dfb6316763663c5f051177b69fe5"
+    }
+  }
+}

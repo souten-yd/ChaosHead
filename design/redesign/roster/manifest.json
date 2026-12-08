@@ -2,10 +2,10 @@
   "version": 2,
   "targetPerCategory": 50,
   "actualByCategory": {
-    "machines": 26,
-    "wildlife": 12,
+    "machines": 31,
+    "wildlife": 13,
     "fortress": 12,
-    "hybrid": 17,
+    "hybrid": 21,
     "midboss": 15,
     "boss": 12
   },
@@ -1981,6 +1981,216 @@
         0,
         1774,
         887
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "army-sawox",
+      "name": "ソー・オックス",
+      "category": "machines",
+      "faction": "human-enemy",
+      "role": "前線の障害物排除",
+      "silhouette": "黒と深緑の装甲、錆赤の鎌",
+      "motionPlan": "後脚で踏み切り、旋回腕から鎌を下ろす",
+      "path": "sprites/army-sawox.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "a0ef8ef6b0da850fedfcf22b0a6b7cff4bdc2276e8e01468e6899dee26340eab",
+      "source": "source/army-sawox.png",
+      "sourceRect": [
+        0,
+        0,
+        1470,
+        1070
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "ally-courierjack",
+      "name": "クーリエ・ジャック",
+      "category": "machines",
+      "faction": "human-ally",
+      "role": "前線補給と引き揚げ",
+      "silhouette": "黄土の二軸車体と紺の荷台、長伸縮アーム",
+      "motionPlan": "荷台を安定させ、回収アームを前へ振り出す",
+      "path": "sprites/ally-courierjack.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "f57d66141529b8ab67071a395f107af0109ce1349ec09573b54f895365fd15ed",
+      "source": "source/ally-courierjack.png",
+      "sourceRect": [
+        0,
+        0,
+        1464,
+        1074
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "hybrid-threadjaw",
+      "name": "スレッド・ジョー",
+      "category": "hybrid",
+      "faction": "hybrid",
+      "role": "密閉区画の巡回",
+      "silhouette": "襞のある赤紫の皮膜、漆黒の脚、曲がる背尾",
+      "motionPlan": "分節尾で姿勢を保ち、前方の鉤肢をはさむ",
+      "path": "sprites/hybrid-threadjaw.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "57ba4ef68296f503dfb31f365fee8bb0f056c9a4b00e40dbe3e200e77eb98037",
+      "source": "source/hybrid-threadjaw.png",
+      "sourceRect": [
+        0,
+        0,
+        1470,
+        1070
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "orbit-sundrift",
+      "name": "サンドリフト",
+      "category": "machines",
+      "faction": "ally-orbit",
+      "role": "船外桟橋の点検",
+      "silhouette": "象牙と橙の直線船体、高い安定翼と赤い測定子",
+      "motionPlan": "翼を傾けて制動し、機腹の測定子を振って照準を補正する",
+      "path": "sprites/orbit-sundrift.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "335f8c189aee3bda3ab8182df777e8fc53f78eba43800ef45f2812938948a803",
+      "source": "source/orbit-sundrift.png",
+      "sourceRect": [
+        0,
+        0,
+        1464,
+        1074
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "verdant-sporeknee",
+      "name": "スポア・ニー",
+      "category": "hybrid",
+      "faction": "ally-verdant",
+      "role": "菌床の運搬と定植",
+      "silhouette": "苔色の歩脚、淡橙の種殻、根の触腕",
+      "motionPlan": "二脚の長さをずらして歩き、触腕を前へ伸ばす",
+      "path": "sprites/verdant-sporeknee.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "4c7fef86e32491762d6f3c5e74026eea45af995fd2e3d7e55fbfb89442af1431",
+      "source": "source/verdant-sporeknee.png",
+      "sourceRect": [
+        0,
+        0,
+        1463,
+        1075
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "wildlife-rustweir",
+      "name": "ラスト・ウィア",
+      "category": "wildlife",
+      "faction": "wildlife",
+      "role": "鉄泥地の待ち伏せ",
+      "silhouette": "鉄錆色の装甲節、白い下顎、長い鉤前脚",
+      "motionPlan": "尾を振って軸足を替え、前脚を突いてから顎を閉じる",
+      "path": "sprites/wildlife-rustweir.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "488b284137080362725b7320e4bd0e9defafe7f1d08d1428a75d37200d517e03",
+      "source": "source/wildlife-rustweir.png",
+      "sourceRect": [
+        0,
+        0,
+        1470,
+        1070
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "null-tiltproxy",
+      "name": "チルト・プロキシ",
+      "category": "machines",
+      "faction": "enemy-null",
+      "role": "失われた空間の探査",
+      "silhouette": "黒い開口枠と白磁の三角測定器、紫の発光溝",
+      "motionPlan": "上下の白磁板で測定角を変え、前側を重ねる",
+      "path": "sprites/null-tiltproxy.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "eb7631430956a926a35324f7d8fdf7653ed8a9573c81594ac09b4a6a76ac7a0e",
+      "source": "source/null-tiltproxy.png",
+      "sourceRect": [
+        0,
+        0,
+        1469,
+        1071
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "swarm-cinderligature",
+      "name": "シンダー・リガチャー",
+      "category": "hybrid",
+      "faction": "enemy-swarm",
+      "role": "群体の狭路掃討",
+      "silhouette": "煤色の殻、赤土色の巻腹、黄橙の大鉤",
+      "motionPlan": "巻腹で反動を受け、翅と大鉤をずらして振り下ろす",
+      "path": "sprites/swarm-cinderligature.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "da563f0a3a9358ea26c7f1be707a182414db811465483193fa495c70482498a3",
+      "source": "source/swarm-cinderligature.png",
+      "sourceRect": [
+        0,
+        0,
+        1470,
+        1070
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "abyss-nervegimbal",
+      "name": "ナーヴ・ジンバル",
+      "category": "hybrid",
+      "faction": "enemy-abyss",
+      "role": "圧力の境界を横切る潜航型",
+      "silhouette": "銅色の肋、青い分節尾、上下の大きな骨質ひれ",
+      "motionPlan": "上下のひれを交互に動かして滑空し、畳んで横から斬り込む",
+      "path": "sprites/abyss-nervegimbal.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "31604a99137338cb60000e5deaf97b9f85af56410a74ab1a8eaf3ef29e7eecb1",
+      "source": "source/abyss-nervegimbal.png",
+      "sourceRect": [
+        0,
+        0,
+        1470,
+        1070
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "iron-pipevane",
+      "name": "パイプ・ヴェイン",
+      "category": "machines",
+      "faction": "enemy-iron",
+      "role": "工廠の資材搬出",
+      "silhouette": "黄土と煤緑のブルドーザー脚、角のある掘削板",
+      "motionPlan": "油圧脚を交互に沈め、前の掘削板をはね上げる",
+      "path": "sprites/iron-pipevane.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "74e0e48713749f5eeb233c10fa5d4442260bb308ca627e5499604296445fb94e",
+      "source": "source/iron-pipevane.png",
+      "sourceRect": [
+        0,
+        0,
+        1470,
+        1070
       ],
       "status": "static-prototype"
     }

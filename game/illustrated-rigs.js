@@ -1,5 +1,6 @@
 // Catalog IDs stay stable across saves and both versions of the battle engine.
 const illustratedRigs = new Map([
+  ...paintedBatchRigs,
   ['enemy-null-16', {...lacunaWardenRig, size:.23, altitude:8, stock:1, alternate:{4:'special',6:'finisher'}}],
   ['wildlife-44@100:boss', {...marrowSailRig, size:.23, altitude:4, stock:1, alternate:{4:'special',6:'finisher'}, placement:'wildlife-marrowsail'}],
   ['enemy-crystal-29@95:boss', {...obsidianSutureRig, size:.23, altitude:6, stock:4, alternate:{4:'special',5:'attack',6:'finisher'}, placement:'crystal-obsidiansuture'}],
@@ -99,6 +100,9 @@ const illustratedRigs = new Map([
   ['enemy-27', {ready:telltaleReady, draw:drawTelltale, size:.31}],
   ['wildlife-08', {ready:basaltbellReady, draw:drawBasaltbell, size:.31, alternate:{6:'finisher'}}],
 ]);
+for (const [key, rig] of paintedBatchRigs) {
+  if (illustratedRigs.get(key) !== rig) throw new Error("Conflicting painted rig for " + key);
+}
 const illustratedModes=['rest','move','attack','hit','death','victory','hit'];
 for (const rig of illustratedRigs.values()) {
   rig.ready.then(()=>{rig.loaded=true;}).catch(()=>{rig.loaded=false;});

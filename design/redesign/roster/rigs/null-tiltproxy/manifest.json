@@ -1,0 +1,77 @@
+{
+  "unit": "null-tiltproxy",
+  "source": "../../sprites/null-tiltproxy.png",
+  "sourceSha256": "eb7631430956a926a35324f7d8fdf7653ed8a9573c81594ac09b4a6a76ac7a0e",
+  "drawOrder": [
+    "upper_probe",
+    "lower_probe",
+    "frame_tip",
+    "chassis"
+  ],
+  "parts": {
+    "upper_probe": {
+      "path": "upper_probe.png",
+      "origin": [
+        144,
+        56
+      ],
+      "pivot": [
+        8,
+        33
+      ],
+      "size": [
+        85,
+        48
+      ],
+      "sha256": "d2f232b5360cdfd908bc6db37506e400305c2e7b2b637f0b66f76234b7cb00e0"
+    },
+    "lower_probe": {
+      "path": "lower_probe.png",
+      "origin": [
+        160,
+        126
+      ],
+      "pivot": [
+        8,
+        4
+      ],
+      "size": [
+        58,
+        28
+      ],
+      "sha256": "189bdd4da7f33019a18862facd801cef262ef505ce0d4622ecb33e07600fa9a5"
+    },
+    "frame_tip": {
+      "path": "frame_tip.png",
+      "origin": [
+        8,
+        63
+      ],
+      "pivot": [
+        54,
+        41
+      ],
+      "size": [
+        80,
+        85
+      ],
+      "sha256": "4b6e94d98cd1ccfa1c8d27fedc52d84dda5473c8f16adc1b53b99f3b97ee4dc4"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        19,
+        47
+      ],
+      "pivot": [
+        109,
+        107
+      ],
+      "size": [
+        229,
+        108
+      ],
+      "sha256": "1a85b92309d5f9f5b1fcf7651b28d490dfe04c26d5fceaf3d50a2e7a14a66cda"
+    }
+  }
+}

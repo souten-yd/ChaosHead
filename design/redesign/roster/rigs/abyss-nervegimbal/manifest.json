@@ -1,0 +1,77 @@
+{
+  "unit": "abyss-nervegimbal",
+  "source": "../../sprites/abyss-nervegimbal.png",
+  "sourceSha256": "31604a99137338cb60000e5deaf97b9f85af56410a74ab1a8eaf3ef29e7eecb1",
+  "drawOrder": [
+    "dorsal_fin",
+    "ventral_fin",
+    "tail",
+    "chassis"
+  ],
+  "parts": {
+    "dorsal_fin": {
+      "path": "dorsal_fin.png",
+      "origin": [
+        37,
+        9
+      ],
+      "pivot": [
+        141,
+        46
+      ],
+      "size": [
+        152,
+        57
+      ],
+      "sha256": "7733269bf0f775e1e9c267737dd3529ffcaa57128b964b2f812c1325e1b71487"
+    },
+    "ventral_fin": {
+      "path": "ventral_fin.png",
+      "origin": [
+        38,
+        100
+      ],
+      "pivot": [
+        140,
+        9
+      ],
+      "size": [
+        154,
+        55
+      ],
+      "sha256": "600c47b491d05fdddb993c661618505a11dcd71e933aff400eeaba28b4f08c9a"
+    },
+    "tail": {
+      "path": "tail.png",
+      "origin": [
+        8,
+        69
+      ],
+      "pivot": [
+        104,
+        18
+      ],
+      "size": [
+        117,
+        30
+      ],
+      "sha256": "acc6e1c10c5d2b892956ce89ec6882eb3bd08c366a6cf9651e7b634867fbcf56"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        64,
+        31
+      ],
+      "pivot": [
+        64,
+        123
+      ],
+      "size": [
+        184,
+        97
+      ],
+      "sha256": "26db9697f5674095b94ef1c3d17fede6a3a4dc7c53f029eb7d347e9c9875b851"
+    }
+  }
+}

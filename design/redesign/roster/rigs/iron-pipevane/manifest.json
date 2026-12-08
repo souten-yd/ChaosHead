@@ -1,0 +1,77 @@
+{
+  "unit": "iron-pipevane",
+  "source": "../../sprites/iron-pipevane.png",
+  "sourceSha256": "74e0e48713749f5eeb233c10fa5d4442260bb308ca627e5499604296445fb94e",
+  "drawOrder": [
+    "rear_leg",
+    "front_leg",
+    "spade",
+    "chassis"
+  ],
+  "parts": {
+    "rear_leg": {
+      "path": "rear_leg.png",
+      "origin": [
+        8,
+        78
+      ],
+      "pivot": [
+        41,
+        12
+      ],
+      "size": [
+        59,
+        77
+      ],
+      "sha256": "7fa53846f915c996a407b9638bb79209a7c7c7719e6b3fae10baa7f239a9eaa8"
+    },
+    "front_leg": {
+      "path": "front_leg.png",
+      "origin": [
+        101,
+        102
+      ],
+      "pivot": [
+        16,
+        7
+      ],
+      "size": [
+        59,
+        53
+      ],
+      "sha256": "adefef45d0cd70976e3d39b7d927ec2a38c53653e23001b20e9d53cecea2f5c1"
+    },
+    "spade": {
+      "path": "spade.png",
+      "origin": [
+        132,
+        82
+      ],
+      "pivot": [
+        15,
+        12
+      ],
+      "size": [
+        116,
+        73
+      ],
+      "sha256": "1e4319565809da27ad192233449b3c595e08d2aa692d34833d3e6948096d83d4"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        12,
+        43
+      ],
+      "pivot": [
+        116,
+        111
+      ],
+      "size": [
+        236,
+        112
+      ],
+      "sha256": "2c5489e28249961b233d77ea4d8abcb907abe9882ad5960ff584b21eccf80540"
+    }
+  }
+}

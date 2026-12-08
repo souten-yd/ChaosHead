@@ -1,0 +1,77 @@
+{
+  "unit": "swarm-cinderligature",
+  "source": "../../sprites/swarm-cinderligature.png",
+  "sourceSha256": "da563f0a3a9358ea26c7f1be707a182414db811465483193fa495c70482498a3",
+  "drawOrder": [
+    "abdomen",
+    "wing",
+    "hook",
+    "chassis"
+  ],
+  "parts": {
+    "abdomen": {
+      "path": "abdomen.png",
+      "origin": [
+        8,
+        45
+      ],
+      "pivot": [
+        74,
+        60
+      ],
+      "size": [
+        92,
+        88
+      ],
+      "sha256": "326ae585e1829122d78cbdab8bb348f6bccf436432fc2fcd3f35c593005633d6"
+    },
+    "wing": {
+      "path": "wing.png",
+      "origin": [
+        31,
+        26
+      ],
+      "pivot": [
+        66,
+        22
+      ],
+      "size": [
+        80,
+        30
+      ],
+      "sha256": "f71eb61f7e68015112de76d88d33e0ec994609b9ad3d0ede6829ffc2c526a4e0"
+    },
+    "hook": {
+      "path": "hook.png",
+      "origin": [
+        143,
+        18
+      ],
+      "pivot": [
+        18,
+        57
+      ],
+      "size": [
+        105,
+        77
+      ],
+      "sha256": "1eecfb8828fffd617765ba90a2ef25408bb6adee09278d080f2ed4e417c7bf7e"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        22,
+        18
+      ],
+      "pivot": [
+        106,
+        136
+      ],
+      "size": [
+        212,
+        137
+      ],
+      "sha256": "94970fcfac840d7c7e45999f7b5a63b2212d33cab51121e6547dda76ced4373d"
+    }
+  }
+}

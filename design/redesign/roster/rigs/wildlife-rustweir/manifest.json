@@ -1,0 +1,77 @@
+{
+  "unit": "wildlife-rustweir",
+  "source": "../../sprites/wildlife-rustweir.png",
+  "sourceSha256": "488b284137080362725b7320e4bd0e9defafe7f1d08d1428a75d37200d517e03",
+  "drawOrder": [
+    "tail",
+    "foreleg",
+    "jaw",
+    "chassis"
+  ],
+  "parts": {
+    "tail": {
+      "path": "tail.png",
+      "origin": [
+        8,
+        80
+      ],
+      "pivot": [
+        81,
+        22
+      ],
+      "size": [
+        100,
+        39
+      ],
+      "sha256": "a53cdaa74487771a9154febd4eda9c50eb484d06bfbe9a26b1e6b22565c1491a"
+    },
+    "foreleg": {
+      "path": "foreleg.png",
+      "origin": [
+        160,
+        87
+      ],
+      "pivot": [
+        15,
+        12
+      ],
+      "size": [
+        88,
+        68
+      ],
+      "sha256": "eac0d26fbedb053ac96437c5647669dbaa3508ff08e22ea44eb24025f74124bf"
+    },
+    "jaw": {
+      "path": "jaw.png",
+      "origin": [
+        189,
+        90
+      ],
+      "pivot": [
+        1,
+        5
+      ],
+      "size": [
+        52,
+        24
+      ],
+      "sha256": "22cb5c3ea20ebb04c0376047b559ba2cecfe1e5c0bbef6b351839334e4013752"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        75,
+        53
+      ],
+      "pivot": [
+        53,
+        101
+      ],
+      "size": [
+        173,
+        102
+      ],
+      "sha256": "7180ad080ce44a12161e7234556bc8310b956ff162e888e6d9f25fc36a272d8a"
+    }
+  }
+}

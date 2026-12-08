@@ -1,0 +1,77 @@
+{
+  "unit": "ally-courierjack",
+  "source": "../../sprites/ally-courierjack.png",
+  "sourceSha256": "f57d66141529b8ab67071a395f107af0109ce1349ec09573b54f895365fd15ed",
+  "drawOrder": [
+    "jack",
+    "front_wheel",
+    "rear_wheel",
+    "chassis"
+  ],
+  "parts": {
+    "jack": {
+      "path": "jack.png",
+      "origin": [
+        112,
+        43
+      ],
+      "pivot": [
+        19,
+        46
+      ],
+      "size": [
+        136,
+        67
+      ],
+      "sha256": "b5bab16732629224bf51f16bdef1bacc6d3747a890ead2c17ade8e0da9fd45cb"
+    },
+    "front_wheel": {
+      "path": "front_wheel.png",
+      "origin": [
+        111,
+        109
+      ],
+      "pivot": [
+        31,
+        18
+      ],
+      "size": [
+        62,
+        46
+      ],
+      "sha256": "409fdc88bae56247a707d116d4fc800e75676a999554a224cc9bd8cf8b82484b"
+    },
+    "rear_wheel": {
+      "path": "rear_wheel.png",
+      "origin": [
+        32,
+        118
+      ],
+      "pivot": [
+        21,
+        18
+      ],
+      "size": [
+        45,
+        37
+      ],
+      "sha256": "e2e1f2ae5ebb1e23578d8a6323b1059d209b672042d7a22f7fd05cc61115760a"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        8,
+        19
+      ],
+      "pivot": [
+        120,
+        135
+      ],
+      "size": [
+        229,
+        123
+      ],
+      "sha256": "4bd551e287bfc6bd8ecfcf86df7594985f04d5cc6692230021b106f0ae43378c"
+    }
+  }
+}

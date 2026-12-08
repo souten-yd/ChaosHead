@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw, ImageOps
+from painted_batches import load_batches, write_parts
 
 ROOT = Path(__file__).resolve().parent
 
@@ -25,7 +26,9 @@ def build():
         (atlas_id, config, json.loads((ROOT / f'{atlas_id}.json').read_text()), ROOT / 'source' / f'{atlas_id}.png')
         for atlas_id, config in sources.items()
     ]
-    for design in json.loads((ROOT / 'originals.json').read_text()):
+    production = {row['design']['id']: row for row in load_batches(ROOT)}
+    originals = json.loads((ROOT / 'originals.json').read_text())
+    for design in originals + [row['design'] for row in production.values()]:
         source = ROOT / 'source' / f"{design['id']}.png"
         with Image.open(source) as original:
             if 'A' not in original.getbands():
@@ -81,6 +84,8 @@ def build():
                 raise ValueError(f"Duplicate sprite: {design['id']}")
             hashes.add(digest)
             canvas.save(path)
+            if design['id'] in production:
+                write_parts(ROOT, production[design['id']], path)
             records.append(dict(design, category=role_category, path=path.relative_to(ROOT).as_posix(),
                                 width=256, height=160, sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
                                 source=source.relative_to(ROOT).as_posix(), sourceRect=rect,

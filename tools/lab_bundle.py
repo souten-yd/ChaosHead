@@ -45,11 +45,16 @@ def _cut(text, start, end, what):
 
 def illustrated_script(root=ROOT):
     painted_rigs=root / "design/redesign/roster/rigs"
+    if str(painted_rigs.parent) not in sys.path:
+        sys.path.insert(0, str(painted_rigs.parent))
+    from painted_batches import browser_source
+    catalog = json.loads((root / 'runtime/catalog.json').read_text())
     painted_script='\n'.join((painted_rigs / name).read_text() for name in ('survey-layers.js', 'painted-keyframes.js'))+'\n'+'\n'.join((painted_rigs/rig/name).read_text()
         for rig in ('army-telltale','wildlife-basaltbell','orbit-periapsis','swarm-shearstitch','iron-talusrigger','crystal-veilcathedral','abyss-tidemantle','null-deadletter','verdant-rootlantern','ally-breakwater','swarm-gyromantis','wildlife-ribbonray','iron-anvilwarden','swarm-scarletarbiter','orbit-mantascout','wildlife-stoneshovel','wildlife-reedstrider','hybrid-spinecourier','null-parallax','crystal-crescentkeeper','abyss-skateguard','human-wheelbailiff','abyss-pressurebell','swarm-wingchoir','crystal-tripillar','prism-forksentinel','verdant-clampthicket','iron-hingebulwark','null-shardledger','wildlife-wheelcoil','wildlife-duneplow','wildlife-dunekeel','iron-kilncolossus','human-meridianring','orbit-ringcordon','crystal-plumbtriad','verdant-rootgrip','human-switchspan','orbit-hoistkite','wildlife-cliffpad','verdant-canopyhinge','wildlife-reedpouch','wildlife-marshstilt','hybrid-archesporter','hybrid-siltpiston','hybrid-burrowtender','hybrid-seamserpent','hybrid-spanstalker','abyss-coilwisp','abyss-ambernettle','abyss-tailshunt','human-reedrunner','swarm-liftmason','wildlife-echoweaver','human-snowrelay','orbit-needleescort','null-sextant','swarm-spindlechoir','crystal-cleavearray','iron-crankram','ally-torsionmule','wildlife-siltbellows','orbit-argosyskiff','prism-fresnellatch','iron-kilngate','abyss-hydrophonekite','verdant-graftraker','swarm-censerneedle','crystal-brecciaskate','wildlife-flintknot','null-cassettediver','orbit-perigeetrident','iron-castlegate','abyss-choirvault','human-faultline','prism-garnetcantor','swarm-broodsplice','crystal-obsidiansuture','wildlife-marrowsail','null-lacunawarden') for name in ('parts.js','render.js'))
     annelid_png=(painted_rigs.parent/'sprites/hybrid-bellows-annelid.png').read_bytes()
     painted_script+='\nconst annelidEmbedded="data:image/png;base64,'+base64.b64encode(annelid_png).decode()+'";\n'
-    painted_script+=(painted_rigs/'hybrid-bellows-annelid/render.js').read_text()+'\n'+(root/'game/illustrated-rigs.js').read_text()
+    painted_script+=(painted_rigs/'hybrid-bellows-annelid/render.js').read_text()+'\n'
+    painted_script+=browser_source(painted_rigs.parent, catalog)+(root/'game/illustrated-rigs.js').read_text()
     return painted_script
 
 

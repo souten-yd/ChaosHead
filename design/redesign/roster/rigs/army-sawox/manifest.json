@@ -1,0 +1,77 @@
+{
+  "unit": "army-sawox",
+  "source": "../../sprites/army-sawox.png",
+  "sourceSha256": "a0ef8ef6b0da850fedfcf22b0a6b7cff4bdc2276e8e01468e6899dee26340eab",
+  "drawOrder": [
+    "scythe",
+    "rear_foot",
+    "front_foot",
+    "chassis"
+  ],
+  "parts": {
+    "scythe": {
+      "path": "scythe.png",
+      "origin": [
+        59,
+        22
+      ],
+      "pivot": [
+        29,
+        19
+      ],
+      "size": [
+        189,
+        108
+      ],
+      "sha256": "52bdb3f1262b93c3cd8a3da6fcdedf858bd6821403da24d66ba766a4a8296061"
+    },
+    "rear_foot": {
+      "path": "rear_foot.png",
+      "origin": [
+        8,
+        89
+      ],
+      "pivot": [
+        41,
+        10
+      ],
+      "size": [
+        103,
+        66
+      ],
+      "sha256": "7ffc75b7bfb4b220a99ee38f3d6ed4ea70f764eaae4faf51fd16e9f48f23dc68"
+    },
+    "front_foot": {
+      "path": "front_foot.png",
+      "origin": [
+        129,
+        103
+      ],
+      "pivot": [
+        16,
+        12
+      ],
+      "size": [
+        51,
+        52
+      ],
+      "sha256": "a80d2fb021ff1e3ed31dd060c40005f23bab8f48cb489e23406d600e5dd82297"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        8,
+        22
+      ],
+      "pivot": [
+        120,
+        132
+      ],
+      "size": [
+        239,
+        129
+      ],
+      "sha256": "8e9f0f8a76291f3b7119d22a652fd0e330e93a3af71144820cf85128260b83a5"
+    }
+  }
+}

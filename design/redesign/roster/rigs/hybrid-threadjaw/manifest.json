@@ -1,0 +1,77 @@
+{
+  "unit": "hybrid-threadjaw",
+  "source": "../../sprites/hybrid-threadjaw.png",
+  "sourceSha256": "57ba4ef68296f503dfb31f365fee8bb0f056c9a4b00e40dbe3e200e77eb98037",
+  "drawOrder": [
+    "tail",
+    "mid_claw",
+    "front_claw",
+    "chassis"
+  ],
+  "parts": {
+    "tail": {
+      "path": "tail.png",
+      "origin": [
+        8,
+        17
+      ],
+      "pivot": [
+        25,
+        86
+      ],
+      "size": [
+        173,
+        96
+      ],
+      "sha256": "9972378af7fbc0ebf8c77ea79693cbd6a8a82a6445f8d01d56bb610184caef17"
+    },
+    "mid_claw": {
+      "path": "mid_claw.png",
+      "origin": [
+        133,
+        106
+      ],
+      "pivot": [
+        12,
+        11
+      ],
+      "size": [
+        36,
+        49
+      ],
+      "sha256": "3df69a0a727c6f6d45c7b6ff77785c79145fda7fb9d45c300a95232ad851ed99"
+    },
+    "front_claw": {
+      "path": "front_claw.png",
+      "origin": [
+        173,
+        103
+      ],
+      "pivot": [
+        18,
+        12
+      ],
+      "size": [
+        61,
+        52
+      ],
+      "sha256": "6c19de45e8d50a730ca563d1fa25ef83a2e2922a2db2d244889af576eaa8126d"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        30,
+        45
+      ],
+      "pivot": [
+        98,
+        109
+      ],
+      "size": [
+        218,
+        110
+      ],
+      "sha256": "2d1f341041b2b4ded63929d11cb905f60d364f97db49ee6419168c6ee30c9eca"
+    }
+  }
+}
