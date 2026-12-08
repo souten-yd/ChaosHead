@@ -13,6 +13,7 @@
 - GPU: 1 行ごとに card0 の空きが MIN_FREE_GIB 以上か確かめてから投げる（導入班の評価と分け合う）。radiance は起こさない。
 - 声の元（--engine）: qwen3＝従来（英語の description から Qwen3 の design で声を作る）／irodori＝見本の声（refs/<id>/chosen.wav と ref_text。
   irodori_refs.py・irodori_refs_score.py で作る）を SonicForge の clone の声（rights_confirmed・reference_text 付き）にして、routing.engine=tts.irodori で読ませる。
+  読みの辞書は voice_full 側（--mode dict）で当てる。SonicForge 側の /addon/v1/readings に同じ辞書を入れる時は二重にかけない（どちらか片方）。
   見本の置き場は --refs（既定は環境変数 CHAOSHEAD_IRODORI_REFS）。後加工（post）は従来どおり配役表から引いて、ログに残す（後段で当てる）。
 - ログは 1 行 1 件の JSON（log.jsonl）に足していく。途中で止めても続きから再開できる。STOP ファイルで止まる。
 """
@@ -142,7 +143,8 @@ def irodori_voice(sid, name, refs):
         return {"error": f"見本の声が無い: {sid}"}
     up = upload_wav(wav)
     uid = up.get("upload_id") or up.get("id")
-    body = {"name": name, "method": "clone", "languages": ["ja"], "upload_id": uid, "reference_text": ent["ref_text"], "rights_confirmed": True}
+    body = {"name": name, "method": "clone", "languages": ["ja"], "upload_id": uid, "reference_text": ent["ref_text"], "rights_confirmed": True,
+            "engine": "tts.irodori"}  # SonicForge 0.10.1〜: 声の engine を持たせる（Irodori は書き起こしを使わないが、記録として渡す）
     return wait(post("/addon/v1/agent/voice/create", body))
 
 
