@@ -70,5 +70,14 @@
     "role": "重力測量と精密照準",
     "silhouette": "黒い重力球を囲む白磁装甲、長い可動観測板、二本のスケート脚",
     "motionPlan": "脚を交互に滑らせ、観測板を折り下げて照準する"
+  },
+  {
+    "id": "swarm-spindlechoir",
+    "name": "スピンドル・クワイア",
+    "category": "machines",
+    "faction": "enemy-swarm",
+    "role": "空中中継と随伴防衛",
+    "silhouette": "深紅の浮遊紡錘と、金色に発光する二本の節触腕",
+    "motionPlan": "触腕を時間差でしならせて巡航し、攻撃時に前の触腕を突き出す"
   }
 ]

@@ -277,3 +277,8 @@ Sextant's beam starts at the painted emitter in both renderers. The
 browser mirrors its source coordinate with the sprite. The build
 exports the same anchor in CoreS3 atlas coordinates for the firmware
 beam effect; targeting and damage continue to use the shared kernel.
+
+Spindle Choir is an original Swarm design on `enemy-swarm-12`.
+The two tendrils each have a root joint and a tip that follows its
+parent. They lag behind the hull while drifting, fan out for the
+special and snap forward on the finisher pose.

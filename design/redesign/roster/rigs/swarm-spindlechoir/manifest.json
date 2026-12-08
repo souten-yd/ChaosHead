@@ -1,0 +1,94 @@
+{
+  "unit": "swarm-spindlechoir",
+  "source": "../../sprites/swarm-spindlechoir.png",
+  "sourceSha256": "0d6a97d00e9f8c5cff716c645857f07fc1b9b713c51098120ad8ec0f56ad0342",
+  "drawOrder": [
+    "rear_tip",
+    "rear_root",
+    "front_tip",
+    "front_root",
+    "chassis"
+  ],
+  "parts": {
+    "rear_tip": {
+      "path": "rear_tip.png",
+      "origin": [
+        13,
+        113
+      ],
+      "pivot": [
+        30,
+        6
+      ],
+      "size": [
+        38,
+        42
+      ],
+      "sha256": "93f6f8fd82c15321e2b7e6bfb309ec955fda924d8b39d796de68cdd74b4d08a4"
+    },
+    "rear_root": {
+      "path": "rear_root.png",
+      "origin": [
+        36,
+        79
+      ],
+      "pivot": [
+        19,
+        6
+      ],
+      "size": [
+        30,
+        42
+      ],
+      "sha256": "79cfd5488822c38ddb752c7c95061df228dd4252df9383a27cd4dc5152d44cbe"
+    },
+    "front_tip": {
+      "path": "front_tip.png",
+      "origin": [
+        181,
+        91
+      ],
+      "pivot": [
+        10,
+        21
+      ],
+      "size": [
+        67,
+        29
+      ],
+      "sha256": "8bfe8ce5c0f43f5bd65647f305b9ca3a6840ad996cd3c41ed8a569e113a5cabc"
+    },
+    "front_root": {
+      "path": "front_root.png",
+      "origin": [
+        150,
+        82
+      ],
+      "pivot": [
+        10,
+        6
+      ],
+      "size": [
+        39,
+        37
+      ],
+      "sha256": "3a3afdc4cde07fb77966d21cafbc5cb301ac7f0e1804f0d1db1df441e7e522e6"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        8,
+        37
+      ],
+      "pivot": [
+        120,
+        117
+      ],
+      "size": [
+        239,
+        97
+      ],
+      "sha256": "0fe6573ad5949033d9ee7e4f2e2145360d9cffcea8b7e30fd670a75adb04f6f2"
+    }
+  }
+}

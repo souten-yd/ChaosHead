@@ -2,7 +2,7 @@
   "version": 2,
   "targetPerCategory": 50,
   "actualByCategory": {
-    "machines": 17,
+    "machines": 18,
     "wildlife": 10,
     "fortress": 12,
     "hybrid": 14,
@@ -1498,6 +1498,27 @@
         0,
         1536,
         1024
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "swarm-spindlechoir",
+      "name": "スピンドル・クワイア",
+      "category": "machines",
+      "faction": "enemy-swarm",
+      "role": "空中中継と随伴防衛",
+      "silhouette": "深紅の浮遊紡錘と、金色に発光する二本の節触腕",
+      "motionPlan": "触腕を時間差でしならせて巡航し、攻撃時に前の触腕を突き出す",
+      "path": "sprites/swarm-spindlechoir.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "0d6a97d00e9f8c5cff716c645857f07fc1b9b713c51098120ad8ec0f56ad0342",
+      "source": "source/swarm-spindlechoir.png",
+      "sourceRect": [
+        0,
+        0,
+        1774,
+        887
       ],
       "status": "static-prototype"
     }
