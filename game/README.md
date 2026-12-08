@@ -209,3 +209,8 @@ Stage 23 now uses the articulated Cliff Pad (`wildlife-26`) and Canopy
 Hinge (`wildlife-27`) variants. Cliff Pad springs from its adhesive pads
 and lashes with its tail. Canopy Hinge braces on root legs and brings
 its two claw arms together on the finisher pose.
+
+Stage 44 uses articulated Reed Pouch (`wildlife-28`) and Marsh Stilt
+(`wildlife-32`) variants. Reed Pouch jumps, then inflates and contracts
+its throat in the finisher pose. Marsh Stilt alternates the long leg
+groups, lowers its shell to brace and thrusts its feelers forward.

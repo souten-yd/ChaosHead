@@ -1,0 +1,77 @@
+{
+  "unit": "wildlife-reedpouch",
+  "source": "../../sprites/wildlife-reedpouch.png",
+  "sourceSha256": "55c446e0a056c8a847411fe0339b24df4e530a6732b25a84eaad9a54ce5eff9b",
+  "drawOrder": [
+    "rear_leg",
+    "front_leg",
+    "chassis",
+    "pouch"
+  ],
+  "parts": {
+    "rear_leg": {
+      "path": "rear_leg.png",
+      "origin": [
+        52,
+        74
+      ],
+      "pivot": [
+        39,
+        12
+      ],
+      "size": [
+        61,
+        81
+      ],
+      "sha256": "fafd7865c97c5913ae58a9a471b44fb817722a511ef6d13d5408e014be48a5de"
+    },
+    "front_leg": {
+      "path": "front_leg.png",
+      "origin": [
+        128,
+        80
+      ],
+      "pivot": [
+        16,
+        10
+      ],
+      "size": [
+        70,
+        71
+      ],
+      "sha256": "2f99d4fb6f6724c554074a7b6d71a7a77863b705a01bfde175cf3efb147fd379"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        80,
+        3
+      ],
+      "pivot": [
+        48,
+        151
+      ],
+      "size": [
+        123,
+        148
+      ],
+      "sha256": "42dee45c9d2f561bba027de027aa53a94b2b4efe34b0d64253be35a07e4c9bed"
+    },
+    "pouch": {
+      "path": "pouch.png",
+      "origin": [
+        126,
+        26
+      ],
+      "pivot": [
+        34,
+        23
+      ],
+      "size": [
+        68,
+        59
+      ],
+      "sha256": "3432b8848f1b96507689d28d245d846b2526c594b19d43310ba70ad609b4da9c"
+    }
+  }
+}

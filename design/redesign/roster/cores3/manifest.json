@@ -196,6 +196,38 @@
       "crc32": 2970410541
     },
     {
+      "id": 540,
+      "stage": 44,
+      "regular": true,
+      "alternates": [
+        6
+      ],
+      "path": "illustrated-wildlife-28-stage-44.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 43,
+      "bytes": 346752,
+      "sha256": "fc6359dc3a67007fdd6bd4f1b288e591afd95ac7d00a45d775996f42f9a7cfe3",
+      "crc32": 3848754146
+    },
+    {
+      "id": 544,
+      "stage": 44,
+      "regular": true,
+      "alternates": [
+        6
+      ],
+      "path": "illustrated-wildlife-32-stage-44.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 43,
+      "bytes": 346752,
+      "sha256": "3287100e0cea12f025535f9a23037f36ef8a13ff21089e7485d757c621d75828",
+      "crc32": 1649543645
+    },
+    {
       "id": 552,
       "alternates": [
         4,

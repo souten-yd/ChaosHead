@@ -1,0 +1,94 @@
+{
+  "unit": "wildlife-marshstilt",
+  "source": "../../sprites/wildlife-marshstilt.png",
+  "sourceSha256": "b9907c024523f9ef34bf08f5ee24e19600528fdf09649a0124bb04f2320d3811",
+  "drawOrder": [
+    "left_legs",
+    "right_legs",
+    "middle_legs",
+    "chassis",
+    "feelers"
+  ],
+  "parts": {
+    "left_legs": {
+      "path": "left_legs.png",
+      "origin": [
+        53,
+        31
+      ],
+      "pivot": [
+        29,
+        7
+      ],
+      "size": [
+        40,
+        123
+      ],
+      "sha256": "b62791e9bd9780ce09c88c8810fe98076cfda84606833fc7677e8576adce2274"
+    },
+    "right_legs": {
+      "path": "right_legs.png",
+      "origin": [
+        128,
+        34
+      ],
+      "pivot": [
+        17,
+        8
+      ],
+      "size": [
+        43,
+        120
+      ],
+      "sha256": "febfa3ad87438ee7ac04b6d7b76b15894660f8fc48a2d3fd8326e81ae146c887"
+    },
+    "middle_legs": {
+      "path": "middle_legs.png",
+      "origin": [
+        93,
+        31
+      ],
+      "pivot": [
+        19,
+        9
+      ],
+      "size": [
+        41,
+        124
+      ],
+      "sha256": "e36168f359a39b1448e960e32b24a04520ce0051e0b5d5e469967959aab3aa65"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        53,
+        3
+      ],
+      "pivot": [
+        75,
+        151
+      ],
+      "size": [
+        126,
+        138
+      ],
+      "sha256": "27288d7ad4e5a1960da838327bfaf4c4dddae4ddd3ac762317d0d5da879500d8"
+    },
+    "feelers": {
+      "path": "feelers.png",
+      "origin": [
+        153,
+        10
+      ],
+      "pivot": [
+        9,
+        16
+      ],
+      "size": [
+        50,
+        77
+      ],
+      "sha256": "d915f3edc2771741eb394bdca34967efef3d4dc57df9b0d6fc8154cbe0053365"
+    }
+  }
+}
