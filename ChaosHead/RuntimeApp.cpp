@@ -718,7 +718,7 @@ void swTouch(bool pressed,int x,int y,uint32_t now){using namespace chaos::ring;
    case SwView::Hangar:if(id>=0)swHangarAct(id);else if(polar(float(dx),float(dy)).r>=150){tp.drag=true;stageDial.reset();}break;
    case SwView::Deck:swDeckAct(id);break;
    case SwView::Equip:swEquipAct(id);break;
-   case SwView::Travel:if(id==RU::kTrStop)touch(220,195);else if(id==RU::kTrSkip)touch(280,195);break;
+   case SwView::Travel:if(id==RU::kTrStop)touch(220,195);break;   // 航行にスキップは無い（読み込みを含むので飛ばせない）
    case SwView::Card:touch(160,120);break;
    case SwView::Story:break;
    case SwView::Battle:
@@ -795,7 +795,7 @@ void ringFrame(uint32_t now,uint32_t dt){
    device::RingHud::BattleExtras x;x.ability=uint8_t(selectedAbility);x.abilityName=baseNames[x.ability];x.practice=practice;x.retreatArmed=retreatArmedAt!=0;x.notice=banner[0]&&!battle.done&&now-seenAt<2500?banner:"";ringHud.battle(battle,x,now);
    if(battle.done)swResultDraw();break;}
   case SwView::Hangar:ringHud.hangar(selectedStage,unlockedNow());swHangarDraw();break;
-  case SwView::Story:ringHud.story(storyPlayer.mouthLevel());swStoryDraw();break;
+  case SwView::Story:ringHud.story(storyPlayer.speakerSide());swStoryDraw();break;
   case SwView::Title:ringHud.plain();swTitleDraw();break;
   case SwView::Deck:ringHud.plain();swDeckDraw(now);break;
   case SwView::Equip:ringHud.plain();swEquipDraw();break;
@@ -816,7 +816,7 @@ void padInput(){
  if(chapterCard.active){touch(160,120);return;}
  switch(screen){
   case Screen::Title:if(titleScreen.menu.confirming){if(a)titleAct(0);else if(b)titleAct(1);}else if(a)titleAct(titleScreen.menu.cursor);else if(b){titleScreen.menu.move(1,save);buzz(Buzz::Tick);}break;   // A=決定 B=次の項目。確認は A=はい B=いいえ
-  case Screen::Travel:if(a)touch(280,195);else if(b)touch(220,195);break;   // A=スキップ B=中止
+  case Screen::Travel:if(b)touch(220,195);break;   // B=中止（スキップは無い）
   case Screen::Battle:
    if(battle.done){touch(160,136);break;}
    if(a)ringDeploy();   // A=6 時の枠（選んだ枠）を出撃
