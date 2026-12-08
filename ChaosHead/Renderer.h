@@ -137,6 +137,40 @@ public:
    }}
   }
  }
+ void unitWeapon(const chaos::Fighter&u,int mountX,int mountY){
+  const auto&def=chaos::kUnits[u.catalogIndex];
+  const auto state=u.animation.state;
+  const auto local=u.animation.localFrame();
+  if(state==chaos::AnimState::Death&&local>=2)return;
+  const uint16_t key=(def.faction*7+u.attack)*4+u.weaponLevel;
+  const chaos::CachedAsset* asset;
+  const auto* meta=image(chaos::AssetKind::Weapon,key,asset);
+  if(!meta)return;
+  unsigned frame=state==chaos::AnimState::Death?8+local:state==chaos::AnimState::Attack?local:0;
+  if(frame>=meta->frames)frame=0;
+  keyed(mountX-meta->pivotX,mountY-meta->pivotY,meta->w,meta->h,
+   (const uint16_t*)asset->data+size_t(frame)*meta->w*meta->h);
+ }
+ void illustratedEquipment(const chaos::Fighter&u,int x,const int8_t* mounts,uint8_t alternateMask,
+                          int& attackX,int& attackY){
+  constexpr int baseline=154;
+  attackX=x+mounts[0];
+  attackY=baseline+mounts[1];
+  if(u.animation.state==chaos::AnimState::Death)return;
+  if(u.armor){
+   const int ax=x+mounts[2]-3-u.armor,ay=baseline+mounts[3]-2-u.armor;
+   canvas.fillRect(ax,ay,6+u.armor*2,4+u.armor,0x21aa);
+   canvas.drawFastHLine(ax+1,ay,4+u.armor*2,0x9d77);
+  }
+  if(u.frame){
+   const int fx=x+mounts[4]-3,fy=baseline+mounts[5]-1;
+   canvas.fillRect(fx,fy,6+u.frame,4,0x21aa);
+   for(int i=0;i<u.frame;i++)canvas.drawFastHLine(fx+1+i*3,fy+1,2,0x86ba);
+  }
+  const auto&def=chaos::kUnits[u.catalogIndex];
+  const bool customWeapon=u.attack!=def.attack&&!(alternateMask&(1u<<u.attack));
+  if(!def.organic&&(u.weaponLevel||customWeapon))unitWeapon(u,attackX,attackY);
+ }
  void unit(const chaos::Fighter&u,int camera,uint8_t technology=0,int baseline=154){
   if(!u.used)return;int x=int(u.x)-camera-24,y=baseline-44;if(x<-96||x>350)return;const auto&def=chaos::kUnits[u.catalogIndex];uint8_t pose=u.animation.pose();bool dying=u.animation.state==chaos::AnimState::Death,airborne=def.locomotion==2||def.locomotion==3;
   if(u.animation.state==chaos::AnimState::Death&&u.animation.localFrame()>=6&&(u.animation.elapsed/60)%2)return;
@@ -153,8 +187,7 @@ public:
    if(u.frame&&!def.organic){int bx=x+(def.side?34:10);canvas.fillRect(bx,y+24,5,12,0x4208);if(u.animation.state==chaos::AnimState::Move)canvas.fillTriangle(bx,y+33,bx+5,y+33,bx+(def.side?9:-4),y+36+(u.animation.localFrame()%2),light);}
    if(!def.side&&technology){canvas.drawCircle(x+22,y+24,3,technology==1?0x07ff:technology==2?0xfdc0:0x97f0);}
   }
-  uint16_t weapon=(def.faction*7+u.attack)*4+u.weaponLevel;const chaos::CachedAsset*wa;auto*wm=image(chaos::AssetKind::Weapon,weapon,wa);
-  if(wm&&!(dying&&u.animation.localFrame()>=2)){uint8_t f=u.animation.state==chaos::AnimState::Death?8+u.animation.localFrame():u.animation.state==chaos::AnimState::Attack?u.animation.localFrame():0;f=f<wm->frames?f:0;keyed(x+mount.x-wm->pivotX,y+mount.y-wm->pivotY,wm->w,wm->h,(const uint16_t*)wa->data+size_t(f)*wm->w*wm->h);}
+  unitWeapon(u,x+mount.x,y+mount.y);
   unitAttackEffect(u,camera,x+mount.x,y+mount.y);
   if(u.flash)canvas.drawFastHLine(x+17,y+15,13,0xffff);
   if(u.boss){canvas.drawRect(x+6,y-5,36,3,0xf800);canvas.fillRect(x+7,y-4,int(34*u.hp/u.maxHp),1,0xffe0);}

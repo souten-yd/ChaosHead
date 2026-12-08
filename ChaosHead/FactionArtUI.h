@@ -8,7 +8,7 @@ class FactionArtUI {
  // An enemy and its stage-specific variant can coexist in the cache.
  static constexpr size_t kSlots=2*(8+1)+chaos::kDeckSize;
  static constexpr size_t kBudget=3*1024*1024;
- struct Slot { uint16_t key, stage; uint16_t* pixels; uint8_t frames, alternateMask; bool regular; int8_t beamX, beamY; };
+ struct Slot { const chaos::FactionArt* art; uint16_t* pixels; };
  Slot slots_[kSlots]{};
  size_t loaded_=0,bytesLoaded_=0;
  uint16_t stage_=0;
@@ -37,7 +37,7 @@ class FactionArtUI {
  void load(uint16_t key,uint16_t stage=0,bool regular=false){
   using namespace chaos;
   if(loaded_==kSlots)return;
-  for(size_t i=0;i<loaded_;i++)if(slots_[i].key==key&&slots_[i].stage==stage&&slots_[i].regular==regular)return;
+  for(size_t i=0;i<loaded_;i++)if(slots_[i].art->key==key&&slots_[i].art->stage==stage&&slots_[i].art->regular==regular)return;
   const FactionArt* art=nullptr;
   for(const auto&entry:kIllustratedArt)if(entry.key==key&&entry.stage==stage&&entry.regular==regular){art=&entry;break;}
   if(!art)return;
@@ -47,7 +47,7 @@ class FactionArtUI {
   if(!pixels)return;
   const bool ok=fileRead(art->path,pixels,bytes);
   if(ok&&crc32(pixels,bytes)==art->crc){
-   slots_[loaded_++]={key,stage,pixels,art->frames,art->alternateMask,art->regular,art->beamX,art->beamY};
+   slots_[loaded_++]={art,pixels};
    bytesLoaded_+=bytes;
   }else free(pixels);
  }
@@ -99,7 +99,7 @@ public:
   return true;
  }
 
- bool draw(M5Canvas& canvas,const chaos::Fighter& unit,int camera,bool& customAttack,int& attackX,int& attackY)const{
+ bool draw(M5Canvas& canvas,const chaos::Fighter& unit,int camera,bool& customAttack,int& attackX,int& attackY,const chaos::FactionArt*& equipmentArt)const{
   using namespace chaos;
   if(!loaded_||!unit.used||unit.catalogIndex>=kCatalogCount)return false;
   const auto key=kUnits[unit.catalogIndex].key;
@@ -107,13 +107,14 @@ public:
   const Slot* slot=nullptr;
   for(size_t i=0;i<loaded_;i++){
    const auto& candidate=slots_[i];
-   if(candidate.key!=key)continue;
-   if(candidate.stage==stage_&&candidate.regular!=unit.boss){slot=&candidate;break;}
-   if(candidate.stage==0)slot=&candidate;
+   if(candidate.art->key!=key)continue;
+   if(candidate.art->stage==stage_&&candidate.art->regular!=unit.boss){slot=&candidate;break;}
+   if(candidate.art->stage==0)slot=&candidate;
   }
   if(!slot)return false;
-  const bool alternate=(slot->alternateMask&(1u<<unit.attack))!=0;
-  if(!unit.side&&((unit.attack!=kUnits[unit.catalogIndex].attack&&!alternate)||unit.armor||unit.frame||unit.weaponLevel))return false;
+  const auto& art=*slot->art;
+  const bool alternate=(art.alternateMask&(1u<<unit.attack))!=0;
+  if(!unit.side&&!art.hasEquipment()&&((unit.attack!=kUnits[unit.catalogIndex].attack&&!alternate)||unit.armor||unit.frame||unit.weaponLevel))return false;
   const int x=int(unit.x)-camera;
   if(x<-kFactionPoseWidth||x>320+kFactionPoseWidth)return true;
   const bool alternatePose=alternate&&unit.animation.state==AnimState::Attack;
@@ -122,14 +123,15 @@ public:
   unsigned frame=unit.animation.pose();
   if(alternatePose){
    unsigned clip=kPoseCount;
-   for(unsigned attack=0;attack<unit.attack;attack++)if(slot->alternateMask&(1u<<attack))clip+=kClips[2].count;
+   for(unsigned attack=0;attack<unit.attack;attack++)if(art.alternateMask&(1u<<attack))clip+=kClips[2].count;
    frame=clip+unit.animation.localFrame();
   }
-  if(frame>=slot->frames)return false;
+  if(frame>=art.frames)return false;
   constexpr int baseline=154;
-  if(unit.attack==uint8_t(Attack::Beam)&&(slot->beamX||slot->beamY)){
-   attackX=x+(unit.side?-slot->beamX:slot->beamX);
-   attackY=baseline+slot->beamY;
+  if(!unit.side&&art.hasEquipment())equipmentArt=&art;
+  if(unit.attack==uint8_t(Attack::Beam)&&(art.beamX||art.beamY)){
+   attackX=x+(unit.side?-art.beamX:art.beamX);
+   attackY=baseline+art.beamY;
   }
   canvas.pushImage(x-kFactionPoseWidth/2,baseline-kFactionPoseHeight+4,
    kFactionPoseWidth,kFactionPoseHeight,

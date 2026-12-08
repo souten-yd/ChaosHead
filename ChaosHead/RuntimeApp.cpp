@@ -299,8 +299,10 @@ void drawBattle(){
    bool customAttack=false;
    const int x=int(u.x)-int(camera);
    int attackX=x+(u.side?-9:9),attackY=126;
+   const FactionArt* equipmentArt=nullptr;
    if(u.used&&u.catalogIndex==kCharonIndex)storyPlayer.drawBoss(canvas,u,int(camera));
-   else if(factionArt.draw(canvas,u,int(camera),customAttack,attackX,attackY)){
+   else if(factionArt.draw(canvas,u,int(camera),customAttack,attackX,attackY,equipmentArt)){
+    if(equipmentArt)renderer.illustratedEquipment(u,x,equipmentArt->equipment,equipmentArt->alternateMask,attackX,attackY);
     if(!customAttack&&x>=-72&&x<=392)renderer.unitAttackEffect(u,int(camera),attackX,attackY);
    }else if(!arcIndex.draw(canvas,u,int(camera))){
     renderer.unit(u,int(camera),battle.settings.technology[battle.settings.activeTech]?battle.settings.activeTech+1:0);

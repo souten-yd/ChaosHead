@@ -316,7 +316,16 @@ function draw(time,blend){const c=$('arena'),g=c.getContext('2d'),W=view.w,live=
  if(paused){g.fillStyle='#05070ab0';g.fillRect(0,0,W,VIEW_H);g.fillStyle='#e6e3dc';g.font='bold 14px monospace';g.textAlign='center';g.fillText('PAUSED',W/2,VIEW_H/2);g.textAlign='start'}}
 function drawHangar(time){const t=time/1000,bay=$('bay'),g=bay.getContext('2d');g.imageSmoothingEnabled=false;g.setTransform(1,0,0,1,0,0);R.environment(g,360,130,t,ENVIRONMENTS[stageRow(+$('stage').value||1)[4]]);R.drawFortress(g,'ally',setting(3),100,130-49-74,1,t,'move',0,setting(2));
  const show=$('showcase'),s=show.getContext('2d'),u=byKey.get(setting(4,selectedSlot)),weapon=setting(5,selectedSlot);s.imageSmoothingEnabled=false;s.setTransform(1,0,0,1,0,0);s.fillStyle='#070d13';s.fillRect(0,0,180,150);s.fillStyle='#101a24';for(let i=0;i<9;i++)s.fillRect(i*20+(t*14%20),0,1,150);s.fillStyle='#1b2a38';s.fillRect(0,121,180,29);s.fillStyle='#2a3d50';s.fillRect(0,121,180,1);
- R.setTechnology(techName());R.setEquipment(setting(8,selectedSlot),setting(6,selectedSlot),setting(7,selectedSlot));s.save();s.scale(2,2);R.drawUnit(s,u,6,16,1,t%19.2,'cycle',weapon===255?u.primary:ATTACKS[weapon],setting(8,selectedSlot),70);s.restore();s.fillStyle='#d9ab60';s.font='10px monospace';s.fillText(['待機','移動','攻撃','被弾','撃破','勝利'][Math.floor((t%19.2)/3.2)],6,13)}
+ const elapsed=t%19.2,state=Math.floor(elapsed/3.2),phase=(elapsed%3.2)/3.2;
+ const armor=setting(6,selectedSlot),frame=setting(7,selectedSlot),weaponLevel=setting(8,selectedSlot);
+ const attack=weapon===255?ATTACKS.indexOf(u.primary):weapon;
+ if(!u.fallbackKey||!drawIllustratedRig(s,u,{side:0,state,attack,armor,frame,weaponLevel},
+    90,121,phase,1.75,time,156,0)){
+  R.setTechnology(techName());R.setEquipment(weaponLevel,armor,frame);
+  s.save();s.scale(2,2);R.drawUnit(s,u,6,16,1,elapsed,'cycle',ATTACKS[attack],weaponLevel,70);s.restore();
+ }
+ s.fillStyle='#d9ab60';s.font='10px monospace';
+ s.fillText(['待機','移動','攻撃','被弾','撃破','勝利'][state],6,13)}
 
 /* ------------------------------------------------------------------ loop */
 function cues(mask){if(!mask)return;

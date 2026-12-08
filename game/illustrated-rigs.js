@@ -115,12 +115,41 @@ function illustratedRigFor(key,stage,boss) {
   return illustratedRigs.get(key);
 }
 
+function drawPaintedEquipment(ctx, rig, unit, fighter, size, phase) {
+  const [[wx, wy], [ax, ay], [fx, fy]] = rig.equipment;
+  const point = (x, y) => [(x - 128) * size, (y - 154) * size];
+  const armor = fighter.armor || 0;
+  const frame = fighter.frame || 0;
+  if (armor) {
+    const [x, y] = point(ax, ay);
+    ctx.fillStyle = '#263746';
+    ctx.fillRect(x - 3 - armor, y - 2 - armor, 6 + 2 * armor, 4 + armor);
+    ctx.fillStyle = '#9aafba';
+    ctx.fillRect(x - 2 - armor, y - 2 - armor, 4 + 2 * armor, 1);
+  }
+  if (frame) {
+    const [x, y] = point(fx, fy);
+    ctx.fillStyle = '#233747';
+    ctx.fillRect(x - 3, y - 1, 6 + frame, 4);
+    ctx.fillStyle = '#80d5d0';
+    for (let i = 0; i < frame; i++) ctx.fillRect(x - 2 + i * 3, y, 2, 1);
+  }
+  const weaponLevel = fighter.weaponLevel || 0;
+  if (unit.kind !== 'organic' &&
+      (weaponLevel || (fighter.attack !== rig.stock && !rig.alternate?.[fighter.attack]))) {
+    const [x, y] = point(wx, wy);
+    const recoil = fighter.state === 2 && phase > .45 && phase < .64 ? 2 : 0;
+    ctx.drawImage(R.weapon(unit.palette, ATTACKS[fighter.attack], weaponLevel),
+      x - 4 - recoil, y - 8, 24, 16);
+  }
+}
+
 function drawIllustratedRig(ctx,unit,fighter,x,ground,phase,scale,time,targetX,stage) {
   const rig=illustratedRigFor(unit.key,stage,fighter.boss);
   const alternate=fighter.state===2?rig?.alternate?.[fighter.attack]:null;
   const mode=alternate||illustratedModes[fighter.state];
   if(!rig?.loaded||!mode)return false;
-  if(!fighter.side&&rig.stock!==undefined&&((fighter.attack!==rig.stock&&!rig.alternate?.[fighter.attack])||fighter.armor||fighter.frame||fighter.weaponLevel))return false;
+  if(!fighter.side&&!rig.equipment&&rig.stock!==undefined&&((fighter.attack!==rig.stock&&!rig.alternate?.[fighter.attack])||fighter.armor||fighter.frame||fighter.weaponLevel))return false;
   const size=rig.size*scale;
   const seconds=mode==='move'?time/1000:phase*2.4;
   ctx.save();
@@ -128,6 +157,7 @@ function drawIllustratedRig(ctx,unit,fighter,x,ground,phase,scale,time,targetX,s
   // The originals face right. The shared kernel advances enemies to the left.
   ctx.scale(fighter.side?-1:1,1);
   rig.draw(ctx,-128*size,-154*size,size,mode,seconds,false);
+  if(rig.equipment&&!fighter.side&&fighter.state!==4)drawPaintedEquipment(ctx,rig,unit,fighter,size,phase);
   ctx.restore();
 
   if (unit.key==='wildlife-08' && alternate && Number.isFinite(targetX) && phase>.50 && phase<.86) {
@@ -146,6 +176,19 @@ function drawIllustratedRig(ctx,unit,fighter,x,ground,phase,scale,time,targetX,s
     ctx.globalAlpha*=1-travel;
     R.ring(ctx,center,ground-18,3+travel*8,'#9fbfff',1.4);
     ctx.restore();
+  }
+  if(rig.equipment&&!fighter.side&&fighter.state===2&&Number.isFinite(targetX)){
+    const [wx, wy] = rig.equipment[0];
+    const sx = x + (wx - 128) * size;
+    const sy = ground - (rig.altitude || 0) + (wy - 154) * size;
+    if (phase >= .46 && phase < .64) {
+      if (fighter.attack === 0 || fighter.attack === 5 || fighter.attack === 6)
+        R.glowLine(ctx,sx,sy,targetX,ground-21,'#a9eaff',fighter.attack===5?3:2);
+      else if (fighter.attack === 1)
+        R.star(ctx,sx+11,sy,3,'#ffdca6');
+      else if (fighter.attack === 2)
+        R.glowLine(ctx,sx,sy-6,Math.min(sx+28,targetX),ground-18,'#b6f1ff',1.2);
+    }
   }
   if(rig.beamColor&&fighter.state===2&&Number.isFinite(targetX)){
     if(rig.beamPort){

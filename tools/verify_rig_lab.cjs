@@ -28,6 +28,34 @@ try{
   return LabBattle.drawIllustratedRig(ctx,unit,fighter,60,70,.5,1,0,42,75);
  });
  assert.equal(enragedBoss,true,'Stage 75 boss keeps its joint rig after enrage');
+ const equipped=await page.evaluate(()=>{
+  const units=DATA.units.filter(u=>LabBattle.illustratedRigFor(u.key,0,false)?.equipment);
+  const canvas=document.createElement('canvas');
+  canvas.width=120;canvas.height=92;
+  const ctx=canvas.getContext('2d');
+  const failed=[];
+  for(const unit of units){
+   const rig=LabBattle.illustratedRigFor(unit.key,0,false);
+   const capture=(attack,armor,frame,weaponLevel)=>{
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    const fighter={side:0,state:1,attack,armor,frame,weaponLevel};
+    return LabBattle.drawIllustratedRig(ctx,unit,fighter,60,75,.3,1,500,110,0)
+     ? ctx.getImageData(0,0,canvas.width,canvas.height).data : null;
+   };
+   const stock=capture(rig.stock,0,0,0);
+   for(let attack=0;attack<7;attack++){
+    const altered=capture(attack,2,3,2);
+    if(!stock||!altered||!stock.some((byte,i)=>byte!==altered[i])||
+       !stock.some((byte,i)=>byte>=24&&i%4===3&&stock[i-1]===altered[i-1]&&altered[i]===byte)){
+     failed.push([unit.key,attack]);
+    }
+   }
+  }
+  return {units:units.length,failed};
+ });
+ assert.equal(equipped.units,7);
+ assert.deepEqual(equipped.failed,[]);
+
  await page.click('#blPause');
  // 物語の配置の絵と Arc Index の読み込みを待つ（戦闘と同じく、読めるまでは次の描き方で描く）
  await page.evaluate(async()=>{await LabBattle.arcIndexRig.loaded;await Promise.all(Object.values(LabBattle.CODEX.sprites).map(s=>{if(!s.image){s.image=new Image();s.image.src=s.src}return s.image.decode()}))});

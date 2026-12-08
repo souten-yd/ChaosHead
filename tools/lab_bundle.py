@@ -74,7 +74,7 @@ def battle_script(root=ROOT):
     arc_script = '\n'.join((arc / n).read_text() for n in ('parts.js', 'render.js'))
     return (arc_script + '\nwindow.LabBattle=(()=>{\n' + illustrated_script(root) + '\n'
             f'const VIEW_H={view.group(1)},GROUND=VIEW_H-{view.group(2)},ATTACKS={attacks.group(1)},STATE={states.group(1)},DEFEAT_CLIP={defeat.group(1)};\n'
-            'const metrics=new Float64Array(32);let camera=0;const R={star,glowLine,ring,jointAltitude};'
+            'const metrics=new Float64Array(32);let camera=0;const R={star,glowLine,ring,jointAltitude,weapon};'
             'const arcIndexRig=new ArcIndexRenderer(window.ArcIndexParts);\n' + codex +
             '\nreturn {drawIllustratedRig,illustratedRigFor,illustratedRigs,VIEW_H,GROUND,ATTACKS,STATE,DEFEAT_CLIP,CODEX,codexLook,codexBase,codexTop,drawCodexUnit,drawCodexBase,drawArcIndex,arcIndexRig,'
             'setStage(n){metrics[13]=n}};\n})();')

@@ -34,7 +34,7 @@
       "silhouette": "黄土の二軸車体と紺の荷台、長伸縮アーム",
       "motionPlan": "荷台を安定させ、回収アームを前へ振り出す"
     },
-    "binding": {"key": "ally-17", "unitId": 128, "size": 0.23, "altitude": 4, "alternate": {"4": "special", "6": "finisher"}},
+    "binding": {"key": "ally-17", "unitId": 128, "size": 0.23, "altitude": 4, "alternate": {"4": "special", "6": "finisher"}, "equipment": [[148, 84], [80, 79], [78, 126]]},
     "strideHz": 1.65,
     "cuts": [
       ["jack", [131, 89], [[112, 80], [148, 52], [169, 47], [216, 46], [227, 42], [248, 43], [252, 75], [229, 79], [220, 71], [161, 71], [143, 100], [119, 109], [113, 100]]],
@@ -59,7 +59,7 @@
       "silhouette": "襞のある赤紫の皮膜、漆黒の脚、曲がる背尾",
       "motionPlan": "分節尾で姿勢を保ち、前方の鉤肢をはさむ"
     },
-    "binding": {"key": "hybrid-17", "unitId": 128, "size": 0.23, "altitude": 4, "alternate": {"4": "special", "6": "finisher"}},
+    "binding": {"key": "hybrid-17", "unitId": 128, "size": 0.23, "altitude": 4, "alternate": {"4": "special", "6": "finisher"}, "equipment": [[171, 85], [111, 84], [107, 129]]},
     "strideHz": 0.9,
     "cuts": [
       ["tail", [33, 103], [[6, 48], [51, 16], [100, 15], [168, 31], [184, 48], [169, 54], [141, 44], [80, 53], [53, 68], [37, 91], [41, 110], [18, 114], [6, 94]]],
@@ -84,7 +84,7 @@
       "silhouette": "象牙と橙の直線船体、高い安定翼と赤い測定子",
       "motionPlan": "翼を傾けて制動し、機腹の測定子を振って照準を補正する"
     },
-    "binding": {"key": "ally-orbit-16", "unitId": 128, "size": 0.23, "altitude": 8, "alternate": {"4": "special", "6": "finisher"}},
+    "binding": {"key": "ally-orbit-16", "unitId": 128, "size": 0.23, "altitude": 8, "alternate": {"4": "special", "6": "finisher"}, "equipment": [[158, 101], [114, 102], [54, 105]]},
     "strideHz": 1.25,
     "cuts": [
       ["dorsal_fin", [133, 89], [[117, 92], [120, 77], [141, 26], [154, 26], [146, 79], [143, 92]]],
@@ -109,7 +109,7 @@
       "silhouette": "苔色の歩脚、淡橙の種殻、根の触腕",
       "motionPlan": "二脚の長さをずらして歩き、触腕を前へ伸ばす"
     },
-    "binding": {"key": "ally-verdant-17", "unitId": 128, "size": 0.23, "altitude": 5, "alternate": {"4": "special", "6": "finisher"}},
+    "binding": {"key": "ally-verdant-17", "unitId": 128, "size": 0.23, "altitude": 5, "alternate": {"4": "special", "6": "finisher"}, "equipment": [[142, 48], [95, 43], [90, 83]]},
     "strideHz": 1.42,
     "cuts": [
       ["seed_pod", [63, 58], [[32, 48], [58, 47], [76, 62], [77, 85], [66, 104], [37, 109], [26, 92], [28, 70]]],

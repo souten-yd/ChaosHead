@@ -9,7 +9,7 @@
       "silhouette": "白磁の三脚と紫の晶核、金色の三節アーム",
       "motionPlan": "三脚で荷重を移し、肩・肘・手首を順に伸ばす"
     },
-    "binding": {"key": "ally-prism-12", "size": 0.23, "unitId": 129, "altitude": 4, "alternate": {"4": "special", "6": "finisher"}, "locomotion": "quadruped"},
+    "binding": {"key": "ally-prism-12", "size": 0.23, "unitId": 129, "altitude": 4, "alternate": {"4": "special", "6": "finisher"}, "locomotion": "quadruped", "equipment": [[119, 80], [58, 67], [71, 103]]},
     "strideHz": 1.22,
     "parents": {"elbow": "shoulder", "clamp": "elbow"},
     "cuts": [
@@ -112,7 +112,7 @@
       "silhouette": "砂色の三脚、青色の電源、赤い押し腕",
       "motionPlan": "膝に足首を追従させて接地し、押し腕を傾けて突入する"
     },
-    "binding": {"key": "ally-18", "size": 0.23, "unitId": 129, "altitude": 4, "alternate": {"4": "special", "6": "finisher"}, "locomotion": "quadruped"},
+    "binding": {"key": "ally-18", "size": 0.23, "unitId": 129, "altitude": 4, "alternate": {"4": "special", "6": "finisher"}, "locomotion": "quadruped", "equipment": [[170, 76], [110, 62], [152, 87]]},
     "strideHz": 1.28,
     "parents": {"rear_shin": "rear_thigh", "fore_shin": "fore_thigh"},
     "cuts": [
@@ -141,7 +141,7 @@
       "silhouette": "紺色の中空環、銀の推進架、黄色の折り盾",
       "motionPlan": "推進架を後ろへ傾け、盾を環の空隙に沿って折る"
     },
-    "binding": {"key": "ally-orbit-18", "size": 0.23, "unitId": 129, "altitude": 7, "alternate": {"4": "special", "6": "finisher"}},
+    "binding": {"key": "ally-orbit-18", "size": 0.23, "unitId": 129, "altitude": 7, "alternate": {"4": "special", "6": "finisher"}, "equipment": [[198, 77], [137, 73], [64, 75]]},
     "strideHz": 1.14,
     "parents": {"drive_pod": "drive_mount"},
     "cuts": [
