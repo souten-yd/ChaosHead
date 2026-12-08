@@ -47,6 +47,8 @@ Primary build/board references: [Arduino-ESP32 3.3.13](https://github.com/espres
 
 ### CoreS3 faction artwork
 
+**2026-12-08: faction rigs are off.** The flat Codex rigs are lower quality than the original 48x48 core art, so battles (browser, CoreS3, StopWatch) and the machine lab draw the core art. Switches: browser `let factionRigsEnabled` in `game/faction-rigs.js` (or `drawFactionRig.setEnabled(true)`); firmware `-DCHAOS_FACTION_RIGS=1`; SD `CHAOS_FACTION_RIGS=1 python3 story/install_sd.py ...`. The sources and baked atlases are kept. The text below describes the rigs when they are on.
+
 The campaign uses shared animation pose indices with 35 RGB565 frames
 per unit baked from the browser battle renderer. The SD pack includes 165
 wildlife and alien-faction rigs and 17 Human Army rigs. The firmware draws target-dependent attack effects separately.

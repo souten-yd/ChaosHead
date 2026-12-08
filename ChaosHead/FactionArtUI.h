@@ -31,7 +31,7 @@ public:
 
  void preload(const chaos::StageConfig& stage,bool mounted){
   release();
-  if(!mounted)return;
+  if(!chaos::kFactionRigsEnabled||!mounted)return;
   load(stage.bossKey);
   for(size_t i=0;i<stage.enemyCount&&i<8;i++)
    if(stage.enemyKeys[i]!=stage.bossKey)load(stage.enemyKeys[i]);

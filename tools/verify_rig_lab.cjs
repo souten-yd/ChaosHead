@@ -14,9 +14,12 @@ try{
  await page.waitForFunction(()=>window.BattleLab&&BattleLab.selection.entry,null,{timeout:60000});
  // Codex の試験場（design/faction-mechanics/lab.js）と同じ数の機体があること
  const sources=fs.readdirSync(path.join(root,'design/faction-mechanics')).filter(f=>f.endsWith('.js')).map(f=>fs.readFileSync(path.join(root,'design/faction-mechanics',f),'utf8')).join('\n');
+// 勢力の関節つきの機体（faction rig）は既定で off（game/faction-rigs.js の切り替え）。off のとき: 一覧に rig・lab が無く、500 体は芯・Arc で出る
+ const rigsOn=await page.evaluate(()=>LabBattle.drawFactionRig.enabled);
  const declared=new Set(sources.match(/\bid: ?'[a-z0-9-]+'/g)).size;
  const counts=await page.evaluate(()=>{const n=k=>BattleLab.entries.filter(e=>e.kind===k).length;return {entries:BattleLab.entries.length,rigTotal:BattleLab.rigTotal,rig:n('rig'),lab:n('lab'),codex:n('codex'),arc:n('arc'),core:n('core'),unresolved:[...LabBattle.drawFactionRig.rigs].filter(([,r])=>!r.unit).map(([k])=>k)}});
- assert.equal(counts.rigTotal,declared,'関節つきの機体の数が design/faction-mechanics と合わない');assert.equal(counts.rig+counts.lab,counts.rigTotal);
+ if(rigsOn){assert.equal(counts.rigTotal,declared,'関節つきの機体の数が design/faction-mechanics と合わない');assert.equal(counts.rig+counts.lab,counts.rigTotal)}
+ else{assert.equal(counts.rigTotal,0);assert.equal(counts.rig,0);assert.equal(counts.lab,0,'試験場のみの機体が一覧に出ている');assert(counts.arc+counts.core===500,'rig だった機体が芯で出ていない');assert.equal(await page.locator('#blKinds button[data-value=lab]').count(),0);assert.equal(await page.locator('#blKinds button[data-value=rig]').count(),0)}
  assert.equal(counts.rig+counts.arc+counts.core,500);assert(counts.codex>0);assert.deepEqual(counts.unresolved,[],'game/faction-rigs.js に、機体の無い登録がある');
  await page.click('#blPause');
  // 物語の配置の絵と Arc Index の読み込みを待つ（戦闘と同じく、読めるまでは次の描き方で描く）
@@ -43,28 +46,31 @@ try{
  });
  assert.deepEqual(sweep.bad.slice(0,20),[]);assert.equal(sweep.zoomMotions,counts.rigTotal*5,'関節つきの機体の動き（機体 × 5）');assert(sweep.placed>0);
  // 画面: 一覧は止め絵で、見えている札だけ canvas を持つ
- await page.evaluate(()=>{BattleLab.pause(false);BattleLab.select(BattleLab.entries.find(e=>e.kind==='rig').id)});await page.waitForTimeout(400);
+ await page.evaluate(()=>{BattleLab.pause(false);BattleLab.select((BattleLab.entries.find(e=>e.kind==='rig')||BattleLab.entries.find(e=>e.kind==='codex')).id)});await page.waitForTimeout(400);
  const live=await page.evaluate(()=>[...document.querySelectorAll('#blGrid canvas')].filter(c=>c.width>0).length);assert(live>0&&live<140,'描いている札 '+live);
  // 絞り込み・検索
  const shown=async()=>page.evaluate(()=>[...document.querySelectorAll('#blGrid .bl-card')].filter(c=>!c.hidden).length);
- await page.click('#blKinds button[data-value=lab]');assert.equal(await shown(),counts.lab);
+ if(rigsOn){await page.click('#blKinds button[data-value=lab]');assert.equal(await shown(),counts.lab)}
  await page.click('#blKinds button[data-value=codex]');assert.equal(await shown(),counts.codex);
  await page.click('#blKinds button[data-value=all]');await page.click('#blFactions button[data-value=enemy-iron]');const iron=await shown();assert(iron>=30&&iron<counts.entries);
- await page.click('#blFactions button[data-value=all]');await page.fill('#blSearch','ゲージランナー');assert.equal(await shown(),1);
- await page.click('#blGrid .bl-card:not([hidden])');assert.match(await page.locator('#blInfo h3').innerText(),/ゲージランナー/);assert.match(await page.locator('#blNote').innerText(),/関節つき/);
+ await page.click('#blFactions button[data-value=all]');
+ if(rigsOn){await page.fill('#blSearch','ゲージランナー');assert.equal(await shown(),1);
+ await page.click('#blGrid .bl-card:not([hidden])');assert.match(await page.locator('#blInfo h3').innerText(),/ゲージランナー/);assert.match(await page.locator('#blNote').innerText(),/関節つき/)}
+ else{const name=await page.evaluate(()=>BattleLab.entries.find(e=>e.id==='u:enemy-iron-00').name);await page.fill('#blSearch',name);assert(await shown()>=1);await page.click('#blGrid .bl-card:not([hidden])');assert.notEqual(await page.evaluate(()=>BattleLab.path),'rig');assert.doesNotMatch(await page.locator('#blNote').innerText(),/勢力の関節つき/)}
  await page.fill('#blSearch','');
  // 動きの切り替え・コマ送り・速さ
- const buttons=await page.locator('#blMotions button').allInnerTexts();assert.equal(buttons.length,7);assert(buttons.includes('被弾')&&buttons.includes('撃破'));
+ const buttons=await page.locator('#blMotions button').allInnerTexts();assert.equal(buttons.length,rigsOn?7:6);assert(buttons.includes('被弾')&&buttons.includes('撃破'));
  await page.click('#blMotions button:nth-child(3)');await page.click('#blPause');const f0=await page.locator('#blFrame').innerText();await page.click('#blStep');const f1=await page.locator('#blFrame').innerText();assert.notEqual(f0,f1);await page.click('#blBack');assert.equal(await page.locator('#blFrame').innerText(),f0);
- await page.selectOption('#blView','zoom');assert.equal(await page.locator('#blMotions button').count(),5);await page.selectOption('#blView','battle');await page.click('#blPause');
+ if(rigsOn){await page.selectOption('#blView','zoom');assert.equal(await page.locator('#blMotions button').count(),5);await page.selectOption('#blView','battle')}
+ await page.click('#blPause');
  await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:path.join(out,'rig-lab-pc.png')});
  // 物語の配置を 1 つ撮る
  await page.click('#blKinds button[data-value=codex]');await page.click('#blGrid .bl-card:not([hidden])');await page.waitForTimeout(300);assert.match(await page.locator('#blNote').innerText(),/物語の配置/);await page.screenshot({path:path.join(out,'rig-lab-roster-pc.png')});
- await page.click('#blKinds button[data-value=lab]');await page.click('#blGrid .bl-card:not([hidden])');await page.click('#blMotions button:nth-child(4)');await page.evaluate(()=>{BattleLab.pause(true);BattleLab.seek(1250)});await page.screenshot({path:path.join(out,'rig-lab-zoom-pc.png')});await page.evaluate(()=>BattleLab.pause(false));
+ await page.fill('#blSearch','');await page.click('#blKinds button[data-value='+(rigsOn?'lab':'core')+']');await page.click('#blGrid .bl-card:not([hidden])');await page.click('#blMotions button:nth-child(4)');await page.evaluate(()=>{BattleLab.pause(true);BattleLab.seek(1250)});await page.screenshot({path:path.join(out,'rig-lab-zoom-pc.png')});await page.evaluate(()=>BattleLab.pause(false));
  await page.click('#blKinds button[data-value=all]');
  // スマホ幅
  await page.setViewportSize({width:390,height:844});await page.waitForTimeout(300);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'横にはみ出す');
- await page.evaluate(()=>{BattleLab.select(BattleLab.entries.find(e=>e.kind==='rig').id);BattleLab.setMotion(2);window.scrollTo(0,0)});await page.waitForTimeout(300);await page.screenshot({path:path.join(out,'rig-lab-sp.png')});
+ await page.evaluate(()=>{BattleLab.select((BattleLab.entries.find(e=>e.kind==='rig')||BattleLab.entries.find(e=>e.kind==='core')).id);BattleLab.setMotion(2);window.scrollTo(0,0)});await page.waitForTimeout(300);await page.screenshot({path:path.join(out,'rig-lab-sp.png')});
  await page.evaluate(()=>document.getElementById('blGrid').scrollIntoView());await page.waitForTimeout(400);await page.screenshot({path:path.join(out,'rig-lab-list-sp.png')});
  const small=await page.evaluate(()=>[...document.querySelectorAll('#battleLab button')].filter(b=>b.offsetParent&&!b.closest('.bl-stages')&&b.getBoundingClientRect().height<34).length);assert.equal(small,0,'押しにくい釦');
  assert.deepEqual(errors,[]);assert(!requests.some(u=>/^https?:/.test(u)));
