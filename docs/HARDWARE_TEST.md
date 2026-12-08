@@ -29,6 +29,20 @@
 手順: ハンガーの SETUP（`C "tap 160 208"`）か `C "screen settings"` で開く。下の帯の ▲前（`tap 50 220`）・変える（`tap 160 220`）・▼次（`tap 270 220`）、画面の上（前）・下（次）・中の左半分（下げる）／右半分（上げる）。電源キー 1 回、または帯の左と右の同時押しで閉じる。`C settings` で値、`C shot` で画面。
 合格: 項目が 1 つずつ動く。BGM・効果音の音量と明るさがその場で変わる。「設定を初期値に」は 2 回押すまで戻らない。閉じて再起動しても値が残る（NVS の名前空間 chaoscfg）。開いたままの間は画面を送らない（`C stats` の present_stats の frames が増えない）。「診断の画面」の BACK で設定へ戻る。ランチャー入りでは「ランチャーへ戻る」でランチャーへ戻る。セーブ（クレジット・解放・デッキ）は変わらない。旧い傾きの設定（chaostilt）を持つ機器は、最初の起動で同じ値が出る。
 
+## 3c. 台詞の声（実機・コード上の組み込みの確認。実測は書かない）
+前提: 声の素材を SD の `/ChaosHead/voice/` へ（`python3 tools/audio_v2/voice_device.py --log <log.jsonl> --out .runtime/sd/ChaosHead/voice` の出力をカードリーダーで。`story/install_sd.py` が SD の `scenes.json` の各行に `voice`＝声の番号を付ける）。StopWatch は同じ `ChaosHead/voice/` をサーバーが返すこと。
+手順:
+1. 設定（3b）に「台詞の声の音量」（BGM・効果音の次）が出る。0〜10・初期値 6・0 は「切」。値が再起動後も残る。
+2. `C "battle 1"` で戦闘に入り、開幕の会話（物語を有効にしておく）で台詞が出るたびに声が鳴る。`C voice` が `{"result":"playing","file":"/ChaosHead/voice/..","playing":1}` を返す（`index.ready`=1、`index.count` が目録の件数）。
+3. 次の行へ進む・スキップ・オート送りで、鳴っていた声が止まり次の行の声になる（前の声が残らない）。`voice` の `stopped` が増える。
+4. 声の間、BGM が下がる。声が終わると戻る。BGM の音が途切れない（`stats` の `audio_gaps` が増え続けない・`audio_errors`=0）。
+5. 声が無い行（鳴き声・沈黙・不採用の行）では `result`=`no_voice` で黙って進み、会話は止まらない。台本を直して声が古い行は `stale_text`（鳴らない）。
+6. SD から `/ChaosHead/voice/` を抜く・`index.bin` を壊す: 声なしで会話が進む（`index.ready`=0・クラッシュなし）。
+7. `C "mute on"` で声も無音（`voice` の `muted`=1）。`mute off` で戻る。設定で声の音量を 0 にすると声を読み込まない（`result`=`off`）。
+8. FPS・メモリ: 会話中の `stats` の `fps`・`psram.free`・`int_min` を、声あり／音量 0 で比べる。声の開始時に PSRAM が 24KB（バッファ）だけ減り、`audio.stop`（ハンガーへ戻る）で戻る。SD の読みは BGM と合わせて 1 フレームの `sections_ms.sd` を見る。
+9. StopWatch: 同じ手順（2〜7）。サーバーを止める・Wi-Fi を切る: 声が鳴らず会話が進む。戻すと次の行から鳴る（目録は取れなかったときだけ 15 秒あけて再取得）。
+合格の基準: 上の 1〜9 を満たす。会話の描画の FPS が声なしと変わらない（差は測って別の記録へ）。再生中に `voice` の `errors` が増えない。ヒープ・PSRAM が会話を繰り返しても下がり続けない。
+
 ## 4. 64 体戦闘と最大負荷
 手順: `python tools/device/bench.py P --sec 30 --json bench.json`（上限なし `--cap 0` が既定）。比較は `--matrix`（full/diff/dma × RLE）。
 合格の見方: `units` が 60 前後（陣営ごと 30 の上限）に達する、`interval_ms` の p95・p99・max、区間（update/draw/push/sd/audio）、`battle_image_sd_reads` が 0、`blocked_image_reads` が 0。30 FPS 相当は `cap 33` で avg 33 ms・p99 が許容内か（許容は別途決める）。`present_stats` で転送量、`rle` で hit 率。
@@ -54,7 +68,7 @@
 合格: いずれもクラッシュ・再起動せず、基本の絵で遊べ、`sdsync` で復旧できる。
 
 ## 付録: コマンド一覧
-`ping` `help` `tap x y` `hold x y ms`（押下のみ）`swipe x1 y1 x2 y2`（戦闘中はカメラ）`screen hangar|title|deck|equip|battle|diag|settings` `settings` `stage N` `battle N [real]` `auto on|off` `stats` `perfreset` `shot` `bench [秒]` `soak 分|stop` `imu` `present full|diff|dma` `rle on [KiB]|off` `cap ms`（0=無制限）`tilt cal|sens 1-5|on|off|reset|status` `sdinfo` `sdls [dir] [-r]` `sdput path size crc32hex` `sdget path` `sdsha path` `sdrm path` `sdinit`。
+`ping` `help` `voice`（台詞の声の状態）`tap x y` `hold x y ms`（押下のみ）`swipe x1 y1 x2 y2`（戦闘中はカメラ）`screen hangar|title|deck|equip|battle|diag|settings` `settings` `stage N` `battle N [real]` `auto on|off` `stats` `perfreset` `shot` `bench [秒]` `soak 分|stop` `imu` `present full|diff|dma` `rle on [KiB]|off` `cap ms`（0=無制限）`tilt cal|sens 1-5|on|off|reset|status` `sdinfo` `sdls [dir] [-r]` `sdput path size crc32hex` `sdget path` `sdsha path` `sdrm path` `sdinit`。
 返事は `OK ...` / `ERR ...` / JSON 1 行。`shot` は `SHOT 320 240 rgb565le N` + 生バイト + `SHOTEND crc32`。
 
 ## 付録: 2 回目以降の更新（ランチャーの SD 導入）

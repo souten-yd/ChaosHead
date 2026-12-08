@@ -3,7 +3,7 @@ No device is flashed. Factory images are excluded to avoid overwriting NVS.
 dist/ is not committed: tools/publish_release.py uploads these files to the GitHub Release `dev`.
 """
 from pathlib import Path
-import hashlib,json,zipfile
+import hashlib,json,sys,zipfile
 ROOT=Path(__file__).resolve().parents[1];dist=ROOT/'dist';dist.mkdir(exist_ok=True)
 # GitHub Release の添付は 1 ファイル 2 GiB まで。余裕を見て 1.9 GB で止める
 MAX_ASSET=1_900_000_000
@@ -24,6 +24,15 @@ web += list((ROOT/'story/navigation/sprites').glob('*.png'))
 with zipfile.ZipFile(dist/'chaoshead-browser-game.zip','w',zipfile.ZIP_DEFLATED) as z:
  for p in sorted(web):z.write(p,p.relative_to(ROOT))
  z.writestr('PLAY.txt','Extract this archive and open game/index.html. Keep the folders together. The game runs offline. The browser bundle includes the default (v2) OGG audio; the old v1 music is not in this archive; CoreS3 WAV/RGB assets are in the separate SD pack.\n')
+# 台詞の声の包み（任意）: tools/audio_v2/voice_web.py の出力（既定 .runtime/voice-web/voice。CHAOS_VOICE_DIR で変える）。
+# ブラウザ版の ZIP と同じフォルダへ展開すると game/voice/ に入り、ゲームが鳴らす。声が無ければ作らない（ブラウザ版は声なしで遊べる）。
+# opus は圧縮済みなので STORED。MAX_ASSET を超えたら失敗にする（1.9 GB の上限は守る）。
+import os
+sys.path.insert(0,str(ROOT/'tools/audio_v2'));import voice_pack
+voice_dir=Path(os.environ.get('CHAOS_VOICE_DIR',ROOT/'.runtime/voice-web/voice'))
+voice_zip=dist/'chaoshead-voice-pack.zip'
+voice_zip.unlink(missing_ok=True)
+if (voice_dir/'index.json').exists():voice_pack.build_pack(voice_dir,voice_zip,MAX_ASSET)
 sd=ROOT/'.runtime/sd'
 with zipfile.ZipFile(dist/'chaoshead-cores3-sd.zip','w',zipfile.ZIP_DEFLATED) as z:
  for p in sorted(sd.rglob('*')):
@@ -35,7 +44,7 @@ with zipfile.ZipFile(dist/'chaoshead-cores3-sd.zip','w',zipfile.ZIP_DEFLATED) as
  z.write(launcher,'apps/chaoshead/app.bin');z.writestr('apps/chaoshead/app.json',json.dumps(dict(name='ChaosHead',version=version,sha256=hashlib.sha256(launcher.read_bytes()).hexdigest()),separators=(',',':')))
  z.writestr('INSTALL.txt','Copy ChaosHead/ (and apps/ when you use the souten-yd/M5BootLoader launcher: install ChaosHead from its SD list) to the microSD root. Firmware requires a CoreS3 and Arduino-ESP32 3.3.13. The included firmware.bin is an application image, not a combined factory image. No flashing script is provided. Preserve/backup the current NVS and use a matching partition layout when updating an existing device. Do not erase the chip or flash a combined factory image over a save you need to retain. Device upload, real FPS, sustained audio/SD, touch/IMU and power-loss behavior are NOT TESTED.\n')
  (ROOT/'evidence/firmware.json').write_text(json.dumps(dict(arduinoEsp32='3.3.13',platform='55.03.313',m5Unified='0.3.1',m5gfx='0.3.1',appBytes=app.stat().st_size,sha256=hashlib.sha256(app.read_bytes()).hexdigest(),catalogCrc=json.loads((ROOT/'runtime/catalog.json').read_text())['catalogCrc'],hardwareTested=False),indent=2)+'\n')
-for name in ('chaoshead-browser-game.zip','chaoshead-cores3-sd.zip'):
+for name in ('chaoshead-browser-game.zip','chaoshead-cores3-sd.zip')+(('chaoshead-voice-pack.zip',) if voice_zip.exists() else ()):
  p=dist/name
  with zipfile.ZipFile(p) as z:assert z.testzip() is None
  assert p.stat().st_size<MAX_ASSET

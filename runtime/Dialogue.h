@@ -21,7 +21,7 @@ inline bool contains(const char*s,uint32_t c){for(size_t i=0;s[i];i=utf8Next(s,i
 inline uint8_t vowel(uint32_t c,uint32_t fallback){if(!c||contains(" 、。！？!?.,…—「」『』\n\r\tんンっッ",c))return 0;if(c>=0x30a1&&c<=0x30f6)c-=0x60;
  if(contains("あかさたなはまやらわがざだばぱぁゃゎ",c))return 3;if(contains("いきしちにひみりぎじぢびぴぃ",c))return 4;if(contains("うくすつぬふむゆるぐずづぶぷぅゅゔ",c))return 5;if(contains("えけせてねへめれげぜでべぺぇ",c))return 6;if(contains("おこそとのほもよろをごぞどぼぽぉょ",c))return 7;return fallback%2?1:2;}
 class Player {
- const Scene*scene_=nullptr;Save*save_=nullptr;uint32_t age_=0,carry_=0,hold_=0;size_t bytes_=0,letters_=0;uint16_t index_=0;bool active_=false,replay_=false;
+ const Scene*scene_=nullptr;Save*save_=nullptr;uint32_t age_=0,carry_=0,hold_=0;size_t bytes_=0,letters_=0;uint16_t index_=0;bool active_=false,replay_=false,voice_=false;
  void lineStart(){age_=carry_=hold_=0;bytes_=letters_=0;}
 public:
  bool start(const Scene*scene,Save&save,bool replay=false){if(!scene||!scene->lines||!scene->count||scene->id>=kStoryBits||!valid(save))return false;scene_=scene;save_=&save;index_=0;active_=true;replay_=replay;lineStart();return true;}
@@ -32,7 +32,9 @@ public:
  void cancel(){active_=false;}
  void next(){if(!active_)return;if(!completeText()){bytes_=textBytes(line()->text);return;}if(++index_>=scene_->count){finish();return;}lineStart();}
  bool skip(){if(!active_)return false;for(size_t i=index_;i<scene_->count;i++)if(!scene_->lines[i].skippable)return false;finish();return true;}
- void update(uint32_t ms){if(!active_)return;if(ms>1000)ms=1000;age_+=ms;carry_+=ms;const auto*l=line();while(l->text[bytes_]&&carry_>=save_->textSpeed){carry_-=save_->textSpeed;bytes_=utf8Next(l->text,bytes_);letters_++;}if(!l->text[bytes_]){carry_=0;hold_+=ms;if(save_->autoMode&&hold_>=uint32_t(l->durationMs)+700)next();}}
+ // 台詞の声が鳴っている間はオートで次へ進まない（声が鳴り終わってから durationMs+700 の残りの 700 ms だけ待つ）。呼ぶ側が毎フレーム渡す
+ void voicePlaying(bool playing){voice_=playing;}
+ void update(uint32_t ms){if(!active_)return;if(ms>1000)ms=1000;age_+=ms;carry_+=ms;const auto*l=line();while(l->text[bytes_]&&carry_>=save_->textSpeed){carry_-=save_->textSpeed;bytes_=utf8Next(l->text,bytes_);letters_++;}if(!l->text[bytes_]){carry_=0;hold_+=ms;if(voice_&&hold_>uint32_t(l->durationMs))hold_=l->durationMs;if(save_->autoMode&&hold_>=uint32_t(l->durationMs)+700)next();}}
  uint8_t mouth()const{if(!active_||completeText()||!bytes_)return 0;const auto*l=line();const char*s=l->reading&&l->reading[0]?l->reading:l->text;size_t p=0,target=letters_?letters_-1:0;while(target--&&s[p])p=utf8Next(s,p);return vowel(codepoint(s,p),age_/90);}
  uint8_t cg()const{if(!scene_)return 255;int p=index_<scene_->count?index_:scene_->count-1;for(;p>=0;p--)if(scene_->lines[p].cg!=255)return scene_->lines[p].cg;return 255;}
  uint8_t eye()const{uint32_t p=age_%3700;return p<90?1:p<180?2:p<240?1:0;}

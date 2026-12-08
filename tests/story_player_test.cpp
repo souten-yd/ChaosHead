@@ -11,4 +11,9 @@ int main(){using namespace chaos::story;Save s=initialSave();assert(valid(s));Pl
  assert(p.start(ending,s,true)&&p.skip());
  assert(p.start(epilogue,s,true)&&p.skip());
  assert(std::memcmp(&s,&completed,sizeof s)==0);
- Line fixed{0,0,0,0,0,"あいう","",0,false};Scene locked{815,0,Trigger::Opening,&fixed,1};assert(p.start(&locked,s));assert(!p.skip());s.autoMode=1;seal(s);for(int i=0;i<40;i++)p.update(100);assert(!p.active()&&p.mouth()==0);}
+ Line fixed{0,0,0,0,0,"あいう","",0,false};Scene locked{815,0,Trigger::Opening,&fixed,1};assert(p.start(&locked,s));assert(!p.skip());s.autoMode=1;seal(s);for(int i=0;i<40;i++)p.update(100);assert(!p.active()&&p.mouth()==0);
+ // 声が鳴っている間はオートで進まない。鳴り終わってから 700 ms で次へ（runtime/Dialogue.h voicePlaying）
+ {Line two[2]={{0,0,0,0,0,"あ","",500,true},{0,0,0,0,0,"い","",500,true}};Scene voiced{814,0,Trigger::Opening,two,2};Save v=initialSave();v.autoMode=1;seal(v);
+  assert(p.start(&voiced,v));p.voicePlaying(true);for(int i=0;i<100;i++)p.update(100);assert(p.active()&&p.index()==0);
+  p.voicePlaying(false);p.update(600);assert(p.index()==0);p.update(200);assert(p.index()==1);}
+}

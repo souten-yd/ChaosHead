@@ -100,6 +100,22 @@ int main() {
   assert(s1.signature() == s2.signature() && s1.signature() != 0);
   s2.move(1); assert(s1.signature() != s2.signature()); s2.move(-1); assert(s1.signature() == s2.signature());
   seek(s2, Item::Reset); seek(s1, Item::Reset); s2.change(1); assert(s1.signature() != s2.signature());
+
+  // (6) 台詞の声の音量（実機だけ。ブラウザは kCapVoice を足すまで出さない）。項目の番号は変えない（ブラウザが番号で呼ぶ）
+  assert(def.voice == 6 && kBytes == 11 && uint8_t(Item::Bgm) == 0 && uint8_t(Item::Sfx) == 1 && uint8_t(Item::Story) == 3 && uint8_t(Item::ShowLoad) == 9 && uint8_t(Item::Reset) == 11);
+  assert(!has(web, Item::Voice) && !has(dev, Item::Voice) && has(m, Item::Launcher));
+  Menu vm; vm.open(kCapDevice | kCapVoice);
+  assert(has(vm, Item::Voice) && vm.count == dev.count + 1 && vm.items[0] == Item::Bgm && vm.items[1] == Item::Sfx && vm.items[2] == Item::Voice && vm.items[3] == Item::Brightness);
+  seek(vm, Item::Voice); assert(vm.value(Item::Voice) == 6 && vm.change(1) == Action::Changed && vm.data.voice == 7 && vm.dirty);
+  assert(vm.set(Item::Voice, 99) && vm.data.voice == 10 && !vm.set(Item::Voice, 10) && vm.set(Item::Voice, -3) && vm.data.voice == 0);
+  assert(vm.change(-1) == Action::Changed && vm.data.voice == 10);   // 端で一周
+  Data vd; vd.voice = 3; uint8_t vr[kBytes]; encode(vd, vr); assert(vr[10] == 3 && decode(vr, sizeof vr, d) && d.voice == 3);
+  assert(decode(raw, 10, d) && d.voice == def.voice);                // 声の音量を足す前の 10 バイトの保存: 初期値
+  vr[10] = 77; assert(decode(vr, sizeof vr, d) && d.voice == def.voice);
+  Menu v1, v2; v1.open(kCapDevice | kCapVoice); v2.open(kCapDevice | kCapVoice); seek(v1, Item::Voice); seek(v2, Item::Voice);
+  v2.change(1); assert(v1.signature() != v2.signature());
+  v1.change(1); v1.change(1); v1.set(Item::Voice, 7); assert(v1.signature() == v2.signature());
+  Menu rs; rs.open(kCapDevice | kCapVoice); seek(rs, Item::Reset); rs.data.voice = 2; rs.change(1); assert(rs.change(1) == Action::ResetDone && rs.data.voice == 6);
   std::cout << "settings: ok\n";
   return 0;
 }
