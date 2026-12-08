@@ -6,6 +6,7 @@ inline constexpr uint8_t kFactionPoseWidth=72, kFactionPoseHeight=56;
 inline constexpr FactionArt kIllustratedArt[]={
  {50,0,"/ChaosHead/story/variants/illustrated-ally-50.rgb",2260479521u,51,80,false},
  {54,0,"/ChaosHead/story/variants/illustrated-ally-54.rgb",1167111426u,51,80,false},
+ {55,0,"/ChaosHead/story/variants/illustrated-ally-55.rgb",284612575u,51,80,false},
  {280,8,"/ChaosHead/story/variants/illustrated-enemy-24-stage-8.rgb",4071084993u,43,64,true},
  {283,0,"/ChaosHead/story/variants/illustrated-enemy-27.rgb",3164063972u,35,0,false},
  {284,0,"/ChaosHead/story/variants/illustrated-enemy-28.rgb",382934444u,51,80,false},
@@ -40,6 +41,7 @@ inline constexpr FactionArt kIllustratedArt[]={
  {1024,0,"/ChaosHead/story/variants/illustrated-ally-orbit-00.rgb",3988818780u,51,80,false},
  {1025,0,"/ChaosHead/story/variants/illustrated-ally-orbit-01.rgb",3045083303u,51,80,false},
  {1028,0,"/ChaosHead/story/variants/illustrated-ally-orbit-04.rgb",950501731u,43,64,false},
+ {1030,0,"/ChaosHead/story/variants/illustrated-ally-orbit-06.rgb",2711696448u,51,80,false},
  {1280,0,"/ChaosHead/story/variants/illustrated-ally-verdant-00.rgb",2075358848u,51,80,false},
  {1282,0,"/ChaosHead/story/variants/illustrated-ally-verdant-02.rgb",597431718u,51,80,false},
  {1284,0,"/ChaosHead/story/variants/illustrated-ally-verdant-04.rgb",3019403152u,43,64,false},

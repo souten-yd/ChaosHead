@@ -1,0 +1,77 @@
+{
+  "unit": "orbit-needleescort",
+  "source": "../../sprites/orbit-needleescort.png",
+  "sourceSha256": "adabd72156e7b947575a1b4d33f270d3477f1c7cb584d4ceb172f395b304417e",
+  "drawOrder": [
+    "upper_fin",
+    "lower_fin",
+    "drive",
+    "chassis"
+  ],
+  "parts": {
+    "upper_fin": {
+      "path": "upper_fin.png",
+      "origin": [
+        58,
+        3
+      ],
+      "pivot": [
+        43,
+        71
+      ],
+      "size": [
+        106,
+        78
+      ],
+      "sha256": "20af8e5275d8245c101bec20298a7e250a498fa8459a32862175626c199f3e9a"
+    },
+    "lower_fin": {
+      "path": "lower_fin.png",
+      "origin": [
+        55,
+        92
+      ],
+      "pivot": [
+        48,
+        4
+      ],
+      "size": [
+        107,
+        63
+      ],
+      "sha256": "71c67b99a13bffc3c28eb0f406bd9b03e118fdc67a822a777400b4b6125b855c"
+    },
+    "drive": {
+      "path": "drive.png",
+      "origin": [
+        46,
+        60
+      ],
+      "pivot": [
+        26,
+        23
+      ],
+      "size": [
+        53,
+        45
+      ],
+      "sha256": "0a740f1415b5446a8ebaf3fa26b4412b92f820281c153e50e8fe6db5fddeae44"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        99,
+        3
+      ],
+      "pivot": [
+        29,
+        151
+      ],
+      "size": [
+        110,
+        152
+      ],
+      "sha256": "5a95e970b436f74448d4be22d1544ea15029a0df906db706ca4e9f59dfb39123"
+    }
+  }
+}

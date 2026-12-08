@@ -1,0 +1,77 @@
+{
+  "unit": "human-snowrelay",
+  "source": "../../sprites/human-snowrelay.png",
+  "sourceSha256": "145b3c64bf9802b826e200e433b1acb7fdb7fcf6bf9ac5cfa8aa9fda2ecb4c76",
+  "drawOrder": [
+    "skis",
+    "tread",
+    "sensor",
+    "chassis"
+  ],
+  "parts": {
+    "skis": {
+      "path": "skis.png",
+      "origin": [
+        144,
+        107
+      ],
+      "pivot": [
+        47,
+        10
+      ],
+      "size": [
+        104,
+        48
+      ],
+      "sha256": "0e566886f132731e5c78164e066f8765f6857444fffdbec084529f4018241af3"
+    },
+    "tread": {
+      "path": "tread.png",
+      "origin": [
+        10,
+        117
+      ],
+      "pivot": [
+        65,
+        18
+      ],
+      "size": [
+        138,
+        38
+      ],
+      "sha256": "98adf50bb5e16a2dc13c71c78e7f5f0eff60c6d302440e8a0cf6a6727e6dcac6"
+    },
+    "sensor": {
+      "path": "sensor.png",
+      "origin": [
+        145,
+        57
+      ],
+      "pivot": [
+        19,
+        19
+      ],
+      "size": [
+        46,
+        27
+      ],
+      "sha256": "08c088aeb3b13faa437a2afcce6070000cea1ee31e5c5d8998fb8a391616a5b7"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        8,
+        10
+      ],
+      "pivot": [
+        120,
+        144
+      ],
+      "size": [
+        216,
+        128
+      ],
+      "sha256": "3e51fa91e5335dfd6c0ea80705db82d33b9be2d6df38b5826e70c6d9bf786ca1"
+    }
+  }
+}

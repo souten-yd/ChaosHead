@@ -31,6 +31,21 @@
       "crc32": 1167111426
     },
     {
+      "id": 55,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-ally-55.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "1685424d7fc3e41c6ae2453537ebf49c0081f7778d1a17618df075d54313c644",
+      "crc32": 284612575
+    },
+    {
       "id": 280,
       "stage": 8,
       "regular": true,
@@ -550,6 +565,21 @@
       "bytes": 346752,
       "sha256": "48c72619f85340f6d922bf22a5765702781793a55db1bd95c759eeafebf2b92f",
       "crc32": 950501731
+    },
+    {
+      "id": 1030,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-ally-orbit-06.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "38ccc6259656ea2328ed1fcb1c353a2eeb3ecd3ddb6cf8146267df53ace14deb",
+      "crc32": 2711696448
     },
     {
       "id": 1280,

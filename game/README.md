@@ -251,3 +251,8 @@ Stage 20 uses separate illustrated assets for its shared
 `enemy-swarm-08` catalog key. Scarlet Arbiter is selected for the
 boss and Gyromantis for the regular enemy. CoreS3 preloads both atlases
 using role-specific cache entries.
+
+Snow Relay (`ally-55`) uses hinged skis for braking and a short vault,
+with a separate rangefinder tilt when firing. Needle Escort
+(`ally-orbit-06`) banks the two fins independently, recoils in bursts
+and reverses fin angles before the finisher dash.
