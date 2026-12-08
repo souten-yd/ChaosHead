@@ -29,6 +29,11 @@ base_records = {record[0]: record for record in records}
 for added in additions:
     values = base_records[added['fallbackRuntimeKey']].copy()
     values[0], values[2] = added['runtimeKey'], added['id']
+    if locomotion.index(added['locomotion']) != values[5]:
+        stats = unit_stats.stats(added, {added['key']: pos[added['fallbackKey']]}, factions, added['locomotion'])
+        values[5] = locomotion.index(added['locomotion'])
+        values[-5:] = [stats[name] for name in ('cost', 'hp', 'damage', 'reach', 'speed')]
+        added['stats'] = stats
     records.append(values)
 lines+=['constexpr uint32_t kCatalogCrc='+str(crc)+'u;','constexpr UnitDef kUnits[]={']
 lines += [' {'+','.join(map(str,r))+'},' for r in records];lines+=['};','constexpr size_t kCatalogCount=sizeof(kUnits)/sizeof(kUnits[0]);','constexpr const char* kFactions[]={'+','.join(json.dumps(s) for s in factions)+'};',

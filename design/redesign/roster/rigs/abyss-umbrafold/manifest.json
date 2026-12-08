@@ -1,0 +1,94 @@
+{
+  "unit": "abyss-umbrafold",
+  "source": "../../sprites/abyss-umbrafold.png",
+  "sourceSha256": "2d4a96851604b2316ac2f5fa8924ec30c8b309d954f77eef09908313974e4bc0",
+  "drawOrder": [
+    "flipper_root",
+    "flipper_tip",
+    "belly_fin",
+    "tail",
+    "chassis"
+  ],
+  "parts": {
+    "flipper_root": {
+      "path": "flipper_root.png",
+      "origin": [
+        111,
+        67
+      ],
+      "pivot": [
+        42,
+        27
+      ],
+      "size": [
+        54,
+        40
+      ],
+      "sha256": "65c35fe9aa6765c1f344a869f88484f9748710661e35256a42b7fec3a1e804a3"
+    },
+    "flipper_tip": {
+      "path": "flipper_tip.png",
+      "origin": [
+        15,
+        60
+      ],
+      "pivot": [
+        102,
+        13
+      ],
+      "size": [
+        105,
+        23
+      ],
+      "sha256": "4ab4254d5608098898f987f61e2a247073637981be94b7bec1436ef484f7bd37"
+    },
+    "belly_fin": {
+      "path": "belly_fin.png",
+      "origin": [
+        123,
+        115
+      ],
+      "pivot": [
+        34,
+        8
+      ],
+      "size": [
+        44,
+        40
+      ],
+      "sha256": "673440328161e4ee2a60b96dda866cb841a9b8a58d12bfd9fa878ff939d038bb"
+    },
+    "tail": {
+      "path": "tail.png",
+      "origin": [
+        8,
+        103
+      ],
+      "pivot": [
+        83,
+        8
+      ],
+      "size": [
+        94,
+        28
+      ],
+      "sha256": "301c42e34caf54adcb5b4fb43f568c54a5f9d6f7a3bf4eceb04b5e0f37c643c0"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        77,
+        76
+      ],
+      "pivot": [
+        51,
+        78
+      ],
+      "size": [
+        171,
+        79
+      ],
+      "sha256": "1da88ca2c61f2d0a5b59e45812cecb07a63881df212564649ef7423da651fb17"
+    }
+  }
+}

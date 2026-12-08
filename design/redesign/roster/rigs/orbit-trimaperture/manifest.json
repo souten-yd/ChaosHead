@@ -1,0 +1,77 @@
+{
+  "unit": "orbit-trimaperture",
+  "source": "../../sprites/orbit-trimaperture.png",
+  "sourceSha256": "297a2f0a19c6b89be0426b33ca66fa8f11f2793faa1b665f6e79388b3b2a257a",
+  "drawOrder": [
+    "drive_mount",
+    "drive_pod",
+    "vane",
+    "chassis"
+  ],
+  "parts": {
+    "drive_mount": {
+      "path": "drive_mount.png",
+      "origin": [
+        55,
+        43
+      ],
+      "pivot": [
+        11,
+        22
+      ],
+      "size": [
+        77,
+        30
+      ],
+      "sha256": "ba70c3a6c794d84fe71f67bed0fbb9a6818fe93bb95e3b6316759bd426cb32b9"
+    },
+    "drive_pod": {
+      "path": "drive_pod.png",
+      "origin": [
+        8,
+        35
+      ],
+      "pivot": [
+        61,
+        18
+      ],
+      "size": [
+        71,
+        32
+      ],
+      "sha256": "a35fc9b07acc7da8bf185c696509769eb6da8f5a351d3bb7873dc7c6688f01a2"
+    },
+    "vane": {
+      "path": "vane.png",
+      "origin": [
+        200,
+        87
+      ],
+      "pivot": [
+        13,
+        10
+      ],
+      "size": [
+        48,
+        68
+      ],
+      "sha256": "8ed0a11402d003355bd88442b4d1b9cf013c599c6c9fff731eff923f25b14b5c"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        8,
+        42
+      ],
+      "pivot": [
+        120,
+        112
+      ],
+      "size": [
+        239,
+        113
+      ],
+      "sha256": "aae71b4e0ef7ac26db8dfd994cdb486a051c834d38178f18ecd8917fb567afe1"
+    }
+  }
+}

@@ -112,5 +112,11 @@ inline constexpr FactionArt kIllustratedArt[]={
  {2688,0,"/ChaosHead/story/variants/illustrated-swarm-cinderligature.rgb",3183499122u,51,80,false,0,0},
  {2432,0,"/ChaosHead/story/variants/illustrated-abyss-nervegimbal.rgb",3257019899u,51,80,false,0,0},
  {1920,0,"/ChaosHead/story/variants/illustrated-iron-pipevane.rgb",3073299037u,51,80,false,0,0},
+ {897,0,"/ChaosHead/story/variants/illustrated-prism-tessellant.rgb",1310113485u,51,80,false,0,0},
+ {2177,0,"/ChaosHead/story/variants/illustrated-crystal-keelbloom.rgb",860536516u,51,80,false,0,0},
+ {641,0,"/ChaosHead/story/variants/illustrated-wildlife-mirelung.rgb",1444116366u,51,80,false,0,0},
+ {2433,0,"/ChaosHead/story/variants/illustrated-abyss-umbrafold.rgb",2160980131u,51,80,false,0,0},
+ {129,0,"/ChaosHead/story/variants/illustrated-ally-tripodkestrel.rgb",678326881u,51,80,false,0,0},
+ {1153,0,"/ChaosHead/story/variants/illustrated-orbit-trimaperture.rgb",347681815u,51,80,false,0,0},
 };
 }

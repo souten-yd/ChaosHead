@@ -22,11 +22,26 @@ def load_batches(roster):
                 raise ValueError(f'{key}: cut parts and draw order disagree')
             if set(row['clips']) != {'move', 'attack', 'special', 'finisher'}:
                 raise ValueError(f'{key}: a motion is missing')
+            parents = row.get('parents', {})
+            if not set(parents) <= names or not set(parents.values()) <= names:
+                raise ValueError(f'{key}: unknown linked joint')
+            for name in parents:
+                lineage = set()
+                while name in parents:
+                    if name in lineage:
+                        raise ValueError(f'{key}: circular joint chain')
+                    lineage.add(name)
+                    name = parents[name]
             for mode, clip in row['clips'].items():
                 if not set(clip['parts']) <= names:
                     raise ValueError(f'{key}/{mode}: a track names an unknown joint')
-                for _, _, timing in clip['parts'].values():
-                    if not (0 <= timing < 1 if mode == 'move' else 0 < timing < 1):
+                if 'body' in clip:
+                    stretch, height, ripple = clip['body']
+                    if stretch - abs(ripple) <= -1 or height <= -1:
+                        raise ValueError(f'{key}/{mode}: inverted body deformation')
+                for track in clip['parts'].values():
+                    timing = track[2]
+                    if len(track) not in (3, 4) or not (0 <= timing < 1 if mode == 'move' else 0 < timing < 1):
                         raise ValueError(f'{key}/{mode}: invalid timing')
             seen.add(key)
             records.append(row)
@@ -67,7 +82,8 @@ def catalog_additions(roster, units, factions):
         used.add(key)
         keys.add(design['id'])
         additions.append(dict(fallback, key=design['id'], name=design['name'], id=uid,
-                              runtimeKey=key, fallbackKey=fallback['key'],
+                              runtimeKey=key, locomotion=binding.get('locomotion', fallback['locomotion']),
+                              fallbackKey=fallback['key'],
                               fallbackRuntimeKey=fallback['runtimeKey']))
     return additions
 
@@ -84,9 +100,9 @@ def browser_source(roster, catalog):
         unit = by_id.get(combat_key)
         if not unit or unit['faction'] != row['design']['faction']:
             raise ValueError(f'{key}: invalid combat ID {combat_key}')
-        options = {name: value for name, value in binding.items() if name not in ('key', 'unitId')}
+        options = {name: value for name, value in binding.items() if name not in ('key', 'unitId', 'locomotion')}
         options['stock'] = ATTACKS.index(unit['primary'])
-        config = ', '.join(json.dumps(v) for v in (row['clips'], row['strideHz']))
+        config = ', '.join(json.dumps(v) for v in (row['clips'], row['strideHz'], row.get('parents', {})))
         output.append((roster / 'rigs' / key / 'parts.js').read_text())
         mappings.append(f'  [{json.dumps(combat_key)}, '
                         f'{{...paintedKeyframeRig({variable(key)}, {config}), ...{json.dumps(options)}}}],')

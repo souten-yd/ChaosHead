@@ -1,0 +1,60 @@
+{
+  "unit": "crystal-keelbloom",
+  "source": "../../sprites/crystal-keelbloom.png",
+  "sourceSha256": "11070032ce4c317a34f09f949edafe47588026d049646ae7c375b07e06ea018f",
+  "drawOrder": [
+    "upper_door",
+    "lower_door",
+    "chassis"
+  ],
+  "parts": {
+    "upper_door": {
+      "path": "upper_door.png",
+      "origin": [
+        132,
+        37
+      ],
+      "pivot": [
+        12,
+        45
+      ],
+      "size": [
+        116,
+        62
+      ],
+      "sha256": "9a6f247250f0192507815057c7b9f3e0bb1ff184ac242e4da58627d15021523c"
+    },
+    "lower_door": {
+      "path": "lower_door.png",
+      "origin": [
+        133,
+        103
+      ],
+      "pivot": [
+        12,
+        16
+      ],
+      "size": [
+        114,
+        52
+      ],
+      "sha256": "c4826e01ccadce559ffa8d26b06ecd154a9b8502fef9b1ca989d44c0ecd8b532"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        8,
+        76
+      ],
+      "pivot": [
+        120,
+        78
+      ],
+      "size": [
+        201,
+        63
+      ],
+      "sha256": "32deb73cc379905965515f8a013c8b26594a17b930492cb31b5a451eb8185afc"
+    }
+  }
+}

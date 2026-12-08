@@ -1,0 +1,160 @@
+[
+  {
+    "design": {
+      "id": "prism-tessellant",
+      "name": "テッセラント",
+      "category": "machines",
+      "faction": "ally-prism",
+      "role": "結晶設備の補修",
+      "silhouette": "白磁の三脚と紫の晶核、金色の三節アーム",
+      "motionPlan": "三脚で荷重を移し、肩・肘・手首を順に伸ばす"
+    },
+    "binding": {"key": "ally-prism-12", "size": 0.23, "unitId": 129, "altitude": 4, "alternate": {"4": "special", "6": "finisher"}, "locomotion": "quadruped"},
+    "strideHz": 1.22,
+    "parents": {"elbow": "shoulder", "clamp": "elbow"},
+    "cuts": [
+      ["shoulder", [108, 80], [[96, 71], [118, 66], [134, 65], [147, 79], [134, 87], [114, 92], [101, 91]]],
+      ["elbow", [139, 74], [[130, 65], [176, 50], [202, 51], [221, 60], [218, 80], [190, 75], [167, 68], [144, 78]]],
+      ["clamp", [215, 65], [[207, 57], [220, 44], [248, 43], [250, 84], [219, 90], [207, 79]]],
+      ["rear_leg", [36, 103], [[26, 93], [43, 97], [49, 109], [27, 130], [16, 155], [5, 156], [8, 130], [13, 109]]],
+      ["front_leg", [99, 103], [[88, 95], [109, 95], [117, 111], [135, 156], [125, 160], [112, 137], [93, 119]]],
+      ["center_leg", [60, 112], [[51, 105], [69, 105], [71, 131], [65, 153], [56, 150], [54, 131]]]
+    ],
+    "drawOrder": ["shoulder", "elbow", "clamp", "rear_leg", "front_leg", "center_leg", "chassis"],
+    "clips": {
+      "move": {"thrust": 0, "parts": {"shoulder": [0.08, 0, 0.15], "elbow": [0.11, 0, 0.49], "clamp": [0.06, 0, 0.76], "rear_leg": [0.22, -3, 0.0], "front_leg": [-0.24, -2, 0.5], "center_leg": [0.13, -2, 0.3]}},
+      "attack": {"thrust": 6, "parts": {"shoulder": [-0.23, -1, 0.44], "elbow": [0.36, 0, 0.62], "clamp": [-0.29, 0, 0.72], "rear_leg": [-0.1, 0, 0.49], "front_leg": [0.14, 0, 0.59], "center_leg": [0.08, 0, 0.45]}},
+      "special": {"thrust": -4, "parts": {"shoulder": [0.35, 0, 0.39], "elbow": [-0.42, 0, 0.54], "clamp": [0.33, 0, 0.6], "rear_leg": [0.11, 0, 0.35], "front_leg": [-0.14, 0, 0.6], "center_leg": [-0.12, 1, 0.44]}},
+      "finisher": {"thrust": 12, "parts": {"shoulder": [-0.32, -1, 0.56], "elbow": [0.59, 0, 0.68], "clamp": [-0.38, 0, 0.78], "rear_leg": [-0.19, 1, 0.59], "front_leg": [0.21, 0, 0.71], "center_leg": [0.12, 0, 0.66]}}
+    }
+  },
+  {
+    "design": {
+      "id": "crystal-keelbloom",
+      "name": "キール・ブルーム",
+      "category": "machines",
+      "faction": "enemy-crystal",
+      "role": "晶洞の先導と防衛",
+      "silhouette": "赤橙色の晶核を持つ黒鉱のそり、上下の紫晶板",
+      "motionPlan": "晶板を広げて制動し、閉じて一点に荷重を集める"
+    },
+    "binding": {"key": "enemy-crystal-18", "size": 0.23, "unitId": 129, "altitude": 6, "alternate": {"4": "special", "6": "finisher"}},
+    "strideHz": 1.05,
+    "cuts": [
+      ["upper_door", [144, 82], [[132, 75], [153, 45], [197, 36], [250, 35], [254, 41], [209, 78], [174, 99], [149, 98], [134, 89]]],
+      ["lower_door", [145, 119], [[133, 111], [152, 103], [186, 111], [226, 130], [252, 153], [224, 158], [171, 154], [138, 135]]]
+    ],
+    "drawOrder": ["upper_door", "lower_door", "chassis"],
+    "clips": {
+      "move": {"thrust": 0, "parts": {"upper_door": [0.11, 0, 0.11], "lower_door": [-0.14, 0, 0.54]}},
+      "attack": {"thrust": 11, "parts": {"upper_door": [0.25, 0, 0.58], "lower_door": [-0.27, 0, 0.66]}},
+      "special": {"thrust": -8, "parts": {"upper_door": [-0.38, 0, 0.35], "lower_door": [0.31, 0, 0.47]}},
+      "finisher": {"thrust": 13, "parts": {"upper_door": [0.45, 0, 0.7], "lower_door": [-0.47, 0, 0.76]}}
+    }
+  },
+  {
+    "design": {
+      "id": "wildlife-mirelung",
+      "name": "マイア・ラング",
+      "category": "wildlife",
+      "faction": "wildlife",
+      "role": "湿地の堆積物を漉し取る軟体種",
+      "silhouette": "琥珀の触腕、青緑の薄膜、細い反り返り尾",
+      "motionPlan": "膜に収縮波を流して進み、胴全体を縮めてから伸ばす"
+    },
+    "binding": {"key": "wildlife-25", "size": 0.23, "unitId": 129, "altitude": 3, "alternate": {"4": "special", "6": "finisher"}, "locomotion": "serpent"},
+    "strideHz": 0.93,
+    "cuts": [
+
+    ],
+    "drawOrder": ["chassis"],
+    "clips": {
+      "move": {"thrust": 0, "parts": {}, "body": [0.03, -0.04, 0.17]},
+      "attack": {"thrust": 8, "parts": {}, "body": [0.18, -0.12, 0]},
+      "special": {"thrust": -5, "parts": {}, "body": [-0.17, 0.19, 0]},
+      "finisher": {"thrust": 13, "parts": {}, "body": [0.26, -0.23, 0]}
+    }
+  },
+  {
+    "design": {
+      "id": "abyss-umbrafold",
+      "name": "アンブラフォールド",
+      "category": "hybrid",
+      "faction": "enemy-abyss",
+      "role": "深層の狭い岩棚を越える遊泳機",
+      "silhouette": "青黒の外套、銀の節ひれ、半透明の橙の腹びれ",
+      "motionPlan": "銀のひれを二節で折り、腹びれと尾で急旋回する"
+    },
+    "binding": {"key": "enemy-abyss-23", "size": 0.23, "unitId": 129, "altitude": 8, "alternate": {"4": "special", "6": "finisher"}, "locomotion": "hover"},
+    "strideHz": 1.33,
+    "parents": {"flipper_tip": "flipper_root"},
+    "cuts": [
+      ["flipper_root", [153, 94], [[111, 70], [123, 66], [142, 79], [160, 86], [164, 98], [153, 106], [135, 98], [112, 84]]],
+      ["flipper_tip", [117, 73], [[6, 57], [105, 55], [125, 63], [129, 77], [116, 86], [98, 83], [71, 75], [8, 78]]],
+      ["belly_fin", [157, 123], [[144, 117], [165, 115], [166, 130], [154, 145], [121, 159], [118, 149], [130, 136]]],
+      ["tail", [91, 111], [[7, 113], [46, 103], [84, 103], [101, 107], [101, 120], [86, 127], [50, 128], [6, 137]]]
+    ],
+    "drawOrder": ["flipper_root", "flipper_tip", "belly_fin", "tail", "chassis"],
+    "clips": {
+      "move": {"thrust": 0, "parts": {"flipper_root": [0.17, 0, 0.12], "flipper_tip": [-0.23, 0, 0.29], "belly_fin": [0.18, 0, 0.62], "tail": [0.24, 0, 0.35]}},
+      "attack": {"thrust": 11, "parts": {"flipper_root": [0.39, 0, 0.59], "flipper_tip": [-0.24, 0, 0.68], "belly_fin": [-0.32, -1, 0.6], "tail": [-0.18, 0, 0.64]}},
+      "special": {"thrust": -8, "parts": {"flipper_root": [-0.28, 0, 0.43], "flipper_tip": [0.44, 0, 0.56], "belly_fin": [0.39, 0, 0.48], "tail": [0.28, 0, 0.68]}},
+      "finisher": {"thrust": 13, "parts": {"flipper_root": [0.37, -1, 0.66], "flipper_tip": [-0.58, 0, 0.72], "belly_fin": [-0.46, 0, 0.76], "tail": [-0.3, 0, 0.7]}}
+    }
+  },
+  {
+    "design": {
+      "id": "ally-tripodkestrel",
+      "name": "トライポッド・ケストレル",
+      "category": "machines",
+      "faction": "human-ally",
+      "role": "軟地盤からの回収と牽引",
+      "silhouette": "砂色の三脚、青色の電源、赤い押し腕",
+      "motionPlan": "膝に足首を追従させて接地し、押し腕を傾けて突入する"
+    },
+    "binding": {"key": "ally-18", "size": 0.23, "unitId": 129, "altitude": 4, "alternate": {"4": "special", "6": "finisher"}, "locomotion": "quadruped"},
+    "strideHz": 1.28,
+    "parents": {"rear_shin": "rear_thigh", "fore_shin": "fore_thigh"},
+    "cuts": [
+      ["shove_bar", [165, 77], [[153, 69], [178, 61], [234, 61], [252, 65], [249, 87], [232, 89], [183, 85], [157, 91]]],
+      ["rear_thigh", [83, 84], [[67, 75], [87, 75], [99, 87], [96, 106], [70, 112], [55, 120], [40, 113], [44, 101], [57, 93]]],
+      ["rear_shin", [52, 104], [[40, 101], [58, 101], [60, 115], [46, 134], [62, 152], [57, 159], [8, 159], [7, 145], [24, 125]]],
+      ["center_leg", [114, 91], [[100, 83], [124, 84], [126, 102], [120, 128], [136, 145], [129, 151], [85, 151], [84, 138], [97, 124], [98, 102]]],
+      ["fore_thigh", [159, 94], [[147, 86], [173, 86], [191, 96], [201, 107], [190, 120], [177, 113], [153, 109]]],
+      ["fore_shin", [196, 109], [[184, 105], [203, 101], [215, 116], [231, 137], [249, 147], [249, 158], [191, 158], [190, 145], [209, 135], [195, 119]]]
+    ],
+    "drawOrder": ["shove_bar", "rear_thigh", "rear_shin", "center_leg", "fore_thigh", "fore_shin", "chassis"],
+    "clips": {
+      "move": {"thrust": 0, "parts": {"shove_bar": [0.04, 0, 0.3], "rear_thigh": [0.18, -2, 0], "rear_shin": [-0.27, -2, 0.15], "center_leg": [0.15, -3, 0.63], "fore_thigh": [-0.18, -2, 0.51], "fore_shin": [0.22, -2, 0.69]}},
+      "attack": {"thrust": 11, "parts": {"shove_bar": [-0.22, -1, 0.59], "rear_thigh": [-0.14, 0, 0.44], "rear_shin": [0.18, 0, 0.47], "center_leg": [0.12, 0, 0.43], "fore_thigh": [0.18, -2, 0.64], "fore_shin": [-0.23, 0, 0.72]}},
+      "special": {"thrust": -7, "parts": {"shove_bar": [0.38, -2, 0.41], "rear_thigh": [0.2, 1, 0.41], "rear_shin": [-0.19, 0, 0.53], "center_leg": [-0.16, 0, 0.4], "fore_thigh": [-0.14, 0, 0.46], "fore_shin": [0.24, 0, 0.55]}},
+      "finisher": {"thrust": 12, "parts": {"shove_bar": [0.31, 0, 0.73], "rear_thigh": [-0.21, 0, 0.62], "rear_shin": [0.2, 0, 0.65], "center_leg": [0.17, -1, 0.66], "fore_thigh": [0.19, 0, 0.72], "fore_shin": [-0.25, 0, 0.74]}}
+    }
+  },
+  {
+    "design": {
+      "id": "orbit-trimaperture",
+      "name": "トリム・アパーチャ",
+      "category": "machines",
+      "faction": "ally-orbit",
+      "role": "軌道構造物の開口部巡察",
+      "silhouette": "紺色の中空環、銀の推進架、黄色の折り盾",
+      "motionPlan": "推進架を後ろへ傾け、盾を環の空隙に沿って折る"
+    },
+    "binding": {"key": "ally-orbit-18", "size": 0.23, "unitId": 129, "altitude": 7, "alternate": {"4": "special", "6": "finisher"}},
+    "strideHz": 1.14,
+    "parents": {"drive_pod": "drive_mount"},
+    "cuts": [
+      ["drive_mount", [66, 65], [[57, 54], [76, 46], [117, 43], [131, 51], [128, 64], [88, 71], [55, 72]]],
+      ["drive_pod", [69, 53], [[7, 34], [65, 34], [83, 44], [83, 57], [63, 66], [10, 66], [7, 56]]],
+      ["vane", [213, 97], [[200, 91], [219, 87], [237, 105], [252, 145], [252, 157], [234, 146], [222, 129], [208, 113]]]
+    ],
+    "drawOrder": ["drive_mount", "drive_pod", "vane", "chassis"],
+    "clips": {
+      "move": {"thrust": 0, "parts": {"drive_mount": [0.12, 0, 0.15], "drive_pod": [-0.19, 0, 0.4], "vane": [0.2, 0, 0.64]}},
+      "attack": {"thrust": 10, "parts": {"drive_mount": [-0.21, 0, 0.53], "drive_pod": [0.29, 0, 0.64], "vane": [0.32, -1, 0.65]}},
+      "special": {"thrust": -6, "parts": {"drive_mount": [0.28, 0, 0.31], "drive_pod": [-0.37, 0, 0.43], "vane": [0.56, 0, 0.51]}},
+      "finisher": {"thrust": 13, "parts": {"drive_mount": [-0.33, 0, 0.68], "drive_pod": [0.38, -1, 0.75], "vane": [-0.39, 0, 0.7]}}
+    }
+  }
+]

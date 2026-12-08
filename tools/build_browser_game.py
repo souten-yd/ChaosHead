@@ -11,7 +11,8 @@ base_units = {unit['key']: unit for unit in data['units'] if 'fallbackKey' not i
 rank = unit_stats.rank_in_role(base_units.values())
 for unit in data['units']:
     stats_source = base_units[unit.get('fallbackKey', unit['key'])]
-    unit['stats'] = unit_stats.stats(stats_source, rank, catalog['factions'], stats_source['locomotion'])
+    if 'stats' not in unit:
+        unit['stats'] = unit_stats.stats(stats_source, rank, catalog['factions'], stats_source['locomotion'])
 # Codex's roster paintings placed on some stages (look only; story/roster_placement.json, tools/codex_roster.py).
 import codex_roster
 data['codexRoster']=codex_roster.build(root)

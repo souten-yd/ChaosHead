@@ -513,11 +513,17 @@ constexpr UnitDef kUnits[]={
  {2688,10,128,1,2,4,0,5,37,26,130,258,24,26,34},
  {2432,9,128,1,2,1,0,7,36,23,113,179,31,26,48},
  {1920,7,128,1,3,4,0,6,35,27,120,207,25,22,32},
+ {897,3,129,0,2,1,0,6,33,24,108,158,33,26,50},
+ {2177,8,129,1,3,3,0,6,35,23,97,113,32,22,52},
+ {641,2,129,1,3,5,1,5,36,24,100,143,25,22,42},
+ {2433,9,129,1,3,3,0,7,35,23,125,145,41,22,49},
+ {129,0,129,0,3,1,0,1,33,32,66,112,17,22,62},
+ {1153,4,129,0,3,3,0,9,33,24,150,250,34,22,49},
 };
 constexpr size_t kCatalogCount=sizeof(kUnits)/sizeof(kUnits[0]);
 constexpr const char* kFactions[]={"human-ally","human-enemy","wildlife","ally-prism","ally-orbit","ally-verdant","hybrid","enemy-iron","enemy-crystal","enemy-abyss","enemy-swarm","enemy-null"};
 constexpr size_t kBaseCatalogCount=500;
-constexpr uint16_t kAddedArtFallbacks[]={289,17,1553,1040,1297,532,2833,2577,2326,1810,kNoKey};
+constexpr uint16_t kAddedArtFallbacks[]={289,17,1553,1040,1297,532,2833,2577,2326,1810,780,2066,537,2327,18,1042,kNoKey};
 inline uint16_t fallbackArtKey(size_t index){return index<kBaseCatalogCount?kUnits[index].key:kAddedArtFallbacks[index-kBaseCatalogCount];}
 inline int unitIndex(uint16_t key){for(size_t i=0;i<kCatalogCount;i++)if(kUnits[i].key==key)return i;return -1;}
 inline bool validDeck(const SaveData&s){if(!saveEnvelopeValid(s))return false;for(size_t i=0;i<kDeckSize;i++){int n=unitIndex(s.deck[i]);if(n<0||kUnits[n].side||s.armor[i]>3||s.frame[i]>3||s.weaponLevel[i]>3||(s.weapon[i]!=255&&s.weapon[i]>6))return false;for(size_t j=0;j<i;j++)if(s.deck[i]==s.deck[j])return false;}for(uint8_t l:s.technology)if(l>3)return false;for(uint8_t l:s.fortressLevels)if(l>4)return false;return s.activeTech<3&&s.fortressLevels[s.fortress]==s.baseLevel;}

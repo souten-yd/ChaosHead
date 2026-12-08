@@ -1670,6 +1670,96 @@
       "bytes": 411264,
       "sha256": "0121825758354e37f2525525155121c0bf24720c0b8a5680b492ef95dd880adf",
       "crc32": 3073299037
+    },
+    {
+      "id": 897,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-prism-tessellant.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "c593cdcce240c75ac410f73810c362cc0bf8f156c2038217173d06d6d134fb35",
+      "crc32": 1310113485
+    },
+    {
+      "id": 2177,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-crystal-keelbloom.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "fe61e5dd6307d9e380236924f63cf3dbe324014c4be2f04a96518fa892b9732c",
+      "crc32": 860536516
+    },
+    {
+      "id": 641,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-wildlife-mirelung.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "3fbb02305123e4758c50ed6ccc01e13a92da367737d89076c203cc9aac5490fb",
+      "crc32": 1444116366
+    },
+    {
+      "id": 2433,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-abyss-umbrafold.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "4296487acfbdb2eb0be02ef3a42968cb638405095e34ed4951062fa31b9b7733",
+      "crc32": 2160980131
+    },
+    {
+      "id": 129,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-ally-tripodkestrel.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "a3bb5f8b1ddc1c095e40e36b90b5e7f04888bafbb775d281e2d35ae1cfa87d1e",
+      "crc32": 678326881
+    },
+    {
+      "id": 1153,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-orbit-trimaperture.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "39a4c27fbbb0a84c97e75a31c80e7e0128ccf6274789e44da44403a24f2dff01",
+      "crc32": 347681815
     }
   ]
 }

@@ -2,10 +2,10 @@
   "version": 2,
   "targetPerCategory": 50,
   "actualByCategory": {
-    "machines": 31,
-    "wildlife": 13,
+    "machines": 35,
+    "wildlife": 14,
     "fortress": 12,
-    "hybrid": 21,
+    "hybrid": 22,
     "midboss": 15,
     "boss": 12
   },
@@ -2191,6 +2191,132 @@
         0,
         1470,
         1070
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "prism-tessellant",
+      "name": "テッセラント",
+      "category": "machines",
+      "faction": "ally-prism",
+      "role": "結晶設備の補修",
+      "silhouette": "白磁の三脚と紫の晶核、金色の三節アーム",
+      "motionPlan": "三脚で荷重を移し、肩・肘・手首を順に伸ばす",
+      "path": "sprites/prism-tessellant.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "6284cd9f98f4e9d76a79bd1f9a513e06fe8a51e336e33a5df71148ab9c4f8ae7",
+      "source": "source/prism-tessellant.png",
+      "sourceRect": [
+        0,
+        0,
+        1726,
+        911
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "crystal-keelbloom",
+      "name": "キール・ブルーム",
+      "category": "machines",
+      "faction": "enemy-crystal",
+      "role": "晶洞の先導と防衛",
+      "silhouette": "赤橙色の晶核を持つ黒鉱のそり、上下の紫晶板",
+      "motionPlan": "晶板を広げて制動し、閉じて一点に荷重を集める",
+      "path": "sprites/crystal-keelbloom.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "11070032ce4c317a34f09f949edafe47588026d049646ae7c375b07e06ea018f",
+      "source": "source/crystal-keelbloom.png",
+      "sourceRect": [
+        0,
+        0,
+        1774,
+        887
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "wildlife-mirelung",
+      "name": "マイア・ラング",
+      "category": "wildlife",
+      "faction": "wildlife",
+      "role": "湿地の堆積物を漉し取る軟体種",
+      "silhouette": "琥珀の触腕、青緑の薄膜、細い反り返り尾",
+      "motionPlan": "膜に収縮波を流して進み、胴全体を縮めてから伸ばす",
+      "path": "sprites/wildlife-mirelung.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "fd4ce29fe09077a1e0000c8f9e4c191083d9b9f9ebca183b829b322260fad829",
+      "source": "source/wildlife-mirelung.png",
+      "sourceRect": [
+        0,
+        0,
+        1774,
+        887
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "abyss-umbrafold",
+      "name": "アンブラフォールド",
+      "category": "hybrid",
+      "faction": "enemy-abyss",
+      "role": "深層の狭い岩棚を越える遊泳機",
+      "silhouette": "青黒の外套、銀の節ひれ、半透明の橙の腹びれ",
+      "motionPlan": "銀のひれを二節で折り、腹びれと尾で急旋回する",
+      "path": "sprites/abyss-umbrafold.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "2d4a96851604b2316ac2f5fa8924ec30c8b309d954f77eef09908313974e4bc0",
+      "source": "source/abyss-umbrafold.png",
+      "sourceRect": [
+        0,
+        0,
+        1983,
+        793
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "ally-tripodkestrel",
+      "name": "トライポッド・ケストレル",
+      "category": "machines",
+      "faction": "human-ally",
+      "role": "軟地盤からの回収と牽引",
+      "silhouette": "砂色の三脚、青色の電源、赤い押し腕",
+      "motionPlan": "膝に足首を追従させて接地し、押し腕を傾けて突入する",
+      "path": "sprites/ally-tripodkestrel.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "3fc4755b392e24febe4907942e351380b863e9cf1fc779548b23f4d5b712df99",
+      "source": "source/ally-tripodkestrel.png",
+      "sourceRect": [
+        0,
+        0,
+        1774,
+        887
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "orbit-trimaperture",
+      "name": "トリム・アパーチャ",
+      "category": "machines",
+      "faction": "ally-orbit",
+      "role": "軌道構造物の開口部巡察",
+      "silhouette": "紺色の中空環、銀の推進架、黄色の折り盾",
+      "motionPlan": "推進架を後ろへ傾け、盾を環の空隙に沿って折る",
+      "path": "sprites/orbit-trimaperture.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "297a2f0a19c6b89be0426b33ca66fa8f11f2793faa1b665f6e79388b3b2a257a",
+      "source": "source/orbit-trimaperture.png",
+      "sourceRect": [
+        0,
+        0,
+        1774,
+        887
       ],
       "status": "static-prototype"
     }

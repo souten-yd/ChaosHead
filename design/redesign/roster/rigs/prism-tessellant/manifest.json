@@ -1,0 +1,128 @@
+{
+  "unit": "prism-tessellant",
+  "source": "../../sprites/prism-tessellant.png",
+  "sourceSha256": "6284cd9f98f4e9d76a79bd1f9a513e06fe8a51e336e33a5df71148ab9c4f8ae7",
+  "drawOrder": [
+    "shoulder",
+    "elbow",
+    "clamp",
+    "rear_leg",
+    "front_leg",
+    "center_leg",
+    "chassis"
+  ],
+  "parts": {
+    "shoulder": {
+      "path": "shoulder.png",
+      "origin": [
+        96,
+        66
+      ],
+      "pivot": [
+        12,
+        14
+      ],
+      "size": [
+        50,
+        26
+      ],
+      "sha256": "f235311dff996ebb476b0d642fd46dd4d48b9c81627c5b28d49e2bf99cd0fd76"
+    },
+    "elbow": {
+      "path": "elbow.png",
+      "origin": [
+        133,
+        52
+      ],
+      "pivot": [
+        6,
+        22
+      ],
+      "size": [
+        89,
+        27
+      ],
+      "sha256": "b7fec9ac20fc8447d240c27131cb4fcf10a394745ab551f5e9b60b16f6e3cecc"
+    },
+    "clamp": {
+      "path": "clamp.png",
+      "origin": [
+        216,
+        46
+      ],
+      "pivot": [
+        -1,
+        19
+      ],
+      "size": [
+        32,
+        40
+      ],
+      "sha256": "cc2a0b2784894dcf534765e59e5f93abf4a91755576f76cc8c13d21d9f3e8a3d"
+    },
+    "rear_leg": {
+      "path": "rear_leg.png",
+      "origin": [
+        8,
+        93
+      ],
+      "pivot": [
+        28,
+        10
+      ],
+      "size": [
+        41,
+        62
+      ],
+      "sha256": "f83b3941f2d7b66e33b41a5e6cc46df67c49fbe54b4950f83b445ac823d92901"
+    },
+    "front_leg": {
+      "path": "front_leg.png",
+      "origin": [
+        88,
+        95
+      ],
+      "pivot": [
+        11,
+        8
+      ],
+      "size": [
+        45,
+        60
+      ],
+      "sha256": "681afa68202bb9e7d75f0b6f3932a8150a6538791aff617e4ab289d10fbd298b"
+    },
+    "center_leg": {
+      "path": "center_leg.png",
+      "origin": [
+        51,
+        105
+      ],
+      "pivot": [
+        9,
+        7
+      ],
+      "size": [
+        20,
+        44
+      ],
+      "sha256": "0e225d7ce1d240c0f4dcf78dc6de37d9ce4820bb6c87c0fe73fca2416f536e26"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        9,
+        29
+      ],
+      "pivot": [
+        119,
+        125
+      ],
+      "size": [
+        161,
+        114
+      ],
+      "sha256": "aeeba8654d9dc69aef3b105487a20ac5552f7d3a26218d8283b404d2cc2023ef"
+    }
+  }
+}

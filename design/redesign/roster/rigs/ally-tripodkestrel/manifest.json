@@ -1,0 +1,128 @@
+{
+  "unit": "ally-tripodkestrel",
+  "source": "../../sprites/ally-tripodkestrel.png",
+  "sourceSha256": "3fc4755b392e24febe4907942e351380b863e9cf1fc779548b23f4d5b712df99",
+  "drawOrder": [
+    "shove_bar",
+    "rear_thigh",
+    "rear_shin",
+    "center_leg",
+    "fore_thigh",
+    "fore_shin",
+    "chassis"
+  ],
+  "parts": {
+    "shove_bar": {
+      "path": "shove_bar.png",
+      "origin": [
+        153,
+        62
+      ],
+      "pivot": [
+        12,
+        15
+      ],
+      "size": [
+        95,
+        30
+      ],
+      "sha256": "245a584cfaf54df982d410a2e5a794d942d6188ff86b9bd5b4dce032473cdf83"
+    },
+    "rear_thigh": {
+      "path": "rear_thigh.png",
+      "origin": [
+        40,
+        75
+      ],
+      "pivot": [
+        43,
+        9
+      ],
+      "size": [
+        60,
+        43
+      ],
+      "sha256": "0aa7e4cc7bd636c3892534ab5959d33299223fc56fc8f7844a5187a7f2182086"
+    },
+    "rear_shin": {
+      "path": "rear_shin.png",
+      "origin": [
+        8,
+        101
+      ],
+      "pivot": [
+        44,
+        3
+      ],
+      "size": [
+        48,
+        54
+      ],
+      "sha256": "303965ecfdfb06e1e5078aa1cc2e1193f65f57018cbb9f87971d8c8e5f8a7c39"
+    },
+    "center_leg": {
+      "path": "center_leg.png",
+      "origin": [
+        87,
+        83
+      ],
+      "pivot": [
+        27,
+        8
+      ],
+      "size": [
+        47,
+        64
+      ],
+      "sha256": "2e99ca0bd3e4edb7433603092825c51f07e5e56acd0bf5f3e54cb85b5e57113e"
+    },
+    "fore_thigh": {
+      "path": "fore_thigh.png",
+      "origin": [
+        147,
+        86
+      ],
+      "pivot": [
+        12,
+        8
+      ],
+      "size": [
+        55,
+        34
+      ],
+      "sha256": "b62fed8f6284d95387761ccc9bcd97199eeb4fefbfa71c7b5cad955661a68f27"
+    },
+    "fore_shin": {
+      "path": "fore_shin.png",
+      "origin": [
+        191,
+        102
+      ],
+      "pivot": [
+        5,
+        7
+      ],
+      "size": [
+        55,
+        53
+      ],
+      "sha256": "1cc21555f8ec3f94a80658e6775961bd4cbd8960f3afea1bf207c8cd7c4620d0"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        29,
+        46
+      ],
+      "pivot": [
+        99,
+        108
+      ],
+      "size": [
+        180,
+        108
+      ],
+      "sha256": "3a165d014dba956374de58280002b3561df9bec36d4985af15306535f48e2283"
+    }
+  }
+}

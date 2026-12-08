@@ -1,0 +1,26 @@
+{
+  "unit": "wildlife-mirelung",
+  "source": "../../sprites/wildlife-mirelung.png",
+  "sourceSha256": "fd4ce29fe09077a1e0000c8f9e4c191083d9b9f9ebca183b829b322260fad829",
+  "drawOrder": [
+    "chassis"
+  ],
+  "parts": {
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        8,
+        37
+      ],
+      "pivot": [
+        120,
+        117
+      ],
+      "size": [
+        240,
+        118
+      ],
+      "sha256": "d3f6ba40a92bff099faa76d9289f6dbd4380c0fec759d23abe2c6dff3b0ce421"
+    }
+  }
+}
