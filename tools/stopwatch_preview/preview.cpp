@@ -31,7 +31,7 @@ struct Sim{
 };
 int main(int argc,char**argv){
  if(argc<2){fprintf(stderr,"usage: preview <workdir>\n");return 2;}dir=argv[1];
- auto battleImg=canvasOf("battle.565"),hangarImg=canvasOf("hangar.565"),storyImg=canvasOf("story.565"),deckImg=canvasOf("deck.565"),travelImg=canvasOf("travel.565"),diagImg=canvasOf("diag.565"),thumbs=load565("thumbs.565",10*48*48);
+ auto battleImg=canvasOf("battle.565"),hangarImg=canvasOf("hangar.565"),storyImg=canvasOf("story.565"),deckImg=canvasOf("deck.565"),travelImg=canvasOf("travel.565"),land0=canvasOf("land000.565"),land43=canvasOf("land043.565"),land80=canvasOf("land080.565"),diagImg=canvasOf("diag.565"),thumbs=load565("thumbs.565",10*48*48);
  lgfx::LGFX_Sprite d;d.setColorDepth(16);if(!d.createSprite(468,468))return 2;
  using Mode=device::RingHud::Mode;using RU=device::RoundUi;
  auto fresh=[&](device::RingHud&ring,RU&ui,Mode m){ring.begin(&d,cx,cy);ui.begin(&d,cx,cy);ring.reset(m);};
@@ -72,9 +72,13 @@ int main(int argc,char**argv){
  // --- 航行・章の扉・読み込み ---
  {device::RingHud ring;RU ui;fresh(ring,ui,Mode::Plain);RU::TravelView v;v.head="作戦 51 へ";v.title="錆びた回廊";v.phase="恒星間航行";v.progress=520;
   for(int i=0;i<8;i++){ring.plain();ui.travel(v);}d.startWrite();device::blit54(&d,travelImg.data(),0,22,320,160,cx-200,cy-36-100,cx,cy,R);d.endWrite();dump(d,"out-travel.rgb");
+  // 航行のあとの戦闘の読み込み: ボタンの代わりに進み具合。実機の swLoadLanding と同じ順（内側の文字 → 絵）
+  {const std::vector<uint16_t>*imgs[]={&land0,&land43,&land80};const int pct[]={0,43,80};const char*names[]={"out-travel-loading-000.rgb","out-travel-loading-043.rgb","out-travel-loading-080.rgb"};
+   RU::TravelView l=v;l.title="灰の降る星";l.head="作戦 02 へ";l.loading=true;l.phase="作戦地点へ移動中";l.note="214 FILES  9.0 MB";
+   for(int k=0;k<3;k++){l.percent=pct[k];l.progress=880+pct[k];ring.plain();ui.travel(l);d.startWrite();device::blit54(&d,imgs[k]->data(),0,22,320,160,cx-200,cy-36-100,cx,cy,R);d.endWrite();dump(d,names[k]);}}
   RU::CardView c;c.head="CHAPTER 1";c.big="第一章";c.name="灰の降る星";c.line1="惑星ケイオス";c.line2="作戦 01〜10";
   ring.reset(Mode::Plain);ui.reset();for(int i=0;i<8;i++){ring.plain();ui.card(c);}dump(d,"out-card.rgb");
-  RU::LoadView lv;lv.phase="UNITS";lv.files=214;lv.bytes=9u<<20;lv.total=21u<<20;lv.http=true;ui.loading(lv);dump(d,"out-loading.rgb");
+  RU::LoadView lv;lv.phase="UNITS";lv.files=214;lv.bytes=9u<<20;lv.permille=430;lv.http=true;ui.loading(lv);dump(d,"out-loading.rgb");
   // 開発用の画面（診断）は 320x240 を 1.25 倍のまま
   ring.reset(Mode::Plain);for(int i=0;i<8;i++)ring.plain();d.startWrite();device::blit54(&d,diagImg.data(),0,0,320,240,cx-200,cy-150,cx,cy,R);d.endWrite();dump(d,"out-diag.rgb");}
  // --- 計測: 作戦 40 を AUTO で 60 秒（33ms 刻み = 1818 フレーム）。2 秒ごとに枠を送り、5 秒ごとに輪をなぞる。中央は毎フレーム送る ---

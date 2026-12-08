@@ -3,6 +3,7 @@
 #include "../runtime/Combat.h"
 #include "../runtime/Progression.h"
 #include "../runtime/Play.h"
+#include "../runtime/LoadProgress.h"
 #include "Storage.h"
 #include "SaveStore.h"
 #include "AudioBank.h"
@@ -119,28 +120,61 @@ void updateAudio(){
  audio.update();
 }
 
-// 読み込み画面。HTTP の取り寄せでは、戦闘の前に必要な素材を全部ここで取る（戦闘中は通信しない）。棒＝取った量／計画の量
-void drawLoading(){
- auto&p=device::loadProgress();
+// ---- 戦闘の前の読み込みの進み具合（配分と間引きは runtime/LoadProgress.h。読む順番と中身は変えない。CoreS3・StopWatch 共通）----
+// 航行から着いたとき（landing）: 航行の画面のまま、進み具合で要塞を進める。それ以外: 読み込みの板に進み具合の帯。
+// 描き直しは Pacer が間引く（80ms・2%・描き直しの合計は読み込みの 1 割以内）。診断の画面と status に load / paint を出す。
+// 機種ごとの違いは「どう見せるか」だけ（loadShowStart / loadShowLanding / loadShowPlate）。StopWatch の分は下の CHAOS_STOPWATCH の節。
+chaos::load::Meter loadMeter;chaos::load::Pacer loadPacer;bool loadLanding=false;int loadBar=0;uint32_t loadPaintMs=0,loadFrames=0;
 #ifdef CHAOS_STOPWATCH
- {device::RoundUi::LoadView v;v.phase=p.phase;v.files=unsigned(p.files);v.bytes=uint32_t(p.bytes);v.total=uint32_t(p.total);v.http=device::httpMode();presenter.settle();roundUi.loading(v);swReset=true;return;}   // 全面を使う（終わったら輪を作り直す）
+void swLoadStart(bool landing);void swLoadLanding();void swLoadPlate(uint16_t permille);
 #endif
-canvas.fillScreen(ui::kBg);kit.plate(40,84,240,70);text(160,98,"LOADING OPERATION",ui::kSand);
- if(device::httpMode()){
-  text(160,112,p.phase,ui::kDim);canvas.drawRect(60,124,200,10,ui::kLine);uint64_t w=p.total?uint64_t(p.bytes)*198/p.total:0;if(w>198)w=198;canvas.fillRect(61,125,int(w),8,ui::kAmber);
-  char b[48];snprintf(b,sizeof b,"%u FILES  %u.%u MB",unsigned(p.files),unsigned(p.bytes>>20),unsigned(((p.bytes&0xfffff)*10)>>20));text(160,142,b,ui::kDim);
- }else text(160,116,"NO IMAGE SD READS IN BATTLE",ui::kDim);
- presenter.pushNow();
+// 読み込みの頭の 1 枚
+void loadShowStart(bool landing){
+#ifdef CHAOS_STOPWATCH
+ swLoadStart(landing);
+#else
+ if(landing){voyage.draw(canvas,renderer,save);presenter.push();presenter.settle();}
+ else{ui::loadingPlate(canvas,device::httpMode());presenter.settle();canvas.pushSprite(0,0);presenter.invalidate();}
+#endif
 }
-void loadingTick(void*){static uint32_t last=0;uint32_t now=millis();if(now-last<80)return;last=now;drawLoading();}
-void startLoading(){auto&p=device::loadProgress();p.tick=nullptr;p.files=p.bytes=p.total=0;p.phase="STAGE";drawLoading();p.tick=loadingTick;}
-void loadPhase(const char*name){device::loadProgress().phase=name;if(device::httpMode())drawLoading();}
-void stopLoading(){device::loadProgress().tick=nullptr;}
-void startBattle(bool training,uint16_t stageOverride=0){
+void paintLoad(bool last){
+ const uint16_t p=loadMeter.permille();const uint32_t t0=micros();if(!loadPacer.due(t0,p,last))return;
+#ifdef CHAOS_STOPWATCH
+ if(loadLanding){voyage.land(p);swLoadLanding();}else swLoadPlate(p);
+#else
+ if(loadLanding){voyage.land(p);voyage.draw(canvas,renderer,save);presenter.push();presenter.settle();} // 転送の終わりまでを描き直しの時間に数える
+ else{int w=ui::loadBarWidth(p);if(w>loadBar){M5.Display.fillRect(ui::kLoadBarX+loadBar,ui::kLoadBarY,w-loadBar,ui::kLoadBarH,ui::kSand);loadBar=w;}} // 伸びた分だけ画面へ直接塗る
+#endif
+ const uint32_t t1=micros();loadPacer.painted(t1,t1-t0,p);
+}
+void loadedBytes(size_t n){loadMeter.add(uint32_t(n));paintLoad(false);}
+void startBattle(bool training,uint16_t stageOverride=0,bool landing=false){
  arcIndex.release();factionArt.release();
- audio.stop();storage.images.clear();renderer.flushRle();startLoading();uint32_t start=millis();
+ if(!landing&&voyage.active())voyage.cancel(); // 航行の途中から直接入る道（シリアルの battle など）: 乗り物の絵を戦闘へ持ち込まない
+ audio.stop();
+ if(landing){
+  // 画面に出ている自軍の要塞の絵だけ残す（戦闘でも同じ絵を使うので、置き場の使う量は増えない）。乗り物の絵は beginLoading が解放する
+  storage.images.retain(chaos::AssetKind::Fortress,uint16_t(save.fortress*20),uint16_t(save.fortress*20+9));renderer.flushRle();
+  voyage.beginLoading();presenter.settle();
+ }else{storage.images.clear();renderer.flushRle();}
+ device::loadProgress()=device::LoadProgress{};loadShowStart(landing);
+ uint32_t start=millis();
  uint16_t stageId=stageOverride?stageOverride:training?5:selectedStage;practice=training;storyPlayer.enabled=!training&&storyEnabled&&chaos::story::released(stageId);storyImportant=storyOutcome=chapterClosed=false;auto c=storage.stage(stageId);SaveData session=save;if(training||rehearsal){session.baseLevel=4;session.fortressLevels[session.fortress]=4;for(size_t i=0;i<kDeckSize;i++)session.armor[i]=session.frame[i]=session.weaponLevel[i]=3;sealSave(session);}
- if(device::httpMode())device::loadProgress().total=storage.plan(session,c)+audio.plannedBytes(c.faction);loadPhase("STORY");if(storyPlayer.enabled)storyPlayer.prepare(stageId,forceOpening||!storyPlayer.openingSeen());else storyPlayer.clear();loadPhase("UNITS");storage.prepare(session,c);arcIndex.preload(session,storage.mounted);factionArt.preload(c,storage.mounted);bossMusic=false;loadPhase("SOUND");if(storyPlayer.enabled)prepareStoryAudio(c.faction,stageId,forceOpening||!storyPlayer.openingSeen());else audio.prepare(c.faction);stopLoading();storage.images.lock(true);if(!battle.start(session,c,fixedSeed?fixedSeed:(millis()|1))){message("INVALID STAGE / DECK");prepareHangar();return;}battle.storyMode=storyPlayer.enabled;if(training||rehearsal)battle.energy=9999;cues.start();unlockedAtStart=save.unlocked;
+ {using chaos::load::Step;const bool opening=forceOpening||!storyPlayer.openingSeen();
+ auto plan=chaos::load::plan(session,c,storyPlayer.enabled,opening,storage.mounted,storage.manifestReady);
+ // HTTP の取り寄せ（StopWatch など SD の無い機種）: 絵は手元に無い分だけ、音は曲も丸ごと取るので、見積りを実際の計画に合わせる
+ if(device::httpMode()&&storage.manifestReady){plan.bytes[size_t(Step::Images)]=storage.plan(session,c);plan.bytes[size_t(Step::Audio)]=audio.plannedBytes(c.faction);}
+ loadMeter.begin(plan);loadPacer.begin(micros());loadLanding=landing;loadBar=0;device::loadWatch.fn=loadedBytes;
+ loadMeter.enter(Step::Story);if(storyPlayer.enabled)storyPlayer.prepare(stageId,opening);else storyPlayer.clear();
+ loadMeter.enter(Step::Images);storage.prepare(session,c);
+ loadMeter.enter(Step::ArcIndex);arcIndex.preload(session,storage.mounted);
+ loadMeter.enter(Step::FactionArt);factionArt.preload(c,storage.mounted);bossMusic=false;
+ loadMeter.enter(Step::Audio);if(storyPlayer.enabled)prepareStoryAudio(c.faction,stageId,opening);else audio.prepare(c.faction);
+ device::loadWatch.fn=nullptr;loadMeter.finish();paintLoad(true); // 100% = 着地の絵（1 割の枠に収まるときだけ描く）
+ loadPaintMs=loadPacer.paintUs/1000;loadFrames=loadPacer.frames;
+ // 到着: 航行を閉じて到着の作戦を保存する（従来どおり、戦闘を始められなくても到着は残る）。読み込み中に描いた分の写しを捨てて従来と同じ状態から戦闘へ
+ if(landing){voyage.finishLoading();renderer.flushRle();}}
+ storage.images.lock(true);if(!battle.start(session,c,fixedSeed?fixedSeed:(millis()|1))){message("INVALID STAGE / DECK");prepareHangar();return;}battle.storyMode=storyPlayer.enabled;if(training||rehearsal)battle.energy=9999;cues.start();unlockedAtStart=save.unlocked;
 #ifdef CHAOS_STOPWATCH
  ringPrepareBattle();
 #endif
@@ -158,7 +192,8 @@ void sortie(uint16_t stage,bool afterCard=false){
  beginTravel(stage);
 }
 // 到着: 着いた惑星の現地基地に乗り換えてから出撃（ブラウザの tickTravel と同じ）
-void arrive(){uint16_t target=voyage.arrivedAt();uint8_t base=voyage.baseAt(chaos::nav::planetOf(target));bool changed=base!=save.fortress&&setFortress(save,base);if(changed)persist();startBattle(false,target);if(changed&&screen==Screen::Battle)snprintf(banner,sizeof banner,"LOCAL BASE: FORTRESS %02u",unsigned(base+1));}
+// 呼ばれるのは着地の始まり（voyage.landingReady）。残りの走りは startBattle の読み込みが進め、読み込みの終わりで到着を保存する
+void arrive(){uint16_t target=voyage.target();uint8_t base=voyage.baseAt(chaos::nav::planetOf(target));bool changed=base!=save.fortress&&setFortress(save,base);if(changed)persist();startBattle(false,target,true);if(changed&&screen==Screen::Battle)snprintf(banner,sizeof banner,"LOCAL BASE: FORTRESS %02u",unsigned(base+1));}
 // ---- 設定（描画と保存は SettingsScreen.h・並ぶ項目と値の変わり方は runtime/Settings.h。ブラウザと共通）----
 device::SettingsScreen settingsScreen;Screen settingsReturn=Screen::Hangar;uint8_t appliedBrightness=3;
 uint8_t settingsCaps(){
@@ -250,7 +285,7 @@ void diagnostics(int y=30,int dy=12){
  snprintf(b,sizeof b,"image SD %lu / blocked %lu",(unsigned long)(storage.images.readCount-imageReadsAtBattle),(unsigned long)storage.images.rejectedBattleReads);text(160,y+dy*6,b,(storage.images.readCount-imageReadsAtBattle)?ui::kRust:ui::kInk);
  snprintf(b,sizeof b,"audio gaps %lu / errors %lu",(unsigned long)audio.queueGaps,(unsigned long)audio.readErrors);text(160,y+dy*7,b);
  snprintf(b,sizeof b,"present %s  RLE %s %lu/%lu  cap %lu",device::Presenter::name(presenter.mode()),renderer.rleEnabled()?"on":"off",(unsigned long)renderer.rleHits,(unsigned long)renderer.rleMisses,(unsigned long)frameCapMs);text(160,y+dy*8,b);
- snprintf(b,sizeof b,"work %lu us / load %lu ms",(unsigned long)workUs,(unsigned long)loadMs);text(160,y+dy*9,b);text(160,y+dy*10,storage.status,ui::kAmber);}
+ snprintf(b,sizeof b,"work %lu us / load %lu ms / paint %lu ms x%lu",(unsigned long)workUs,(unsigned long)loadMs,(unsigned long)loadPaintMs,(unsigned long)loadFrames);text(160,y+dy*9,b);text(160,y+dy*10,storage.status,ui::kAmber);}
 const char*kEnvNames[]={"CITY","DESERT","SNOW","VOLCANO"};
 const char*kFactionShort[]={"HUMAN","HUMAN","WILDLIFE","PRISM","ORBIT","VERDANT","HYBRID","IRON","CRYSTAL","ABYSS","SWARM","NULL"};
 // 機体の絵を 1 体だけ描く（待機の 1 コマ目）。戦闘中は読み込み済みのリグだけを使う。
@@ -423,7 +458,7 @@ String statsJson(){
  const int launcherEnv=0;
 #endif
  appendf(o,"{\"fw\":\"%s\",\"launcher\":%d,\"screen\":\"%s\",\"stage\":%u,\"battle\":%d,\"present\":\"%s\",\"cap_ms\":%lu,",kFirmwareVersion,launcherEnv,screenName(),unsigned(screen==Screen::Battle?battle.stage.id:selectedStage),screen==Screen::Battle?1:0,device::Presenter::name(presenter.mode()),(unsigned long)frameCapMs);
- appendf(o,"\"since_ms\":%lu,\"frames\":%lu,\"fps\":%.2f,",(unsigned long)(millis()-p.sinceMs),(unsigned long)p.interval.n,double(p.fps()));
+ appendf(o,"\"since_ms\":%lu,\"frames\":%lu,\"fps\":%.2f,\"load_ms\":%lu,\"load_paint_ms\":%lu,\"load_frames\":%lu,",(unsigned long)(millis()-p.sinceMs),(unsigned long)p.interval.n,double(p.fps()),(unsigned long)loadMs,(unsigned long)loadPaintMs,(unsigned long)loadFrames);
  appendf(o,"\"interval_ms\":{\"avg\":%.2f,\"max\":%.2f,\"p95\":%.2f,\"p99\":%.2f},",p.interval.avg()*k,p.interval.max*k,p.interval.pct(.95f)*k,p.interval.pct(.99f)*k);
  appendf(o,"\"work_ms\":{\"avg\":%.2f,\"max\":%.2f,\"p95\":%.2f,\"p99\":%.2f},\"sections_ms\":{",p.work.avg()*k,p.work.max*k,p.work.pct(.95f)*k,p.work.pct(.99f)*k);
  double fr=p.interval.n?double(p.interval.n):1.0;for(int i=0;i<device::PsCount;i++)appendf(o,"%s\"%s\":{\"avg\":%.3f,\"max\":%.2f,\"calls\":%lu}",i?",":"",device::kPerfSectionName[i],p.secSum[i]/fr*k,p.secMax[i]*k,(unsigned long)p.secCalls[i]);
@@ -725,7 +760,20 @@ void swEquipDraw(){RU::EquipView v;static const char*names[]={"WEAPON","ARMOR","
 void swStoryDraw(){RU::StoryView v;const auto*l=storyPlayer.shownLine();if(!l)return;v.name=chaos::story::names[l->speaker];v.text=l->text;v.visible=storyPlayer.shownBytes();v.autoOn=storyPlayer.autoMode();v.log=storyPlayer.logVisible;
  v.artSerial=storyPlayer.artSerial;v.mouth=storyPlayer.mouthLevel();v.lamp=storyPlayer.lamp(v.lampX,v.lampY,v.lampR);v.art=(const uint16_t*)canvas.getBuffer();roundUi.story(v);}
 void swTravelDraw(){RU::TravelView v;static char head[32];static const char*names[]={"待機","移動基地で地上移動","小型艇で上昇","恒星間船へ乗船","軌道離脱","恒星間航行","跳躍","目的地へ接近","小型艇で離船","大気圏降下","現地基地に搭乗","到着"};
- const auto&j=voyage.journey();snprintf(head,sizeof head,"作戦 %02u へ",unsigned(j.target()));v.head=head;v.title=chaos::story::stageTitle(j.target());uint8_t ph=uint8_t(j.phase());v.phase=names[ph<12?ph:0];v.progress=int(j.pose().overall);roundUi.travel(v);}
+ const auto&j=voyage.shown();snprintf(head,sizeof head,"作戦 %02u へ",unsigned(j.target()));v.head=head;v.title=chaos::story::stageTitle(j.target());uint8_t ph=uint8_t(j.phase());v.phase=names[ph<12?ph:0];v.progress=int(j.pose().overall);
+ // 航行のあとの戦闘の読み込み（CoreS3 と同じ: 要塞は読み込みの進み具合で進む）。止める・飛ばすは効かないのでボタンの代わりに進み具合
+ static char note[32];if(voyage.loading()){v.loading=true;v.phase="作戦地点へ移動中";v.percent=voyage.loadPermille()/10;note[0]=0;if(device::httpMode()){const auto&lp=device::loadProgress();snprintf(note,sizeof note,"%u FILES  %u.%u MB",unsigned(lp.files),unsigned(lp.bytes>>20),unsigned(((lp.bytes&0xfffff)*10)>>20));}v.note=note;}
+ roundUi.travel(v);}
+// ---- 戦闘の前の読み込みの見せ方（StopWatch）。進み具合の計算と間引きは共通（startBattle・paintLoad・runtime/LoadProgress.h）----
+// 航行から着いたとき: 航行の画面（中央の絵 = canvas の行 22〜182 を 1.25 倍・上下の文字は RoundUi::travel）のまま、要塞を進める。
+// 輪の内側の文字を先に描いてから絵を送る（内側を消す 1 回目が絵を消さないように）。
+void swLoadLanding(){swTravelDraw();voyage.draw(canvas,renderer,save);presenter.push();presenter.settle();}
+void swLoadPlate(uint16_t permille){const auto&lp=device::loadProgress();device::RoundUi::LoadView v;v.phase="OPERATION";v.files=unsigned(lp.files);v.bytes=lp.bytes;v.permille=permille;v.http=device::httpMode();roundUi.loading(v);}
+void swLoadStart(bool landing){
+ presenter.settle();
+ if(landing){ringSync();swLoadLanding();}   // 航行の画面のまま（ringSync は同じ画面なら何もしない。念のため航行の画面へそろえる）
+ else{swLoadPlate(0);swReset=true;}          // 全面を使う（終わったら輪を作り直す）
+}
 void swCardDraw(){RU::CardView v;static char head[32],big[40],name[72],l1[96],l2[96];const auto*chapter=chaos::story::chapterOf(chapterCard.stage);if(!chapter)return;char cn[24];device::chapterName(cn,sizeof cn,chapter->number);l1[0]=l2[0]=0;v.ending=chapterCard.ending;
  if(v.ending){snprintf(head,sizeof head,"CHAPTER COMPLETE");snprintf(big,sizeof big,"%s　完",cn);snprintf(name,sizeof name,"「%s」",chapter->name);
   const auto*next=chaos::story::chapterOf(chapter->last+1);char nn[24];device::chapterName(nn,sizeof nn,chapter->number+1);
@@ -806,7 +854,7 @@ void runtimeSetup(){
 #endif
   // 既定: 差分＋二重バッファ DMA（実測で最速。present full で従来の全画面に戻せる）
 #ifdef CHAOS_STOPWATCH
- if(device::readLauncherEnv().net){device::RoundUi::LoadView v;v.phase="CONNECTING ASSETS";v.http=true;roundUi.loading(v);swReset=true;}
+ if(device::readLauncherEnv().net){device::RoundUi::LoadView v;v.phase="CONNECTING ASSETS";roundUi.loading(v);swReset=true;}
 #else
  if(device::readLauncherEnv().net){canvas.fillScreen(ui::kBg);canvas.setTextDatum(middle_center);canvas.setTextColor(ui::kSand);canvas.drawString("CONNECTING ASSETS...",160,120);presenter.pushNow();}
 #endif
@@ -846,7 +894,7 @@ void runtimeLoop(){
  if(chapterCard.active&&chapterCard.update(dt))chapterDone();
  if(screen==Screen::Title)titleScreen.update(dt);
  // 航行（Travel.h の Pose が正）。恒星間の巡航に入ったら、その作戦の船内の会話（transit）を 1 度だけ挟む。会話の間は航行を止める
- if(screen==Screen::Travel&&!storyPlayer.active()){if(storyPlayer.completedTrigger==uint8_t(story::Trigger::Transit))audio.stop();storyPlayer.completedTrigger=255;voyage.update(dt);if(!transitChecked&&voyage.journey().phase()==nav::Phase::Cruise){transitChecked=true;presenter.settle();if(storyPlayer.playTransit(voyage.journey().target()))prepareStoryAudio(-1,voyage.journey().target(),false);}else if(voyage.arrived())arrive();}
+ if(screen==Screen::Travel&&!storyPlayer.active()){if(storyPlayer.completedTrigger==uint8_t(story::Trigger::Transit))audio.stop();storyPlayer.completedTrigger=255;voyage.update(dt);if(!transitChecked&&voyage.journey().phase()==nav::Phase::Cruise){transitChecked=true;presenter.settle();if(storyPlayer.playTransit(voyage.journey().target()))prepareStoryAudio(-1,voyage.journey().target(),false);}else if(voyage.landingReady())arrive();}
  bool narrativeFrame=storyPlayer.active();if(narrativeFrame){storyPlayer.voicePlaying(voiceCtl.busy());storyPlayer.update(dt);}
  else if(screen==Screen::Battle&&storyPlayer.enabled&&storyPlayer.completedTrigger!=255){uint8_t done=storyPlayer.completedTrigger;storyPlayer.completedTrigger=255;if(done==8)storyPlayer.play(0);else if(done==0)storyPlayer.play(1);else if(done==4)storyPlayer.play(6);if(!storyPlayer.active())storyPlayer.nextQueued();narrativeFrame=storyPlayer.active();}
  // 章の終わり: 公開中の章の最後の作戦に勝ち、勝利・帰投の会話が済んだら（ブラウザの result と同じ順）

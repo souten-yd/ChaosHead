@@ -16,6 +16,11 @@
 手順: `C sdinfo`、`python tools/device/sdsync.py P --src <.runtime/sd>`（差分のみ。`--verify` で全件照合）、`C sdinit`。
 合格: `mounted:1, manifest:1`、status が `SD ASSETS READY`。再実行で「送る 0」。ステージを開始して `stats` の `blocked_image_reads` が増えない。
 
+## 2b. 読み込みの間の航行の画面
+物語ありで出撃すると、航行は「着地の始まり」（最後の地上の走りの頭。同じ惑星の中の移動は旅の半分）まで時間で進み、そこから先は戦闘の読み込みの進み具合で要塞が進む（右下に `LOADING nn%`・STOP と SKIP は出ない）。読み込みが終わると着いて戦闘に入る。SKIP は着地の始まりまで飛ぶ。訓練・`battle N`・物語なしは従来の LOADING の板（下の細い帯が進み具合）。
+確かめ方: 戦闘に入ってから `stats` の `load_ms`（読み込み全体）・`load_paint_ms`（そのうち描き直しに使った時間）・`load_frames`（描き直した枚数）を見る（診断の画面の `load / paint` も同じ）。`load_ms − load_paint_ms` が描き直しの無い読み込みの時間。
+合格: `load_paint_ms` が `load_ms − load_paint_ms` の 1 割以内（越えるのは 1 枚ぶんまで）。要塞が戻らない・戦闘の 1 コマ目に航行の絵が残らない・`story` の `nav_art_failures` が増えない・戦闘中の FPS と `battle_image_sd_reads`（0）が従来どおり。PC での見た目と置き場の試験は `python3 tools/shoot_voyage_loading.py`（`evidence/voyage-loading/`）。
+
 ## 3. タッチと IMU
 手順: 実機を指で操作。`C "tap 160 55"`（BATTLE）等でも同じ。`C imu` を静止・傾けて 2 回。設定（ハンガーの SETUP・タイトルの「設定」・電源キー 1 回）の「傾き操作・傾きの感度・傾きを合わせる」、または診断の画面（設定 ›「診断の画面」）の TILT CAL / SENS / ON-OFF。戦闘中に左右へドラッグしてカメラが動く。
 合格: タップで画面遷移、`imu` の accel が傾きで変わる、CAL 後の静止で `camera_delta`=0、SENS が 5 段で効き、OFF で傾きが効かない。再起動後も設定が残る（`C "tilt status"`・`C settings`）。

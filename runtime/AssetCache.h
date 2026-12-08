@@ -14,6 +14,9 @@ public:
  ~AssetCache(){clear();}AssetCache(const AssetCache&)=delete;AssetCache&operator=(const AssetCache&)=delete;
  void records(const AssetRecord*p,size_t n){records_=p;recordCount_=n;}
  void clear(){locked_=false;for(size_t i=0;i<count_;i++)release_(items[i].data);count_=used_=0;error=AssetError::None;}
+ // 指定の種類・番号の範囲だけ残して、ほかを解放する（残した物の中身の場所は動かない）。clear と同じく鍵も外す。
+ // CoreS3 の着地の読み込みが使う: 画面に出ている自軍の要塞の絵を、戦闘の読み込みの間も描けるように残す（戦闘でもそのまま使う絵）。
+ void retain(AssetKind kind,uint16_t first,uint16_t last){locked_=false;size_t kept=0;for(size_t i=0;i<count_;i++){const CachedAsset item=items[i];if(item.kind==(uint16_t)kind&&item.id>=first&&item.id<=last)items[kept++]=item;else{release_(item.data);used_-=item.bytes;}}count_=kept;error=AssetError::None;}
  void lock(bool value){locked_=value;}size_t used()const{return used_;}size_t budget()const{return budget_;}size_t count()const{return count_;}
  const AssetRecord*record(AssetKind kind,uint16_t id)const{for(size_t i=0;i<recordCount_;i++)if(records_[i].kind==(uint16_t)kind&&records_[i].id==id)return records_+i;return nullptr;}
  const CachedAsset*get(AssetKind kind,uint16_t id)const{for(size_t i=0;i<count_;i++)if(items[i].kind==(uint16_t)kind&&items[i].id==id)return items+i;return nullptr;}
