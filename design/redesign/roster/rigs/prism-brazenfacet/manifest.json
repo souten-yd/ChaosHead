@@ -1,0 +1,60 @@
+{
+  "unit": "prism-brazenfacet",
+  "source": "../../sprites/prism-brazenfacet.png",
+  "sourceSha256": "423f7ab1021cb7629172daabd94ba276b17b7a5b99af59028c970bde65b0a7c9",
+  "drawOrder": [
+    "upper",
+    "lower",
+    "chassis"
+  ],
+  "parts": {
+    "upper": {
+      "path": "upper.png",
+      "origin": [
+        80,
+        3
+      ],
+      "pivot": [
+        16,
+        22
+      ],
+      "size": [
+        162,
+        37
+      ],
+      "sha256": "3637f243df3d357cdd0bbe7cac976bfa9dc1562723404898b043ae0910a20c35"
+    },
+    "lower": {
+      "path": "lower.png",
+      "origin": [
+        84,
+        118
+      ],
+      "pivot": [
+        16,
+        12
+      ],
+      "size": [
+        158,
+        37
+      ],
+      "sha256": "fd1593a49a7f4dd57818ff0447a8913367026be5978aa1258ecdf41508f921fd"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        13,
+        21
+      ],
+      "pivot": [
+        115,
+        133
+      ],
+      "size": [
+        134,
+        120
+      ],
+      "sha256": "6cc9eddf0cf9ca5c3ec631fba2d692d70f95b89901072d59b933a75c2e4491fa"
+    }
+  }
+}

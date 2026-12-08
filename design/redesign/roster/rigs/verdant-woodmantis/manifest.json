@@ -1,0 +1,94 @@
+{
+  "unit": "verdant-woodmantis",
+  "source": "../../sprites/verdant-woodmantis.png",
+  "sourceSha256": "945c3dfa71de7f58e7a8adbe98d69b63cd524947aa425327d01d9c3b5c0d0e11",
+  "drawOrder": [
+    "leaf",
+    "forearm",
+    "sickle",
+    "root_foot",
+    "chassis"
+  ],
+  "parts": {
+    "leaf": {
+      "path": "leaf.png",
+      "origin": [
+        14,
+        61
+      ],
+      "pivot": [
+        47,
+        28
+      ],
+      "size": [
+        68,
+        57
+      ],
+      "sha256": "fdd6e3489a22379492cebf03172c3e4b3b28ed9c4c1846ba3701f7f5fa280c1f"
+    },
+    "forearm": {
+      "path": "forearm.png",
+      "origin": [
+        139,
+        43
+      ],
+      "pivot": [
+        6,
+        28
+      ],
+      "size": [
+        63,
+        41
+      ],
+      "sha256": "8e0176524236f833d959c0e652d4ddd3141dfe2dd2d3b339fce9be0bdbe1f6ef"
+    },
+    "sickle": {
+      "path": "sickle.png",
+      "origin": [
+        190,
+        36
+      ],
+      "pivot": [
+        1,
+        20
+      ],
+      "size": [
+        51,
+        98
+      ],
+      "sha256": "22c8f2b6df89146664d7afaf4e234407ded89154d3a57a08ae5095455c420fdf"
+    },
+    "root_foot": {
+      "path": "root_foot.png",
+      "origin": [
+        99,
+        87
+      ],
+      "pivot": [
+        14,
+        10
+      ],
+      "size": [
+        49,
+        68
+      ],
+      "sha256": "05ced0f778f8a28a0ed255bd4c93ca0cccc4ab74e7e8439789e690bde51153bc"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        25,
+        3
+      ],
+      "pivot": [
+        103,
+        151
+      ],
+      "size": [
+        198,
+        152
+      ],
+      "sha256": "c24799cdc2d94c797fb7a82a71b759ec84e4016853e94f4de193ae0688fa6486"
+    }
+  }
+}

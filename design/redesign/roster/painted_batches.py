@@ -68,7 +68,7 @@ def catalog_additions(roster, units, factions):
     keys = set(base)
     additions = []
     for row in load_batches(roster):
-        binding = row['binding']
+        binding = row.get('binding', {})
         if 'unitId' not in binding:
             continue
         design = row['design']
@@ -97,6 +97,8 @@ def browser_source(roster, catalog):
     mappings = []
     for row in load_batches(roster):
         key = row['design']['id']
+        if 'binding' not in row:
+            continue
         binding = row['binding']
         combat_key = key if 'unitId' in binding else binding['key']
         unit = by_id.get(combat_key)

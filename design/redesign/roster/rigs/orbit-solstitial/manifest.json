@@ -1,0 +1,77 @@
+{
+  "unit": "orbit-solstitial",
+  "source": "../../sprites/orbit-solstitial.png",
+  "sourceSha256": "0c415dd21cf880f8c477850f2afdfcc0197d05e0df53e922a4edd19c85f865e0",
+  "drawOrder": [
+    "sail",
+    "boom",
+    "nozzle",
+    "chassis"
+  ],
+  "parts": {
+    "sail": {
+      "path": "sail.png",
+      "origin": [
+        68,
+        36
+      ],
+      "pivot": [
+        62,
+        54
+      ],
+      "size": [
+        124,
+        64
+      ],
+      "sha256": "567bb65358ed0eb98a545fe0352036dcc4e764be60625b2b4d8910e19be9f5a5"
+    },
+    "boom": {
+      "path": "boom.png",
+      "origin": [
+        39,
+        101
+      ],
+      "pivot": [
+        58,
+        12
+      ],
+      "size": [
+        76,
+        22
+      ],
+      "sha256": "465908c9b8fc3b64c1f3d25ed18c536c0a373f2e41d6c43af310427197c2bcf0"
+    },
+    "nozzle": {
+      "path": "nozzle.png",
+      "origin": [
+        8,
+        90
+      ],
+      "pivot": [
+        33,
+        20
+      ],
+      "size": [
+        33,
+        43
+      ],
+      "sha256": "b42f0d875fd44b0c38e8e8135257b5b2268becadbd2fbe7855f79bf7782379dc"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        13,
+        36
+      ],
+      "pivot": [
+        115,
+        118
+      ],
+      "size": [
+        235,
+        119
+      ],
+      "sha256": "285f7238ac55c4217a3f4a8fec12183b153c59ddc4e674efa323fb20f88f7910"
+    }
+  }
+}

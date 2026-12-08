@@ -1,0 +1,94 @@
+{
+  "unit": "hybrid-hushvertebra",
+  "source": "../../sprites/hybrid-hushvertebra.png",
+  "sourceSha256": "394c0482c6e8b6106ffafd88b1a5c758ddda5cb4354aba5d0010d489cadbec81",
+  "drawOrder": [
+    "mantle",
+    "arm_root",
+    "arm_tip",
+    "leg",
+    "chassis"
+  ],
+  "parts": {
+    "mantle": {
+      "path": "mantle.png",
+      "origin": [
+        19,
+        67
+      ],
+      "pivot": [
+        58,
+        20
+      ],
+      "size": [
+        104,
+        38
+      ],
+      "sha256": "359cf0736d4cfbd70a8e412a8a80ce800c7a8dff3b1c48afaa24db4f1125ea56"
+    },
+    "arm_root": {
+      "path": "arm_root.png",
+      "origin": [
+        148,
+        100
+      ],
+      "pivot": [
+        18,
+        11
+      ],
+      "size": [
+        42,
+        42
+      ],
+      "sha256": "232b35cab7258ee5b2d37a52049c6a73e389564fff5b885d7fa1ec4f30e924eb"
+    },
+    "arm_tip": {
+      "path": "arm_tip.png",
+      "origin": [
+        178,
+        124
+      ],
+      "pivot": [
+        4,
+        10
+      ],
+      "size": [
+        70,
+        31
+      ],
+      "sha256": "96516319c4e21cce3aa68003de71f65883f00d329c07b39f30ae824796494ceb"
+    },
+    "leg": {
+      "path": "leg.png",
+      "origin": [
+        79,
+        107
+      ],
+      "pivot": [
+        17,
+        10
+      ],
+      "size": [
+        36,
+        37
+      ],
+      "sha256": "08d496d76caedf6507b60b10c1746896ab4d492c4cdbe80ed71b398c74bb0d53"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        8,
+        70
+      ],
+      "pivot": [
+        120,
+        84
+      ],
+      "size": [
+        223,
+        85
+      ],
+      "sha256": "f158f4ecccc54bb23d2907cdeb81c05d192c571989a1508ea96fa28b47adf335"
+    }
+  }
+}

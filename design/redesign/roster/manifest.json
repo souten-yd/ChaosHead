@@ -6,7 +6,7 @@
     "wildlife": 14,
     "fortress": 12,
     "hybrid": 22,
-    "midboss": 21,
+    "midboss": 25,
     "boss": 12
   },
   "records": [
@@ -2102,6 +2102,90 @@
       "height": 160,
       "sha256": "df5a3cb8c82cee02b314e3cacceba2e208a8cc040450d630cc2e30e9310dcfc3",
       "source": "source/wildlife-siltglaive.png",
+      "sourceRect": [
+        0,
+        0,
+        1774,
+        887
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "prism-brazenfacet",
+      "name": "ブレイズン・ファセット",
+      "category": "midboss",
+      "faction": "ally-prism",
+      "role": "光学設備の防護",
+      "silhouette": "白磁のくさびと紫の晶核、金縁の二枚刃",
+      "motionPlan": "上下の結晶刃を段階的に寄せ、最後に交差させる",
+      "path": "sprites/prism-brazenfacet.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "423f7ab1021cb7629172daabd94ba276b17b7a5b99af59028c970bde65b0a7c9",
+      "source": "source/prism-brazenfacet.png",
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "hybrid-hushvertebra",
+      "name": "ハッシュ・ヴァーテブラ",
+      "category": "midboss",
+      "faction": "hybrid",
+      "role": "廃培養区の狭路を警固",
+      "silhouette": "青白い節脚、苔緑の後部器官、前方の細い触腕",
+      "motionPlan": "背の装甲を傾け、根元から鉤先まで触腕をしならせる",
+      "path": "sprites/hybrid-hushvertebra.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "394c0482c6e8b6106ffafd88b1a5c758ddda5cb4354aba5d0010d489cadbec81",
+      "source": "source/hybrid-hushvertebra.png",
+      "sourceRect": [
+        0,
+        0,
+        1774,
+        887
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "verdant-woodmantis",
+      "name": "ウッド・マンティス",
+      "category": "midboss",
+      "faction": "ally-verdant",
+      "role": "苗床と群生地の警護",
+      "silhouette": "樹皮色の三脚、紫の葉、黄色の花粉嚢",
+      "motionPlan": "根脚を踏み替え、二節の刈り爪で弧を描く",
+      "path": "sprites/verdant-woodmantis.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "945c3dfa71de7f58e7a8adbe98d69b63cd524947aa425327d01d9c3b5c0d0e11",
+      "source": "source/verdant-woodmantis.png",
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "orbit-solstitial",
+      "name": "ソルスティシャル",
+      "category": "midboss",
+      "faction": "ally-orbit",
+      "role": "軌道戦の長距離曳航",
+      "silhouette": "象牙色の三角船体と橙の帆、紫の双噴口",
+      "motionPlan": "帆を伏せ、二節の推進架を逆に振って加速する",
+      "path": "sprites/orbit-solstitial.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "0c415dd21cf880f8c477850f2afdfcc0197d05e0df53e922a4edd19c85f865e0",
+      "source": "source/orbit-solstitial.png",
       "sourceRect": [
         0,
         0,
