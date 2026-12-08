@@ -645,6 +645,22 @@
       "crc32": 839397878
     },
     {
+      "id": 2321,
+      "stage": 61,
+      "regular": true,
+      "alternates": [
+        6
+      ],
+      "path": "illustrated-enemy-abyss-17-stage-61.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 43,
+      "bytes": 346752,
+      "sha256": "56548543c1bcd54c5b74ccb1b7a9a9b9c7a50216c5e3f096800a12d1baec5df5",
+      "crc32": 1840719140
+    },
+    {
       "id": 2322,
       "alternates": [
         4,
@@ -658,6 +674,38 @@
       "bytes": 411264,
       "sha256": "85b9798d6d8ae215cf5cee288af9e07460d52441580aba0a359ab1c44088b219",
       "crc32": 2517921351
+    },
+    {
+      "id": 2323,
+      "stage": 61,
+      "regular": true,
+      "alternates": [
+        6
+      ],
+      "path": "illustrated-enemy-abyss-19-stage-61.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 43,
+      "bytes": 346752,
+      "sha256": "f1f9a0e7dba9b870e7e9f0d50210e29e860842c3d7785a20ee7e77733476a9c2",
+      "crc32": 1229669104
+    },
+    {
+      "id": 2331,
+      "stage": 61,
+      "regular": true,
+      "alternates": [
+        6
+      ],
+      "path": "illustrated-enemy-abyss-27-stage-61.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 43,
+      "bytes": 346752,
+      "sha256": "0c597c125b364ad028c6d20f2ded845970a40923e08e18ddd44e757e94d26538",
+      "crc32": 3106978184
     },
     {
       "id": 2562,

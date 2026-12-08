@@ -1,0 +1,77 @@
+{
+  "unit": "abyss-ambernettle",
+  "source": "../../sprites/abyss-ambernettle.png",
+  "sourceSha256": "fc23bb95d8e9b4c376a88cee675410a6b1fbe67fdf1b3497a539abf0ebe78c46",
+  "drawOrder": [
+    "bell",
+    "rear_filaments",
+    "front_filaments",
+    "chassis"
+  ],
+  "parts": {
+    "bell": {
+      "path": "bell.png",
+      "origin": [
+        89,
+        3
+      ],
+      "pivot": [
+        57,
+        41
+      ],
+      "size": [
+        122,
+        78
+      ],
+      "sha256": "90cf42abf3ecb70a30a7a3f41d03ae1bb00da48e5a8d13fb16c9324533d05cbc"
+    },
+    "rear_filaments": {
+      "path": "rear_filaments.png",
+      "origin": [
+        44,
+        72
+      ],
+      "pivot": [
+        78,
+        4
+      ],
+      "size": [
+        98,
+        82
+      ],
+      "sha256": "d1c6cbf205a70bffb844316bdefee6cc79661e3c8ce465fcd539ec2ddb8bc675"
+    },
+    "front_filaments": {
+      "path": "front_filaments.png",
+      "origin": [
+        69,
+        80
+      ],
+      "pivot": [
+        93,
+        -6
+      ],
+      "size": [
+        122,
+        75
+      ],
+      "sha256": "b5134c26e8f2c0126b59a55a30fe40ebf0b5fc3705bf2e71cf048c674ee567ca"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        90,
+        67
+      ],
+      "pivot": [
+        38,
+        87
+      ],
+      "size": [
+        9,
+        5
+      ],
+      "sha256": "0d2ee358821eb298dd34902ea066acf53c74b09c7a5b7fc266f78b34ec8b3e32"
+    }
+  }
+}

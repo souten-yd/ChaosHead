@@ -1,5 +1,8 @@
 // Catalog IDs stay stable across saves and both versions of the battle engine.
 const illustratedRigs = new Map([
+  ['enemy-abyss-17@61', {ready:coilWispReady, draw:drawCoilWisp, size:.24, altitude:6, stock:2, alternate:{6:'finisher'}, placement:'abyss-coilwisp', regular:true}],
+  ['enemy-abyss-19@61', {ready:amberNettleReady, draw:drawAmberNettle, size:.24, altitude:6, stock:4, alternate:{6:'finisher'}, placement:'abyss-ambernettle', regular:true}],
+  ['enemy-abyss-27@61', {ready:tailShuntReady, draw:drawTailShunt, size:.24, altitude:6, stock:2, alternate:{6:'finisher'}, placement:'abyss-tailshunt', regular:true}],
   ['wildlife-24@58', {ready:seamSerpentReady, draw:drawSeamSerpent, size:.24, altitude:5, stock:3, alternate:{6:'finisher'}, placement:'hybrid-seamserpent', regular:true}],
   ['wildlife-38@58', {ready:spanStalkerReady, draw:drawSpanStalker, size:.24, altitude:5, stock:4, alternate:{6:'finisher'}, placement:'hybrid-spanstalker', regular:true}],
   ['wildlife-33@58', {ready:spineCourierReady, draw:drawSpineCourier, size:.26, altitude:4, stock:4, alternate:{6:'finisher'}, placement:'hybrid-spinecourier', regular:true}],

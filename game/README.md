@@ -224,3 +224,8 @@ Stage 58 uses articulated Seam Serpent (`wildlife-24`), Span Stalker
 (`wildlife-38`) and the existing Spine Courier design (`wildlife-33`).
 Seam Serpent leads with an offset wave along its body, while Span
 Stalker braces its legs before striking with its neck.
+
+Stage 61 uses three articulated Abyss variants. Coil Wisp
+(`enemy-abyss-17`) sweeps its tendrils, Amber Nettle (`enemy-abyss-19`)
+contracts the bell as its filaments trail, and Tail Shunt
+(`enemy-abyss-27`) twists its trunk to swing the fan tail.

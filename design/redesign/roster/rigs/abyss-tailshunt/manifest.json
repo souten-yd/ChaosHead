@@ -1,0 +1,77 @@
+{
+  "unit": "abyss-tailshunt",
+  "source": "../../sprites/abyss-tailshunt.png",
+  "sourceSha256": "cde277b4b2066900570183f006a0bd57e3c1d2b12c984f98830dd537d7a7820f",
+  "drawOrder": [
+    "tail_fan",
+    "trunk",
+    "head",
+    "chassis"
+  ],
+  "parts": {
+    "tail_fan": {
+      "path": "tail_fan.png",
+      "origin": [
+        112,
+        76
+      ],
+      "pivot": [
+        7,
+        32
+      ],
+      "size": [
+        102,
+        79
+      ],
+      "sha256": "4c04ee2f7535ce2cf3c632d673b26f4a03657a05b0eeebb4e53dfa19873feba6"
+    },
+    "trunk": {
+      "path": "trunk.png",
+      "origin": [
+        41,
+        27
+      ],
+      "pivot": [
+        79,
+        21
+      ],
+      "size": [
+        110,
+        105
+      ],
+      "sha256": "ae3810467241129184bf6949438dc5b3efce729393aa6135a0b7723103a1a109"
+    },
+    "head": {
+      "path": "head.png",
+      "origin": [
+        135,
+        3
+      ],
+      "pivot": [
+        17,
+        31
+      ],
+      "size": [
+        79,
+        47
+      ],
+      "sha256": "e633a08ff42fa8bc35fbda47669393eb0be696810b02240ce54f539afa0b9445"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        84,
+        13
+      ],
+      "pivot": [
+        44,
+        141
+      ],
+      "size": [
+        126,
+        142
+      ],
+      "sha256": "ffa735243e24efa6af34c18e73f255560503db2b205e94d1347800b44c221f78"
+    }
+  }
+}

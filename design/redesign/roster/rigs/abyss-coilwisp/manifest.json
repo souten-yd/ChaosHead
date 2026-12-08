@@ -1,0 +1,77 @@
+{
+  "unit": "abyss-coilwisp",
+  "source": "../../sprites/abyss-coilwisp.png",
+  "sourceSha256": "8c326be541c745589193d86936c1eae919fa97089d8bf7d05d67180cbfc8b81f",
+  "drawOrder": [
+    "shell",
+    "tendrils",
+    "fins",
+    "chassis"
+  ],
+  "parts": {
+    "shell": {
+      "path": "shell.png",
+      "origin": [
+        31,
+        3
+      ],
+      "pivot": [
+        57,
+        84
+      ],
+      "size": [
+        111,
+        104
+      ],
+      "sha256": "d534c1fa6939168b486fb8fc1ab237b8c93a9deeba7485b7178ca786672c7a9e"
+    },
+    "tendrils": {
+      "path": "tendrils.png",
+      "origin": [
+        113,
+        78
+      ],
+      "pivot": [
+        10,
+        27
+      ],
+      "size": [
+        111,
+        77
+      ],
+      "sha256": "30d455b06e0dafee17743793900f0e0f00eae02ce28208a3516a69dea991ab21"
+    },
+    "fins": {
+      "path": "fins.png",
+      "origin": [
+        36,
+        102
+      ],
+      "pivot": [
+        55,
+        11
+      ],
+      "size": [
+        78,
+        49
+      ],
+      "sha256": "93d02c257b484ff52b36d50cf9689282c0387cef85079419aa62ad990768933f"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        34,
+        112
+      ],
+      "pivot": [
+        94,
+        42
+      ],
+      "size": [
+        3,
+        5
+      ],
+      "sha256": "4af4881a8785a965db19d446fcda7f01b5f64a3937d9cf147799ea0ee5233661"
+    }
+  }
+}
