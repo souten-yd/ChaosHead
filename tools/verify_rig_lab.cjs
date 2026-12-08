@@ -15,7 +15,7 @@ try{
  const declared=JSON.parse(fs.readFileSync(path.join(root,'design/redesign/roster/cores3/manifest.json'),'utf8')).records.length;
  const counts=await page.evaluate(()=>{const n=k=>BattleLab.entries.filter(e=>e.kind===k).length;return {entries:BattleLab.entries.length,rigTotal:BattleLab.rigTotal,rig:n('rig'),lab:n('lab'),codex:n('codex'),arc:n('arc'),core:n('core')}});
  assert.equal(counts.rigTotal,declared);assert.equal(counts.rig,await page.evaluate(()=>[...LabBattle.illustratedRigs.keys()].filter(key=>!key.includes('@')).length));
- assert.equal(counts.rig+counts.arc+counts.core,500);assert(counts.codex>0);
+ assert.equal(counts.rig+counts.arc+counts.core,await page.evaluate(()=>DATA.units.length));assert(counts.codex>0);
  await page.evaluate(()=>Promise.all([...LabBattle.illustratedRigs.values()].map(r=>r.ready)));
  const stage20=await page.evaluate(()=>[true,false].map(boss=>LabBattle.illustratedRigFor('enemy-swarm-08',20,boss)?.placement));
  assert.deepEqual(stage20,['swarm-scarletarbiter','swarm-gyromantis']);

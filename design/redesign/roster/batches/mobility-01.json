@@ -9,7 +9,7 @@
       "silhouette": "黒と深緑の装甲、錆赤の鎌",
       "motionPlan": "後脚で踏み切り、旋回腕から鎌を下ろす"
     },
-    "binding": {"key": "enemy-33", "size": 0.23, "altitude": 5, "alternate": {"4": "special", "6": "finisher"}},
+    "binding": {"key": "enemy-33", "unitId": 128, "size": 0.23, "altitude": 5, "alternate": {"4": "special", "6": "finisher"}},
     "strideHz": 1.1,
     "cuts": [
       ["scythe", [88, 41], [[55, 24], [95, 18], [183, 33], [226, 60], [252, 103], [251, 135], [235, 108], [202, 70], [159, 58], [96, 62], [65, 51]]],
@@ -34,7 +34,7 @@
       "silhouette": "黄土の二軸車体と紺の荷台、長伸縮アーム",
       "motionPlan": "荷台を安定させ、回収アームを前へ振り出す"
     },
-    "binding": {"key": "ally-17", "size": 0.23, "altitude": 4, "alternate": {"4": "special", "6": "finisher"}},
+    "binding": {"key": "ally-17", "unitId": 128, "size": 0.23, "altitude": 4, "alternate": {"4": "special", "6": "finisher"}},
     "strideHz": 1.65,
     "cuts": [
       ["jack", [131, 89], [[112, 80], [148, 52], [169, 47], [216, 46], [227, 42], [248, 43], [252, 75], [229, 79], [220, 71], [161, 71], [143, 100], [119, 109], [113, 100]]],
@@ -59,7 +59,7 @@
       "silhouette": "襞のある赤紫の皮膜、漆黒の脚、曲がる背尾",
       "motionPlan": "分節尾で姿勢を保ち、前方の鉤肢をはさむ"
     },
-    "binding": {"key": "hybrid-17", "size": 0.23, "altitude": 4, "alternate": {"4": "special", "6": "finisher"}},
+    "binding": {"key": "hybrid-17", "unitId": 128, "size": 0.23, "altitude": 4, "alternate": {"4": "special", "6": "finisher"}},
     "strideHz": 0.9,
     "cuts": [
       ["tail", [33, 103], [[6, 48], [51, 16], [100, 15], [168, 31], [184, 48], [169, 54], [141, 44], [80, 53], [53, 68], [37, 91], [41, 110], [18, 114], [6, 94]]],
@@ -84,7 +84,7 @@
       "silhouette": "象牙と橙の直線船体、高い安定翼と赤い測定子",
       "motionPlan": "翼を傾けて制動し、機腹の測定子を振って照準を補正する"
     },
-    "binding": {"key": "ally-orbit-16", "size": 0.23, "altitude": 8, "alternate": {"4": "special", "6": "finisher"}},
+    "binding": {"key": "ally-orbit-16", "unitId": 128, "size": 0.23, "altitude": 8, "alternate": {"4": "special", "6": "finisher"}},
     "strideHz": 1.25,
     "cuts": [
       ["dorsal_fin", [133, 89], [[117, 92], [120, 77], [141, 26], [154, 26], [146, 79], [143, 92]]],
@@ -109,7 +109,7 @@
       "silhouette": "苔色の歩脚、淡橙の種殻、根の触腕",
       "motionPlan": "二脚の長さをずらして歩き、触腕を前へ伸ばす"
     },
-    "binding": {"key": "ally-verdant-17", "size": 0.23, "altitude": 5, "alternate": {"4": "special", "6": "finisher"}},
+    "binding": {"key": "ally-verdant-17", "unitId": 128, "size": 0.23, "altitude": 5, "alternate": {"4": "special", "6": "finisher"}},
     "strideHz": 1.42,
     "cuts": [
       ["seed_pod", [63, 58], [[32, 48], [58, 47], [76, 62], [77, 85], [66, 104], [37, 109], [26, 92], [28, 70]]],
@@ -135,7 +135,7 @@
       "silhouette": "鉄錆色の装甲節、白い下顎、長い鉤前脚",
       "motionPlan": "尾を振って軸足を替え、前脚を突いてから顎を閉じる"
     },
-    "binding": {"key": "wildlife-20", "size": 0.23, "altitude": 4, "alternate": {"4": "special", "6": "finisher"}},
+    "binding": {"key": "wildlife-20", "unitId": 128, "size": 0.23, "altitude": 4, "alternate": {"4": "special", "6": "finisher"}},
     "strideHz": 1.05,
     "cuts": [
       ["tail", [89, 102], [[5, 95], [49, 77], [78, 78], [100, 85], [107, 103], [85, 118], [46, 123], [4, 118]]],
@@ -160,7 +160,7 @@
       "silhouette": "黒い開口枠と白磁の三角測定器、紫の発光溝",
       "motionPlan": "上下の白磁板で測定角を変え、前側を重ねる"
     },
-    "binding": {"key": "enemy-null-17", "size": 0.23, "altitude": 7, "alternate": {"4": "special", "6": "finisher"}},
+    "binding": {"key": "enemy-null-17", "unitId": 128, "size": 0.23, "altitude": 7, "alternate": {"4": "special", "6": "finisher"}},
     "strideHz": 1.2,
     "cuts": [
       ["upper_probe", [152, 89], [[144, 82], [163, 70], [168, 53], [229, 64], [232, 79], [197, 87], [187, 100], [159, 103], [145, 96]]],
@@ -185,7 +185,7 @@
       "silhouette": "煤色の殻、赤土色の巻腹、黄橙の大鉤",
       "motionPlan": "巻腹で反動を受け、翅と大鉤をずらして振り下ろす"
     },
-    "binding": {"key": "enemy-swarm-17", "size": 0.23, "altitude": 6, "alternate": {"4": "special", "6": "finisher"}},
+    "binding": {"key": "enemy-swarm-17", "unitId": 128, "size": 0.23, "altitude": 6, "alternate": {"4": "special", "6": "finisher"}},
     "strideHz": 1.65,
     "cuts": [
       ["abdomen", [82, 105], [[7, 56], [55, 45], [74, 55], [57, 74], [54, 84], [75, 81], [92, 86], [99, 111], [71, 132], [19, 133], [6, 112]]],
@@ -210,7 +210,7 @@
       "silhouette": "銅色の肋、青い分節尾、上下の大きな骨質ひれ",
       "motionPlan": "上下のひれを交互に動かして滑空し、畳んで横から斬り込む"
     },
-    "binding": {"key": "enemy-abyss-22", "size": 0.23, "altitude": 8, "alternate": {"4": "special", "6": "finisher"}},
+    "binding": {"key": "enemy-abyss-22", "unitId": 128, "size": 0.23, "altitude": 8, "alternate": {"4": "special", "6": "finisher"}},
     "strideHz": 1.23,
     "cuts": [
       ["dorsal_fin", [178, 55], [[33, 6], [133, 5], [170, 21], [187, 39], [188, 56], [172, 65], [157, 47], [121, 31], [33, 25]]],
@@ -235,7 +235,7 @@
       "silhouette": "黄土と煤緑のブルドーザー脚、角のある掘削板",
       "motionPlan": "油圧脚を交互に沈め、前の掘削板をはね上げる"
     },
-    "binding": {"key": "enemy-iron-18", "size": 0.23, "altitude": 4, "alternate": {"4": "special", "6": "finisher"}},
+    "binding": {"key": "enemy-iron-18", "unitId": 128, "size": 0.23, "altitude": 4, "alternate": {"4": "special", "6": "finisher"}},
     "strideHz": 1.04,
     "cuts": [
       ["rear_leg", [49, 90], [[27, 85], [50, 78], [66, 86], [64, 107], [44, 128], [44, 155], [8, 158], [8, 131]]],

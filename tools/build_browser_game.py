@@ -7,8 +7,11 @@ root=Path(__file__).resolve().parents[1];out=root/'game';data=renderer_bundle.em
 catalog=json.loads((root/'runtime/catalog.json').read_text());data['stages']=catalog['stages'];data['factionKeys']=catalog['factions']
 # The cards show the same numbers the kernel uses (runtime/generated/Catalog.h comes from the same function).
 import unit_stats
-rank=unit_stats.rank_in_role(data['units'])
-for u in data['units']:u['stats']=unit_stats.stats(u,rank,catalog['factions'],u['locomotion'])
+base_units = {unit['key']: unit for unit in data['units'] if 'fallbackKey' not in unit}
+rank = unit_stats.rank_in_role(base_units.values())
+for unit in data['units']:
+    stats_source = base_units[unit.get('fallbackKey', unit['key'])]
+    unit['stats'] = unit_stats.stats(stats_source, rank, catalog['factions'], stats_source['locomotion'])
 # Codex's roster paintings placed on some stages (look only; story/roster_placement.json, tools/codex_roster.py).
 import codex_roster
 data['codexRoster']=codex_roster.build(root)

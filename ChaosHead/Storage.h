@@ -80,7 +80,8 @@ public:
  }
  uint32_t plan(const chaos::SaveData&s,const chaos::StageConfig&c){dry_=true;dryBytes_=0;seenN_=0;prepare(s,c);dry_=false;return dryBytes_;}
  void prepareUnit(uint16_t key,uint8_t attack,uint8_t level){if(!manifestReady)return;int n=chaos::unitIndex(key);if(n<0)return;
-  if(!want(chaos::AssetKind::Rig,key))want(chaos::AssetKind::Body,key);
+  const uint16_t art=chaos::fallbackArtKey(n);
+  if(!want(chaos::AssetKind::Rig,art))want(chaos::AssetKind::Body,art);
   uint16_t weapon=(chaos::kUnits[n].faction*7+attack)*4+level;want(chaos::AssetKind::Weapon,weapon);
  }
  void prepareFortress(uint8_t type,uint8_t level,uint8_t side){

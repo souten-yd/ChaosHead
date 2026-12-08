@@ -10,6 +10,7 @@ from PIL import Image
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import art_set
 import lab_bundle
+import renderer_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / 'assets/chaoshead-sprites'
@@ -135,8 +136,11 @@ for b in profiles['fortresses']:
 (OUT/'combat-profiles.json').write_text(json.dumps(profiles,ensure_ascii=False,indent=2)+'\n')
 # The battle's own drawing (Codex's rigs, the roster paintings, Arc Index) and where each unit fights: tools/lab_bundle.py.
 lab = lab_bundle.battle_data(ROOT)
+catalog = json.loads((ROOT / 'runtime/catalog.json').read_text())
+data['units'] = renderer_bundle.with_catalog_additions(units, catalog)
 compact = dict(ensure_ascii=False, separators=(',', ':'))
 html = (OUT/'template.html').read_text().replace('/*__LAB_THEME__*/', lab_bundle.theme(ROOT)).replace('/*__LAB_NAV__*/', lab_bundle.nav('index.html'))
+html = html.replace('<!--__UNIT_COUNT__-->', str(len(data['units'])))
 html = html.replace('/*__DATA__*/', 'const DATA = '+json.dumps(data,**compact)+';\nconst LAB = '+json.dumps(lab,**compact)+';')
 html = html.replace('/*__RENDERER__*/',(OUT/'joints.js').read_text()+'\n'+(OUT/'combat.js').read_text()+'\n'+(OUT/'fortress.js').read_text())
 battle = lab_bundle.battle_script(ROOT)
@@ -145,4 +149,4 @@ html = html.replace('/*__BATTLE__*/', battle).replace('/*__BATTLE_LAB__*/', (OUT
 assert len(units)==500 and len({u['key'] for u in units})==500
 assert all(u['primary'] in ATTACKS for u in units)
 assert all(0<=xy<48 for u in units for point in u['sockets'].values() for xy in point)
-print(f'Built offline preview: 500 rigs, 7 attacks, 4 upgrade levels; {(OUT/"index.html").stat().st_size:,} bytes')
+print(f'Built offline preview: {len(data["units"])} rigs, 7 attacks, 4 upgrade levels; {(OUT/"index.html").stat().st_size:,} bytes')

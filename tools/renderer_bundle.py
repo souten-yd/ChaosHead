@@ -12,7 +12,14 @@ def embedded_data(root=ROOT):
     for i,u in enumerate(data['units']):
         u['sheet']='data:image/png;base64,'+base64.b64encode((root/'preview'/u['sheet']).read_bytes()).decode();u['runtimeKey']=catalog['units'][i]['runtimeKey'];u['locomotion']=catalog['units'][i]['locomotion']
     for f in data['fortresses']:f['sheet']='data:image/png;base64,'+base64.b64encode((root/'preview'/f['sheet']).read_bytes()).decode()
+    data['units'] = with_catalog_additions(data['units'], catalog)
     return data
+
+def with_catalog_additions(units, catalog):
+    by_key = {unit['key']: unit for unit in units}
+    return units + [dict(added, sheet=by_key[added['fallbackKey']]['sheet'])
+                    for added in catalog.get('additions', [])]
+
 
 def renderer(root=ROOT):
     source=(root/'preview/combat.js').read_text();prefix=source[:source.index('\nfunction currentAttack')]

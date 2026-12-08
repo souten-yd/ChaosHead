@@ -85,5 +85,5 @@ def battle_data(root=ROOT):
     import codex_roster
     catalog = json.loads((root / 'runtime/catalog.json').read_text())
     placement = json.loads((root / 'story/roster_placement.json').read_text())
-    return dict(stages=catalog['stages'], runtimeKeys=[u['runtimeKey'] for u in catalog['units']],
+    return dict(stages=catalog['stages'], runtimeKeys=[u['runtimeKey'] for u in catalog['units']+catalog.get('additions', [])],
                 codexRoster=codex_roster.build(root), placementAuthor=placement.get('author'))

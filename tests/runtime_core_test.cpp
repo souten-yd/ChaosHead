@@ -12,8 +12,34 @@ struct MemorySource:AssetSource {std::vector<uint8_t> bytes;int reads=0;bool fai
 struct DiskSource:AssetSource {std::string root;bool read(const AssetRecord&r,void*p,size_t n)override{std::ifstream f(root+r.path,std::ios::binary|std::ios::ate);if(!f||size_t(f.tellg())!=n)return false;f.seekg(0);return bool(f.read((char*)p,n));}};
 void*neverAllocate(size_t){return nullptr;}
 int main(int argc,char**argv){
- assert(kCatalogCount==500);int allies=0,enemies=0;for(size_t i=0;i<500;i++){assert(unitIndex(kUnits[i].key)==int(i));if(kUnits[i].side)enemies++;else allies++;}assert(allies==200&&enemies==300);
+ assert(kBaseCatalogCount==500&&kCatalogCount>kBaseCatalogCount);int allies=0,enemies=0;for(size_t i=0;i<500;i++){assert(unitIndex(kUnits[i].key)==int(i));if(kUnits[i].side)enemies++;else allies++;}assert(allies==200&&enemies==300);
+ for(size_t i=kBaseCatalogCount;i<kCatalogCount;i++){
+  const auto&unit=kUnits[i];
+  assert(unit.id>=128&&unitIndex(unit.key)==int(i));
+  const int fallback=unitIndex(fallbackArtKey(i));
+  assert(fallback>=0&&size_t(fallback)<kBaseCatalogCount&&kUnits[fallback].faction==unit.faction);
+ }
+ const auto practice75=drillFormation(kStages[74]);
+ assert(validStage(practice75)&&practice75.bossKey==kStages[74].bossKey);
+ bool addedEnemy=false;
+ for(size_t i=0;i<practice75.enemyCount;i++){
+  const int n=unitIndex(practice75.enemyKeys[i]);
+  if(size_t(n)>=kBaseCatalogCount){
+   assert(fallbackArtKey(n)==kStages[74].enemyKeys[i]);
+   addedEnemy=true;
+  }
+ }
+ assert(addedEnemy);
+
  auto save=defaultSave();assert(validDeck(save));for(auto&s:kStages)assert(validStage(s));
+ {
+  auto expanded=save;
+  const int courier=unitIndex(0x0080);
+  assert(courier>=int(kBaseCatalogCount));
+  assert(setDeckSlot(expanded,0,kUnits[courier].key)&&validDeck(expanded));
+  Combat added;assert(added.start(expanded,kStages[0]));
+  assert(added.deploy(0)&&added.units[0].catalogIndex==courier);
+ }
  auto legacy=migrateLegacy(97,12345,(const int32_t[4]){24,13,7,19});assert(legacy.unlocked==97&&legacy.credits==12345&&legacy.legacyUpgrades[0]==24&&legacy.baseLevel==3);assert(validDeck(legacy));
  auto corrupt=save;corrupt.deck[1]=corrupt.deck[0];sealSave(corrupt);assert(!validDeck(corrupt));corrupt=save;corrupt.weapon[0]=9;sealSave(corrupt);assert(!validDeck(corrupt));corrupt=save;corrupt.credits++;assert(!validDeck(corrupt));
  Animation a;a.restart(AnimState::Death);a.tick(600);assert(!a.finished());a.tick(100);assert(a.finished()&&a.pose()==30);a.restart(AnimState::Move);a.tick(10000);assert(!a.finished()&&a.pose()>=4&&a.pose()<12);

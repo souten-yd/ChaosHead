@@ -36,7 +36,7 @@ def role_of(sprite_id, use, manifest):
 def check(root=ROOT):
     """Placement errors (empty list = fine). Used by build and by tests/test_codex_roster.py."""
     placement, manifest, catalog = load(root)
-    units = {u['key']: u for u in catalog['units']}
+    units = {u['key']: u for u in catalog['units'] + catalog.get('additions', [])}
     stages = {row[0]: row for row in catalog['stages']}
     errors = []
     for stage, row in placement['stages'].items():
@@ -76,7 +76,7 @@ def build(root=ROOT):
     if errors:
         raise SystemExit('story/roster_placement.json: ' + '; '.join(errors))
     placement, manifest, catalog = load(root)
-    index = {u['key']: i for i, u in enumerate(catalog['units'])}
+    index = {u['key']: i for i, u in enumerate(catalog['units'] + catalog.get('additions', []))}
     sizes = placement['sizes']
     uses = {}
     stages = {}

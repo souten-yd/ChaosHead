@@ -34,9 +34,25 @@ constexpr int kKillSalvage=3,kBossSalvage=40;
 // Enemy growth per stage number (on top of the stage line-up, fortress level armor and frame).
 constexpr float kStageDamageGrowth=.004f,kStageHpGrowth=.005f;
 constexpr uint16_t kAttackRecovery[]={500,500,350,400,1100,2500,3200};
-// Stages with authored boss drills use the selected operation. The general drill stays on stage five.
+// Reuse the operation's spawn order and stats when exercising newer enemy designs.
+inline StageConfig drillFormation(StageConfig stage){
+ for(size_t i=0;i<stage.enemyCount&&i<8;i++){
+  for(size_t n=kBaseCatalogCount;n<kCatalogCount;n++){
+   if(kUnits[n].side&&fallbackArtKey(n)==stage.enemyKeys[i]){
+    stage.enemyKeys[i]=kUnits[n].key;
+    break;
+   }
+  }
+ }
+ return stage;
+}
 inline uint16_t drillStage(uint16_t selected){
- return selected>=1&&selected<=kStageCount&&bossDrill(selected,kStages[selected-1].bossKey)?selected:5;
+ if(selected<1||selected>kStageCount)return 5;
+ const auto&stage=kStages[selected-1];
+ if(bossDrill(selected,stage.bossKey))return selected;
+ const auto drill=drillFormation(stage);
+ for(size_t i=0;i<stage.enemyCount;i++)if(drill.enemyKeys[i]!=stage.enemyKeys[i])return selected;
+ return 5;
 }
 class Combat {
  uint32_t rng_=1,spawnClock_=0,incomeClock_=0,autoClock_=0;Event events_[64]{};uint8_t eventHead_=0,eventTail_=0;

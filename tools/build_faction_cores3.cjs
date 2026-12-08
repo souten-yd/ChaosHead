@@ -8,7 +8,7 @@ const root=path.resolve(__dirname,'..');
 const width=72,height=56;
 const catalog=JSON.parse(fs.readFileSync(path.join(root,'runtime/catalog.json')));
 const attacks=['beam','machinegun','sword','ram','special','strongest','finisher'];
-const sources=catalog.units.map(unit=>({
+const sources=[...catalog.units,...(catalog.additions||[])].map(unit=>({
  key:unit.key,id:(catalog.factions.indexOf(unit.faction)<<8)|unit.id,attack:attacks.indexOf(unit.primary),
  side:unit.side==='enemy'?1:0,asset:'illustrated-'+unit.key+'.rgb'
 }));

@@ -140,13 +140,14 @@ public:
  void unit(const chaos::Fighter&u,int camera,uint8_t technology=0,int baseline=154){
   if(!u.used)return;int x=int(u.x)-camera-24,y=baseline-44;if(x<-96||x>350)return;const auto&def=chaos::kUnits[u.catalogIndex];uint8_t pose=u.animation.pose();bool dying=u.animation.state==chaos::AnimState::Death,airborne=def.locomotion==2||def.locomotion==3;
   if(u.animation.state==chaos::AnimState::Death&&u.animation.localFrame()>=6&&(u.animation.elapsed/60)%2)return;
-  const auto*asset=storage.images.get(chaos::AssetKind::Rig,def.key);const chaos::RigHeader*rh=asset?(const chaos::RigHeader*)asset->data:nullptr;
+  const auto artKey=chaos::fallbackArtKey(u.catalogIndex);
+  const auto*asset=storage.images.get(chaos::AssetKind::Rig,artKey);const chaos::RigHeader*rh=asset?(const chaos::RigHeader*)asset->data:nullptr;
   chaos::RigPort mount{int16_t(def.side?47-def.weaponX:def.weaponX),def.weaponY,0};
   // 接地: 地上機は足元の行を基準線へ下ろす（元画像の下端は 34〜44 行でばらつく）。飛行・浮上は浮かせたまま。影は 2 本の横線だけ。
   if(rh&&!airborne)y+=44-ground(u.catalogIndex,asset->data,rh);
   if(!dying||u.animation.localFrame()<5){int half=airborne?6:10;canvas.drawFastHLine(x+24-half,baseline+1,half*2,0x0841);canvas.drawFastHLine(x+27-half,baseline+2,half*2-6,0x0841);}
   if(rh){const auto*parts=(const chaos::RigPart*)(rh+1);for(size_t i=0;i<rh->partCount;i++){drawPart(asset->data,rh,i,pose,x,y);}mount=((const chaos::RigPort*)(parts+rh->partCount))[pose];}
-  else {const auto*body=storage.images.get(chaos::AssetKind::Body,def.key);if(body&&body->bytes==36864)keyed(x,y,48,48,(const uint16_t*)body->data+(u.animation.localFrame()%8)*48*48);else basic(x,y,def,u.animation.localFrame());}
+  else {const auto*body=storage.images.get(chaos::AssetKind::Body,artKey);if(body&&body->bytes==36864)keyed(x,y,48,48,(const uint16_t*)body->data+(u.animation.localFrame()%8)*48*48);else basic(x,y,def,u.animation.localFrame());}
   if(u.animation.state!=chaos::AnimState::Death){uint16_t light=def.organic?0xafea:def.side?0xf986:0x07ff;
    if(u.armor){if(def.organic){for(int i=0;i<u.armor;i++)canvas.fillTriangle(x+12+i*5,y+22,x+10+i*5,y+15-i,x+15+i*5,y+23,0xbdd1);}else{canvas.fillRect(x+18,y+21,7+u.armor,5,0x6b8e);canvas.drawFastHLine(x+18,y+21,7+u.armor,0xbdf7);canvas.drawPixel(x+19,y+23,light);}}
    if(u.frame&&!def.organic){int bx=x+(def.side?34:10);canvas.fillRect(bx,y+24,5,12,0x4208);if(u.animation.state==chaos::AnimState::Move)canvas.fillTriangle(bx,y+33,bx+5,y+33,bx+(def.side?9:-4),y+36+(u.animation.localFrame()%2),light);}

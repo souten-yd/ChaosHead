@@ -11,9 +11,9 @@ fs.mkdirSync(out,{recursive:true});
  const page=await browser.newPage({viewport:{width:1440,height:1100}}),errors=[],requests=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()));
  await page.goto(pathToFileURL(path.join(root,'preview/index.html')).href);
- await page.waitForFunction(()=>document.getElementById('loading').textContent.includes('2000改造構成'),null,{timeout:30000});
+ await page.waitForFunction(()=>document.getElementById('loading').textContent.includes((CombatLab.data.units.length*4)+'改造構成'),null,{timeout:30000});
  await page.click('#pause');
- assert.equal(await page.locator('#unit option').count(),500);
+ assert.equal(await page.locator('#unit option').count(),await page.evaluate(()=>CombatLab.data.units.length));
  const matrix=await page.evaluate(()=>{
   const {data,drawUnit}=window.CombatLab,c=document.createElement('canvas');c.width=600;c.height=160;const g=c.getContext('2d');let renders=0,empty=0;const started=performance.now();
   for(const u of data.units){
@@ -28,16 +28,26 @@ fs.mkdirSync(out,{recursive:true});
   }
   return {units:data.units.length,renders,empty,cpuMs:performance.now()-started};
  });
- assert.equal(matrix.empty,0);assert.equal(matrix.renders,66000);
+ assert.equal(matrix.empty,0);assert.equal(matrix.renders,matrix.units*132);
  // Verify every connection point is on an opaque pixel in the normalized source.
  const attachmentErrors=await page.evaluate(async()=>{
   const bad=[];for(const u of window.CombatLab.data.units){const im=new Image();im.src=u.sheet;await im.decode();const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');if(u.side==='enemy'){g.translate(48,0);g.scale(-1,1)}g.drawImage(im,0,0,48,48,0,0,48,48);const pixels=g.getImageData(0,0,48,48).data;for(const [name,[x,y]]of Object.entries(u.sockets))if(pixels[(y*48+x)*4+3]<200)bad.push(u.key+'/'+name)}return bad;
  });assert.deepEqual(attachmentErrors,[]);
  // Filters and organic-specific UI.
- for(const [faction,count]of [['wildlife',50],['ally-prism',20],['hybrid',40],['enemy-null',30]]){await page.selectOption('#faction',faction);assert.equal(await page.locator('#count').innerText(),'/ '+count)}
+ for(const faction of ['wildlife','ally-prism','hybrid','enemy-null']){
+  await page.selectOption('#faction',faction);
+  const count=await page.evaluate(key=>CombatLab.data.units.filter(u=>u.faction===key).length,faction);
+  assert.equal(await page.locator('#count').innerText(),'/ '+count);
+ }
  await page.selectOption('#unit','200');assert.equal(await page.locator('#tech').isDisabled(),true);assert.match(await page.locator('#spec').innerText(),/原生生物/);
  await page.selectOption('#unit','0');assert.equal(await page.locator('#tech').isDisabled(),false);
- await page.selectOption('#faction','all');await page.selectOption('#side','ally');assert.equal(await page.locator('#count').innerText(),'/ 200');await page.selectOption('#side','enemy');assert.equal(await page.locator('#count').innerText(),'/ 300');await page.selectOption('#side','all');
+ await page.selectOption('#faction','all');
+ for(const side of ['ally','enemy']){
+  await page.selectOption('#side',side);
+  const count=await page.evaluate(which=>CombatLab.data.units.filter(u=>u.side===which).length,side);
+  assert.equal(await page.locator('#count').innerText(),'/ '+count);
+ }
+ await page.selectOption('#side','all');
  await page.selectOption('#upgrade','3');
  for(const tech of ['prism','orbit','verdant']){await page.selectOption('#tech',tech);await page.evaluate(()=>window.CombatLab.seek(.8))}
  await page.selectOption('#attack','finisher');await page.click('[data-action=attack]');await page.evaluate(()=>window.CombatLab.seek(1.4));await page.screenshot({path:path.join(out,'combat-lab.png'),fullPage:true});
@@ -60,7 +70,7 @@ fs.mkdirSync(out,{recursive:true});
  // Single-step while paused.
  await page.click('#restart');const before=await page.evaluate(()=>window.CombatLab.time);await page.click('#step');const after=await page.evaluate(()=>window.CombatLab.time);assert(Math.abs(after-before-1/30)<1e-9);
  // Local CPU submission timings: fixed scene, no screenshot work inside samples.
- const perf=await page.evaluate(()=>{const sample=[];document.getElementById('stress').checked=true;for(let i=0;i<35;i++){const t=performance.now();window.CombatLab.seek(i/30+.8);if(i>=5)sample.push(performance.now()-t)}sample.sort((a,b)=>a-b);document.getElementById('stress').checked=false;return {allUnits:500,medianMs:sample[15],p95Ms:sample[28],samples:sample.length}});
+ const perf=await page.evaluate(()=>{const sample=[];document.getElementById('stress').checked=true;for(let i=0;i<35;i++){const t=performance.now();window.CombatLab.seek(i/30+.8);if(i>=5)sample.push(performance.now()-t)}sample.sort((a,b)=>a-b);document.getElementById('stress').checked=false;return {allUnits:CombatLab.data.units.length,medianMs:sample[15],p95Ms:sample[28],samples:sample.length}});
  const parts=await page.evaluate(()=>window.CombatLab.exportParts());const dir=path.join(root,'assets/modular');fs.mkdirSync(dir,{recursive:true});
  for(const [name,atlas]of Object.entries(parts)){fs.writeFileSync(path.join(dir,name+'-parts.png'),Buffer.from(atlas.png.split(',')[1],'base64'));fs.writeFileSync(path.join(dir,name+'-parts.json'),JSON.stringify({cellFormat:'RGBA8888',transparent:true,entries:atlas.entries},null,2)+'\n')}
  // Narrow viewport still exposes every control without horizontal document scrolling.

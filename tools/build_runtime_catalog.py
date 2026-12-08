@@ -3,6 +3,9 @@ from pathlib import Path
 import hashlib,json,struct,sys,zlib
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import unit_stats,art_set
+ROSTER = Path(__file__).resolve().parents[1] / "design/redesign/roster"
+sys.path.insert(0, str(ROSTER))
+from painted_batches import catalog_additions
 ROOT=Path(__file__).resolve().parents[1]
 p=json.loads((ROOT/'preview/combat-profiles.json').read_text());rigs=json.loads((ROOT/'runtime/joints.json').read_text())['units'];units=p['units'];registry=json.loads((ROOT/'runtime/factions.json').read_text());assert [f['id'] for f in registry]==list(range(12));factions=[f['key'] for f in registry];assert len(set(factions))==12 and all(u['faction'] in factions for u in units)
 attacks=['beam','machinegun','sword','ram','special','strongest','finisher'];locomotion=['biped','quadruped','fly','hover','tracks','serpent']
@@ -20,8 +23,18 @@ identity=dict(keys=sorted(r[0] for r in records),factions=registry,
     audio=[(group,t['key'],t['wavSha256']) for group in ('bgm','sfx','cues') for t in audio[group]],
     encoders={name:hashlib.sha256((ROOT/'tools'/name).read_bytes()).hexdigest() for name in ('build_joint_rigs.py','build_runtime_pack.py')})
 crc=zlib.crc32(json.dumps(identity,sort_keys=True,separators=(',',':')).encode())
+additions = catalog_additions(ROSTER, units, factions)
+base_count = len(records)
+base_records = {record[0]: record for record in records}
+for added in additions:
+    values = base_records[added['fallbackRuntimeKey']].copy()
+    values[0], values[2] = added['runtimeKey'], added['id']
+    records.append(values)
 lines+=['constexpr uint32_t kCatalogCrc='+str(crc)+'u;','constexpr UnitDef kUnits[]={']
 lines += [' {'+','.join(map(str,r))+'},' for r in records];lines+=['};','constexpr size_t kCatalogCount=sizeof(kUnits)/sizeof(kUnits[0]);','constexpr const char* kFactions[]={'+','.join(json.dumps(s) for s in factions)+'};',
+f'constexpr size_t kBaseCatalogCount={base_count};',
+'constexpr uint16_t kAddedArtFallbacks[]={'+','.join(str(u['fallbackRuntimeKey']) for u in additions)+',kNoKey};',
+'inline uint16_t fallbackArtKey(size_t index){return index<kBaseCatalogCount?kUnits[index].key:kAddedArtFallbacks[index-kBaseCatalogCount];}',
 'inline int unitIndex(uint16_t key){for(size_t i=0;i<kCatalogCount;i++)if(kUnits[i].key==key)return i;return -1;}',
 'inline bool validDeck(const SaveData&s){if(!saveEnvelopeValid(s))return false;for(size_t i=0;i<kDeckSize;i++){int n=unitIndex(s.deck[i]);if(n<0||kUnits[n].side||s.armor[i]>3||s.frame[i]>3||s.weaponLevel[i]>3||(s.weapon[i]!=255&&s.weapon[i]>6))return false;for(size_t j=0;j<i;j++)if(s.deck[i]==s.deck[j])return false;}for(uint8_t l:s.technology)if(l>3)return false;for(uint8_t l:s.fortressLevels)if(l>4)return false;return s.activeTech<3&&s.fortressLevels[s.fortress]==s.baseLevel;}',
 'inline SaveData defaultSave(){SaveData s{};s.unlocked=1;for(size_t i=0;i<kDeckSize;i++){s.deck[i]=i*10;s.weapon[i]=255;}sealSave(s);return s;}',
@@ -34,7 +47,7 @@ for n in range(1,101):
     source.append(dict(id=n,enemyKeys=[u['key'] for u in selected],bossKey=boss['key'],bossPercent=55 if n%5==0 else 0,fortress=(n-1)%10,fortressLevel=min(4,(n-1)//20),background=(n-1)%4,bgmFaction=f,spawnEveryMs=max(900,2900-n*13),income=16,baseHp=800+n*45,reward=100+n*15))
 path=ROOT/'runtime/stages.json'
 if not path.exists():path.write_text(json.dumps(dict(version=1,stages=source),ensure_ascii=False,indent=2)+'\n')
-bykey={u['key']:u for u in units};stages=json.loads(path.read_text())['stages'];assert len(stages)==100
+bykey={u['key']:u for u in units+additions};stages=json.loads(path.read_text())['stages'];assert len(stages)==100
 stage_rows=[]
 for s in stages:
     enemies=[bykey[k]['runtimeKey'] for k in s['enemyKeys']];assert 1<=len(enemies)<=8 and all(bykey[k]['side']=='enemy' for k in s['enemyKeys'])
@@ -46,5 +59,5 @@ lines+=['};','inline bool validStage(const StageConfig&s){if(!s.id||s.id>kStageC
 meta=[]
 for e in json.loads(art_set.weapons_json().read_text())['entries']:
     pal,attack,lv=e['key'].split('/');faction=0 if pal=='ally' else 1 if pal=='enemy' else factions.index(pal);meta.append(dict(**e,id=(faction*7+attacks.index(attack))*4+int(lv),faction=faction,attack=attacks.index(attack),level=int(lv)))
-(ROOT/'runtime/catalog.json').write_text(json.dumps(dict(version=1,catalogCrc=crc,factions=factions,units=units,stages=stage_rows,weapons=meta),ensure_ascii=False,separators=(',',':'))+'\n')
-print('Catalog: 500 stable IDs, 200 allies, 300 enemies, 100 external stage definitions')
+(ROOT/'runtime/catalog.json').write_text(json.dumps(dict(version=1,catalogCrc=crc,factions=factions,units=units,additions=additions,stages=stage_rows,weapons=meta),ensure_ascii=False,separators=(',',':'))+'\n')
+print(f'Catalog: {base_count} original units, {len(additions)} additions, 100 stage definitions')

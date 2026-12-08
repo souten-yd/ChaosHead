@@ -46,19 +46,45 @@ def write_parts(roster, row, sprite):
     pack(out, key, sprite, cuts, row['drawOrder'], variable(key))
 
 
+def catalog_additions(roster, units, factions):
+    """Append selected paintings as independent units with stock asset fallbacks."""
+    base = {unit['key']: unit for unit in units}
+    used = {unit['runtimeKey'] for unit in units}
+    keys = set(base)
+    additions = []
+    for row in load_batches(roster):
+        binding = row['binding']
+        if 'unitId' not in binding:
+            continue
+        design = row['design']
+        fallback = base[binding['key']]
+        faction = factions.index(design['faction'])
+        uid = binding['unitId']
+        key = faction << 8 | uid
+        if (not 128 <= uid <= 255 or key in used or design['id'] in keys
+                or fallback['faction'] != design['faction']):
+            raise ValueError(f"{design['id']}: invalid independent unit ID")
+        used.add(key)
+        keys.add(design['id'])
+        additions.append(dict(fallback, key=design['id'], name=design['name'], id=uid,
+                              runtimeKey=key, fallbackKey=fallback['key'],
+                              fallbackRuntimeKey=fallback['runtimeKey']))
+    return additions
+
+
 def browser_source(roster, catalog):
     """Bind each generated part pack to its canonical combat ID."""
-    by_id = {unit['key']: unit for unit in catalog['units']}
+    by_id = {unit['key']: unit for unit in catalog['units'] + catalog.get('additions', [])}
     output = []
     mappings = []
     for row in load_batches(roster):
         key = row['design']['id']
         binding = row['binding']
-        combat_key = binding['key']
+        combat_key = key if 'unitId' in binding else binding['key']
         unit = by_id.get(combat_key)
         if not unit or unit['faction'] != row['design']['faction']:
             raise ValueError(f'{key}: invalid combat ID {combat_key}')
-        options = {name: value for name, value in binding.items() if name != 'key'}
+        options = {name: value for name, value in binding.items() if name not in ('key', 'unitId')}
         options['stock'] = ATTACKS.index(unit['primary'])
         config = ', '.join(json.dumps(v) for v in (row['clips'], row['strideHz']))
         output.append((roster / 'rigs' / key / 'parts.js').read_text())
