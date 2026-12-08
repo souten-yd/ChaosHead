@@ -258,8 +258,8 @@ def main():
             if a.engine == "irodori":
                 if not c:
                     write({"key": key, "speaker": sid, "text": text, "status": "skipped", "note": "配役表に無い話者"}); continue
-                import hashlib  # 見本を作り直したら別の声にする（名前に見本の wav の短い hash を付ける）
-                vname = f"ChaosHead irodori {sid} {c['name']} {hashlib.sha1((REFS_DIR / sid / 'chosen.wav').read_bytes()).hexdigest()[:8]}" if (REFS_DIR / sid / "chosen.wav").exists() else None
+                # 名前は ChaosHead-irodori-<話者 id> にそろえる（リーダーの決め）。見本を作り直したら本番側で同名の声を消してから流す
+                vname = f"ChaosHead-irodori-{sid}" if (REFS_DIR / sid / "chosen.wav").exists() else None
                 if not vname:
                     write({"key": key, "speaker": sid, "text": text, "status": "skipped", "note": "見本の声が無い話者"}); continue
             v = existing.get(vname)
