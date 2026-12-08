@@ -204,3 +204,8 @@ Switchspan (`ally-54`) pivots the bridge deck and moves its hydraulic
 strut through a separate brace and a forward slam. Hoist Kite
 (`ally-orbit-04`) counter-tilts its paired nacelles as the cradle
 swings, then lowers the cradle during its stock special.
+
+Stage 23 now uses the articulated Cliff Pad (`wildlife-26`) and Canopy
+Hinge (`wildlife-27`) variants. Cliff Pad springs from its adhesive pads
+and lashes with its tail. Canopy Hinge braces on root legs and brings
+its two claw arms together on the finisher pose.

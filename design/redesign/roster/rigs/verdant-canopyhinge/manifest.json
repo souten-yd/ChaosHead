@@ -1,0 +1,94 @@
+{
+  "unit": "verdant-canopyhinge",
+  "source": "../../sprites/verdant-canopyhinge.png",
+  "sourceSha256": "cce5c1b4b20c1471e52a2936e3b845a213ab227feff6794c637b15074c6aa08f",
+  "drawOrder": [
+    "rear_roots",
+    "front_roots",
+    "chassis",
+    "low_claw",
+    "high_claw"
+  ],
+  "parts": {
+    "rear_roots": {
+      "path": "rear_roots.png",
+      "origin": [
+        58,
+        94
+      ],
+      "pivot": [
+        47,
+        8
+      ],
+      "size": [
+        57,
+        61
+      ],
+      "sha256": "454b4b95229a23339bdc0e4c7e1d111fd72d28ff7fa2ba2c8bc2f49df86b8e22"
+    },
+    "front_roots": {
+      "path": "front_roots.png",
+      "origin": [
+        102,
+        104
+      ],
+      "pivot": [
+        28,
+        7
+      ],
+      "size": [
+        83,
+        51
+      ],
+      "sha256": "7e88107d247880020c7b26ab01fbe2f88795909c29de01302eb33903cad5fd08"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        77,
+        3
+      ],
+      "pivot": [
+        51,
+        151
+      ],
+      "size": [
+        103,
+        151
+      ],
+      "sha256": "49781cd63372c969e8d965cafe7a0dae205b4777d113016ed621fcb610387138"
+    },
+    "low_claw": {
+      "path": "low_claw.png",
+      "origin": [
+        126,
+        75
+      ],
+      "pivot": [
+        7,
+        13
+      ],
+      "size": [
+        62,
+        68
+      ],
+      "sha256": "3162b7e93435bbd5a5feafccaefa95478432a42bde1f5b4c89e114ace7ce4c20"
+    },
+    "high_claw": {
+      "path": "high_claw.png",
+      "origin": [
+        139,
+        3
+      ],
+      "pivot": [
+        6,
+        34
+      ],
+      "size": [
+        59,
+        53
+      ],
+      "sha256": "c1b8775f712e9274cf2fc0e22d22540932030ea36fe7cb04777ff79b99f94032"
+    }
+  }
+}

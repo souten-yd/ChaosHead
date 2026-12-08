@@ -1,5 +1,7 @@
 // Catalog IDs stay stable across saves and both versions of the battle engine.
 const illustratedRigs = new Map([
+  ['wildlife-26@23', {ready:cliffPadReady, draw:drawCliffPad, size:.24, altitude:4, stock:3, alternate:{6:'finisher'}, placement:'wildlife-cliffpad', regular:true}],
+  ['wildlife-27@23', {ready:canopyHingeReady, draw:drawCanopyHinge, size:.24, altitude:5, stock:3, alternate:{6:'finisher'}, placement:'verdant-canopyhinge', regular:true}],
   ['ally-54', {ready:switchSpanReady, draw:drawSwitchSpan, size:.24, altitude:5, stock:0, alternate:{4:'special',6:'finisher'}}],
   ['ally-orbit-04', {ready:hoistKiteReady, draw:drawHoistKite, size:.23, altitude:8, stock:4, alternate:{6:'finisher'}}],
   ['enemy-crystal-14@46', {ready:plumbTriadReady, draw:drawPlumbTriad, size:.24, altitude:5, stock:4, alternate:{6:'finisher'}, placement:'crystal-plumbtriad', regular:true}],

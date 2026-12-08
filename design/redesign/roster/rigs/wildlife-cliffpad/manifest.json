@@ -1,0 +1,77 @@
+{
+  "unit": "wildlife-cliffpad",
+  "source": "../../sprites/wildlife-cliffpad.png",
+  "sourceSha256": "df046303098dea4944f843d097149f85a9ce236dace858c2b7722e705b5b2325",
+  "drawOrder": [
+    "tail",
+    "rear_pads",
+    "front_pads",
+    "chassis"
+  ],
+  "parts": {
+    "tail": {
+      "path": "tail.png",
+      "origin": [
+        8,
+        8
+      ],
+      "pivot": [
+        70,
+        72
+      ],
+      "size": [
+        88,
+        82
+      ],
+      "sha256": "a8d81778e9e64404ef4230a3e58c6a381d916e1d58a4642cb2e7f79faee737cb"
+    },
+    "rear_pads": {
+      "path": "rear_pads.png",
+      "origin": [
+        10,
+        85
+      ],
+      "pivot": [
+        73,
+        9
+      ],
+      "size": [
+        95,
+        42
+      ],
+      "sha256": "436fe96728ee566d67bd58793b769a50f2138072c1fabe7719c6853af3d029d6"
+    },
+    "front_pads": {
+      "path": "front_pads.png",
+      "origin": [
+        72,
+        105
+      ],
+      "pivot": [
+        80,
+        1
+      ],
+      "size": [
+        176,
+        50
+      ],
+      "sha256": "0194cec8211cd7a5d8077bea8c5a90db955ecfc2858c835f0c0aea976e80d3e5"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        22,
+        68
+      ],
+      "pivot": [
+        106,
+        86
+      ],
+      "size": [
+        226,
+        54
+      ],
+      "sha256": "ad2a832bb6cf523d9b1a1bf3ed51d65a2b8df29cb2fc3292017685cce1cbe67a"
+    }
+  }
+}
