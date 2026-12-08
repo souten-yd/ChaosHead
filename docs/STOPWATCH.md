@@ -14,7 +14,7 @@
 - 台帳 `manifest.bin` を最初に取る（`fetchManifest`）。取れなければ `status` に理由が残り、ハンガーへ戻るたびに（10 秒以上あけて）再試行。
 - 画像・効果音は従来どおり `AssetCache`（`Storage::read`）経由。物語の絵・陣営の絵・Redesign は `fileRead()`（SD でも HTTP でも同じ口）。
 - 効果音（約 1.9MB）は戦闘のたびに取り直さず保持（台帳が替わったときだけ捨てる）。BGM は SD ではファイルから少しずつ、HTTP では 1 曲ずつ丸ごと PSRAM（予算 1.8MB: 戦闘曲＋ボス曲＋物語の曲 1 つ）。ボス曲は戦闘前に取る。準備に入らなかった曲は選ばれた時に 1 回だけ取りにいく。
-- 台詞の声（`ChaosHead/VoiceHttp.h`・決まりは `runtime/Voice.h`）: 台詞が出た行の WAV（`/ChaosHead/voice/<..>/<番号>.wav`）を専用タスクで少しずつ取り、32KB の輪に溜めてスピーカーのチャンネル 4 へ流す（会話の描画を待たせない）。目録 `index.bin` は読み込み画面で 1 回取る。取れない・サイズ違い・5 秒進まないときは声を飛ばす。実機は未確認（docs/HARDWARE_TEST.md 3c）。
+- 台詞の声（`ChaosHead/VoiceHttp.h`・決まりは `runtime/Voice.h`）: 台詞が出た行の WAV（`/ChaosHead/voice/<..>/<番号>.wav`）を専用タスクで少しずつ取り、32KB の輪に溜めてスピーカーのチャンネル 4 へ流す（会話の描画を待たせない）。目録 `index.bin` は読み込み画面で 1 回取り、そのとき取り込みタスクも作る（stack 10KB は PSRAM。内部 RAM は戦闘・会話の間に最大の塊が 10KB を切るため。0.4.0 までは最初の声のときに内部 RAM に作っていて、作れずに声を 1 本も取りに行かなかったと見ている。実機の `voice` の `http` で確かめる）。取れない・サイズ違い・5 秒進まないときは声を飛ばす。切り分けはシリアルの `voice`（`index.stage`・`follow`・`why`・`http`。docs/HARDWARE_TEST.md 3c）。実機は未確認（docs/HARDWARE_TEST.md 3c）。
 - 先読み: 出撃時の読み込みで、その戦の素材（ステージ・物語・ユニット・要塞・背景・陣営の絵・効果音・BGM）を全部取る。戦闘中は `images.lock(true)` で通信しない（従来どおり）。
 - 読み込みの進み具合は CoreS3 と共通の `runtime/LoadProgress.h`（段ごとの配分・戻らない・終わったら 100%・描き直しは読み込みの 1 割以内）。HTTP のときは見積りを実際の計画（絵は `storage.plan`・音は `audio.plannedBytes`）に合わせる。読めた量は `Storage.h` の `loadTick` が SD でも HTTP でも数える。
 - **航行から着いたとき**（CoreS3 と同じ）: 航行の画面のまま、要塞が読み込みの進み具合で進み、100% で着いて戦闘へ。輪の内側の下は `作戦地点へ移動中`・進み具合の線・`LOADING nn%`・`n FILES x.x MB`（`中止`・`スキップ` は出さない）。描くのは `swLoadLanding`（内側の文字 → 航行の絵の順）。航行を経ない道（演習など）は全面の `LOADING` の板に進み具合の棒（`swLoadPlate`）。

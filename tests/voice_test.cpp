@@ -1,13 +1,18 @@
 // 台詞の声（runtime/Voice.h）のホスト試験: 行→声の番号・目録の読み込み・声の有無・止める動き・取り込みの輪。
 // 目的: 実機で声が違う行に鳴る・台本と違う声が鳴る・飛ばした後も鳴り続ける・目録が壊れていても会話が止まらない、を機械で防ぐ。
 // 根拠: 声の番号と index.bin の形は tools/audio_v2/voice_keys.py と同じ（引数に Python が作った index.bin を渡すと突き合わせる）。
-// 使い方: g++ -std=c++17 tests/voice_test.cpp -o /tmp/voice-tests && /tmp/voice-tests [index.bin]
+// StopWatch の道（0.4.1）: HTTP の目録の取り方（HttpAssetSource → fetchWhole → Index::load）と、会話の画面（Dialogue の Player）からの follow を、
+//   本物の台本（runtime/StoryData.h）でつないで確かめる。段ごとの結果（index.stage）と follow の受け取った位置（follow.scene/line）の診断もここで確かめる。
+// 使い方: g++ -std=c++17 tests/voice_test.cpp -o /tmp/voice-tests && /tmp/voice-tests [index.bin] [--served 配る index.bin]
+//   --served を渡すと、配る目録（サーバーの /ChaosHead/voice/index.bin）と機器の台本の全行を突き合わせる（声のある行が文字違いで飛ばされないか）。
 #include <cassert>
 #include <cstdio>
 #include <string>
 #include <vector>
 #include "../runtime/Voice.h"
 #include "../runtime/AssetFormat.h"
+#include "../runtime/HttpAssets.h"
+#include "../runtime/StoryData.h"
 using namespace chaos::voice;
 
 static void le16(std::vector<uint8_t>& v, uint32_t x) { v.push_back(x & 255); v.push_back((x >> 8) & 255); }
@@ -27,8 +32,8 @@ struct FakeOut : Out {
   void release() override { isBusy = false; }
   bool busy() const override { return isBusy; }
   void setLevel(uint8_t l) override { level = l; }
-  bool whole(const char*, uint8_t*& buf, size_t& n) override {
-    wholes++; if (!idxOk) return false; buf = (uint8_t*)malloc(idx.size()); memcpy(buf, idx.data(), idx.size()); n = idx.size(); return true;
+  Fetch whole(const char*, uint8_t*& buf, size_t& n) override {
+    wholes++; if (!idxOk) return Fetch::Size; buf = (uint8_t*)malloc(idx.size()); memcpy(buf, idx.data(), idx.size()); n = idx.size(); return Fetch::Ok;
   }
 };
 
@@ -96,16 +101,93 @@ static void controller() {
   o2.idxOk = true; o2.idx = makeIndex({{uint16_t(number(7, 0)), 900, 28800, textCrc(t1)}});
   d.follow(16000, 7, 0, t1); assert(o2.wholes == 2 && d.indexReady() && o2.busy() && d.last == Result::Playing);
   FakeOut o3; Controller e; e.attach(&o3); o3.idx = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17}; e.preload(0);
-  assert(!e.indexReady()); e.follow(1, 7, 0, t1); assert(e.last == Result::NoIndex && !o3.busy());
+  assert(!e.indexReady() && e.indexStage == Fetch::Load && e.indexBytes == 17); e.follow(1, 7, 0, t1); assert(e.last == Result::NoIndex && !o3.busy());
   // 出口が無い・未接続
   Controller n; n.follow(0, 7, 0, t1); assert(n.last == Result::NoOutput && !n.busy());
+  n.preload(0); assert(n.indexStage == Fetch::NoOutput && !strcmp(n.why(), "no_output"));
   // resetIndex（SD/HTTP を差し替えたとき）
   d.resetIndex(); assert(!d.indexReady() && !o2.busy());
   // pump は出口へ
   int before = o2.pumps; d.pump(); assert(o2.pumps == before + 1);
 }
+// 読み込み画面（preload）は待ってよい場所なので、15 秒の間隔を待たずに取り直す。
+// 0.4.0 まで: 航行の会話の読み込みで取れなかった直後に戦闘の読み込みが来ても取り直さず、最初の 15 秒の台詞が声なしになった
+static void preloadRetries() {
+  FakeOut o; Controller c; c.attach(&o); c.setLevel(6); o.idxOk = false; const char* t = "こんにちは。";
+  c.preload(0); assert(o.wholes == 1 && c.indexStage == Fetch::Size && c.indexTries == 1);
+  o.idxOk = true; o.idx = makeIndex({{uint16_t(number(7, 0)), 900, 28800, textCrc(t)}});
+  c.preload(3000); assert(o.wholes == 2 && c.indexReady() && c.indexStage == Fetch::Ok && c.indexTries == 2);
+  c.preload(4000); assert(o.wholes == 2);                                // 取れていれば読み込みのたびに取り直さない
+  c.follow(4100, 7, 0, t); assert(c.last == Result::Playing && c.followScene == 7 && c.followLine == 0 && c.followLines == 1);
+  c.follow(4200, -1, -1, nullptr); assert(c.followScene == 7 && c.followLine == 0);   // 場面の外は最後の位置を残す（診断用）
+}
+
+// 偽の HTTP（HEAD/GET）。サーバーにある物だけ返す。get は本文がちょうど expected のときだけ Ok（Net.h と同じ決まり）
+struct FakeHttp : chaos::HttpTransport {
+  std::vector<uint8_t> body; bool exists = true, getFails = false; int heads = 0, gets = 0; size_t headSize = 0; std::string lastUrl;
+  chaos::FetchStatus size(const char* url, size_t& total) override { heads++; lastUrl = url; if (!exists) return chaos::FetchStatus::NotFound; total = headSize ? headSize : body.size(); return chaos::FetchStatus::Ok; }
+  chaos::FetchStatus get(const char* url, void* out, size_t expected) override {
+    gets++; lastUrl = url; if (!exists) return chaos::FetchStatus::NotFound; if (getFails) return chaos::FetchStatus::Timeout;
+    if (expected != body.size()) return chaos::FetchStatus::BadSize; memcpy(out, body.data(), expected); return chaos::FetchStatus::Ok;
+  }
+};
+static uint32_t fakeNow = 0; static uint32_t fakeClock() { return fakeNow; }
+// StopWatch の出口の代わり: 目録は VoiceHttpSource::whole と同じ fetchWhole（HttpAssetSource 経由）で取る。begin は始めた声を覚えるだけ
+struct HttpOut : FakeOut {
+  chaos::HttpAssetSource& assets; explicit HttpOut(chaos::HttpAssetSource& a) : assets(a) {}
+  Fetch whole(const char* path, uint8_t*& buf, size_t& n) override { wholes++; return fetchWhole(assets, path, malloc, free, buf, n); }
+};
+static void stopwatchPath(const std::vector<uint8_t>* served) {
+  using namespace chaos::story;
+  // 本物の台本の最初の場面（会話の画面と同じ Player を進める）に合う目録を作る（served を渡されたときは配る目録そのもの）
+  const Scene& sc = scenes[0]; std::vector<Entry> es;
+  for (uint16_t i = 0; i < sc.count && i < kLinesPerScene; i++) es.push_back({uint16_t(number(sc.id, i)), 1000, 32044, textCrc(sc.lines[i].text)});
+  FakeHttp http; http.body = served ? *served : makeIndex(es);
+  chaos::HttpAssetSource assets(http, "/api/v1/companion/device/apps/chaoshead/data", fakeClock);
+  HttpOut out(assets); Controller c; c.attach(&out); c.setLevel(6);
+  c.preload(0);                                                          // 読み込み画面: HEAD → GET → Index::load
+  assert(http.heads == 1 && http.gets == 1 && http.lastUrl == "/api/v1/companion/device/apps/chaoshead/data/ChaosHead/voice/index.bin");
+  assert(c.indexStage == Fetch::Ok && c.indexReady() && c.indexBytes == http.body.size());
+  Save save = initialSave(); Player p; assert(p.start(&sc, save));
+  int played = 0;
+  for (int guard = 0; p.active() && guard < 200; guard++) {           // 会話の画面の毎フレーム: StoryUI の sceneId/lineIndex/lineText をそのまま渡す
+    const Line* l = p.line(); c.follow(1000 + guard * 16, p.active() ? int(p.scene()->id) : -1, p.active() ? int(p.index()) : -1, l ? l->text : nullptr);
+    if (c.last == Result::Playing && out.isBusy) { played++; out.isBusy = false; }
+    assert(c.followScene == int(sc.id) && c.followLine == int(p.index()));
+    p.next(); p.next();                                                  // 1 回目は文字を出し切る・2 回目で次の行
+  }
+  uint32_t voiced = 0; { Index ix; assert(ix.load(http.body.data(), http.body.size())); Entry e; for (uint16_t i = 0; i < sc.count; i++) voiced += ix.find(number(sc.id, i), e); }
+  assert(voiced > 0 && played == int(voiced) && c.played == voiced && c.stale == 0 && c.noVoice == sc.count - voiced && c.followLines == sc.count);
+  assert(http.heads == 1 && http.gets == 1);                            // 会話の途中で目録を取り直さない
+
+  // 段ごとの結果: どこで落ちたかを index.stage で見分けられる
+  auto stage = [&](FakeHttp& h) { chaos::HttpAssetSource a(h, "", fakeClock); HttpOut o(a); Controller k; k.attach(&o); k.preload(0); assert(!k.indexReady()); return k.indexStage; };
+  { FakeHttp h; h.exists = false; assert(stage(h) == Fetch::Size && h.gets == 0); }                         // HEAD が 404
+  { FakeHttp h; h.body = {}; assert(stage(h) == Fetch::TooBig); }                                           // 空
+  { FakeHttp h; h.body = makeIndex(es); h.headSize = kWholeMax + 1; assert(stage(h) == Fetch::TooBig && h.gets == 0); }
+  { FakeHttp h; h.body = makeIndex(es); h.headSize = h.body.size() + 4; assert(stage(h) == Fetch::Read); } // HEAD と GET の大きさが違う
+  { FakeHttp h; h.body = makeIndex(es); h.getFails = true; assert(stage(h) == Fetch::Read && h.gets == 2); } // GET の時間切れ（1 回だけ再試行）
+  { FakeHttp h; h.body = makeIndex(es); h.body[kHeaderBytes] ^= 1; assert(stage(h) == Fetch::Load); }     // 中身の CRC が違う
+}
+
+// 配る目録と機器の台本（runtime/StoryData.h）の全行を突き合わせる: 声のある行の文字の CRC が全部合う（合わないと stale で黙って飛ばす）
+static void crossCheckServed(const std::vector<uint8_t>& d) {
+  Index ix; assert(ix.load(d.data(), d.size()));
+  size_t lines = 0, voiced = 0;
+  for (const auto& sc : chaos::story::scenes) for (uint16_t i = 0; i < sc.count; i++) {
+    lines++; Entry e; if (!ix.find(number(sc.id, i), e)) continue; voiced++;
+    if (textCrc(sc.lines[i].text) != e.textCrc) { std::printf("stale scene %u line %u\n", unsigned(sc.id), unsigned(i)); assert(false); }
+  }
+  assert(voiced == ix.count());                                          // 目録の全件が台本のどこかの行に当たる
+  std::printf("served index ok: %zu/%zu lines voiced\n", voiced, lines);
+}
+static std::vector<uint8_t> readAll(const char* path) {
+  FILE* f = fopen(path, "rb"); assert(f); std::vector<uint8_t> d(kWholeMax + 1); size_t n = fread(d.data(), 1, d.size(), f); fclose(f); d.resize(n); return d;
+}
 int main(int argc, char** argv) {
-  numbers(); index(); ring(); controller();
+  numbers(); index(); ring(); controller(); preloadRetries(); stopwatchPath(nullptr);
+  const char* served = nullptr;
+  if (argc > 2 && !strcmp(argv[argc - 2], "--served")) { served = argv[argc - 1]; argc -= 2; }
   if (argc > 1) {   // Python（voice_keys.pack_index）が作った目録を読む: 試験の既知の中身（tests/test_voice_device.py）
     FILE* f = fopen(argv[1], "rb"); assert(f); std::vector<uint8_t> d(1 << 16); size_t n = fread(d.data(), 1, d.size(), f); fclose(f);
     Index ix; assert(ix.load(d.data(), n) && ix.count() == 3);
@@ -114,5 +196,6 @@ int main(int argc, char** argv) {
     assert(ix.find(number(0, 0), e) && e.bytes == 44);
     std::puts("cross-check ok");
   }
+  if (served) { auto d = readAll(served); crossCheckServed(d); stopwatchPath(&d); }
   std::puts("voice tests passed");
 }
