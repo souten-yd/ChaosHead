@@ -10,7 +10,7 @@ case "${CHAOSHEAD_ART:-original}" in
   *) python3 -c "import sys;sys.path.insert(0,'tools');import art_set;print('art set:',art_set.record())" ;;
 esac
 # which art set this run builds from (tools/build_playable_packs.py puts it into the ZIPs and refuses a mismatch)
-python3 -c "import sys,json;sys.path.insert(0,'tools');import art_set;open('.runtime/art-set.json','w').write(json.dumps(art_set.record(),indent=1)+'\n')"
+python3 -c "import sys,json,os;sys.path.insert(0,'tools');import art_set;os.makedirs('.runtime',exist_ok=True);open('.runtime/art-set.json','w').write(json.dumps(art_set.record(),indent=1)+'\n')"
 python3 tools/build_combat_preview.py          # profiles: sheets, sockets, bounds
 python3 tools/build_joint_rigs.py              # runtime/joints.json and .runtime/rigs
 python3 tools/build_combat_preview.py          # embed the new rigs in the lab page
