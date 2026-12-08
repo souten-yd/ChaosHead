@@ -2,7 +2,7 @@
   "version": 2,
   "targetPerCategory": 50,
   "actualByCategory": {
-    "machines": 19,
+    "machines": 20,
     "wildlife": 10,
     "fortress": 12,
     "hybrid": 14,
@@ -1540,6 +1540,27 @@
         0,
         1774,
         887
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "iron-crankram",
+      "name": "クランク・ラム",
+      "category": "machines",
+      "faction": "enemy-iron",
+      "role": "工廠区画の障害物排除",
+      "silhouette": "黄土色の補強枠と鈍い破砕盾、後方の油圧脚",
+      "motionPlan": "支持脚を交互に運び、前腕を引き付けてから破砕盾を突き出す",
+      "path": "sprites/iron-crankram.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "593ae603f86e94c1e2ceccd4b32c819281f1ea42ed292a4ac553a7af2f040077",
+      "source": "source/iron-crankram.png",
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1024
       ],
       "status": "static-prototype"
     }

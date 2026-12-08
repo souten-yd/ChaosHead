@@ -286,3 +286,8 @@ special and snap forward on the finisher pose.
 Cleave Array is an original Crystal design on `enemy-crystal-12`.
 The two blades bank independently for flight, spread for the special
 and counter-swing in the finisher pose.
+
+Crank Ram is an original Iron design on `enemy-iron-13` in stages
+17, 24, 31 and 38. Its bracing legs counter-step while the shoulder,
+elbow and shield move as a joint chain. The finisher winds back before
+driving the shield forward.

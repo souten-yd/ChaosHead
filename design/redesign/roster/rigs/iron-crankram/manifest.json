@@ -1,0 +1,111 @@
+{
+  "unit": "iron-crankram",
+  "source": "../../sprites/iron-crankram.png",
+  "sourceSha256": "593ae603f86e94c1e2ceccd4b32c819281f1ea42ed292a4ac553a7af2f040077",
+  "drawOrder": [
+    "front_leg",
+    "rear_leg",
+    "chassis",
+    "upper_arm",
+    "forearm",
+    "shield"
+  ],
+  "parts": {
+    "front_leg": {
+      "path": "front_leg.png",
+      "origin": [
+        56,
+        107
+      ],
+      "pivot": [
+        13,
+        8
+      ],
+      "size": [
+        61,
+        48
+      ],
+      "sha256": "8e27f4056abcadf7873cbddfef27b5318d2e051723147daa41eb6147011258da"
+    },
+    "rear_leg": {
+      "path": "rear_leg.png",
+      "origin": [
+        8,
+        91
+      ],
+      "pivot": [
+        26,
+        13
+      ],
+      "size": [
+        58,
+        64
+      ],
+      "sha256": "6ac0ecdf862410a8bb40f98a814b3957ffa08a963c509d47a0321786b62865c1"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        10,
+        8
+      ],
+      "pivot": [
+        118,
+        146
+      ],
+      "size": [
+        206,
+        146
+      ],
+      "sha256": "8abfa67eee78cc63fe348459ec8628c3e08836aeddaf412c3126cc3ecd317bda"
+    },
+    "upper_arm": {
+      "path": "upper_arm.png",
+      "origin": [
+        126,
+        53
+      ],
+      "pivot": [
+        12,
+        14
+      ],
+      "size": [
+        48,
+        53
+      ],
+      "sha256": "3504d7bd2d136919038180b6942ab479be963714055f2826a2739a6a8c83692e"
+    },
+    "forearm": {
+      "path": "forearm.png",
+      "origin": [
+        146,
+        74
+      ],
+      "pivot": [
+        19,
+        20
+      ],
+      "size": [
+        46,
+        50
+      ],
+      "sha256": "b25f19c1a702adcbdf486a3d2afc56baa65b1b64b63041f508353a7ae738a5d1"
+    },
+    "shield": {
+      "path": "shield.png",
+      "origin": [
+        188,
+        37
+      ],
+      "pivot": [
+        21,
+        58
+      ],
+      "size": [
+        60,
+        117
+      ],
+      "sha256": "f164b4b94636f06c637b2c31c18f06eecd49e3b68a35e55accfd56d6f18a214a"
+    }
+  }
+}
