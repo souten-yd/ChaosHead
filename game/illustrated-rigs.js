@@ -1,5 +1,6 @@
 // Catalog IDs stay stable across saves and both versions of the battle engine.
 const illustratedRigs = new Map([
+  ['enemy-iron-04@10:boss', {ready:kilnGateReady, draw:drawKilnGate, size:.25, altitude:4, stock:4, alternate:{3:'attack',5:'special',6:'finisher'}, placement:'iron-kilngate'}],
   ['ally-orbit-05', {ready:argosySkiffReady, draw:drawArgosySkiff, size:.23, altitude:7, stock:0, beamPort:[244,125], beamColor:'#9fe8ff', alternate:{4:'special',6:'finisher'}}],
   ['ally-prism-10', {ready:fresnelLatchReady, draw:drawFresnelLatch, size:.24, altitude:6, stock:0, beamPort:[181,87], beamColor:'#efbefc', alternate:{4:'special',6:'finisher'}}],
   ['ally-56', {ready:torsionMuleReady, draw:drawTorsionMule, size:.24, altitude:5, stock:0, alternate:{4:'special',6:'finisher'}}],

@@ -301,3 +301,9 @@ Argosy Skiff (`ally-orbit-05`) banks and reverses its two independently
 hinged nacelles. Fresnel Latch (`ally-prism-10`) opens three crystal
 petals around an amber emitter. Both record their beam origins
 in the source art and the CoreS3 atlas coordinates.
+
+Kiln Gate is the Iron midboss painting for stage 10. Its furnace
+chassis, hammer and three near-side legs use separate painted
+layers. The shared attack IDs select a forward charge, a braced
+wind-up or a hammer strike. The shipped RGB565 atlas is scoped to
+the boss slot on this stage.

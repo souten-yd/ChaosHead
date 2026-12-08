@@ -19,6 +19,8 @@ try{
  await page.evaluate(()=>Promise.all([...LabBattle.illustratedRigs.values()].map(r=>r.ready)));
  const stage20=await page.evaluate(()=>[true,false].map(boss=>LabBattle.illustratedRigFor('enemy-swarm-08',20,boss)?.placement));
  assert.deepEqual(stage20,['swarm-scarletarbiter','swarm-gyromantis']);
+ const stage10=await page.evaluate(()=>[true,false].map(boss=>LabBattle.illustratedRigFor('enemy-iron-04',10,boss)?.placement));
+ assert.deepEqual(stage10,['iron-kilngate',undefined]);
  await page.click('#blPause');
  // 物語の配置の絵と Arc Index の読み込みを待つ（戦闘と同じく、読めるまでは次の描き方で描く）
  await page.evaluate(async()=>{await LabBattle.arcIndexRig.loaded;await Promise.all(Object.values(LabBattle.CODEX.sprites).map(s=>{if(!s.image){s.image=new Image();s.image.src=s.src}return s.image.decode()}))});

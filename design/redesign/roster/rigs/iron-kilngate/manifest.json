@@ -1,0 +1,94 @@
+{
+  "unit": "iron-kilngate",
+  "source": "../../sprites/iron-kilngate.png",
+  "sourceSha256": "127c64b297507fe8e59c5bf93de55270a4ce9f17b991316a6bbc156cab833fc0",
+  "drawOrder": [
+    "rear_leg",
+    "middle_leg",
+    "front_leg",
+    "chassis",
+    "hammer"
+  ],
+  "parts": {
+    "rear_leg": {
+      "path": "rear_leg.png",
+      "origin": [
+        8,
+        105
+      ],
+      "pivot": [
+        25,
+        6
+      ],
+      "size": [
+        47,
+        46
+      ],
+      "sha256": "a12a6cb3dd126be27811ab58db302ec8d1db1cc71914bffb21734ceb660de0c4"
+    },
+    "middle_leg": {
+      "path": "middle_leg.png",
+      "origin": [
+        64,
+        109
+      ],
+      "pivot": [
+        25,
+        7
+      ],
+      "size": [
+        44,
+        46
+      ],
+      "sha256": "4b905a853ee84844b995932e55e7da39c241a22b5b5a0f2e834e21d7d20b21c9"
+    },
+    "front_leg": {
+      "path": "front_leg.png",
+      "origin": [
+        128,
+        110
+      ],
+      "pivot": [
+        20,
+        4
+      ],
+      "size": [
+        44,
+        45
+      ],
+      "sha256": "43298e2a8e6a24a91f1db414851abacaf8daa32fc23e8c97f3811b925f6d6ef3"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        12,
+        40
+      ],
+      "pivot": [
+        116,
+        114
+      ],
+      "size": [
+        184,
+        113
+      ],
+      "sha256": "52d424bccb8518a3e95a6618aa616069742cd7e1b40d4eb2228950bc18f9e77b"
+    },
+    "hammer": {
+      "path": "hammer.png",
+      "origin": [
+        164,
+        69
+      ],
+      "pivot": [
+        12,
+        31
+      ],
+      "size": [
+        84,
+        63
+      ],
+      "sha256": "b649f9b146fccfd0aa35aba972a2ca441b6bd47c3114b4a3bf6cea1f7b6d9119"
+    }
+  }
+}

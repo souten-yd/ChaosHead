@@ -6,7 +6,7 @@
     "wildlife": 11,
     "fortress": 12,
     "hybrid": 14,
-    "midboss": 11,
+    "midboss": 12,
     "boss": 7
   },
   "records": [
@@ -1645,6 +1645,27 @@
         0,
         1293,
         1217
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "iron-kilngate",
+      "name": "キルン・ゲート",
+      "category": "midboss",
+      "faction": "enemy-iron",
+      "role": "製鋼炉と搬入口の護衛",
+      "silhouette": "橙色の炉口を抱く低い歩行炉と、前方に張り出す楔形の槌",
+      "motionPlan": "脚を交互に踏み替え、突進の前に槌を引き上げて打ち下ろす",
+      "path": "sprites/iron-kilngate.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "127c64b297507fe8e59c5bf93de55270a4ce9f17b991316a6bbc156cab833fc0",
+      "source": "source/iron-kilngate.png",
+      "sourceRect": [
+        0,
+        0,
+        1774,
+        887
       ],
       "status": "static-prototype"
     }

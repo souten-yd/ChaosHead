@@ -734,6 +734,24 @@
       "crc32": 1397861964
     },
     {
+      "id": 1796,
+      "stage": 10,
+      "regular": false,
+      "alternates": [
+        3,
+        5,
+        6
+      ],
+      "path": "illustrated-enemy-iron-04-stage-10-boss.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 59,
+      "bytes": 475776,
+      "sha256": "94a820415d43372820d9587d4122f832acd16b63bda252b208f4a589b13f86fa",
+      "crc32": 641451376
+    },
+    {
       "id": 1802,
       "alternates": [
         4,
