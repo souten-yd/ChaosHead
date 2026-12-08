@@ -303,7 +303,7 @@ public:
   if (changed(7, s.done(7))) { Tx t(*this); clear(-kR); travelProgress_ = -1; travelLoad_ = 0;
    jp(0, -182, v.head, kSand); d->setClipRect(cx - half(-158) + 4, cy - 170, 2 * half(-158) - 8, 26); jp(0, -157, v.title, kInk); d->clearClipRect();
    jp(0, 84, v.phase, rgb(230, 216, 188));
-   if (!v.loading) { button(kTrStop, -54, 116, 108, 44, "中止"); badge(-48, 120, 'B'); } }
+   if (!v.loading) { button(kTrStop, -54, 116, 108, 44, "中止"); badge(-48, 120, 'B'); en(0, 176, "TAP / A: SKIP", kDim, 2); } }
   int p = v.progress * 280 / 1000; if (p != travelProgress_) { Tx t(*this); rect(-140, 102, 280, 6, rgb(83, 116, 134)); rect(-140, 102, p, 6, rgb(185, 233, 229)); travelProgress_ = p; }
   // 読み込み中: ボタンの場所に「LOADING nn%」と添え書き（変わったときだけ、その帯だけ描く）
   if (v.loading) { Sig l; l.i(v.percent).s(v.note); uint32_t key = l.done(7); if (key != travelLoad_) { Tx t(*this); travelLoad_ = key; rect(-120, 116, 240, 44, 0);
