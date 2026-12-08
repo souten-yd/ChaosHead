@@ -13,6 +13,10 @@ namespace device {
 class Net:public chaos::HttpTransport {
  HTTPClient http_;WiFiClient client_;WiFiClientSecure secure_;bool tls_=false,bearer_=false;String key_;char host_[64]{};uint16_t port_=0;char prefix_[64]{};bool configured_=false,wifiSet_=false;String ssid_,pass_;uint32_t lastTry_=0;
  static uint32_t nowMs(){return millis();}
+ // 本文を読み切らずにやめるときは、先に socket を閉じてから end する。end（disconnect）は残りの本文を NetworkClient::clear で
+ // 読み捨て、keep-alive の次の begin（connect）も while(available()) read() で読み捨てる。どちらも yield しないので、流れ続ける本文を
+ // 待つ間 CPU を握る（0.4.0 の CoreS3 で声のタスクが IDLE0 を止めて task watchdog の再起動。HTTPClient.cpp の connect・disconnect）
+ void dropConnection(){(tls_?(WiFiClient&)secure_:client_).stop();http_.end();}
  bool beginRequest(const char*path){
   if(!ensureWifi(3000))return false;http_.setReuse(true);http_.setConnectTimeout(2500);http_.setTimeout(5000);http_.useHTTP10(false);
   if(tls_){secure_.setInsecure();if(!http_.begin(secure_,host_,port_,path,true))return false;} // LAN 内の自己署名を想定（ランチャー・コンパニオンと同じ。固定は未対応）
@@ -72,14 +76,14 @@ public:
   int code=http_.GET();
   if(code==404){http_.end();return chaos::FetchStatus::NotFound;}
   if(code!=200){http_.end();return code>0?chaos::FetchStatus::Error:code==HTTPC_ERROR_READ_TIMEOUT?chaos::FetchStatus::Timeout:chaos::FetchStatus::Offline;}
-  int len=http_.getSize();if(len<0||size_t(len)!=expected){http_.end();(tls_?(WiFiClient&)secure_:client_).stop();return chaos::FetchStatus::BadSize;} // 長さが違う（または chunked）。本文を読まず接続を捨てる
+  int len=http_.getSize();if(len<0||size_t(len)!=expected){dropConnection();return chaos::FetchStatus::BadSize;} // 長さが違う（または chunked）。本文を読まず接続を捨てる
   WiFiClient*s=http_.getStreamPtr();if(!s){http_.end();return chaos::FetchStatus::Error;}uint8_t*dst=(uint8_t*)out;size_t got=0;uint32_t last=millis();
   while(got<expected){
    int avail=s->available();
    if(avail>0){size_t want=expected-got;if(size_t(avail)<want)want=size_t(avail);int r=s->read(dst+got,want);if(r>0){got+=size_t(r);last=millis();}}
-   else{if(!s->connected()&&!s->available())break;if(millis()-last>5000){http_.end();(tls_?(WiFiClient&)secure_:client_).stop();return chaos::FetchStatus::Timeout;}delay(1);}
+   else{if(!s->connected()&&!s->available())break;if(millis()-last>5000){dropConnection();return chaos::FetchStatus::Timeout;}delay(1);}
   }
-  if(got!=expected){http_.end();(tls_?(WiFiClient&)secure_:client_).stop();return chaos::FetchStatus::Error;}
+  if(got!=expected){dropConnection();return chaos::FetchStatus::Error;}
   http_.end();return chaos::FetchStatus::Ok;
  }
 };
