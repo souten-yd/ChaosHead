@@ -9,7 +9,7 @@
   試聴の見本で作った声（voices.json）はそのまま使う。新しく作る声は見本の文を短い「はい。わかりました。」にして混入を防ぐ。
 - 読ませ方（--mode）: raw＝原文 / dict＝変換辞書 / kana＝辞書の後に漢字の語をひらがなに書き下す。
 - 書き起こしは Haas-ja（CPU）。元の文（辞書を当てた正しい読み）と書き起こしを両方かなに直して比べ、読みの違う語（misread）を記録する。
-- 関門: かなの長さの比 >1.12（混入・暴走）か誤り率 >0.4 なら句読点を変えて最大 3 回。通らない行は rejected として残す（採らない）。
+- 関門: かなの付け足しの比 >1.12（混入・暴走。読みの置き換えは数えない）か誤り率 >0.4 なら句読点を変えて最大 3 回。通らない行は rejected として残す（採らない）。
 - GPU: 1 行ごとに card0 の空きが MIN_FREE_GIB 以上か確かめてから投げる（導入班の評価と分け合う）。radiance は起こさない。
 - 声の元（--engine）: qwen3＝従来（英語の description から Qwen3 の design で声を作る）／irodori＝見本の声（refs/<id>/chosen.wav と ref_text。
   irodori_refs.py・irodori_refs_score.py で作る）を SonicForge の clone の声（rights_confirmed・reference_text 付き）にして、routing.engine=tts.irodori で読ませる。
@@ -175,6 +175,8 @@ def main():
     ap.add_argument("--limit-factor", type=float, default=3.0, help="打ち切り: 期待の時間（字数 × SEC_PER_CHAR）の何倍で切るか（0 で切らない）")
     ap.add_argument("--serial", action="store_true", help="書き起こしを合成と重ねない（比べる用）")
     ap.add_argument("--min-limit", type=float, default=60.0, help="打ち切りの下限（秒）")
+    ap.add_argument("--accept-keys", help="人が聞いて（または書き起こしを読んで）採ると決めた行（1 行に「key<TAB>理由」）。"
+                    "同音の書き分け（塔/等・人ごと/他人事）で関門に落ちる行だけに使う。暴走（付け足しの比 > 1.5）と打ち切りは採らない")
     ap.add_argument("speakers", nargs="*")
     a = ap.parse_args()
     root, out = pathlib.Path(a.root), pathlib.Path(a.out)
@@ -188,6 +190,12 @@ def main():
         refs = json.loads((REFS_DIR / "index.json").read_text())
     only = set(a.speakers)
     want = set(pathlib.Path(a.keys).read_text().split()) if a.keys else None
+    accept = {}
+    if a.accept_keys:
+        for ln in pathlib.Path(a.accept_keys).read_text().splitlines():
+            if ln.strip():
+                k, _, why = ln.partition("\t")
+                accept[k.strip()] = why.strip() or "人の判定で採る"
     rw = root / "story/rewrite"
     out.mkdir(parents=True, exist_ok=True)
     rpath = pathlib.Path(a.readings) if a.readings else rw / "tts_readings.json"
@@ -385,17 +393,21 @@ def main():
             tmp = out / f"tmp-{threading.get_ident()}.wav"
             tmp.write_bytes(cand["data"])
             asr_t = R.haas(tmp)
-            cer, ratio, words = R.compare(job["ref"], asr_t)
+            cer, ratio, words, added = R.compare_full(job["ref"], asr_t)
             with wave.open(str(tmp)) as w:
                 dur = w.getnframes() / w.getframerate()
             spc = round(dur / max(1, len(R.kana(job["ref"]))), 3)
             # 関門: 長さの比 >1.12 は混入・暴走。誤り率 >0.4 は別の文。
             # 1 かなあたり 0.7 秒超は止まらずに上限まで喋った行（後ろの小声は書き起こしに出ない。
             # 実測 2026-12-07 の SonicForge 0.9.0: 1 字 1 秒の上限ちょうどの長さで返った。普通は 0.15〜0.3 秒）
-            ok = ratio <= 1.12 and cer <= 0.4 and spc <= 0.7
-            cand.update({"ref_text": job["ref"], "asr": asr_t, "kanaErrorRate": cer, "kanaLengthRatio": ratio, "secPerKana": spc, "misread": words, "status": "ok" if ok else "rejected"})
+            # 混入・暴走は「付け足し」の比で見る（読みの置き換えで伸びた長さは誤り率の側・2026-12-08）
+            ok = added <= 1.12 and cer <= 0.4 and spc <= 0.7
+            if not ok and job["key"] in accept and added <= 1.5 and spc <= 0.7:
+                ok = True
+                cand["judge"] = accept[job["key"]]
+            cand.update({"ref_text": job["ref"], "asr": asr_t, "kanaErrorRate": cer, "kanaLengthRatio": ratio, "kanaAddedRatio": added, "secPerKana": spc, "misread": words, "status": "ok" if ok else "rejected"})
             if not ok:
-                cand["reason"] = ("混入・暴走（書き起こしが元の文より長い）" if ratio > 1.12 else
+                cand["reason"] = ("混入・暴走（元の文に無い声が足されている）" if added > 1.12 else
                                   "書き起こしが元の文と離れている（誤り率 > 0.4）" if cer > 0.4 else
                                   f"止まらない（1 かな {spc} 秒・上限まで喋り続けた）")
             settle(job, cand, retry_ok=not (ok and cer <= 0.1))
