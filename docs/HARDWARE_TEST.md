@@ -34,7 +34,7 @@
 手順:
 1. 設定（3b）に「台詞の声の音量」（BGM・効果音の次）が出る。0〜10・初期値 6・0 は「切」。値が再起動後も残る。
 2. `C "battle 1 real"` で戦闘に入り（`real` を付けない `battle N` は演習で、物語も声の目録も読まない。`voice` が `index.stage`=`none`・`follow.lines`=0 のままなのはこのため）、開幕の会話（物語を有効にしておく）で台詞が出るたびに声が鳴る。`C voice` が `{"result":"playing","file":"/ChaosHead/voice/..","playing":1}` を返す（`index.ready`=1、`index.count` が目録の件数、`index.stage`=`ok`）。
-   鳴らないときは `voice` の段で切り分ける（0.4.1〜）: `index.stage`（`none` 未試行・`size` 大きさが取れない・`too_big`・`memory`・`read` 中身が取れない・`load` 形が違う・`ok`）と `index.tries`・`index.bytes`、`follow`（会話の画面から最後に受け取った `scene`・`line` と、受け取った行の数 `lines`）、`why`（声を始められなかった・途中で止まった理由: `speaker_off`・`memory`・`no_wifi`・`offline`・`task`・`http_connect`・`http_404`・`http_size`・`http_stalled`・`stalled`・`wav`・`sd_open` など）、`http`（取り込みタスクの有無 `task`・stack を PSRAM に置けたか `psram_stack`・作れなかった回数 `task_fail`・取り切った声の数 `fetched`）。
+   鳴らないときは `voice` の段で切り分ける（0.4.1〜）: `index.stage`（`none` 未試行・`size` 大きさが取れない・`too_big`・`memory`・`read` 中身が取れない・`load` 形が違う・`ok`）と `index.tries`・`index.bytes`、`follow`（会話の画面から最後に受け取った `scene`・`line` と、受け取った行の数 `lines`）、`why`（声を始められなかった・途中で止まった理由: `speaker_off`・`memory`・`no_wifi`・`offline`・`task`・`http_connect`・`http_404`・`http_size`・`http_stalled`・`stalled`・`wav`・`sd_open` など）、`http`（取り込みタスクの有無 `task`・stack を PSRAM に置けたか `psram_stack`・作れなかった回数 `task_fail`・取り切った声の数 `fetched`・本文を読み切らずに閉じた接続の数 `dropped`。次の行へ進んで声を打ち切るたびに増えるのが正しい。声の接続は使い回さない）。
 3. 次の行へ進む・スキップ・オート送りで、鳴っていた声が止まり次の行の声になる（前の声が残らない）。`voice` の `stopped` が増える。
 4. 声の間、BGM が下がる。声が終わると戻る。BGM の音が途切れない（`stats` の `audio_gaps` が増え続けない・`audio_errors`=0）。
 5. 声が無い行（鳴き声・沈黙・不採用の行）では `result`=`no_voice` で黙って進み、会話は止まらない。台本を直して声が古い行は `stale_text`（鳴らない）。

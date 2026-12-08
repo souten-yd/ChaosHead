@@ -36,6 +36,10 @@ class VoiceHttpSource:public chaos::voice::Source{
    bool ok=false;const char*why="http_offline";
    auto&n=net();
    if(n.wifiUp()&&!n.assets.offline()&&n.openOn(http,plain,secure,path)){
+    // 声は 1 行に 1 本で、間は数秒あく。keep-alive の使い回しはやめる（Connection: close）。使い回すと、打ち切った前の WAV の残りを
+    // 次の GET の connect が yield せずに読み捨て続け、CPU 0 を握って IDLE0 の task watchdog が切れた（0.4.0 の CoreS3）。
+    // StopWatch の why=http_connect も、読み捨ての後に前の本文を応答の頭として読んだものと見ている。LAN の接続は数 ms で、声の長さに比べて無視できる
+    http.setReuse(false);   // openOn の useHTTP10(false) が reuse を true に戻すので、その後で切る
     int code=http.GET();why=code==200?"http_size":code==404?"http_404":code>0?"http_status":"http_connect";
     if(code==200&&http.getSize()>=0&&uint32_t(http.getSize())==expect){
      WiFiClient*s=http.getStreamPtr();uint8_t tmp[1024];uint32_t got=0,last=millis();
@@ -46,6 +50,8 @@ class VoiceHttpSource:public chaos::voice::Source{
      }
      ok=got==expect;why=ok?"ok":"http_stalled";
     }
+    // 本文を読み切っていない（打ち切った・時間切れ・サイズ違い・404 の本文）ときは、end の前に socket を閉じる（end が残りを読み捨てないように）
+    if(!ok){bool open=false;if(secure.connected()){secure.stop();open=true;}if(plain.connected()){plain.stop();open=true;}if(open)dropped++;}
     http.end();
    }
    if(gen_.load()==g){why_.store(why);state_.store(ok?2:-1);}
@@ -53,7 +59,7 @@ class VoiceHttpSource:public chaos::voice::Source{
   }
  }
 public:
- bool stackPsram=false;uint32_t taskFailures=0,fetched=0;   // 診断（シリアルの voice の http）
+ bool stackPsram=false;uint32_t taskFailures=0,fetched=0,dropped=0;   // 診断（シリアルの voice の http）。dropped: 本文を読み切らずに閉じた接続の数
  const char*why()const override{return why_.load();}
  bool hasTask()const{return task_!=nullptr;}
  uint32_t stackFreeMin()const{return task_?uint32_t(uxTaskGetStackHighWaterMark(task_)):0;}   // 取り込みタスクの stack の残りの最小（バイト）
