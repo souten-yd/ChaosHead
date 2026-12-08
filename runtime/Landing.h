@@ -28,4 +28,8 @@ inline bool advanceToLanding(Journey&j,const Landing&l,uint32_t dt){
  if(now+dt>=l.start){j.update(l.start-now);return true;}j.update(dt);return false;}
 // SKIP: 着地の始まりまで飛ばす（読み込みは飛ばせないので、着地は読み込みと一緒に見せる）
 inline void skipToLanding(Journey&j,const Landing&l){for(int i=0;i<64&&j.active()&&l.valid()&&j.elapsed()<l.start;i++)advanceToLanding(j,l,1000);}
+// 画面のタップ（StopWatch は A ボタンも）の決まり。open = 航行中・loading = 着地の読み込み中・ready = 着地の始まりに着いた
+// 読み込み中は飛ばせない（読み込みが終わるまで待つ）ので無視。まだ着地の前なら着地の始まりまで飛ばす。着いていれば何もしない（害なし）
+enum class TapAction:uint8_t{None,Skip,Wait};
+inline TapAction tapAction(bool open,bool loading,bool ready){return !open?TapAction::None:loading?TapAction::Wait:ready?TapAction::None:TapAction::Skip;}
 }}

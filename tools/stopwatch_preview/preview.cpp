@@ -60,8 +60,8 @@ int main(int argc,char**argv){
  {device::RingHud ring;RU ui;fresh(ring,ui,Mode::Story);const auto*scene=story::find(0);const story::Line*l=scene?&scene->lines[0]:nullptr;const story::Line*longest=l;
   int over=0,lines=0,maxRows=0;for(int id=0;id<1000;id++){const auto*sc=story::find(uint16_t(id));if(!sc)continue;for(size_t i=0;i<sc->count;i++){bool uni=false;int n=ui.measureRows(sc->lines[i].text,&uni);lines++;if(uni)over++;if(n>maxRows&&!uni)maxRows=n;if(strlen(sc->lines[i].text)>strlen(longest->text))longest=&sc->lines[i];}}
   fprintf(stderr,"story lines %d, over 6 rows %d, max rows %d\n",lines,over,maxRows);
-  RU::StoryView v;v.name=story::names[l->speaker];v.text=l->text;v.visible=strlen(l->text);v.art=storyImg.data();v.artSerial=1;v.mouth=4;for(int i=0;i<8;i++){ring.story(4);ui.story(v);}dump(d,"out-story.rgb");
-  RU::StoryView w=v;w.name=story::names[longest->speaker];w.text=longest->text;w.visible=strlen(longest->text);w.autoOn=true;w.artSerial=2;for(int i=0;i<8;i++){ring.story(0);ui.story(w);}dump(d,"out-story-long.rgb");
+  RU::StoryView v;v.name=story::names[l->speaker];v.text=l->text;v.visible=strlen(l->text);v.art=storyImg.data();v.artSerial=1;v.mouth=4;for(int i=0;i<8;i++){ring.story(2);ui.story(v);}dump(d,"out-story.rgb");
+  RU::StoryView w=v;w.name=story::names[longest->speaker];w.text=longest->text;w.visible=strlen(longest->text);w.autoOn=true;w.artSerial=2;for(int i=0;i<8;i++){ring.story(2);ui.story(w);}dump(d,"out-story-long.rgb");
   FILE*f=fopen((dir+"/story-fit.json").c_str(),"w");fprintf(f,"{\"lines\":%d,\"over_six_rows\":%d,\"max_rows\":%d}\n",lines,over,maxRows);fclose(f);}
  // --- デッキ・装備 ---
  {device::RingHud ring;RU ui;fresh(ring,ui,Mode::Plain);RU::DeckView v;v.slot=2;v.page=0;v.pages=6;v.count=23;v.credits=18450;snprintf(v.set,sizeof v.set,"SET 00:20  23 UNITS");v.art=deckImg.data();

@@ -2,6 +2,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include "../runtime/Travel.h"
+#include "../runtime/Landing.h"
 using namespace chaos::nav;
 static bool groundScene(Phase p){return p==Phase::Ground||p==Phase::Arrival||p==Phase::Board;}
 // 動きの単調さ: 航行の画面で動くものが、どんなフレーム間隔でも戻らない・揺れない・飛ばない（利用者の指摘「進んだり戻ったり」）
@@ -27,7 +28,17 @@ static void sameAtSameTime(uint16_t from,uint16_t to){Save a=initial(from),b=ini
  uint32_t t=0,rnd=7;while(x.active()){rnd=rnd*1103515245u+12345u;uint32_t dt=1+(rnd>>16)%90;x.update(dt);for(uint32_t k=0;k<dt;k++)y.update(1);t+=dt;
   if(!x.active())break;
   const Pose p=x.pose(),q=y.pose();assert(x.elapsed()==t&&y.elapsed()==t&&p.overall==q.overall&&p.route==q.route&&p.craft==q.craft&&p.drive==q.drive&&p.stars==q.stars&&p.road==q.road&&p.clock==q.clock);}}
-int main(){Save s=initial();assert(valid(s));Journey j;assert(!j.begin(s,101,100)&&!j.begin(s,2,1));assert(j.begin(s,2,100));assert(j.phase()==Phase::Ground);assert(!j.begin(s,3,100));j.cancel();assert(s.currentStage==1&&!j.arrived());assert(j.begin(s,21,100));bool dock=false,jump=false,board=false;for(int i=0;i<300&&j.active();i++){dock|=j.phase()==Phase::Dock;jump|=j.phase()==Phase::Jump;board|=j.phase()==Phase::Board;j.update(100);}assert(j.arrived()&&s.currentStage==21&&valid(s));assert(dock&&jump&&board);assert(j.begin(s,31,100));j.skip();assert(s.currentStage==31&&j.pose().overall==1000&&j.pose().route==1000);assert(j.begin(s,41,100));jump=false;for(int i=0;i<200&&j.active();i++){jump|=j.phase()==Phase::Jump;j.update(100);}assert(!jump&&s.currentStage==41);s.bases[0]=8;seal(s);assert(!valid(s));auto corrupt=initial();corrupt.currentStage=99;assert(!valid(corrupt));for(int stage=1;stage<=100;stage++)assert(planetOf(stage)<8);
+// タップで飛ばす決まり: 読み込み中は無視（終わるまで待つ）・着地の前なら着地の始まりまで・着いていれば何もしない
+static void tapRules(){using chaos::nav::TapAction;using chaos::nav::tapAction;
+ assert(tapAction(false,false,false)==TapAction::None);assert(tapAction(true,true,true)==TapAction::Wait&&tapAction(true,true,false)==TapAction::Wait);
+ assert(tapAction(true,false,true)==TapAction::None&&tapAction(true,false,false)==TapAction::Skip);
+ Save s=initial(1);Journey j;assert(j.begin(s,41,100));const Landing l=landingOf(j);assert(l.valid()&&j.elapsed()<l.start);
+ bool open=true,loading=false,ready=false;int tapSkips=0;
+ for(int i=0;i<3;i++)if(tapAction(open,loading,ready)==TapAction::Skip){skipToLanding(j,l);ready=true;tapSkips++;} // 連打しても飛ばすのは 1 回
+ assert(tapSkips==1&&j.elapsed()>=l.start&&j.active());
+ loading=true;const uint32_t at=j.elapsed();assert(tapAction(open,loading,ready)==TapAction::Wait&&j.elapsed()==at); // 読み込み中のタップは何も動かさない
+ loading=false;j.skip();assert(j.arrived());} // 読み込みが終われば到着
+int main(){tapRules();Save s=initial();assert(valid(s));Journey j;assert(!j.begin(s,101,100)&&!j.begin(s,2,1));assert(j.begin(s,2,100));assert(j.phase()==Phase::Ground);assert(!j.begin(s,3,100));j.cancel();assert(s.currentStage==1&&!j.arrived());assert(j.begin(s,21,100));bool dock=false,jump=false,board=false;for(int i=0;i<300&&j.active();i++){dock|=j.phase()==Phase::Dock;jump|=j.phase()==Phase::Jump;board|=j.phase()==Phase::Board;j.update(100);}assert(j.arrived()&&s.currentStage==21&&valid(s));assert(dock&&jump&&board);assert(j.begin(s,31,100));j.skip();assert(s.currentStage==31&&j.pose().overall==1000&&j.pose().route==1000);assert(j.begin(s,41,100));jump=false;for(int i=0;i<200&&j.active();i++){jump|=j.phase()==Phase::Jump;j.update(100);}assert(!jump&&s.currentStage==41);s.bases[0]=8;seal(s);assert(!valid(s));auto corrupt=initial();corrupt.currentStage=99;assert(!valid(corrupt));for(int stage=1;stage<=100;stage++)assert(planetOf(stage)<8);
  assert(ease(0)==0&&ease(500)==500&&ease(1000)==1000&&ease(2000)==1000);for(uint32_t x=1;x<=1000;x++)assert(ease(x)>=ease(x-1)&&ease(x)<=1000); // 緩急は単調・行き過ぎない
  assert(ease(50)<20&&ease(950)>980); // 動き出しと止まりぎわは緩やか
  const uint16_t routes[][2]={{1,1},{1,2},{40,41},{20,21},{55,71},{71,1}};

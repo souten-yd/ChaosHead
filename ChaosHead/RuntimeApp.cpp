@@ -417,7 +417,7 @@ void draw(){presentSkip=false;
 bool calibrateTilt(){float sum=0;int n=0;for(int i=0;i<10;i++){if(M5.Imu.update()){auto g=M5.Imu.getImuData();sum+=device::imuScreenX(g.accel.x,g.accel.y,g.accel.z);n++;}delay(5);}if(!n)return false;tilt.offset=sum/n;commitRuntimeSettings();return true;}
 const char*deployReason(){switch(battle.lastDeployError){case DeployError::Cooldown:return "COOLDOWN";case DeployError::Energy:return "NOT ENOUGH ENERGY";case DeployError::Capacity:return "SIDE LIMIT REACHED";case DeployError::Finished:return "BATTLE FINISHED";case DeployError::InvalidSlot:return "INVALID SLOT";default:return "DEPLOYMENT NOT READY";}}
 void touch(int x,int y){if(storyPlayer.active()){storyPlayer.input(x,y);return;}if(chapterCard.active){if(chapterCard.tap())chapterDone();return;}
-  if(screen==Screen::Settings){settingsTouch(x,y);return;}if(screen==Screen::Title){titleTouch(x,y);return;}if(screen==Screen::Travel){if(y>=183&&y<213){if(x>=196&&x<252)prepareHangar();else if(x>=256)voyage.skip();}return;}if(screen==Screen::Hangar&&y<25&&x>240){storyEnabled=!storyEnabled;commitRuntimeSettings();message(storyEnabled?"STORY ON / DRAFT":"STORY OFF");return;}forceHud=3;
+  if(screen==Screen::Settings){settingsTouch(x,y);return;}if(screen==Screen::Title){titleTouch(x,y);return;}if(screen==Screen::Travel){if(y>=183&&y<213&&x>=252)prepareHangar();else voyage.tap();return;}   // 中止の四角の外はどこでも = 飛ばす（読み込み中は無視）if(screen==Screen::Hangar&&y<25&&x>240){storyEnabled=!storyEnabled;commitRuntimeSettings();message(storyEnabled?"STORY ON / DRAFT":"STORY OFF");return;}forceHud=3;
  if(screen==Screen::Redesign){if(y>=196){if(x<160){trial.plan=(trial.plan+(x<80?device::RedesignTrial::kPlans-1:1))%device::RedesignTrial::kPlans;trial.load();}else if(x<236)trial.page=(trial.page+1)%trial.pages();else{trial.release();screen=Screen::Diagnostics;}}return;}
  if(screen==Screen::Diagnostics){if(y>=205){if(x<108){audio.stop();storage.images.clear();screen=Screen::Redesign;trial.load();}else if(x<212){if(diagFromSettings){screen=Screen::Settings;settingsScreen.open();}else prepareHangar();}else{audio.setMuted(!audio.muted);device::saveMute(audio.muted);}}else if(y>=170&&y<196){if(x<108){if(calibrateTilt())message("TILT ZEROED");}else if(x<212){tilt.sens=(tilt.sens+1)%device::Tilt::kLevels;commitRuntimeSettings();}else{tilt.on=!tilt.on;commitRuntimeSettings();}}return;}
  if(screen==Screen::Hangar){
@@ -720,7 +720,7 @@ void swTouch(bool pressed,int x,int y,uint32_t now){using namespace chaos::ring;
    case SwView::Hangar:if(id>=0)swHangarAct(id);else if(polar(float(dx),float(dy)).r>=150){tp.drag=true;stageDial.reset();}break;
    case SwView::Deck:swDeckAct(id);break;
    case SwView::Equip:swEquipAct(id);break;
-   case SwView::Travel:if(id==RU::kTrStop)touch(220,195);else if(id==RU::kTrSkip)touch(280,195);break;
+   case SwView::Travel:if(id==RU::kTrStop)touch(280,195);else voyage.tap();break;   // 航行にスキップは無い（読み込みを含むので飛ばせない）
    case SwView::Card:touch(160,120);break;
    case SwView::Story:break;
    case SwView::Battle:
@@ -797,7 +797,7 @@ void ringFrame(uint32_t now,uint32_t dt){
    device::RingHud::BattleExtras x;x.ability=uint8_t(selectedAbility);x.abilityName=baseNames[x.ability];x.practice=practice;x.retreatArmed=retreatArmedAt!=0;x.notice=banner[0]&&!battle.done&&now-seenAt<2500?banner:"";ringHud.battle(battle,x,now);
    if(battle.done)swResultDraw();break;}
   case SwView::Hangar:ringHud.hangar(selectedStage,unlockedNow());swHangarDraw();break;
-  case SwView::Story:ringHud.story(storyPlayer.mouthLevel());swStoryDraw();break;
+  case SwView::Story:ringHud.story(storyPlayer.speakerSide());swStoryDraw();break;
   case SwView::Title:ringHud.plain();swTitleDraw();break;
   case SwView::Deck:ringHud.plain();swDeckDraw(now);break;
   case SwView::Equip:ringHud.plain();swEquipDraw();break;
@@ -818,7 +818,7 @@ void padInput(){
  if(chapterCard.active){touch(160,120);return;}
  switch(screen){
   case Screen::Title:if(titleScreen.menu.confirming){if(a)titleAct(0);else if(b)titleAct(1);}else if(a)titleAct(titleScreen.menu.cursor);else if(b){titleScreen.menu.move(1,save);buzz(Buzz::Tick);}break;   // A=決定 B=次の項目。確認は A=はい B=いいえ
-  case Screen::Travel:if(a)touch(280,195);else if(b)touch(220,195);break;   // A=スキップ B=中止
+  case Screen::Travel:if(b)touch(280,195);else if(a)voyage.tap();break;   // A=飛ばす（タップと同じ） B=中止
   case Screen::Battle:
    if(battle.done){touch(160,136);break;}
    if(a)ringDeploy();   // A=6 時の枠（選んだ枠）を出撃

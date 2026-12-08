@@ -45,7 +45,7 @@ public:
  enum Deck : int8_t { kDkBack = 0, kDkSlotPrev, kDkSlotNext, kDkFilter, kDkCard0, kDkCard1, kDkCard2, kDkCard3, kDkPagePrev, kDkPageNext, kDkEquip };
  enum Equip : int8_t { kEqBack = 0, kEqSlotPrev, kEqSlotNext, kEqWeapon, kEqUp0, kEqUp1, kEqUp2, kEqTech0, kEqTech1, kEqTech2, kEqActive, kEqDeck };
  enum Story : int8_t { kStNext = 0, kStAuto, kStSkip, kStLog, kStLogPrev, kStLogNext, kStLogBack };
- enum Travel : int8_t { kTrStop = 0, kTrSkip };
+ enum Travel : int8_t { kTrStop = 0 };
  enum Result : int8_t { kRsContinue = 0 };
 
  // ---- 画面に出す中身（RuntimeApp.cpp が今の状態から組む）----
@@ -303,7 +303,7 @@ public:
   if (changed(7, s.done(7))) { Tx t(*this); clear(-kR); travelProgress_ = -1; travelLoad_ = 0;
    jp(0, -182, v.head, kSand); d->setClipRect(cx - half(-158) + 4, cy - 170, 2 * half(-158) - 8, 26); jp(0, -157, v.title, kInk); d->clearClipRect();
    jp(0, 84, v.phase, rgb(230, 216, 188));
-   if (!v.loading) { button(kTrStop, -112, 116, 108, 44, "中止"); button(kTrSkip, 4, 116, 108, 44, "スキップ", Tone::Primary); badge(-106, 120, 'B'); badge(106, 120, 'A'); } }
+   if (!v.loading) { button(kTrStop, -54, 116, 108, 44, "中止"); badge(-48, 120, 'B'); en(0, 176, "TAP / A: SKIP", kDim, 2); } }
   int p = v.progress * 280 / 1000; if (p != travelProgress_) { Tx t(*this); rect(-140, 102, 280, 6, rgb(83, 116, 134)); rect(-140, 102, p, 6, rgb(185, 233, 229)); travelProgress_ = p; }
   // 読み込み中: ボタンの場所に「LOADING nn%」と添え書き（変わったときだけ、その帯だけ描く）
   if (v.loading) { Sig l; l.i(v.percent).s(v.note); uint32_t key = l.done(7); if (key != travelLoad_) { Tx t(*this); travelLoad_ = key; rect(-120, 116, 240, 44, 0);

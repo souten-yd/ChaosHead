@@ -54,11 +54,11 @@ private:
  struct ChamberDrawn{int16_t x,y;uint8_t r,state,cool;bool drawn,sel,flash;};ChamberDrawn ch_[chaos::ring::kSlots];
  uint32_t flashUntil_=0;int flashSlot_=-1;
  uint8_t dial_[100];int dialSel_=-1,dialNum_=-1,dialUnlocked_=-1;
- int commLevel_=-1;uint16_t info1Color_=0;
+ int commSide_=-1;uint16_t info1Color_=0;
  const uint16_t*thumbs_=nullptr;uint16_t row_[2*chaos::ring::kOuter/3]{};
 
  void forget(){memset(tick_,kUnknown,sizeof tick_);memset(pip_,kUnknown,sizeof pip_);memset(dial_,kUnknown,sizeof dial_);memset(chipTone_,kUnknown,sizeof chipTone_);
-  energySeg_=notch_=ownSeg_=ownTier_=enemySeg_=enemyTier_=selPip_=energyNum_=ownPct_=enemyPct_=dialSel_=dialNum_=dialUnlocked_=commLevel_=-1;
+  energySeg_=notch_=ownSeg_=ownTier_=enemySeg_=enemyTier_=selPip_=energyNum_=ownPct_=enemyPct_=dialSel_=dialNum_=dialUnlocked_=commSide_=-1;
   pill_[0]=info1_[0]=info2_[0]=char(1);info1Color_=0;for(auto&c:chipText_)c[0]=char(1);pillTone_=kUnknown;info2Color_=0;for(auto&c:ch_)c=ChamberDrawn{};}
 
  // ---- 目盛り（60 本）: 1 フレームに budget 本まで ----
@@ -163,9 +163,10 @@ public:
   if(dialNum_!=stage||dialUnlocked_!=unlocked){char b[24];Tx t(*this);rect(-78,-176,156,52,0);snprintf(b,sizeof b,"%03d",stage);text(0,-161,b,kSand,3);snprintf(b,sizeof b,chaos::kStages[stage-1].bossPercent?"/%03d BOSS":"/%03d",unlocked);text(0,-135,b,chaos::kStages[stage-1].bossPercent?kAmber:kDim,2);dialNum_=stage;dialUnlocked_=unlocked;}
  }
 
- // ---- 物語: 声の強さの目盛り（12 時の左右）。絵と文字は RoundUi.h ----
- void story(int mouth){using namespace chaos::ring;using namespace ui;if(mode_!=Mode::Story)return;stats.frames++;idleTicks();
-  int level=mouth<=0?0:mouth>=5?3:mouth>=3?2:1;if(level!=commLevel_){Tx t(*this);for(int i=0;i<3;i++){uint16_t c=i<level?kAmber:kOff;float a=14+i*5.f;quad(kGaugeR0,kGaugeR1,a,a+3.4f,c);quad(kGaugeR0,kGaugeR1,-a-3.4f,-a,c);}commLevel_=level;}
+ // ---- 物語: 喋っている人の側の輪を光らせる（side: 0 = 喋り手が画面に居ない・1 = 左・2 = 右）。絵と文字は RoundUi.h ----
+ // 点滅はさせない。喋り手が替わったときだけ描く（9 時と 3 時の弧。喋っている側が琥珀・もう片方は消灯）
+ void story(int side){using namespace chaos::ring;using namespace ui;if(mode_!=Mode::Story)return;stats.frames++;idleTicks();
+  if(side!=commSide_){Tx t(*this);for(int i=0;i<3;i++){float a=64+i*14.f;quad(kGaugeR0,kGaugeR1,a,a+11.f,side==2?kAmber:kOff);quad(kGaugeR0,kGaugeR1,-a-11.f,-a,side==1?kAmber:kOff);}commSide_=side;}
  }
 
  // ---- そのほかの画面: 目盛りだけ ----

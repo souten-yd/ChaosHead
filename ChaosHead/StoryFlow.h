@@ -65,6 +65,9 @@ public:
  // 時間で進めるのは着地の始まりまで。SKIP も着地の始まりまで（読み込みは飛ばせないので、着地は読み込みと一緒に見せる）
  void update(uint32_t dt){if(open_&&!loading_&&chaos::nav::advanceToLanding(journey_,landing_,dt))ready_=true;}
  void skip(){if(!open_||loading_)return;chaos::nav::skipToLanding(journey_,landing_);ready_=true;}
+ // 画面のタップ（StopWatch は A ボタンも）= 残りの演出を着地の始まりまで飛ばす。読み込み中は飛ばせない（読み込みが終わるまで待つ）ので無視する
+ enum class Tap:uint8_t{None,Skipped,Loading};
+ Tap tap(){switch(chaos::nav::tapAction(open_,loading_,ready_)){case chaos::nav::TapAction::Skip:skip();return Tap::Skipped;case chaos::nav::TapAction::Wait:return Tap::Loading;default:return Tap::None;}}
  void cancel(){journey_.cancel();open_=ready_=loading_=false;freeArt();}
  // 着地の始まりに着いた（呼ぶ側は戦闘の読み込みを始める）
  bool landingReady()const{return open_&&ready_&&!loading_;}uint16_t target()const{return journey_.target();}
@@ -106,6 +109,6 @@ public:
   ui::Kit k{c};
   // 読み込みの間は止める・飛ばすが効かないのでボタンを出さず、進み具合を控えめに添える
   if(loading_){char b[20];snprintf(b,sizeof b,"LOADING %u%%",unsigned(loadPermille_/10));k.right(310,198,b,ui::rgb(112,134,149));}
-  else{k.button(196,187,56,22,"STOP");k.button(256,187,58,22,"SKIP",ui::Tone::Primary);}}
+  else{k.button(256,187,58,22,"STOP");k.right(248,198,"TAP: SKIP",ui::rgb(112,134,149));}}
 };
 }
