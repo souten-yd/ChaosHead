@@ -33,6 +33,10 @@ def load_batches(roster):
                     lineage.add(name)
                     name = parents[name]
             for mode, clip in row['clips'].items():
+                spins = clip.get('spins', {})
+                if spins and (mode != 'move' or not set(spins) <= set(clip['parts'])
+                              or any(not isinstance(turns, int) for turns in spins.values())):
+                    raise ValueError(f'{key}/{mode}: invalid continuous rotation')
                 if not set(clip['parts']) <= names:
                     raise ValueError(f'{key}/{mode}: a track names an unknown joint')
                 if 'body' in clip:

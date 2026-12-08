@@ -1,0 +1,26 @@
+{
+  "unit": "abyss-lanternmollusk",
+  "source": "../../sprites/abyss-lanternmollusk.png",
+  "sourceSha256": "69273101dc16a8d768df6278ef66b6c1cb42a5b8b2c0dd701368f684a8b85b52",
+  "drawOrder": [
+    "chassis"
+  ],
+  "parts": {
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        8,
+        82
+      ],
+      "pivot": [
+        120,
+        72
+      ],
+      "size": [
+        240,
+        73
+      ],
+      "sha256": "938a9d5f68e745e9d372d9ec9f67a627ac4944e43e2a0d8061521663803af735"
+    }
+  }
+}

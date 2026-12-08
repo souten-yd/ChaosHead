@@ -1,0 +1,77 @@
+{
+  "unit": "null-horizonlock",
+  "source": "../../sprites/null-horizonlock.png",
+  "sourceSha256": "5382570f48fa33cab6086bf8cce1dc0d7e1210414f71977faad12b113f411239",
+  "drawOrder": [
+    "upper_shutter",
+    "lower_shutter",
+    "back_brace",
+    "chassis"
+  ],
+  "parts": {
+    "upper_shutter": {
+      "path": "upper_shutter.png",
+      "origin": [
+        98,
+        18
+      ],
+      "pivot": [
+        13,
+        13
+      ],
+      "size": [
+        145,
+        60
+      ],
+      "sha256": "4479af994a2f58637465cc4f9bf893da5f9b71ba54822bbc65d01a93ef21bbee"
+    },
+    "lower_shutter": {
+      "path": "lower_shutter.png",
+      "origin": [
+        95,
+        98
+      ],
+      "pivot": [
+        16,
+        26
+      ],
+      "size": [
+        137,
+        45
+      ],
+      "sha256": "48ab5e56da190148ecd62d64edde6392b2dc7f4ea69725970542e95ccf7a8b2f"
+    },
+    "back_brace": {
+      "path": "back_brace.png",
+      "origin": [
+        13,
+        4
+      ],
+      "pivot": [
+        22,
+        78
+      ],
+      "size": [
+        50,
+        151
+      ],
+      "sha256": "4670ed984bd98b164ccd01196c963fcfe19d970e0620eb3e4fa3f7f8396fe1bf"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        18,
+        3
+      ],
+      "pivot": [
+        110,
+        151
+      ],
+      "size": [
+        225,
+        151
+      ],
+      "sha256": "0e20e976c8b7d5972b2e6f19544d201c563937aa57c5e61656abe510caad258c"
+    }
+  }
+}

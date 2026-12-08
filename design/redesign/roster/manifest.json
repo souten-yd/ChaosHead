@@ -7,7 +7,7 @@
     "fortress": 12,
     "hybrid": 22,
     "midboss": 25,
-    "boss": 12
+    "boss": 18
   },
   "records": [
     {
@@ -1981,6 +1981,132 @@
         0,
         1774,
         887
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "army-gravelforge",
+      "name": "グラベル・フォージ",
+      "category": "boss",
+      "faction": "human-enemy",
+      "role": "開墾地を押し進む装輪攻城艦",
+      "silhouette": "煤灰色の車体と長い錆赤の砲塔、黄線の前面ランプ",
+      "motionPlan": "車輪で荷重を受け、砲塔を下げて反動を逃がし、突入前にランプを下げる",
+      "path": "sprites/army-gravelforge.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "d5cf2693ffd5508f1fe75000e9b9f067403322e731433abb091c4efce4c6e018",
+      "source": "source/army-gravelforge.png",
+      "sourceRect": [
+        0,
+        0,
+        1939,
+        811
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "orbit-aphelioncrown",
+      "name": "アフェリオン・クラウン",
+      "category": "boss",
+      "faction": "ally-orbit",
+      "role": "重力潮汐に沿う軌道護衛艦",
+      "silhouette": "銀白の割れた輪、槍のような船首、橙の双発機関",
+      "motionPlan": "前後姿勢を整えながら環を開き、双発を揃えて突入する",
+      "path": "sprites/orbit-aphelioncrown.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "36e5e4cc0a44b1b47568845169c4c709fc6340f57a6d83cd81d9b47effe24642",
+      "source": "source/orbit-aphelioncrown.png",
+      "sourceRect": [
+        0,
+        0,
+        1942,
+        809
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "null-horizonlock",
+      "name": "ホライズン・ロック",
+      "category": "boss",
+      "faction": "enemy-null",
+      "role": "航路の重力境界を封鎖",
+      "silhouette": "象牙色の中空機関、紫の上下遮蔽刃、異なる長さの背面支柱",
+      "motionPlan": "背面支柱を縮めて姿勢を取り、二枚の遮蔽刃を時間差で閉じる",
+      "path": "sprites/null-horizonlock.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "5382570f48fa33cab6086bf8cce1dc0d7e1210414f71977faad12b113f411239",
+      "source": "source/null-horizonlock.png",
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "ally-keelmartyr",
+      "name": "キール・マーター",
+      "category": "boss",
+      "faction": "human-ally",
+      "role": "前線で大型機を回収する歩行要塞",
+      "silhouette": "紺の低床甲板、橙白の吊り腕、灰色の支持脚",
+      "motionPlan": "長い吊り腕を折り、接地脚を入れ替えて前端を押し込む",
+      "path": "sprites/ally-keelmartyr.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "1e207c3ec93504d8e8bb4d359b6cefc3494055201d90350539fea96cbaeb3150",
+      "source": "source/ally-keelmartyr.png",
+      "sourceRect": [
+        0,
+        0,
+        2172,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "verdant-canopygoliath",
+      "name": "キャノピー・ゴリアテ",
+      "category": "boss",
+      "faction": "ally-verdant",
+      "role": "群生地と苗床を守る根脚の巨体",
+      "silhouette": "紫の葉装甲、蜜色の種壺、象牙の根爪",
+      "motionPlan": "葉装甲で反動を受け、二節の根爪を根元から振り出す",
+      "path": "sprites/verdant-canopygoliath.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "252ce159c1f1c6f4e14938faccc8f31f2fdb7b05be42255edea242896200359a",
+      "source": "source/verdant-canopygoliath.png",
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "abyss-lanternmollusk",
+      "name": "ランタン・モラスク",
+      "category": "boss",
+      "faction": "enemy-abyss",
+      "role": "深海断層を渡る軟体巨体",
+      "silhouette": "青緑の長い皮膜、半透明の大ひれ、橙の咽頭嚢",
+      "motionPlan": "尾からひれへ収縮波を伝え、咽頭嚢を膨らませてから全身を伸ばす",
+      "path": "sprites/abyss-lanternmollusk.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "69273101dc16a8d768df6278ef66b6c1cb42a5b8b2c0dd701368f684a8b85b52",
+      "source": "source/abyss-lanternmollusk.png",
+      "sourceRect": [
+        0,
+        0,
+        2172,
+        724
       ],
       "status": "static-prototype"
     },

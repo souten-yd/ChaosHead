@@ -1,0 +1,94 @@
+{
+  "unit": "ally-keelmartyr",
+  "source": "../../sprites/ally-keelmartyr.png",
+  "sourceSha256": "1e207c3ec93504d8e8bb4d359b6cefc3494055201d90350539fea96cbaeb3150",
+  "drawOrder": [
+    "boom_root",
+    "boom_tip",
+    "anchor",
+    "rear_leg",
+    "chassis"
+  ],
+  "parts": {
+    "boom_root": {
+      "path": "boom_root.png",
+      "origin": [
+        85,
+        86
+      ],
+      "pivot": [
+        16,
+        18
+      ],
+      "size": [
+        62,
+        26
+      ],
+      "sha256": "e4d68d269c663b84859c64e29c7777475a95d2aa556771c4f15dabf129f6de64"
+    },
+    "boom_tip": {
+      "path": "boom_tip.png",
+      "origin": [
+        146,
+        78
+      ],
+      "pivot": [
+        -2,
+        13
+      ],
+      "size": [
+        64,
+        18
+      ],
+      "sha256": "e2561880a3795cfdf06837eb95e6a0f30566dbccf682e53f0efc00b811d71585"
+    },
+    "anchor": {
+      "path": "anchor.png",
+      "origin": [
+        151,
+        115
+      ],
+      "pivot": [
+        12,
+        6
+      ],
+      "size": [
+        83,
+        40
+      ],
+      "sha256": "5a16ba27515756c3bfdecd35637c7abb7646f786bb96fd2c24fc19d55e0c7740"
+    },
+    "rear_leg": {
+      "path": "rear_leg.png",
+      "origin": [
+        8,
+        115
+      ],
+      "pivot": [
+        35,
+        7
+      ],
+      "size": [
+        65,
+        40
+      ],
+      "sha256": "c08f15d0d3cc7fdf3a8960eadda764e206b1578b713d4aaa46bc54bdcf73a620"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        8,
+        78
+      ],
+      "pivot": [
+        120,
+        76
+      ],
+      "size": [
+        240,
+        77
+      ],
+      "sha256": "20a0db4620521fb56657b8a241f78d19116b366af1fcc067fa51eb9cd2a8e483"
+    }
+  }
+}

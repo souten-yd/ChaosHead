@@ -44,7 +44,8 @@ function paintedKeyframeRig(parts, clips, strideHz, parents = {}) {
       const weight = mode === 'move'
         ? Math.sin(2 * Math.PI * (phase + timing))
         : phase < timing ? phase / timing : (1 - phase) / (1 - timing);
-      poses[name] = [angle * weight, travel * weight, 1 + swell * weight, 0];
+      const spin = (clip.spins?.[name] || 0) * phase * 2 * Math.PI;
+      poses[name] = [angle * weight + spin, travel * weight, 1 + swell * weight, 0];
     }
 
     if (linked.length) {

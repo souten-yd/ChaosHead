@@ -1,0 +1,94 @@
+{
+  "unit": "orbit-aphelioncrown",
+  "source": "../../sprites/orbit-aphelioncrown.png",
+  "sourceSha256": "36e5e4cc0a44b1b47568845169c4c709fc6340f57a6d83cd81d9b47effe24642",
+  "drawOrder": [
+    "top_ring",
+    "bottom_ring",
+    "top_drive",
+    "lower_drive",
+    "chassis"
+  ],
+  "parts": {
+    "top_ring": {
+      "path": "top_ring.png",
+      "origin": [
+        92,
+        62
+      ],
+      "pivot": [
+        10,
+        32
+      ],
+      "size": [
+        74,
+        43
+      ],
+      "sha256": "55369abdd0534767d8c4c951e3006e6e8bc91389f863b62c585da8776b40557a"
+    },
+    "bottom_ring": {
+      "path": "bottom_ring.png",
+      "origin": [
+        92,
+        107
+      ],
+      "pivot": [
+        12,
+        6
+      ],
+      "size": [
+        77,
+        42
+      ],
+      "sha256": "0b09d409990b03f5af4ff665f86af4337de329c652c9c7d01fd4270fce80c5f4"
+    },
+    "top_drive": {
+      "path": "top_drive.png",
+      "origin": [
+        10,
+        70
+      ],
+      "pivot": [
+        43,
+        23
+      ],
+      "size": [
+        60,
+        37
+      ],
+      "sha256": "7b538ee307c1f9a35f1e25f97a536591d09cfbf6bb7130a1234947d5776f1448"
+    },
+    "lower_drive": {
+      "path": "lower_drive.png",
+      "origin": [
+        8,
+        104
+      ],
+      "pivot": [
+        46,
+        16
+      ],
+      "size": [
+        62,
+        37
+      ],
+      "sha256": "9e9c186ff2470ebf95dcda9e7b3ff4215706fa00b8a971e0f78b4f1ffc6cb292"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        23,
+        56
+      ],
+      "pivot": [
+        105,
+        98
+      ],
+      "size": [
+        225,
+        99
+      ],
+      "sha256": "59727cd6d63e545f61c103001ca2461c147c9456d36aefd3304ec45d9fe62a70"
+    }
+  }
+}

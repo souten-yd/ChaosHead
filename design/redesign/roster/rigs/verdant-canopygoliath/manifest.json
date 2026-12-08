@@ -1,0 +1,111 @@
+{
+  "unit": "verdant-canopygoliath",
+  "source": "../../sprites/verdant-canopygoliath.png",
+  "sourceSha256": "252ce159c1f1c6f4e14938faccc8f31f2fdb7b05be42255edea242896200359a",
+  "drawOrder": [
+    "upper_frond",
+    "lower_frond",
+    "wrist",
+    "claws",
+    "heel",
+    "chassis"
+  ],
+  "parts": {
+    "upper_frond": {
+      "path": "upper_frond.png",
+      "origin": [
+        20,
+        3
+      ],
+      "pivot": [
+        93,
+        61
+      ],
+      "size": [
+        131,
+        62
+      ],
+      "sha256": "9d1c2714835b4b9206dbe5d16dd92e9dce23034f55b6bac34b48e0ad789131c1"
+    },
+    "lower_frond": {
+      "path": "lower_frond.png",
+      "origin": [
+        11,
+        53
+      ],
+      "pivot": [
+        96,
+        29
+      ],
+      "size": [
+        121,
+        60
+      ],
+      "sha256": "69be3e53f9721347dfe74ca5f4bc5ae7132cc5b0b6b9189b40d67f242f55509b"
+    },
+    "wrist": {
+      "path": "wrist.png",
+      "origin": [
+        185,
+        61
+      ],
+      "pivot": [
+        18,
+        21
+      ],
+      "size": [
+        59,
+        59
+      ],
+      "sha256": "6925f2d1e37b356f2378d435d0f367f3492fa86e8ffd8a55536300ddf1b23d30"
+    },
+    "claws": {
+      "path": "claws.png",
+      "origin": [
+        195,
+        108
+      ],
+      "pivot": [
+        30,
+        -1
+      ],
+      "size": [
+        49,
+        46
+      ],
+      "sha256": "106add4e5bcdf31e2d3ffe3a779b35a19f2f81becf444ecd6cb5c29b6d321102"
+    },
+    "heel": {
+      "path": "heel.png",
+      "origin": [
+        84,
+        103
+      ],
+      "pivot": [
+        24,
+        8
+      ],
+      "size": [
+        61,
+        51
+      ],
+      "sha256": "db8f9bfed6c74f73f0bcb4b2141e269731828a4d49288c6763cfbd9bc20ddd12"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        11,
+        3
+      ],
+      "pivot": [
+        117,
+        151
+      ],
+      "size": [
+        214,
+        152
+      ],
+      "sha256": "4bcf93d19eabcde6bd7931b10d262380d9b3f5caf51cb81131df3a960e5eeea1"
+    }
+  }
+}

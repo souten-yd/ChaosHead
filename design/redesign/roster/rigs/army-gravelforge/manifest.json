@@ -1,0 +1,111 @@
+{
+  "unit": "army-gravelforge",
+  "source": "../../sprites/army-gravelforge.png",
+  "sourceSha256": "d5cf2693ffd5508f1fe75000e9b9f067403322e731433abb091c4efce4c6e018",
+  "drawOrder": [
+    "turret",
+    "ramp",
+    "wheel_rear",
+    "wheel_middle",
+    "wheel_front",
+    "chassis"
+  ],
+  "parts": {
+    "turret": {
+      "path": "turret.png",
+      "origin": [
+        63,
+        72
+      ],
+      "pivot": [
+        36,
+        22
+      ],
+      "size": [
+        185,
+        35
+      ],
+      "sha256": "d27e16490df76997bd2d07b889958a73bf189ab96aaa1dc6fbb6c7c088103779"
+    },
+    "ramp": {
+      "path": "ramp.png",
+      "origin": [
+        166,
+        118
+      ],
+      "pivot": [
+        20,
+        7
+      ],
+      "size": [
+        82,
+        37
+      ],
+      "sha256": "c5d943471fd360ed988ec8e87532b8c5c7d79f62ef87f9ce67552a871a2e8586"
+    },
+    "wheel_rear": {
+      "path": "wheel_rear.png",
+      "origin": [
+        13,
+        126
+      ],
+      "pivot": [
+        13,
+        13
+      ],
+      "size": [
+        27,
+        27
+      ],
+      "sha256": "64cd98a9dcd844920bf5a9c3efa5c44d35bfcd7a3e19b7008728f7ad74a72dc0"
+    },
+    "wheel_middle": {
+      "path": "wheel_middle.png",
+      "origin": [
+        39,
+        126
+      ],
+      "pivot": [
+        11,
+        13
+      ],
+      "size": [
+        25,
+        27
+      ],
+      "sha256": "6e319b32a637a2181d3df686b148da09757a3d6a090d0c8bf8dd2d12e44777a6"
+    },
+    "wheel_front": {
+      "path": "wheel_front.png",
+      "origin": [
+        63,
+        126
+      ],
+      "pivot": [
+        12,
+        13
+      ],
+      "size": [
+        26,
+        27
+      ],
+      "sha256": "0e23f5aa5f78b30d3cf6d092efd506ef852009c17dcab9935413eb4465e65128"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        8,
+        60
+      ],
+      "pivot": [
+        120,
+        94
+      ],
+      "size": [
+        230,
+        95
+      ],
+      "sha256": "eabadba9d6b3fd788ebf1dabbbd3538c7837c9f3628fdc1a1686dd337ebe2afa"
+    }
+  }
+}
