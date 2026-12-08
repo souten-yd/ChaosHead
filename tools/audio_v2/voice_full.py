@@ -61,6 +61,26 @@ def wait_free():
         time.sleep(15)
 
 
+def spoken_sec(path, thresh=0.03):
+    """声のある長さ（秒）。頭と尻の無音を voice_web.py と同じ決まり（50 ms の RMS が全体の thresh 倍未満）で除く。
+    包みでは無音を削るので、「止まらない」の関門もこの長さで見る（全体の長さだと「読め。」「守る。」のような
+    短い台詞が前後の無音だけで 1 かな 0.7 秒を超え、正しい声を落とした・2026-12-08）"""
+    import numpy as np
+    with wave.open(str(path)) as w:
+        sr, ch, sw, raw = w.getframerate(), w.getnchannels(), w.getsampwidth(), w.readframes(w.getnframes())
+    if sw == 3:  # 24 bit（SonicForge の Irodori の出力）: 下に 0 を足して 32 bit として読む
+        b = np.frombuffer(raw, np.uint8).reshape(-1, 3)
+        raw = np.concatenate([np.zeros((len(b), 1), np.uint8), b], 1).tobytes(); sw = 4
+    x = np.frombuffer(raw, {1: "u1", 2: "<i2", 4: "<i4"}[sw]).astype(np.float32)
+    x = (x - 128 if sw == 1 else x).reshape(-1, ch).mean(1) / float(2 ** (8 * sw - 1) if sw > 1 else 128)
+    win = max(1, int(0.05 * sr))
+    if len(x) < win:
+        return len(x) / sr
+    env = np.sqrt(np.convolve(x * x, np.ones(win) / win, mode="valid"))
+    idx = np.where(env > np.sqrt(np.mean(x * x)) * thresh)[0]
+    return (idx[-1] + win - idx[0]) / sr if len(idx) else len(x) / sr
+
+
 def is_call(text):
     """〈ガッ、ガッ、ガッ〉〈ホゥ……ホゥ〉のような獣の鳴き声だけの行か。
     書き起こしで確かめられず関門を通らないので、打音と同じく声にしない（2026-12-08 利用者の指示で 25 行を作り直した時に決めた）。
@@ -80,6 +100,9 @@ def clean(text):
     radio = text.strip().startswith("《") and text.strip().endswith("》")  # 行ごと《》で包んだ行だけが無線。語の《》は名前の印
     t = KNOCK.sub("", text)
     t = t.replace("〈……〉", "。……。").replace("――", "…").replace("《", "").replace("》", "").replace("『", "").replace("』", "")
+    # 〈〉（心の声・鳴き声の印）は読ませない。残すと Irodori が終わりに一音（「よ」「巣」「ろう」）を足しやすい
+    # （2026-12-08 全台詞の後回しの行で 35 行中 30 行）。心の声らしさは種族の加工の側で付ける
+    t = t.replace("〈", "").replace("〉", "")
     return re.sub(r"^[\s。、…]+", "", t).strip(), radio
 
 
@@ -394,15 +417,18 @@ def main():
             tmp.write_bytes(cand["data"])
             asr_t = R.haas(tmp)
             cer, ratio, words, added = R.compare_full(job["ref"], asr_t)
-            with wave.open(str(tmp)) as w:
-                dur = w.getnframes() / w.getframerate()
+            dur = spoken_sec(tmp)
             spc = round(dur / max(1, len(R.kana(job["ref"]))), 3)
             # 関門: 長さの比 >1.12 は混入・暴走。誤り率 >0.4 は別の文。
             # 1 かなあたり 0.7 秒超は止まらずに上限まで喋った行（後ろの小声は書き起こしに出ない。
             # 実測 2026-12-07 の SonicForge 0.9.0: 1 字 1 秒の上限ちょうどの長さで返った。普通は 0.15〜0.3 秒）
             # 混入・暴走は「付け足し」の比で見る（読みの置き換えで伸びた長さは誤り率の側・2026-12-08）
-            ok = added <= 1.12 and cer <= 0.4 and spc <= 0.7
-            if not ok and job["key"] in accept and added <= 1.5 and spc <= 0.7:
+            # 6 かな以下の短い台詞は 1 語でも 2 秒前後かかる（「読め。」2 かなで 1.8 秒・2026-12-08）ので、1 かなの秒数では
+            # 見ず、声のある長さが 4 秒以内なら止まらずに喋り続けたとはみなさない
+            nk = len(R.kana(job["ref"]))
+            calm = spc <= 0.7 or (nk <= 6 and dur <= 4.0)
+            ok = added <= 1.12 and cer <= 0.4 and calm
+            if not ok and job["key"] in accept and added <= 1.5 and calm:
                 ok = True
                 cand["judge"] = accept[job["key"]]
             cand.update({"ref_text": job["ref"], "asr": asr_t, "kanaErrorRate": cer, "kanaLengthRatio": ratio, "kanaAddedRatio": added, "secPerKana": spc, "misread": words, "status": "ok" if ok else "rejected"})
