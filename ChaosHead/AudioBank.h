@@ -12,6 +12,15 @@ class AudioBank {
  int16_t(*buffers)[kBufSamples]=nullptr; // PSRAM（内部 RAM を背景キャッシュへ回すため）。prepare で確保
  std::atomic<bool> busy[3]{};
  static void release(void*arg,const void*data,uint8_t channel){auto*self=(AudioBank*)arg;if(channel==4){if(self->voice)self->voice->released(data);return;}if(channel!=0)return;for(int i=0;i<3;i++)if(data==self->buffers[i])self->busy[i].store(false,std::memory_order_release);}
+ // SD の機種の確かめ方（CoreS3）。読み取り用の 2.3KB の局所の配列を持つので別の関数に分け、inline させない。
+ // 0.4.1 の実機（StopWatch）で、verifyTrack の frame（2,384 バイト・HTTP の道でも SD 用の配列を確保していた）の上に Wi-Fi の送信が乗り、
+ // loopTask の stack（8KB）があふれて panic した。HTTP の道の frame から外すため（tests にはならない・ELF の frame で確かめる）
+ __attribute__((noinline)) bool verifySdTrack(Track&t,int id){
+  const auto*r=storage.images.record(chaos::AssetKind::Bgm,id);if(!r)return false;CardLease lease;File f=SD.open(r->path,FILE_READ);if(!f||f.size()!=r->bytes)return false;
+  uint8_t header[256];size_t got=f.read(header,sizeof header);if(!chaos::parseWav(header,got,f.size(),t.info)){f.close();return false;}
+  if(!f.seek(0)){f.close();return false;}uint8_t chunk[2048];uint32_t crc=~0u;while(f.available()){size_t n=f.read(chunk,sizeof chunk);if(!n){f.close();return false;}for(size_t i=0;i<n;i++){crc^=chunk[i];for(int j=0;j<8;j++)crc=(crc>>1)^(0xedb88320u&uint32_t(-int32_t(crc&1)));}}
+  t.id=id;t.valid=(~crc)==r->crc;if(t.valid){f.seek(t.info.offset);t.file=f;}else f.close();return t.valid;
+ }
  bool verifyTrack(Track&t,int id){
 if(httpMode()){
   // 曲を 1 本ずつ取って PSRAM へ（予算を超える・取れない・CRC 違いは false＝その曲は鳴らない。ゲームは続く）。
@@ -20,10 +29,7 @@ if(httpMode()){
   if(!fileRead(r->path,p,r->bytes)||chaos::crc32(p,r->bytes)!=r->crc||!chaos::parseWav(p,r->bytes<256?r->bytes:256,r->bytes,info)){free(p);return false;}
   t.info=info;t.id=id;t.valid=true;t.mem=p;t.memBytes=r->bytes;return true;
 }else{
-  const auto*r=storage.images.record(chaos::AssetKind::Bgm,id);if(!r)return false;CardLease lease;File f=SD.open(r->path,FILE_READ);if(!f||f.size()!=r->bytes)return false;
-  uint8_t header[256];size_t got=f.read(header,sizeof header);if(!chaos::parseWav(header,got,f.size(),t.info)){f.close();return false;}
-  if(!f.seek(0)){f.close();return false;}uint8_t chunk[2048];uint32_t crc=~0u;while(f.available()){size_t n=f.read(chunk,sizeof chunk);if(!n){f.close();return false;}for(size_t i=0;i<n;i++){crc^=chunk[i];for(int j=0;j<8;j++)crc=(crc>>1)^(0xedb88320u&uint32_t(-int32_t(crc&1)));}}
-  t.id=id;t.valid=(~crc)==r->crc;if(t.valid){f.seek(t.info.offset);t.file=f;}else f.close();return t.valid;
+  return verifySdTrack(t,id);
 }
  }
  size_t trackBytes()const{size_t n=0;for(const auto&t:tracks)n+=t.memBytes;return n;}

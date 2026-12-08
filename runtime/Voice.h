@@ -35,6 +35,28 @@ constexpr const char* kIndexPath = "/ChaosHead/voice/index.bin";
 
 struct Entry { uint16_t vn, ms; uint32_t bytes, textCrc; };
 
+// 目録（index.bin）を取ったときの段ごとの結果（シリアルの voice の index.stage）。どこで落ちたかを機器の外から見分けるため
+//   size: 大きさが取れない（HEAD の失敗・SD に無い） / too_big: 0 か 256KB 超 / memory: 置き場が取れない / read: 中身が取れない（GET の失敗）
+//   load: 取れたが形が違う（見出し・型・大きさ・CRC・並び） / no_output: 出口が無い / ok: 使える
+enum class Fetch : uint8_t { None, NoOutput, Size, TooBig, Memory, Read, Load, Ok };
+inline const char* name(Fetch f) {
+  switch (f) { case Fetch::NoOutput: return "no_output"; case Fetch::Size: return "size"; case Fetch::TooBig: return "too_big"; case Fetch::Memory: return "memory";
+    case Fetch::Read: return "read"; case Fetch::Load: return "load"; case Fetch::Ok: return "ok"; default: return "none"; }
+}
+constexpr size_t kWholeMax = 256 * 1024;
+// 小さい物を丸ごと取る共通の手順（HTTP の機種: 大きさ → 置き場 → 中身）。assets は fileSize(path,total) と readFile(path,buf,n) を持つ物
+// （runtime/HttpAssets.h の HttpAssetSource）。fileSize の戻り値の型は Ok を持つ列挙（FetchStatus）。buf は呼び側が free
+template <class Assets>
+Fetch fetchWhole(Assets& assets, const char* path, void* (*alloc)(size_t), void (*release)(void*), uint8_t*& buf, size_t& n) {
+  buf = nullptr; n = 0; size_t total = 0;
+  using Status = decltype(assets.fileSize(path, total));
+  if (assets.fileSize(path, total) != Status::Ok) return Fetch::Size;
+  if (!total || total > kWholeMax) return Fetch::TooBig;
+  uint8_t* b = static_cast<uint8_t*>(alloc(total)); if (!b) return Fetch::Memory;
+  if (!assets.readFile(path, b, total)) { release(b); return Fetch::Read; }
+  buf = b; n = total; return Fetch::Ok;
+}
+
 // index.bin の読み取り専用の見え方（バイト列は呼び側が持つ）。声の有無・長さ・大きさ・台詞の CRC を引く
 class Index {
   const uint8_t* p_ = nullptr; uint16_t count_ = 0;
@@ -70,7 +92,8 @@ struct Source {
   virtual bool open(const char* path, uint32_t bytes) = 0;   // 取り始める（非同期でもよい）。始められなければ false
   virtual int read(uint8_t* dst, size_t n) = 0;              // >0: 読めた / 0: まだ来ていない / <0: 失敗
   virtual void close() = 0;
-  virtual bool whole(const char* path, uint8_t*& buf, size_t& n) = 0;  // 小さい物（index.bin）を丸ごと取る。buf は呼び側が free
+  virtual Fetch whole(const char* path, uint8_t*& buf, size_t& n) = 0;  // 小さい物（index.bin）を丸ごと取る。Ok のとき buf は呼び側が free
+  virtual const char* why() const { return ""; }                       // 最後に始められなかった・途中で落ちた理由（診断用の短い語）
   virtual ~Source() = default;
 };
 // 音の出口。begin は非同期（pump で流す）。busy は流している間 true
@@ -83,7 +106,8 @@ struct Out {
   virtual void setLevel(uint8_t level) = 0;
   virtual void released(const void*) {}        // スピーカーが 1 枚使い終えた通知（再生タスクから呼ばれる）
   virtual uint32_t errors() const { return 0; }  // 流している途中の失敗（途中で止まった・時間切れ）の数
-  virtual bool whole(const char* path, uint8_t*& buf, size_t& n) = 0;
+  virtual Fetch whole(const char* path, uint8_t*& buf, size_t& n) = 0;
+  virtual const char* why() const { return ""; }  // 最後に begin が失敗した・途中で止まった理由（診断用）
   virtual ~Out() = default;
 };
 // 単一の書き手・単一の読み手のバイト列の輪（HTTP の取り込みタスク → 再生）。容量は 2 のべき乗
@@ -123,6 +147,9 @@ class Controller {
  public:
   uint32_t played = 0, noVoice = 0, stale = 0, failed = 0, stopped = 0;
   uint32_t lastVn = kNone; char lastFile[48] = ""; Result last = Result::None; uint16_t lastMs = 0;
+  // 診断（シリアルの voice）: 目録を取った段の結果・試した回数・大きさ、follow が最後に受け取った台詞の位置（場面の外は -1 のまま上書きしない）と、受け取った行の数
+  Fetch indexStage = Fetch::None; uint32_t indexTries = 0, indexBytes = 0;
+  int followScene = -1, followLine = -1; uint32_t followLines = 0;
   ~Controller() { free(indexBuf_); }
   void attach(Out* o) { out_ = o; }
   void setLevel(uint8_t l) { level_ = l > 10 ? 10 : l; if (out_) out_->setLevel(level_); }
@@ -133,13 +160,16 @@ class Controller {
   bool indexReady() const { return index_.ready(); }
   uint16_t indexCount() const { return index_.count(); }
   uint32_t errors() const { return out_ ? out_->errors() : 0; }
-  void preload(uint32_t nowMs) { ensureIndex(nowMs); }   // 読み込み画面で目録を取る（会話の途中で通信しない）
+  // 読み込み画面で目録を取る（会話の途中で通信しない）。読み込み画面は待ってよいので、15 秒の間隔を待たずに取り直す
+  void preload(uint32_t nowMs) { ensureIndex(nowMs, true); }
+  const char* why() const { return out_ ? out_->why() : "no_output"; }
   void pump() { if (out_) out_->pump(); }
   void released(const void* d) { if (out_) out_->released(d); }
   // 台詞を出している間は scene>=0。出していない（場面なし）は scene<0
   void follow(uint32_t nowMs, int scene, int line, const char* text) {
     if (scene < 0 || line < 0) { if (scene_ != kNone) { halt(); scene_ = line_ = kNone; } return; }
     if (uint32_t(scene) == scene_ && uint32_t(line) == line_) return;
+    followScene = scene; followLine = line; followLines++;
     halt(); scene_ = uint32_t(scene); line_ = uint32_t(line); start(nowMs, text);
   }
   void stop() { halt(); scene_ = line_ = kNone; }           // 場面の外へ出る・音を止める。次の follow で同じ行でも鳴らし直す
@@ -149,13 +179,16 @@ class Controller {
  private:
   void halt() { if (out_ && out_->busy()) { out_->stop(); stopped++; } else if (out_) out_->stop(); }
   void note(Result r) { last = r; }
-  bool ensureIndex(uint32_t nowMs) {
+  bool ensureIndex(uint32_t nowMs, bool force = false) {
     if (index_.ready()) return true;
-    if (!out_ || (indexTried_ && nowMs - indexTryAt_ < 15000)) return false;   // 取れなかったら 15 秒は試さない
-    indexTried_ = true; indexTryAt_ = nowMs;
+    if (!out_) { indexStage = Fetch::NoOutput; return false; }
+    if (!force && indexTried_ && nowMs - indexTryAt_ < 15000) return false;   // 会話の途中は、取れなかったら 15 秒は試さない（取るのは描画と同じ流れで待つため）
+    indexTried_ = true; indexTryAt_ = nowMs; indexTries++;
     uint8_t* b = nullptr; size_t n = 0;
-    if (!out_->whole(kIndexPath, b, n)) return false;
-    if (!index_.load(b, n)) { free(b); return false; }
+    indexStage = out_->whole(kIndexPath, b, n);
+    if (indexStage != Fetch::Ok) { free(b); return false; }
+    indexBytes = uint32_t(n);
+    if (!index_.load(b, n)) { free(b); indexStage = Fetch::Load; return false; }
     indexBuf_ = b; return true;
   }
   void start(uint32_t nowMs, const char* text) {

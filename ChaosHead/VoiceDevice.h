@@ -4,6 +4,7 @@
 #include "VoiceSd.h"
 #include "VoiceHttp.h"
 namespace device {
-inline chaos::voice::Source&voiceSource(){static VoiceSdSource sd;static VoiceHttpSource http;if(httpMode())return http;return sd;}
+inline VoiceHttpSource&voiceHttp(){static VoiceHttpSource http;return http;}   // 診断（シリアルの voice の http）からも見る
+inline chaos::voice::Source&voiceSource(){static VoiceSdSource sd;if(httpMode())return voiceHttp();return sd;}
 inline VoiceSpeaker&voiceOut(){static VoiceSpeaker out(voiceSource);return out;}
 }
