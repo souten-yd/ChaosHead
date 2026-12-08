@@ -56,6 +56,7 @@ public:
  bool stackPsram=false;uint32_t taskFailures=0,fetched=0;   // 診断（シリアルの voice の http）
  const char*why()const override{return why_.load();}
  bool hasTask()const{return task_!=nullptr;}
+ uint32_t stackFreeMin()const{return task_?uint32_t(uxTaskGetStackHighWaterMark(task_)):0;}   // 取り込みタスクの stack の残りの最小（バイト）
  bool open(const char*path,uint32_t bytes)override{
   auto&n=net();
   if(!n.wifiUp()){why_.store("no_wifi");return false;}if(!n.configured()){why_.store("no_asset_url");return false;}

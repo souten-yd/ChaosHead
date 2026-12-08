@@ -41,7 +41,7 @@
 6. SD から `/ChaosHead/voice/` を抜く・`index.bin` を壊す: 声なしで会話が進む（`index.ready`=0・クラッシュなし）。
 7. `C "mute on"` で声も無音（`voice` の `muted`=1）。`mute off` で戻る。設定で声の音量を 0 にすると声を読み込まない（`result`=`off`）。
 8. FPS・メモリ: 会話中の `stats` の `fps`・`psram.free`・`int_min` を、声あり／音量 0 で比べる。声の開始時に PSRAM が 24KB（バッファ）だけ減り、`audio.stop`（ハンガーへ戻る）で戻る。SD の読みは BGM と合わせて 1 フレームの `sections_ms.sd` を見る。
-9. StopWatch: 同じ手順（2〜7）。`voice` の `source`=`http`・`http.task`=1・`http.psram_stack`=1（読み込み画面で目録を取ったときにタスクを作る）・声が鳴るたびに `http.fetched` が増え、サーバーのログに `/ChaosHead/voice/<..>/<番号>.wav` の GET が出る。サーバーを止める・Wi-Fi を切る: 声が鳴らず会話が進む。戻すと次の行から鳴る（目録は取れなかったときだけ、会話の途中は 15 秒あけて再取得。読み込み画面ではそのたびに取り直す）。
+9. StopWatch: 同じ手順（2〜7）。`voice` の `source`=`http`・`http.task`=1・`http.psram_stack`=1（読み込み画面で目録を取ったときにタスクを作る）・声が鳴るたびに `http.fetched` が増え、`stack.loop_free_min`（loopTask の stack 8KB の残りの最小。`stats` の `loop_stack_free_min` も同じ）が 1500 を切らない（0.4.1 の最初の版はシリアルの `battle 1 real` の読み込みで loopTask の stack があふれて panic した。`stack.voice_free_min` は声のタスク・`internal` は内部 RAM の空き・最大の塊・起動からの最小）、サーバーのログに `/ChaosHead/voice/<..>/<番号>.wav` の GET が出る。サーバーを止める・Wi-Fi を切る: 声が鳴らず会話が進む。戻すと次の行から鳴る（目録は取れなかったときだけ、会話の途中は 15 秒あけて再取得。読み込み画面ではそのたびに取り直す）。
 合格の基準: 上の 1〜9 を満たす。会話の描画の FPS が声なしと変わらない（差は測って別の記録へ）。再生中に `voice` の `errors` が増えない。ヒープ・PSRAM が会話を繰り返しても下がり続けない。
 
 ## 4. 64 体戦闘と最大負荷
