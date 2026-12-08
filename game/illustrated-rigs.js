@@ -1,5 +1,12 @@
 // Catalog IDs stay stable across saves and both versions of the battle engine.
 const illustratedRigs = new Map([
+  ['enemy-24@8', {ready:reedRunnerReady, draw:drawReedRunner, size:0.25, altitude:5, stock:1, alternate:{6:'finisher'}, placement:'human-reedrunner', regular:true}],
+  ['enemy-47@64', {ready:reedRunnerReady, draw:drawReedRunner, size:0.25, altitude:5, stock:0, alternate:{6:'finisher'}, placement:'human-reedrunner', regular:true}],
+  ['wildlife-08@9', {ready:reedstriderReady, draw:drawReedstrider, size:0.26, altitude:5, stock:3, alternate:{6:'finisher'}, placement:'wildlife-reedstrider', regular:true}],
+  ['wildlife-17@16', {ready:stoneshovelReady, draw:drawStoneshovel, size:0.26, altitude:3, stock:0, alternate:{6:'finisher'}, placement:'wildlife-stoneshovel', regular:true}],
+  ['enemy-swarm-08@20', {ready:gyromantisReady, draw:drawGyromantis, size:0.27, altitude:5, stock:3, alternate:{6:'finisher'}, placement:'swarm-gyromantis', regular:true}],
+  ['enemy-null-18@42', {ready:parallaxReady, draw:drawParallax, size:0.25, altitude:6, stock:3, alternate:{6:'finisher'}, placement:'null-parallax', regular:true}],
+  ['wildlife-37@72', {ready:ribbonrayReady, draw:drawRibbonray, size:0.27, altitude:5, stock:4, alternate:{6:'finisher'}, placement:'wildlife-ribbonray', regular:true}],
   ['enemy-abyss-17@61', {ready:coilWispReady, draw:drawCoilWisp, size:.24, altitude:6, stock:2, alternate:{6:'finisher'}, placement:'abyss-coilwisp', regular:true}],
   ['enemy-abyss-19@61', {ready:amberNettleReady, draw:drawAmberNettle, size:.24, altitude:6, stock:4, alternate:{6:'finisher'}, placement:'abyss-ambernettle', regular:true}],
   ['enemy-abyss-27@61', {ready:tailShuntReady, draw:drawTailShunt, size:.24, altitude:6, stock:2, alternate:{6:'finisher'}, placement:'abyss-tailshunt', regular:true}],

@@ -229,3 +229,9 @@ Stage 61 uses three articulated Abyss variants. Coil Wisp
 (`enemy-abyss-17`) sweeps its tendrils, Amber Nettle (`enemy-abyss-19`)
 contracts the bell as its filaments trail, and Tail Shunt
 (`enemy-abyss-27`) twists its trunk to swing the fan tail.
+
+Reed Runner telescopes its mast and swivels its rangefinder in stages
+8 and 64, using the original machinegun and beam attack settings
+respectively. The existing Reedstrider, Stoneshovel, Gyromantis,
+Parallax and Ribbon Ray rigs also animate their story placements in
+stages 9, 16, 20, 42 and 72.

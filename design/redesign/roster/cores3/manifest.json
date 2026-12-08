@@ -31,6 +31,22 @@
       "crc32": 1167111426
     },
     {
+      "id": 280,
+      "stage": 8,
+      "regular": true,
+      "alternates": [
+        6
+      ],
+      "path": "illustrated-enemy-24-stage-8.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 43,
+      "bytes": 346752,
+      "sha256": "b2ed565bd8d18e3d296e12dbf90079ccc4a63fa18a9ab19214f1274dc3913d9a",
+      "crc32": 4071084993
+    },
+    {
       "id": 283,
       "alternates": [],
       "path": "illustrated-enemy-27.rgb",
@@ -73,6 +89,22 @@
       "bytes": 411264,
       "sha256": "d86620db68f15d7e6f1edf189a2fc7e7d472cc63d04bf36a7045276295f7b94f",
       "crc32": 2908462703
+    },
+    {
+      "id": 303,
+      "stage": 64,
+      "regular": true,
+      "alternates": [
+        6
+      ],
+      "path": "illustrated-enemy-47-stage-64.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 43,
+      "bytes": 346752,
+      "sha256": "b2ed565bd8d18e3d296e12dbf90079ccc4a63fa18a9ab19214f1274dc3913d9a",
+      "crc32": 4071084993
     },
     {
       "id": 315,
@@ -150,11 +182,43 @@
       "crc32": 557834762
     },
     {
+      "id": 520,
+      "stage": 9,
+      "regular": true,
+      "alternates": [
+        6
+      ],
+      "path": "illustrated-wildlife-08-stage-9.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 43,
+      "bytes": 346752,
+      "sha256": "372c558a7752f599d31bda21bff3d376bcb014fed4257b7a130cebe8f2ebc448",
+      "crc32": 1638502135
+    },
+    {
       "id": 521,
       "alternates": [
         6
       ],
       "path": "illustrated-wildlife-09.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 43,
+      "bytes": 346752,
+      "sha256": "a1eac43d14855e6a587d48d0ead87cc69517128dc7294efb73d5a42259a23755",
+      "crc32": 1705577838
+    },
+    {
+      "id": 529,
+      "stage": 16,
+      "regular": true,
+      "alternates": [
+        6
+      ],
+      "path": "illustrated-wildlife-17-stage-16.rgb",
       "format": "rgb565le-frames",
       "width": 72,
       "height": 56,
@@ -306,6 +370,22 @@
       "bytes": 346752,
       "sha256": "6174a5ceb61a2ba54dc4463b0786d602d356755e6688c4cf4f6cd9cca6ef136d",
       "crc32": 3738351653
+    },
+    {
+      "id": 549,
+      "stage": 72,
+      "regular": true,
+      "alternates": [
+        6
+      ],
+      "path": "illustrated-wildlife-37-stage-72.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 43,
+      "bytes": 346752,
+      "sha256": "9ab9acb0149e10a5bb84a47f7aa4f2f1a352d4532199d1c73cb989a65c77283d",
+      "crc32": 247715504
     },
     {
       "id": 550,
@@ -738,6 +818,22 @@
       "crc32": 3830783766
     },
     {
+      "id": 2568,
+      "stage": 20,
+      "regular": true,
+      "alternates": [
+        6
+      ],
+      "path": "illustrated-enemy-swarm-08-stage-20.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 43,
+      "bytes": 346752,
+      "sha256": "fbafb96d8d9c7057df42a6d148abf2eec7336102fb53a8c3ffd8d88332b296f0",
+      "crc32": 3563621403
+    },
+    {
       "id": 2583,
       "alternates": [
         4,
@@ -809,6 +905,22 @@
       "bytes": 411264,
       "sha256": "6d1f0c86177910dd7a8d04a9d0e9884fb303d89d24bc02dcfb86b851f35bfcba",
       "crc32": 4066031431
+    },
+    {
+      "id": 2834,
+      "stage": 42,
+      "regular": true,
+      "alternates": [
+        6
+      ],
+      "path": "illustrated-enemy-null-18-stage-42.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 43,
+      "bytes": 346752,
+      "sha256": "414056bf16e5db2228c7b8dfc7f5c1857deaafe350607421d8d02cde10509e20",
+      "crc32": 3973362290
     }
   ]
 }

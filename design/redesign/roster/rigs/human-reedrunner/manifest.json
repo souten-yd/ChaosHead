@@ -1,0 +1,94 @@
+{
+  "unit": "human-reedrunner",
+  "source": "../../sprites/human-reedrunner.png",
+  "sourceSha256": "9b32edf4c8c6695156fb50d0f1bc8127b2ffe154ac43cdacd6823e805d4a9f74",
+  "drawOrder": [
+    "rear_wheels",
+    "front_wheel",
+    "mast",
+    "chassis",
+    "scope"
+  ],
+  "parts": {
+    "rear_wheels": {
+      "path": "rear_wheels.png",
+      "origin": [
+        57,
+        123
+      ],
+      "pivot": [
+        35,
+        16
+      ],
+      "size": [
+        76,
+        32
+      ],
+      "sha256": "82f2d1e313b9bc15f85f8df80255d93f8ee67de280dc6af41ead758dab1510bc"
+    },
+    "front_wheel": {
+      "path": "front_wheel.png",
+      "origin": [
+        147,
+        121
+      ],
+      "pivot": [
+        25,
+        17
+      ],
+      "size": [
+        46,
+        34
+      ],
+      "sha256": "922b3b8f9033a2cb0ff579d456fcab8271296002c0a9cb87c4af576e8c638d57"
+    },
+    "mast": {
+      "path": "mast.png",
+      "origin": [
+        86,
+        34
+      ],
+      "pivot": [
+        13,
+        56
+      ],
+      "size": [
+        22,
+        58
+      ],
+      "sha256": "b8b63a2a269495faf7abe11db1ddba2da2c0e8236e98075c6f2b76f88f0b8d4e"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        57,
+        18
+      ],
+      "pivot": [
+        71,
+        136
+      ],
+      "size": [
+        141,
+        123
+      ],
+      "sha256": "11995c7bc3f3cc3406fa4279ce2a935e2dc30e00316e4eca984d1c51260353d9"
+    },
+    "scope": {
+      "path": "scope.png",
+      "origin": [
+        78,
+        3
+      ],
+      "pivot": [
+        20,
+        24
+      ],
+      "size": [
+        41,
+        33
+      ],
+      "sha256": "25b5405ea870a08980e71de7bb19778d3d770b8c1359a90157d606505059ca57"
+    }
+  }
+}
