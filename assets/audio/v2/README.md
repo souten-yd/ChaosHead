@@ -9,6 +9,8 @@ v1（この上の `assets/audio/`）は上書きしていません。ゲーム�
 
 効果音は key ごとに選んだ方が鳴ります（`sfx_pick.json`。2026-12-07 の選択は `defeat` だけ手元の合成 `sfx/`、残りの 57 は Stable Audio `sfx_sa/`）。
 
+機器（CoreS3・StopWatch）も 0.4.2 から v2 が鳴ります（`device.json`・`tools/audio_v2/device_audio.py`。勢力×役は manifest の maps、効果音は `sfx_pick.json` で選び、16 kHz モノラルの 17〜19 秒のループと v1 と同じ 44 の key に作り直す）。
+
 設計は [docs/AUDIO_REDESIGN.md](../../../docs/AUDIO_REDESIGN.md)、新旧の聞き比べは [preview/audio-v2.html](../../../preview/audio-v2.html) にあります。
 
 - `bgm/`: 場面・勢力・ボスの曲
@@ -34,3 +36,4 @@ v1（この上の `assets/audio/`）は上書きしていません。ゲーム�
 4. `master.py`
 5. `tools/build_browser_game.py`
 6. `tools/audio_v2/build_listen.py`
+7. `tools/audio_v2/device_audio.py plan`（機器の音の切り出し・長さ・音量を決め直す）→ `tools/build_runtime_pack.py`

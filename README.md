@@ -1,6 +1,6 @@
 # CHAOS HEAD
 
-A playable siege prototype for the browser and M5Stack CoreS3 (firmware **v0.4.1**). Both versions use the same C++ combat and progression kernel. **CoreS3 builds use Arduino-ESP32 3.3.13**, pinned to pioarduino platform `55.03.313`, M5Unified `0.3.1` and M5GFX `0.3.1`.
+A playable siege prototype for the browser and M5Stack CoreS3 (firmware **v0.4.2**). Both versions use the same C++ combat and progression kernel. **CoreS3 builds use Arduino-ESP32 3.3.13**, pinned to pioarduino platform `55.03.313`, M5Unified `0.3.1` and M5GFX `0.3.1`.
 
 ## Play in a browser
 
@@ -62,7 +62,7 @@ Legacy `stage`, `credits` and `up` NVS keys remain untouched. Migration preserve
 - Native runtime under ASan/UBSan: ID/deck/stage/save validation, cache budget/allocator failures, corrupt assets, directional movement, all seven damaging attacks, death lifetime, organic boss phases, pool capacity, win/loss, rewards and all 500 rig files.
 - All original 500 PNG/RGB pairs, checksums, references and exact rig rest poses: [asset report](evidence/runtime-assets.json). The largest tested stage image plan is recorded in the report; this is a computed asset size, **not a device memory or FPS measurement**.
 - Browser manual deployment, actual audio playback, pause, damaging black-hole attacks, boss appearance, ordinary victory/defeat, independent upgrades, reward/unlock, save reload and corrupt-save recovery: [game report](evidence/browser-game.json).
-- Existing Combat Lab and Sound Lab checks remain available. All 218 distributed audio files are decoded and checked for format, clipping and near-silence.
+- Existing Combat Lab and Sound Lab checks remain available. Since firmware 0.4.2 the device audio (CoreS3 SD and the StopWatch HTTP copy) is made from the v2 sound set (`assets/audio/v2`, `tools/audio_v2/device_audio.py`, decisions in `assets/audio/v2/device.json`): 60 faction×role BGM slots share 20 beat-aligned 17–19 s loops, and 44 effects and 5 cues keep the v1 keys and order. `tools/verify_audio.py` decodes every installed WAV and checks format, size budgets, clipping, near-silence and loop seams ([report](evidence/audio-device-verification.json)); `--v1` still checks the 218 original v1 files.
 - GitHub Actions compiles both firmware builds (`cores3`, `cores3-launcher`), repeats native, asset and browser verification and builds nothing into the repository: distribution ZIPs are attached to the [`dev` release](https://github.com/souten-yd/ChaosHead/releases/tag/dev) by `tools/publish_release.py`, which runs `tests/test_dist.py` against the freshly built `dist/` before uploading.
 - **On the device (CoreS3, 2026-12-06, sound muted):** normal battle (stage 40, ~30 units) averages about 29 fps before the every-other-frame HUD (about 33 fps with it), but the 95th-percentile frame is about 50 ms, so **30 fps is not claimed**; the 60-unit stress bench runs at about 16 fps. Image SD reads in battle: 0. BGM queue gaps: 0. LCD read-back equals the framebuffer (0 differing pixels in 8 modes and 18 checks during a 10-minute soak). Raw data: [evidence/device/](evidence/device/).
 

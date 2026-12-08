@@ -1,0 +1,679 @@
+{
+ "source": "assets/audio/v2 (device.json device-v2.1)",
+ "wavFormat": "16000Hz mono PCM16",
+ "totals": {
+  "bgmSlots": 60,
+  "bgmFiles": 20,
+  "sfx": 44,
+  "cues": 5,
+  "bgmBytes": 11401542,
+  "sfxBytes": 1870868,
+  "cueBytes": 1920220
+ },
+ "clipping": false,
+ "nearSilence": false,
+ "loopSeamsOk": true,
+ "measurements": [
+  {
+   "group": "bgm",
+   "key": "battle_human-ally",
+   "path": "/ChaosHead/audio/bgm/battle_human-ally.wav",
+   "bytes": 548468,
+   "seconds": 17.138,
+   "peakDbfs": -1.72,
+   "rmsDbfs": -17.73,
+   "loopJump": 0.08917,
+   "seamRatio": 1.383
+  },
+  {
+   "group": "bgm",
+   "key": "large_unit",
+   "path": "/ChaosHead/audio/bgm/large_unit.wav",
+   "bytes": 556944,
+   "seconds": 17.403,
+   "peakDbfs": -1.22,
+   "rmsDbfs": -17.73,
+   "loopJump": 0.15738,
+   "seamRatio": 1.141
+  },
+  {
+   "group": "bgm",
+   "key": "boss_human",
+   "path": "/ChaosHead/audio/bgm/boss_human.wav",
+   "bytes": 596326,
+   "seconds": 18.634,
+   "peakDbfs": -1.0,
+   "rmsDbfs": -17.73,
+   "loopJump": 0.02597,
+   "seamRatio": 1.303
+  },
+  {
+   "group": "bgm",
+   "key": "victory",
+   "path": "/ChaosHead/audio/bgm/victory.wav",
+   "bytes": 548900,
+   "seconds": 17.152,
+   "peakDbfs": -2.27,
+   "rmsDbfs": -17.73,
+   "loopJump": 0.00836,
+   "seamRatio": 2.141
+  },
+  {
+   "group": "bgm",
+   "key": "battle_human-enemy",
+   "path": "/ChaosHead/audio/bgm/battle_human-enemy.wav",
+   "bytes": 567214,
+   "seconds": 17.724,
+   "peakDbfs": -1.06,
+   "rmsDbfs": -17.73,
+   "loopJump": 0.05164,
+   "seamRatio": 1.002
+  },
+  {
+   "group": "bgm",
+   "key": "battle_wildlife",
+   "path": "/ChaosHead/audio/bgm/battle_wildlife.wav",
+   "bytes": 538144,
+   "seconds": 16.816,
+   "peakDbfs": -1.04,
+   "rmsDbfs": -17.73,
+   "loopJump": 0.00302,
+   "seamRatio": 1.071
+  },
+  {
+   "group": "bgm",
+   "key": "boss_beast",
+   "path": "/ChaosHead/audio/bgm/boss_beast.wav",
+   "bytes": 569120,
+   "seconds": 17.784,
+   "peakDbfs": -1.12,
+   "rmsDbfs": -17.73,
+   "loopJump": 0.07266,
+   "seamRatio": 1.073
+  },
+  {
+   "group": "bgm",
+   "key": "battle_ally-prism",
+   "path": "/ChaosHead/audio/bgm/battle_ally-prism.wav",
+   "bytes": 568872,
+   "seconds": 17.776,
+   "peakDbfs": -1.59,
+   "rmsDbfs": -17.73,
+   "loopJump": 0.05521,
+   "seamRatio": 1.114
+  },
+  {
+   "group": "bgm",
+   "key": "boss_crystal",
+   "path": "/ChaosHead/audio/bgm/boss_crystal.wav",
+   "bytes": 576428,
+   "seconds": 18.012,
+   "peakDbfs": -1.01,
+   "rmsDbfs": -17.73,
+   "loopJump": 0.12216,
+   "seamRatio": 1.664
+  },
+  {
+   "group": "bgm",
+   "key": "battle_ally-orbit",
+   "path": "/ChaosHead/audio/bgm/battle_ally-orbit.wav",
+   "bytes": 591002,
+   "seconds": 18.467,
+   "peakDbfs": -2.94,
+   "rmsDbfs": -17.73,
+   "loopJump": 0.0065,
+   "seamRatio": 1.103
+  },
+  {
+   "group": "bgm",
+   "key": "boss_deep",
+   "path": "/ChaosHead/audio/bgm/boss_deep.wav",
+   "bytes": 559776,
+   "seconds": 17.492,
+   "peakDbfs": -1.55,
+   "rmsDbfs": -17.73,
+   "loopJump": 0.03079,
+   "seamRatio": 1.038
+  },
+  {
+   "group": "bgm",
+   "key": "battle_ally-verdant",
+   "path": "/ChaosHead/audio/bgm/battle_ally-verdant.wav",
+   "bytes": 558318,
+   "seconds": 17.446,
+   "peakDbfs": -2.31,
+   "rmsDbfs": -17.73,
+   "loopJump": 0.01801,
+   "seamRatio": 1.003
+  },
+  {
+   "group": "bgm",
+   "key": "battle_hybrid",
+   "path": "/ChaosHead/audio/bgm/battle_hybrid.wav",
+   "bytes": 585218,
+   "seconds": 18.287,
+   "peakDbfs": -3.61,
+   "rmsDbfs": -17.73,
+   "loopJump": 0.09912,
+   "seamRatio": 1.113
+  },
+  {
+   "group": "bgm",
+   "key": "battle_enemy-iron",
+   "path": "/ChaosHead/audio/bgm/battle_enemy-iron.wav",
+   "bytes": 599596,
+   "seconds": 18.736,
+   "peakDbfs": -4.07,
+   "rmsDbfs": -17.73,
+   "loopJump": 0.01566,
+   "seamRatio": 1.145
+  },
+  {
+   "group": "bgm",
+   "key": "boss_machine",
+   "path": "/ChaosHead/audio/bgm/boss_machine.wav",
+   "bytes": 581850,
+   "seconds": 18.181,
+   "peakDbfs": -1.0,
+   "rmsDbfs": -17.74,
+   "loopJump": 0.06891,
+   "seamRatio": 1.702
+  },
+  {
+   "group": "bgm",
+   "key": "battle_enemy-crystal",
+   "path": "/ChaosHead/audio/bgm/battle_enemy-crystal.wav",
+   "bytes": 576272,
+   "seconds": 18.007,
+   "peakDbfs": -1.73,
+   "rmsDbfs": -17.74,
+   "loopJump": 0.03018,
+   "seamRatio": 1.137
+  },
+  {
+   "group": "bgm",
+   "key": "battle_enemy-abyss",
+   "path": "/ChaosHead/audio/bgm/battle_enemy-abyss.wav",
+   "bytes": 584920,
+   "seconds": 18.277,
+   "peakDbfs": -4.58,
+   "rmsDbfs": -17.73,
+   "loopJump": 0.02945,
+   "seamRatio": 1.074
+  },
+  {
+   "group": "bgm",
+   "key": "battle_enemy-swarm",
+   "path": "/ChaosHead/audio/bgm/battle_enemy-swarm.wav",
+   "bytes": 570750,
+   "seconds": 17.835,
+   "peakDbfs": -1.03,
+   "rmsDbfs": -17.73,
+   "loopJump": 0.05817,
+   "seamRatio": 1.698
+  },
+  {
+   "group": "bgm",
+   "key": "boss_swarm",
+   "path": "/ChaosHead/audio/bgm/boss_swarm.wav",
+   "bytes": 562800,
+   "seconds": 17.586,
+   "peakDbfs": -4.43,
+   "rmsDbfs": -17.73,
+   "loopJump": 0.00235,
+   "seamRatio": 1.007
+  },
+  {
+   "group": "bgm",
+   "key": "battle_enemy-null",
+   "path": "/ChaosHead/audio/bgm/battle_enemy-null.wav",
+   "bytes": 560624,
+   "seconds": 17.518,
+   "peakDbfs": -1.57,
+   "rmsDbfs": -17.73,
+   "loopJump": 0.00262,
+   "seamRatio": 1.574
+  },
+  {
+   "group": "sfx",
+   "key": "beam_fire",
+   "path": "/ChaosHead/audio/sfx/beam_fire.wav",
+   "bytes": 30444,
+   "seconds": 0.95,
+   "peakDbfs": -5.01,
+   "rmsDbfs": -22.43
+  },
+  {
+   "group": "sfx",
+   "key": "machinegun_burst",
+   "path": "/ChaosHead/audio/sfx/machinegun_burst.wav",
+   "bytes": 30444,
+   "seconds": 0.95,
+   "peakDbfs": -2.58,
+   "rmsDbfs": -18.98
+  },
+  {
+   "group": "sfx",
+   "key": "sword_swing",
+   "path": "/ChaosHead/audio/sfx/sword_swing.wav",
+   "bytes": 30444,
+   "seconds": 0.95,
+   "peakDbfs": -4.11,
+   "rmsDbfs": -18.12
+  },
+  {
+   "group": "sfx",
+   "key": "ram_impact",
+   "path": "/ChaosHead/audio/sfx/ram_impact.wav",
+   "bytes": 30444,
+   "seconds": 0.95,
+   "peakDbfs": -1.95,
+   "rmsDbfs": -18.73
+  },
+  {
+   "group": "sfx",
+   "key": "missile_launch",
+   "path": "/ChaosHead/audio/sfx/missile_launch.wav",
+   "bytes": 30444,
+   "seconds": 0.95,
+   "peakDbfs": -3.13,
+   "rmsDbfs": -17.81
+  },
+  {
+   "group": "sfx",
+   "key": "missile_impact",
+   "path": "/ChaosHead/audio/sfx/missile_impact.wav",
+   "bytes": 30444,
+   "seconds": 0.95,
+   "peakDbfs": -4.36,
+   "rmsDbfs": -22.48
+  },
+  {
+   "group": "sfx",
+   "key": "rail_fire",
+   "path": "/ChaosHead/audio/sfx/rail_fire.wav",
+   "bytes": 35564,
+   "seconds": 1.11,
+   "peakDbfs": -3.22,
+   "rmsDbfs": -20.66
+  },
+  {
+   "group": "sfx",
+   "key": "shield_on",
+   "path": "/ChaosHead/audio/sfx/shield_on.wav",
+   "bytes": 30444,
+   "seconds": 0.95,
+   "peakDbfs": -2.51,
+   "rmsDbfs": -16.71
+  },
+  {
+   "group": "sfx",
+   "key": "shield_hit",
+   "path": "/ChaosHead/audio/sfx/shield_hit.wav",
+   "bytes": 26836,
+   "seconds": 0.837,
+   "peakDbfs": -7.22,
+   "rmsDbfs": -28.25
+  },
+  {
+   "group": "sfx",
+   "key": "unit_hit",
+   "path": "/ChaosHead/audio/sfx/unit_hit.wav",
+   "bytes": 10838,
+   "seconds": 0.337,
+   "peakDbfs": -3.13,
+   "rmsDbfs": -21.31
+  },
+  {
+   "group": "sfx",
+   "key": "unit_destroy",
+   "path": "/ChaosHead/audio/sfx/unit_destroy.wav",
+   "bytes": 30444,
+   "seconds": 0.95,
+   "peakDbfs": -1.98,
+   "rmsDbfs": -14.45
+  },
+  {
+   "group": "sfx",
+   "key": "base_hit",
+   "path": "/ChaosHead/audio/sfx/base_hit.wav",
+   "bytes": 30444,
+   "seconds": 0.95,
+   "peakDbfs": -8.82,
+   "rmsDbfs": -26.21
+  },
+  {
+   "group": "sfx",
+   "key": "base_destroy",
+   "path": "/ChaosHead/audio/sfx/base_destroy.wav",
+   "bytes": 76844,
+   "seconds": 2.4,
+   "peakDbfs": -4.01,
+   "rmsDbfs": -19.86
+  },
+  {
+   "group": "sfx",
+   "key": "base_engine",
+   "path": "/ChaosHead/audio/sfx/base_engine.wav",
+   "bytes": 43482,
+   "seconds": 1.357,
+   "peakDbfs": -5.16,
+   "rmsDbfs": -20.44
+  },
+  {
+   "group": "sfx",
+   "key": "base_deploy",
+   "path": "/ChaosHead/audio/sfx/base_deploy.wav",
+   "bytes": 32044,
+   "seconds": 1.0,
+   "peakDbfs": -3.99,
+   "rmsDbfs": -21.72
+  },
+  {
+   "group": "sfx",
+   "key": "base_artillery",
+   "path": "/ChaosHead/audio/sfx/base_artillery.wav",
+   "bytes": 35244,
+   "seconds": 1.1,
+   "peakDbfs": -4.17,
+   "rmsDbfs": -19.78
+  },
+  {
+   "group": "sfx",
+   "key": "organic_beam",
+   "path": "/ChaosHead/audio/sfx/organic_beam.wav",
+   "bytes": 30444,
+   "seconds": 0.95,
+   "peakDbfs": -5.77,
+   "rmsDbfs": -20.64
+  },
+  {
+   "group": "sfx",
+   "key": "organic_spore",
+   "path": "/ChaosHead/audio/sfx/organic_spore.wav",
+   "bytes": 30444,
+   "seconds": 0.95,
+   "peakDbfs": -2.99,
+   "rmsDbfs": -19.44
+  },
+  {
+   "group": "sfx",
+   "key": "organic_claw",
+   "path": "/ChaosHead/audio/sfx/organic_claw.wav",
+   "bytes": 30444,
+   "seconds": 0.95,
+   "peakDbfs": -3.06,
+   "rmsDbfs": -20.56
+  },
+  {
+   "group": "sfx",
+   "key": "organic_ram",
+   "path": "/ChaosHead/audio/sfx/organic_ram.wav",
+   "bytes": 30444,
+   "seconds": 0.95,
+   "peakDbfs": -7.73,
+   "rmsDbfs": -22.99
+  },
+  {
+   "group": "sfx",
+   "key": "organic_acid",
+   "path": "/ChaosHead/audio/sfx/organic_acid.wav",
+   "bytes": 30444,
+   "seconds": 0.95,
+   "peakDbfs": -1.0,
+   "rmsDbfs": -19.28
+  },
+  {
+   "group": "sfx",
+   "key": "organic_roar",
+   "path": "/ChaosHead/audio/sfx/organic_roar.wav",
+   "bytes": 48044,
+   "seconds": 1.5,
+   "peakDbfs": -7.47,
+   "rmsDbfs": -20.62
+  },
+  {
+   "group": "sfx",
+   "key": "organic_ultimate_fire",
+   "path": "/ChaosHead/audio/sfx/organic_ultimate_fire.wav",
+   "bytes": 48430,
+   "seconds": 1.512,
+   "peakDbfs": -3.22,
+   "rmsDbfs": -22.03
+  },
+  {
+   "group": "sfx",
+   "key": "organic_hit",
+   "path": "/ChaosHead/audio/sfx/organic_hit.wav",
+   "bytes": 30444,
+   "seconds": 0.95,
+   "peakDbfs": -2.77,
+   "rmsDbfs": -26.48
+  },
+  {
+   "group": "sfx",
+   "key": "organic_destroy",
+   "path": "/ChaosHead/audio/sfx/organic_destroy.wav",
+   "bytes": 38444,
+   "seconds": 1.2,
+   "peakDbfs": -1.29,
+   "rmsDbfs": -13.55
+  },
+  {
+   "group": "sfx",
+   "key": "boss_enter",
+   "path": "/ChaosHead/audio/sfx/boss_enter.wav",
+   "bytes": 96044,
+   "seconds": 3.0,
+   "peakDbfs": -7.09,
+   "rmsDbfs": -20.96
+  },
+  {
+   "group": "sfx",
+   "key": "boss_phase",
+   "path": "/ChaosHead/audio/sfx/boss_phase.wav",
+   "bytes": 45658,
+   "seconds": 1.425,
+   "peakDbfs": -4.5,
+   "rmsDbfs": -21.32
+  },
+  {
+   "group": "sfx",
+   "key": "boss_hit",
+   "path": "/ChaosHead/audio/sfx/boss_hit.wav",
+   "bytes": 20736,
+   "seconds": 0.647,
+   "peakDbfs": -1.0,
+   "rmsDbfs": -21.64
+  },
+  {
+   "group": "sfx",
+   "key": "boss_destroy",
+   "path": "/ChaosHead/audio/sfx/boss_destroy.wav",
+   "bytes": 101164,
+   "seconds": 3.16,
+   "peakDbfs": -2.64,
+   "rmsDbfs": -18.1
+  },
+  {
+   "group": "sfx",
+   "key": "ultimate_charge",
+   "path": "/ChaosHead/audio/sfx/ultimate_charge.wav",
+   "bytes": 102444,
+   "seconds": 3.2,
+   "peakDbfs": -4.88,
+   "rmsDbfs": -16.99
+  },
+  {
+   "group": "sfx",
+   "key": "ultimate_fire",
+   "path": "/ChaosHead/audio/sfx/ultimate_fire.wav",
+   "bytes": 35244,
+   "seconds": 1.1,
+   "peakDbfs": -2.82,
+   "rmsDbfs": -18.44
+  },
+  {
+   "group": "sfx",
+   "key": "ultimate_impact",
+   "path": "/ChaosHead/audio/sfx/ultimate_impact.wav",
+   "bytes": 64044,
+   "seconds": 2.0,
+   "peakDbfs": -6.14,
+   "rmsDbfs": -21.48
+  },
+  {
+   "group": "sfx",
+   "key": "particle_charge",
+   "path": "/ChaosHead/audio/sfx/particle_charge.wav",
+   "bytes": 65270,
+   "seconds": 2.038,
+   "peakDbfs": -2.64,
+   "rmsDbfs": -22.68
+  },
+  {
+   "group": "sfx",
+   "key": "particle_fire",
+   "path": "/ChaosHead/audio/sfx/particle_fire.wav",
+   "bytes": 48894,
+   "seconds": 1.527,
+   "peakDbfs": -6.68,
+   "rmsDbfs": -22.66
+  },
+  {
+   "group": "sfx",
+   "key": "particle_impact",
+   "path": "/ChaosHead/audio/sfx/particle_impact.wav",
+   "bytes": 55214,
+   "seconds": 1.724,
+   "peakDbfs": -2.12,
+   "rmsDbfs": -16.86
+  },
+  {
+   "group": "sfx",
+   "key": "blackhole_charge",
+   "path": "/ChaosHead/audio/sfx/blackhole_charge.wav",
+   "bytes": 96982,
+   "seconds": 3.029,
+   "peakDbfs": -2.3,
+   "rmsDbfs": -15.93
+  },
+  {
+   "group": "sfx",
+   "key": "blackhole_fire",
+   "path": "/ChaosHead/audio/sfx/blackhole_fire.wav",
+   "bytes": 28278,
+   "seconds": 0.882,
+   "peakDbfs": -2.36,
+   "rmsDbfs": -16.7
+  },
+  {
+   "group": "sfx",
+   "key": "blackhole_impact",
+   "path": "/ChaosHead/audio/sfx/blackhole_impact.wav",
+   "bytes": 82170,
+   "seconds": 2.566,
+   "peakDbfs": -1.68,
+   "rmsDbfs": -17.21
+  },
+  {
+   "group": "sfx",
+   "key": "ui_click",
+   "path": "/ChaosHead/audio/sfx/ui_click.wav",
+   "bytes": 28068,
+   "seconds": 0.876,
+   "peakDbfs": -13.6,
+   "rmsDbfs": -29.27
+  },
+  {
+   "group": "sfx",
+   "key": "unit_select",
+   "path": "/ChaosHead/audio/sfx/unit_select.wav",
+   "bytes": 25238,
+   "seconds": 0.787,
+   "peakDbfs": -7.54,
+   "rmsDbfs": -26.14
+  },
+  {
+   "group": "sfx",
+   "key": "upgrade",
+   "path": "/ChaosHead/audio/sfx/upgrade.wav",
+   "bytes": 30444,
+   "seconds": 0.95,
+   "peakDbfs": -10.11,
+   "rmsDbfs": -24.78
+  },
+  {
+   "group": "sfx",
+   "key": "exchange",
+   "path": "/ChaosHead/audio/sfx/exchange.wav",
+   "bytes": 24916,
+   "seconds": 0.777,
+   "peakDbfs": -24.82,
+   "rmsDbfs": -40.41
+  },
+  {
+   "group": "sfx",
+   "key": "victory",
+   "path": "/ChaosHead/audio/sfx/victory.wav",
+   "bytes": 19586,
+   "seconds": 0.611,
+   "peakDbfs": -2.85,
+   "rmsDbfs": -13.93
+  },
+  {
+   "group": "sfx",
+   "key": "defeat",
+   "path": "/ChaosHead/audio/sfx/defeat.wav",
+   "bytes": 48044,
+   "seconds": 1.5,
+   "peakDbfs": -5.66,
+   "rmsDbfs": -17.19
+  },
+  {
+   "group": "cues",
+   "key": "boss_encounter",
+   "path": "/ChaosHead/audio/cues/boss_encounter.wav",
+   "bytes": 384044,
+   "seconds": 12.0,
+   "peakDbfs": -4.44,
+   "rmsDbfs": -20.64
+  },
+  {
+   "group": "cues",
+   "key": "boss_transition",
+   "path": "/ChaosHead/audio/cues/boss_transition.wav",
+   "bytes": 384044,
+   "seconds": 12.0,
+   "peakDbfs": -4.16,
+   "rmsDbfs": -20.36
+  },
+  {
+   "group": "cues",
+   "key": "ultimate_sequence",
+   "path": "/ChaosHead/audio/cues/ultimate_sequence.wav",
+   "bytes": 384044,
+   "seconds": 12.0,
+   "peakDbfs": -4.68,
+   "rmsDbfs": -24.13
+  },
+  {
+   "group": "cues",
+   "key": "particle_sequence",
+   "path": "/ChaosHead/audio/cues/particle_sequence.wav",
+   "bytes": 384044,
+   "seconds": 12.0,
+   "peakDbfs": -4.66,
+   "rmsDbfs": -24.06
+  },
+  {
+   "group": "cues",
+   "key": "blackhole_sequence",
+   "path": "/ChaosHead/audio/cues/blackhole_sequence.wav",
+   "bytes": 384044,
+   "seconds": 12.0,
+   "peakDbfs": -5.39,
+   "rmsDbfs": -22.92
+  }
+ ]
+}

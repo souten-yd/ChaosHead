@@ -6,7 +6,7 @@
 出力: <out>/<vn/1024 2 桁>/<vn 5 桁>.wav ・ <out>/index.bin（実機が読む。形は voice_keys.py）・ <out>/catalog.json（key → ファイル・長さ・大きさ。人が読む目録）。
 
 加工（ffmpeg だけ・numpy 不要）: 16 kHz・モノラル・16 bit PCM（runtime/AssetFormat.h の WAV の決まり）。
-- 120 Hz 未満を切る（device_pack.py と同じ。小さなスピーカーは出ない）。ただし声なので低域の倍音の足しはしない。
+- 120 Hz 未満を切る（device_audio.py と同じ。小さなスピーカーは出ない）。ただし声なので低域の倍音の足しはしない。
 - 軽い圧縮（声の大小をそろえる）→ 頭と尻の無音を詰める（頭 50 ms・尻 120 ms を残す）→ 全体を -16 LUFS にそろえる → 真のピークは -1 dBFS で止める。
 - 台詞の文字が story/scenes.json と違う声（台本を直したのに声が古い）は採らない（stale）。
 """

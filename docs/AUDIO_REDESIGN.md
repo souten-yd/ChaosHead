@@ -375,37 +375,44 @@ v1 と同じ 44 の key を作り直し、ゲームの呼び出しは変えま�
   5. `tools/build_browser_game.py`
   6. `tools/audio_v2/build_listen.py`
 
-## 10. CoreS3（案。まだ入れない）
+## 10. 機器（CoreS3・StopWatch）の音（0.4.2 で v2 へ）
 
-- **効果音の選択の記録**: CoreS3 本編（demo・本編の SD の包み）へ音 v2 を入れるときも、ブラウザ版と同じ `assets/audio/v2/sfx_pick.json` を使う。その時に `tools/audio_v2/device_pack.py` を、key ごとに選んだ方（手元の合成は raw/sfx/、Stable Audio は raw/sa080/ の元の wav）から 16 kHz モノラルを作る形に直す（いまの device_pack.py は手元の合成だけを読む）。今回（2026-12-07）は SD の包みは変えていない。
+0.4.2 から、機器（CoreS3 の SD と、StopWatch がサーバーから取る同じ中身）の BGM・効果音・cue は v2 から作ります。道具は `tools/audio_v2/device_audio.py`（旧 `device_audio.py` の案を正式にした）、決めた結果は `assets/audio/v2/device.json`（コミットする）。`tools/build_runtime_pack.py` が device.json どおりに WAV を作って SD へ入れます（`--audio v1` で旧の WAV）。
 
-**今の仕組み**:
-- WAV は PCM・モノラル・16 kHz・16 bit だけを受けます（`runtime/AssetFormat.h`）。
-- BGM は SD から流します。勢力ごとに battle と boss の 2 曲だけです。
-- 効果音は PSRAM の 2 MB の置き場に先に読み込みます（`ChaosHead/AudioBank.h`）。
-- SD の素材は `tools/build_runtime_pack.py` が `assets/audio/manifest.json` から作ります。
+**変えないもの**（ファームのコードは変えない・RAM を増やさない）:
+- WAV は PCM・モノラル・16 kHz・16 bit（`runtime/AssetFormat.h`）。
+- BGM の枠は 勢力 12 × 役 5（frontier・battle・assault・boss・awakening）＝ 60。id は 勢力×5＋役。
+- 効果音は v1 と同じ 44 の key を同じ並び（`kSoundNames`・soundId）で。物語専用の 14（`story_*`・`text_advance`）はファームが鳴らさないので入れない。
+- 置き場: StopWatch の曲の PSRAM 1800 KB（戦闘曲＋ボス曲＋物語の曲 1 つ）・効果音の 2 MB。
 
-**実測**（`tools/audio_v2/device_pack.py` で 16 kHz モノラルにした大きさ）:
+**勢力 × 役 → v2 の曲**: v2 manifest の `bgm[].maps`（ブラウザ版の `catalog.py` と同じ）。maps は 60 枠すべてを埋めるので、近い曲を当てる追加の判断は要らなかった。
+- battle・frontier: 勢力ごとの `battle_<勢力>`（12 曲）。
+- boss: `boss_human`（人類同盟・人類敵・混成）・`boss_beast`（野生・緑）・`boss_machine`（鉄）・`boss_crystal`（結晶・虹）・`boss_deep`（深淵・虚無・軌道）・`boss_swarm`（群体）。
+- assault: 全勢力 `large_unit`。awakening: 全勢力 `victory`。
+- 使う曲は 20 本。SD のファイルも 20 本で、枠ごとの記録が同じ path を指す（v1 は 60 本）。
 
-| 素材 | v1 | v2 の案 |
+**長さ**: v2 の曲（45〜72 秒）をそのまま 16 kHz にすると 1 曲 1.5〜2.3 MB で、StopWatch の曲の置き場（1800 KB に 3 曲）に入らない。そこで曲の中から、拍（manifest の bpm）に合わせた 19 秒以下（小節の整数倍）のループを切り出す。始まりは 1 拍ごとの候補から、始まりと終わりの 1 拍の音色と音量が近く、区間がしっかり鳴っているものを選び、±20 ms で波形を合わせ、尻の後ろ 0.5 秒（または 1 拍）を頭へ等電力で重ねる。継ぎ目は RMS の包絡で確かめる（`seamRatio` が 0.5 以上。実測は 1.00〜2.14）。
+
+**効果音の長さ**: v2 の音（とくに Stable Audio）は v1 より長く、そのままでは 44 本で 2.25 MB（置き場 2 MB を超える）。尻の無音（ピークの −45 dB 未満）を詰めたうえで、key ごとに max(v1 の長さ, C) で切る（溜め・発射は演出の時間に合わせてあるので v1 より短くしない）。C は合計が v1 以下になる最大の値（いまは 0.95 秒）。切った音は尻 0.25 秒をフェード。
+
+**小さなスピーカーへの合わせ込み**（案のまま）: 120 Hz 未満を切り、低域を飽和させた倍音（150〜600 Hz）を足す。音量は v1 にそろえる（BGM は RMS を v1 の BGM の中央値 −17.7 dBFS へ。効果音・cue は全体に同じ利得をかけ、ピークの中央値を v1 と同じにする。key ごとの差は v2 のまま）。ピークは −1 dBFS で止める。
+
+**大きさ**（`assets/audio/v2/device.json` の totals）:
+
+| 素材 | v1 | v2（0.4.2） |
 |---|---|---|
-| 効果音（v1 と同じ 44 key） | 1.87 MB | 1.72 MB（実機では 1.6 秒で切る。置き場 2 MB に入る） |
-| 効果音（物語専用も全部） | ― | 2.37 MB（入らない。物語専用は会話の画面で SD から読む） |
-| BGM | 約 35 MB（60 曲 × 17 秒） | 曲数と長さで決まる。約 2.6 MB／80 秒。battle 12＋boss 7＋場面の曲を入れても 100 MB 前後 |
+| BGM（SD のファイル） | 60 本・34,223,104 バイト | 20 本・11,401,542 バイト |
+| 効果音 | 44 本・1,876,392 バイト | 44 本・1,870,868 バイト |
+| cue | 5 本・1,920,390 バイト | 5 本・1,920,220 バイト |
+| 合計 | 38,019,886 バイト | 15,192,630 バイト |
 
-**小さなスピーカーへの合わせ込み**:
-- 内蔵のスピーカーは、低域（120 Hz 未満）がほぼ出ません。v2 の重さはサブベースに頼っているので、そのままでは軽く聞こえます。
-- 実機向けには次の加工を入れます（device_pack.py）。
-  - 120 Hz 未満を切る。
-  - 低域を飽和させて、150〜600 Hz の倍音で重さを感じさせる。
-- ブラウザ向けとは別の書き出しにします。
+StopWatch の 1 回の出撃で取る量（効果音＋戦闘曲＋ボス曲）は v1 とほぼ同じ（v1 の曲は 1 本 0.35〜0.85 MB、v2 は 0.54〜0.60 MB）。
 
-**入れ方の案**:
-1. `build_runtime_pack.py` に「音の組」の引数（v1/v2）を足します。
-   - v2 では、device_pack.py の WAV を同じ id（勢力×5＋役割、効果音は v1 の並び）で SD に置きます。
-   - id と並びを v1 と同じにするので、ファームのコードは変えません。
-2. 場面の曲（タイトル・格納庫・会話）は、今のファームに鳴らす口がありません。必要なら AudioBank に「場面」の口を足します（ファームの変更・別の PR）。
-3. 実機の聞き比べは、利用者がいるとき・音を出してよいときに行います（実機の試験は無音で行う決まり）。
+**作り直す手順**: v2 の ogg や sfx_pick.json を変えたら `python3 tools/audio_v2/device_audio.py plan`（numpy・ffmpeg）→ `python3 tools/build_runtime_pack.py` → `python3 tools/verify_audio.py`。render は device.json の音源の sha256 が今の ogg と違えば止まる。加工を変えたら `RECIPE` を上げる。
+
+**残っていること**:
+- 場面の曲（タイトル・格納庫・会話・物語）は、今のファームに鳴らす口がない（AudioBank に「場面」の口を足すのは別の PR）。
+- 実機の聞き比べ（ループの継ぎ目・音量・倍音の足し方）は、利用者がいて音を出してよいときに行う。
 
 ## 11. 台詞の声（全行・2026-12-07〜08）
 
@@ -440,7 +447,7 @@ v1 と同じ 44 の key を作り直し、ゲームの呼び出しは変えま�
 <<<<<<< HEAD
 **実機（CoreS3・StopWatch）への組み込み**（2026-12-08・実機は未確認）:
 - 声の元は 1 つ（status が ok の wav・24 kHz）。機種の型ごとに作る。実機の型は `wav16k`（16 kHz・モノラル・16 bit PCM・`runtime/AssetFormat.h` の WAV の決まり。目録の型の番号 1）。ブラウザの型（opus など）は別の担い手で、目録の型の番号を分けて持てる（`index.bin` の見出しの「型」）。
-- 作る道具: `python3 tools/audio_v2/voice_device.py --log <voice-full の log.jsonl> --out .runtime/sd/ChaosHead/voice`（ffmpeg だけ）。120 Hz 未満を切り（`device_pack.py` と同じ。小さなスピーカーは出ない。声なので低域の倍音は足さない）→ 軽い圧縮 → 頭 50 ms・尻 120 ms を残して無音を詰める → −16 LUFS にそろえる → ピーク 0.89 で止める。変わった行だけ作り直し、要らなくなった物は消す。台詞の文字が `story/scenes.json` と違う声は採らない。
+- 作る道具: `python3 tools/audio_v2/voice_device.py --log <voice-full の log.jsonl> --out .runtime/sd/ChaosHead/voice`（ffmpeg だけ）。120 Hz 未満を切り（`device_audio.py` と同じ。小さなスピーカーは出ない。声なので低域の倍音は足さない）→ 軽い圧縮 → 頭 50 ms・尻 120 ms を残して無音を詰める → −16 LUFS にそろえる → ピーク 0.89 で止める。変わった行だけ作り直し、要らなくなった物は消す。台詞の文字が `story/scenes.json` と違う声は採らない。
 - 置き場と名前（`tools/audio_v2/voice_keys.py` と `runtime/Voice.h` が同じ式）: 声の番号 vn = 場面 id × 64 + 行の位置。ファイルは `/ChaosHead/voice/<vn/1024 の 2 桁>/<vn の 5 桁>.wav`（FAT の 1 フォルダに数百件まで）と、目録 `/ChaosHead/voice/index.bin`（vn 昇順・長さ ms・大きさ・台詞の CRC32）。key（`chapter03/21/before/2` など）→ ファイルの人が読む目録は `catalog.json`。実機は key を使わず、出している行の（場面 id・行の位置）だけで引く。台詞の CRC が実機の表示する文字と違えば鳴らさない（台本を直した後の古い声を防ぐ）。
 - 実機の部品: 決まり（行→番号・目録・状態・止める）は `runtime/Voice.h`（ホスト試験 `tests/voice_test.cpp`）。取り寄せは `Source` の口で、SD（`ChaosHead/VoiceSd.h`・CoreS3）と HTTP（`ChaosHead/VoiceHttp.h`・StopWatch。専用タスクで少しずつ取り、32KB の輪に溜めて流す）。出口は `ChaosHead/VoiceSpeaker.h`（スピーカーのチャンネル 4・PSRAM に 8KB×3 枚）。どちらを使うかは `ChaosHead/VoiceDevice.h` の 1 か所で決まる（RuntimeApp に機種の #ifdef は足していない）。RuntimeApp が呼ぶのは `updateAudio()` の `voiceCtl.follow(...)`（台詞が出た/進んだ）だけ。
 - 鳴らし方: 台詞が出たら声を始め、次の行・スキップ・場面の終わり・`audio.stop` で止める。声の間は BGM を 80 → 38 に下げる。声が無い行・ファイルが無い・文字が合わない・音量 0・通信できないときは黙って飛ばす。設定の「台詞の声の音量」（0〜10・0 で声なし・初期値 6）。`mute on` は出力の音量が 0 になるので声も無音。シリアルの `voice` で状態を見る。
