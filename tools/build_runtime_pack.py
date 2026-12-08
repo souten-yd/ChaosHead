@@ -1,5 +1,5 @@
 """Canonical CoreS3 SD installer: retain all originals, add indexed joint assets.
-Never deletes the destination directory. Every installed file is checksummed.
+Never deletes the destination directory (only ChaosHead/audio/ is replaced when the v2 audio is installed, so old v1 WAVs are not left behind). Every installed file is checksummed.
 """
 from pathlib import Path
 from PIL import Image,ImageDraw
@@ -71,7 +71,7 @@ def background(kind):
     return rgb(im)
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,default=ROOT/'.runtime/sd');p.add_argument('--rebuild-rigs',action='store_true');a=p.parse_args();out=a.output.resolve()
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,default=ROOT/'.runtime/sd');p.add_argument('--rebuild-rigs',action='store_true');p.add_argument('--audio',choices=('v1','v2'),default='v2');a=p.parse_args();out=a.output.resolve()
     if out in (Path('/'),ROOT,ROOT.parent):raise SystemExit('Choose a dedicated SD root, not the repository or filesystem root')
     if a.rebuild_rigs or not (ROOT/'.runtime/rigs/manifest.json').exists():subprocess.run([sys.executable,str(ROOT/'tools/build_joint_rigs.py')],check=True)
     subprocess.run([sys.executable,str(ROOT/'tools/build_runtime_catalog.py')],check=True)
@@ -102,12 +102,19 @@ def main():
     for r in data['stages']:
         raw=struct.pack('<H6B8HHHIii',*r[:7],*r[7],*r[8:]);assert len(raw)==40
         install('Stage',r[0],f'/ChaosHead/stages/{r[0]:03}.bin',raw)
-    audio=json.loads((ROOT/'assets/audio/manifest.json').read_text());audio_defs=[]
-    for group,kind in [('bgm','Bgm'),('sfx','Sfx'),('cues','Cue')]:
-        for i,s in enumerate(audio[group]):
-            id=data['factions'].index(s['faction'])*5+['frontier','battle','assault','boss','awakening'].index(s['role']) if group=='bgm' else i
-            path='/ChaosHead/audio/'+s['wav'];raw=(ROOT/'assets/audio'/s['wav']).read_bytes();install(kind,id,path,raw)
-            if group=='sfx':audio_defs.append((s['key'],i))
+    # 音: 既定は v2（tools/audio_v2/device_audio.py が assets/audio/v2/device.json どおりに作る。勢力×役・効果音の key と並びは v1 と同じ id）。
+    # --audio v1 で旧の WAV（assets/audio/manifest.json）。ファームの kSoundNames は v1 の 44 の key の並びのまま（どちらでも同じ）。
+    audio=json.loads((ROOT/'assets/audio/manifest.json').read_text());audio_defs=[(s['key'],i) for i,s in enumerate(audio['sfx'])]
+    if a.audio=='v1':
+        for group,kind in [('bgm','Bgm'),('sfx','Sfx'),('cues','Cue')]:
+            for i,s in enumerate(audio[group]):
+                id=data['factions'].index(s['faction'])*5+['frontier','battle','assault','boss','awakening'].index(s['role']) if group=='bgm' else i
+                install(kind,id,'/ChaosHead/audio/'+s['wav'],(ROOT/'assets/audio'/s['wav']).read_bytes())
+    else:
+        sys.path.insert(0,str(ROOT/'tools/audio_v2'));import device_audio
+        stale=out/'ChaosHead/audio'
+        if stale.is_dir():shutil.rmtree(stale)  # v1 の WAV（勢力ごとのフォルダ）を残さない。音のフォルダだけ消す
+        for kind,id,path,raw in device_audio.render(ROOT):install(kind,id,path,raw)
     rows=[]
     for r in sorted(records,key=lambda r:(r['kind'],r['id'])):
         rows.append(struct.pack('<HHII96s32s',r['kind'],r['id'],r['bytes'],r['crc'],r['path'].encode(),bytes.fromhex(r['sha256'])))

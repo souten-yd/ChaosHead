@@ -3,8 +3,8 @@
   "platform": "55.03.313",
   "m5Unified": "0.3.1",
   "m5gfx": "0.3.1",
-  "appBytes": 2009584,
-  "sha256": "32ae7090fca6cd0681f56412e80578d6d83c94d663817f6fdc0564ca713ee8aa",
-  "catalogCrc": 1086858765,
+  "appBytes": 2012000,
+  "sha256": "ed4510bf7b019ff9b7142337de74a598ae2ff18fd58743105a884ada1efaf77f",
+  "catalogCrc": 2914301574,
   "hardwareTested": false
 }

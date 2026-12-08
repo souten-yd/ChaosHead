@@ -10,7 +10,7 @@
 
 ## 1. 初回書き込み・起動
 手順: 面へ書く → ランチャーから起動（または otadata を向ける）→ `C ping`。
-合格: `OK pong 0.4.1`。起動のログ `ChaosHead 0.4.1 ... PSRAM <値>` の PSRAM が 0 でない（QSPI 設定が効いている。約 8MB）。ランチャーの `slots` の `ver=` が 0.4.1 に変わる。電源キーのリセットでランチャーへ戻る。30 秒後に戻れる印が確定する。ハンガー左上の LAUNCHER でランチャーへ戻る。
+合格: `OK pong 0.4.2`。起動のログ `ChaosHead 0.4.2 ... PSRAM <値>` の PSRAM が 0 でない（QSPI 設定が効いている。約 8MB）。ランチャーの `slots` の `ver=` が 0.4.2 に変わる。電源キーのリセットでランチャーへ戻る。30 秒後に戻れる印が確定する。ハンガー左上の LAUNCHER でランチャーへ戻る。
 
 ## 2. SD 素材のロード
 手順: `C sdinfo`、`python tools/device/sdsync.py P --src <.runtime/sd>`（差分のみ。`--verify` で全件照合）、`C sdinit`。
@@ -51,6 +51,13 @@
 ## 5. BGM と効果音の同時再生
 手順: `C "battle 1"` のあと `C "auto on"`、60 秒。`C stats`。
 合格: `audio_gaps` が増え続けない、`audio_errors`=0、BGM が途切れず効果音が重なる（耳で確認）。boss 面（ボスが出る面）でも同じ。
+
+## 5b. 音 v2（0.4.2〜。機器の BGM・効果音・cue は `assets/audio/v2` から作る）
+前提: 0.4.2 の SD の包み（`ChaosHead/audio/bgm/` が勢力ごとのフォルダではなく `battle_*.wav`・`boss_*.wav`・`large_unit.wav`・`victory.wav` の 20 本、`sfx/` 44 本、`cues/` 5 本）。目録の CRC が変わったので、0.4.2 のファームには 0.4.2 の SD（StopWatch はサーバーの中身）が要る（古い SD は `INVALID MANIFEST`）。
+手順（CoreS3）: `sdsync.py` で SD を入れ替え → `C sdinit` → `C "battle 1 real"`（物語あり）→ 60 秒 → `C stats`。ボスの出る面でも同じ。
+合格: `sd` が `SD ASSETS READY`、`sfx_kib` が 1827 前後（v1 は 1832）、`audio_errors`=0、`audio_gaps` が増え続けない。耳で: 戦闘曲が v2 の曲（ブラウザ版の同じ勢力の戦闘曲の一部を約 17〜19 秒のループにしたもの）で、継ぎ目で拍が飛ばない・ぷつっと鳴らない。ボスの登場でボス曲へ変わる。効果音が割れない・BGM に埋もれない。音量は設定の 6 で v1 と同じくらい。
+手順（StopWatch・HTTP）: サーバーの中身を 0.4.2 の SD と同じにしてから、同じ手順。読み込みの棒の分母（効果音 1.87MB＋戦闘曲・ボス曲 各 0.54〜0.60MB）は v1 とほぼ同じ。
+合格: 上と同じ。加えて `load_ms` が v1 より伸びない、`stack.loop_free_min` が 1500 を切らない、`internal` の最大の塊が 0.4.1 と変わらない（音の形式・大きさ・置き場は変えていない）。サーバーのログに `/ChaosHead/audio/bgm/battle_<勢力>.wav` と `boss_<種類>.wav` の GET が出る。
 
 ## 6. 30 分以上の連続戦闘
 手順: `python tools/device/soak.py P --minutes 30 --csv soak.csv`。

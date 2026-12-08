@@ -18,7 +18,9 @@ identity=dict(keys=sorted(r[0] for r in records),factions=registry,
     weapons=json.loads(art_set.weapons_json().read_text()),
     fortresses=json.loads((ROOT/'assets/modular/bases-parts.json').read_text()),
     audio=[(group,t['key'],t['wavSha256']) for group in ('bgm','sfx','cues') for t in audio[group]],
-    encoders={name:hashlib.sha256((ROOT/'tools'/name).read_bytes()).hexdigest() for name in ('build_joint_rigs.py','build_runtime_pack.py')})
+    # 機器の音は v2（assets/audio/v2/device.json どおりに tools/audio_v2/device_audio.py が作る）。決めた中身と作り方が変われば目録の CRC も変わる
+    audioDevice=hashlib.sha256((ROOT/'assets/audio/v2/device.json').read_bytes()).hexdigest(),
+    encoders={name:hashlib.sha256((ROOT/'tools'/name).read_bytes()).hexdigest() for name in ('build_joint_rigs.py','build_runtime_pack.py','audio_v2/device_audio.py')})
 crc=zlib.crc32(json.dumps(identity,sort_keys=True,separators=(',',':')).encode())
 lines+=['constexpr uint32_t kCatalogCrc='+str(crc)+'u;','constexpr UnitDef kUnits[]={']
 lines += [' {'+','.join(map(str,r))+'},' for r in records];lines+=['};','constexpr size_t kCatalogCount=sizeof(kUnits)/sizeof(kUnits[0]);','constexpr const char* kFactions[]={'+','.join(json.dumps(s) for s in factions)+'};',
