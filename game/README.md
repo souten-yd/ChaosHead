@@ -282,3 +282,7 @@ Spindle Choir is an original Swarm design on `enemy-swarm-12`.
 The two tendrils each have a root joint and a tip that follows its
 parent. They lag behind the hull while drifting, fan out for the
 special and snap forward on the finisher pose.
+
+Cleave Array is an original Crystal design on `enemy-crystal-12`.
+The two blades bank independently for flight, spread for the special
+and counter-swing in the finisher pose.

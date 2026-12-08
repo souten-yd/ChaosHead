@@ -56,6 +56,7 @@ inline constexpr FactionArt kIllustratedArt[]={
  {1821,80,"/ChaosHead/story/variants/illustrated-enemy-iron-29-stage-80.rgb",3189460866u,43,64,false,0,0},
  {2056,0,"/ChaosHead/story/variants/illustrated-enemy-crystal-08.rgb",2383514675u,51,80,false,0,0},
  {2059,25,"/ChaosHead/story/variants/illustrated-enemy-crystal-11-stage-25.rgb",4052702607u,51,80,false,0,0},
+ {2060,0,"/ChaosHead/story/variants/illustrated-enemy-crystal-12.rgb",4235179112u,51,80,false,0,0},
  {2062,46,"/ChaosHead/story/variants/illustrated-enemy-crystal-14-stage-46.rgb",2783838261u,43,64,true,0,0},
  {2073,0,"/ChaosHead/story/variants/illustrated-enemy-crystal-25.rgb",2090267775u,51,80,false,0,0},
  {2077,0,"/ChaosHead/story/variants/illustrated-enemy-crystal-29.rgb",414553234u,43,64,false,0,0},

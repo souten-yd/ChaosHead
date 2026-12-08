@@ -79,5 +79,14 @@
     "role": "空中中継と随伴防衛",
     "silhouette": "深紅の浮遊紡錘と、金色に発光する二本の節触腕",
     "motionPlan": "触腕を時間差でしならせて巡航し、攻撃時に前の触腕を突き出す"
+  },
+  {
+    "id": "crystal-cleavearray",
+    "name": "クリーヴ・アレイ",
+    "category": "machines",
+    "faction": "enemy-crystal",
+    "role": "浮遊迎撃と断層の切削",
+    "silhouette": "黒い舟形の鉱石胴と上下に張り出す青緑の晶刃",
+    "motionPlan": "上下の晶刃を傾けて滑空し、迎撃時に前側の晶刃を振り下ろす"
   }
 ]

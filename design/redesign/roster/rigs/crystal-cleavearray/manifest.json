@@ -1,0 +1,60 @@
+{
+  "unit": "crystal-cleavearray",
+  "source": "../../sprites/crystal-cleavearray.png",
+  "sourceSha256": "c9e844c7a738931521b0ab67ccd37e4e3b43dabdc42d2cf6d035794fe8cd0410",
+  "drawOrder": [
+    "upper_blade",
+    "lower_blade",
+    "chassis"
+  ],
+  "parts": {
+    "upper_blade": {
+      "path": "upper_blade.png",
+      "origin": [
+        119,
+        40
+      ],
+      "pivot": [
+        12,
+        50
+      ],
+      "size": [
+        129,
+        55
+      ],
+      "sha256": "f5b3f91ff6537f1a1342808567de1ea3f07edebee781cc5b9efbec97c250e7d8"
+    },
+    "lower_blade": {
+      "path": "lower_blade.png",
+      "origin": [
+        8,
+        109
+      ],
+      "pivot": [
+        131,
+        2
+      ],
+      "size": [
+        144,
+        46
+      ],
+      "sha256": "0b16767a8729f5b91109d92df695e30a9dac3f65dfa8271bfaed7a33d6da3df6"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        19,
+        59
+      ],
+      "pivot": [
+        109,
+        95
+      ],
+      "size": [
+        217,
+        73
+      ],
+      "sha256": "d9c416ec38f79d2758a127bb998bc288edb1ef860a2b00a4b52c46b37af5b8c6"
+    }
+  }
+}

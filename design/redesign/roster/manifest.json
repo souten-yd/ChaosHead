@@ -2,7 +2,7 @@
   "version": 2,
   "targetPerCategory": 50,
   "actualByCategory": {
-    "machines": 18,
+    "machines": 19,
     "wildlife": 10,
     "fortress": 12,
     "hybrid": 14,
@@ -1514,6 +1514,27 @@
       "height": 160,
       "sha256": "0d6a97d00e9f8c5cff716c645857f07fc1b9b713c51098120ad8ec0f56ad0342",
       "source": "source/swarm-spindlechoir.png",
+      "sourceRect": [
+        0,
+        0,
+        1774,
+        887
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "crystal-cleavearray",
+      "name": "クリーヴ・アレイ",
+      "category": "machines",
+      "faction": "enemy-crystal",
+      "role": "浮遊迎撃と断層の切削",
+      "silhouette": "黒い舟形の鉱石胴と上下に張り出す青緑の晶刃",
+      "motionPlan": "上下の晶刃を傾けて滑空し、迎撃時に前側の晶刃を振り下ろす",
+      "path": "sprites/crystal-cleavearray.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "c9e844c7a738931521b0ab67ccd37e4e3b43dabdc42d2cf6d035794fe8cd0410",
+      "source": "source/crystal-cleavearray.png",
       "sourceRect": [
         0,
         0,
