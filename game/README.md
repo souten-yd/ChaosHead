@@ -291,3 +291,8 @@ Crank Ram is an original Iron design on `enemy-iron-13` in stages
 17, 24, 31 and 38. Its bracing legs counter-step while the shoulder,
 elbow and shield move as a joint chain. The finisher winds back before
 driving the shield forward.
+
+Torsion Mule (`ally-56`) plants its legs and works a forward
+manipulator. Silt Bellows (`wildlife-14`) uses a continuous texture
+with width changes propagated across its soft body, so no joint
+seams open as it stretches for a lunge.

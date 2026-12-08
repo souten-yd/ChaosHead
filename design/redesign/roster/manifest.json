@@ -2,8 +2,8 @@
   "version": 2,
   "targetPerCategory": 50,
   "actualByCategory": {
-    "machines": 20,
-    "wildlife": 10,
+    "machines": 21,
+    "wildlife": 11,
     "fortress": 12,
     "hybrid": 14,
     "midboss": 11,
@@ -1561,6 +1561,48 @@
         0,
         1536,
         1024
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "ally-torsionmule",
+      "name": "トーション・ミュール",
+      "category": "machines",
+      "faction": "human-ally",
+      "role": "歩兵支援と障害物除去",
+      "silhouette": "青い装甲と白い後部荷重箱、四足、伸縮式の破砕腕",
+      "motionPlan": "脚を交互に運び、腕を引き寄せてから前へ伸ばす",
+      "path": "sprites/ally-torsionmule.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "e14ee656da2cd964f54ab5699fccc2d7457f3d86a6a230d834daaddf4cc9f799",
+      "source": "source/ally-torsionmule.png",
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "wildlife-siltbellows",
+      "name": "シルト・ベローズ",
+      "category": "wildlife",
+      "faction": "wildlife",
+      "role": "堆積泥を移動する軟体生物",
+      "silhouette": "青い三節の胴と前側の真珠色の冠、後方の紫の膜",
+      "motionPlan": "胴を後ろから順に縮めて進み、攻撃時は一気に伸びる",
+      "path": "sprites/wildlife-siltbellows.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "06070a05697f76f388848a7f5b34950a9131f20b88b3fae388f070ee71c6adaf",
+      "source": "source/wildlife-siltbellows.png",
+      "sourceRect": [
+        0,
+        0,
+        2172,
+        724
       ],
       "status": "static-prototype"
     }

@@ -97,5 +97,23 @@
     "role": "工廠区画の障害物排除",
     "silhouette": "黄土色の補強枠と鈍い破砕盾、後方の油圧脚",
     "motionPlan": "支持脚を交互に運び、前腕を引き付けてから破砕盾を突き出す"
+  },
+  {
+    "id": "ally-torsionmule",
+    "name": "トーション・ミュール",
+    "category": "machines",
+    "faction": "human-ally",
+    "role": "歩兵支援と障害物除去",
+    "silhouette": "青い装甲と白い後部荷重箱、四足、伸縮式の破砕腕",
+    "motionPlan": "脚を交互に運び、腕を引き寄せてから前へ伸ばす"
+  },
+  {
+    "id": "wildlife-siltbellows",
+    "name": "シルト・ベローズ",
+    "category": "wildlife",
+    "faction": "wildlife",
+    "role": "堆積泥を移動する軟体生物",
+    "silhouette": "青い三節の胴と前側の真珠色の冠、後方の紫の膜",
+    "motionPlan": "胴を後ろから順に縮めて進み、攻撃時は一気に伸びる"
   }
 ]

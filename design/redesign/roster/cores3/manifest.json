@@ -46,6 +46,21 @@
       "crc32": 284612575
     },
     {
+      "id": 56,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-ally-56.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "96cbdce350e23b5a85eecebdf5227ac1dd623b64219815c071032f90884112b8",
+      "crc32": 1531193894
+    },
+    {
       "id": 280,
       "stage": 8,
       "regular": true,
@@ -225,6 +240,20 @@
       "bytes": 346752,
       "sha256": "a1eac43d14855e6a587d48d0ead87cc69517128dc7294efb73d5a42259a23755",
       "crc32": 1705577838
+    },
+    {
+      "id": 526,
+      "alternates": [
+        6
+      ],
+      "path": "illustrated-wildlife-14.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 43,
+      "bytes": 346752,
+      "sha256": "636f9ea8580025009aa7fb02d7d1bf45b5efb64697bc9c592c3bbc1f84f19f32",
+      "crc32": 1479893251
     },
     {
       "id": 529,

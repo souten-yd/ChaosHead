@@ -1,0 +1,26 @@
+{
+  "unit": "wildlife-siltbellows",
+  "source": "../../sprites/wildlife-siltbellows.png",
+  "sourceSha256": "06070a05697f76f388848a7f5b34950a9131f20b88b3fae388f070ee71c6adaf",
+  "drawOrder": [
+    "chassis"
+  ],
+  "parts": {
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        8,
+        86
+      ],
+      "pivot": [
+        120,
+        68
+      ],
+      "size": [
+        240,
+        69
+      ],
+      "sha256": "8d836c12417cf940dc4fd1efc989a7c012e9cb934b5f3bb91a5968603b9c3778"
+    }
+  }
+}

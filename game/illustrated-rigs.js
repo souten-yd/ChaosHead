@@ -1,5 +1,7 @@
 // Catalog IDs stay stable across saves and both versions of the battle engine.
 const illustratedRigs = new Map([
+  ['ally-56', {ready:torsionMuleReady, draw:drawTorsionMule, size:.24, altitude:5, stock:0, alternate:{4:'special',6:'finisher'}}],
+  ['wildlife-14', {ready:siltBellowsReady, draw:drawSiltBellows, size:.23, altitude:5, stock:3, alternate:{6:'finisher'}}],
   ['enemy-iron-13', {ready:crankRamReady, draw:drawCrankRam, size:.23, altitude:6, stock:3, alternate:{4:'special',6:'finisher'}}],
   ['enemy-crystal-12', {ready:cleaveArrayReady, draw:drawCleaveArray, size:.23, altitude:8, stock:2, alternate:{4:'special',6:'finisher'}}],
   ['enemy-swarm-12', {ready:spindleChoirReady, draw:drawSpindleChoir, size:.23, altitude:8, stock:2, alternate:{4:'special',6:'finisher'}}],

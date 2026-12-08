@@ -1,0 +1,94 @@
+{
+  "unit": "ally-torsionmule",
+  "source": "../../sprites/ally-torsionmule.png",
+  "sourceSha256": "e14ee656da2cd964f54ab5699fccc2d7457f3d86a6a230d834daaddf4cc9f799",
+  "drawOrder": [
+    "rear_leg",
+    "front_leg",
+    "chassis",
+    "arm",
+    "tool"
+  ],
+  "parts": {
+    "rear_leg": {
+      "path": "rear_leg.png",
+      "origin": [
+        13,
+        73
+      ],
+      "pivot": [
+        62,
+        11
+      ],
+      "size": [
+        82,
+        82
+      ],
+      "sha256": "421cfc5c2547828756ae38dcc90d25825b203e8a41f9db477238841baf79870a"
+    },
+    "front_leg": {
+      "path": "front_leg.png",
+      "origin": [
+        128,
+        73
+      ],
+      "pivot": [
+        23,
+        10
+      ],
+      "size": [
+        74,
+        82
+      ],
+      "sha256": "01c73a5d923120c173a3d1370495b969a36f990b968fa3073974bfb49179c3f5"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        8,
+        7
+      ],
+      "pivot": [
+        120,
+        147
+      ],
+      "size": [
+        192,
+        146
+      ],
+      "sha256": "098b0d6f35809abcc53a7677476b32e9253b84367e0f44bc5cef4c6c2457d57c"
+    },
+    "arm": {
+      "path": "arm.png",
+      "origin": [
+        111,
+        7
+      ],
+      "pivot": [
+        15,
+        35
+      ],
+      "size": [
+        67,
+        43
+      ],
+      "sha256": "59e6a2cb577bda554c0c3202f8f93ea433eb18bbd12b0742ec5fb79f6a1087bc"
+    },
+    "tool": {
+      "path": "tool.png",
+      "origin": [
+        167,
+        19
+      ],
+      "pivot": [
+        4,
+        9
+      ],
+      "size": [
+        81,
+        26
+      ],
+      "sha256": "03a83386eb387120e1dafa143bce13903adc200f625efd81be1e45ad90def9a9"
+    }
+  }
+}
