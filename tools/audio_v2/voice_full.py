@@ -9,8 +9,12 @@
   試聴の見本で作った声（voices.json）はそのまま使う。新しく作る声は見本の文を短い「はい。わかりました。」にして混入を防ぐ。
 - 読ませ方（--mode）: raw＝原文 / dict＝変換辞書 / kana＝辞書の後に漢字の語をひらがなに書き下す。
 - 書き起こしは Haas-ja（CPU）。元の文（辞書を当てた正しい読み）と書き起こしを両方かなに直して比べ、読みの違う語（misread）を記録する。
-- 関門: かなの長さの比 >1.12（混入・暴走）か誤り率 >0.4 なら句読点を変えて最大 3 回。通らない行は rejected として残す（採らない）。
+- 関門: かなの付け足しの比 >1.12（混入・暴走。読みの置き換えは数えない）か誤り率 >0.4 なら句読点を変えて最大 3 回。通らない行は rejected として残す（採らない）。
 - GPU: 1 行ごとに card0 の空きが MIN_FREE_GIB 以上か確かめてから投げる（導入班の評価と分け合う）。radiance は起こさない。
+- 声の元（--engine）: qwen3＝従来（英語の description から Qwen3 の design で声を作る）／irodori＝見本の声（refs/<id>/chosen.wav と ref_text。
+  irodori_refs.py・irodori_refs_score.py で作る）を SonicForge の clone の声（rights_confirmed・reference_text 付き）にして、routing.engine=tts.irodori で読ませる。
+  読みの辞書は voice_full 側（--mode dict）で当てる。SonicForge 側の /addon/v1/readings に同じ辞書を入れる時は二重にかけない（どちらか片方）。
+  見本の置き場は --refs（既定は環境変数 CHAOSHEAD_IRODORI_REFS）。後加工（post）は従来どおり配役表から引いて、ログに残す（後段で当てる）。
 - ログは 1 行 1 件の JSON（log.jsonl）に足していく。途中で止めても続きから再開できる。STOP ファイルで止まる。
 """
 import wave
@@ -33,6 +37,7 @@ sys.path.insert(0, str(HERE))
 from voice_gen import BASE, post, wait  # noqa: E402
 import reading as R  # noqa: E402  pyopenjtalk の入った Python で動かす
 
+REFS_DIR = pathlib.Path(".")  # --engine irodori の時に main() が決める
 MIN_FREE_GIB = float(os.environ.get("MIN_FREE_GIB", "4"))
 SAFE_SAMPLE = "はい。わかりました。"
 SEC_PER_CHAR = 0.3  # 実測（2026-12-07）: GPU を独り占めのとき、かなに書き下した文で 1 字あたり約 0.15 秒。暴走した合成は約 500 秒続く
@@ -115,6 +120,34 @@ ADD_DESC = {  # cast_additions.json に声の注文文が無いので、話し�
 }
 
 
+def upload_wav(path):
+    """見本の wav を SonicForge の uploads に渡して upload_id を得る（multipart。標準ライブラリだけ）"""
+    boundary = "----chaosheadirod" + uuid_hex()
+    data = pathlib.Path(path).read_bytes()
+    body = (f"--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"ref.wav\"\r\nContent-Type: audio/wav\r\n\r\n").encode() + data + f"\r\n--{boundary}--\r\n".encode()
+    req = urllib.request.Request(BASE + "/addon/v1/uploads", body, {"content-type": f"multipart/form-data; boundary={boundary}"})
+    with urllib.request.urlopen(req, timeout=300) as r:
+        return json.load(r)
+
+
+def uuid_hex():
+    import uuid
+    return uuid.uuid4().hex
+
+
+def irodori_voice(sid, name, refs):
+    """見本の声（chosen.wav＋ref_text）から clone の声を作る。返り値は voice/create の応答（voice_id を持つ）"""
+    ent = refs.get(sid)
+    wav = ent and (REFS_DIR / sid / "chosen.wav")
+    if not ent or not wav.exists():
+        return {"error": f"見本の声が無い: {sid}"}
+    up = upload_wav(wav)
+    uid = up.get("upload_id") or up.get("id")
+    body = {"name": name, "method": "clone", "languages": ["ja"], "upload_id": uid, "reference_text": ent["ref_text"], "rights_confirmed": True,
+            "engine": "tts.irodori"}  # SonicForge 0.10.1〜: 声の engine を持たせる（Irodori は書き起こしを使わないが、記録として渡す）
+    return wait(post("/addon/v1/agent/voice/create", body))
+
+
 def variant(t, i):
     """言葉を変えずに句読点だけ変えて別の結果を引く（同じ文・同じ声なら毎回同じ音が返るため）。"""
     body = t.rstrip("。！？…")
@@ -129,6 +162,8 @@ def main():
     ap.add_argument("root", help="story/rewrite のある根")
     ap.add_argument("out")
     ap.add_argument("--mode", default="dict", choices=["raw", "dict", "kana"])
+    ap.add_argument("--engine", default="qwen3", choices=["qwen3", "irodori"], help="読ませる engine（既定は従来の Qwen3）")
+    ap.add_argument("--refs", help="見本の声の置き場（irodori の時。<refs>/index.json と <refs>/<id>/chosen.wav）。既定は環境変数 CHAOSHEAD_IRODORI_REFS")
     ap.add_argument("--readings", help="変換辞書（既定は <root>/story/rewrite/tts_readings.json）")
     ap.add_argument("--keys", help="この key だけ作る（1 行 1 key のファイル）")
     ap.add_argument("--redo", action="store_true", help="--keys の行は済んでいても作り直す（辞書を直した後の確かめ）")
@@ -140,11 +175,27 @@ def main():
     ap.add_argument("--limit-factor", type=float, default=3.0, help="打ち切り: 期待の時間（字数 × SEC_PER_CHAR）の何倍で切るか（0 で切らない）")
     ap.add_argument("--serial", action="store_true", help="書き起こしを合成と重ねない（比べる用）")
     ap.add_argument("--min-limit", type=float, default=60.0, help="打ち切りの下限（秒）")
+    ap.add_argument("--accept-keys", help="人が聞いて（または書き起こしを読んで）採ると決めた行（1 行に「key<TAB>理由」）。"
+                    "同音の書き分け（塔/等・人ごと/他人事）で関門に落ちる行だけに使う。暴走（付け足しの比 > 1.5）と打ち切りは採らない")
     ap.add_argument("speakers", nargs="*")
     a = ap.parse_args()
     root, out = pathlib.Path(a.root), pathlib.Path(a.out)
+    global REFS_DIR
+    refs = {}
+    if a.engine == "irodori":
+        rp = a.refs or os.environ.get("CHAOSHEAD_IRODORI_REFS")
+        if not rp:
+            sys.exit("--engine irodori には --refs（見本の声の置き場）が要ります")
+        REFS_DIR = pathlib.Path(rp)
+        refs = json.loads((REFS_DIR / "index.json").read_text())
     only = set(a.speakers)
     want = set(pathlib.Path(a.keys).read_text().split()) if a.keys else None
+    accept = {}
+    if a.accept_keys:
+        for ln in pathlib.Path(a.accept_keys).read_text().splitlines():
+            if ln.strip():
+                k, _, why = ln.partition("\t")
+                accept[k.strip()] = why.strip() or "人の判定で採る"
     rw = root / "story/rewrite"
     out.mkdir(parents=True, exist_ok=True)
     rpath = pathlib.Path(a.readings) if a.readings else rw / "tts_readings.json"
@@ -202,7 +253,7 @@ def main():
         if a.deferred == "only" and not (wrapped or key in deferred):
             continue
         if sid not in vids:
-            s = sample.get(sid)
+            s = sample.get(sid) if a.engine == "qwen3" else None
             if s:  # 試聴の見本で作った声をそのまま使う
                 vname = f"ChaosHead {s['id']} {s['name']}" + (f" r{s['rev']}" if s.get("rev") else "")
                 c = {"id": sid, "name": s["name"], "post": s.get("post", "none"), "description": s["description"], "seed": s["seed"], "sample_text": s.get("sample_text")}
@@ -212,8 +263,20 @@ def main():
                     write({"key": key, "speaker": sid, "text": text, "status": "skipped", "note": "配役表に無い話者"}); continue
                 c["sample_text"] = SAFE_SAMPLE
                 vname = f"ChaosHead full {sid} {c['name']}"
+            if a.engine == "irodori":
+                if not c:
+                    write({"key": key, "speaker": sid, "text": text, "status": "skipped", "note": "配役表に無い話者"}); continue
+                # 名前は ChaosHead-irodori-<話者 id> にそろえる（リーダーの決め）。見本を作り直したら本番側で同名の声を消してから流す
+                vname = f"ChaosHead-irodori-{sid}" if (REFS_DIR / sid / "chosen.wav").exists() else None
+                if not vname:
+                    write({"key": key, "speaker": sid, "text": text, "status": "skipped", "note": "見本の声が無い話者"}); continue
             v = existing.get(vname)
-            if not v:
+            if not v and a.engine == "irodori":
+                wait_free()
+                v = irodori_voice(sid, vname, refs)
+                v = v.get("result") if isinstance(v.get("result"), dict) and v["result"].get("voice_id") else v
+                print(sid, c["name"], "irodori voice", v.get("voice_id"), flush=True)
+            elif not v:
                 wait_free()
                 body = {"name": vname, "method": "design", "languages": ["ja"], "description": c["description"], "seed": c["seed"], "emotions": ["neutral", "anger"]}
                 if c.get("sample_text"):
@@ -277,6 +340,8 @@ def main():
             lim, timed_out = limit_sec(len(t)), False
             body = {"task": "speech.tts.synthesize", "content_language": "ja", "quality": "quality", "seed": seed,
                     "input": {"text": t, "voice_id": vid, "emotion": "neutral"}}
+            if a.engine == "irodori":
+                body["routing"] = {"engine": "tts.irodori"}  # clone の声は既定で Qwen3 の持ち物なので engine を明示する
             try:
                 # /agent/generate は終わるまで返らないので、HTTP の待ち時間を上限にする（暴走の打ち切り）
                 req = urllib.request.Request(BASE + "/addon/v1/agent/generate", json.dumps(body).encode(), {"content-type": "application/json"})
@@ -328,17 +393,21 @@ def main():
             tmp = out / f"tmp-{threading.get_ident()}.wav"
             tmp.write_bytes(cand["data"])
             asr_t = R.haas(tmp)
-            cer, ratio, words = R.compare(job["ref"], asr_t)
+            cer, ratio, words, added = R.compare_full(job["ref"], asr_t)
             with wave.open(str(tmp)) as w:
                 dur = w.getnframes() / w.getframerate()
             spc = round(dur / max(1, len(R.kana(job["ref"]))), 3)
             # 関門: 長さの比 >1.12 は混入・暴走。誤り率 >0.4 は別の文。
             # 1 かなあたり 0.7 秒超は止まらずに上限まで喋った行（後ろの小声は書き起こしに出ない。
             # 実測 2026-12-07 の SonicForge 0.9.0: 1 字 1 秒の上限ちょうどの長さで返った。普通は 0.15〜0.3 秒）
-            ok = ratio <= 1.12 and cer <= 0.4 and spc <= 0.7
-            cand.update({"ref_text": job["ref"], "asr": asr_t, "kanaErrorRate": cer, "kanaLengthRatio": ratio, "secPerKana": spc, "misread": words, "status": "ok" if ok else "rejected"})
+            # 混入・暴走は「付け足し」の比で見る（読みの置き換えで伸びた長さは誤り率の側・2026-12-08）
+            ok = added <= 1.12 and cer <= 0.4 and spc <= 0.7
+            if not ok and job["key"] in accept and added <= 1.5 and spc <= 0.7:
+                ok = True
+                cand["judge"] = accept[job["key"]]
+            cand.update({"ref_text": job["ref"], "asr": asr_t, "kanaErrorRate": cer, "kanaLengthRatio": ratio, "kanaAddedRatio": added, "secPerKana": spc, "misread": words, "status": "ok" if ok else "rejected"})
             if not ok:
-                cand["reason"] = ("混入・暴走（書き起こしが元の文より長い）" if ratio > 1.12 else
+                cand["reason"] = ("混入・暴走（元の文に無い声が足されている）" if added > 1.12 else
                                   "書き起こしが元の文と離れている（誤り率 > 0.4）" if cer > 0.4 else
                                   f"止まらない（1 かな {spc} 秒・上限まで喋り続けた）")
             settle(job, cand, retry_ok=not (ok and cer <= 0.1))
@@ -359,7 +428,7 @@ def main():
         b = job["best"] or {"status": "stopped"}
         data = b.pop("data", None)
         vid, c = vids[job["sid"]]
-        rec = {"key": job["key"], "speaker": job["sid"], "name": c["name"], "voice_id": vid, "post": c.get("post"), "radio": job["radio"], "mode": a.mode, "text": job["text"], **b, "doneAt": round(time.time(), 1), "parallel": a.parallel}
+        rec = {"key": job["key"], "speaker": job["sid"], "name": c["name"], "engine": a.engine, "voice_id": vid, "post": c.get("post"), "radio": job["radio"], "mode": a.mode, "text": job["text"], **b, "doneAt": round(time.time(), 1), "parallel": a.parallel}
         if (stop and not data) or deferred:
             rec["status"] = "stopped"  # 後回しの行は記録しない（後回しの列で作る）
         if rec["status"] == "ok":

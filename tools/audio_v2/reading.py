@@ -19,7 +19,7 @@ HAAS_PY = os.environ.get("CHAOSHEAD_HAAS_PY", "")
 HAAS_WORKER = os.environ.get("CHAOSHEAD_HAAS_WORKER", "")
 HAAS_MODEL = os.environ.get("CHAOSHEAD_HAAS_MODEL", "")
 KANJI = re.compile(r"[一-龠々〆ヵヶ]")
-PUNCT = re.compile(r"[\s、。！？!?…・「」『』《》〈〉（）()「」,.ー―\-~〜♪]")
+PUNCT = re.compile(r"[\s、。！？!?…・「」『』《》〈〉（）()「」,.ー―\-~〜♪．，：；:;‥]")  # ． は pyopenjtalk が . を書き換えた形（書き起こしの間 "..." が長さに数えられ、正しい声を暴走と誤判定した・2026-12-08）
 
 
 def hira(s):
@@ -48,16 +48,28 @@ def write_down(text):
 
 def compare(ref, heard):
     """(誤り率, 長さの比, 違う語の一覧)。誤り率はかなの編集距離 / 元のかなの長さ"""
+    cer, ratio, words, _ = compare_full(ref, heard)
+    return cer, ratio, words
+
+
+def compare_full(ref, heard):
+    """compare に「付け足しの比」を加えたもの: (誤り率, 長さの比, 違う語の一覧, 付け足しの比)。
+    付け足しの比 = (元のかな + 元に無い所へ足されたかな) / 元のかな。混入・暴走はこれで見る。
+    長さの比は読みの違い（灯を「ひ」でなく「あかり」・退け/引けの書き分け）でも伸び、正しい声を
+    暴走と誤判定した（2026-12-08 Irodori 全台詞の 10 件）。置き換えは誤り率の側で見る。"""
     rt = [(s, PUNCT.sub("", r)) for s, r in tokens(ref)]
     rk = "".join(r for _, r in rt)
     hk = kana(heard or "")
     sm = difflib.SequenceMatcher(None, rk, hk, autojunk=False)
     edits = 0
+    inserted = 0
     spans = []
     for op, i1, i2, j1, j2 in sm.get_opcodes():
         if op == "equal":
             continue
         edits += max(i2 - i1, j2 - j1)
+        if op == "insert":
+            inserted += j2 - j1
         spans.append((i1, i2, hk[j1:j2]))
     # かなの位置から元の語へ戻す
     bounds, pos = [], 0
@@ -70,7 +82,8 @@ def compare(ref, heard):
             continue
         surf = "".join(b[2] for b in hit)
         words.append({"surface": surf, "expected": "".join(b[3] for b in hit), "heard": heard_part})
-    return round(edits / max(1, len(rk)), 3), round(len(hk) / max(1, len(rk)), 2), words
+    n = max(1, len(rk))
+    return round(edits / n, 3), round(len(hk) / n, 2), words, round((len(rk) + inserted) / n, 2)
 
 
 def haas(wav_path):
