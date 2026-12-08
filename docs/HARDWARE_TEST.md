@@ -10,7 +10,7 @@
 
 ## 1. 初回書き込み・起動
 手順: 面へ書く → ランチャーから起動（または otadata を向ける）→ `C ping`。
-合格: `OK pong 0.3.1`。起動のログ `ChaosHead 0.3.1 ... PSRAM <値>` の PSRAM が 0 でない（QSPI 設定が効いている。約 8MB）。ランチャーの `slots` の `ver=` が 0.3.1 に変わる。電源キーのリセットでランチャーへ戻る。30 秒後に戻れる印が確定する。ハンガー左上の LAUNCHER でランチャーへ戻る。
+合格: `OK pong 0.4.0`。起動のログ `ChaosHead 0.4.0 ... PSRAM <値>` の PSRAM が 0 でない（QSPI 設定が効いている。約 8MB）。ランチャーの `slots` の `ver=` が 0.4.0 に変わる。電源キーのリセットでランチャーへ戻る。30 秒後に戻れる印が確定する。ハンガー左上の LAUNCHER でランチャーへ戻る。
 
 ## 2. SD 素材のロード
 手順: `C sdinfo`、`python tools/device/sdsync.py P --src <.runtime/sd>`（差分のみ。`--verify` で全件照合）、`C sdinit`。
