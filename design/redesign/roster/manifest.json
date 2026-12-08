@@ -2,7 +2,7 @@
   "version": 2,
   "targetPerCategory": 50,
   "actualByCategory": {
-    "machines": 21,
+    "machines": 23,
     "wildlife": 11,
     "fortress": 12,
     "hybrid": 14,
@@ -1603,6 +1603,48 @@
         0,
         2172,
         724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "orbit-argosyskiff",
+      "name": "アーゴシー・スキフ",
+      "category": "machines",
+      "faction": "ally-orbit",
+      "role": "小型艇の随伴と姿勢制御",
+      "silhouette": "細長い紺色の船体と前後で高さの異なる円筒推進器",
+      "motionPlan": "前後の推進器を傾けて加速と制動を切り替える",
+      "path": "sprites/orbit-argosyskiff.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "a26470069ca33c7ef7ab170bfb63cbb90b0d96c8c9840e56cc2bceb518d3dccf",
+      "source": "source/orbit-argosyskiff.png",
+      "sourceRect": [
+        0,
+        0,
+        2172,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "prism-fresnellatch",
+      "name": "フレネル・ラッチ",
+      "category": "machines",
+      "faction": "ally-prism",
+      "role": "光学検査と施設周辺の迎撃",
+      "silhouette": "三角の晶核と琥珀の照準器、三方向に開く結晶板",
+      "motionPlan": "結晶板を独立して旋回し、照準と同時に前方を開く",
+      "path": "sprites/prism-fresnellatch.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "7e32408f484792c869d95e65f174cb4b31a1f519988cd7fc78e6665115c23c40",
+      "source": "source/prism-fresnellatch.png",
+      "sourceRect": [
+        0,
+        0,
+        1293,
+        1217
       ],
       "status": "static-prototype"
     }

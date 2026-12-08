@@ -552,6 +552,25 @@
       "crc32": 1774110391
     },
     {
+      "id": 778,
+      "beamPort": [
+        11,
+        -20
+      ],
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-ally-prism-10.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "c9a9787f76ea7f6275ca897047beae85efaa961e5503f5b6ed9d97cff9b1f63b",
+      "crc32": 3385098086
+    },
+    {
       "id": 1024,
       "alternates": [
         4,
@@ -594,6 +613,25 @@
       "bytes": 346752,
       "sha256": "48c72619f85340f6d922bf22a5765702781793a55db1bd95c759eeafebf2b92f",
       "crc32": 950501731
+    },
+    {
+      "id": 1029,
+      "beamPort": [
+        23,
+        -13
+      ],
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-ally-orbit-05.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "7dbd372561079b446c433f0e24b546e67325c1f59d68c39cdd97320740e58587",
+      "crc32": 2095509172
     },
     {
       "id": 1030,

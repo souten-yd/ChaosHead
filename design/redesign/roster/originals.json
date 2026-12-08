@@ -115,5 +115,23 @@
     "role": "堆積泥を移動する軟体生物",
     "silhouette": "青い三節の胴と前側の真珠色の冠、後方の紫の膜",
     "motionPlan": "胴を後ろから順に縮めて進み、攻撃時は一気に伸びる"
+  },
+  {
+    "id": "orbit-argosyskiff",
+    "name": "アーゴシー・スキフ",
+    "category": "machines",
+    "faction": "ally-orbit",
+    "role": "小型艇の随伴と姿勢制御",
+    "silhouette": "細長い紺色の船体と前後で高さの異なる円筒推進器",
+    "motionPlan": "前後の推進器を傾けて加速と制動を切り替える"
+  },
+  {
+    "id": "prism-fresnellatch",
+    "name": "フレネル・ラッチ",
+    "category": "machines",
+    "faction": "ally-prism",
+    "role": "光学検査と施設周辺の迎撃",
+    "silhouette": "三角の晶核と琥珀の照準器、三方向に開く結晶板",
+    "motionPlan": "結晶板を独立して旋回し、照準と同時に前方を開く"
   }
 ]

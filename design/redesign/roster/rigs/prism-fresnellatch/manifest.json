@@ -1,0 +1,77 @@
+{
+  "unit": "prism-fresnellatch",
+  "source": "../../sprites/prism-fresnellatch.png",
+  "sourceSha256": "7e32408f484792c869d95e65f174cb4b31a1f519988cd7fc78e6665115c23c40",
+  "drawOrder": [
+    "top_petal",
+    "rear_petal",
+    "lower_petal",
+    "chassis"
+  ],
+  "parts": {
+    "top_petal": {
+      "path": "top_petal.png",
+      "origin": [
+        118,
+        3
+      ],
+      "pivot": [
+        11,
+        42
+      ],
+      "size": [
+        51,
+        73
+      ],
+      "sha256": "d4d032025657cb9492b337f8bd1dd04575bc7c1dbe952ad1e01bf7b392d58be5"
+    },
+    "rear_petal": {
+      "path": "rear_petal.png",
+      "origin": [
+        69,
+        56
+      ],
+      "pivot": [
+        30,
+        35
+      ],
+      "size": [
+        44,
+        72
+      ],
+      "sha256": "a5523ab7afc0df525eba9ba2de5c8a78d4a2a9fca1ca8b4d6bb3f9d51b3f6b5e"
+    },
+    "lower_petal": {
+      "path": "lower_petal.png",
+      "origin": [
+        92,
+        109
+      ],
+      "pivot": [
+        34,
+        17
+      ],
+      "size": [
+        76,
+        46
+      ],
+      "sha256": "b285d5a3e3f03842b7f104c1018e645b6e7f9bdda6820612fa1751c5b2fa40e9"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        91,
+        43
+      ],
+      "pivot": [
+        37,
+        111
+      ],
+      "size": [
+        96,
+        96
+      ],
+      "sha256": "227f1959757b5607a773e3da88fdcc7e3c2bd13df9eb37417b31e46d316d032a"
+    }
+  }
+}

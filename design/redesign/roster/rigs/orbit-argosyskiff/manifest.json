@@ -1,0 +1,60 @@
+{
+  "unit": "orbit-argosyskiff",
+  "source": "../../sprites/orbit-argosyskiff.png",
+  "sourceSha256": "a26470069ca33c7ef7ab170bfb63cbb90b0d96c8c9840e56cc2bceb518d3dccf",
+  "drawOrder": [
+    "rear_drive",
+    "front_drive",
+    "chassis"
+  ],
+  "parts": {
+    "rear_drive": {
+      "path": "rear_drive.png",
+      "origin": [
+        8,
+        73
+      ],
+      "pivot": [
+        54,
+        43
+      ],
+      "size": [
+        71,
+        51
+      ],
+      "sha256": "7495fc5133099a6a3c777b6182d16698f4a5792f38ebabbd68e531cfe0cd907d"
+    },
+    "front_drive": {
+      "path": "front_drive.png",
+      "origin": [
+        173,
+        115
+      ],
+      "pivot": [
+        9,
+        11
+      ],
+      "size": [
+        39,
+        40
+      ],
+      "sha256": "516643f16b829081328ff6df057d4317cdd1b06a25f6bf2f304b4ee2bb7985e0"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        17,
+        86
+      ],
+      "pivot": [
+        111,
+        68
+      ],
+      "size": [
+        231,
+        56
+      ],
+      "sha256": "8effb3b89e28bd4a035f0e102d14af317c3c504869c426c27705a1b69be28105"
+    }
+  }
+}

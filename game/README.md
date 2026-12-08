@@ -296,3 +296,8 @@ Torsion Mule (`ally-56`) plants its legs and works a forward
 manipulator. Silt Bellows (`wildlife-14`) uses a continuous texture
 with width changes propagated across its soft body, so no joint
 seams open as it stretches for a lunge.
+
+Argosy Skiff (`ally-orbit-05`) banks and reverses its two independently
+hinged nacelles. Fresnel Latch (`ally-prism-10`) opens three crystal
+petals around an amber emitter. Both record their beam origins
+in the source art and the CoreS3 atlas coordinates.
