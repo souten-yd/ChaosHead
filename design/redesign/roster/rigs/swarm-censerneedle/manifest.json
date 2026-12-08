@@ -1,0 +1,77 @@
+{
+  "unit": "swarm-censerneedle",
+  "source": "../../sprites/swarm-censerneedle.png",
+  "sourceSha256": "75dc72a09696bbc0d59a3237072ec02a31df69854909508ee5b10d28e0d76cab",
+  "drawOrder": [
+    "wing",
+    "abdomen",
+    "needle",
+    "chassis"
+  ],
+  "parts": {
+    "wing": {
+      "path": "wing.png",
+      "origin": [
+        15,
+        3
+      ],
+      "pivot": [
+        109,
+        49
+      ],
+      "size": [
+        123,
+        58
+      ],
+      "sha256": "0663fdc4283acb846a471b3b0a99c28ad9cd2ae61f844f2b3279f2ce953c57ae"
+    },
+    "abdomen": {
+      "path": "abdomen.png",
+      "origin": [
+        15,
+        50
+      ],
+      "pivot": [
+        85,
+        18
+      ],
+      "size": [
+        97,
+        60
+      ],
+      "sha256": "b77bcbcfe099a2919835e6e0ed9216973a581134e17a857a818119c490f004c5"
+    },
+    "needle": {
+      "path": "needle.png",
+      "origin": [
+        176,
+        66
+      ],
+      "pivot": [
+        13,
+        10
+      ],
+      "size": [
+        65,
+        89
+      ],
+      "sha256": "e0fb3f89526bfeee059d8ea86132906e676610187e0b00916f7411348119d506"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        48,
+        3
+      ],
+      "pivot": [
+        80,
+        151
+      ],
+      "size": [
+        182,
+        135
+      ],
+      "sha256": "9434a564b92756e4af6dfa8dbdaf177df0842401201b51ba1533316d9e6497a4"
+    }
+  }
+}

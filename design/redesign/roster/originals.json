@@ -142,5 +142,68 @@
     "role": "製鋼炉と搬入口の護衛",
     "silhouette": "橙色の炉口を抱く低い歩行炉と、前方に張り出す楔形の槌",
     "motionPlan": "脚を交互に踏み替え、突進の前に槌を引き上げて打ち下ろす"
+  },
+  {
+    "id": "abyss-hydrophonekite",
+    "name": "ハイドロフォン・カイト",
+    "category": "hybrid",
+    "faction": "enemy-abyss",
+    "role": "深層の探査",
+    "silhouette": "乳白色の弧と紺色の感覚膜",
+    "motionPlan": "遊泳ひれを開閉し感覚膜を振って旋回"
+  },
+  {
+    "id": "verdant-graftraker",
+    "name": "グラフト・レイカー",
+    "category": "hybrid",
+    "faction": "ally-verdant",
+    "role": "移植地の護衛",
+    "silhouette": "深緑の根骨格に朱色の種殻と象牙の根爪",
+    "motionPlan": "根脚で踏み込み前爪で刈る"
+  },
+  {
+    "id": "swarm-censerneedle",
+    "name": "センサー・ニードル",
+    "category": "hybrid",
+    "faction": "enemy-swarm",
+    "role": "空中での狭路制圧",
+    "silhouette": "深紅の節腹と前方下に突出した鉤針",
+    "motionPlan": "短い羽ばたきで位置を変え、鉤針を振り出す"
+  },
+  {
+    "id": "crystal-brecciaskate",
+    "name": "ブレッチャ・スケート",
+    "category": "machines",
+    "faction": "enemy-crystal",
+    "role": "断層面の巡察",
+    "silhouette": "青緑の観測核と地面すれすれの紫灰色の晶板",
+    "motionPlan": "晶板を傾けて地表を滑り前刃を突き出す"
+  },
+  {
+    "id": "wildlife-flintknot",
+    "name": "フリント・ノット",
+    "category": "wildlife",
+    "faction": "wildlife",
+    "role": "礫地の地中待ち伏せ",
+    "silhouette": "青灰色の層状の鱗、錆色の太い爪と巻尾",
+    "motionPlan": "後ろ足で踏み切り、掘削顎を持ち上げて飛び掛かる"
+  },
+  {
+    "id": "null-cassettediver",
+    "name": "カセット・ダイバー",
+    "category": "machines",
+    "faction": "enemy-null",
+    "role": "観測記録の回収",
+    "silhouette": "白磁の開口筐体と偏心した黒い遮蔽板",
+    "motionPlan": "遮蔽板を折り込み進行方向を急転換"
+  },
+  {
+    "id": "orbit-perigeetrident",
+    "name": "ペリジー・トライデント",
+    "category": "machines",
+    "faction": "ally-orbit",
+    "role": "軌道間輸送の近衛",
+    "silhouette": "薄い銀の三叉船首と紺色の船腹",
+    "motionPlan": "上下の叉を偏向し姿勢を変え、刃を外に開く"
   }
 ]

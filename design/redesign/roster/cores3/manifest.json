@@ -242,6 +242,21 @@
       "crc32": 1705577838
     },
     {
+      "id": 524,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-wildlife-12.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "f5c82682a0770b7495fc1ea4d956b7ed2a692da143d4000a085df0e1f5291e35",
+      "crc32": 1264077559
+    },
+    {
       "id": 526,
       "alternates": [
         6
@@ -649,6 +664,21 @@
       "crc32": 2711696448
     },
     {
+      "id": 1031,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-ally-orbit-07.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "e47e94c77a2011e6cdd40ea34643ed801b22eb2635e2b01a7cb8c94bf1e9b610",
+      "crc32": 3846064477
+    },
+    {
       "id": 1280,
       "alternates": [
         4,
@@ -691,6 +721,21 @@
       "bytes": 346752,
       "sha256": "7d95cf7203451709c3e2fdcbb97e8b338d741546543c2852b36344c5e1e489b9",
       "crc32": 3019403152
+    },
+    {
+      "id": 1292,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-ally-verdant-12.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "bedf81e585f43b942cfa829eaee7d274badb21e5b6821af25562fff024b4c1ee",
+      "crc32": 3757924311
     },
     {
       "id": 1574,
@@ -909,6 +954,21 @@
       "crc32": 4235179112
     },
     {
+      "id": 2061,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-enemy-crystal-13.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "6cb1aeba46453aa2d97b324af20d1b018b49ad16565c6232e5b44f736607389f",
+      "crc32": 1254814163
+    },
+    {
       "id": 2062,
       "stage": 46,
       "regular": true,
@@ -984,6 +1044,21 @@
       "bytes": 411264,
       "sha256": "0bb2f63ee72a800a42d3b55eea66f3a17b9d1d70c28123b96515a1378c1725e6",
       "crc32": 839397878
+    },
+    {
+      "id": 2316,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-enemy-abyss-12.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "85327ea0217a142f192908c5736fd814cf5075c8df53e632016907476a20a8a3",
+      "crc32": 781247105
     },
     {
       "id": 2318,
@@ -1158,6 +1233,21 @@
       "crc32": 3310581329
     },
     {
+      "id": 2573,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-enemy-swarm-13.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "098e9ae71328afa067222f04ed4b14336709126b00bc03e329944b3d2bda2c47",
+      "crc32": 1225058571
+    },
+    {
       "id": 2583,
       "alternates": [
         4,
@@ -1233,6 +1323,21 @@
       "bytes": 411264,
       "sha256": "3f3377cff6f51d77ee7f1aad35c3082fe2d41b18fc8c01508a0433491d6021e7",
       "crc32": 2445778736
+    },
+    {
+      "id": 2830,
+      "alternates": [
+        5,
+        6
+      ],
+      "path": "illustrated-enemy-null-14.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "af93d346069180f8f7e25608af26c07d347db09cc551ff4973f4abf5dadcff6a",
+      "crc32": 3404225705
     },
     {
       "id": 2831,

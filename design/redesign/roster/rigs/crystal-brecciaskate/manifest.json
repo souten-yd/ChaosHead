@@ -1,0 +1,77 @@
+{
+  "unit": "crystal-brecciaskate",
+  "source": "../../sprites/crystal-brecciaskate.png",
+  "sourceSha256": "b77b11b57322dc84608af84d5e9f0642885db7f65200837d778703da4d32f96e",
+  "drawOrder": [
+    "gimbal",
+    "ski",
+    "blade",
+    "chassis"
+  ],
+  "parts": {
+    "gimbal": {
+      "path": "gimbal.png",
+      "origin": [
+        8,
+        79
+      ],
+      "pivot": [
+        66,
+        42
+      ],
+      "size": [
+        80,
+        52
+      ],
+      "sha256": "bc0e4137b436a8de29e81b89c455f8850450dc672d64948576cb2bc4ec4190b9"
+    },
+    "ski": {
+      "path": "ski.png",
+      "origin": [
+        10,
+        130
+      ],
+      "pivot": [
+        92,
+        9
+      ],
+      "size": [
+        157,
+        25
+      ],
+      "sha256": "63fe014e979fc54cfdade394513bacfa0be2675c60f635997cb2dc8d8c26ac5d"
+    },
+    "blade": {
+      "path": "blade.png",
+      "origin": [
+        183,
+        135
+      ],
+      "pivot": [
+        18,
+        6
+      ],
+      "size": [
+        65,
+        20
+      ],
+      "sha256": "33b74e8c3193da8f02ebd6352189e6e7c89f10e9f763b4f27f29fd479d0963ad"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        25,
+        79
+      ],
+      "pivot": [
+        103,
+        75
+      ],
+      "size": [
+        202,
+        71
+      ],
+      "sha256": "8b9ed0e52deff0e659e753dbfb266701e03d3e921343d11c96edff70d64008d8"
+    }
+  }
+}

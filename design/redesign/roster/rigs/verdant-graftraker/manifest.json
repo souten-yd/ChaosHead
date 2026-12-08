@@ -1,0 +1,77 @@
+{
+  "unit": "verdant-graftraker",
+  "source": "../../sprites/verdant-graftraker.png",
+  "sourceSha256": "bf5a589ed6098c32045f3520ce32479a25a8c830291dde6ca0d8afc4a397f58c",
+  "drawOrder": [
+    "root_tail",
+    "hind_root",
+    "rake",
+    "chassis"
+  ],
+  "parts": {
+    "root_tail": {
+      "path": "root_tail.png",
+      "origin": [
+        8,
+        44
+      ],
+      "pivot": [
+        45,
+        65
+      ],
+      "size": [
+        69,
+        80
+      ],
+      "sha256": "9849cc4bce47ae04ca0d1fc1374335593ead91e68dd644710ed3400a7732a8aa"
+    },
+    "hind_root": {
+      "path": "hind_root.png",
+      "origin": [
+        39,
+        108
+      ],
+      "pivot": [
+        41,
+        3
+      ],
+      "size": [
+        86,
+        46
+      ],
+      "sha256": "e91876a4823e48228c17dd644acf7a2b7f0507323a32739bbc8d6090d0e46bfb"
+    },
+    "rake": {
+      "path": "rake.png",
+      "origin": [
+        139,
+        98
+      ],
+      "pivot": [
+        13,
+        9
+      ],
+      "size": [
+        109,
+        57
+      ],
+      "sha256": "877ab21d735dea599fcee15d7646bdb74746537aedc28ae52744f1d5c20324df"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        36,
+        44
+      ],
+      "pivot": [
+        92,
+        110
+      ],
+      "size": [
+        212,
+        105
+      ],
+      "sha256": "0bb1ec8029124ac8160be06909efcb82a828a497594e0e450548ed11e2ad9bc9"
+    }
+  }
+}

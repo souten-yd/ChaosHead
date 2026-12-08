@@ -1,0 +1,77 @@
+{
+  "unit": "abyss-hydrophonekite",
+  "source": "../../sprites/abyss-hydrophonekite.png",
+  "sourceSha256": "7783c64ae24b787d03b0e0b4e933d4cf0d317023717d1abb3bfcfdde425eb187",
+  "drawOrder": [
+    "tail",
+    "top_fin",
+    "lower_fin",
+    "chassis"
+  ],
+  "parts": {
+    "tail": {
+      "path": "tail.png",
+      "origin": [
+        8,
+        76
+      ],
+      "pivot": [
+        142,
+        24
+      ],
+      "size": [
+        156,
+        54
+      ],
+      "sha256": "1f4ec8bd53208d9e2763202d172bcba5d9b76746f89e03ac51e9f017d4e02b5b"
+    },
+    "top_fin": {
+      "path": "top_fin.png",
+      "origin": [
+        188,
+        44
+      ],
+      "pivot": [
+        10,
+        35
+      ],
+      "size": [
+        60,
+        43
+      ],
+      "sha256": "2c50528d71e2f31afbae4755b4529e5f5ebceea2bb340897d48bc412d1b6e3a7"
+    },
+    "lower_fin": {
+      "path": "lower_fin.png",
+      "origin": [
+        195,
+        114
+      ],
+      "pivot": [
+        5,
+        5
+      ],
+      "size": [
+        53,
+        41
+      ],
+      "sha256": "7c7d15c60bd36e796b5e6a277922285c4d591f2c3cfa533967a3e475f08a8036"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        137,
+        50
+      ],
+      "pivot": [
+        -9,
+        104
+      ],
+      "size": [
+        98,
+        93
+      ],
+      "sha256": "146522ffb6365195b8098d2467bbf74bb9c94d9f9cbb6c4c9b676b9e0fd81634"
+    }
+  }
+}

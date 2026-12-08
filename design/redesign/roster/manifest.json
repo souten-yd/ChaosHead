@@ -2,10 +2,10 @@
   "version": 2,
   "targetPerCategory": 50,
   "actualByCategory": {
-    "machines": 23,
-    "wildlife": 11,
+    "machines": 26,
+    "wildlife": 12,
     "fortress": 12,
-    "hybrid": 14,
+    "hybrid": 17,
     "midboss": 12,
     "boss": 7
   },
@@ -1666,6 +1666,153 @@
         0,
         1774,
         887
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "abyss-hydrophonekite",
+      "name": "ハイドロフォン・カイト",
+      "category": "hybrid",
+      "faction": "enemy-abyss",
+      "role": "深層の探査",
+      "silhouette": "乳白色の弧と紺色の感覚膜",
+      "motionPlan": "遊泳ひれを開閉し感覚膜を振って旋回",
+      "path": "sprites/abyss-hydrophonekite.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "7783c64ae24b787d03b0e0b4e933d4cf0d317023717d1abb3bfcfdde425eb187",
+      "source": "source/abyss-hydrophonekite.png",
+      "sourceRect": [
+        0,
+        0,
+        1774,
+        887
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "verdant-graftraker",
+      "name": "グラフト・レイカー",
+      "category": "hybrid",
+      "faction": "ally-verdant",
+      "role": "移植地の護衛",
+      "silhouette": "深緑の根骨格に朱色の種殻と象牙の根爪",
+      "motionPlan": "根脚で踏み込み前爪で刈る",
+      "path": "sprites/verdant-graftraker.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "bf5a589ed6098c32045f3520ce32479a25a8c830291dde6ca0d8afc4a397f58c",
+      "source": "source/verdant-graftraker.png",
+      "sourceRect": [
+        0,
+        0,
+        1774,
+        887
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "swarm-censerneedle",
+      "name": "センサー・ニードル",
+      "category": "hybrid",
+      "faction": "enemy-swarm",
+      "role": "空中での狭路制圧",
+      "silhouette": "深紅の節腹と前方下に突出した鉤針",
+      "motionPlan": "短い羽ばたきで位置を変え、鉤針を振り出す",
+      "path": "sprites/swarm-censerneedle.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "75dc72a09696bbc0d59a3237072ec02a31df69854909508ee5b10d28e0d76cab",
+      "source": "source/swarm-censerneedle.png",
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "crystal-brecciaskate",
+      "name": "ブレッチャ・スケート",
+      "category": "machines",
+      "faction": "enemy-crystal",
+      "role": "断層面の巡察",
+      "silhouette": "青緑の観測核と地面すれすれの紫灰色の晶板",
+      "motionPlan": "晶板を傾けて地表を滑り前刃を突き出す",
+      "path": "sprites/crystal-brecciaskate.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "b77b11b57322dc84608af84d5e9f0642885db7f65200837d778703da4d32f96e",
+      "source": "source/crystal-brecciaskate.png",
+      "sourceRect": [
+        0,
+        0,
+        2172,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "wildlife-flintknot",
+      "name": "フリント・ノット",
+      "category": "wildlife",
+      "faction": "wildlife",
+      "role": "礫地の地中待ち伏せ",
+      "silhouette": "青灰色の層状の鱗、錆色の太い爪と巻尾",
+      "motionPlan": "後ろ足で踏み切り、掘削顎を持ち上げて飛び掛かる",
+      "path": "sprites/wildlife-flintknot.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "80e3ddf69ee577448bf917afff819f497dc8fc2814dfd1f98baaa09b37ac94db",
+      "source": "source/wildlife-flintknot.png",
+      "sourceRect": [
+        0,
+        0,
+        1774,
+        887
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "null-cassettediver",
+      "name": "カセット・ダイバー",
+      "category": "machines",
+      "faction": "enemy-null",
+      "role": "観測記録の回収",
+      "silhouette": "白磁の開口筐体と偏心した黒い遮蔽板",
+      "motionPlan": "遮蔽板を折り込み進行方向を急転換",
+      "path": "sprites/null-cassettediver.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "8670dff548c3012932a3cf1242136fa05b1c7acfde2e9c06d82e2aba1102e281",
+      "source": "source/null-cassettediver.png",
+      "sourceRect": [
+        0,
+        0,
+        2172,
+        724
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "orbit-perigeetrident",
+      "name": "ペリジー・トライデント",
+      "category": "machines",
+      "faction": "ally-orbit",
+      "role": "軌道間輸送の近衛",
+      "silhouette": "薄い銀の三叉船首と紺色の船腹",
+      "motionPlan": "上下の叉を偏向し姿勢を変え、刃を外に開く",
+      "path": "sprites/orbit-perigeetrident.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "5ad78570a087e921649594a1b95cc59172a2caeb6132d15923511f1951683fb8",
+      "source": "source/orbit-perigeetrident.png",
+      "sourceRect": [
+        0,
+        0,
+        2172,
+        724
       ],
       "status": "static-prototype"
     }

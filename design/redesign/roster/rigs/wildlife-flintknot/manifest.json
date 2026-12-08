@@ -1,0 +1,94 @@
+{
+  "unit": "wildlife-flintknot",
+  "source": "../../sprites/wildlife-flintknot.png",
+  "sourceSha256": "80e3ddf69ee577448bf917afff819f497dc8fc2814dfd1f98baaa09b37ac94db",
+  "drawOrder": [
+    "tail",
+    "hind_leg",
+    "head",
+    "fore_leg",
+    "chassis"
+  ],
+  "parts": {
+    "tail": {
+      "path": "tail.png",
+      "origin": [
+        8,
+        47
+      ],
+      "pivot": [
+        47,
+        72
+      ],
+      "size": [
+        89,
+        93
+      ],
+      "sha256": "5613f19c2a1461b7efd6a9d75b9f9b263671dc9a9c67dd59b88722f3c4e4d32b"
+    },
+    "hind_leg": {
+      "path": "hind_leg.png",
+      "origin": [
+        57,
+        108
+      ],
+      "pivot": [
+        31,
+        12
+      ],
+      "size": [
+        56,
+        47
+      ],
+      "sha256": "217fd95cc22f627fc938b963d671effef68923c2c620f34a1be953ba9a567039"
+    },
+    "head": {
+      "path": "head.png",
+      "origin": [
+        151,
+        62
+      ],
+      "pivot": [
+        21,
+        35
+      ],
+      "size": [
+        97,
+        69
+      ],
+      "sha256": "7c33b1c439fc495872e3a6a65205fa2ba1e7a133744893173a9220f9e4a41cca"
+    },
+    "fore_leg": {
+      "path": "fore_leg.png",
+      "origin": [
+        143,
+        117
+      ],
+      "pivot": [
+        23,
+        9
+      ],
+      "size": [
+        54,
+        38
+      ],
+      "sha256": "2d05565e7941c7668cec305cd37effc0bf5482a5740fbf1508dd73ca94420f10"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        55,
+        54
+      ],
+      "pivot": [
+        73,
+        100
+      ],
+      "size": [
+        159,
+        92
+      ],
+      "sha256": "3ea492ada55ca9d0e72b2de2fae6a5a44d3aa3e334b09002579b54885c5dbf4e"
+    }
+  }
+}

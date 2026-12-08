@@ -1,5 +1,12 @@
 // Catalog IDs stay stable across saves and both versions of the battle engine.
 const illustratedRigs = new Map([
+  ['ally-orbit-07', {...perigeeTridentRig, size:.23, altitude:8, stock:2, alternate:{4:'special',6:'finisher'}}],
+  ['enemy-null-14', {...cassetteDiverRig, size:.23, altitude:9, stock:4, alternate:{4:'special',5:'attack',6:'finisher'}}],
+  ['wildlife-12', {...flintKnotRig, size:.23, altitude:4, stock:3, alternate:{4:'special',6:'finisher'}}],
+  ['enemy-crystal-13', {...brecciaSkateRig, size:.23, altitude:5, stock:3, alternate:{4:'special',6:'finisher'}}],
+  ['enemy-swarm-13', {...censerNeedleRig, size:.23, altitude:7, stock:3, alternate:{4:'special',6:'finisher'}}],
+  ['ally-verdant-12', {...graftRakerRig, size:.23, altitude:5, stock:2, alternate:{4:'special',6:'finisher'}}],
+  ['enemy-abyss-12', {...hydrophoneKiteRig, size:.23, altitude:8, stock:2, alternate:{4:'special',6:'finisher'}}],
   ['enemy-iron-04@10:boss', {ready:kilnGateReady, draw:drawKilnGate, size:.25, altitude:4, stock:4, alternate:{3:'attack',5:'special',6:'finisher'}, placement:'iron-kilngate'}],
   ['ally-orbit-05', {ready:argosySkiffReady, draw:drawArgosySkiff, size:.23, altitude:7, stock:0, beamPort:[244,125], beamColor:'#9fe8ff', alternate:{4:'special',6:'finisher'}}],
   ['ally-prism-10', {ready:fresnelLatchReady, draw:drawFresnelLatch, size:.24, altitude:6, stock:0, beamPort:[181,87], beamColor:'#efbefc', alternate:{4:'special',6:'finisher'}}],

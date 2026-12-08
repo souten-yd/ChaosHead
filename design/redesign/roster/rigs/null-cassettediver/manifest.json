@@ -1,0 +1,60 @@
+{
+  "unit": "null-cassettediver",
+  "source": "../../sprites/null-cassettediver.png",
+  "sourceSha256": "8670dff548c3012932a3cf1242136fa05b1c7acfde2e9c06d82e2aba1102e281",
+  "drawOrder": [
+    "shutter",
+    "lower_fork",
+    "chassis"
+  ],
+  "parts": {
+    "shutter": {
+      "path": "shutter.png",
+      "origin": [
+        27,
+        105
+      ],
+      "pivot": [
+        16,
+        5
+      ],
+      "size": [
+        68,
+        50
+      ],
+      "sha256": "eafd7c75304c3c714c3db1faa25aab58488b3dd1844fd72b43892de0e6950d3d"
+    },
+    "lower_fork": {
+      "path": "lower_fork.png",
+      "origin": [
+        45,
+        99
+      ],
+      "pivot": [
+        3,
+        2
+      ],
+      "size": [
+        203,
+        24
+      ],
+      "sha256": "85cb49c7aa1c86379bf3ccd189fc7e53207402e51b755aa486afe919707784c8"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        8,
+        76
+      ],
+      "pivot": [
+        120,
+        78
+      ],
+      "size": [
+        233,
+        43
+      ],
+      "sha256": "a5bdd0f1c12b3989512c0b3ab5c3d970742f4067dd683d9dfded8b740403cf76"
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "unit": "orbit-perigeetrident",
+  "source": "../../sprites/orbit-perigeetrident.png",
+  "sourceSha256": "5ad78570a087e921649594a1b95cc59172a2caeb6132d15923511f1951683fb8",
+  "drawOrder": [
+    "upper_prong",
+    "lower_prong",
+    "drive",
+    "chassis"
+  ],
+  "parts": {
+    "upper_prong": {
+      "path": "upper_prong.png",
+      "origin": [
+        69,
+        78
+      ],
+      "pivot": [
+        19,
+        24
+      ],
+      "size": [
+        165,
+        31
+      ],
+      "sha256": "fd62c296019fcb6a069294b116640c6754465100a2dffb0b6fad82ba3ae67fd9"
+    },
+    "lower_prong": {
+      "path": "lower_prong.png",
+      "origin": [
+        73,
+        132
+      ],
+      "pivot": [
+        15,
+        2
+      ],
+      "size": [
+        162,
+        23
+      ],
+      "sha256": "f05b0111c3bf7aa2272bd1ab842f21c0946e744a80d43002ab1248a475fe19ac"
+    },
+    "drive": {
+      "path": "drive.png",
+      "origin": [
+        8,
+        94
+      ],
+      "pivot": [
+        53,
+        22
+      ],
+      "size": [
+        61,
+        41
+      ],
+      "sha256": "4b71243ae94ed5a6d5eb73bb37df4291b92bacc947b99cf8da8864ed1f002f52"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        35,
+        85
+      ],
+      "pivot": [
+        93,
+        69
+      ],
+      "size": [
+        213,
+        67
+      ],
+      "sha256": "8f09e7ae7fc0c79831563ab2e3dfeb552c904befce8b284f4be62390b791fb95"
+    }
+  }
+}
