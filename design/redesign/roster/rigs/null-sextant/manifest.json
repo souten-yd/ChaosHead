@@ -1,0 +1,77 @@
+{
+  "unit": "null-sextant",
+  "source": "../../sprites/null-sextant.png",
+  "sourceSha256": "32efc46f1b4387ec6c72d1becf39f0a47077f91d76435685bc606c4672ce42af",
+  "drawOrder": [
+    "rear_skate",
+    "front_skate",
+    "chassis",
+    "vane"
+  ],
+  "parts": {
+    "rear_skate": {
+      "path": "rear_skate.png",
+      "origin": [
+        16,
+        80
+      ],
+      "pivot": [
+        53,
+        11
+      ],
+      "size": [
+        79,
+        75
+      ],
+      "sha256": "bafd3665ec4dc91f3e8fbb33d40729e0f045fb4f266d75d0fadddadf8ed070ca"
+    },
+    "front_skate": {
+      "path": "front_skate.png",
+      "origin": [
+        161,
+        87
+      ],
+      "pivot": [
+        21,
+        15
+      ],
+      "size": [
+        79,
+        68
+      ],
+      "sha256": "9c619fdfce08d2c7ee3a9a3e8ae74507f9d7150bb58bc88f2eb858b348af63e0"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        47,
+        42
+      ],
+      "pivot": [
+        81,
+        112
+      ],
+      "size": [
+        151,
+        112
+      ],
+      "sha256": "af495524002fd1a805c0d2529bfd0f928d466068b7d577bb192856ca20f5e0fc"
+    },
+    "vane": {
+      "path": "vane.png",
+      "origin": [
+        51,
+        3
+      ],
+      "pivot": [
+        9,
+        42
+      ],
+      "size": [
+        150,
+        51
+      ],
+      "sha256": "a776a24cbd4bda386134de070474514337881716454ef81e24b949f9c5e50c5f"
+    }
+  }
+}

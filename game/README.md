@@ -267,3 +267,8 @@ Each CoreS3 story fortress atlas also includes a hit flash and a
 darkened wreck frame. HP decreases start recoil, and a destroyed
 fortress sinks toward the ground. The three frames are all loaded
 before battle and use the same transparency mask.
+
+Sextant is an original Null design on `enemy-null-10`. Its painted
+ceramic vane tilts for beam aiming while the skate feet move in
+opposition. It braces the legs for the special pose and swings the
+vane forward on the finisher.

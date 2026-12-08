@@ -2,7 +2,7 @@
   "version": 2,
   "targetPerCategory": 50,
   "actualByCategory": {
-    "machines": 16,
+    "machines": 17,
     "wildlife": 10,
     "fortress": 12,
     "hybrid": 14,
@@ -1477,6 +1477,27 @@
         0,
         1774,
         887
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "null-sextant",
+      "name": "セクスタント",
+      "category": "machines",
+      "faction": "enemy-null",
+      "role": "重力測量と精密照準",
+      "silhouette": "黒い重力球を囲む白磁装甲、長い可動観測板、二本のスケート脚",
+      "motionPlan": "脚を交互に滑らせ、観測板を折り下げて照準する",
+      "path": "sprites/null-sextant.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "32efc46f1b4387ec6c72d1becf39f0a47077f91d76435685bc606c4672ce42af",
+      "source": "source/null-sextant.png",
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1024
       ],
       "status": "static-prototype"
     }
