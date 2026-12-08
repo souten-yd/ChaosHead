@@ -50,7 +50,8 @@ jobs:
         with:
           node-version: '22'
       - run: python -m pip install -r requirements-assets.txt
-      - run: sudo apt-get update && sudo apt-get install -y clang-18 lld-18 ffmpeg
+      # ffmpeg の推奨パッケージ（GPU の媒体・GUI 一式）を入れない。12/08 夜に Ubuntu の mirror が遅く、推奨の取得だけで 30 分の枠を超えた
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends -o Acquire::Retries=3 -o Acquire::http::Timeout=30 clang-18 lld-18 ffmpeg
       - name: Build canonical SD layout and validate originals
         run: |
           python tools/build_joint_rigs.py
