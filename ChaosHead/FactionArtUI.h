@@ -8,7 +8,7 @@ class FactionArtUI {
  // An enemy and its stage-specific variant can coexist in the cache.
  static constexpr size_t kSlots=2*(8+1)+chaos::kDeckSize;
  static constexpr size_t kBudget=3*1024*1024;
- struct Slot { uint16_t key, stage; uint16_t* pixels; uint8_t frames, alternateMask; bool regular; };
+ struct Slot { uint16_t key, stage; uint16_t* pixels; uint8_t frames, alternateMask; bool regular; int8_t beamX, beamY; };
  Slot slots_[kSlots]{};
  size_t loaded_=0,bytesLoaded_=0;
  uint16_t stage_=0;
@@ -47,7 +47,7 @@ class FactionArtUI {
   if(!pixels)return;
   const bool ok=fileRead(art->path,pixels,bytes);
   if(ok&&crc32(pixels,bytes)==art->crc){
-   slots_[loaded_++]={key,stage,pixels,art->frames,art->alternateMask,art->regular};
+   slots_[loaded_++]={key,stage,pixels,art->frames,art->alternateMask,art->regular,art->beamX,art->beamY};
    bytesLoaded_+=bytes;
   }else free(pixels);
  }
@@ -99,7 +99,7 @@ public:
   return true;
  }
 
- bool draw(M5Canvas& canvas,const chaos::Fighter& unit,int camera,bool& customAttack)const{
+ bool draw(M5Canvas& canvas,const chaos::Fighter& unit,int camera,bool& customAttack,int& attackX,int& attackY)const{
   using namespace chaos;
   if(!loaded_||!unit.used||unit.catalogIndex>=kCatalogCount)return false;
   const auto key=kUnits[unit.catalogIndex].key;
@@ -127,6 +127,10 @@ public:
   }
   if(frame>=slot->frames)return false;
   constexpr int baseline=154;
+  if(unit.attack==uint8_t(Attack::Beam)&&(slot->beamX||slot->beamY)){
+   attackX=x+(unit.side?-slot->beamX:slot->beamX);
+   attackY=baseline+slot->beamY;
+  }
   canvas.pushImage(x-kFactionPoseWidth/2,baseline-kFactionPoseHeight+4,
    kFactionPoseWidth,kFactionPoseHeight,
    slot->pixels+size_t(frame)*kFactionPoseWidth*kFactionPoseHeight,uint16_t(0xf81f));

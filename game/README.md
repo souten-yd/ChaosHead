@@ -272,3 +272,8 @@ Sextant is an original Null design on `enemy-null-10`. Its painted
 ceramic vane tilts for beam aiming while the skate feet move in
 opposition. It braces the legs for the special pose and swings the
 vane forward on the finisher.
+
+Sextant's beam starts at the painted emitter in both renderers. The
+browser mirrors its source coordinate with the sprite. The build
+exports the same anchor in CoreS3 atlas coordinates for the firmware
+beam effect; targeting and damage continue to use the shared kernel.
