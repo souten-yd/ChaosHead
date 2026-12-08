@@ -1,6 +1,6 @@
 {
   "author": "claude-codex-mechanics",
-  "note": "Codex が描いた機体・ボス・要塞・生物（design/redesign/roster の static-prototype）を、どの作戦のどの役で戦場に出すか。見た目だけを替える（強さ・動き・当たりは元の機体のまま。CoreS3 は元の絵）。boss はその作戦の大型機（bossPercent のある作戦だけ）、base は敵の拠点、skins は敵の編成のうち 1 種類の見た目。物語での紹介は story/rewrite の各作戦の台詞にある。表の読み方は docs/CODEX_ROSTER_PLACEMENT.md。",
+  "note": "Codex が描いた機体・ボス・要塞・生物（design/redesign/roster の static-prototype）を、どの作戦のどの役で戦場に出すか。見た目だけを替える（強さ・動き・当たりは元の機体のまま。CoreS3 も対応素材があれば配置の絵を表示）。boss はその作戦の大型機（bossPercent のある作戦だけ）、base は敵の拠点、skins は敵の編成のうち 1 種類の見た目。物語での紹介は story/rewrite の各作戦の台詞にある。表の読み方は docs/CODEX_ROSTER_PLACEMENT.md。",
   "sizes": {
     "unit": {"height": 38, "width": 72},
     "large": {"height": 54, "width": 100},

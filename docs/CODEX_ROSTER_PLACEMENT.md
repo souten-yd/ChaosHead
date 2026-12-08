@@ -2,7 +2,7 @@
 
 Codex が描いた機体・生物・要塞・ボスの絵（`design/redesign/roster/`、static-prototype）を、どの作戦のどの役で出すかの表。正本は `story/roster_placement.json`、読み込みは `tools/codex_roster.py`（`tools/build_browser_game.py` が `DATA.codexRoster` に入れる）、描画は `game/app.js` の `drawCodexUnit`・`drawCodexBase`。
 
-- **見た目だけ**を替える。強さ・動き・当たり・出す順は元の機体のまま（C++ の核は同じ）。CoreS3 は元の絵で同じ戦いをする。
+- **見た目だけ**を替える。強さ・動き・当たり・出す順は元の機体のまま（C++ の核は同じ）。CoreS3 は出撃前に該当ステージのRGB565素材を読み込み、素材が利用できない場合は既存の絵で描画する。
 - 役: **大ボス**＝その作戦の大型機（bossPercent のある作戦）、**拠点**＝敵の基地、**雑魚**＝敵の編成の 1 種類。中ボスの絵を雑魚に使うときは一回り大きく描く（`large`）。
 - 絵は縁の透明を切り落とし、役の大きさ（`sizes`）に合わせて縮め、PC の 2 倍の画素で WebP にして index.html に入れる（約 0.6 MB。ブラウザ版 ZIP の 95 MB の上限のため）。
 - 物語での紹介（初登場の名・正体・弱点）は `story/rewrite/chapterNN.json` の同じ作戦に足した。足した台詞の key は `docs/VOICE_REGEN_codex-mechanics.json`。

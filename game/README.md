@@ -256,3 +256,9 @@ Snow Relay (`ally-55`) uses hinged skis for braking and a short vault,
 with a separate rangefinder tilt when firing. Needle Escort
 (`ally-orbit-06`) banks the two fins independently, recoils in bursts
 and reverses fin angles before the finisher dash.
+
+CoreS3 also displays the eleven configured story fortress paintings.
+Run `python3 tools/build_story_fortresses.py` to regenerate their RGB565
+assets and firmware table. The SD installer verifies the payloads.
+Only the stage's enemy fortress is loaded before battle, with the
+standard fortress renderer as fallback.

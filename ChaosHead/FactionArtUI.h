@@ -1,6 +1,7 @@
 #pragma once
 #include "Storage.h"
 #include "../runtime/IllustratedArt.h"
+#include "../runtime/StoryFortressArt.h"
 
 namespace device {
 class FactionArtUI {
@@ -11,6 +12,24 @@ class FactionArtUI {
  Slot slots_[kSlots]{};
  size_t loaded_=0,bytesLoaded_=0;
  uint16_t stage_=0;
+ const chaos::StoryFortressArt* fortress_=nullptr;
+ uint16_t* fortressPixels_=nullptr;
+
+ void loadFortress(uint16_t stage){
+  for(const auto& art:chaos::kStoryFortressArt){
+   if(art.stage!=stage)continue;
+   const size_t bytes=size_t(art.width)*art.height*2;
+   if(bytes>kBudget-bytesLoaded_)return;
+   auto* pixels=static_cast<uint16_t*>(psramAllocate(bytes));
+   if(!pixels)return;
+   if(fileRead(art.path,pixels,bytes)&&chaos::crc32(pixels,bytes)==art.crc){
+    fortress_=&art;
+    fortressPixels_=pixels;
+    bytesLoaded_+=bytes;
+   }else free(pixels);
+   return;
+  }
+ }
 
  void load(uint16_t key,uint16_t stage=0,bool regular=false){
   using namespace chaos;
@@ -33,6 +52,9 @@ class FactionArtUI {
 public:
  void release(){
   for(size_t i=0;i<loaded_;i++)free(slots_[i].pixels);
+  free(fortressPixels_);
+  fortressPixels_=nullptr;
+  fortress_=nullptr;
   loaded_=bytesLoaded_=0;
  }
 
@@ -40,6 +62,7 @@ public:
   release();
   if(!mounted)return;
   stage_=stage.id;
+  loadFortress(stage.id);
   load(stage.bossKey,stage.id);
   load(stage.bossKey);
   for(size_t i=0;i<stage.enemyCount&&i<8;i++){
@@ -47,6 +70,15 @@ public:
    load(stage.enemyKeys[i]);
   }
   for(size_t i=0;i<chaos::kDeckSize;i++)load(save.deck[i]);
+ }
+
+ bool drawFortress(M5Canvas& canvas,int x,int baseline=154)const{
+  if(!fortress_)return false;
+  const int left=x+70-fortress_->width/2;
+  if(left<320&&left+fortress_->width>0)
+   canvas.pushImage(left,baseline-fortress_->height,fortress_->width,fortress_->height,
+    fortressPixels_,uint16_t(0xf81f));
+  return true;
  }
 
  bool draw(M5Canvas& canvas,const chaos::Fighter& unit,int camera,bool& customAttack)const{
