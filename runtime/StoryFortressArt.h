@@ -2,18 +2,18 @@
 #pragma once
 #include <cstdint>
 namespace chaos {
-struct StoryFortressArt { uint16_t stage; uint8_t width, height; uint32_t crc; const char* path; };
+struct StoryFortressArt { uint16_t stage; uint8_t width, height, frames; uint32_t crc; const char* path; };
 inline constexpr StoryFortressArt kStoryFortressArt[]={
- {8,150,73,1137147655u,"/ChaosHead/story/variants/fortress-human-milegate.rgb"},
- {13,150,68,602368201u,"/ChaosHead/story/variants/fortress-swarm-nestcaravan.rgb"},
- {17,150,68,388011283u,"/ChaosHead/story/variants/fortress-iron-scissorspan.rgb"},
- {31,150,86,119675793u,"/ChaosHead/story/variants/fortress-prism-glassharbor.rgb"},
- {40,137,90,1550279695u,"/ChaosHead/story/variants/fortress-abyss-gyrobastion.rgb"},
- {42,134,90,669424947u,"/ChaosHead/story/variants/fortress-null-silentbridge.rgb"},
- {45,150,72,3227726668u,"/ChaosHead/story/variants/fortress-iron-foundryark.rgb"},
- {57,118,90,4162488280u,"/ChaosHead/story/variants/fortress-hybrid-bonecage.rgb"},
- {64,150,66,3756961759u,"/ChaosHead/story/variants/fortress-human-duneferry.rgb"},
- {74,95,90,1059249436u,"/ChaosHead/story/variants/fortress-crystal-veilcathedral.rgb"},
- {81,150,76,240618808u,"/ChaosHead/story/variants/fortress-crystal-ribcarrier.rgb"},
+ {8,150,73,3,2352435571u,"/ChaosHead/story/variants/fortress-human-milegate.rgb"},
+ {13,150,68,3,4090404117u,"/ChaosHead/story/variants/fortress-swarm-nestcaravan.rgb"},
+ {17,150,68,3,935620633u,"/ChaosHead/story/variants/fortress-iron-scissorspan.rgb"},
+ {31,150,86,3,2373064892u,"/ChaosHead/story/variants/fortress-prism-glassharbor.rgb"},
+ {40,137,90,3,2903479139u,"/ChaosHead/story/variants/fortress-abyss-gyrobastion.rgb"},
+ {42,134,90,3,4220516809u,"/ChaosHead/story/variants/fortress-null-silentbridge.rgb"},
+ {45,150,72,3,3936388914u,"/ChaosHead/story/variants/fortress-iron-foundryark.rgb"},
+ {57,118,90,3,2508224711u,"/ChaosHead/story/variants/fortress-hybrid-bonecage.rgb"},
+ {64,150,66,3,1758032064u,"/ChaosHead/story/variants/fortress-human-duneferry.rgb"},
+ {74,95,90,3,932499705u,"/ChaosHead/story/variants/fortress-crystal-veilcathedral.rgb"},
+ {81,150,76,3,2208006149u,"/ChaosHead/story/variants/fortress-crystal-ribcarrier.rgb"},
 };
 }

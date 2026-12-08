@@ -292,7 +292,7 @@ void ringPrepareBattle(){
 #endif
 void drawBattle(){
  {device::Timed t(device::PsBg);renderer.background(battle.stage.background,int(camera));canvas.setClipRect(0,25,320,140);}
- {device::Timed t(device::PsFort);renderer.fortress(battle.settings.fortress,battle.settings.baseLevel,0,-int(camera));if(!factionArt.drawFortress(canvas,1056-int(camera)))renderer.fortress(battle.stage.fortress,battle.stage.fortressLevel,1,1056-int(camera));}
+ {device::Timed t(device::PsFort);renderer.fortress(battle.settings.fortress,battle.settings.baseLevel,0,-int(camera));if(!factionArt.drawFortress(canvas,1056-int(camera),battle.enemyHp,millis()))renderer.fortress(battle.stage.fortress,battle.stage.fortressLevel,1,1056-int(camera));}
  {
   device::Timed t(device::PsUnits);
   for(const auto&u:battle.units){

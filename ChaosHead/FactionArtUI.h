@@ -14,11 +14,14 @@ class FactionArtUI {
  uint16_t stage_=0;
  const chaos::StoryFortressArt* fortress_=nullptr;
  uint16_t* fortressPixels_=nullptr;
+ float fortressHp_=0;
+ uint32_t fortressHitAt_=0;
+ bool fortressHit_=false;
 
  void loadFortress(uint16_t stage){
   for(const auto& art:chaos::kStoryFortressArt){
    if(art.stage!=stage)continue;
-   const size_t bytes=size_t(art.width)*art.height*2;
+   const size_t bytes=size_t(art.width)*art.height*art.frames*2;
    if(bytes>kBudget-bytesLoaded_)return;
    auto* pixels=static_cast<uint16_t*>(psramAllocate(bytes));
    if(!pixels)return;
@@ -55,6 +58,7 @@ public:
   free(fortressPixels_);
   fortressPixels_=nullptr;
   fortress_=nullptr;
+  fortressHit_=false;
   loaded_=bytesLoaded_=0;
  }
 
@@ -62,6 +66,7 @@ public:
   release();
   if(!mounted)return;
   stage_=stage.id;
+  fortressHp_=stage.baseHp;
   loadFortress(stage.id);
   load(stage.bossKey,stage.id);
   load(stage.bossKey);
@@ -72,12 +77,25 @@ public:
   for(size_t i=0;i<chaos::kDeckSize;i++)load(save.deck[i]);
  }
 
- bool drawFortress(M5Canvas& canvas,int x,int baseline=154)const{
+ bool drawFortress(M5Canvas& canvas,int x,float hp,uint32_t now,int baseline=154){
   if(!fortress_)return false;
-  const int left=x+70-fortress_->width/2;
-  if(left<320&&left+fortress_->width>0)
-   canvas.pushImage(left,baseline-fortress_->height,fortress_->width,fortress_->height,
-    fortressPixels_,uint16_t(0xf81f));
+  if(hp<fortressHp_){
+   fortressHitAt_=now;
+   fortressHit_=true;
+  }
+  fortressHp_=hp;
+  const uint32_t age=now-fortressHitAt_;
+  if(age>=240)fortressHit_=false;
+  const int recoil=fortressHit_&&age<100?3-int(age/34):0;
+  const bool flash=fortressHit_&&age<160&&(age/40)%2==0;
+  const unsigned frame=flash?1:hp<=0?2:0;
+  const int left=x+70-fortress_->width/2+recoil;
+  const int sink=hp<=0?(age<240?int(age/30):8):0;
+  if(left<320&&left+fortress_->width>0){
+   const size_t stride=size_t(fortress_->width)*fortress_->height;
+   canvas.pushImage(left,baseline-fortress_->height+sink,fortress_->width,fortress_->height,
+    fortressPixels_+frame*stride,uint16_t(0xf81f));
+  }
   return true;
  }
 

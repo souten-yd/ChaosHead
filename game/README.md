@@ -262,3 +262,8 @@ Run `python3 tools/build_story_fortresses.py` to regenerate their RGB565
 assets and firmware table. The SD installer verifies the payloads.
 Only the stage's enemy fortress is loaded before battle, with the
 standard fortress renderer as fallback.
+
+Each CoreS3 story fortress atlas also includes a hit flash and a
+darkened wreck frame. HP decreases start recoil, and a destroyed
+fortress sinks toward the ground. The three frames are all loaded
+before battle and use the same transparency mask.

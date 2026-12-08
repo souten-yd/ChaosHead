@@ -6,11 +6,11 @@
       "path": "fortress-human-milegate.rgb",
       "width": 150,
       "height": 73,
-      "frames": 1,
+      "frames": 3,
       "format": "rgb565le-frames",
-      "bytes": 21900,
-      "crc32": 1137147655,
-      "sha256": "b3765b767a5719d11b7c65e4eb0542a1a17b642be81ec6fd9f47f6af5bcb5016"
+      "bytes": 65700,
+      "crc32": 2352435571,
+      "sha256": "85c3e220bba59a4f28f4765d0d82a4178554f8cd3d2cbfcfe94854126c08ab83"
     },
     {
       "stage": 13,
@@ -18,11 +18,11 @@
       "path": "fortress-swarm-nestcaravan.rgb",
       "width": 150,
       "height": 68,
-      "frames": 1,
+      "frames": 3,
       "format": "rgb565le-frames",
-      "bytes": 20400,
-      "crc32": 602368201,
-      "sha256": "1f8d801fd57b4b019d208e5600336a70a47f215be79a19943be22663a9fbf1fe"
+      "bytes": 61200,
+      "crc32": 4090404117,
+      "sha256": "469f86f990ac4704ce893e21f1435a6aff4555e75114ba923465b84f9ee3ef7d"
     },
     {
       "stage": 17,
@@ -30,11 +30,11 @@
       "path": "fortress-iron-scissorspan.rgb",
       "width": 150,
       "height": 68,
-      "frames": 1,
+      "frames": 3,
       "format": "rgb565le-frames",
-      "bytes": 20400,
-      "crc32": 388011283,
-      "sha256": "4d9fdf291bbb93b311f61d22d3cdc808450ace7b078368b9f2d13df59de78421"
+      "bytes": 61200,
+      "crc32": 935620633,
+      "sha256": "fe2b54e64be235a2ccab8b7d4b9218f9653d40d39599ce7a034fc55d62db7499"
     },
     {
       "stage": 31,
@@ -42,11 +42,11 @@
       "path": "fortress-prism-glassharbor.rgb",
       "width": 150,
       "height": 86,
-      "frames": 1,
+      "frames": 3,
       "format": "rgb565le-frames",
-      "bytes": 25800,
-      "crc32": 119675793,
-      "sha256": "85a719582350ebf45516891291036a9d131bff7380865c9ae8ecccd46e238432"
+      "bytes": 77400,
+      "crc32": 2373064892,
+      "sha256": "8d231207e565023cca69b38ed15a90b6297e39200307f27906d3bb1033636f2a"
     },
     {
       "stage": 40,
@@ -54,11 +54,11 @@
       "path": "fortress-abyss-gyrobastion.rgb",
       "width": 137,
       "height": 90,
-      "frames": 1,
+      "frames": 3,
       "format": "rgb565le-frames",
-      "bytes": 24660,
-      "crc32": 1550279695,
-      "sha256": "694a3376b4a75eb67d7f624ac02b5ed318ff7a4ca898045b5963ff0890f8500d"
+      "bytes": 73980,
+      "crc32": 2903479139,
+      "sha256": "74ecff94718f84be2bfdbcee416aa3fe11ad52398319119cf7e8d0a8582951eb"
     },
     {
       "stage": 42,
@@ -66,11 +66,11 @@
       "path": "fortress-null-silentbridge.rgb",
       "width": 134,
       "height": 90,
-      "frames": 1,
+      "frames": 3,
       "format": "rgb565le-frames",
-      "bytes": 24120,
-      "crc32": 669424947,
-      "sha256": "7316b747444336defab73afb6082ffc1b55cd00af9cd824a1ee587193e0bfa33"
+      "bytes": 72360,
+      "crc32": 4220516809,
+      "sha256": "f1eb595def67c84722f60baa778859e358cd3eb4a02bf63578b00905ee908e29"
     },
     {
       "stage": 45,
@@ -78,11 +78,11 @@
       "path": "fortress-iron-foundryark.rgb",
       "width": 150,
       "height": 72,
-      "frames": 1,
+      "frames": 3,
       "format": "rgb565le-frames",
-      "bytes": 21600,
-      "crc32": 3227726668,
-      "sha256": "1d44d7ed7def50975922aee5b465f0b1ae6758d59c520e891b4658543952fab2"
+      "bytes": 64800,
+      "crc32": 3936388914,
+      "sha256": "688dd90cfae71883f5635e1b17e0839f81a3981d5d8e4a44bc39b0cb67a32941"
     },
     {
       "stage": 57,
@@ -90,11 +90,11 @@
       "path": "fortress-hybrid-bonecage.rgb",
       "width": 118,
       "height": 90,
-      "frames": 1,
+      "frames": 3,
       "format": "rgb565le-frames",
-      "bytes": 21240,
-      "crc32": 4162488280,
-      "sha256": "80588a56b7d78babdf1f2aa01099bb6881bdb8233d19332c9b9b668c0bafe47c"
+      "bytes": 63720,
+      "crc32": 2508224711,
+      "sha256": "5605ef00f12f9ea5960070cdef16ac2e54cd63d757867714690fa8d5e17dc3a8"
     },
     {
       "stage": 64,
@@ -102,11 +102,11 @@
       "path": "fortress-human-duneferry.rgb",
       "width": 150,
       "height": 66,
-      "frames": 1,
+      "frames": 3,
       "format": "rgb565le-frames",
-      "bytes": 19800,
-      "crc32": 3756961759,
-      "sha256": "eca6a5a89fc36f65d6b57c50f6fc5b5f48acfb77a429302be5cbd76dddd8648c"
+      "bytes": 59400,
+      "crc32": 1758032064,
+      "sha256": "bf12b26e529a60168b036091e956518f49d7ab0a3bd89af2c866cebced43e1a0"
     },
     {
       "stage": 74,
@@ -114,11 +114,11 @@
       "path": "fortress-crystal-veilcathedral.rgb",
       "width": 95,
       "height": 90,
-      "frames": 1,
+      "frames": 3,
       "format": "rgb565le-frames",
-      "bytes": 17100,
-      "crc32": 1059249436,
-      "sha256": "6f367aac698407fa43ab93696cf1cf43f8d56eafd629fefde05433ffdb786923"
+      "bytes": 51300,
+      "crc32": 932499705,
+      "sha256": "f7e10d72a8594c8be85a0984a83e39a59358cc34f9d8c9fb8a5c70487b339726"
     },
     {
       "stage": 81,
@@ -126,11 +126,11 @@
       "path": "fortress-crystal-ribcarrier.rgb",
       "width": 150,
       "height": 76,
-      "frames": 1,
+      "frames": 3,
       "format": "rgb565le-frames",
-      "bytes": 22800,
-      "crc32": 240618808,
-      "sha256": "691428bbe11ab910a7150f86112f0ff09517d076cbf52270286f5d82dd2b0b94"
+      "bytes": 68400,
+      "crc32": 2208006149,
+      "sha256": "8f3cde0f1871201531a0e6447577d337d8b2ef01cbfb13628e07a0d52be8b2d9"
     }
   ]
 }
