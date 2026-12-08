@@ -1,5 +1,8 @@
 // Catalog IDs stay stable across saves and both versions of the battle engine.
 const illustratedRigs = new Map([
+  ['wildlife-29@51', {ready:archesPorterReady, draw:drawArchesPorter, size:.24, altitude:5, stock:3, alternate:{6:'finisher'}, placement:'hybrid-archesporter', regular:true}],
+  ['wildlife-32@51', {ready:siltPistonReady, draw:drawSiltPiston, size:.24, altitude:5, stock:4, alternate:{6:'finisher'}, placement:'hybrid-siltpiston', regular:true}],
+  ['wildlife-23@51', {ready:burrowTenderReady, draw:drawBurrowTender, size:.24, altitude:5, stock:3, alternate:{6:'finisher'}, placement:'hybrid-burrowtender', regular:true}],
   ['wildlife-28@44', {ready:reedPouchReady, draw:drawReedPouch, size:.24, altitude:5, stock:3, alternate:{6:'finisher'}, placement:'wildlife-reedpouch', regular:true}],
   ['wildlife-32@44', {ready:marshStiltReady, draw:drawMarshStilt, size:.24, altitude:5, stock:4, alternate:{6:'finisher'}, placement:'wildlife-marshstilt', regular:true}],
   ['wildlife-26@23', {ready:cliffPadReady, draw:drawCliffPad, size:.24, altitude:4, stock:3, alternate:{6:'finisher'}, placement:'wildlife-cliffpad', regular:true}],

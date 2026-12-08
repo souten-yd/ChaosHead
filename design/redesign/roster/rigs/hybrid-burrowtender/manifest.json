@@ -1,0 +1,77 @@
+{
+  "unit": "hybrid-burrowtender",
+  "source": "../../sprites/hybrid-burrowtender.png",
+  "sourceSha256": "cdfbf683093a26e9e3a6d3ee500ef48e5c5ebd8943f7df89d590a81482a4f5f6",
+  "drawOrder": [
+    "tail",
+    "auger",
+    "claw",
+    "chassis"
+  ],
+  "parts": {
+    "tail": {
+      "path": "tail.png",
+      "origin": [
+        8,
+        98
+      ],
+      "pivot": [
+        58,
+        22
+      ],
+      "size": [
+        72,
+        55
+      ],
+      "sha256": "24af041e71f43763553f741cf20f18a708093466eb46968faf0dfc2783a14d2e"
+    },
+    "auger": {
+      "path": "auger.png",
+      "origin": [
+        178,
+        87
+      ],
+      "pivot": [
+        8,
+        23
+      ],
+      "size": [
+        70,
+        46
+      ],
+      "sha256": "c31d2f574e0c8f975e3b7d0d4117ef3378dba87a46a030d66b462cdd0efff8e6"
+    },
+    "claw": {
+      "path": "claw.png",
+      "origin": [
+        144,
+        103
+      ],
+      "pivot": [
+        18,
+        12
+      ],
+      "size": [
+        53,
+        52
+      ],
+      "sha256": "eee34955c226e3ed3a217905638289b2b2afd7338e07b934611d42a0dfe09f4c"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        66,
+        85
+      ],
+      "pivot": [
+        62,
+        69
+      ],
+      "size": [
+        139,
+        66
+      ],
+      "sha256": "dd29722a2c51ba63641bb9a645a655f0af9f0cd538c6d0d680c5c1ee829306dc"
+    }
+  }
+}

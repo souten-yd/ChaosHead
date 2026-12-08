@@ -214,3 +214,8 @@ Stage 44 uses articulated Reed Pouch (`wildlife-28`) and Marsh Stilt
 (`wildlife-32`) variants. Reed Pouch jumps, then inflates and contracts
 its throat in the finisher pose. Marsh Stilt alternates the long leg
 groups, lowers its shell to brace and thrusts its feelers forward.
+
+Stage 51 uses articulated Arches Porter (`wildlife-29`), Silt Piston
+(`wildlife-32`) and Burrow Tender (`wildlife-23`). They respectively
+rear and stomp, compress the rear piston and leap, and flex the tail
+while lowering the drill. These variants are selected only in stage 51.

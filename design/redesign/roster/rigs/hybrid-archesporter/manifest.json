@@ -1,0 +1,77 @@
+{
+  "unit": "hybrid-archesporter",
+  "source": "../../sprites/hybrid-archesporter.png",
+  "sourceSha256": "66b93dc01caa11b3d52b875782705ba3e30b7fae59c924af6b5626efe406dfe7",
+  "drawOrder": [
+    "arch",
+    "rear_legs",
+    "front_legs",
+    "chassis"
+  ],
+  "parts": {
+    "arch": {
+      "path": "arch.png",
+      "origin": [
+        75,
+        3
+      ],
+      "pivot": [
+        44,
+        70
+      ],
+      "size": [
+        87,
+        78
+      ],
+      "sha256": "ed00b4b43567e65adc16c0a59f437a5f4c4d91f743c3f1674f78e26fa0025c0e"
+    },
+    "rear_legs": {
+      "path": "rear_legs.png",
+      "origin": [
+        47,
+        81
+      ],
+      "pivot": [
+        43,
+        9
+      ],
+      "size": [
+        71,
+        74
+      ],
+      "sha256": "32bf19302a8e93cb914212cd66fb815f56da9e45e67160fc12c0d6b7ae5f3f91"
+    },
+    "front_legs": {
+      "path": "front_legs.png",
+      "origin": [
+        123,
+        80
+      ],
+      "pivot": [
+        26,
+        14
+      ],
+      "size": [
+        66,
+        75
+      ],
+      "sha256": "f5da5a47891fd4e599f8c9eaa54bc3c042f26e40cc52bfb72404593a50599a64"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        68,
+        53
+      ],
+      "pivot": [
+        60,
+        101
+      ],
+      "size": [
+        140,
+        47
+      ],
+      "sha256": "9127f1e50b809c3aecf42ef8443b5ceca5b3216ddee019eadf17fac432aec46a"
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "unit": "hybrid-siltpiston",
+  "source": "../../sprites/hybrid-siltpiston.png",
+  "sourceSha256": "9c1cf582beca29d62765d637096cb4aef06cb045141575b094e46cdce694e8f7",
+  "drawOrder": [
+    "piston",
+    "rear_foot",
+    "front_foot",
+    "chassis"
+  ],
+  "parts": {
+    "piston": {
+      "path": "piston.png",
+      "origin": [
+        8,
+        36
+      ],
+      "pivot": [
+        91,
+        21
+      ],
+      "size": [
+        122,
+        71
+      ],
+      "sha256": "fb61406188c935d7f13a5a897db2f951d7cf5ce9fa6ef622191dcd227bae5af3"
+    },
+    "rear_foot": {
+      "path": "rear_foot.png",
+      "origin": [
+        16,
+        96
+      ],
+      "pivot": [
+        20,
+        11
+      ],
+      "size": [
+        90,
+        59
+      ],
+      "sha256": "b863ec2ffedcfe835ee5324642c02c453d1732b1eace2ad3e6670210fb32c8d7"
+    },
+    "front_foot": {
+      "path": "front_foot.png",
+      "origin": [
+        129,
+        88
+      ],
+      "pivot": [
+        28,
+        12
+      ],
+      "size": [
+        109,
+        67
+      ],
+      "sha256": "53a0eeb410fc852de699bece1b77ffea147c7db411427ad45fe936561aaaae0a"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        8,
+        14
+      ],
+      "pivot": [
+        120,
+        140
+      ],
+      "size": [
+        240,
+        138
+      ],
+      "sha256": "7b055739f37b6681324477dc41f832c1c703d37fb237c5885e63ff9149ff0d91"
+    }
+  }
+}
