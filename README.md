@@ -1,6 +1,6 @@
 # CHAOS HEAD
 
-A playable siege prototype for the browser and M5Stack CoreS3 (firmware **v0.3.0**). Both versions use the same C++ combat and progression kernel. **CoreS3 builds use Arduino-ESP32 3.3.13**, pinned to pioarduino platform `55.03.313`, M5Unified `0.3.1` and M5GFX `0.3.1`.
+A playable siege prototype for the browser and M5Stack CoreS3 (firmware **v0.3.1**). Both versions use the same C++ combat and progression kernel. **CoreS3 builds use Arduino-ESP32 3.3.13**, pinned to pioarduino platform `55.03.313`, M5Unified `0.3.1` and M5GFX `0.3.1`.
 
 ## Play in a browser
 
