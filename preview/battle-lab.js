@@ -23,7 +23,10 @@ const appear=DATA.units.map(()=>[]);
 for(const row of LAB.stages){const stage=row[0],seen=new Set();
  for(const key of row[7]){const i=indexOfRuntime.get(key);if(i!=null&&!seen.has(i)){seen.add(i);appear[i].push({stage,boss:false})}}
  const boss=indexOfRuntime.get(row[8]);if(row[6]>0&&boss!=null)appear[boss].push({stage,boss:true})}
-const placement=(stage,index,boss)=>{const st=CODEX.stages[stage];if(!st)return null;const id=boss?st.boss:st.skins&&st.skins[index];if(!id)return null;
+DATA.units.forEach((unit,index)=>{
+ if(unit.drill)appear[index].push({stage:unit.drill.stage,boss:true});
+});
+const placement=(stage,index,boss)=>{if(boss&&DATA.units[index]?.drill)return null;const st=CODEX.stages[stage];if(!st)return null;const id=boss?st.boss:st.skins&&st.skins[index];if(!id)return null;
  return boss?(CODEX.sprites[id+'/boss']||CODEX.sprites[id+'/midboss']):(CODEX.sprites[id+'/unit']||CODEX.sprites[id+'/large'])};
 const stageOf=n=>LAB.stages[n-1];
 
@@ -67,7 +70,7 @@ function paint(g,spec,x,target,phase,fx){
  if(B.drawIllustratedRig(g,unit,fighter,x,GROUND,phase,scale,fx,target,spec.stage))return 'rig';
  if(B.drawArcIndex(g,unit,fighter,x,phase,scale,fx))return 'arc';
  drawCore(g,unit,fighter,x,phase,scale,type);return 'core'}
-function expectedPath(spec){const rig=B.illustratedRigFor(spec.unit.key,spec.stage,spec.boss),st=CODEX.stages[spec.stage];const id=spec.boss?st?.boss:st?.skins?.[spec.index];if(placement(spec.stage,spec.index,spec.boss)&&rig?.placement!==id)return 'codex';if(rig)return 'rig';
+function expectedPath(spec){const rig=B.illustratedRigFor(spec.unit.key,spec.stage,spec.boss),st=CODEX.stages[spec.stage];const id=spec.boss?(spec.unit.drill?null:st?.boss):st?.skins?.[spec.index];if(placement(spec.stage,spec.index,spec.boss)&&rig?.placement!==id)return 'codex';if(rig)return 'rig';
  if(spec.unit.key==='ally-prism-00'&&spec.attack===0)return 'arc';return 'core'}
 
 /* ---- 選択と動き ---- */

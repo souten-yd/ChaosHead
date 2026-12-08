@@ -357,7 +357,7 @@ let charonSprite=null;const arcIndexRig = new ArcIndexRenderer(window.ArcIndexPa
    crops and scales the paintings: w/h are world pixels, the image holds 2 device pixels per world pixel. */
 const CODEX=DATA.codexRoster||{sprites:{},stages:{}};
 function codexImage(s){if(!s.image){s.image=new Image();s.image.src=s.src}return s.image.complete&&s.image.naturalWidth?s:null}
-function codexLook(u,unit){const st=CODEX.stages[metrics[13]];if(!st)return null;const id=u.boss?st.boss:st.skins?.[u.index];if(!id)return null;const rig=illustratedRigFor(unit?.key,metrics[13],u.boss);if(rig?.loaded&&rig.placement===id)return null;const s=u.boss?(CODEX.sprites[id+'/boss']||CODEX.sprites[id+'/midboss']):(CODEX.sprites[id+'/unit']||CODEX.sprites[id+'/large']);return s?codexImage(s):null}
+function codexLook(u,unit){if(u.boss&&unit?.drill)return null;const st=CODEX.stages[metrics[13]];if(!st)return null;const id=u.boss?st.boss:st.skins?.[u.index];if(!id)return null;const rig=illustratedRigFor(unit?.key,metrics[13],u.boss);if(rig?.loaded&&rig.placement===id)return null;const s=u.boss?(CODEX.sprites[id+'/boss']||CODEX.sprites[id+'/midboss']):(CODEX.sprites[id+'/unit']||CODEX.sprites[id+'/large']);return s?codexImage(s):null}
 function codexBase(){const id=CODEX.stages[metrics[13]]?.base,s=id&&CODEX.sprites[id+'/base'];return s?codexImage(s):null}
 function codexLift(s,unit){return s.lift||(s.air?Math.max(10,R.jointAltitude(unit)):0)}
 function codexTop(u,s,unit){return GROUND+3-codexLift(s,unit)-s.h-2}

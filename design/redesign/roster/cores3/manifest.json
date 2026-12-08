@@ -1522,6 +1522,96 @@
       "crc32": 3057555830
     },
     {
+      "id": 1952,
+      "alternates": [
+        3,
+        6
+      ],
+      "path": "illustrated-iron-foundryjaw.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "89e6b670cd7c622dfeaa7474bc91e312eac76e171b29af3866238810387d55cb",
+      "crc32": 3624459313
+    },
+    {
+      "id": 2976,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-null-eventmantle.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "68bffb465ef948b8d5167c5ac6d050e949c15daeba53ac9b59a324135b8dc680",
+      "crc32": 2165885678
+    },
+    {
+      "id": 2720,
+      "alternates": [
+        2,
+        6
+      ],
+      "path": "illustrated-swarm-queenrelay.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "7b79070715c67ae21e03b673d9cc5dff98d2cccd825cc4ebc3c9093ca191777b",
+      "crc32": 3556243538
+    },
+    {
+      "id": 2464,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-abyss-saltvault.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "39330d283bbaebb4b59ed05878b0b6ef00ea4e4a88daafa3600254aa572a3ddc",
+      "crc32": 1461636022
+    },
+    {
+      "id": 2208,
+      "alternates": [
+        5,
+        6
+      ],
+      "path": "illustrated-crystal-riftchalice.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "13a9823302c71885d8e5aea5afa2c45019695bacfe8cf2d33f1abd612995a5d4",
+      "crc32": 755454539
+    },
+    {
+      "id": 672,
+      "alternates": [
+        4,
+        6
+      ],
+      "path": "illustrated-wildlife-siltglaive.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 51,
+      "bytes": 411264,
+      "sha256": "596425077e28956ba003929e121b8b4a872de07892789254f6ed42e8844fdf61",
+      "crc32": 1747301639
+    },
+    {
       "id": 384,
       "alternates": [
         4,

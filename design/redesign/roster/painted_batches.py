@@ -85,6 +85,8 @@ def catalog_additions(roster, units, factions):
                               runtimeKey=key, locomotion=binding.get('locomotion', fallback['locomotion']),
                               fallbackKey=fallback['key'],
                               fallbackRuntimeKey=fallback['runtimeKey']))
+        if 'drill' in row:
+            additions[-1]['drill'] = row['drill']
     return additions
 
 

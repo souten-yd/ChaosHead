@@ -1,0 +1,94 @@
+{
+  "unit": "wildlife-siltglaive",
+  "source": "../../sprites/wildlife-siltglaive.png",
+  "sourceSha256": "df5a3cb8c82cee02b314e3cacceba2e208a8cc040450d630cc2e30e9310dcfc3",
+  "drawOrder": [
+    "sail",
+    "jaw",
+    "foreleg",
+    "tail",
+    "chassis"
+  ],
+  "parts": {
+    "sail": {
+      "path": "sail.png",
+      "origin": [
+        64,
+        34
+      ],
+      "pivot": [
+        70,
+        53
+      ],
+      "size": [
+        152,
+        72
+      ],
+      "sha256": "b3a123e051b97a1ebf60d866df222dbbab5bf947e50bd540cda239c5c76ef4fc"
+    },
+    "jaw": {
+      "path": "jaw.png",
+      "origin": [
+        179,
+        76
+      ],
+      "pivot": [
+        13,
+        29
+      ],
+      "size": [
+        69,
+        48
+      ],
+      "sha256": "78fbcb4ca0a15427aa98f4aa2a90bc812734cdfbed1316d21c6031dda4e1cf88"
+    },
+    "foreleg": {
+      "path": "foreleg.png",
+      "origin": [
+        148,
+        99
+      ],
+      "pivot": [
+        15,
+        8
+      ],
+      "size": [
+        55,
+        56
+      ],
+      "sha256": "51ba095d3fb773317f727d41a65cea19b8782c110fd0bb698220cb895c15dd8f"
+    },
+    "tail": {
+      "path": "tail.png",
+      "origin": [
+        8,
+        95
+      ],
+      "pivot": [
+        63,
+        26
+      ],
+      "size": [
+        96,
+        57
+      ],
+      "sha256": "a4193a7e078184edfca0bca29135e30d53d769033aa5fad2f5c9d2b51bda8e0c"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        60,
+        74
+      ],
+      "pivot": [
+        68,
+        80
+      ],
+      "size": [
+        187,
+        79
+      ],
+      "sha256": "60273963a57121fef360a4426d153dddd87f6a6718e25e213ffb1362a5726fa9"
+    }
+  }
+}

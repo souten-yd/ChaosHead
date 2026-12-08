@@ -75,7 +75,7 @@ try{
    run(e,e.id);
    if(e.type==='unit'&&e.rig){BattleLab.setView('zoom');run(e,e.id+' 拡大');BattleLab.setView('battle')}}
   // 物語の配置: 置かれた作戦を選ぶと roster の絵で描く。置かれていない作戦では元の描き方
-  let placed=0;for(const e of BattleLab.entries){if(e.type!=='unit')continue;for(const a of BattleLab.appear[e.index]){const st=LabBattle.CODEX.stages[a.stage],id=st&&(a.boss?st.boss:st.skins&&st.skins[e.index]);
+  let placed=0;for(const e of BattleLab.entries){if(e.type!=='unit')continue;for(const a of BattleLab.appear[e.index]){const st=LabBattle.CODEX.stages[a.stage],id=st&&(a.boss?(e.unit.drill?null:st.boss):st.skins&&st.skins[e.index]);
     BattleLab.select(e.id,{stage:a.stage,boss:a.boss});BattleLab.seek(100);draws++;if(id){placed++;const rig=LabBattle.illustratedRigFor(e.unit.key,a.stage,a.boss);const want=rig?.placement===id?'rig':'codex';if(BattleLab.path!==want)bad.push(e.id+' 作戦 '+a.stage+': 配置の絵が出ない')}else if(BattleLab.path==='codex')bad.push(e.id+' 作戦 '+a.stage+': 配置が無いのに roster の絵')}}
   return {draws,motions,zoomMotions,placed,paths,bad};
  });

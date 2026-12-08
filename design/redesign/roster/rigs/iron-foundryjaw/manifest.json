@@ -1,0 +1,77 @@
+{
+  "unit": "iron-foundryjaw",
+  "source": "../../sprites/iron-foundryjaw.png",
+  "sourceSha256": "93594c66ec80925451ef96cacd5036d16f768ebec1c4260c80e5fd095841acbe",
+  "drawOrder": [
+    "upper",
+    "lower",
+    "track",
+    "chassis"
+  ],
+  "parts": {
+    "upper": {
+      "path": "upper.png",
+      "origin": [
+        125,
+        40
+      ],
+      "pivot": [
+        19,
+        36
+      ],
+      "size": [
+        118,
+        54
+      ],
+      "sha256": "90b4d51734e852371d1cf232a30f7fb91f1d2da7a077f3eedd3367ca1200be3e"
+    },
+    "lower": {
+      "path": "lower.png",
+      "origin": [
+        126,
+        87
+      ],
+      "pivot": [
+        15,
+        28
+      ],
+      "size": [
+        122,
+        48
+      ],
+      "sha256": "842808302b8c70740a21c2a48a82b5f1276a99c678a1bfff65242cf94f165a85"
+    },
+    "track": {
+      "path": "track.png",
+      "origin": [
+        9,
+        125
+      ],
+      "pivot": [
+        74,
+        15
+      ],
+      "size": [
+        178,
+        30
+      ],
+      "sha256": "2b36ae423b32968242c0ed87c47bfbc687450c25927efce3bc5df0d5b3569e83"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        8,
+        36
+      ],
+      "pivot": [
+        120,
+        118
+      ],
+      "size": [
+        229,
+        119
+      ],
+      "sha256": "a85d9d2dece80f0eefbc381f4575cd474465d64a45f0cd0c5effd6ca34202120"
+    }
+  }
+}

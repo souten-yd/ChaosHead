@@ -6,7 +6,7 @@
     "wildlife": 14,
     "fortress": 12,
     "hybrid": 22,
-    "midboss": 15,
+    "midboss": 21,
     "boss": 12
   },
   "records": [
@@ -1976,6 +1976,132 @@
       "height": 160,
       "sha256": "0f7bb922cb6db54ea7a0f8428735e192ac39ab1df0a48b920ac85cf0bf765448",
       "source": "source/null-lacunawarden.png",
+      "sourceRect": [
+        0,
+        0,
+        1774,
+        887
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "iron-foundryjaw",
+      "name": "ファウンドリー・ジョー",
+      "category": "midboss",
+      "faction": "enemy-iron",
+      "role": "鉱滓選別場の迎撃",
+      "silhouette": "黒鋼の履帯車と白い上顎、赤鉄の下顎",
+      "motionPlan": "上下の顎を時間差で噛み合わせる",
+      "path": "sprites/iron-foundryjaw.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "93594c66ec80925451ef96cacd5036d16f768ebec1c4260c80e5fd095841acbe",
+      "source": "source/iron-foundryjaw.png",
+      "sourceRect": [
+        0,
+        0,
+        1774,
+        887
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "null-eventmantle",
+      "name": "イベント・マントル",
+      "category": "midboss",
+      "faction": "enemy-null",
+      "role": "記録回線の封鎖",
+      "silhouette": "白磁の有孔弧、紫の測定膜、黒い展開片",
+      "motionPlan": "上下の遮蔽片を閉じて照射する",
+      "path": "sprites/null-eventmantle.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "37a991537bb83c32b48c79795c03a12863a97b6b88c831f52ba0bb8e6ef2bbf2",
+      "source": "source/null-eventmantle.png",
+      "sourceRect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "swarm-queenrelay",
+      "name": "クイーン・リレー",
+      "category": "midboss",
+      "faction": "enemy-swarm",
+      "role": "育成槽と信号の護衛",
+      "silhouette": "青黒色の胸殻、橙色の腹と朱色の大顎",
+      "motionPlan": "背の腹節を傾け、二枚の顎を順に振り込む",
+      "path": "sprites/swarm-queenrelay.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "1b63d3356716d54d4993310efafdf96ac197d23b9a18983efe1af72bad2349cd",
+      "source": "source/swarm-queenrelay.png",
+      "sourceRect": [
+        0,
+        0,
+        1774,
+        887
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "abyss-saltvault",
+      "name": "ソルト・ヴォルト",
+      "category": "midboss",
+      "faction": "enemy-abyss",
+      "role": "塩晶の層を横切る護衛機",
+      "silhouette": "塩色の頭殻、半透明の広い上下のひれ",
+      "motionPlan": "二枚のひれを交互に畳み、下ひれで浮上する",
+      "path": "sprites/abyss-saltvault.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "156b3015476b4c1a3546abfc013b1181c50c86abc40404add7d6487e970ca296",
+      "source": "source/abyss-saltvault.png",
+      "sourceRect": [
+        0,
+        0,
+        1774,
+        887
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "crystal-riftchalice",
+      "name": "リフト・チャリス",
+      "category": "midboss",
+      "faction": "enemy-crystal",
+      "role": "晶洞の境界監視",
+      "silhouette": "紫の横置き晶殻と黒鉱の台車、緑の晶槍",
+      "motionPlan": "後の槍で姿勢を戻し、前槍を狭い開口へ向ける",
+      "path": "sprites/crystal-riftchalice.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "06d8beb01a5d55e1b90219baefeb6ea37171c9217deeb6fdaca3fc08ae9670f2",
+      "source": "source/crystal-riftchalice.png",
+      "sourceRect": [
+        0,
+        0,
+        1774,
+        887
+      ],
+      "status": "static-prototype"
+    },
+    {
+      "id": "wildlife-siltglaive",
+      "name": "シルト・グレイヴ",
+      "category": "midboss",
+      "faction": "wildlife",
+      "role": "泥州の縄張りを守る原生捕食種",
+      "silhouette": "砂色の背甲、赤い背びれ、象牙色の鉤顎",
+      "motionPlan": "前脚で踏ん張り、背びれと長い鉤顎を振り下ろす",
+      "path": "sprites/wildlife-siltglaive.png",
+      "width": 256,
+      "height": 160,
+      "sha256": "df5a3cb8c82cee02b314e3cacceba2e208a8cc040450d630cc2e30e9310dcfc3",
+      "source": "source/wildlife-siltglaive.png",
       "sourceRect": [
         0,
         0,

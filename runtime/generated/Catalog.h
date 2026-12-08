@@ -503,6 +503,12 @@ constexpr UnitDef kUnits[]={
  {2843,11,27,1,2,3,0,9,34,23,125,145,41,26,49},
  {2844,11,28,1,3,3,0,9,37,24,134,156,44,22,49},
  {2845,11,29,1,4,3,0,9,37,25,144,167,47,120,49},
+ {1952,7,160,1,4,4,0,8,35,23,142,229,32,120,31},
+ {2976,11,160,1,0,3,0,5,34,24,89,119,25,95,54},
+ {2720,10,160,1,3,0,0,2,34,28,76,126,19,22,53},
+ {2464,9,160,1,3,3,0,6,35,25,98,140,26,22,52},
+ {2208,8,160,1,1,4,0,3,33,26,107,213,20,82,37},
+ {672,2,160,1,3,1,1,4,36,24,84,184,17,22,55},
  {384,1,128,1,2,0,0,3,32,30,73,121,18,26,51},
  {128,0,128,0,3,0,0,1,33,32,63,91,18,22,55},
  {1664,6,128,0,2,0,0,4,32,27,97,142,28,26,49},
@@ -523,7 +529,7 @@ constexpr UnitDef kUnits[]={
 constexpr size_t kCatalogCount=sizeof(kUnits)/sizeof(kUnits[0]);
 constexpr const char* kFactions[]={"human-ally","human-enemy","wildlife","ally-prism","ally-orbit","ally-verdant","hybrid","enemy-iron","enemy-crystal","enemy-abyss","enemy-swarm","enemy-null"};
 constexpr size_t kBaseCatalogCount=500;
-constexpr uint16_t kAddedArtFallbacks[]={289,17,1553,1040,1297,532,2833,2577,2326,1810,780,2066,537,2327,18,1042,kNoKey};
+constexpr uint16_t kAddedArtFallbacks[]={1816,2831,2568,2322,2059,533,289,17,1553,1040,1297,532,2833,2577,2326,1810,780,2066,537,2327,18,1042,kNoKey};
 inline uint16_t fallbackArtKey(size_t index){return index<kBaseCatalogCount?kUnits[index].key:kAddedArtFallbacks[index-kBaseCatalogCount];}
 inline int unitIndex(uint16_t key){for(size_t i=0;i<kCatalogCount;i++)if(kUnits[i].key==key)return i;return -1;}
 inline bool validDeck(const SaveData&s){if(!saveEnvelopeValid(s))return false;for(size_t i=0;i<kDeckSize;i++){int n=unitIndex(s.deck[i]);if(n<0||kUnits[n].side||s.armor[i]>3||s.frame[i]>3||s.weaponLevel[i]>3||(s.weapon[i]!=255&&s.weapon[i]>6))return false;for(size_t j=0;j<i;j++)if(s.deck[i]==s.deck[j])return false;}for(uint8_t l:s.technology)if(l>3)return false;for(uint8_t l:s.fortressLevels)if(l>4)return false;return s.activeTech<3&&s.fortressLevels[s.fortress]==s.baseLevel;}

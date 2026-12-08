@@ -36,9 +36,11 @@ constexpr float kStageDamageGrowth=.004f,kStageHpGrowth=.005f;
 constexpr uint16_t kAttackRecovery[]={500,500,350,400,1100,2500,3200};
 // Reuse the operation's spawn order and stats when exercising newer enemy designs.
 inline StageConfig drillFormation(StageConfig stage){
+ const uint16_t boss=drillBossKey(stage.id);
+ if(stage.bossPercent&&boss!=kNoKey)stage.bossKey=boss;
  for(size_t i=0;i<stage.enemyCount&&i<8;i++){
   for(size_t n=kBaseCatalogCount;n<kCatalogCount;n++){
-   if(kUnits[n].side&&fallbackArtKey(n)==stage.enemyKeys[i]){
+   if(kUnits[n].side&&fallbackArtKey(n)==stage.enemyKeys[i]&&!isAdditionalDrillBoss(kUnits[n].key)){
     stage.enemyKeys[i]=kUnits[n].key;
     break;
    }
@@ -51,6 +53,7 @@ inline uint16_t drillStage(uint16_t selected){
  const auto&stage=kStages[selected-1];
  if(bossDrill(selected,stage.bossKey))return selected;
  const auto drill=drillFormation(stage);
+ if(drill.bossKey!=stage.bossKey)return selected;
  for(size_t i=0;i<stage.enemyCount;i++)if(drill.enemyKeys[i]!=stage.enemyKeys[i])return selected;
  return 5;
 }

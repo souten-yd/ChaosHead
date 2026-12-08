@@ -1,0 +1,77 @@
+{
+  "unit": "crystal-riftchalice",
+  "source": "../../sprites/crystal-riftchalice.png",
+  "sourceSha256": "06d8beb01a5d55e1b90219baefeb6ea37171c9217deeb6fdaca3fc08ae9670f2",
+  "drawOrder": [
+    "rear_lance",
+    "fore_lance",
+    "support",
+    "chassis"
+  ],
+  "parts": {
+    "rear_lance": {
+      "path": "rear_lance.png",
+      "origin": [
+        45,
+        35
+      ],
+      "pivot": [
+        8,
+        59
+      ],
+      "size": [
+        72,
+        69
+      ],
+      "sha256": "6c6bf4255203b4f076d1649d2bce542c26fbaeaafb57a09dd1054712fc68a86c"
+    },
+    "fore_lance": {
+      "path": "fore_lance.png",
+      "origin": [
+        124,
+        123
+      ],
+      "pivot": [
+        23,
+        12
+      ],
+      "size": [
+        124,
+        27
+      ],
+      "sha256": "a8f483005c3b7f9cc449a8c2407cf4a82c4e82ec2a392abcf1afe9e35054eac6"
+    },
+    "support": {
+      "path": "support.png",
+      "origin": [
+        8,
+        129
+      ],
+      "pivot": [
+        28,
+        12
+      ],
+      "size": [
+        92,
+        26
+      ],
+      "sha256": "d15fd1cbc6a81cb933f90d83d24ea1263b6fdcc8ddb9ee2d00204553f51cc712"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        8,
+        76
+      ],
+      "pivot": [
+        120,
+        78
+      ],
+      "size": [
+        156,
+        79
+      ],
+      "sha256": "cb3d94acdbbb0a866cfd107a8164315c6c575faaa9d06ac038cfa208f43b1b8f"
+    }
+  }
+}

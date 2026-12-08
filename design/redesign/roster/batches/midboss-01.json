@@ -1,0 +1,159 @@
+[
+  {
+    "design": {
+      "id": "iron-foundryjaw",
+      "name": "ファウンドリー・ジョー",
+      "category": "midboss",
+      "faction": "enemy-iron",
+      "role": "鉱滓選別場の迎撃",
+      "silhouette": "黒鋼の履帯車と白い上顎、赤鉄の下顎",
+      "motionPlan": "上下の顎を時間差で噛み合わせる"
+    },
+    "binding": {"key": "enemy-iron-24", "size": 0.23, "unitId": 160, "altitude": 4, "alternate": {"3": "attack", "4": "special", "6": "finisher"}, "locomotion": "tracks"},
+    "drill": {"stage": 45, "attacks": ["ram", "special", "finisher"], "recovery": [500, 660, 1220]},
+    "strideHz": 0.92,
+    "cuts": [
+      ["upper", [144, 76], [[125, 66], [153, 42], [196, 38], [239, 45], [248, 68], [235, 84], [183, 85], [158, 94], [136, 89]]],
+      ["lower", [141, 115], [[126, 103], [154, 95], [247, 86], [253, 109], [237, 125], [205, 135], [157, 133], [130, 124]]],
+      ["track", [83, 140], [[7, 124], [143, 126], [184, 131], [189, 153], [13, 160], [5, 148]]]
+    ],
+    "drawOrder": ["upper", "lower", "track", "chassis"],
+    "clips": {
+      "move": {"thrust": 0, "parts": {"upper": [-0.08, 0, 0.24], "lower": [0.1, 0, 0.58], "track": [0.045, 0, 0.05]}},
+      "attack": {"thrust": 10, "parts": {"upper": [0.29, 0, 0.58], "lower": [-0.35, 0, 0.66], "track": [0.07, 0, 0.54]}},
+      "special": {"thrust": -5, "parts": {"upper": [-0.4, 0, 0.35], "lower": [0.27, 0, 0.5], "track": [-0.06, 1, 0.39]}},
+      "finisher": {"thrust": 13, "parts": {"upper": [0.46, 0, 0.69], "lower": [-0.48, 1, 0.77], "track": [0.1, -1, 0.68]}}
+    }
+  },
+  {
+    "design": {
+      "id": "null-eventmantle",
+      "name": "イベント・マントル",
+      "category": "midboss",
+      "faction": "enemy-null",
+      "role": "記録回線の封鎖",
+      "silhouette": "白磁の有孔弧、紫の測定膜、黒い展開片",
+      "motionPlan": "上下の遮蔽片を閉じて照射する"
+    },
+    "binding": {"key": "enemy-null-15", "size": 0.23, "unitId": 160, "altitude": 7, "alternate": {"4": "special", "6": "finisher"}},
+    "drill": {"stage": 35, "attacks": ["special", "beam", "finisher"], "recovery": [520, 450, 1090]},
+    "strideHz": 1.2,
+    "cuts": [
+      ["upper", [99, 24], [[92, 16], [129, 10], [139, 12], [242, 2], [245, 12], [176, 36], [118, 37], [93, 32]]],
+      ["lower", [98, 131], [[88, 123], [136, 117], [176, 120], [243, 142], [247, 156], [171, 150], [135, 140], [88, 143]]],
+      ["stabilizer", [24, 77], [[11, 31], [28, 33], [37, 62], [30, 96], [27, 119], [12, 112], [8, 81]]]
+    ],
+    "drawOrder": ["upper", "lower", "stabilizer", "chassis"],
+    "clips": {
+      "move": {"thrust": 0, "parts": {"upper": [0.15, 0, 0.03], "lower": [-0.15, 0, 0.51], "stabilizer": [0.23, 0, 0.8]}},
+      "attack": {"thrust": 5, "parts": {"upper": [0.22, 0, 0.64], "lower": [-0.21, 0, 0.61], "stabilizer": [-0.15, -1, 0.44]}},
+      "special": {"thrust": -9, "parts": {"upper": [-0.33, 0, 0.38], "lower": [0.32, 0, 0.49], "stabilizer": [0.13, 0, 0.35]}},
+      "finisher": {"thrust": 13, "parts": {"upper": [0.41, 1, 0.72], "lower": [-0.43, 0, 0.76], "stabilizer": [-0.29, -1, 0.62]}}
+    }
+  },
+  {
+    "design": {
+      "id": "swarm-queenrelay",
+      "name": "クイーン・リレー",
+      "category": "midboss",
+      "faction": "enemy-swarm",
+      "role": "育成槽と信号の護衛",
+      "silhouette": "青黒色の胸殻、橙色の腹と朱色の大顎",
+      "motionPlan": "背の腹節を傾け、二枚の顎を順に振り込む"
+    },
+    "binding": {"key": "enemy-swarm-08", "size": 0.23, "unitId": 160, "altitude": 4, "alternate": {"2": "special", "6": "finisher"}},
+    "drill": {"stage": 20, "attacks": ["ram", "sword", "finisher"], "recovery": [420, 510, 1160]},
+    "strideHz": 1.22,
+    "cuts": [
+      ["abdomen", [52, 106], [[6, 38], [52, 32], [80, 52], [98, 86], [89, 112], [64, 135], [11, 130], [5, 100]]],
+      ["outer_jaw", [194, 106], [[184, 101], [212, 97], [238, 113], [251, 139], [251, 154], [225, 153], [205, 124], [185, 117]]],
+      ["inner_jaw", [184, 117], [[177, 111], [193, 111], [215, 132], [226, 154], [217, 158], [195, 142], [176, 128]]]
+    ],
+    "drawOrder": ["abdomen", "outer_jaw", "inner_jaw", "chassis"],
+    "clips": {
+      "move": {"thrust": 0, "parts": {"abdomen": [0.12, 0, 0.34], "outer_jaw": [0.15, -2, 0.1], "inner_jaw": [-0.12, 0, 0.66]}},
+      "attack": {"thrust": 11, "parts": {"abdomen": [-0.25, 0, 0.45], "outer_jaw": [-0.34, 1, 0.6], "inner_jaw": [0.19, 0, 0.62]}},
+      "special": {"thrust": -5, "parts": {"abdomen": [0.31, -1, 0.41], "outer_jaw": [0.4, 1, 0.43], "inner_jaw": [-0.31, 0, 0.56]}},
+      "finisher": {"thrust": 12, "parts": {"abdomen": [-0.36, 0, 0.62], "outer_jaw": [0.48, -1, 0.69], "inner_jaw": [-0.36, 0, 0.78]}}
+    }
+  },
+  {
+    "design": {
+      "id": "abyss-saltvault",
+      "name": "ソルト・ヴォルト",
+      "category": "midboss",
+      "faction": "enemy-abyss",
+      "role": "塩晶の層を横切る護衛機",
+      "silhouette": "塩色の頭殻、半透明の広い上下のひれ",
+      "motionPlan": "二枚のひれを交互に畳み、下ひれで浮上する"
+    },
+    "binding": {"key": "enemy-abyss-18", "size": 0.23, "unitId": 160, "altitude": 7, "alternate": {"4": "special", "6": "finisher"}},
+    "drill": {"stage": 40, "attacks": ["special", "ram", "finisher"], "recovery": [690, 450, 1280]},
+    "strideHz": 1.14,
+    "cuts": [
+      ["dorsal", [116, 84], [[5, 33], [62, 32], [104, 46], [122, 64], [130, 84], [112, 94], [85, 90], [5, 50]]],
+      ["ventral", [125, 114], [[111, 105], [131, 101], [140, 114], [116, 134], [81, 151], [11, 159], [4, 152], [36, 131], [83, 112]]],
+      ["tail", [56, 100], [[6, 79], [45, 81], [71, 88], [71, 108], [49, 120], [8, 111], [5, 102]]]
+    ],
+    "drawOrder": ["dorsal", "ventral", "tail", "chassis"],
+    "clips": {
+      "move": {"thrust": 0, "parts": {"dorsal": [0.23, 0, 0.14], "ventral": [-0.25, 0, 0.61], "tail": [0.12, 0, 0.35]}},
+      "attack": {"thrust": 10, "parts": {"dorsal": [0.34, -1, 0.53], "ventral": [-0.33, 0, 0.68], "tail": [-0.18, 0, 0.68]}},
+      "special": {"thrust": -6, "parts": {"dorsal": [-0.38, 0, 0.43], "ventral": [0.42, 0, 0.48], "tail": [0.31, 0, 0.56]}},
+      "finisher": {"thrust": 12, "parts": {"dorsal": [0.48, -1, 0.69], "ventral": [-0.48, 0, 0.73], "tail": [-0.22, 0, 0.74]}}
+    }
+  },
+  {
+    "design": {
+      "id": "crystal-riftchalice",
+      "name": "リフト・チャリス",
+      "category": "midboss",
+      "faction": "enemy-crystal",
+      "role": "晶洞の境界監視",
+      "silhouette": "紫の横置き晶殻と黒鉱の台車、緑の晶槍",
+      "motionPlan": "後の槍で姿勢を戻し、前槍を狭い開口へ向ける"
+    },
+    "binding": {"key": "enemy-crystal-11", "size": 0.23, "unitId": 160, "altitude": 4, "alternate": {"5": "special", "6": "finisher"}, "locomotion": "tracks"},
+    "drill": {"stage": 25, "attacks": ["machinegun", "strongest", "finisher"], "recovery": [440, 760, 1190]},
+    "strideHz": 1.03,
+    "cuts": [
+      ["rear_lance", [53, 94], [[44, 83], [57, 63], [101, 35], [116, 34], [121, 45], [88, 71], [64, 96], [50, 103]]],
+      ["fore_lance", [147, 135], [[124, 126], [161, 123], [181, 125], [247, 126], [251, 139], [223, 146], [157, 147], [127, 149]]],
+      ["support", [36, 141], [[7, 128], [80, 129], [99, 141], [91, 159], [6, 159]]]
+    ],
+    "drawOrder": ["rear_lance", "fore_lance", "support", "chassis"],
+    "clips": {
+      "move": {"thrust": 0, "parts": {"rear_lance": [-0.15, 0, 0.15], "fore_lance": [0.12, 0, 0.65], "support": [0.12, 0, 0.31]}},
+      "attack": {"thrust": -4, "parts": {"rear_lance": [0.25, 0, 0.42], "fore_lance": [-0.2, 0, 0.57], "support": [-0.08, 1, 0.56]}},
+      "special": {"thrust": -7, "parts": {"rear_lance": [-0.38, -1, 0.51], "fore_lance": [0.34, 0, 0.64], "support": [0.17, 0, 0.35]}},
+      "finisher": {"thrust": 12, "parts": {"rear_lance": [0.44, 0, 0.66], "fore_lance": [-0.47, 0, 0.74], "support": [-0.16, -1, 0.61]}}
+    }
+  },
+  {
+    "design": {
+      "id": "wildlife-siltglaive",
+      "name": "シルト・グレイヴ",
+      "category": "midboss",
+      "faction": "wildlife",
+      "role": "泥州の縄張りを守る原生捕食種",
+      "silhouette": "砂色の背甲、赤い背びれ、象牙色の鉤顎",
+      "motionPlan": "前脚で踏ん張り、背びれと長い鉤顎を振り下ろす"
+    },
+    "binding": {"key": "wildlife-21", "size": 0.23, "unitId": 160, "altitude": 4, "alternate": {"4": "special", "6": "finisher"}, "locomotion": "quadruped"},
+    "drill": {"stage": 30, "attacks": ["ram", "special", "finisher"], "recovery": [550, 830, 1040]},
+    "strideHz": 1.05,
+    "cuts": [
+      ["sail", [134, 87], [[63, 88], [84, 59], [111, 37], [129, 30], [167, 32], [199, 49], [215, 79], [201, 94], [167, 89], [124, 100], [89, 105]]],
+      ["jaw", [192, 105], [[179, 96], [204, 78], [233, 75], [251, 88], [255, 109], [234, 126], [215, 119], [195, 116], [183, 114]]],
+      ["foreleg", [163, 107], [[150, 102], [172, 99], [185, 112], [180, 131], [207, 155], [192, 159], [157, 154], [147, 135], [152, 118]]],
+      ["tail", [71, 121], [[6, 103], [52, 93], [88, 99], [103, 114], [87, 132], [56, 151], [7, 151]]]
+    ],
+    "drawOrder": ["sail", "jaw", "foreleg", "tail", "chassis"],
+    "clips": {
+      "move": {"thrust": 0, "parts": {"sail": [0.1, 0, 0.62], "jaw": [0.13, 0, 0.26], "foreleg": [0.25, -4, 0.04], "tail": [-0.12, 0, 0.52]}},
+      "attack": {"thrust": 10, "parts": {"sail": [-0.12, 0, 0.44], "jaw": [0.32, 0, 0.68], "foreleg": [-0.19, 1, 0.61], "tail": [0.12, 0, 0.56]}},
+      "special": {"thrust": -6, "parts": {"sail": [0.25, -2, 0.41], "jaw": [-0.36, 0, 0.58], "foreleg": [0.18, -2, 0.46], "tail": [-0.22, 0, 0.35]}},
+      "finisher": {"thrust": 13, "parts": {"sail": [0.38, 0, 0.63], "jaw": [0.43, 0, 0.74], "foreleg": [-0.29, 0, 0.69], "tail": [0.31, 0, 0.7]}}
+    }
+  }
+]

@@ -14,6 +14,21 @@ struct BossDrill {
  }
 };
 
+inline constexpr BossDrill kAdditionalBossDrills[]={
+ {0,kNoKey,{},{}},
+ #include "generated/BossDrillEntries.inc"
+};
+
+inline uint16_t drillBossKey(uint16_t stage){
+ for(const auto&drill:kAdditionalBossDrills)if(drill.stage==stage)return drill.key;
+ return kNoKey;
+}
+
+inline bool isAdditionalDrillBoss(uint16_t key){
+ for(const auto&drill:kAdditionalBossDrills)if(drill.key==key)return true;
+ return false;
+}
+
 inline const BossDrill* bossDrill(uint16_t stage,uint16_t key){
  static constexpr BossDrill drills[]={
   {10,0x0704,{Attack::Ram,Attack::Special,Attack::Finisher},{520,810,1200}},
@@ -23,6 +38,7 @@ inline const BossDrill* bossDrill(uint16_t stage,uint16_t key){
   {95,0x081d,{Attack::Strongest,Attack::Special,Attack::Finisher},{760,500,1140}},
   {100,0x022c,{Attack::Special,Attack::Machinegun,Attack::Finisher},{390,590,1020}},
  };
+ for(const auto&drill:kAdditionalBossDrills)if(drill.stage==stage&&drill.key==key)return &drill;
  for(const auto&drill:drills)if(drill.stage==stage&&drill.key==key)return &drill;
  return nullptr;
 }

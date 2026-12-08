@@ -1,0 +1,77 @@
+{
+  "unit": "swarm-queenrelay",
+  "source": "../../sprites/swarm-queenrelay.png",
+  "sourceSha256": "1b63d3356716d54d4993310efafdf96ac197d23b9a18983efe1af72bad2349cd",
+  "drawOrder": [
+    "abdomen",
+    "outer_jaw",
+    "inner_jaw",
+    "chassis"
+  ],
+  "parts": {
+    "abdomen": {
+      "path": "abdomen.png",
+      "origin": [
+        8,
+        36
+      ],
+      "pivot": [
+        44,
+        70
+      ],
+      "size": [
+        91,
+        99
+      ],
+      "sha256": "81d6e5a9486cbc6b201017458cdefb7fd39c0b09f9e3f3119af218b6d1fc6695"
+    },
+    "outer_jaw": {
+      "path": "outer_jaw.png",
+      "origin": [
+        184,
+        97
+      ],
+      "pivot": [
+        10,
+        9
+      ],
+      "size": [
+        64,
+        56
+      ],
+      "sha256": "76aa75ad22ae4845046c78ec2ffa58cb54673360344aeb9d605c4ac28fe8561a"
+    },
+    "inner_jaw": {
+      "path": "inner_jaw.png",
+      "origin": [
+        176,
+        111
+      ],
+      "pivot": [
+        8,
+        6
+      ],
+      "size": [
+        49,
+        44
+      ],
+      "sha256": "95f44c95461306548667cb824c9aa35838659b21ec9b1a1736ce9831618cd7b0"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        8,
+        60
+      ],
+      "pivot": [
+        120,
+        94
+      ],
+      "size": [
+        217,
+        95
+      ],
+      "sha256": "24df6c59c2529d3c43d46f4f3efc599d789e59e1d49cfb6c2b3bd65ef1d5c113"
+    }
+  }
+}

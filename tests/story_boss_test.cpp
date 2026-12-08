@@ -11,12 +11,15 @@ int main(){SaveData saved=defaultSave();saved.baseLevel=4;saved.fortressLevels[s
  assert(c.start(saved,kStages[99],3));c.storyMode=true;c.enemyHp=c.stage.baseHp*.4f;c.update(1);b=charon(c);assert(b);c.enemyHp=0;c.update(1);assert(!c.done);b->hp=5;c.energy=9999;assert(c.activate(BaseAbility::Artillery));assert(b->animation.state==AnimState::Death);c.update(1);assert(c.done&&c.won);int credits=saved.credits;assert(c.claimReward(saved));assert(saved.credits>credits);credits=saved.credits;assert(!c.claimReward(saved)&&saved.credits==credits);assert(c.stats.bossKills==1);
  // The practice rotation fires through the existing combat handlers, and a fresh
  // campaign battle with the same stage and ID resets to its original attack.
- for(uint16_t stageId:{10,75,85,90,95,100}){
+ for(uint16_t stageId:{10,20,25,30,35,40,45,75,85,90,95,100}){
   const auto&stage=kStages[stageId-1];
-  const auto*drill=bossDrill(stageId,stage.bossKey);
+  const auto layout=drillFormation(stage);
+  const auto*drill=bossDrill(stageId,layout.bossKey);
   assert(drill&&drillStage(stageId)==stageId);
-  assert(c.start(saved,stage,4,true));
-  assert(c.spawn(stage.bossKey,true));
+  assert(c.start(saved,layout,4,true));
+  c.enemyHp=layout.baseHp*.4f;
+  c.update(1);
+  assert(c.units[0].used&&c.units[0].boss&&combatUnit(c.units[0].catalogIndex).key==layout.bossKey);
   assert(c.spawn(saved.deck[0]));
   auto&boss=c.units[0];
   auto&target=c.units[1];
@@ -29,7 +32,7 @@ int main(){SaveData saved=defaultSave();saved.baseLevel=4;saved.fortressLevels[s
   size_t count=0;
   for(int step=0;step<100&&count<3;step++){
    c.update(50);
-   while(c.popEvent(e))if(e.type==EventType::Attack&&e.key==stage.bossKey&&count<3)observed[count++]=e.attack;
+   while(c.popEvent(e))if(e.type==EventType::Attack&&e.key==layout.bossKey&&count<3)observed[count++]=e.attack;
   }
   assert(count==3&&target.hp<target.maxHp);
   for(size_t i=0;i<3;i++)assert(observed[i]==uint8_t(drill->sequence[i]));

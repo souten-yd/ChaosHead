@@ -1,0 +1,77 @@
+{
+  "unit": "abyss-saltvault",
+  "source": "../../sprites/abyss-saltvault.png",
+  "sourceSha256": "156b3015476b4c1a3546abfc013b1181c50c86abc40404add7d6487e970ca296",
+  "drawOrder": [
+    "dorsal",
+    "ventral",
+    "tail",
+    "chassis"
+  ],
+  "parts": {
+    "dorsal": {
+      "path": "dorsal.png",
+      "origin": [
+        8,
+        36
+      ],
+      "pivot": [
+        108,
+        48
+      ],
+      "size": [
+        123,
+        59
+      ],
+      "sha256": "9f74b5a3cee649b94f91069b87ae64a07c73685750fdbe7a9cbd3f9c2a01cd84"
+    },
+    "ventral": {
+      "path": "ventral.png",
+      "origin": [
+        8,
+        101
+      ],
+      "pivot": [
+        117,
+        13
+      ],
+      "size": [
+        133,
+        54
+      ],
+      "sha256": "6ccf3312d505bfd6dc695c5d0c6dfc364e80407b5fd2960978506b6444156170"
+    },
+    "tail": {
+      "path": "tail.png",
+      "origin": [
+        8,
+        81
+      ],
+      "pivot": [
+        48,
+        19
+      ],
+      "size": [
+        64,
+        32
+      ],
+      "sha256": "9e1830fb7199a80d8294c21ba269fcf0b3a789e319530556b069bd8da2b2bf37"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        8,
+        36
+      ],
+      "pivot": [
+        120,
+        118
+      ],
+      "size": [
+        240,
+        119
+      ],
+      "sha256": "f2ae0b5c02543798aa3eabea0332525ce66e93ad9c4743d8de65fa4a246d13f7"
+    }
+  }
+}

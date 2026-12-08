@@ -1,0 +1,77 @@
+{
+  "unit": "null-eventmantle",
+  "source": "../../sprites/null-eventmantle.png",
+  "sourceSha256": "37a991537bb83c32b48c79795c03a12863a97b6b88c831f52ba0bb8e6ef2bbf2",
+  "drawOrder": [
+    "upper",
+    "lower",
+    "stabilizer",
+    "chassis"
+  ],
+  "parts": {
+    "upper": {
+      "path": "upper.png",
+      "origin": [
+        92,
+        5
+      ],
+      "pivot": [
+        7,
+        19
+      ],
+      "size": [
+        150,
+        31
+      ],
+      "sha256": "4ae92ed61eb06fe7711d2fa265b6d5106ceaf4aaa7e61e6ecea7b3cd1548ac6c"
+    },
+    "lower": {
+      "path": "lower.png",
+      "origin": [
+        88,
+        119
+      ],
+      "pivot": [
+        10,
+        12
+      ],
+      "size": [
+        154,
+        32
+      ],
+      "sha256": "29a8cab7c4d11644a4120d5ed248bb6bb27bc744db617a8fa19e52f9501c0840"
+    },
+    "stabilizer": {
+      "path": "stabilizer.png",
+      "origin": [
+        13,
+        34
+      ],
+      "pivot": [
+        11,
+        43
+      ],
+      "size": [
+        25,
+        81
+      ],
+      "sha256": "cbd578a790b0e985775954e6c576896886f1bbc0f33bc6c1e33cac4be2d2eccc"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        31,
+        3
+      ],
+      "pivot": [
+        97,
+        151
+      ],
+      "size": [
+        105,
+        152
+      ],
+      "sha256": "a50f8f5726998f0a5347ff34d8513c2790d27128f6e0f8fb113f72ae40d5cd91"
+    }
+  }
+}
