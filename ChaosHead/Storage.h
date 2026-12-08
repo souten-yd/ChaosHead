@@ -14,18 +14,22 @@ namespace device {
 // M5GFX 0.3.1 CoreS3 cs_control() releases shared GPIO35 (LCD D/C / SD MISO).
 struct CardLease {CardLease(){M5.Display.waitDMA();M5.Display.endWrite();}};
 inline void*psramAllocate(size_t n){return heap_caps_malloc(n,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);}
+// 読めた量の通知先。戦闘の前の読み込み（RuntimeApp.cpp の startBattle）の間だけ差す。ほかの時は空で、何もしない（戦闘中の流れは変わらない）。
+// 知らせるのは「1 個読み終わった後」だけ。読む順番・中身・確かめ方は変えない。SD でも HTTP でも同じ（両機種共通）。
+struct LoadWatch{void(*fn)(size_t)=nullptr;void bytes(size_t n)const{if(fn)fn(n);}};
+inline LoadWatch loadWatch;
 // 素材の取り寄せ先。SD があれば SD → ネットがあれば HTTP → 無ければ基本の絵（Storage::begin が決め、ランチャーの cdenv に従う）
 enum class AssetMode:uint8_t{None,Sd,Http};
 inline AssetMode&assetMode(){static AssetMode m=AssetMode::None;return m;}
 inline bool httpMode(){return assetMode()==AssetMode::Http;}
-// 取り寄せの進み（HTTP のとき。読み込み画面が棒を描く）。SD の機種では tick は呼ばれない
-struct LoadProgress{void(*tick)(void*)=nullptr;void*ctx=nullptr;uint32_t files=0,bytes=0,total=0;const char*phase="";};
+// 読めた数と量（読み込み画面の添え書き用。startBattle が頭で 0 に戻す）。進み具合の割合は runtime/LoadProgress.h の Meter が決める
+struct LoadProgress{uint32_t files=0,bytes=0;};
 inline LoadProgress&loadProgress(){static LoadProgress p;return p;}
-inline void loadTick(size_t n){auto&p=loadProgress();p.files++;p.bytes+=uint32_t(n);if(p.tick)p.tick(p.ctx);}
+inline void loadTick(size_t n){auto&p=loadProgress();p.files++;p.bytes+=uint32_t(n);loadWatch.bytes(n);}
 // 素材ファイル 1 つをちょうど n バイト読む（SD でも HTTP でも同じ呼び方。サイズ違い・不在は false）。CRC は呼び側が確かめる
 inline bool fileRead(const char*path,void*out,size_t n){
  if(httpMode()){uint32_t start=micros();bool ok=net().assets.readFile(path,out,n);perf().add(PsSd,micros()-start);if(ok)loadTick(n);return ok;}
- CardLease lease;File f=SD.open(path,FILE_READ);bool ok=f&&f.size()==n&&f.read((uint8_t*)out,n)==n;f.close();return ok;
+ bool ok;{CardLease lease;File f=SD.open(path,FILE_READ);ok=f&&f.size()==n&&f.read((uint8_t*)out,n)==n;f.close();}if(ok)loadTick(n);return ok;
 }
 class Storage:public chaos::AssetSource {
  chaos::AssetRecord*records_=nullptr;size_t count_=0;
@@ -36,7 +40,7 @@ public:
  bool read(const chaos::AssetRecord&r,void*out,size_t n)override{
   if(!mounted||!chaos::safePath(r.path)||n!=r.bytes)return false;
   if(httpMode()){uint32_t t0=micros();bool ok=net().assets.read(r,out,n);uint32_t el=micros()-t0;if(el>maxReadMicros)maxReadMicros=el;perf().add(PsSd,el);if(ok)loadTick(n);return ok;}
-  CardLease lease;uint32_t start=micros();File f=SD.open(r.path,FILE_READ);bool ok=f&&f.size()==n&&f.read((uint8_t*)out,n)==n;f.close();uint32_t elapsed=micros()-start;if(elapsed>maxReadMicros)maxReadMicros=elapsed;perf().add(PsSd,elapsed);return ok;
+  bool ok;uint32_t elapsed;{CardLease lease;uint32_t start=micros();File f=SD.open(r.path,FILE_READ);ok=f&&f.size()==n&&f.read((uint8_t*)out,n)==n;f.close();elapsed=micros()-start;}if(elapsed>maxReadMicros)maxReadMicros=elapsed;perf().add(PsSd,elapsed);if(ok)loadTick(n);return ok;
  }
  uint32_t generation=0,lastBeginMs=0;
  bool beginSd(){

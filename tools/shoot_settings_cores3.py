@@ -21,7 +21,8 @@ SOURCES = ['lgfx/v1/lgfx_v1.cpp', 'lgfx/v1/lgfx_v1_platforms.cpp', 'lgfx/v1/lgfx
 FLAGS = ['-O1', '-DLGFX_LINUX_FB', '-I' + str(gfx)]
 
 
-def build(test='settings_screen_host.cpp', name='settings-screen-host'):
+def build(test='settings_screen_host.cpp', name='settings-screen-host', host=None):
+    test = host or test  # 呼び名は 2 通り（voyage-loading は host=・main は test=）
     if not gfx.is_dir():
         sys.exit('M5GFX が見つかりません: ' + str(gfx) + '（先に pio run -e cores3）')
     cache.mkdir(parents=True, exist_ok=True)
