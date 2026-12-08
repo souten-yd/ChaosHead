@@ -1,0 +1,94 @@
+{
+  "unit": "wildlife-echoweaver",
+  "source": "../../sprites/wildlife-echoweaver.png",
+  "sourceSha256": "d2b58f0e5fe219382e534ddf781017f984d440c1797a4a2ed3d92771e6041f66",
+  "drawOrder": [
+    "upper_tail",
+    "lower_tail",
+    "ears",
+    "fins",
+    "chassis"
+  ],
+  "parts": {
+    "upper_tail": {
+      "path": "upper_tail.png",
+      "origin": [
+        8,
+        91
+      ],
+      "pivot": [
+        74,
+        15
+      ],
+      "size": [
+        97,
+        31
+      ],
+      "sha256": "5e0ba48fc41adf7dc34feff44a7a96b12d73b2d9e008ae2e43f3ab3ab2705670"
+    },
+    "lower_tail": {
+      "path": "lower_tail.png",
+      "origin": [
+        8,
+        119
+      ],
+      "pivot": [
+        82,
+        2
+      ],
+      "size": [
+        104,
+        26
+      ],
+      "sha256": "7da50f83ac9de3ac524604cc3ac596263a59f36e7f9d3a891534b3162e207c81"
+    },
+    "ears": {
+      "path": "ears.png",
+      "origin": [
+        187,
+        81
+      ],
+      "pivot": [
+        29,
+        31
+      ],
+      "size": [
+        60,
+        39
+      ],
+      "sha256": "865c331e6c494dc038906f73665c7a2eaa4192383029830cbddaa1c5fb431c1e"
+    },
+    "fins": {
+      "path": "fins.png",
+      "origin": [
+        111,
+        119
+      ],
+      "pivot": [
+        46,
+        8
+      ],
+      "size": [
+        86,
+        36
+      ],
+      "sha256": "600c8091940bac0a9a152a126527a2cf5a2559332fb4ce880fe964bb430c6c63"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        97,
+        88
+      ],
+      "pivot": [
+        31,
+        66
+      ],
+      "size": [
+        151,
+        51
+      ],
+      "sha256": "6655c4fe9e6e843c25c39c8fbcb704e937b0ad90e54fae30621d7a819bb0dc44"
+    }
+  }
+}

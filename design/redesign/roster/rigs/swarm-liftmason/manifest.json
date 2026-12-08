@@ -1,0 +1,94 @@
+{
+  "unit": "swarm-liftmason",
+  "source": "../../sprites/swarm-liftmason.png",
+  "sourceSha256": "601aac959a8d6bb0c631e75c84cc5c963972a016e2aac9ea5a1a4a1060529d88",
+  "drawOrder": [
+    "lift",
+    "rear_legs",
+    "front_legs",
+    "claw",
+    "chassis"
+  ],
+  "parts": {
+    "lift": {
+      "path": "lift.png",
+      "origin": [
+        82,
+        3
+      ],
+      "pivot": [
+        31,
+        61
+      ],
+      "size": [
+        57,
+        63
+      ],
+      "sha256": "a098eeca079d0cd0fa3a9125503f773a8e3b280c8d3d55115dffc12963626432"
+    },
+    "rear_legs": {
+      "path": "rear_legs.png",
+      "origin": [
+        66,
+        76
+      ],
+      "pivot": [
+        41,
+        10
+      ],
+      "size": [
+        66,
+        79
+      ],
+      "sha256": "97d3eb4d7fb0d3c4ef120864c514f0ec9e3731ee3586e7af86564566071351fc"
+    },
+    "front_legs": {
+      "path": "front_legs.png",
+      "origin": [
+        130,
+        74
+      ],
+      "pivot": [
+        12,
+        5
+      ],
+      "size": [
+        49,
+        76
+      ],
+      "sha256": "552bbc8dc3238f3248a1fed421842e6c9dc0eaa04d745a0e462cac8a3bf25398"
+    },
+    "claw": {
+      "path": "claw.png",
+      "origin": [
+        150,
+        47
+      ],
+      "pivot": [
+        7,
+        11
+      ],
+      "size": [
+        40,
+        40
+      ],
+      "sha256": "ef269b34e65c98201ae603ff0e665296279034c4005a4daa0150d8492c934e81"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        66,
+        6
+      ],
+      "pivot": [
+        62,
+        148
+      ],
+      "size": [
+        124,
+        143
+      ],
+      "sha256": "b14d4b2d1fce510925a22f7592f49c3aaea58475c98a7037ad09c0c2b60977c8"
+    }
+  }
+}

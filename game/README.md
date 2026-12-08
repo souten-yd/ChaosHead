@@ -235,3 +235,8 @@ Reed Runner telescopes its mast and swivels its rangefinder in stages
 respectively. The existing Reedstrider, Stoneshovel, Gyromantis,
 Parallax and Ribbon Ray rigs also animate their story placements in
 stages 9, 16, 20, 42 and 72.
+
+Lift Mason (`enemy-swarm-07` in stage 13) rocks its cargo lift as it
+walks and braces before its claw strike. Echo Weaver (`wildlife-22`
+in stage 37) moves each tail with a different phase while its ears
+and fins open and close during the attack.
