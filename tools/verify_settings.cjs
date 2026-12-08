@@ -44,8 +44,8 @@ const near=(a,b,msg)=>assert.ok(Math.abs(a-b)<1e-6,`${msg}: ${a} != ${b}`);
   await rowButton('負荷の表示').click();assert.equal((await state()).meter,true);
   await page.waitForTimeout(350);await page.screenshot({path:`${out}/browser-${name}-changed.png`});
   assert.equal(await stored(),null,'stored on close, not on every change');
-  /* 閉じたら保存（版 1・10 バイト。文字送りと自動送りは物語の保存の側） */
-  await close();assert.deepEqual(await stored(),[1,3,10,3,1,1,2,1,0,0]);
+  /* 閉じたら保存（版 1・11 バイト。11 バイト目は実機の声の音量（既定 6）。文字送りと自動送りは物語の保存の側。ブラウザの声は chaoshead.voice に別に持つ） */
+  await close();assert.deepEqual(await stored(),[1,3,10,3,1,1,2,1,0,0,6]);
   await page.waitForFunction(()=>/^FPS \d+ ・ 描画 [\d.]+ ms$/.test(document.getElementById('loadMeter').textContent),null,{timeout:5000});
   assert.equal(await page.evaluate(k=>localStorage.getItem(k),KEY),saveBefore,'the save data is not touched');
   /* 開き直しても残る */
@@ -59,7 +59,7 @@ const near=(a,b,msg)=>assert.ok(Math.abs(a-b)<1e-6,`${msg}: ${a} != ${b}`);
   await reset.click();assert.equal(await reset.textContent(),'もう一度押すと戻します');near((await state()).music,.21,'armed only');
   await rowButton('負荷の表示').click();assert.equal(await reset.textContent(),'初期値に戻す');await rowButton('負荷の表示').click();
   await reset.click();await reset.click();s=await state();near(s.music,.42,'reset music');near(s.effect,.72,'reset effect');assert.equal(s.ms,35);assert.equal(s.auto,0);assert.equal(s.meter,false);assert.equal(s.story,true);
-  await close();assert.deepEqual(await stored(),[1,6,6,3,1,1,2,0,0,0]);
+  await close();assert.deepEqual(await stored(),[1,6,6,3,1,1,2,0,0,0,6]);
   /* 格納庫の「ストーリー」の切り替えも同じ設定に残る */
   await page.locator('#storyMode').click();assert.equal((await stored())[4],0);await page.locator('#storyMode').click();assert.equal((await stored())[4],1);
 
