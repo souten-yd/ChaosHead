@@ -92,6 +92,8 @@ jobs:
           /tmp/play-tests
           g++ -std=c++17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer tests/ring_logic_test.cpp -o /tmp/ring-logic-tests
           /tmp/ring-logic-tests
+          g++ -std=c++17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer tests/voice_test.cpp -o /tmp/voice-tests
+          /tmp/voice-tests
           python tools/build_browser_game.py
           python story/check_release.py --quiet
       - name: Verify browser gameplay and existing labs

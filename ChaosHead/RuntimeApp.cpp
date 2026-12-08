@@ -7,6 +7,7 @@
 #include "Storage.h"
 #include "SaveStore.h"
 #include "AudioBank.h"
+#include "VoiceDevice.h"
 #include "Ui.h"
 #include "Renderer.h"
 #include "Redesign.h"
@@ -43,7 +44,7 @@ device::ArcIndexUI arcIndex;
 device::FactionArtUI factionArt;
 // 章の扉と終わり・航行（判定は runtime/Campaign.h、ブラウザと共通）。rehearsal はシリアルの試験用: 保存を書かず、解放範囲を仮に広げ、演習の装備で戦う
 device::ChapterCard chapterCard;device::Voyage voyage;bool chapterClosed=false,rehearsal=false;uint16_t rehearsalUnlocked=0;
-device::Storage storage;device::SaveStore saveStore;device::AudioBank audio(storage);M5Canvas canvas(&M5.Display);device::Renderer renderer(storage,canvas);Combat battle;SaveData save;chaos::play::Streak streak;chaos::play::BattleCues cues;uint16_t unlockedAtStart=1;device::Presenter presenter(canvas);device::Tilt tilt;
+device::Storage storage;device::SaveStore saveStore;device::AudioBank audio(storage);chaos::voice::Controller voiceCtl;M5Canvas canvas(&M5.Display);device::Renderer renderer(storage,canvas);Combat battle;SaveData save;chaos::play::Streak streak;chaos::play::BattleCues cues;uint16_t unlockedAtStart=1;device::Presenter presenter(canvas);device::Tilt tilt;
 enum class Screen:uint8_t{Hangar,Deck,Equipment,Battle,Diagnostics,Redesign,Travel,Title,Settings};device::RedesignTrial trial;Screen screen=Screen::Hangar;device::TitleScreen titleScreen;bool forceOpening=false;
 // bench / soak の状態（シリアルの bench・soak コマンドが使う。実プレイでは None）
 enum class TestMode:uint8_t{None,Bench,Soak};
@@ -97,10 +98,12 @@ void prepareStoryAudio(int faction,uint16_t stage,bool opening,bool replay=false
   if(!duplicate&&count<4)tracks[count++]=cue.track;
  }
  audio.prepare(faction,tracks,count);
+ voiceCtl.preload(millis());
  appliedSceneAudio=65535;
 }
 
 void updateAudio(){
+ voiceCtl.follow(millis(),storyPlayer.sceneId(),storyPlayer.lineIndex(),storyPlayer.lineText()); // 台詞が出た/進んだ（runtime/Voice.h が声を決める）
  if(screen!=Screen::Battle&&!storyPlayer.active())return;
  device::Timed t(device::PsAudio);
  const auto id=storyPlayer.activeSceneId();
@@ -195,14 +198,14 @@ void arrive(){uint16_t target=voyage.target();uint8_t base=voyage.baseAt(chaos::
 device::SettingsScreen settingsScreen;Screen settingsReturn=Screen::Hangar;uint8_t appliedBrightness=3;
 uint8_t settingsCaps(){
 #ifdef CHAOS_LAUNCHER
- return chaos::settings::kCapDevice|chaos::settings::kCapLauncher;
+ return chaos::settings::kCapDevice|chaos::settings::kCapLauncher|chaos::settings::kCapVoice;
 #else
- return chaos::settings::kCapDevice;
+ return chaos::settings::kCapDevice|chaos::settings::kCapVoice;
 #endif
 }
 // 設定の値を機器へ反映する。初期値（音量 6・明るさ 3・感度 2）は従来の固定値と同じなので、変えなければ何も変わらない
 void applySettings(){
- const auto&d=settingsScreen.menu.data;tilt.on=d.tilt;tilt.sens=d.tiltSens;tilt.offset=d.tiltOffsetMilli*.001f;storyEnabled=d.story;diagOverlay=d.showLoad;audio.setLevels(d.bgm,d.sfx);
+ const auto&d=settingsScreen.menu.data;tilt.on=d.tilt;tilt.sens=d.tiltSens;tilt.offset=d.tiltOffsetMilli*.001f;storyEnabled=d.story;diagOverlay=d.showLoad;audio.setLevels(d.bgm,d.sfx);voiceCtl.setLevel(d.voice);
  static constexpr uint8_t kBrightness[chaos::settings::kBrightnessLevels+1]={0,40,80,127,180,255}; // 3 = M5GFX の既定（127）
  if(d.brightness!=appliedBrightness){appliedBrightness=d.brightness;M5.Display.setBrightness(kBrightness[d.brightness]);}
 }
@@ -227,7 +230,7 @@ void settingsTouch(int x,int y){
  using chaos::settings::Action;using chaos::settings::Item;using Zone=device::SettingsScreen::Zone;auto&m=settingsScreen.menu;Zone z=device::SettingsScreen::hit(x,y);if(z==Zone::None)return;settingsScreen.clearNote();
  if(z==Zone::Prev){m.move(-1);return;}if(z==Zone::Next){m.move(1);return;}
  Item it=m.current();Action a=m.change(z==Zone::Down?-1:1);
- if(a==Action::Changed||a==Action::ResetDone){applySettings();if(audio.muted&&(it==Item::Bgm||it==Item::Sfx)){audio.setMuted(false);device::saveMute(false);} /* 音量を変えたら試験用の無音も解く */ if(a==Action::ResetDone)settingsScreen.note("初期値に戻しました");}
+ if(a==Action::Changed||a==Action::ResetDone){applySettings();if(audio.muted&&(it==Item::Bgm||it==Item::Sfx||it==Item::Voice)){audio.setMuted(false);device::saveMute(false);} /* 音量を変えたら試験用の無音も解く */ if(a==Action::ResetDone)settingsScreen.note("初期値に戻しました");}
  else if(a==Action::Calibrate)settingsScreen.note(calibrateTilt()?"今の持ち方を基準にしました":"センサーを読めません");
  else if(a==Action::Diagnostics){diagFromSettings=true;screen=Screen::Diagnostics;}
  else if(a==Action::Launcher){
@@ -517,7 +520,7 @@ size_t lcdCompare(bool print){
  return exact;
 }
 bool sdBusy(){if(screen==Screen::Battle||test.mode!=TestMode::None){Serial.println("ERR battle or test running");return true;}return false;}
-void helpText(){Serial.println("OK commands: ping help tap x y | hold x y ms | swipe x1 y1 x2 y2 [ms] | screen hangar|title|deck|equip|battle|diag|redesign|settings | settings | stage N | battle N [real] | auto on|off | stats | perfreset | shot | bench [sec] | soak minutes|stop | imu | present full|diff|dma | rle on [KiB]|off | mute on|off | story | rehearse on [unlocked]|off | cap ms | tilt cal|sens N|on|off|status | sdinfo | sdls [dir] [-r] | sdput path size crc32hex | sdget path | sdsha path | sdrm path | sdinit");}
+void helpText(){Serial.println("OK commands: ping help voice | tap x y | hold x y ms | swipe x1 y1 x2 y2 [ms] | screen hangar|title|deck|equip|battle|diag|redesign|settings | settings | stage N | battle N [real] | auto on|off | stats | perfreset | shot | bench [sec] | soak minutes|stop | imu | present full|diff|dma | rle on [KiB]|off | mute on|off | story | rehearse on [unlocked]|off | cap ms | tilt cal|sens N|on|off|status | sdinfo | sdls [dir] [-r] | sdput path size crc32hex | sdget path | sdsha path | sdrm path | sdinit");}
 void handleCommand(char*line){
  char*arg[8];int n=0;char*save_=nullptr;for(char*t=strtok_r(line," \t",&save_);t&&n<8;t=strtok_r(nullptr," \t",&save_))arg[n++]=t;if(!n)return;
  auto is=[&](const char*s){return !strcmp(arg[0],s);};auto num=[&](int i,long d=0){return i<n?strtol(arg[i],nullptr,0):d;};
@@ -555,6 +558,7 @@ void handleCommand(char*line){
  else if(is("story")){const auto&j=voyage.journey();Serial.printf("{\"screen\":\"%s\",\"story\":%d,\"released_through\":%u,\"continue\":%d,\"unlocked\":%u,\"rehearsal\":%d,\"card\":{\"active\":%d,\"ending\":%d,\"stage\":%u},\"travel\":{\"active\":%d,\"phase\":%u,\"leg\":%u,\"legs\":%u,\"from\":%u,\"target\":%u,\"nav_stage\":%u},\"scene\":%d,\"line\":%d,\"enabled\":%d,\"battle\":{\"stage\":%u,\"done\":%d,\"won\":%d},\"fortress\":%u,\"portrait_bytes\":%u,\"load_failures\":%lu,\"nav_art_failures\":%lu}\n",screenName(),storyEnabled?1:0,unsigned(chaos::story::kReleasedThrough),chaos::story::continueStage(unlockedNow()),unsigned(unlockedNow()),rehearsal?1:0,chapterCard.active?1:0,chapterCard.ending?1:0,unsigned(chapterCard.stage),voyage.active()?1:0,unsigned(j.phase()),unsigned(j.legIndex()),unsigned(j.legCount()),unsigned(j.from()),unsigned(j.target()),unsigned(voyage.current()),storyPlayer.sceneId(),storyPlayer.lineIndex(),storyPlayer.enabled?1:0,unsigned(battle.stage.id),battle.done?1:0,battle.won?1:0,unsigned(save.fortress),unsigned(storyPlayer.memory()),(unsigned long)storyPlayer.loadFailures,(unsigned long)voyage.loadFailures);}
  else if(is("rehearse")&&n>=2){if(!strcmp(arg[1],"on")){rehearsal=true;rehearsalUnlocked=uint16_t(clampi(int(num(2,save.unlocked)),1,100));storyPlayer.hold(true);voyage.hold(true,save.unlocked,save.fortress);Serial.printf("OK rehearse on (unlocked %u, no NVS writes)\n",rehearsalUnlocked);}
   else{if(screen==Screen::Battle||screen==Screen::Travel)prepareHangar();rehearsal=false;rehearsalUnlocked=0;chapterCard.active=false;save=saveStore.load();storyPlayer.hold(false);voyage.hold(false,save.unlocked,save.fortress);selectedStage=clampi(selectedStage,1,save.unlocked);prepareHangar();Serial.println("OK rehearse off (saves reloaded)");}}
+ else if(is("voice")){Serial.printf("OK voice {\"level\":%u,\"muted\":%d,\"index\":{\"ready\":%d,\"count\":%u},\"scene\":%d,\"line\":%d,\"vn\":%d,\"result\":\"%s\",\"file\":\"%s\",\"ms\":%u,\"playing\":%d,\"played\":%lu,\"no_voice\":%lu,\"stale\":%lu,\"failed\":%lu,\"errors\":%lu,\"stopped\":%lu}\n",unsigned(voiceCtl.level()),audio.muted?1:0,voiceCtl.indexReady()?1:0,unsigned(voiceCtl.indexCount()),int(voiceCtl.scene()),int(voiceCtl.line()),int(voiceCtl.lastVn),chaos::voice::name(voiceCtl.last),voiceCtl.lastFile,unsigned(voiceCtl.lastMs),voiceCtl.busy()?1:0,(unsigned long)voiceCtl.played,(unsigned long)voiceCtl.noVoice,(unsigned long)voiceCtl.stale,(unsigned long)voiceCtl.failed,(unsigned long)voiceCtl.errors(),(unsigned long)voiceCtl.stopped);}
  else if(is("mute")&&n>=2){bool m=!strcmp(arg[1],"on");audio.setMuted(m);device::saveMute(m);Serial.printf("OK mute %s (saved)\n",m?"on":"off");}
  else if(is("opt")){
   if(n>=3){bool on=!strcmp(arg[2],"on");auto&o=device::opt;
@@ -619,7 +623,7 @@ void ringTap(device::RingHud::Tap tap){using Tap=device::RingHud::Tap;
 // ---- 設定（どの画面の上にも重ねて出す。開いている間はゲームを止める）。並ぶ項目と値の変わり方は runtime/Settings.h（CoreS3・ブラウザと同じ）＋振動 ----
 int swMenuCursor=0;char swNote[48]="";
 const char*swItemLabel(chaos::settings::Item it){using chaos::settings::Item;
- switch(it){case Item::Bgm:return "BGM の音量";case Item::Sfx:return "効果音の音量";case Item::Brightness:return "明るさ";case Item::Story:return "物語";case Item::TextSpeed:return "文字送りの速さ";case Item::AutoAdvance:return "自動送り";
+ switch(it){case Item::Bgm:return "BGM の音量";case Item::Sfx:return "効果音の音量";case Item::Voice:return "台詞の声の音量";case Item::Brightness:return "明るさ";case Item::Story:return "物語";case Item::TextSpeed:return "文字送りの速さ";case Item::AutoAdvance:return "自動送り";
   case Item::Tilt:return "傾き操作";case Item::TiltSens:return "傾きの感度";case Item::TiltCal:return "傾きを合わせる";case Item::ShowLoad:return "負荷の表示";case Item::Diagnostics:return "診断の画面";case Item::Reset:return "設定を初期値に";
   case Item::Launcher:return "ランチャーへ戻る";case Item::Close:return "閉じる";default:return "";}}
 // 振動は「明るさ」の次に置く（この機種だけの項目。保存は従来どおり chaoshead/haptic）
@@ -636,7 +640,7 @@ void swMenuAct(int zone){using chaos::settings::Action;using chaos::settings::It
  m.cursor=uint8_t(swMenuCursor<vib?swMenuCursor:swMenuCursor-1);Item it=m.current();Action a=m.change(zone==RU::kMenuDown?-1:1);
  // あり／なしで並ぶ項目が変わる。同じ項目に留まる
  for(int i=0;i<m.count;i++)if(m.items[i]==it){int nv=swVibIndex();swMenuCursor=i<nv?i:i+1;}
- if(a==Action::Changed||a==Action::ResetDone){applySettings();if(audio.muted&&(it==Item::Bgm||it==Item::Sfx)){audio.setMuted(false);device::saveMute(false);}if(a==Action::ResetDone)snprintf(swNote,sizeof swNote,"初期値に戻しました");}
+ if(a==Action::Changed||a==Action::ResetDone){applySettings();if(audio.muted&&(it==Item::Bgm||it==Item::Sfx||it==Item::Voice)){audio.setMuted(false);device::saveMute(false);}if(a==Action::ResetDone)snprintf(swNote,sizeof swNote,"初期値に戻しました");}
  else if(a==Action::Calibrate)snprintf(swNote,sizeof swNote,"%s",calibrateTilt()?"今の持ち方を基準にしました":"センサーを読めません");
  else if(a==Action::Diagnostics){if(screen==Screen::Title||screen==Screen::Hangar){swMenuClose();diagFromSettings=false;screen=Screen::Diagnostics;}else snprintf(swNote,sizeof swNote,"格納庫かタイトルで開けます");}
  else if(a==Action::Launcher){
@@ -653,6 +657,7 @@ void swMenuDraw(){using namespace chaos::settings;const auto&m=settingsScreen.me
  else switch(m.items[swMenuCursor<vib?swMenuCursor:swMenuCursor-1]){
   case Item::Bgm:v.level=m.data.bgm;v.levels=kVolumeMax;snprintf(b,sizeof b,audio.muted?"%d 消音中":"%d",v.level);break;
   case Item::Sfx:v.level=m.data.sfx;v.levels=kVolumeMax;snprintf(b,sizeof b,audio.muted?"%d 消音中":"%d",v.level);break;
+  case Item::Voice:v.level=m.data.voice;v.levels=kVolumeMax;snprintf(b,sizeof b,v.level==0?"切":audio.muted?"%d 消音中":"%d",v.level);break;
   case Item::Brightness:v.level=m.data.brightness;v.levels=kBrightnessLevels;snprintf(b,sizeof b,"%d",v.level);break;
   case Item::TextSpeed:v.level=m.data.textSpeed+1;v.levels=kTextSpeeds;snprintf(b,sizeof b,"%s",kSpeed[m.data.textSpeed%kTextSpeeds]);break;
   case Item::TiltSens:v.level=m.data.tiltSens+1;v.levels=kTiltLevels;snprintf(b,sizeof b,"%d",v.level);break;
@@ -853,7 +858,7 @@ void runtimeSetup(){
 #else
  if(device::readLauncherEnv().net){canvas.fillScreen(ui::kBg);canvas.setTextDatum(middle_center);canvas.setTextColor(ui::kSand);canvas.drawString("CONNECTING ASSETS...",160,120);presenter.pushNow();}
 #endif
- storyPlayer.begin();loadSettings();audio.muted=device::loadMute();save=saveStore.load();selectedStage=save.unlocked;voyage.begin(save.unlocked,save.fortress);storage.begin();prepareHangar();openTitle();if(saveStore.migrated)message("LEGACY SAVE PRESERVED");else if(saveStore.recovered)message("SAVE BACKUP RECOVERED");ready=true;lastFrame=millis();lastFrameUs=micros();Serial.printf("framebuffer %s\n",esp_ptr_external_ram(canvas.getBuffer())?"PSRAM":"internal");Serial.printf("ChaosHead %s Arduino %s / PSRAM %u / %s\n",kFirmwareVersion,ESP_ARDUINO_VERSION_STR,unsigned(ESP.getPsramSize()),storage.status);
+ voiceCtl.attach(&device::voiceOut());audio.voice=&voiceCtl;storyPlayer.begin();loadSettings();audio.muted=device::loadMute();save=saveStore.load();selectedStage=save.unlocked;voyage.begin(save.unlocked,save.fortress);storage.begin();prepareHangar();openTitle();if(saveStore.migrated)message("LEGACY SAVE PRESERVED");else if(saveStore.recovered)message("SAVE BACKUP RECOVERED");ready=true;lastFrame=millis();lastFrameUs=micros();Serial.printf("framebuffer %s\n",esp_ptr_external_ram(canvas.getBuffer())?"PSRAM":"internal");Serial.printf("ChaosHead %s Arduino %s / PSRAM %u / %s\n",kFirmwareVersion,ESP_ARDUINO_VERSION_STR,unsigned(ESP.getPsramSize()),storage.status);
 }
 void runtimeLoop(){
  if(!ready){delay(100);return;}
@@ -890,7 +895,7 @@ void runtimeLoop(){
  if(screen==Screen::Title)titleScreen.update(dt);
  // 航行（Travel.h の Pose が正）。恒星間の巡航に入ったら、その作戦の船内の会話（transit）を 1 度だけ挟む。会話の間は航行を止める
  if(screen==Screen::Travel&&!storyPlayer.active()){if(storyPlayer.completedTrigger==uint8_t(story::Trigger::Transit))audio.stop();storyPlayer.completedTrigger=255;voyage.update(dt);if(!transitChecked&&voyage.journey().phase()==nav::Phase::Cruise){transitChecked=true;presenter.settle();if(storyPlayer.playTransit(voyage.journey().target()))prepareStoryAudio(-1,voyage.journey().target(),false);}else if(voyage.landingReady())arrive();}
- bool narrativeFrame=storyPlayer.active();if(narrativeFrame)storyPlayer.update(dt);
+ bool narrativeFrame=storyPlayer.active();if(narrativeFrame){storyPlayer.voicePlaying(voiceCtl.busy());storyPlayer.update(dt);}
  else if(screen==Screen::Battle&&storyPlayer.enabled&&storyPlayer.completedTrigger!=255){uint8_t done=storyPlayer.completedTrigger;storyPlayer.completedTrigger=255;if(done==8)storyPlayer.play(0);else if(done==0)storyPlayer.play(1);else if(done==4)storyPlayer.play(6);if(!storyPlayer.active())storyPlayer.nextQueued();narrativeFrame=storyPlayer.active();}
  // 章の終わり: 公開中の章の最後の作戦に勝ち、勝利・帰投の会話が済んだら（ブラウザの result と同じ順）
  if(screen==Screen::Battle&&!narrativeFrame&&!chapterClosed&&!chapterCard.active&&storyOutcome&&battle.done&&battle.won&&!practice&&storyPlayer.enabled&&!storyPlayer.pending()&&storyPlayer.completedTrigger==255&&chaos::story::closesChapter(battle.stage.id)){chapterClosed=true;chapterCard.open(battle.stage.id,true);}

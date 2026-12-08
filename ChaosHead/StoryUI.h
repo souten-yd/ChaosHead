@@ -57,6 +57,7 @@ void drawBoss(M5Canvas&c,const chaos::Fighter&u,int camera){int x=int(u.x)-camer
  void setPrefs(int ms,bool autoOn){ms=ms<10?10:ms>100?100:ms;if(save_.textSpeed==ms&&bool(save_.autoMode)==autoOn)return;save_.textSpeed=uint8_t(ms);save_.autoMode=autoOn?1:0;renderedScene_=65535;persist();}
  // 試験（シリアルの rehearse）の間は既読の印を NVS へ書かない。戻すときに NVS から読み直す
  void hold(bool on){if(hold_&&!on){hold_=false;begin();}else hold_=on;}
+ const char*lineText()const{const auto*l=player_.line();return player_.active()&&l?l->text:nullptr;} // 声の追従（runtime/Voice.h）用: 今出している行の文字
  bool pending()const{return queueCount_>0;}int sceneId()const{const auto*s=player_.scene();return player_.active()&&s?int(s->id):-1;}int lineIndex()const{return player_.active()?int(player_.index()):-1;}
  bool active()const{return player_.active();}bool openingSeen()const{return chaos::story::seen(save_,800);}size_t memory()const{return used_*chaos::story::kPortraitBytes+cgCount_*chaos::story::kSceneCGBytes+(charon_?chaos::story::kCharonBytes:0);}
  void clear(){player_.cancel();queueCount_=0;completedTrigger=255;for(auto&e:cache){free(e.data);e=Entry{};}used_=0;for(auto&e:cgCache_){free(e.data);e=CGEntry{};}cgCount_=0;free(charon_);charon_=nullptr;}
@@ -114,6 +115,7 @@ void drawBoss(M5Canvas&c,const chaos::Fighter&u,int camera){int x=int(u.x)-camer
  }
  void cancel(){player_.cancel();queueCount_=0;}
  bool nextQueued(){if(active()||!queueCount_)return false;uint8_t trigger=queue_[0];for(int i=1;i<queueCount_;i++)queue_[i-1]=queue_[i];queueCount_--;return play(trigger);}
+ void voicePlaying(bool playing){player_.voicePlaying(playing);} // 声が鳴っている間はオートで進まない（runtime/Dialogue.h）
  void update(uint32_t dt){if(logVisible)return;bool was=active();player_.update(dt);if(was&&!active())finish();}
  void finish(){const auto*s=player_.scene();completedTrigger=s?uint8_t(s->trigger):255;if(!replaying_)persist();}
  void input(int x,int y){if(!active())return;if(y<216)return;if(logVisible){if(x<80&&logCursor_)logCursor_--;else if(x<160&&logCursor_+1<historyCount_)logCursor_++;else if(x>=160)logVisible=false;return;}if(x<80){player_.next();}else if(x<160){save_.autoMode=!save_.autoMode;persist();}else if(x<240){player_.skip();}else{logVisible=true;logCursor_=historyCount_?historyCount_-1:0;}if(!active())finish();}

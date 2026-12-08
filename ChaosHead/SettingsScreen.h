@@ -35,7 +35,7 @@ class SettingsScreen {
  static const char* label(chaos::settings::Item it) {
   using chaos::settings::Item;
   switch (it) {
-   case Item::Bgm: return "BGM の音量"; case Item::Sfx: return "効果音の音量"; case Item::Brightness: return "明るさ";
+   case Item::Bgm: return "BGM の音量"; case Item::Sfx: return "効果音の音量"; case Item::Voice: return "台詞の声の音量"; case Item::Brightness: return "明るさ";
    case Item::Story: return "物語"; case Item::TextSpeed: return "文字送りの速さ"; case Item::AutoAdvance: return "自動送り";
    case Item::Tilt: return "傾き操作"; case Item::TiltSens: return "傾きの感度"; case Item::TiltCal: return "傾きを合わせる";
    case Item::ShowLoad: return "負荷の表示"; case Item::Diagnostics: return "診断の画面"; case Item::Reset: return "設定を初期値に";
@@ -83,6 +83,7 @@ public:
   switch (it) {
    case Item::Bgm: level = menu.data.bgm; levels = kVolumeMax; if (muted) snprintf(b, sizeof b, "%d（消音中）", level); else snprintf(b, sizeof b, "%d", level); break;
    case Item::Sfx: level = menu.data.sfx; levels = kVolumeMax; if (muted) snprintf(b, sizeof b, "%d（消音中）", level); else snprintf(b, sizeof b, "%d", level); break;
+   case Item::Voice: level = menu.data.voice; levels = kVolumeMax; if (level == 0) snprintf(b, sizeof b, "切"); else if (muted) snprintf(b, sizeof b, "%d（消音中）", level); else snprintf(b, sizeof b, "%d", level); break;
    case Item::Brightness: level = menu.data.brightness; levels = kBrightnessLevels; snprintf(b, sizeof b, "%d", level); break;
    case Item::TextSpeed: level = menu.data.textSpeed + 1; levels = kTextSpeeds; snprintf(b, sizeof b, "%s", kSpeed[menu.data.textSpeed % kTextSpeeds]); break;
    case Item::TiltSens: level = menu.data.tiltSens + 1; levels = kTiltLevels; snprintf(b, sizeof b, "%d", level); break;
