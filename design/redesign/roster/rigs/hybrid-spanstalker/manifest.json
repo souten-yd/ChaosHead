@@ -1,0 +1,77 @@
+{
+  "unit": "hybrid-spanstalker",
+  "source": "../../sprites/hybrid-spanstalker.png",
+  "sourceSha256": "9faf0ab362146bf6b7c2518b4b88c0acc362da1de915bf625aab4552e159b9ce",
+  "drawOrder": [
+    "rear_leg",
+    "front_leg",
+    "neck",
+    "chassis"
+  ],
+  "parts": {
+    "rear_leg": {
+      "path": "rear_leg.png",
+      "origin": [
+        34,
+        47
+      ],
+      "pivot": [
+        29,
+        11
+      ],
+      "size": [
+        48,
+        108
+      ],
+      "sha256": "7adf5028a6e7d13e3ec9bd120ade6152195c677d91664854cd93c9f3db24f0eb"
+    },
+    "front_leg": {
+      "path": "front_leg.png",
+      "origin": [
+        95,
+        49
+      ],
+      "pivot": [
+        13,
+        9
+      ],
+      "size": [
+        83,
+        106
+      ],
+      "sha256": "b9370e2fdf31877259b7e0ff723ecd767c065605ce4156b1b7abb26485ffde4c"
+    },
+    "neck": {
+      "path": "neck.png",
+      "origin": [
+        123,
+        3
+      ],
+      "pivot": [
+        7,
+        26
+      ],
+      "size": [
+        99,
+        37
+      ],
+      "sha256": "edcc4695e4434086242ffce92ac48baf04cbcabc72c29cc1e143e7a4677adae4"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        47,
+        3
+      ],
+      "pivot": [
+        81,
+        151
+      ],
+      "size": [
+        90,
+        87
+      ],
+      "sha256": "54bb3ade3eb50e43b84d6b18a8df4f427cb565d3e814964704e6b745c4c1348f"
+    }
+  }
+}

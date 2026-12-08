@@ -180,6 +180,22 @@
       "crc32": 2161051548
     },
     {
+      "id": 536,
+      "stage": 58,
+      "regular": true,
+      "alternates": [
+        6
+      ],
+      "path": "illustrated-wildlife-24-stage-58.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 43,
+      "bytes": 346752,
+      "sha256": "f7dcf4505288b52bdf625c6aceec781092e94edfa982018d618cdba7e9908237",
+      "crc32": 4234951722
+    },
+    {
       "id": 538,
       "stage": 23,
       "regular": true,
@@ -274,6 +290,38 @@
       "bytes": 346752,
       "sha256": "ed71def0afe1a581c7785e2560c23b4ad1f2172896ad62f86817832326fdf88b",
       "crc32": 3009618140
+    },
+    {
+      "id": 545,
+      "stage": 58,
+      "regular": true,
+      "alternates": [
+        6
+      ],
+      "path": "illustrated-wildlife-33-stage-58.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 43,
+      "bytes": 346752,
+      "sha256": "6174a5ceb61a2ba54dc4463b0786d602d356755e6688c4cf4f6cd9cca6ef136d",
+      "crc32": 3738351653
+    },
+    {
+      "id": 550,
+      "stage": 58,
+      "regular": true,
+      "alternates": [
+        6
+      ],
+      "path": "illustrated-wildlife-38-stage-58.rgb",
+      "format": "rgb565le-frames",
+      "width": 72,
+      "height": 56,
+      "frames": 43,
+      "bytes": 346752,
+      "sha256": "2c48a812952710984393130967d045351159b29c996b73f3486493db1864af39",
+      "crc32": 2910749427
     },
     {
       "id": 552,

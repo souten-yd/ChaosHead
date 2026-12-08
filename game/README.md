@@ -219,3 +219,8 @@ Stage 51 uses articulated Arches Porter (`wildlife-29`), Silt Piston
 (`wildlife-32`) and Burrow Tender (`wildlife-23`). They respectively
 rear and stomp, compress the rear piston and leap, and flex the tail
 while lowering the drill. These variants are selected only in stage 51.
+
+Stage 58 uses articulated Seam Serpent (`wildlife-24`), Span Stalker
+(`wildlife-38`) and the existing Spine Courier design (`wildlife-33`).
+Seam Serpent leads with an offset wave along its body, while Span
+Stalker braces its legs before striking with its neck.

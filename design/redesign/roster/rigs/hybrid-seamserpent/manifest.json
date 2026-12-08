@@ -1,0 +1,77 @@
+{
+  "unit": "hybrid-seamserpent",
+  "source": "../../sprites/hybrid-seamserpent.png",
+  "sourceSha256": "a04970cc058f1e364237d8cefac43b4c2f0f9491d1f1f7a664528470ada1331a",
+  "drawOrder": [
+    "tail",
+    "midsection",
+    "head",
+    "chassis"
+  ],
+  "parts": {
+    "tail": {
+      "path": "tail.png",
+      "origin": [
+        8,
+        54
+      ],
+      "pivot": [
+        44,
+        15
+      ],
+      "size": [
+        60,
+        101
+      ],
+      "sha256": "1ce4a06d73b962e8879f83faecbc688ce0969776d883e503f53100bc1371f1e5"
+    },
+    "midsection": {
+      "path": "midsection.png",
+      "origin": [
+        61,
+        54
+      ],
+      "pivot": [
+        43,
+        29
+      ],
+      "size": [
+        68,
+        79
+      ],
+      "sha256": "793f34d1af442ab6e99e178c130c69c32ad0e66e9c416738f4dd34bfd61a35e2"
+    },
+    "head": {
+      "path": "head.png",
+      "origin": [
+        155,
+        64
+      ],
+      "pivot": [
+        16,
+        28
+      ],
+      "size": [
+        93,
+        52
+      ],
+      "sha256": "2c6c3652ac14ba71c7daf2fd14acb04c3a94eef07e1f36d1f40b66229b78ec0e"
+    },
+    "chassis": {
+      "path": "chassis.png",
+      "origin": [
+        68,
+        54
+      ],
+      "pivot": [
+        60,
+        100
+      ],
+      "size": [
+        119,
+        89
+      ],
+      "sha256": "cc01982842dd3df386ee00c4bddffb1ed2022e56fabe95d5541298092fa5531f"
+    }
+  }
+}
