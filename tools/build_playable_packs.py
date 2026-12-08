@@ -21,8 +21,15 @@ web += [ROOT/'story/cg_manifest.json',ROOT/'story/cg_refs.json']
 web += list((ROOT/'story/cg/added').glob('*.png')) + [p for p in (ROOT/'story/cg_added.json',ROOT/'story/cg_assign.json') if p.exists()]
 web += [ROOT/'story/navigation'/name for name in ('index.html','ui.js','galaxy.json','manifest.json','transit.json')]
 web += list((ROOT/'story/navigation/sprites').glob('*.png'))
+# どの絵の組で作ったか（組の名前と manifest の sha256）。ブラウザ版・SD の両方に art-set.json として入れる。
+# rebuild_art.sh が書いた .runtime/art-set.jsonが今の CHAOSHEAD_ART と食い違うなら止める（別の組の SD を包まない）。
+sys.path.insert(0,str(ROOT/'tools'));import art_set
+art_record=art_set.record();built=ROOT/'.runtime/art-set.json'
+if built.exists():assert json.loads(built.read_text())==art_record,f'.runtime/sd was built from another art set ({built.read_text().strip()}); rerun with CHAOSHEAD_ART matching or rebuild'
+art_json=json.dumps(art_record,indent=1)+'\n'
 with zipfile.ZipFile(dist/'chaoshead-browser-game.zip','w',zipfile.ZIP_DEFLATED) as z:
  for p in sorted(web):z.write(p,p.relative_to(ROOT))
+ z.writestr('art-set.json',art_json)
  z.writestr('PLAY.txt','Extract this archive and open game/index.html. Keep the folders together. The game runs offline. The browser bundle includes the default (v2) OGG audio; the old v1 music is not in this archive; CoreS3 WAV/RGB assets are in the separate SD pack.\n')
 # 台詞の声の包み（任意）: tools/audio_v2/voice_web.py の出力（既定 .runtime/voice-web/voice。CHAOS_VOICE_DIR で変える）。
 # ブラウザ版の ZIP と同じフォルダへ展開すると game/voice/ に入り、ゲームが鳴らす。声が無ければ作らない（ブラウザ版は声なしで遊べる）。
@@ -42,6 +49,7 @@ with zipfile.ZipFile(dist/'chaoshead-cores3-sd.zip','w',zipfile.ZIP_DEFLATED) as
  launcher=ROOT/'.pio/build/cores3-launcher/firmware.bin';import re
  version=re.search(r'CHAOS_VERSION\s+"([^"]+)"',(ROOT/'ChaosHead/Version.h').read_text()).group(1)
  z.write(launcher,'apps/chaoshead/app.bin');z.writestr('apps/chaoshead/app.json',json.dumps(dict(name='ChaosHead',version=version,sha256=hashlib.sha256(launcher.read_bytes()).hexdigest()),separators=(',',':')))
+ z.writestr('ChaosHead/art-set.json',art_json)
  z.writestr('INSTALL.txt','Copy ChaosHead/ (and apps/ when you use the souten-yd/M5BootLoader launcher: install ChaosHead from its SD list) to the microSD root. Firmware requires a CoreS3 and Arduino-ESP32 3.3.13. The included firmware.bin is an application image, not a combined factory image. No flashing script is provided. Preserve/backup the current NVS and use a matching partition layout when updating an existing device. Do not erase the chip or flash a combined factory image over a save you need to retain. Device upload, real FPS, sustained audio/SD, touch/IMU and power-loss behavior are NOT TESTED.\n')
  (ROOT/'evidence/firmware.json').write_text(json.dumps(dict(arduinoEsp32='3.3.13',platform='55.03.313',m5Unified='0.3.1',m5gfx='0.3.1',appBytes=app.stat().st_size,sha256=hashlib.sha256(app.read_bytes()).hexdigest(),catalogCrc=json.loads((ROOT/'runtime/catalog.json').read_text())['catalogCrc'],hardwareTested=False),indent=2)+'\n')
 for name in ('chaoshead-browser-game.zip','chaoshead-cores3-sd.zip')+(('chaoshead-voice-pack.zip',) if voice_zip.exists() else ()):

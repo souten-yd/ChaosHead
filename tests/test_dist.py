@@ -22,6 +22,17 @@ class DistConsistency(unittest.TestCase):
             self.assertEqual(manifest.get('catalogCrc'), crc, 'SD pack built from another catalog')
             app = json.loads(z.read('apps/chaoshead/app.json'))
             self.assertEqual(app['sha256'], sha(z.read('apps/chaoshead/app.bin')))
+    def test_art_set_record_in_browser_and_sd_zips(self):
+        # 目的: どの絵の組で作った包みか分かること。名前と manifest の sha256 が、今の CHAOSHEAD_ART の組と一致する。
+        import os, sys
+        sys.path.insert(0, str(ROOT / 'tools')); import art_set
+        expected = art_set.record()
+        with zipfile.ZipFile(DIST / 'chaoshead-browser-game.zip') as z:
+            self.assertEqual(json.loads(z.read('art-set.json')), expected, 'browser ZIP built from another art set')
+        with zipfile.ZipFile(DIST / 'chaoshead-cores3-sd.zip') as z:
+            self.assertEqual(json.loads(z.read('ChaosHead/art-set.json')), expected, 'SD ZIP built from another art set')
+        if expected['sha256']:
+            self.assertEqual(expected['sha256'], sha((ROOT / expected['manifest']).read_bytes()))
     def test_versions_agree(self):
         version = re.search(r'CHAOS_VERSION\s+"([^"]+)"', (ROOT / 'ChaosHead/Version.h').read_text()).group(1)
         with zipfile.ZipFile(DIST / 'chaoshead-cores3-sd.zip') as z:
