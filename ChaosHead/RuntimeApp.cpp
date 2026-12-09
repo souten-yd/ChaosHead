@@ -227,7 +227,7 @@ void commitRuntimeSettings(){auto&m=settingsScreen.menu;m.mirrorStory(storyPlaye
 void prepareHangar();
 // 設定はどの画面からでも開ける（航行＝読み込みの画面を除く）。閉じたら開いた画面へ戻る。開いている間は戦闘・会話・章の札の時計を進めない
 void openSettings(Screen from){auto&m=settingsScreen.menu;settingsReturn=from==Screen::Settings?Screen::Hangar:from;m.mirrorStory(storyPlayer.textSpeedMs(),storyPlayer.autoMode());m.open(settingsCaps());settingsScreen.open();diagFromSettings=false;screen=Screen::Settings;}
-void closeSettings(){saveSettings();diagFromSettings=false;if(settingsReturn==Screen::Title)screen=Screen::Title;else if(settingsReturn==Screen::Hangar)prepareHangar();else{screen=settingsReturn;forceHud=3;if(storyPlayer.active())voiceCtl.follow(millis(),storyPlayer.sceneId(),storyPlayer.lineIndex(),storyPlayer.lineText());}}   // 声を先に鳴らし直す（オートが声の無い一瞬に次へ進まない）
+void closeSettings(){saveSettings();diagFromSettings=false;if(settingsReturn==Screen::Title)screen=Screen::Title;else if(settingsReturn==Screen::Hangar)prepareHangar();else{screen=settingsReturn;forceHud=3;storyPlayer.redraw();chapterCard.redraw();presenter.invalidate();/* 会話・章の札は変わったときだけ描くので、設定の絵が残らないよう描き直す */if(storyPlayer.active())voiceCtl.follow(millis(),storyPlayer.sceneId(),storyPlayer.lineIndex(),storyPlayer.lineText());}}   // 声を先に鳴らし直す（オートが声の無い一瞬に次へ進まない）
 bool settingsFromMenu(){return settingsReturn==Screen::Title||settingsReturn==Screen::Hangar;}
 bool calibrateTilt();
 void settingsTouch(int x,int y){
