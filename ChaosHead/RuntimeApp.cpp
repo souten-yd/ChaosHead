@@ -26,6 +26,7 @@
 #include "SettingsScreen.h"
 #include "SdRemote.h"
 #include "Net.h"
+#include "launcher_touch.h"
 #ifdef CHAOS_STOPWATCH
 #include "RingHud.h"
 #include "RoundUi.h"
@@ -851,6 +852,8 @@ void padInput(){
   default:break;}
 }
 #endif
+// タッチの補正（launcher_touch.h・NVS cdtouch）。今の位置と、押し始めの位置（なぞりの判定に使う）の両方を直す
+template<class D>void touchFixed(D&d){int x=d.x,y=d.y,bx=d.base_x,by=d.base_y;launcher::touchFix(x,y);launcher::touchFix(bx,by);d.x=x;d.y=y;d.base_x=bx;d.base_y=by;}
 void runtimeSetup(){
 #ifdef CHAOS_LAUNCHER
  launcher::begin("chaoshead",kFirmwareVersion);  // 1 回きりの起動: 以後のリセットはランチャーへ戻る（自分の OTA は持たない）
@@ -882,7 +885,7 @@ void runtimeSetup(){
 }
 void runtimeLoop(){
  if(!ready){delay(100);return;}
- pollConsole();M5.update();auto detail=M5.Touch.getDetail();
+ pollConsole();M5.update();auto detail=M5.Touch.getDetail();touchFixed(detail);   // ランチャーが測ったタッチの補正を、座標を使う前に当てる（両機種）
 #ifdef CHAOS_STOPWATCH
  {int v=haptics.update(millis());if(v>=0)M5.Power.setVibration(uint8_t(v));}   // 振動の型を進める（強さが変わったときだけ I2C へ書く）
  swTouch(detail.isPressed(),detail.x,detail.y,millis());
@@ -899,7 +902,7 @@ void runtimeLoop(){
  // 設定を開く・閉じる（SplashBox と同じ）: 電源キーを 1 回押す。航行（読み込み）の画面のほかは、戦闘・会話・章の札の途中でも開き、その間は止まる（2026-12-09 利用者）。
  // 設定の中では、下の帯の左と右を同時に押しても閉じる
  if(M5.BtnPWR.wasClicked()&&test.mode==TestMode::None&&screen!=Screen::Travel){if(screen==Screen::Settings)closeSettings();else openSettings(screen);}
- if(screen==Screen::Settings&&M5.Touch.getCount()>=2){auto a=M5.Touch.getDetail(0),b=M5.Touch.getDetail(1);if(device::SettingsScreen::closeCombo(a.x,a.y,b.x,b.y))closeSettings();}
+ if(screen==Screen::Settings&&M5.Touch.getCount()>=2){auto a=M5.Touch.getDetail(0),b=M5.Touch.getDetail(1);touchFixed(a);touchFixed(b);if(device::SettingsScreen::closeCombo(a.x,a.y,b.x,b.y))closeSettings();}
  if(!storyPlayer.active()&&screen==Screen::Battle&&!battle.done&&detail.isDragging()&&detail.base_y-originY>=25&&detail.base_y-originY<160&&detail.base_x-originX>=40&&detail.base_x-originX<280){camera=clampf(camera-float(detail.deltaX()),0,880);manualCameraUntil=millis()+2500;}
 #endif
 #ifdef CHAOS_LAUNCHER

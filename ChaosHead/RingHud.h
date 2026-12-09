@@ -1,6 +1,6 @@
 #pragma once
 // 丸い画面（M5Stack StopWatch・466x466）のまわりの輪に描く操作盤と計器。CHAOS_STOPWATCH の版だけが使う（CoreS3 では含めない）。
-//   戦闘: 上にエネルギーの弧・左右に両要塞の耐久の弧・一周 60 本の目盛りを要塞の特技のため時間の針が回る・下に出撃の枠（編成 10 枠を 2 段で全部・1 回叩けば出撃）。
+//   戦闘: 上にエネルギーの弧・左右に両要塞の耐久の弧・一周 60 本の目盛りを要塞の特技のため時間の針が回る・下に出撃の枠（編成 10 枠を全部: 上の段に 3・縁に沿った弧に 7。1 回叩けば出撃）。
 //   ハンガー: 輪が作戦 100 個のダイヤル。物語: 声の強さの目盛り。輪の内側（タイトル・設定・格納庫・物語など）は RoundUi.h。
 // 速さの決まり（docs/STOPWATCH.md）: 画面は PSRAM の枠で、1 回の startWrite〜endWrite で「触った範囲を囲む四角」だけがパネルへ送られる。
 //   ・輪は変わった部品だけを描く（描いた状態を覚えて比べる）。部品 1 つ = 転送 1 回 = 小さな四角。
@@ -50,8 +50,7 @@ private:
  // ---- 描いた状態（今と違う所だけ描く）----
  static constexpr uint8_t kUnknown=255;
  uint8_t tick_[chaos::ring::kTicks];             // 0 消灯・1 点灯・2 満ちた・3 針
- int energySeg_=-1,notch_=-1,ownSeg_=-1,ownTier_=-1,enemySeg_=-1,enemyTier_=-1,selPip_=-1,energyNum_=-1,ownPct_=-1,enemyPct_=-1;
- uint8_t pip_[chaos::ring::kSlots];
+ int energySeg_=-1,notch_=-1,ownSeg_=-1,ownTier_=-1,enemySeg_=-1,enemyTier_=-1,energyNum_=-1,ownPct_=-1,enemyPct_=-1;
  char pill_[20],chipText_[3][16],info1_[32],info2_[32],notice_[32],noticeRaw_[64];uint8_t pillTone_=kUnknown,chipTone_[3];uint16_t info2Color_=0;uint32_t noticeAt_=0;
  struct PadDrawn{uint8_t state,cool;bool drawn,sel,flash,res;};PadDrawn ch_[chaos::ring::kSlots];
  uint32_t flashUntil_=0;int flashSlot_=-1;
@@ -59,8 +58,8 @@ private:
  int commSide_=-1;
  const uint16_t*thumbs_=nullptr;uint16_t row_[2*chaos::ring::kOuter/3]{};
 
- void forget(){memset(tick_,kUnknown,sizeof tick_);memset(pip_,kUnknown,sizeof pip_);memset(dial_,kUnknown,sizeof dial_);memset(chipTone_,kUnknown,sizeof chipTone_);
-  energySeg_=notch_=ownSeg_=ownTier_=enemySeg_=enemyTier_=selPip_=energyNum_=ownPct_=enemyPct_=dialSel_=dialNum_=dialUnlocked_=commSide_=-1;
+ void forget(){memset(tick_,kUnknown,sizeof tick_);memset(dial_,kUnknown,sizeof dial_);memset(chipTone_,kUnknown,sizeof chipTone_);
+  energySeg_=notch_=ownSeg_=ownTier_=enemySeg_=enemyTier_=energyNum_=ownPct_=enemyPct_=dialSel_=dialNum_=dialUnlocked_=commSide_=-1;
   pill_[0]=info1_[0]=info2_[0]=notice_[0]=char(1);noticeRaw_[0]=0;for(auto&c:chipText_)c[0]=char(1);pillTone_=kUnknown;info2Color_=0;for(auto&c:ch_)c=PadDrawn{};}
 
  // ---- 目盛り（60 本）: 1 フレームに budget 本まで ----
@@ -76,36 +75,34 @@ private:
   if(drawn==now&&!repaint)return;Tx t(*this);float step=span/segs,gap=step*.14f;int from=repaint||drawn<0?0:drawn<now?drawn:now,to=repaint||drawn<0?segs:drawn<now?now:drawn;
   for(int i=from;i<to;i++)quad(kGaugeR0,kGaugeR1,a0+step*i+gap,a0+step*(i+1)-gap,i<now?on:ui::kOff);drawn=now;}
 
- // ---- 出撃の枠（10 枠を 2 段で全部。並びは runtime/RingLogic.h の pad）----
- // 1 枠 = 丸（機体の絵。出せない枠は 1 行おきに暗くする）＋縁（状態の色・待ち時間は残りが弧で減る）＋下の端のコストの札。
- // 選んだ枠は外側に白い輪、予約した枠は縁と札が琥珀。描き直すのは変わった枠だけ（1 枠 = 43x43 の四角 1 回。待ち時間の弧だけなら縁だけ）。
+ // ---- 出撃の枠（10 枠を全部: 上の段に 3・下の弧に 7。並びは runtime/RingLogic.h の pad）----
+ // 1 枠 = 半径 28 の丸。上 = 機体の絵（出せない枠は 1 行おきに暗くする）、下 = コストの帯、縁 = 状態の色（待ち時間は残りが弧で減る）。
+ // 選んだ枠は外側に白い輪、予約した枠は縁とコストの帯が琥珀。丸の外へは描かない。描き直すのは変わった枠だけ（1 枠 = 57x57 の四角 1 回）。
  void rim(const R&c,uint8_t state,uint8_t cool,bool sel,bool flash,bool res){using namespace ui;using namespace chaos::ring;int x=cx+c.x,y=cy+c.y;
   uint16_t base=flash?kInk:res?rgb(120,92,44):state==kSlotReady?kSand:state==kSlotPoor?rgb(110,60,48):state==kSlotBlocked?rgb(120,92,44):kOff;
-  const int r1=sel?kPadR-2:kPadR,r0=sel?r1-2:r1-1;   // 選んだ枠は外の 2px を白い輪にして、状態の縁（3px）を内へ寄せる。丸の外（半径 kPadR より外）へは描かない
+  const int r1=sel?kPadR-2:kPadR,r0=r1-1;   // 選んだ枠は外の 2px を白い輪にして、状態の縁を内へ寄せる
   if(sel)d->fillArc(x,y,kPadR,kPadR-1,0.f,360.f,kInk);
   d->fillArc(x,y,r1,r0,0.f,360.f,base);
   if(state==kSlotWait&&cool&&!flash)d->fillArc(x,y,r1,r0,-90.f,-90.f+360.f*cool/16.f,res?kAmber:kSteel);   // 待ち: 残りが縁の弧で減っていく
   else if(res&&!flash)d->fillArc(x,y,r1,r0,0.f,360.f,kAmber);
   mark(x-kPadR,y-kPadR,2*kPadR+1,2*kPadR+1);}
- void tag(const R&c,uint8_t state,bool sel,bool res){using namespace ui;using namespace chaos::ring;if(state==kSlotEmpty)return;char t[8];unsigned cost=deck.cost[c.slot];snprintf(t,sizeof t,"%u",cost>999?999u:cost);
-  uint16_t fill=res?kAmber:state==kSlotReady?kPanelHi:kPanel,ink=res?kBg:state==kSlotReady?kSand:state==kSlotPoor?kRust:state==kSlotWait?kSteel:kDim;
-  d->fillRect(cx+c.x-kPadTagHalf,cy+c.y+kPadTagY0,2*kPadTagHalf+1,kPadTagY1-kPadTagY0,fill);if(sel)d->drawRect(cx+c.x-kPadTagHalf,cy+c.y+kPadTagY0,2*kPadTagHalf+1,kPadTagY1-kPadTagY0,kInk);
-  text(c.x+1,c.y+kPadTagY0+8,t,ink,2);}
  void drawPad(const R&c,uint8_t state,uint8_t cool,bool sel,bool flash,bool res){using namespace ui;using namespace chaos::ring;
-  d->fillCircle(cx+c.x,cy+c.y,kPadR,0);
-  // 機体の絵は 48 → 36 に縮め、足もとをコストの札の上の端に合わせる
-  static constexpr int T=36,ri=kPadR-2,top=kPadTagY0+2-T;uint16_t bg=state==kSlotReady?kPanelHi:kPanel;const uint16_t*src=thumbs_&&state?thumbs_+size_t(c.slot)*kThumb*kThumb:nullptr;
+  // 機体の絵は 48 → 44 に縮め、足もとをコストの帯の上の端に合わせる。帯は丸で切る（行ごとに 1 回の pushImage）
+  static constexpr int T=44,ri=kPadR-2,top=kPadTagY0+3-T;const bool has=state!=kSlotEmpty;
+  uint16_t bg=state==kSlotReady?kPanelHi:kPanel,band=!has?kPanel:res?kAmber:state==kSlotReady?rgb(52,58,50):kBg;const uint16_t*src=thumbs_&&has?thumbs_+size_t(c.slot)*kThumb*kThumb:nullptr;
   for(int dy=-ri;dy<=ri;dy++){int hw=int(sqrtf(float(ri*ri-dy*dy)));int w=2*hw+1;bool dim=state!=kSlotReady&&(dy&1);
-   for(int k=0;k<w;k++){int px=k-hw;uint16_t v=bg;if(dim)v=kBg;else if(src){int tx=px+T/2,ty=dy-top;if(tx>=0&&tx<T&&ty>=0&&ty<T){uint16_t s=src[(ty*kThumb/T)*kThumb+tx*kThumb/T];if(s!=0xf81f)v=s;}}row_[k]=v;}
+   if(dy>=kPadTagY0)for(int k=0;k<w;k++)row_[k]=band;
+   else for(int k=0;k<w;k++){int px=k-hw;uint16_t v=bg;if(dim)v=kBg;else if(src){int tx=px+T/2,ty=dy-top;if(tx>=0&&tx<T&&ty>=0&&ty<T){uint16_t s=src[(ty*kThumb/T)*kThumb+tx*kThumb/T];if(s!=0xf81f)v=s;}}row_[k]=v;}
    d->pushImage(cx+c.x-hw,cy+c.y+dy,w,1,(const lgfx::rgb565_t*)row_);}
-  rim(c,state,cool,sel,flash,res);tag(c,state,sel,res);
+  if(has){char t[8];unsigned cost=deck.cost[c.slot];snprintf(t,sizeof t,"%u",cost>999?999u:cost);text(c.x+1,c.y+kPadTagY0+9,t,res?kBg:state==kSlotReady?kSand:state==kSlotPoor?kRust:state==kSlotWait?kSteel:kDim,2);}
+  rim(c,state,cool,sel,flash,res);
   auto&m=ch_[c.slot];m.state=state;m.cool=cool;m.sel=sel;m.flash=flash;m.res=res;m.drawn=true;}
  void pads(const chaos::Combat&b,uint32_t now){using namespace chaos::ring;
   bool flashOn=flashSlot_>=0&&int32_t(now-flashUntil_)<0;if(!flashOn)flashSlot_=-1;
   for(int i=0;i<kSlots;i++){R c=pad(i);uint8_t st=slotState(b,deck,i),cool=st==kSlotWait&&deck.coolTotal[i]?uint8_t(quant(float(b.deckCooldown[i])/deck.coolTotal[i],16)):0;
    bool s=i==sel,fl=flashOn&&i==flashSlot_,res=reserve.has(i);auto&m=ch_[i];
    if(!m.drawn||m.state!=st||m.sel!=s||m.flash!=fl||m.res!=res){Tx t(*this);drawPad(c,st,cool,s,fl,res);}
-   else if(m.cool!=cool){Tx t(*this);rim(c,st,cool,s,fl,res);tag(c,st,s,res);m.cool=cool;}}
+   else if(m.cool!=cool){Tx t(*this);rim(c,st,cool,s,fl,res);m.cool=cool;}}
  }
 
 public:
@@ -128,6 +125,7 @@ public:
   {uint8_t want[kTicks];uint32_t total=abilityTotal(x.ability);bool usable=!b.done&&!b.abilityCooldown&&!b.abilityActive&&b.settings.baseLevel>=abilityLevel(x.ability)&&b.energy>=abilityCost(x.ability);
    if(b.abilityCooldown){int h=handTick(b.abilityCooldown,total);for(int i=0;i<kTicks;i++)want[i]=i<h?1:i==h?3:0;}
    else{memset(want,usable?2:1,sizeof want);want[0]=usable&&((now/350)&1)?2:3;}
+   for(int i=0;i<kTicks;i++)if(tickHidden(i))want[i]=tick_[i];   // 下の弧は出撃の枠が使う（目盛りを描かない）
    ticks(want,15);}
   // エネルギー（上）と、選んだ枠のコストの目印
   int full=energyFull(deck.maxCost);gauge(energySeg_,quant(float(b.energy)/full,kEnergySegs),kEnergySegs,kEnergyA0,kEnergySpan,kSand,false);
@@ -146,9 +144,6 @@ public:
   {const char*s[3];Tone tone[3];char inc[16];int cost=100+b.incomeLevel*60;tone[0]=b.autoMode?Tone::On:Tone::Normal;
    s[0]="AUTO";if(b.incomeLevel>=8)snprintf(inc,sizeof inc,"INC MAX");else snprintf(inc,sizeof inc,"INC+%d",cost);s[1]=inc;tone[1]=b.incomeLevel>=8||b.energy<cost?Tone::Off:Tone::Normal;s[2]=x.retreatArmed?"SURE?":"RETREAT";tone[2]=x.retreatArmed?Tone::Warn:Tone::Normal;
    static constexpr int X[3]={-134,-64,38},W[3]={64,96,96};for(int i=0;i<3;i++)if(strcmp(s[i],chipText_[i])||uint8_t(tone[i])!=chipTone_[i]){Tx tx(*this);chip(X[i],-132,W[i],34,s[i],tone[i]);snprintf(chipText_[i],sizeof chipText_[i],"%s",s[i]);chipTone_[i]=uint8_t(tone[i]);}}
-  // 10 枠の点（下の輪）と、選んだ枠の目印
-  for(int i=0;i<kSlots;i++){uint8_t s=slotState(b,deck,i);if(s==pip_[i])continue;Tx tx(*this);float a=kPipA0+kPipStep*i;quad(kGaugeR0,kGaugeR1,a-kPipWidth/2,a+kPipWidth/2,s==1?kSand:s==2?kSteel:s==0?kPanel:kOff);pip_[i]=s;}
-  if(selPip_!=sel){Tx tx(*this);if(selPip_>=0){float a=kPipA0+kPipStep*selPip_;quad(kNotchR0,kNotchR1,a-kPipWidth/2,a+kPipWidth/2,0);}float a=kPipA0+kPipStep*sel;quad(kNotchR0,kNotchR1,a-kPipWidth/2,a+kPipWidth/2,kInk);selPip_=sel;}
   // 出撃の枠と、帯のすぐ下の 1 行（左 = 選んだ枠の武器名とコスト・右 = 状態。知らせが出ている間は 1 行ぜんぶが知らせ）
   pads(b,now);
   {int i=sel;uint8_t s=slotState(b,deck,i);char a[32],c[32];uint16_t color=kSand;const bool res=reserve.has(i);const int y=kInfoY0+kInfoH/2;

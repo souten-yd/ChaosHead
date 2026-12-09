@@ -4,7 +4,9 @@
 #include <cassert>
 #include <cstdio>
 #include <cmath>
+#include <cstdlib>
 #include <cstring>
+#include <initializer_list>
 #include "../runtime/Combat.h"
 #include "../runtime/RingLogic.h"
 #include "../ChaosHead/Board.h"
@@ -19,29 +21,39 @@ int main(){
  assert(quant(0,40)==0&&quant(-1,40)==0&&quant(.001f,40)==1&&quant(.5f,40)==20&&quant(1,40)==40&&quant(2,40)==40);
  // ---- 出撃の枠（全 10 枠を常に見せる・1 回叩けば出撃）----
  // 目的: 「見えない枠がある・最低 2 回の操作」をなくした配置が、丸い画面の空きに収まり、叩いた枠がそのまま返ることを固定する。
- // 根拠: docs/STOPWATCH.md「戦闘」の表（帯 dy -96〜80・その下の 1 行・2 段の枠）。利用者の指定「全枠を常に見せて 1 回叩けば出撃」。
- {int rows[2]={0,0};
-  for(int i=0;i<kSlots;i++){Pad p=pad(i);assert(p.slot==i);rows[p.row]++;
-   // 全部が輪の内側（kOuter）に収まる: 丸の縁も、下の端のコストの札の角も
-   assert(std::sqrt(float(p.x*p.x+p.y*p.y))+kPadR<=kOuter);
-   for(int sx=-1;sx<=1;sx+=2){float tx=float(p.x+sx*kPadTagHalf),ty=float(p.y+kPadTagY1-1);assert(std::sqrt(tx*tx+ty*ty)<=kOuter);}
+ // 根拠: docs/STOPWATCH.md「戦闘」の表。利用者の指定「全枠を常に見せて 1 回叩けば出撃」「枠が小さすぎる。最下部のゲージを消して円を拡大」（実機を見て・目安は直径 56 以上）。
+ {int rows[2]={0,0};assert(2*kPadR>=56);
+  for(int i=0;i<kSlots;i++){Pad p=pad(i);assert(p.slot==i);rows[p.row]++;const float pr=std::sqrt(float(p.x*p.x+p.y*p.y));
+   // 画面の縁（半径 233）から欠けない。下の弧の枠は縁の近くまで使う
+   assert(pr+kPadR<=kScreenR-1);if(p.row)assert(std::fabs(pr-kPadArcR)<1.f);
    // 戦場の帯・帯の下の 1 行・上のボタンと重ならない（上のボタンは帯より上にしか無い）
-   assert(p.y-kPadR>=kInfoY0+kInfoH);assert(kInfoY0>=kBandY1);assert(p.y-kPadR>kBandY1);
+   assert(p.y-kPadR>=kInfoY0+kInfoH);assert(kInfoY0>=kBandY1);
    for(int ey=-kPadR;ey<=kPadR;ey+=3)for(int ex=-kPadR;ex<=kPadR;ex+=3)assert(hitTop(p.x+ex,p.y+ey)==Top::None);
-   // 指で押せる大きさ: 丸は直径 42、当たりの升は 44x44 以上。中心・丸の縁・札の角のどこを叩いてもその枠
-   assert(2*kPadR+1>=43&&kPadPitch>=44);
+   // 中心・丸の縁のどこを叩いてもその枠。縁の外（画面の端へはみ出た指）も、下の弧の枠が拾う
    assert(hitPad(float(p.x),float(p.y))==i);
-   for(int a=0;a<360;a+=15){float ex,ey;point(float(a),float(kPadR-1),ex,ey);assert(hitPad(p.x+ex,p.y+ey)==i);}
-   assert(hitPad(float(p.x-kPadTagHalf),float(p.y+kPadTagY1-1))==i&&hitPad(float(p.x+kPadTagHalf),float(p.y+kPadTagY1-1))==i);
-   // どの 2 枠も重ならない（丸どうし・上の段の札と下の段の丸）
-   for(int j=0;j<i;j++){Pad o=pad(j);float dx=float(p.x-o.x),dy=float(p.y-o.y);assert(std::sqrt(dx*dx+dy*dy)>=2*kPadR+2);if(o.row!=p.row)assert(o.y+kPadTagY1<=p.y-kPadR);}}
+   for(int a=0;a<360;a+=10){float ex,ey;point(float(a),float(kPadR),ex,ey);if(p.y+ey<kInfoY0+kInfoH)continue;assert(hitPad(p.x+ex,p.y+ey)==i);}
+   if(p.row){float ex,ey;point(polar(float(p.x),float(p.y)).a,float(kScreenR),ex,ey);assert(hitPad(ex,ey)==i);}
+   // どの 2 枠も重ならない（丸どうしの間は 1px 以上）
+   for(int j=0;j<i;j++){Pad o=pad(j);float dx=float(p.x-o.x),dy=float(p.y-o.y);assert(std::sqrt(dx*dx+dy*dy)>=2*kPadR+1);}
+   // 輪の計器と重ならない: 出している目盛り（kTickR0〜kTickR1）・両要塞の耐久の弧・エネルギーの弧（kGaugeR0〜kGaugeR1）
+   for(int t=0;t<kTicks;t++){if(tickHidden(t))continue;for(float a=t*6.f-2.6f;a<=t*6.f+2.6f;a+=1.3f)for(int r=kTickR0;r<=kTickR1;r+=2){float x,y;point(a,float(r),x,y);assert(std::sqrt((x-p.x)*(x-p.x)+(y-p.y)*(y-p.y))>kPadR+1);}}
+   const float arcs[3][2]={{kOwnA0,kOwnA0+kOwnSpan},{kEnemyA0+kEnemySpan,kEnemyA0},{kEnergyA0,kEnergyA0+kEnergySpan}};
+   for(auto&g:arcs)for(float a=g[0];a<=g[1];a+=1.f)for(int r=kGaugeR0;r<=kGaugeR1;r+=3){float x,y;point(a,float(r),x,y);assert(std::sqrt((x-p.x)*(x-p.x)+(y-p.y)*(y-p.y))>kPadR+1);}}
   assert(rows[0]==kPadTop&&rows[1]==kSlots-kPadTop);
-  // 並びは左から右・上の段が枠 1〜6、下の段が 7〜10。左右対称
-  for(int i=1;i<kSlots;i++)if(pad(i).row==pad(i-1).row)assert(pad(i).x-pad(i-1).x==kPadPitch);
-  assert(pad(0).x==-pad(kPadTop-1).x&&pad(kPadTop).x==-pad(kSlots-1).x&&pad(0).y<pad(kPadTop).y);
-  // 枠の外: 帯・帯の下の 1 行・上のボタン・画面の左右の端は、どの枠でもない。下の段のすぐ下（縁まで）は下の段の枠が拾う
-  assert(hitPad(0,0)==-1&&hitPad(0,float(kBandY1-1))==-1&&hitPad(0,float(kInfoY0+kInfoH/2))==-1&&hitPad(0,-150)==-1&&hitPad(-170,float(pad(0).y))==-1&&hitPad(150,float(pad(9).y))==-1);
-  assert(hitPad(float(pad(7).x),200)==7&&hitPad(float(pad(2).x),float(pad(2).y+kPadPitch/2+3))==7&&pad(7).x==pad(2).x);   // 上の段の升を下へ外れたら、真下の下の段の枠（枠 3 の真下は枠 8）
+  // 隠す目盛りは、枠に掛かるものだけ（隠す範囲のすぐ外は出したまま・範囲の端は実際に枠に掛かる）
+  assert(!tickHidden(kTickHide0-1)&&!tickHidden(kTickHide1+1)&&tickHidden(30));
+  for(int t:{kTickHide0,kTickHide1}){float x,y;point(t*6.f,float(kTickR0),x,y);bool touch=false;for(int i=0;i<kSlots;i++){Pad p=pad(i);if(std::sqrt((x-p.x)*(x-p.x)+(y-p.y)*(y-p.y))<=kPadR)touch=true;}assert(touch);}
+  // 並び = 見た目の読む順: 上の 5 つ（弧の左端・上の段 3 つ・弧の右端）が枠 1〜5、残りの弧の 5 つが枠 6〜10。どちらも左から右。左右対称で、枠 8 は 6 時
+  for(int i=1;i<kSlots;i++)if(i!=5)assert(pad(i).x>pad(i-1).x+kPadR);
+  for(int i=0;i<5;i++){assert(pad(i).x==-pad(4-i).x&&pad(i).y==pad(4-i).y&&pad(5+i).x==-pad(9-i).x&&pad(5+i).y==pad(9-i).y);for(int j=5;j<kSlots;j++)assert(pad(i).y<pad(j).y);}
+  assert(pad(0).row==1&&pad(1).row==0&&pad(2).row==0&&pad(3).row==0&&pad(4).row==1&&pad(2).x==0&&pad(7).x==0&&pad(7).y==kPadArcR&&std::abs(pad(0).y-pad(1).y)<=4);
+  // これより大きい丸は入らない: 半径 29 では、下の弧の 7 枠（間 1px）が帯の下の 1 行に掛からない範囲に収まらない
+  {auto fits=[](int r){float rc=float(kPadEdge-r),step=2*std::asin((2*r+1)/2.f/rc),limit=std::acos(float(kInfoY0+kInfoH+r)/rc);return 3*step<=limit;};assert(fits(kPadR)&&!fits(kPadR+1));
+   assert(kPadArcStep*kPi/180.f>=2*std::asin((2*kPadR+1)/2.f/kPadArcR));}
+  // 枠の外: 帯・帯の下の 1 行・上のボタン・画面の左右は、どの枠でもない
+  assert(hitPad(0,0)==-1&&hitPad(0,float(kBandY1-1))==-1&&hitPad(0,float(kInfoY0+kInfoH/2))==-1&&hitPad(float(pad(2).x),float(kInfoY0+kInfoH-1))==-1&&hitPad(0,-150)==-1&&hitPad(-200,110)==-1&&hitPad(200,110)==-1);
+  // 2 つの枠の間を叩いたら近い方
+  {Pad a=pad(1),b=pad(2);assert(hitPad(float(a.x+b.x)/2-2,float(a.y))==1&&hitPad(float(a.x+b.x)/2+2,float(a.y))==2);}
   // 帯の当たり（RuntimeApp.cpp の swTouch と同じ定数）が、今の帯（中心 -8・高さ 175）と合っている
   assert(kBandY0==-8-88&&kBandY1==kBandY0+176);}
  // ---- 出撃の予約（出せない枠を叩く → 出せるようになったら自動で出撃）----

@@ -8,7 +8,8 @@
 namespace chaos { namespace ring {
 constexpr float kPi=3.14159265f;
 constexpr int kSlots=10;            // 編成の枠
-constexpr int kOuter=205;           // 出撃の枠・文字が使える外側の半径（その外は目盛りと計器の輪）
+constexpr int kOuter=205;           // 文字が使える外側の半径（その外は目盛りと計器の輪。戦闘の下の弧だけは出撃の枠が kPadEdge まで使う）
+constexpr int kScreenR=233;         // 見える画面の縁の半径
 constexpr int kTickR0=207,kTickR1=211;   // ストップウォッチの目盛り（60 本）
 constexpr int kNotchR0=212,kNotchR1=215; // エネルギーの目印・選んだ枠の目印
 constexpr int kGaugeR0=217,kGaugeR1=232; // 計器の輪
@@ -18,7 +19,6 @@ constexpr int kEnergySegs=40,kHpSegs=28;
 constexpr float kEnergyA0=300,kEnergySpan=120;   // 上: 10 時 → 2 時へ時計回りに満ちる
 constexpr float kOwnA0=240,kOwnSpan=56;          // 左: 8 時 → 10 時へ（下から上へ）
 constexpr float kEnemyA0=120,kEnemySpan=-56;     // 右: 4 時 → 2 時へ（下から上へ）
-constexpr float kPipA0=232,kPipStep=-11.6f,kPipWidth=8; // 下: 10 枠の状態の点（左が枠 1）
 
 struct Polar{float r,a;};
 inline float wrap360(float a){a=std::fmod(a,360.f);return a<0?a+360.f:a;}
@@ -43,16 +43,28 @@ inline Top hitTop(int dx,int dy){
  if(dy>=-205&&dy<-175&&dx>=-44&&dx<44)return Top::Diag;return Top::None;}
 
 // ---- 出撃の枠（編成 10 枠を常に全部見せる。どの枠も 1 回叩けば出撃）----
-// 帯の下の弓形（dy 102〜205・半径 kOuter の円の中）に 2 段: 上の段に枠 1〜6、下の段に枠 7〜10（左から右）。
-// 1 枠 = 半径 21 の丸（機体の絵）＋その下の端に重ねるコストの札（幅 37・高さ 16）。指の当たりは 44x44 の升（隣と隙間なし）。
-// この大きさは「下の段の外側の枠の札の角が kOuter に収まる」いちばん大きい値（試験 tests/ring_logic_test.cpp が確かめる）。
-constexpr int kPadR=21,kPadPitch=44,kPadTop=6,kPadRowY[2]={123,167};
-constexpr int kPadTagHalf=18,kPadTagY0=5,kPadTagY1=21;   // コストの札: 枠の中心から x ±18・y +5 以上 +21 未満
-struct Pad{int slot,row,x,y;};
-inline Pad pad(int slot){Pad p{};p.slot=slot;p.row=slot<kPadTop?0:1;int n=p.row?kSlots-kPadTop:kPadTop,k=p.row?slot-kPadTop:slot;p.x=(2*k-(n-1))*kPadPitch/2;p.y=kPadRowY[p.row];return p;}
-// 点がどの枠の升の上か（-1 = どれでもない）。升の境は中心が近い方。下の段は画面の縁まで下へ広げる（縁に掛かった指も拾う）
-inline int hitPad(float dx,float dy){int best=-1;float bestD=1e9f;
- for(int i=0;i<kSlots;i++){Pad p=pad(i);float ex=std::fabs(dx-p.x),ey=dy-p.y;if(ex>kPadPitch/2.f||ey<-kPadPitch/2.f||ey>(p.row?kOuter-p.y:kPadPitch/2.f))continue;float d=ex*ex+ey*ey;if(d<bestD){bestD=d;best=i;}}return best;}
+// 帯の下の弓形を、画面の縁の近く（半径 kPadEdge）まで使う（下の弧の目盛りと、以前あった 10 枠の状態の点は出さない）。
+//   上の段: 3 枠を横に（中心 dy 130・dx -58 / 0 / 58）
+//   下の弧: 7 枠を縁に沿って（中心は半径 203・6 時から ±16.4 度ずつ・両端は ±49.2 度）
+// 番号は見た目の読む順: 弧の両端は上の段とほぼ同じ高さなので、上の 5 つ（弧の左端・上の段 3 つ・弧の右端）が枠 1〜5、
+// 残りの弧の 5 つが左から枠 6〜10。
+// 1 枠 = 半径 28（直径 57）の丸。コストは丸の中の下の帯に入れる（丸の外へは何も描かない）。
+// 半径 28 は、下の弧に 7 枠を置いて両端の枠が帯の下の 1 行に掛からない、いちばん大きい値（29 では 7 枠が入らない。試験が確かめる）。
+constexpr int kPadR=28,kPadTop=3,kPadTopY=130,kPadTopPitch=58,kPadArcR=203,kPadEdge=kPadArcR+kPadR;
+constexpr float kPadArcStep=16.4f;
+constexpr int kPadTagY0=1;                 // コストの帯: 丸の中の、中心から +1 より下
+constexpr float kPadHitR=36;               // 指の当たり: 中心からこの距離まで（重なる所は近い方の枠。縁の外へはみ出た指も拾う）
+// 下の弧で出さない目盛り（60 本のうち。枠と重なる 126〜234 度）
+constexpr int kTickHide0=21,kTickHide1=39;
+inline bool tickHidden(int i){return i>=kTickHide0&&i<=kTickHide1;}
+struct Pad{int slot,row,x,y;};   // row: 0 = 上の段・1 = 下の弧
+inline Pad pad(int slot){Pad p{};p.slot=slot;p.row=slot>=1&&slot<=kPadTop?0:1;
+ if(!p.row){p.x=(slot-1-(kPadTop-1)/2)*kPadTopPitch;p.y=kPadTopY;return p;}
+ const int n=kSlots-kPadTop,k=slot==0?0:slot==kPadTop+1?n-1:slot-kPadTop-1;   // 弧の上で左から何番目か（枠 1 = 左端・枠 5 = 右端・枠 6〜10 = その間）
+ float dx,dy;point(180.f-(float(k)-(n-1)/2.f)*kPadArcStep,float(kPadArcR),dx,dy);p.x=int(std::lround(dx));p.y=int(std::lround(dy));return p;}
+// 点がどの枠の上か（-1 = どれでもない）。帯の下の 1 行より上は拾わない
+inline int hitPad(float dx,float dy){if(dy<float(kInfoY0+kInfoH))return -1;int best=-1;float bestD=kPadHitR*kPadHitR;
+ for(int i=0;i<kSlots;i++){Pad p=pad(i);float ex=dx-p.x,ey=dy-p.y,d=ex*ex+ey*ey;if(d<=bestD){bestD=d;best=i;}}return best;}
 
 // 枠の状態（RingHud::slotState が Combat から作る）
 enum Slot:uint8_t{kSlotEmpty=0,kSlotReady=1,kSlotWait=2,kSlotPoor=3,kSlotBlocked=4};   // 空・出せる・待ち時間・エネルギー不足・上限か戦闘終了
