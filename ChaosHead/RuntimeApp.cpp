@@ -223,8 +223,10 @@ void loadSettings(){
 // 設定の画面の外（診断の画面・シリアル・格納庫の隠しボタン）で変えた値を設定へ写して保存する
 void commitRuntimeSettings(){auto&m=settingsScreen.menu;m.mirrorStory(storyPlayer.textSpeedMs(),storyPlayer.autoMode());/* 会話の画面の「オート」を古い写しで上書きしない */m.data.tilt=tilt.on;m.data.tiltSens=tilt.sens;m.data.story=storyEnabled;m.setTiltOffset(tilt.offset);m.build();settingsScreen.invalidate();saveSettings();}
 void prepareHangar();
-void openSettings(Screen from){auto&m=settingsScreen.menu;settingsReturn=from==Screen::Title?Screen::Title:Screen::Hangar;m.mirrorStory(storyPlayer.textSpeedMs(),storyPlayer.autoMode());m.open(settingsCaps());settingsScreen.open();diagFromSettings=false;screen=Screen::Settings;}
-void closeSettings(){saveSettings();diagFromSettings=false;if(settingsReturn==Screen::Title)screen=Screen::Title;else prepareHangar();}
+// 設定はどの画面からでも開ける（航行＝読み込みの画面を除く）。閉じたら開いた画面へ戻る。開いている間は戦闘・会話・章の札の時計を進めない
+void openSettings(Screen from){auto&m=settingsScreen.menu;settingsReturn=from==Screen::Settings?Screen::Hangar:from;m.mirrorStory(storyPlayer.textSpeedMs(),storyPlayer.autoMode());m.open(settingsCaps());settingsScreen.open();diagFromSettings=false;screen=Screen::Settings;}
+void closeSettings(){saveSettings();diagFromSettings=false;if(settingsReturn==Screen::Title)screen=Screen::Title;else if(settingsReturn==Screen::Hangar)prepareHangar();else{screen=settingsReturn;forceHud=3;}}
+bool settingsFromMenu(){return settingsReturn==Screen::Title||settingsReturn==Screen::Hangar;}
 bool calibrateTilt();
 void settingsTouch(int x,int y){
  using chaos::settings::Action;using chaos::settings::Item;using Zone=device::SettingsScreen::Zone;auto&m=settingsScreen.menu;Zone z=device::SettingsScreen::hit(x,y);if(z==Zone::None)return;settingsScreen.clearNote();
@@ -232,7 +234,7 @@ void settingsTouch(int x,int y){
  Item it=m.current();Action a=m.change(z==Zone::Down?-1:1);
  if(a==Action::Changed||a==Action::ResetDone){applySettings();if(audio.muted&&(it==Item::Bgm||it==Item::Sfx||it==Item::Voice)){audio.setMuted(false);device::saveMute(false);} /* 音量を変えたら試験用の無音も解く */ if(a==Action::ResetDone)settingsScreen.note("初期値に戻しました");}
  else if(a==Action::Calibrate)settingsScreen.note(calibrateTilt()?"今の持ち方を基準にしました":"センサーを読めません");
- else if(a==Action::Diagnostics){diagFromSettings=true;screen=Screen::Diagnostics;}
+ else if(a==Action::Diagnostics){if(settingsFromMenu()){diagFromSettings=true;screen=Screen::Diagnostics;}else settingsScreen.note("格納庫かタイトルで開けます");}   // 診断は絵の置き場を空けるので、戦闘・会話の途中では開かない
  else if(a==Action::Launcher){
 #ifdef CHAOS_LAUNCHER
   saveSettings();audio.stop();M5.Speaker.stop();launcher::back();
@@ -386,7 +388,8 @@ void draw(){presentSkip=false;
   case SwView::Battle:presentSkip=battle.done&&swResultShown;if(presentSkip)return;break;
   default:break;}
 #endif
- if(storyPlayer.active()){storyPlayer.draw(canvas);return;}if(chapterCard.active){chapterCard.draw(canvas);return;}if(screen==Screen::Travel){voyage.draw(canvas,renderer,save);return;}if(screen==Screen::Settings){presentSkip=!settingsScreen.draw(canvas,kit,audio.muted);return;}
+ if(screen==Screen::Settings){presentSkip=!settingsScreen.draw(canvas,kit,audio.muted);return;}   // 会話・章の札の上に重ねて開くので、先に描く
+ if(storyPlayer.active()){storyPlayer.draw(canvas);return;}if(chapterCard.active){chapterCard.draw(canvas);return;}if(screen==Screen::Travel){voyage.draw(canvas,renderer,save);return;}
 #ifdef CHAOS_STOPWATCH
  if(!ringBand)   // 戦闘の配置では帯（背景が全部を塗る）だけを送るので、全面の塗りつぶしは要らない
 #endif
@@ -416,8 +419,8 @@ void draw(){presentSkip=false;
 }
 bool calibrateTilt(){float sum=0;int n=0;for(int i=0;i<10;i++){if(M5.Imu.update()){auto g=M5.Imu.getImuData();sum+=device::imuScreenX(g.accel.x,g.accel.y,g.accel.z);n++;}delay(5);}if(!n)return false;tilt.offset=sum/n;commitRuntimeSettings();return true;}
 const char*deployReason(){switch(battle.lastDeployError){case DeployError::Cooldown:return "COOLDOWN";case DeployError::Energy:return "NOT ENOUGH ENERGY";case DeployError::Capacity:return "SIDE LIMIT REACHED";case DeployError::Finished:return "BATTLE FINISHED";case DeployError::InvalidSlot:return "INVALID SLOT";default:return "DEPLOYMENT NOT READY";}}
-void touch(int x,int y){if(storyPlayer.active()){storyPlayer.input(x,y);return;}if(chapterCard.active){if(chapterCard.tap())chapterDone();return;}
-  if(screen==Screen::Settings){settingsTouch(x,y);return;}if(screen==Screen::Title){titleTouch(x,y);return;}if(screen==Screen::Travel){if(y>=183&&y<213&&x>=252)prepareHangar();else voyage.tap();return;}   // 中止の四角の外はどこでも = 飛ばす（読み込み中は無視）if(screen==Screen::Hangar&&y<25&&x>240){storyEnabled=!storyEnabled;commitRuntimeSettings();message(storyEnabled?"STORY ON / DRAFT":"STORY OFF");return;}forceHud=3;
+void touch(int x,int y){if(screen==Screen::Settings){settingsTouch(x,y);return;}if(storyPlayer.active()){storyPlayer.input(x,y);return;}if(chapterCard.active){if(chapterCard.tap())chapterDone();return;}
+ if(screen==Screen::Title){titleTouch(x,y);return;}if(screen==Screen::Travel){if(y>=183&&y<213&&x>=252)prepareHangar();else voyage.tap();return;}   // 中止の四角の外はどこでも = 飛ばす（読み込み中は無視）if(screen==Screen::Hangar&&y<25&&x>240){storyEnabled=!storyEnabled;commitRuntimeSettings();message(storyEnabled?"STORY ON / DRAFT":"STORY OFF");return;}forceHud=3;
  if(screen==Screen::Redesign){if(y>=196){if(x<160){trial.plan=(trial.plan+(x<80?device::RedesignTrial::kPlans-1:1))%device::RedesignTrial::kPlans;trial.load();}else if(x<236)trial.page=(trial.page+1)%trial.pages();else{trial.release();screen=Screen::Diagnostics;}}return;}
  if(screen==Screen::Diagnostics){if(y>=205){if(x<108){audio.stop();storage.images.clear();screen=Screen::Redesign;trial.load();}else if(x<212){if(diagFromSettings){screen=Screen::Settings;settingsScreen.open();}else prepareHangar();}else{audio.setMuted(!audio.muted);device::saveMute(audio.muted);}}else if(y>=170&&y<196){if(x<108){if(calibrateTilt())message("TILT ZEROED");}else if(x<212){tilt.sens=(tilt.sens+1)%device::Tilt::kLevels;commitRuntimeSettings();}else{tilt.on=!tilt.on;commitRuntimeSettings();}}return;}
  if(screen==Screen::Hangar){
@@ -878,8 +881,9 @@ void runtimeLoop(){
  // StopWatch: 設定は B の長押し（padInput）。電源キーの 1 クリックはランチャーへ戻るので使わない。戦場の帯を横へなぞると視点が動く
  if(swView==SwView::Battle&&!swMenu&&!storyPlayer.active()&&!battle.done&&!tp.drag&&detail.isDragging()){int by=detail.base_y-M5.Display.height()/2,bx=detail.base_x-M5.Display.width()/2;if(by>=-96&&by<80&&bx>=-150&&bx<150){camera=clampf(camera-float(detail.deltaX())*.8f,0,880);manualCameraUntil=millis()+2500;}}
 #else
- // 設定を開く・閉じる（SplashBox と同じ）: 電源キーを 1 回押す。設定の中では、下の帯の左と右を同時に押しても閉じる
- if(M5.BtnPWR.wasClicked()&&!storyPlayer.active()&&!chapterCard.active&&test.mode==TestMode::None){if(screen==Screen::Settings)closeSettings();else if(screen==Screen::Title||screen==Screen::Hangar)openSettings(screen);}
+ // 設定を開く・閉じる（SplashBox と同じ）: 電源キーを 1 回押す。航行（読み込み）の画面のほかは、戦闘・会話・章の札の途中でも開き、その間は止まる（2026-12-09 利用者）。
+ // 設定の中では、下の帯の左と右を同時に押しても閉じる
+ if(M5.BtnPWR.wasClicked()&&test.mode==TestMode::None&&screen!=Screen::Travel){if(screen==Screen::Settings)closeSettings();else openSettings(screen);}
  if(screen==Screen::Settings&&M5.Touch.getCount()>=2){auto a=M5.Touch.getDetail(0),b=M5.Touch.getDetail(1);if(device::SettingsScreen::closeCombo(a.x,a.y,b.x,b.y))closeSettings();}
  if(!storyPlayer.active()&&screen==Screen::Battle&&!battle.done&&detail.isDragging()&&detail.base_y-originY>=25&&detail.base_y-originY<160&&detail.base_x-originX>=40&&detail.base_x-originX<280){camera=clampf(camera-float(detail.deltaX()),0,880);manualCameraUntil=millis()+2500;}
 #endif
@@ -893,11 +897,12 @@ void runtimeLoop(){
  if(swMenu||swView==SwView::Menu){ringSync();if(swView==SwView::Menu){ringFrame(now,dt);updateAudio();return;}}
 #endif
  testDrive(now);
- if(chapterCard.active&&chapterCard.update(dt))chapterDone();
+ const bool paused=screen==Screen::Settings;   // 設定を開いている間は会話・章の札・戦闘を進めない（戦闘は screen が Battle でないので止まる）
+ if(!paused&&chapterCard.active&&chapterCard.update(dt))chapterDone();
  if(screen==Screen::Title)titleScreen.update(dt);
  // 航行（Travel.h の Pose が正）。恒星間の巡航に入ったら、その作戦の船内の会話（transit）を 1 度だけ挟む。会話の間は航行を止める
  if(screen==Screen::Travel&&!storyPlayer.active()){if(storyPlayer.completedTrigger==uint8_t(story::Trigger::Transit))audio.stop();storyPlayer.completedTrigger=255;voyage.update(dt);if(!transitChecked&&voyage.journey().phase()==nav::Phase::Cruise){transitChecked=true;presenter.settle();if(storyPlayer.playTransit(voyage.journey().target()))prepareStoryAudio(-1,voyage.journey().target(),false);}else if(voyage.landingReady())arrive();}
- bool narrativeFrame=storyPlayer.active();if(narrativeFrame){storyPlayer.voicePlaying(voiceCtl.busy());storyPlayer.update(dt);}
+ bool narrativeFrame=!paused&&storyPlayer.active();if(narrativeFrame){storyPlayer.voicePlaying(voiceCtl.busy());storyPlayer.update(dt);}
  else if(screen==Screen::Battle&&storyPlayer.enabled&&storyPlayer.completedTrigger!=255){uint8_t done=storyPlayer.completedTrigger;storyPlayer.completedTrigger=255;if(done==8)storyPlayer.play(0);else if(done==0)storyPlayer.play(1);else if(done==4)storyPlayer.play(6);if(!storyPlayer.active())storyPlayer.nextQueued();narrativeFrame=storyPlayer.active();}
  // 章の終わり: 公開中の章の最後の作戦に勝ち、勝利・帰投の会話が済んだら（ブラウザの result と同じ順）
  if(screen==Screen::Battle&&!narrativeFrame&&!chapterClosed&&!chapterCard.active&&storyOutcome&&battle.done&&battle.won&&!practice&&storyPlayer.enabled&&!storyPlayer.pending()&&storyPlayer.completedTrigger==255&&chaos::story::closesChapter(battle.stage.id)){chapterClosed=true;chapterCard.open(battle.stage.id,true);}
