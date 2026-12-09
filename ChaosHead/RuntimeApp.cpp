@@ -103,7 +103,9 @@ void prepareStoryAudio(int faction,uint16_t stage,bool opening,bool replay=false
 }
 
 void updateAudio(){
- voiceCtl.follow(millis(),storyPlayer.sceneId(),storyPlayer.lineIndex(),storyPlayer.lineText()); // 台詞が出た/進んだ（runtime/Voice.h が声を決める）
+ // 設定を開いている間は声も止める（場面の外と同じ扱い）。閉じたら同じ台詞を頭から言い直す（Voice.h: 場面の外へ出ると次の follow で鳴らし直す）
+ if(screen==Screen::Settings)voiceCtl.follow(millis(),-1,-1,nullptr);
+ else voiceCtl.follow(millis(),storyPlayer.sceneId(),storyPlayer.lineIndex(),storyPlayer.lineText()); // 台詞が出た/進んだ（runtime/Voice.h が声を決める）
  if(screen!=Screen::Battle&&!storyPlayer.active())return;
  device::Timed t(device::PsAudio);
  const auto id=storyPlayer.activeSceneId();
@@ -225,7 +227,7 @@ void commitRuntimeSettings(){auto&m=settingsScreen.menu;m.mirrorStory(storyPlaye
 void prepareHangar();
 // 設定はどの画面からでも開ける（航行＝読み込みの画面を除く）。閉じたら開いた画面へ戻る。開いている間は戦闘・会話・章の札の時計を進めない
 void openSettings(Screen from){auto&m=settingsScreen.menu;settingsReturn=from==Screen::Settings?Screen::Hangar:from;m.mirrorStory(storyPlayer.textSpeedMs(),storyPlayer.autoMode());m.open(settingsCaps());settingsScreen.open();diagFromSettings=false;screen=Screen::Settings;}
-void closeSettings(){saveSettings();diagFromSettings=false;if(settingsReturn==Screen::Title)screen=Screen::Title;else if(settingsReturn==Screen::Hangar)prepareHangar();else{screen=settingsReturn;forceHud=3;}}
+void closeSettings(){saveSettings();diagFromSettings=false;if(settingsReturn==Screen::Title)screen=Screen::Title;else if(settingsReturn==Screen::Hangar)prepareHangar();else{screen=settingsReturn;forceHud=3;storyPlayer.redraw();chapterCard.redraw();presenter.invalidate();/* 会話・章の札は変わったときだけ描くので、設定の絵が残らないよう描き直す */if(storyPlayer.active())voiceCtl.follow(millis(),storyPlayer.sceneId(),storyPlayer.lineIndex(),storyPlayer.lineText());}}   // 声を先に鳴らし直す（オートが声の無い一瞬に次へ進まない）
 bool settingsFromMenu(){return settingsReturn==Screen::Title||settingsReturn==Screen::Hangar;}
 bool calibrateTilt();
 void settingsTouch(int x,int y){

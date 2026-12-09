@@ -22,6 +22,7 @@ class ChapterCard {
 public:
  bool active=false,ending=false;uint16_t stage=0;
  void open(uint16_t s,bool end){active=true;ending=end;stage=s;age_=0;drawn_=false;}
+ void redraw(){drawn_=false;}   // 上に重ねた画面（設定）を閉じたとき描き直す
  // 閉じたら true（その後の進め方は呼ぶ側が決める）
  bool update(uint32_t dt){if(!active)return false;age_+=dt;if(age_>=(ending?6000u:3500u)){active=false;return true;}return false;}
  bool tap(){if(!active)return false;active=false;return true;}
