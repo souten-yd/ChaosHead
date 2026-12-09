@@ -1,5 +1,5 @@
 #pragma once
-// 丸い画面（M5Stack StopWatch）の輪の操作盤の決まり。Arduino にも M5GFX にも依らない（試験は tests/ring_logic_test.cpp）。
+// 丸い画面（M5Stack StopWatch）の輪の操作盤の決まり（角度・出撃の枠の並びと予約・計器の刻み・振動の型）。Arduino にも M5GFX にも依らない（試験は tests/ring_logic_test.cpp）。
 // 描画は ChaosHead/RingHud.h。戦闘の中身（Combat）は読むだけで、ここでは変えない。
 // 角度は「時計の角度」: 12 時が 0 度・時計回りに増える（3 時 = 90・6 時 = 180・9 時 = 270）。座標は画面の中心からの相対（x 右・y 下）。
 #include <cmath>
@@ -8,8 +8,7 @@
 namespace chaos { namespace ring {
 constexpr float kPi=3.14159265f;
 constexpr int kSlots=10;            // 編成の枠
-constexpr float kStep=20.f;         // 弾倉の 1 枠ぶんの角度
-constexpr int kOuter=205;           // 弾倉・文字が使える外側の半径（その外は目盛りと計器の輪）
+constexpr int kOuter=205;           // 出撃の枠・文字が使える外側の半径（その外は目盛りと計器の輪）
 constexpr int kTickR0=207,kTickR1=211;   // ストップウォッチの目盛り（60 本）
 constexpr int kNotchR0=212,kNotchR1=215; // エネルギーの目印・選んだ枠の目印
 constexpr int kGaugeR0=217,kGaugeR1=232; // 計器の輪
@@ -32,32 +31,55 @@ inline float angDiff(float a,float b){float d=wrap360(a-b);return d>180.f?d-360.
 inline int clampInt(int v,int lo,int hi){return v<lo?lo:v>hi?hi:v;}
 inline int quant(float ratio,int steps){if(!(ratio>0))return 0;if(ratio>=1)return steps;int n=int(ratio*steps+.5f);return n<1?1:n>steps?steps:n;} // 0 でない値は 1 刻み以上（残りわずかでも弧が見える）
 
-// 回す弾倉。選んだ枠 sel が 6 時（180 度）。枠 sel+k は 180-k*20 度（右へ並ぶ）。offset は指に付いて動く回転の途中（度）。
-struct Wheel{
- int sel=0;float offset=0;
- static int mod(int v){v%=kSlots;return v<0?v+kSlots:v;}
- // 指が d 度（時計回りが正＝下の弧では右から左）動いた。選んだ枠が変わった数（正 = 次の枠へ）を返す
- int drag(float d){offset+=d;int moved=0;while(offset>=kStep/2){offset-=kStep;sel=mod(sel+1);moved++;}while(offset<-kStep/2){offset+=kStep;sel=mod(sel-1);moved--;}return moved;}
- // 枠を k 個送る（B ボタン・札を叩いた）。見た目は今の位置から滑って収まる
- void step(int k){sel=mod(sel+k);offset-=k*kStep;if(offset>60)offset=60;if(offset<-60)offset=-60;}
- // 指を離した後・送った後に 0 へ収める。動いている間は true
- bool settle(uint32_t dtMs){if(offset==0)return false;float k=float(dtMs)/60.f;if(k>1)k=1;offset-=offset*k;if(std::fabs(offset)<1.f)offset=0;return true;}
- bool moving()const{return offset!=0;}
- // 枠 slot の今の角度（sel からの最短の向きで数える）と、見えるか
- float angleOf(int slot)const{int k=mod(slot-sel);if(k>kSlots/2)k-=kSlots;return 180.f-k*kStep+offset;}
+// ---- 戦闘の画面の区切り（中心からの相対）。上 = 特技・AUTO などのボタン、中 = 戦場の帯、下 = 知らせの 1 行と出撃の枠 ----
+constexpr int kBandY0=-96,kBandY1=80;       // 戦場の帯（kBandY0 <= dy < kBandY1。canvas の行 25〜165 を 1.25 倍・中心は 8 上）
+constexpr int kInfoY0=82,kInfoH=18;         // 帯のすぐ下の 1 行（選んだ枠の武器名・コスト・状態／知らせ）
+constexpr int kInfoChars=29;                // その 1 行に入る字数（12px の字。y=100 の弦は半分で 177）
+// 上の操作の当たり判定。描く側（RingHud.h の battle）と同じ四角
+enum class Top:uint8_t{None,Fire,Cycle,Auto,Boost,Retreat,Diag};
+inline Top hitTop(int dx,int dy){
+ if(dy>=-174&&dy<-136){if(dx>=-102&&dx<46)return Top::Fire;if(dx>=48&&dx<92)return Top::Cycle;}
+ if(dy>=-134&&dy<-97){if(dx>=-136&&dx<-68)return Top::Auto;if(dx>=-66&&dx<34)return Top::Boost;if(dx>=36&&dx<136)return Top::Retreat;}
+ if(dy>=-205&&dy<-175&&dx>=-44&&dx<44)return Top::Diag;return Top::None;}
+
+// ---- 出撃の枠（編成 10 枠を常に全部見せる。どの枠も 1 回叩けば出撃）----
+// 帯の下の弓形（dy 102〜205・半径 kOuter の円の中）に 2 段: 上の段に枠 1〜6、下の段に枠 7〜10（左から右）。
+// 1 枠 = 半径 21 の丸（機体の絵）＋その下の端に重ねるコストの札（幅 37・高さ 16）。指の当たりは 44x44 の升（隣と隙間なし）。
+// この大きさは「下の段の外側の枠の札の角が kOuter に収まる」いちばん大きい値（試験 tests/ring_logic_test.cpp が確かめる）。
+constexpr int kPadR=21,kPadPitch=44,kPadTop=6,kPadRowY[2]={123,167};
+constexpr int kPadTagHalf=18,kPadTagY0=5,kPadTagY1=21;   // コストの札: 枠の中心から x ±18・y +5 以上 +21 未満
+struct Pad{int slot,row,x,y;};
+inline Pad pad(int slot){Pad p{};p.slot=slot;p.row=slot<kPadTop?0:1;int n=p.row?kSlots-kPadTop:kPadTop,k=p.row?slot-kPadTop:slot;p.x=(2*k-(n-1))*kPadPitch/2;p.y=kPadRowY[p.row];return p;}
+// 点がどの枠の升の上か（-1 = どれでもない）。升の境は中心が近い方。下の段は画面の縁まで下へ広げる（縁に掛かった指も拾う）
+inline int hitPad(float dx,float dy){int best=-1;float bestD=1e9f;
+ for(int i=0;i<kSlots;i++){Pad p=pad(i);float ex=std::fabs(dx-p.x),ey=dy-p.y;if(ex>kPadPitch/2.f||ey<-kPadPitch/2.f||ey>(p.row?kOuter-p.y:kPadPitch/2.f))continue;float d=ex*ex+ey*ey;if(d<bestD){bestD=d;best=i;}}return best;}
+
+// 枠の状態（RingHud::slotState が Combat から作る）
+enum Slot:uint8_t{kSlotEmpty=0,kSlotReady=1,kSlotWait=2,kSlotPoor=3,kSlotBlocked=4};   // 空・出せる・待ち時間・エネルギー不足・上限か戦闘終了
+// 出撃の予約。出せない枠（待ち時間・エネルギー不足）を叩くと予約し、出せるようになったフレームで自動で出す。
+// 予約は 1 枠だけ（別の枠を予約すると移る）。同じ枠をもう一度叩くと取り消し。戦闘が終わったら clear()。
+enum class PadTap:uint8_t{Deploy,Reserved,Cancelled,Denied};
+struct Reserve{
+ int slot=-1;
+ void clear(){slot=-1;}
+ bool has(int i)const{return slot==i&&i>=0;}
+ // 枠 i を叩いた（A ボタンで選んだ枠を押したのも同じ）。state は今のその枠の状態
+ PadTap tap(int i,uint8_t state){
+  if(i<0||i>=kSlots)return PadTap::Denied;
+  if(state==kSlotReady){if(slot==i)slot=-1;return PadTap::Deploy;}      // 出せる: すぐ出す（ほかの枠の予約は残す）
+  if(slot==i){slot=-1;return PadTap::Cancelled;}                         // 予約中の枠をもう一度: 取り消し
+  if(state==kSlotWait||state==kSlotPoor){slot=i;return PadTap::Reserved;}
+  return PadTap::Denied;}                                                 // 空の枠・上限・戦闘終了は予約できない
+ // 毎フレーム: 予約した枠が出せるようになっていたらその番号（呼ぶ側が出撃させ、出せたら clear()）。空になった枠の予約は消す
+ int due(const uint8_t*state){if(slot<0)return -1;if(state[slot]==kSlotReady)return slot;if(state[slot]==kSlotEmpty)slot=-1;return -1;}
 };
-// 弾倉の 1 枠の置き方。6 時に近いほど大きい。外側の縁を kOuter にそろえる
-struct Chamber{int slot;int x,y,r,thumb;bool visible;};
-inline int chamberRadius(float fromBottom){float t=std::fabs(fromBottom);
- if(t<=20)return int(28.f-(28.f-19.f)*t/20.f+.5f);if(t<=40)return 19;if(t<=60)return int(19.f-(19.f-14.f)*(t-40)/20.f+.5f);return 14;}
-inline Chamber chamber(const Wheel&w,int slot){
- float a=w.angleOf(slot),from=angDiff(a,180.f);Chamber c{};c.slot=slot;c.visible=std::fabs(from)<=64.f;c.r=chamberRadius(from);c.thumb=c.r*12/7;
- float dx,dy;point(a,float(kOuter-c.r),dx,dy);c.x=int(std::lround(dx));c.y=int(std::lround(dy));return c;}
-// 点がどの枠の上か（-1 = どれでもない）。少し広めに取る
-inline int hitChamber(const Wheel&w,float dx,float dy){int best=-1;float bestD=1e9f;
- for(int i=0;i<kSlots;i++){Chamber c=chamber(w,i);if(!c.visible)continue;float ex=dx-c.x,ey=dy-c.y,d=std::sqrt(ex*ex+ey*ey);if(d<=c.r+7&&d<bestD){bestD=d;best=i;}}return best;}
-// 下の弧（弾倉をなぞる所）か
-inline bool inMagazineZone(float dx,float dy){Polar p=polar(dx,dy);return p.r>=140&&p.a>=110&&p.a<=250;}
+// B ボタン: 選ぶ枠を次へ（空の枠は飛ばす。全部が空なら動かない）
+inline int nextSlot(int sel,const bool*valid){for(int k=1;k<=kSlots;k++){int i=(sel+k)%kSlots;if(valid[i])return i;}return sel;}
+// 知らせ（" / " で 2 つに分かれる）を 1 行に出す: 入るならそのまま、入らなければ前半と後半を 1.25 秒ごとに替える
+inline void noticeLine(const char*notice,uint32_t sinceMs,char*out,size_t size){
+ size_t n=0;while(notice[n])n++;const char*cut=nullptr;for(size_t i=0;i+2<n;i++)if(notice[i]==' '&&notice[i+1]=='/'&&notice[i+2]==' '){cut=notice+i;break;}
+ const char*from=notice;size_t len=n;if(int(n)>kInfoChars&&cut){if((sinceMs/1250)&1){from=cut+3;len=n-size_t(cut+3-notice);}else len=size_t(cut-notice);}
+ if(int(len)>kInfoChars)len=size_t(kInfoChars);if(len>=size)len=size-1;for(size_t i=0;i<len;i++)out[i]=from[i];out[len]=0;}
 
 // エネルギーの弧の満量: いちばん高い枠の 1.5 倍を 100 単位に切り上げ（最低 300）
 inline int energyFull(int maxCost){int v=maxCost*3/2;v=(v+99)/100*100;return v<300?300:v;}

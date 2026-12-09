@@ -72,7 +72,7 @@ void saveHaptic(bool on){Preferences p;if(!p.begin("chaoshead",false))return;p.p
 device::RoundUi roundUi;   // 輪の内側（タイトル・設定・格納庫・物語など）
 enum class SwView:uint8_t{None,Fallback,Battle,Story,Title,Hangar,Deck,Equip,Travel,Card,Menu};
 SwView swView=SwView::None;bool swMenu=false,swReset=false,swResultShown=false;uint32_t swArtKey=0,swViewAt=0;
-void ringPrepareBattle();void ringDeploy();void swHangarArt(uint32_t now);
+void ringPrepareBattle();void ringDeploy();void ringSelectNext();void swHangarArt(uint32_t now);
 #endif
 void persist(){if(rehearsal)return;if(!saveStore.store(save))message("SAVE FAILED / ORIGINAL PRESERVED");}
 uint8_t effectiveAttack(size_t i){int n=unitIndex(save.deck[i]);return n<0?0:save.weapon[i]==255?kUnits[n].attack:save.weapon[i];}
@@ -316,7 +316,7 @@ void battleOverlays(){char b[80];
   if(practice)snprintf(b,sizeof b,"CR %d (DRILL: NO REWARD)",save.credits);else{char rank=battle.won?char(chaos::play::grade(true,battle.ownHp,battle.ownMaxHp,battle.stats.deployed,battle.stats.lost)):0;int n=snprintf(b,sizeof b,"CR %d",save.credits);if(battle.won){if(chaos::play::firstClear(battle.stage.id,unlockedAtStart))n+=snprintf(b+n,sizeof b-n,"  1ST CLEAR");if(streak.wins>=2)n+=snprintf(b+n,sizeof b-n,"  x%u",unsigned(streak.wins));if(rank)snprintf(b+n,sizeof b-n,"  RANK %c",rank);}}text(160,112,b,ui::kDim);button(92,124,136,25,"CONTINUE",Tone::Primary);}
 }
 #ifdef CHAOS_STOPWATCH
-// 戦闘の前に 1 回: 編成 10 枠のコスト・待ち時間・武器名と、機体の絵（待機の 1 コマ）を輪の弾倉へ渡す。
+// 戦闘の前に 1 回: 編成 10 枠のコスト・待ち時間・武器名と、機体の絵（待機の 1 コマ）を輪の出撃の枠へ渡す。
 // 絵は canvas の隅へ 1 体ずつ描いて写す（戦闘中は Renderer を呼ばない。PSRAM 46KB）。待ち時間は Combat::deploy と同じ式
 void ringPrepareBattle(){
  auto&dk=ringHud.deck;dk=device::RingHud::Deck{};const int T=device::RingHud::kThumb;
@@ -327,7 +327,7 @@ void ringPrepareBattle(){
   if(ringThumbs){canvas.fillRect(0,0,T,T,uint16_t(0xf81f));canvas.setClipRect(0,0,T,T);thumb(n,T/2,T-3,effectiveAttack(i),battle.settings.weaponLevel[i]);canvas.clearClipRect();
    const uint16_t*fb=(const uint16_t*)canvas.getBuffer();uint16_t*out=ringThumbs+i*T*T;for(int y=0;y<T;y++)for(int x=0;x<T;x++){uint16_t v=fb[y*320+x];out[y*T+x]=uint16_t(v<<8|v>>8);}}   // canvas の中はバイトが入れ替わっている
  }
- ringHud.setThumbs(ringThumbs);ringHud.wheel=chaos::ring::Wheel{};retreatArmedAt=0;ringOwnHp=battle.ownHp;
+ ringHud.setThumbs(ringThumbs);ringHud.sel=0;ringHud.reserve.clear();retreatArmedAt=0;ringOwnHp=battle.ownHp;
 }
 #endif
 void drawBattle(){
@@ -597,11 +597,11 @@ void handleCommand(char*line){
  else if(is("asseturl")&&n>=2){char h[64],pf[64];uint16_t pt;if(!strcmp(arg[1],"clear")){Preferences pr;if(pr.begin("chaoshead",false)){pr.remove("asset_url");pr.end();}Serial.println("OK cleared");}else if(chaos::parseBaseUrl(arg[1],h,sizeof h,pt,pf,sizeof pf)){Preferences pr;bool ok=pr.begin("chaoshead",false);if(ok){pr.putString("asset_url",arg[1]);pr.end();}Serial.println(ok?"OK saved (dev override)":"ERR nvs");}else Serial.println("ERR url");}
  else if(is("assetsrc")){Serial.printf("{\"mode\":\"%s\",\"status\":\"%s\",\"files\":%lu,\"bytes\":%lu,\"failures\":%lu,\"skipped\":%lu,\"retries\":%lu}\n",device::httpMode()?"http":storage.mounted?"sd":"none",storage.status,(unsigned long)device::net().assets.reads,(unsigned long)device::net().assets.bytes,(unsigned long)device::net().assets.failures,(unsigned long)device::net().assets.skipped,(unsigned long)device::net().assets.retries);}
 #ifdef CHAOS_STOPWATCH
- // 振動: haptic on|off（保存する）・haptic test N（型 0〜8 を 1 回鳴らす）。ring next|deploy: 弾倉を送る・6 時の枠を出撃（ボタンと同じ）
+ // 振動: haptic on|off（保存する）・haptic test N（型 0〜8 を 1 回鳴らす）。ring next|deploy: 選ぶ枠を次へ・選んだ枠を出撃か予約（B・A と同じ）
  else if(is("haptic")){if(n>=3&&!strcmp(arg[1],"test")){haptics.play(Buzz(clampi(int(num(2)),0,int(Buzz::Count)-1)),millis());}else if(n>=2){haptics.enabled=!strcmp(arg[1],"on");saveHaptic(haptics.enabled);if(!haptics.enabled)haptics.stop();}Serial.printf("OK haptic %s\n",haptics.enabled?"on":"off");}
  // round 1x|zoom: 戦場の帯を等倍（320x140）で送るか 1.25 倍（400x175）で送るか。速さを実機で比べるためだけの切り替え（保存しない・タッチの位置は 1.25 倍のまま）
  else if(is("round")){if(n>=2){presenter.roundZoom_=strcmp(arg[1],"1x")!=0;swReset=true;}Serial.printf("OK round %s\n",presenter.roundZoom_?"zoom":"1x");}
- else if(is("ring")&&n>=2){if(screen!=Screen::Battle){Serial.println("ERR not in battle");return;}if(!strcmp(arg[1],"next"))ringHud.wheel.step(1);else if(!strcmp(arg[1],"deploy"))ringDeploy();else{Serial.println("ERR ring next|deploy");return;}Serial.printf("OK slot %d\n",ringHud.wheel.sel+1);}
+ else if(is("ring")&&n>=2){if(screen!=Screen::Battle){Serial.println("ERR not in battle");return;}if(!strcmp(arg[1],"next"))ringSelectNext();else if(!strcmp(arg[1],"deploy"))ringDeploy();else{Serial.println("ERR ring next|deploy");return;}Serial.printf("OK slot %d reserve %d\n",ringHud.sel+1,ringHud.reserve.slot+1);}
 #endif
  else if(is("sdinit")){if(sdBusy())return;storage.begin();prepareHangar();Serial.printf("OK %s\n",storage.status);}
  else Serial.println("ERR unknown (help)");
@@ -613,7 +613,21 @@ void pollConsole(){static char line[200];static size_t len=0;while(Serial.availa
 namespace {
 using RU=device::RoundUi;
 int swCx(){return M5.Display.width()/2;}int swCy(){return M5.Display.height()/2;}
-void ringDeploy(){size_t i=size_t(ringHud.wheel.sel);deckPage=i/4;if(!battle.deploy(i)){message(deployReason());buzz(Buzz::Deny);}else{banner[0]=0;ringHud.flash(int(i),millis());buzz(Buzz::Deploy);}}
+// 出撃の枠を叩いた（A = 選んだ枠も同じ道）。出せるならすぐ出撃、待ち時間・エネルギー不足なら予約（もう一度で取り消し）。
+// 予約できないとき（上限・戦闘終了・空の枠）だけ、理由の知らせと 2 連の振動。決まりは runtime/RingLogic.h の Reserve
+bool ringLaunch(int i){if(!battle.deploy(size_t(i)))return false;deckPage=size_t(i)/4;banner[0]=0;ringHud.flash(i,millis());buzz(Buzz::Deploy);return true;}
+void ringPadTap(int i){using chaos::ring::PadTap;if(i<0||i>=chaos::ring::kSlots)return;ringHud.sel=i;
+ switch(ringHud.reserve.tap(i,device::RingHud::slotState(battle,ringHud.deck,i))){
+  case PadTap::Deploy:if(!ringLaunch(i)){message(deployReason());buzz(Buzz::Deny);}break;
+  case PadTap::Reserved:case PadTap::Cancelled:banner[0]=0;buzz(Buzz::Tick);break;
+  default:battle.deploy(size_t(i));message(deployReason());buzz(Buzz::Deny);break;}   // 出せないことは分かっている。理由（lastDeployError）を取るために通す
+}
+void ringDeploy(){ringPadTap(ringHud.sel);}
+void ringSelectNext(){ringHud.sel=chaos::ring::nextSlot(ringHud.sel,ringHud.deck.valid);buzz(Buzz::Tick);}
+// 毎フレーム: 予約した枠が出せるようになったら出撃。戦闘が終わったら予約を消す
+void ringReserveTick(){auto&r=ringHud.reserve;if(battle.done){r.clear();return;}if(r.slot<0)return;
+ uint8_t st[chaos::ring::kSlots];for(int i=0;i<chaos::ring::kSlots;i++)st[i]=device::RingHud::slotState(battle,ringHud.deck,i);
+ int due=r.due(st);if(due>=0&&ringLaunch(due))r.clear();}
 // 輪の上の操作。中身は CoreS3 と同じ処理を通す（touch() へ canvas の HUD の位置を渡す）。帰還だけは 2 秒以内の 2 度押し（小さい画面の誤操作よけ）
 void ringTap(device::RingHud::Tap tap){using Tap=device::RingHud::Tap;
  switch(tap){
@@ -705,14 +719,13 @@ void ringSync(){using M=device::RingHud::Mode;
  if(want==SwView::Battle){presenter.setBand(25,140);presenter.roundDy_=-8;}else if(want==SwView::Travel){presenter.setBand(22,160);presenter.roundDy_=-36;}else{presenter.setBand(0,0);presenter.roundDy_=0;}
 }
 // タッチ。押した・押し続けている・離した、を画面ごとに振り分ける。長押し（0.6 秒）は物語のオート切り替え
-struct SwTouch{bool down=false,moved=false,longDone=false,drag=false,dragMoved=false;uint32_t at=0;int sx=0,sy=0;float lastA=0,travel=0;}tp;
+struct SwTouch{bool down=false,moved=false,longDone=false,drag=false;uint32_t at=0;int sx=0,sy=0;float lastA=0,travel=0;}tp;
 void swTouch(bool pressed,int x,int y,uint32_t now){using namespace chaos::ring;
  int dx=x-swCx(),dy=y-swCy();
  if(!pressed){
   if(!tp.down)return;tp.down=false;if(swMenu!=(swView==SwView::Menu))return;
-  // 指を離した: 物語は「叩いた」。弾倉は、回していなければ叩いた枠を出撃／そこまで回す
+  // 指を離した: 物語は「叩いた」
   if(swView==SwView::Story&&!tp.longDone&&!tp.moved){int id=roundUi.hit(tp.sx,tp.sy);if(id>=0)swStoryAct(id);}
-  else if(swView==SwView::Battle&&tp.drag&&!tp.dragMoved&&!battle.done){int hit=hitChamber(ringHud.wheel,float(tp.sx),float(tp.sy));if(hit>=0){if(hit==ringHud.wheel.sel)ringDeploy();else{int k=Wheel::mod(hit-ringHud.wheel.sel);if(k>kSlots/2)k-=kSlots;ringHud.wheel.step(k);buzz(Buzz::Tick);}}}
   tp.drag=false;return;}
  if(swMenu!=(swView==SwView::Menu))return;   // 切り替えの途中（次のフレームで画面が変わる）
  if(!tp.down){
@@ -728,8 +741,8 @@ void swTouch(bool pressed,int x,int y,uint32_t now){using namespace chaos::ring;
    case SwView::Story:break;
    case SwView::Battle:
     if(battle.done){touch(160,136);break;}
-    if(dy>=-96&&dy<80){touch(160+dx*4/5,95+(dy+8)*4/5);break;}   // 戦場の帯: canvas の位置へ戻して渡す（左右の端 = 視点を送る）
-    if(inMagazineZone(float(dx),float(dy))){tp.drag=true;break;}
+    if(dy>=kBandY0&&dy<kBandY1){touch(160+dx*4/5,95+(dy+8)*4/5);break;}   // 戦場の帯: canvas の位置へ戻して渡す（左右の端 = 視点を送る）
+    if(int pad=hitPad(float(dx),float(dy));pad>=0){ringPadTap(pad);break;}   // 出撃の枠: 押した瞬間に出撃（出せなければ予約）
     ringTap(device::RingHud::hitBattle(dx,dy));break;
    default:{int tx=160+dx*4/5,ty=120+dy*4/5;if(tx>=0&&tx<320&&ty>=0&&ty<240)touch(tx,ty);}break;}   // 開発用の画面（診断など）は 1.25 倍のまま
   return;}
@@ -737,8 +750,7 @@ void swTouch(bool pressed,int x,int y,uint32_t now){using namespace chaos::ring;
  if(swView==SwView::Story){if(!tp.longDone&&!tp.moved&&now-tp.at>=600&&!storyPlayer.logVisible){tp.longDone=true;storyPlayer.input(120,230);buzz(Buzz::Deploy);}return;}
  if(!tp.drag)return;
  Polar p=polar(float(dx),float(dy));float d=p.r<70?0:angDiff(p.a,tp.lastA);tp.lastA=p.a;tp.travel+=d<0?-d:d;   // 中心の近くは角度が暴れるので数えない
- if(swView==SwView::Battle&&!battle.done){if(!tp.dragMoved&&tp.travel>6)tp.dragMoved=true;else if(tp.dragMoved&&ringHud.wheel.drag(d))buzz(Buzz::Tick);}   // 6 度までは叩いたものとして扱う
- else if(swView==SwView::Hangar){if(int n=stageDial.feed(d,12)){int next=clampi(int(selectedStage)+n,1,unlockedNow());if(next!=selectedStage){selectedStage=uint16_t(next);buzz(Buzz::Tick);}}}
+ if(swView==SwView::Hangar){if(int n=stageDial.feed(d,12)){int next=clampi(int(selectedStage)+n,1,unlockedNow());if(next!=selectedStage){selectedStage=uint16_t(next);buzz(Buzz::Tick);}}}
  else tp.drag=false;
 }
 // 格納庫の要塞の絵を canvas へ描く（輪の内側へ写す元）。絵が後から届くことがあるので 0.5 秒ごとに描き直し、中身が変わったら写し直す
@@ -793,7 +805,7 @@ void swResultDraw(){RU::ResultView v;static char a[48],b[64];v.won=battle.won;sn
 void ringFrame(uint32_t now,uint32_t dt){
  switch(swView){
   case SwView::Battle:{
-   if(!(tp.drag&&tp.dragMoved))ringHud.wheel.settle(dt);
+   ringReserveTick();
    if(retreatArmedAt&&now-retreatArmedAt>=2000)retreatArmedAt=0;
    if(!battle.done&&battle.ownHp<ringOwnHp-.5f)buzz(Buzz::BaseHit);ringOwnHp=battle.ownHp;   // 自軍の要塞が撃たれた
    static char seen[64]="";static uint32_t seenAt=0;if(strcmp(seen,banner)){snprintf(seen,sizeof seen,"%s",banner);seenAt=now;}   // 知らせは 2.5 秒だけ、選んだ枠の説明の所に出す
@@ -812,20 +824,23 @@ void ringFrame(uint32_t now,uint32_t dt){
 }
 // ボタン（黄 A・青 B。電源キーの 1 クリックはランチャーへ戻る）。どの操作もタッチでもできる。B の長押しはどの画面でも設定
 void padInput(){
+ static uint32_t logClosedAt=0;
  const bool a=M5.BtnA.wasClicked(),b=M5.BtnB.wasClicked(),aH=M5.BtnA.wasHold(),bH=M5.BtnB.wasHold();
  if(!(a||b||aH||bH))return;
  if(bH){if(swMenu)swMenuClose();else swMenuOpen();return;}
  if(swMenu!=(swView==SwView::Menu))return;
  if(swMenu){swMenuAct(a?RU::kMenuUp:b?RU::kMenuNext:RU::kMenuPrev);return;}   // 設定: A=変える B=次の項目 A長押し=前の項目
- if(storyPlayer.active()){if(storyPlayer.logVisible){swStoryAct(a?RU::kStLogNext:b?RU::kStLogBack:RU::kStLogPrev);return;}swStoryAct(a?RU::kStNext:b?RU::kStAuto:RU::kStSkip);return;}   // A=次へ B=オート A長押し=スキップ
+ if(storyPlayer.active()){if(storyPlayer.logVisible){swStoryAct(a?RU::kStLogNext:b?RU::kStLogBack:RU::kStLogPrev);if(b)logClosedAt=millis()|1;return;}   // ログ: A=次の行 B=戻る A長押し=前の行
+  if(b&&logClosedAt&&millis()-logClosedAt<700)return;   // ログを B で閉じた直後の B は捨てる（2 度押しで場面を飛ばさない）
+  swStoryAct(a?RU::kStNext:b?RU::kStSkip:RU::kStAuto);return;}   // A=次へ B=スキップ A長押し=オート（画面の下に同じ目印を出す: RoundUi::story）
  if(chapterCard.active){touch(160,120);return;}
  switch(screen){
   case Screen::Title:if(titleScreen.menu.confirming){if(a)titleAct(0);else if(b)titleAct(1);}else if(a)titleAct(titleScreen.menu.cursor);else if(b){titleScreen.menu.move(1,save);buzz(Buzz::Tick);}break;   // A=決定 B=次の項目。確認は A=はい B=いいえ
   case Screen::Travel:if(b)touch(280,195);else if(a)voyage.tap();break;   // A=飛ばす（タップと同じ） B=中止
   case Screen::Battle:
    if(battle.done){touch(160,136);break;}
-   if(a)ringDeploy();   // A=6 時の枠（選んだ枠）を出撃
-   else if(b){ringHud.wheel.step(1);buzz(Buzz::Tick);}   // B=弾倉を 1 つ送る
+   if(a)ringDeploy();   // A=選んだ枠を出撃（出せなければ予約・もう一度で取り消し）
+   else if(b)ringSelectNext();   // B=選ぶ枠を次へ
    else if(aH)touch(190,178);   // A長押し=基地の特技
    break;
   case Screen::Hangar:if(a)touch(160,55);else if(b)touch(280,55);else if(aH)touch(20,55);break;   // A=出撃 B=次の作戦 A長押し=前の作戦
