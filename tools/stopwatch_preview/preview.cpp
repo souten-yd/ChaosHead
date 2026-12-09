@@ -48,12 +48,12 @@ int main(int argc,char**argv){
  // --- 戦闘（作戦 51・要塞の改造 4。AUTO で 10 秒進めた所）---
  {Sim s;RU ui;fresh(s.ring,ui,Mode::Battle);s.ring.setThumbs(thumbs.data());s.start(51,4,7);s.x.abilityName=kBase[0];s.x.ability=0;
   uint32_t now=0;for(int i=0;i<300;i++){s.step(33);now+=33;}
-  s.b.autoMode=false;s.b.energy=212;s.b.ownHp=s.b.ownMaxHp*.78f;s.b.enemyHp=s.b.stage.baseHp*.64f;s.b.abilityCooldown=4900;s.b.deckCooldown[1]=900;s.b.deckCooldown[3]=400;s.b.deckCooldown[2]=0;s.ring.wheel.sel=2;for(int i=0;i<12;i++)s.ring.battle(s.b,s.x,now);
+  s.b.autoMode=false;s.b.energy=212;s.b.ownHp=s.b.ownMaxHp*.78f;s.b.enemyHp=s.b.stage.baseHp*.64f;s.b.abilityCooldown=4900;s.b.deckCooldown[1]=900;s.b.deckCooldown[3]=400;s.b.deckCooldown[2]=0;s.ring.sel=2;s.ring.reserve.tap(3,device::RingHud::slotState(s.b,s.ring.deck,3));for(int i=0;i<12;i++)s.ring.battle(s.b,s.x,now);   /* 枠 4 は待ち時間の間に叩いて予約した形 */
   band(d,battleImg);dump(d,"out-battle.rgb");
   // 特技が満ちた所（針が 12 時で光る）・要塞が削られた所・枠 6 を選んだ所・知らせ
-  s.b.abilityCooldown=0;s.b.abilityActive=false;s.b.energy=640;s.b.ownHp=s.b.ownMaxHp*.31f;s.b.enemyHp=s.b.stage.baseHp*.22f;s.b.autoMode=true;s.ring.wheel.sel=5;s.x.abilityName=kBase[4];s.x.ability=4;now=now/700*700+10;
+  s.b.abilityCooldown=0;s.b.abilityActive=false;s.b.energy=640;s.b.ownHp=s.b.ownMaxHp*.31f;s.b.enemyHp=s.b.stage.baseHp*.22f;s.b.autoMode=true;s.ring.reserve.clear();s.ring.sel=5;s.x.abilityName=kBase[4];s.x.ability=4;now=now/700*700+10;
   for(int i=0;i<12;i++)s.ring.battle(s.b,s.x,now);band(d,battleImg);dump(d,"out-battle-ready.rgb");
-  s.b.abilityCooldown=11000;s.b.energy=95;s.x.notice="WEAPON NOT READY / LOW ENERGY";s.ring.wheel.drag(8);for(int i=0;i<12;i++)s.ring.battle(s.b,s.x,now);band(d,battleImg);dump(d,"out-battle-notice.rgb");
+  s.b.abilityCooldown=11000;s.b.energy=95;s.x.notice="WEAPON NOT READY / LOW ENERGY";s.ring.sel=8;s.ring.reserve.tap(8,device::RingHud::slotState(s.b,s.ring.deck,8));for(int i=0;i<12;i++)s.ring.battle(s.b,s.x,now);band(d,battleImg);dump(d,"out-battle-notice.rgb");
   // 結果
   RU::ResultView r;r.won=true;r.line1="KILL 42 LOST 9 SENT 31";r.line2="CR 19770 1ST x2 RANK A";ui.result(r);dump(d,"out-result.rgb");}
  // --- 物語（場面の絵は CoreS3 の写し・文字は本物の台本の行）---
@@ -62,6 +62,7 @@ int main(int argc,char**argv){
   fprintf(stderr,"story lines %d, over 6 rows %d, max rows %d\n",lines,over,maxRows);
   RU::StoryView v;v.name=story::names[l->speaker];v.text=l->text;v.visible=strlen(l->text);v.art=storyImg.data();v.artSerial=1;v.mouth=4;for(int i=0;i<8;i++){ring.story(2);ui.story(v);}dump(d,"out-story.rgb");
   RU::StoryView w=v;w.name=story::names[longest->speaker];w.text=longest->text;w.visible=strlen(longest->text);w.autoOn=true;w.artSerial=2;for(int i=0;i<8;i++){ring.story(2);ui.story(w);}dump(d,"out-story-long.rgb");
+  RU::StoryView g=v;g.log=true;g.artSerial=3;for(int i=0;i<8;i++){ring.story(0);ui.story(g);}dump(d,"out-story-log.rgb");
   FILE*f=fopen((dir+"/story-fit.json").c_str(),"w");fprintf(f,"{\"lines\":%d,\"over_six_rows\":%d,\"max_rows\":%d}\n",lines,over,maxRows);fclose(f);}
  // --- デッキ・装備 ---
  {device::RingHud ring;RU ui;fresh(ring,ui,Mode::Plain);RU::DeckView v;v.slot=2;v.page=0;v.pages=6;v.count=23;v.credits=18450;snprintf(v.set,sizeof v.set,"SET 00:20  23 UNITS");v.art=deckImg.data();
@@ -81,13 +82,13 @@ int main(int argc,char**argv){
   RU::LoadView lv;lv.phase="UNITS";lv.files=214;lv.bytes=9u<<20;lv.permille=430;lv.http=true;ui.loading(lv);dump(d,"out-loading.rgb");
   // 開発用の画面（診断）は 320x240 を 1.25 倍のまま
   ring.reset(Mode::Plain);for(int i=0;i<8;i++)ring.plain();d.startWrite();device::blit54(&d,diagImg.data(),0,0,320,240,cx-200,cy-150,cx,cy,R);d.endWrite();dump(d,"out-diag.rgb");}
- // --- 計測: 作戦 40 を AUTO で 60 秒（33ms 刻み = 1818 フレーム）。2 秒ごとに枠を送り、5 秒ごとに輪をなぞる。中央は毎フレーム送る ---
+ // --- 計測: 作戦 40 を AUTO で 60 秒（33ms 刻み = 1818 フレーム）。2 秒ごとに選ぶ枠を送り、5 秒ごとに枠を 1 つ叩く（予約）。中央は毎フレーム送る ---
  {Sim s;s.ring.begin(&d,cx,cy);s.ring.setThumbs(thumbs.data());s.start(40,4,1);s.x.abilityName=kBase[0];s.ring.setMode(Mode::Battle);s.ring.stats.reset();
   using clk=std::chrono::steady_clock;auto us=[](clk::time_point a){return uint64_t(std::chrono::duration_cast<std::chrono::microseconds>(clk::now()-a).count());};
   uint32_t now=0;uint64_t worstUs=0,sumUs=0,worstPx=0,bandUs=0,bandPx=0,oldUs=0;int frames=0,busy=0;
   // 前（段 1）の中央: 320x140 を等倍で送る
   std::vector<uint16_t> plain(320*240);for(size_t i=0;i<plain.size();i++)plain[i]=uint16_t((battleImg[i]<<8)|(battleImg[i]>>8));
-  for(;now<60000;now+=33,frames++){if(s.b.done)s.start(40,4,now|1);s.step(33);if(frames%60==30)s.ring.wheel.step(1);if(frames%150>=100&&frames%150<112)s.ring.wheel.drag(3.5f);else s.ring.wheel.settle(33);
+  for(;now<60000;now+=33,frames++){if(s.b.done)s.start(40,4,now|1);s.step(33);if(frames%60==30)s.ring.sel=ring::nextSlot(s.ring.sel,s.ring.deck.valid);if(frames%150==100){int i=frames/150%ring::kSlots;s.ring.reserve.tap(i,device::RingHud::slotState(s.b,s.ring.deck,i));}
    if(!s.b.abilityCooldown&&!s.b.abilityActive)s.b.activate(BaseAbility::Artillery);
    {auto t0=clk::now();d.startWrite();d.setClipRect(74,cy-70,320,140);d.pushImage(74,cy-95,320,240,(const lgfx::rgb565_t*)plain.data());d.clearClipRect();d.endWrite();oldUs+=us(t0);}
    {auto t0=clk::now();bandPx+=band(d,battleImg);bandUs+=us(t0);}

@@ -276,6 +276,12 @@ public:
   button(kEqBack, -104, 136, 100, 38, "戻る"); button(kEqDeck, 4, 136, 100, 38, "デッキ"); badge(-100, 138, 'B');
  }
 
+ // 物語の下の段の板: 左に物理ボタンの目印（badge）、右に英字の名前か上下の三角（dir -1 = ▲・1 = ▼）
+ static constexpr int kStoryKeyY = 146, kStoryKeyH = 30;
+ void keyButton(int8_t id, int x, int w, char key, const char* label, int dir = 0, ui::Tone tone = ui::Tone::Normal) {
+  button(id, x, kStoryKeyY, w, kStoryKeyH, "", tone, true); badge(x + 13, kStoryKeyY + kStoryKeyH / 2, key); const int mx = x + 25 + (w - 27) / 2, my = kStoryKeyY + kStoryKeyH / 2;
+  if (label) en(mx, my + 1, label, toneInk(tone)); else d->fillTriangle(cx + mx - 9, cy + my - dir * 6, cx + mx + 9, cy + my - dir * 6, cx + mx, cy + my + dir * 7, toneInk(tone));
+ }
  // ---- 物語: 上に場面の絵（canvas の行 0〜127 を 1.25 倍）、下に大きい字の会話。どこを叩いても次へ ----
  void story(const StoryView& v) {
   using namespace ui; const bool first = changed(6, 6 | 1u);   // 中身は部品ごとに比べる
@@ -290,10 +296,12 @@ public:
   if (chrome != storyChrome_) { Tx t(*this); storyChrome_ = chrome; zn_ = 0;
    // 名前は絵の上の端に重ねる（暗い板の上）
    int w = jpWidth(v.name) + 20; if (w < 60) w = 60; if (w > 140) w = 140; rect(-70, -192, 140, 28, 0); rect(-w / 2, -191, w, 26, kBg); jp(0, -178, v.name, kSand);
-   d->setClipRect(cx - kR, cy + 150, 2 * kR + 1, kR - 150 + 1); d->fillCircle(cx, cy, kR, 0); d->clearClipRect();
+   d->setClipRect(cx - kR, cy + 143, 2 * kR + 1, kR - 143 + 1); d->fillCircle(cx, cy, kR, 0); d->clearClipRect();
    zone(kStNext, -kR, -kR, 2 * kR, 2 * kR);
-   if (v.log) { button(kStLogPrev, -82, 152, 52, 34, "PREV", Tone::Normal, true); button(kStLogNext, -26, 152, 52, 34, "NEXT", Tone::Normal, true); button(kStLogBack, 30, 152, 52, 34, "BACK", Tone::Primary, true); }
-   else { button(kStAuto, -82, 152, 52, 34, "AUTO", v.autoOn ? Tone::On : Tone::Normal, true); button(kStSkip, -26, 152, 52, 34, "SKIP", Tone::Normal, true); button(kStLog, 30, 152, 52, 34, "LOG", Tone::Normal, true); } }
+   // 下の段（会話の 6 行のすぐ下・y 146〜176。右下の角は中心から 202 で輪の内側）。ボタンの左に、同じ働きの物理ボタンの目印を入れる:
+   //   会話 = A 長押し: AUTO・B: SKIP（その下に「A 次へ」）。ログ = A 長押し: 前の行（▲）・A: 次の行（▼）・B: BACK
+   if (v.log) { keyButton(kStLogPrev, -92, 52, 'a', nullptr, -1); keyButton(kStLogNext, -38, 52, 'A', nullptr, 1); keyButton(kStLogBack, 16, 76, 'B', "BACK", 0, Tone::Primary); }
+   else { keyButton(kStAuto, -100, 76, 'a', "AUTO", 0, v.autoOn ? Tone::On : Tone::Normal); keyButton(kStSkip, -22, 76, 'B', "SKIP"); button(kStLog, 56, kStoryKeyY, 44, kStoryKeyH, "LOG", Tone::Normal, true); hints(190, "次へ", nullptr); } }
   if (art || v.text != textPtr_ || v.visible != textDrawn_) { Tx t(*this); drawText(v.text, v.visible, art); }
  }
 
