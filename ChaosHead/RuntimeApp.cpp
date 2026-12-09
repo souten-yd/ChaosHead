@@ -208,7 +208,7 @@ uint8_t settingsCaps(){
 }
 // 設定の値を機器へ反映する。初期値（音量 6・明るさ 3・感度 2）は従来の固定値と同じなので、変えなければ何も変わらない
 void applySettings(){
- const auto&d=settingsScreen.menu.data;tilt.on=d.tilt;tilt.sens=d.tiltSens;tilt.offset=d.tiltOffsetMilli*.001f;storyEnabled=d.story;diagOverlay=d.showLoad;audio.setLevels(d.bgm,d.sfx);voiceCtl.setLevel(d.voice);
+ const auto&d=settingsScreen.menu.data;tilt.on=d.tilt;tilt.invert=d.tiltInvert;tilt.sens=d.tiltSens;tilt.offset=d.tiltOffsetMilli*.001f;storyEnabled=d.story;diagOverlay=d.showLoad;audio.setLevels(d.bgm,d.sfx);voiceCtl.setLevel(d.voice);
  static constexpr uint8_t kBrightness[chaos::settings::kBrightnessLevels+1]={0,40,80,127,180,255}; // 3 = M5GFX の既定（127）
  if(d.brightness!=appliedBrightness){appliedBrightness=d.brightness;M5.Display.setBrightness(kBrightness[d.brightness]);}
 }
@@ -646,7 +646,7 @@ void ringTap(device::RingHud::Tap tap){using Tap=device::RingHud::Tap;
 int swMenuCursor=0;char swNote[48]="";
 const char*swItemLabel(chaos::settings::Item it){using chaos::settings::Item;
  switch(it){case Item::Bgm:return "BGM の音量";case Item::Sfx:return "効果音の音量";case Item::Voice:return "台詞の声の音量";case Item::Brightness:return "明るさ";case Item::Story:return "物語";case Item::TextSpeed:return "文字送りの速さ";case Item::AutoAdvance:return "自動送り";
-  case Item::Tilt:return "傾き操作";case Item::TiltSens:return "傾きの感度";case Item::TiltCal:return "傾きを合わせる";case Item::ShowLoad:return "負荷の表示";case Item::Diagnostics:return "診断の画面";case Item::Reset:return "設定を初期値に";
+  case Item::Tilt:return "傾き操作";case Item::TiltSens:return "傾きの感度";case Item::TiltInvert:return "傾きの左右を逆に";case Item::TiltCal:return "傾きを合わせる";case Item::ShowLoad:return "負荷の表示";case Item::Diagnostics:return "診断の画面";case Item::Reset:return "設定を初期値に";
   case Item::Launcher:return "ランチャーへ戻る";case Item::Close:return "閉じる";default:return "";}}
 // 振動は「明るさ」の次に置く（この機種だけの項目。保存は従来どおり chaoshead/haptic）
 int swVibIndex(){const auto&m=settingsScreen.menu;for(int i=0;i<m.count;i++)if(m.items[i]==chaos::settings::Item::Brightness)return i+1;return 0;}
@@ -683,7 +683,7 @@ void swMenuDraw(){using namespace chaos::settings;const auto&m=settingsScreen.me
   case Item::Brightness:v.level=m.data.brightness;v.levels=kBrightnessLevels;snprintf(b,sizeof b,"%d",v.level);break;
   case Item::TextSpeed:v.level=m.data.textSpeed+1;v.levels=kTextSpeeds;snprintf(b,sizeof b,"%s",kSpeed[m.data.textSpeed%kTextSpeeds]);break;
   case Item::TiltSens:v.level=m.data.tiltSens+1;v.levels=kTiltLevels;snprintf(b,sizeof b,"%d",v.level);break;
-  case Item::Story:v.toggle=m.data.story;break;case Item::AutoAdvance:v.toggle=m.data.autoAdvance;break;case Item::Tilt:v.toggle=m.data.tilt;break;case Item::ShowLoad:v.toggle=m.data.showLoad;break;
+  case Item::Story:v.toggle=m.data.story;break;case Item::AutoAdvance:v.toggle=m.data.autoAdvance;break;case Item::Tilt:v.toggle=m.data.tilt;break;case Item::TiltInvert:v.toggle=m.data.tiltInvert;break;case Item::ShowLoad:v.toggle=m.data.showLoad;break;
   case Item::TiltCal:snprintf(b,sizeof b,"今の持ち方を基準に（%+.2f）",double(m.data.tiltOffsetMilli)*.001);break;
   case Item::Diagnostics:snprintf(b,sizeof b,"開く");break;
   case Item::Reset:snprintf(b,sizeof b,"%s",m.resetArm?"もう一度押すと戻します":"戻す");v.warn=m.resetArm;break;
@@ -865,6 +865,7 @@ void runtimeSetup(){
  auto cfg=M5.config();M5.begin(cfg);Serial.setRxBufferSize(8192);Serial.begin(115200);
 #ifdef CHAOS_STOPWATCH
  // StopWatch: 丸い 466x466 の AMOLED。画面ごとに丸へ合わせて描く（RingHud.h・RoundUi.h）。canvas（320x240）は絵の元で、送るときは 1.25 倍。回転は触らない
+ M5.Power.M5pm1.setLedEnLevel(false);   // 本体の LED（PM1 の LED_EN）を消す。ゲームの間は点けない（2026-12-09 利用者「物理ライトをつけないで」）。PM1 は ESP のリセットを越えて保つので、ランチャーへ戻っても消えたまま
  M5.Display.setRotation(0);M5.Display.fillScreen(0);presenter.setRound(M5.Display.width()/2,M5.Display.height()/2,device::RoundUi::kR);
  ringHud.begin(&M5.Display,M5.Display.width()/2,M5.Display.height()/2);roundUi.begin(&M5.Display,M5.Display.width()/2,M5.Display.height()/2);haptics.enabled=loadHaptic();   // まわりの輪・輪の内側・振動
 #else

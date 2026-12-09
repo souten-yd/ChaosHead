@@ -37,7 +37,7 @@ class SettingsScreen {
   switch (it) {
    case Item::Bgm: return "BGM の音量"; case Item::Sfx: return "効果音の音量"; case Item::Voice: return "台詞の声の音量"; case Item::Brightness: return "明るさ";
    case Item::Story: return "物語"; case Item::TextSpeed: return "文字送りの速さ"; case Item::AutoAdvance: return "自動送り";
-   case Item::Tilt: return "傾き操作"; case Item::TiltSens: return "傾きの感度"; case Item::TiltCal: return "傾きを合わせる";
+   case Item::Tilt: return "傾き操作"; case Item::TiltSens: return "傾きの感度"; case Item::TiltInvert: return "傾きの左右を逆に"; case Item::TiltCal: return "傾きを合わせる";
    case Item::ShowLoad: return "負荷の表示"; case Item::Diagnostics: return "診断の画面"; case Item::Reset: return "設定を初期値に";
    case Item::Launcher: return "ランチャーへ戻る"; case Item::Close: return "閉じる"; default: return "";
   }
@@ -90,6 +90,7 @@ public:
    case Item::Story: toggle = menu.data.story; break;
    case Item::AutoAdvance: toggle = menu.data.autoAdvance; break;
    case Item::Tilt: toggle = menu.data.tilt; break;
+   case Item::TiltInvert: toggle = menu.data.tiltInvert; break;
    case Item::ShowLoad: toggle = menu.data.showLoad; break;
    case Item::TiltCal: snprintf(b, sizeof b, "今の持ち方を基準にする（%+.2f）", double(menu.data.tiltOffsetMilli) * .001); break;
    case Item::Diagnostics: snprintf(b, sizeof b, "開く"); break;
