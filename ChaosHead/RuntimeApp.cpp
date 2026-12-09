@@ -828,6 +828,8 @@ void padInput(){
  static uint32_t logClosedAt=0;
  const bool a=M5.BtnA.wasClicked(),b=M5.BtnB.wasClicked(),aH=M5.BtnA.wasHold(),bH=M5.BtnB.wasHold();
  if(!(a||b||aH||bH))return;
+ // 出撃の画面（格納庫）では B長押し = 物語の続きへ（2026-12-09 利用者）。続きが無いときと、ほかの画面では設定（格納庫の設定は画面のボタンでも開ける）
+ if(bH&&!swMenu&&swView==SwView::Hangar&&storyEnabled&&chaos::story::continueStage(unlockedNow())){swHangarAct(RU::kHgContinue);return;}
  if(bH){if(swMenu)swMenuClose();else swMenuOpen();return;}
  if(swMenu!=(swView==SwView::Menu))return;
  if(swMenu){swMenuAct(a?RU::kMenuUp:b?RU::kMenuNext:RU::kMenuPrev);return;}   // 設定: A=変える B=次の項目 A長押し=前の項目
