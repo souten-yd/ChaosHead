@@ -241,7 +241,8 @@ public:
   if (v.refitPrice) snprintf(b, sizeof b, "改修 %d", v.refitPrice); else snprintf(b, sizeof b, "改修 MAX");
   button(kHgRefit, -162, 82, 104, 42, b, v.canRefit ? Tone::Normal : Tone::Off); button(kHgDeck, -52, 82, 104, 42, "デッキ"); button(kHgEquip, 58, 82, 104, 42, "装備");
   button(kHgSettings, -113, 130, 72, 38, "設定"); button(kHgDrill, -36, 130, 72, 38, "演習");
-  if (v.continueStage) { snprintf(b, sizeof b, "続き%d", v.continueStage); button(kHgContinue, 41, 130, 72, 38, b, Tone::On); } else button(-1, 41, 130, 72, 38, "続き", Tone::Off);
+  // B 長押し = 物語の続き（続きが無いときは設定）。どちらへ効くかを青い二重丸の印で示す（2026-12-09 利用者「案内が無い」）
+  if (v.continueStage) { snprintf(b, sizeof b, "続き%d", v.continueStage); button(kHgContinue, 41, 130, 72, 38, b, Tone::On); badge(126, 149, 'b'); } else { button(-1, 41, 130, 72, 38, "続き", Tone::Off); badge(-126, 149, 'b'); }
   if (v.endingSeen) button(kHgEnding, -38, 172, 76, 28, "回想");
  }
 

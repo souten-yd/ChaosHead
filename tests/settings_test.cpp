@@ -57,9 +57,9 @@ int main() {
   assert(!has(web, Item::Brightness) && !has(web, Item::Tilt) && !has(web, Item::TiltSens) && !has(web, Item::TiltCal) && !has(web, Item::Diagnostics) && !has(web, Item::Launcher));
   assert(has(web, Item::Bgm) && has(web, Item::Sfx) && has(web, Item::Story) && has(web, Item::TextSpeed) && has(web, Item::AutoAdvance) && has(web, Item::ShowLoad) && has(web, Item::Reset) && has(web, Item::Close));
   Menu dev; dev.open(kCapDevice);
-  assert(dev.count == 13 && !has(dev, Item::Launcher) && dev.items[0] == Item::Bgm && dev.items[dev.count - 1] == Item::Close);
+  assert(dev.count == 14 && !has(dev, Item::Launcher) && dev.items[0] == Item::Bgm && dev.items[dev.count - 1] == Item::Close);
   Menu m; m.open(kCapDevice | kCapLauncher);
-  assert(m.count == 14 && has(m, Item::Launcher) && !m.dirty);
+  assert(m.count == 15 && has(m, Item::Launcher) && !m.dirty);
   // 上下の移動は一周する
   m.move(-1); assert(m.current() == Item::Close); m.move(1); assert(m.current() == Item::Bgm);
   // 段の項目は端で一周する（+1 だけで全部の値へ行ける。SplashBox の「音を下げれない」と同じ穴を作らない）
@@ -69,9 +69,9 @@ int main() {
   m.change(1); assert(m.data.bgm == 0); m.change(-1); assert(m.data.bgm == 10);
   seek(m, Item::Brightness); m.data.brightness = 5; m.change(1); assert(m.data.brightness == 1); m.change(-1); assert(m.data.brightness == 5);
   // 物語を切ると文字送り・自動送りが並ばない。選んでいた項目に留まる
-  seek(m, Item::Story); assert(m.change(1) == Action::Changed && m.data.story == 0 && m.current() == Item::Story && !has(m, Item::TextSpeed) && !has(m, Item::AutoAdvance) && m.count == 12);
+  seek(m, Item::Story); assert(m.change(1) == Action::Changed && m.data.story == 0 && m.current() == Item::Story && !has(m, Item::TextSpeed) && !has(m, Item::AutoAdvance) && m.count == 13);
   assert(m.press(Item::TextSpeed, 1) == Action::None && !m.set(Item::AutoAdvance, 1));
-  m.change(-1); assert(m.data.story == 1 && m.count == 14);
+  m.change(-1); assert(m.data.story == 1 && m.count == 15);
   seek(m, Item::TextSpeed); m.change(1); assert(m.data.textSpeed == 3); m.change(-1); m.change(-1); m.change(-1); m.change(-1); assert(m.data.textSpeed == 4);
   seek(m, Item::Tilt); m.change(1); assert(!m.data.tilt && !has(m, Item::TiltSens) && !has(m, Item::TiltCal) && m.current() == Item::Tilt); m.change(1);
   // 値を持たない項目は端末へ頼むだけ
@@ -102,7 +102,7 @@ int main() {
   seek(s2, Item::Reset); seek(s1, Item::Reset); s2.change(1); assert(s1.signature() != s2.signature());
 
   // (6) 台詞の声の音量（実機だけ。ブラウザは kCapVoice を足すまで出さない）。項目の番号は変えない（ブラウザが番号で呼ぶ）
-  assert(def.voice == 6 && kBytes == 11 && uint8_t(Item::Bgm) == 0 && uint8_t(Item::Sfx) == 1 && uint8_t(Item::Story) == 3 && uint8_t(Item::ShowLoad) == 9 && uint8_t(Item::Reset) == 11);
+  assert(def.voice == 6 && kBytes == 12 && uint8_t(Item::Bgm) == 0 && uint8_t(Item::Sfx) == 1 && uint8_t(Item::Story) == 3 && uint8_t(Item::ShowLoad) == 9 && uint8_t(Item::Reset) == 11);
   assert(!has(web, Item::Voice) && !has(dev, Item::Voice) && has(m, Item::Launcher));
   Menu vm; vm.open(kCapDevice | kCapVoice);
   assert(has(vm, Item::Voice) && vm.count == dev.count + 1 && vm.items[0] == Item::Bgm && vm.items[1] == Item::Sfx && vm.items[2] == Item::Voice && vm.items[3] == Item::Brightness);
@@ -116,6 +116,17 @@ int main() {
   v2.change(1); assert(v1.signature() != v2.signature());
   v1.change(1); v1.change(1); v1.set(Item::Voice, 7); assert(v1.signature() == v2.signature());
   Menu rs; rs.open(kCapDevice | kCapVoice); seek(rs, Item::Reset); rs.data.voice = 2; rs.change(1); assert(rs.change(1) == Action::ResetDone && rs.data.voice == 6);
+  // (7) 傾きの左右の入れ替え（2026-12-09 利用者）。実機だけ・傾きが入のときだけ並ぶ・感度の次。12 バイト目に保存、11 バイトの保存は初期値（入れ替えない）
+  assert(uint8_t(Item::TiltInvert) == 15 && uint8_t(Item::Voice) == 14);
+  assert(!has(web, Item::TiltInvert));
+  Menu ti; ti.open(kCapDevice | kCapVoice); assert(has(ti, Item::TiltInvert));
+  { int a = -1, b = -1; for (int k = 0; k < ti.count; k++) { if (ti.items[k] == Item::TiltSens) a = k; if (ti.items[k] == Item::TiltInvert) b = k; } assert(b == a + 1); }
+  seek(ti, Item::TiltInvert); assert(ti.value(Item::TiltInvert) == 0 && ti.change(1) == Action::Changed && ti.data.tiltInvert == 1 && ti.dirty);
+  { Menu t2 = ti; seek(t2, Item::Tilt); t2.change(1); assert(!has(t2, Item::TiltInvert)); }
+  Data id; id.tiltInvert = 1; uint8_t ir[kBytes]; encode(id, ir); assert(ir[11] == 1 && decode(ir, sizeof ir, d) && d.tiltInvert == 1);
+  assert(decode(ir, 11, d) && d.tiltInvert == 0);
+  ir[11] = 9; assert(decode(ir, sizeof ir, d) && d.tiltInvert == 1);   // 0 でなければ入
+  { Menu s1, s2; s1.open(kCapDevice); s2.open(kCapDevice); s2.set(Item::TiltInvert, 1); assert(s1.signature() != s2.signature()); }
   std::cout << "settings: ok\n";
   return 0;
 }
